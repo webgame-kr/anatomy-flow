@@ -184,8 +184,9 @@ def main():
     out_dir = plan['output_dir']
     os.makedirs(out_dir, exist_ok=True)
 
-    first = plan['assets'][0]['parts'][0]['elements'][0]['file_id']
-    axis_self_check(os.path.join(extracted, first + '.obj'))
+    first_el = plan['assets'][0]['parts'][0]['elements'][0]
+    # STEP 05-A: 파트마다 트리가 다를 수 있어(PART-OF 파트가 먼저 오면) element 자신의 경로를 쓴다 (build_part와 같은 규칙)
+    axis_self_check(first_el.get('path') or os.path.join(extracted, first_el['file_id'] + '.obj'))
 
     materials = {}
     for key, spec in plan['materials'].items():

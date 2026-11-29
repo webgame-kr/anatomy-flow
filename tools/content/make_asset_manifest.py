@@ -34,6 +34,11 @@ SYSTEM_OF = {
     'nf-micro-alveolus': ['respiratory', 'cardiovascular'],
     'nf-micro-tissue-capillary': ['cardiovascular'],
     'nf-micro-vessel-wall': ['cardiovascular'],
+    'za-resp-lung-lobes': ['respiratory'],
+    'bp3d-rep-brain': ['nervous'],
+    'bp3d-rep-digestive': ['digestive'],
+    'bp3d-rep-spleen': ['lymphatic_immune'],
+    'bp3d-rep-musculoskeletal': ['skeletal', 'muscular'],
 }
 SCALE_OF = {'bp3d-body-skin': 'body', 'bp3d-cv-preview': 'organ', 'nf-micro-alveolus': 'tissue', 'nf-micro-tissue-capillary': 'tissue', 'nf-micro-vessel-wall': 'tissue'}
 # 낮을수록 먼저 불러온다: 학습 대상 장기 2, 맥락 4, 미리보기·비교용 5

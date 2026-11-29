@@ -1,0 +1,45 @@
+{
+  "system": "representative-organs",
+  "tree": "isa",
+  "output_dir": "assets/anatomy/representative",
+  "description": "STEP 05-A 대표 장기 시범 연결(전신 해부학 DB → 실제 모델 확인용). 뇌, 간, 위, 큰창자 일부, 식도, 쓸개, 지라, 뼈(넙다리뼈·위팔뼈), 근육(위팔두갈래근 왼쪽). 전체 OBJ 일괄 변환이 아니다. 형태는 바꾸지 않는다(파이프라인 규칙 그대로).",
+  "transform": {
+    "source": "BodyParts3D OBJ: mm, +X = 환자 왼쪽, -Y = 앞(anterior), +Z = 위(superior)",
+    "blender_import": "obj_import forward_axis=Y, up_axis=Z (축 변환 없음)",
+    "scale": 0.001,
+    "export": "glTF export_yup=True 한 번만: glTF (x, y, z) = (X, Z, -Y) × 0.001",
+    "recentering": "없음 — 다른 BodyParts3D 자산과 같은 원점"
+  },
+  "materials": {
+    "neural": {"color": "#f1e3b5", "roughness": 0.6, "note": "중추신경: 옅은 노랑"},
+    "liver": {"color": "#8c3b2e", "roughness": 0.55, "note": "간: 적갈색"},
+    "gut": {"color": "#d9a08b", "roughness": 0.6, "note": "소화관: 살구색"},
+    "bile": {"color": "#6a9a4a", "roughness": 0.55, "note": "쓸개: 녹색"},
+    "spleen": {"color": "#7a2f45", "roughness": 0.55, "note": "지라: 자주빛"},
+    "bone": {"color": "#e8e0cc", "roughness": 0.7, "note": "뼈: 상아색"},
+    "muscle": {"color": "#b5524f", "roughness": 0.6, "note": "골격근: 붉은색"}
+  },
+  "preview": null,
+  "assets": [
+    {"asset_id": "bp3d-rep-brain", "file": "brain.glb", "display_name": "Brain (뇌)", "parts": [
+      {"id": "brain", "name": "Brain", "concept": "FMA50801", "tree": "partof", "material": "neural", "note": "PART-OF 뇌 compound(59 element)"}]},
+    {"asset_id": "bp3d-rep-digestive", "file": "digestive-organs.glb", "display_name": "Digestive organs (식도·위·간·쓸개·큰창자 일부)", "parts": [
+      {"id": "esophagus", "name": "Esophagus", "concept": "FMA7131", "material": "gut"},
+      {"id": "stomach", "name": "Stomach", "concept": "FMA7148", "material": "gut"},
+      {"id": "liver", "name": "Liver", "concept": "FMA7197", "tree": "partof", "material": "liver", "note": "PART-OF 간 compound(60 element: 간엽과 간 안 구조 포함)"},
+      {"id": "gallbladder", "name": "Gallbladder", "concept": "FMA7202", "material": "bile"},
+      {"id": "cecum", "name": "Cecum", "concept": "FMA14541", "tree": "partof", "material": "gut"},
+      {"id": "ascending_colon", "name": "Ascending colon", "concept": "FMA14545", "material": "gut"},
+      {"id": "transverse_colon", "name": "Transverse colon", "concept": "FMA14546", "material": "gut"},
+      {"id": "descending_colon", "name": "Descending colon", "concept": "FMA14547", "material": "gut"},
+      {"id": "rectum", "name": "Rectum", "concept": "FMA14544", "material": "gut"}]},
+    {"asset_id": "bp3d-rep-spleen", "file": "spleen.glb", "display_name": "Spleen (지라)", "parts": [
+      {"id": "spleen", "name": "Spleen", "concept": "FMA7196", "material": "spleen"}]},
+    {"asset_id": "bp3d-rep-musculoskeletal", "file": "bones-muscle-sample.glb", "display_name": "Bones & muscle sample (넙다리뼈·위팔뼈·위팔두갈래근)", "parts": [
+      {"id": "right_femur", "name": "Right femur", "concept": "FMA24474", "material": "bone"},
+      {"id": "left_femur", "name": "Left femur", "concept": "FMA24475", "material": "bone"},
+      {"id": "right_humerus", "name": "Right humerus", "concept": "FMA23130", "material": "bone"},
+      {"id": "long_head_of_left_biceps_brachii", "name": "Long head of left biceps brachii", "concept": "FMA37687", "material": "muscle"},
+      {"id": "short_head_of_left_biceps_brachii", "name": "Short head of left biceps brachii", "concept": "FMA37685", "material": "muscle"}]}
+  ]
+}

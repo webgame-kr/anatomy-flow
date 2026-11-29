@@ -1,0 +1,589 @@
+{
+ "note": "자산(GLB) 노드 → 해부학 개념. 한 자산이 여러 구조를, 한 구조가 여러 자산을 가질 수 있다. 자산 상세는 content/assets/manifest.json.",
+ "links": {
+  "bp3d-cv-aorta": [
+   {
+    "node": "aorta",
+    "anatomical_id": "cv.aorta"
+   }
+  ],
+  "bp3d-cv-preview": [
+   {
+    "node": "heart_wall_right_atrium",
+    "anatomical_id": "cv.right_atrium.wall"
+   },
+   {
+    "node": "heart_wall_left_atrium",
+    "anatomical_id": "cv.left_atrium.wall"
+   },
+   {
+    "node": "heart_cavity_right_atrium",
+    "anatomical_id": "cv.right_atrium.cavity"
+   },
+   {
+    "node": "heart_cavity_right_ventricle",
+    "anatomical_id": "cv.right_ventricle.cavity"
+   },
+   {
+    "node": "heart_cavity_left_atrium",
+    "anatomical_id": "cv.left_atrium.cavity"
+   },
+   {
+    "node": "heart_cavity_left_ventricle",
+    "anatomical_id": "cv.left_ventricle.cavity"
+   },
+   {
+    "node": "heart_valve_tricuspid",
+    "anatomical_id": "cv.valve.tricuspid"
+   },
+   {
+    "node": "heart_valve_pulmonary",
+    "anatomical_id": "cv.valve.pulmonary"
+   },
+   {
+    "node": "heart_valve_aortic",
+    "anatomical_id": "cv.valve.aortic"
+   },
+   {
+    "node": "heart_valve_mitral",
+    "anatomical_id": "cv.valve.mitral"
+   },
+   {
+    "node": "heart_papillary_muscles",
+    "anatomical_id": "cv.heart"
+   },
+   {
+    "node": "heart_coronary_veins",
+    "anatomical_id": "cv.heart"
+   },
+   {
+    "node": "heart_coronary_arteries",
+    "anatomical_id": "cv.heart"
+   },
+   {
+    "node": "aorta",
+    "anatomical_id": "cv.aorta"
+   },
+   {
+    "node": "superior_vena_cava",
+    "anatomical_id": "cv.superior_vena_cava"
+   },
+   {
+    "node": "inferior_vena_cava",
+    "anatomical_id": "cv.inferior_vena_cava"
+   },
+   {
+    "node": "pulmonary_trunk",
+    "anatomical_id": "cv.pulmonary_trunk"
+   },
+   {
+    "node": "right_pulmonary_artery",
+    "anatomical_id": "cv.right_pulmonary_artery"
+   },
+   {
+    "node": "left_pulmonary_artery",
+    "anatomical_id": "cv.left_pulmonary_artery"
+   },
+   {
+    "node": "right_superior_pulmonary_vein",
+    "anatomical_id": "cv.pv.right_superior"
+   },
+   {
+    "node": "right_inferior_pulmonary_vein",
+    "anatomical_id": "cv.pv.right_inferior"
+   },
+   {
+    "node": "left_superior_pulmonary_vein",
+    "anatomical_id": "cv.pv.left_superior"
+   },
+   {
+    "node": "left_inferior_pulmonary_vein",
+    "anatomical_id": "cv.pv.left_inferior"
+   },
+   {
+    "node": "left_lung_other_pulmonary_arteries",
+    "anatomical_id": "cv.left_lung"
+   },
+   {
+    "node": "right_lung_bronchial_tree",
+    "anatomical_id": "cv.right_lung"
+   },
+   {
+    "node": "left_lung_bronchial_tree",
+    "anatomical_id": "cv.left_lung"
+   }
+  ],
+  "bp3d-cv-heart-v2": [
+   {
+    "node": "heart_wall_right_atrium",
+    "anatomical_id": "cv.right_atrium.wall"
+   },
+   {
+    "node": "heart_wall_left_atrium",
+    "anatomical_id": "cv.left_atrium.wall"
+   },
+   {
+    "node": "heart_wall_ventricles",
+    "anatomical_id": "ana.heart_ventricle_wall"
+   },
+   {
+    "node": "heart_cavity_right_atrium",
+    "anatomical_id": "cv.right_atrium.cavity"
+   },
+   {
+    "node": "heart_cavity_right_ventricle",
+    "anatomical_id": "cv.right_ventricle.cavity"
+   },
+   {
+    "node": "heart_cavity_left_atrium",
+    "anatomical_id": "cv.left_atrium.cavity"
+   },
+   {
+    "node": "heart_cavity_left_ventricle",
+    "anatomical_id": "cv.left_ventricle.cavity"
+   },
+   {
+    "node": "heart_leaflet_tv_anterior",
+    "anatomical_id": "ana.anterior_leaflet_of_tricuspid_valve"
+   },
+   {
+    "node": "heart_leaflet_tv_posterior",
+    "anatomical_id": "ana.posterior_leaflet_of_tricuspid_valve"
+   },
+   {
+    "node": "heart_leaflet_tv_septal",
+    "anatomical_id": "ana.tricuspid_valve_cusp"
+   },
+   {
+    "node": "heart_leaflet_mv_anterior",
+    "anatomical_id": "ana.anterior_leaflet_of_mitral_valve"
+   },
+   {
+    "node": "heart_leaflet_mv_posterior",
+    "anatomical_id": "ana.posterior_leaflet_of_mitral_valve"
+   },
+   {
+    "node": "heart_cusp_pv_left_anterior",
+    "anatomical_id": "ana.left_anterior_cusp_of_pulmonary_valve"
+   },
+   {
+    "node": "heart_cusp_pv_right_anterior",
+    "anatomical_id": "ana.right_anterior_cusp_of_pulmonary_valve"
+   },
+   {
+    "node": "heart_cusp_pv_posterior",
+    "anatomical_id": "ana.posterior_cusp_of_pulmonary_valve"
+   },
+   {
+    "node": "heart_cusp_av_anterior",
+    "anatomical_id": "ana.anterior_cusp_of_aortic_valve"
+   },
+   {
+    "node": "heart_cusp_av_left_posterior",
+    "anatomical_id": "ana.left_posterior_cusp_of_aortic_valve"
+   },
+   {
+    "node": "heart_cusp_av_right_posterior",
+    "anatomical_id": "ana.right_posterior_cusp_of_aortic_valve"
+   },
+   {
+    "node": "heart_papillary_muscles",
+    "anatomical_id": "cv.heart"
+   },
+   {
+    "node": "heart_coronary_veins",
+    "anatomical_id": "cv.heart"
+   },
+   {
+    "node": "heart_coronary_arteries",
+    "anatomical_id": "cv.heart"
+   }
+  ],
+  "bp3d-cv-heart": [
+   {
+    "node": "heart_wall_right_atrium",
+    "anatomical_id": "cv.right_atrium.wall"
+   },
+   {
+    "node": "heart_wall_left_atrium",
+    "anatomical_id": "cv.left_atrium.wall"
+   },
+   {
+    "node": "heart_cavity_right_atrium",
+    "anatomical_id": "cv.right_atrium.cavity"
+   },
+   {
+    "node": "heart_cavity_right_ventricle",
+    "anatomical_id": "cv.right_ventricle.cavity"
+   },
+   {
+    "node": "heart_cavity_left_atrium",
+    "anatomical_id": "cv.left_atrium.cavity"
+   },
+   {
+    "node": "heart_cavity_left_ventricle",
+    "anatomical_id": "cv.left_ventricle.cavity"
+   },
+   {
+    "node": "heart_valve_tricuspid",
+    "anatomical_id": "cv.valve.tricuspid"
+   },
+   {
+    "node": "heart_valve_pulmonary",
+    "anatomical_id": "cv.valve.pulmonary"
+   },
+   {
+    "node": "heart_valve_aortic",
+    "anatomical_id": "cv.valve.aortic"
+   },
+   {
+    "node": "heart_valve_mitral",
+    "anatomical_id": "cv.valve.mitral"
+   },
+   {
+    "node": "heart_papillary_muscles",
+    "anatomical_id": "cv.heart"
+   },
+   {
+    "node": "heart_coronary_veins",
+    "anatomical_id": "cv.heart"
+   },
+   {
+    "node": "heart_coronary_arteries",
+    "anatomical_id": "cv.heart"
+   }
+  ],
+  "bp3d-cv-lungs-airways": [
+   {
+    "node": "right_lung_bronchial_tree",
+    "anatomical_id": "cv.right_lung"
+   },
+   {
+    "node": "left_lung_bronchial_tree",
+    "anatomical_id": "cv.left_lung"
+   }
+  ],
+  "bp3d-cv-pulmonary-vessels": [
+   {
+    "node": "pulmonary_trunk",
+    "anatomical_id": "cv.pulmonary_trunk"
+   },
+   {
+    "node": "right_pulmonary_artery",
+    "anatomical_id": "cv.right_pulmonary_artery"
+   },
+   {
+    "node": "left_pulmonary_artery",
+    "anatomical_id": "cv.left_pulmonary_artery"
+   },
+   {
+    "node": "right_superior_pulmonary_vein",
+    "anatomical_id": "cv.pv.right_superior"
+   },
+   {
+    "node": "right_inferior_pulmonary_vein",
+    "anatomical_id": "cv.pv.right_inferior"
+   },
+   {
+    "node": "left_superior_pulmonary_vein",
+    "anatomical_id": "cv.pv.left_superior"
+   },
+   {
+    "node": "left_inferior_pulmonary_vein",
+    "anatomical_id": "cv.pv.left_inferior"
+   },
+   {
+    "node": "left_lung_other_pulmonary_arteries",
+    "anatomical_id": "cv.left_lung"
+   }
+  ],
+  "bp3d-cv-systemic-vessels": [
+   {
+    "node": "brachiocephalic_artery",
+    "anatomical_id": "cv.brachiocephalic_artery"
+   },
+   {
+    "node": "right_common_carotid_artery",
+    "anatomical_id": "cv.right_common_carotid_artery"
+   },
+   {
+    "node": "left_common_carotid_artery",
+    "anatomical_id": "cv.left_common_carotid_artery"
+   },
+   {
+    "node": "right_subclavian_artery",
+    "anatomical_id": "cv.right_subclavian_artery"
+   },
+   {
+    "node": "left_subclavian_artery",
+    "anatomical_id": "cv.left_subclavian_artery"
+   },
+   {
+    "node": "right_axillary_artery",
+    "anatomical_id": "cv.right_axillary_artery"
+   },
+   {
+    "node": "right_brachial_artery",
+    "anatomical_id": "cv.right_brachial_artery"
+   },
+   {
+    "node": "right_common_iliac_artery",
+    "anatomical_id": "cv.right_common_iliac_artery"
+   },
+   {
+    "node": "right_external_iliac_artery",
+    "anatomical_id": "cv.right_external_iliac_artery"
+   },
+   {
+    "node": "right_femoral_artery",
+    "anatomical_id": "cv.right_femoral_artery"
+   },
+   {
+    "node": "right_brachiocephalic_vein",
+    "anatomical_id": "cv.right_brachiocephalic_vein"
+   },
+   {
+    "node": "left_brachiocephalic_vein",
+    "anatomical_id": "cv.left_brachiocephalic_vein"
+   },
+   {
+    "node": "right_internal_jugular_vein",
+    "anatomical_id": "cv.right_internal_jugular_vein"
+   },
+   {
+    "node": "right_subclavian_vein",
+    "anatomical_id": "cv.right_subclavian_vein"
+   },
+   {
+    "node": "right_axillary_vein",
+    "anatomical_id": "cv.right_axillary_vein"
+   },
+   {
+    "node": "right_cephalic_vein",
+    "anatomical_id": "cv.right_cephalic_vein"
+   },
+   {
+    "node": "right_basilic_vein",
+    "anatomical_id": "cv.right_basilic_vein"
+   },
+   {
+    "node": "right_common_iliac_vein",
+    "anatomical_id": "cv.right_common_iliac_vein"
+   },
+   {
+    "node": "left_common_iliac_vein",
+    "anatomical_id": "cv.left_common_iliac_vein"
+   },
+   {
+    "node": "right_external_iliac_vein",
+    "anatomical_id": "cv.right_external_iliac_vein"
+   },
+   {
+    "node": "right_femoral_vein",
+    "anatomical_id": "cv.right_femoral_vein"
+   },
+   {
+    "node": "right_great_saphenous_vein",
+    "anatomical_id": "cv.right_great_saphenous_vein"
+   }
+  ],
+  "bp3d-cv-vena-cava": [
+   {
+    "node": "superior_vena_cava",
+    "anatomical_id": "cv.superior_vena_cava"
+   },
+   {
+    "node": "inferior_vena_cava",
+    "anatomical_id": "cv.inferior_vena_cava"
+   }
+  ],
+  "bp3d-body-skin": [
+   {
+    "node": "skin",
+    "anatomical_id": "ctx.body_outline"
+   }
+  ],
+  "bp3d-rib-cage": [
+   {
+    "node": "sternum",
+    "anatomical_id": "ctx.sternum"
+   },
+   {
+    "node": "costal_cartilages",
+    "anatomical_id": "ctx.rib_cage"
+   },
+   {
+    "node": "left_ribs",
+    "anatomical_id": "ctx.rib_cage"
+   },
+   {
+    "node": "right_ribs",
+    "anatomical_id": "ctx.rib_cage"
+   }
+  ],
+  "bp3d-reg-diaphragm": [
+   {
+    "node": "diaphragm",
+    "anatomical_id": "reg.diaphragm"
+   }
+  ],
+  "bp3d-reg-carotid-branch": [
+   {
+    "node": "right_internal_carotid_artery",
+    "anatomical_id": "reg.right_internal_carotid"
+   }
+  ],
+  "bp3d-reg-kidneys-adrenals": [
+   {
+    "node": "right_kidney",
+    "anatomical_id": "reg.right_kidney"
+   },
+   {
+    "node": "left_kidney",
+    "anatomical_id": "reg.left_kidney"
+   },
+   {
+    "node": "right_adrenal_gland",
+    "anatomical_id": "reg.right_adrenal_gland"
+   },
+   {
+    "node": "left_adrenal_gland",
+    "anatomical_id": "reg.left_adrenal_gland"
+   }
+  ],
+  "bp3d-reg-brainstem-spinal": [
+   {
+    "node": "medulla_oblongata",
+    "anatomical_id": "reg.medulla_oblongata"
+   },
+   {
+    "node": "spinal_cord",
+    "anatomical_id": "reg.spinal_cord"
+   }
+  ],
+  "bp3d-reg-pancreas": [
+   {
+    "node": "pancreas",
+    "anatomical_id": "reg.pancreas"
+   }
+  ],
+  "za-reg-nerves-thyroid": [
+   {
+    "node": "thyroid_gland",
+    "anatomical_id": "ana.thyroid_gland"
+   }
+  ],
+  "bp3d-rep-musculoskeletal": [
+   {
+    "node": "right_femur",
+    "anatomical_id": "ana.right_femur"
+   },
+   {
+    "node": "left_femur",
+    "anatomical_id": "ana.left_femur"
+   },
+   {
+    "node": "right_humerus",
+    "anatomical_id": "ana.right_humerus"
+   },
+   {
+    "node": "long_head_of_left_biceps_brachii",
+    "anatomical_id": "ana.long_head_of_left_biceps_brachii"
+   },
+   {
+    "node": "short_head_of_left_biceps_brachii",
+    "anatomical_id": "ana.short_head_of_left_biceps_brachii"
+   }
+  ],
+  "bp3d-rep-brain": [
+   {
+    "node": "brain",
+    "anatomical_id": "ana.brain"
+   }
+  ],
+  "bp3d-rep-digestive": [
+   {
+    "node": "esophagus",
+    "anatomical_id": "ana.esophagus"
+   },
+   {
+    "node": "stomach",
+    "anatomical_id": "ana.stomach"
+   },
+   {
+    "node": "liver",
+    "anatomical_id": "ana.liver"
+   },
+   {
+    "node": "gallbladder",
+    "anatomical_id": "ana.gallbladder"
+   },
+   {
+    "node": "cecum",
+    "anatomical_id": "ana.caecum"
+   },
+   {
+    "node": "ascending_colon",
+    "anatomical_id": "ana.ascending_colon"
+   },
+   {
+    "node": "transverse_colon",
+    "anatomical_id": "ana.transverse_colon"
+   },
+   {
+    "node": "descending_colon",
+    "anatomical_id": "ana.descending_colon"
+   },
+   {
+    "node": "rectum",
+    "anatomical_id": "ana.rectum"
+   }
+  ],
+  "bp3d-rep-spleen": [
+   {
+    "node": "spleen",
+    "anatomical_id": "ana.spleen"
+   }
+  ],
+  "za-resp-lung-lobes": [
+   {
+    "node": "lower_lobe_of_left_lung",
+    "anatomical_id": "ana.lower_lobe_of_left_lung"
+   },
+   {
+    "node": "lower_lobe_of_right_lung",
+    "anatomical_id": "ana.lower_lobe_of_right_lung"
+   },
+   {
+    "node": "middle_lobe_of_right_lung",
+    "anatomical_id": "ana.middle_lobe_of_right_lung"
+   },
+   {
+    "node": "upper_lobe_of_left_lung",
+    "anatomical_id": "ana.upper_lobe_of_left_lung"
+   },
+   {
+    "node": "upper_lobe_of_right_lung",
+    "anatomical_id": "ana.upper_lobe_of_right_lung"
+   }
+  ],
+  "nf-micro-alveolus": [
+   {
+    "node": null,
+    "anatomical_id": "ana.alveolus_of_lung"
+   }
+  ],
+  "nf-micro-tissue-capillary": [
+   {
+    "node": null,
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "nf-micro-vessel-wall": [
+   {
+    "node": null,
+    "anatomical_id": "ana.wall_of_blood_vessel"
+   }
+  ]
+ }
+}

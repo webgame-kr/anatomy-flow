@@ -1,0 +1,219 @@
+{
+ "schema_version": 1,
+ "generated": "2026-11-29",
+ "generated_by": "tools/anatomy/merge_catalogs.py",
+ "note": "전신 해부학 Registry. 등록 개념 수는 3D 모델 수와 다르다(model_status 참조). 의학적 검토 전.",
+ "id_policy": "anatomical_id는 내부 ID. 기존 콘텐츠 ID(cv.*, reg.*) 유지, 새 ID는 ana.<영문 슬러그>, mappings/id_map.json으로 고정. 외부 ID(FMA/UBERON/CL/GO)는 원본에 있는 것만.",
+ "systems": [
+  {
+   "id": "skeletal",
+   "name_ko": "골격계",
+   "file": "concepts/skeletal.json"
+  },
+  {
+   "id": "muscular",
+   "name_ko": "근육계",
+   "file": "concepts/muscular.json"
+  },
+  {
+   "id": "nervous",
+   "name_ko": "신경계·감각기관",
+   "file": "concepts/nervous.json"
+  },
+  {
+   "id": "cardiovascular",
+   "name_ko": "심혈관계",
+   "file": "concepts/cardiovascular.json"
+  },
+  {
+   "id": "respiratory",
+   "name_ko": "호흡기계",
+   "file": "concepts/respiratory.json"
+  },
+  {
+   "id": "digestive",
+   "name_ko": "소화기계",
+   "file": "concepts/digestive.json"
+  },
+  {
+   "id": "urinary",
+   "name_ko": "비뇨기계",
+   "file": "concepts/urinary.json"
+  },
+  {
+   "id": "endocrine",
+   "name_ko": "내분비계",
+   "file": "concepts/endocrine.json"
+  },
+  {
+   "id": "lymphatic_immune",
+   "name_ko": "림프·면역계",
+   "file": "concepts/lymphatic_immune.json"
+  },
+  {
+   "id": "integumentary",
+   "name_ko": "외피계",
+   "file": "concepts/integumentary.json"
+  },
+  {
+   "id": "reproductive",
+   "name_ko": "생식계",
+   "file": "concepts/reproductive.json"
+  },
+  {
+   "id": "unassigned",
+   "name_ko": "계통 미지정",
+   "file": "concepts/unassigned.json"
+  }
+ ],
+ "files": {
+  "concepts/unassigned.json": 1421271,
+  "concepts/nervous.json": 2651810,
+  "concepts/muscular.json": 1038257,
+  "concepts/digestive.json": 763275,
+  "concepts/lymphatic_immune.json": 298441,
+  "concepts/skeletal.json": 2526838,
+  "concepts/cardiovascular.json": 1669199,
+  "concepts/integumentary.json": 263772,
+  "concepts/respiratory.json": 405362,
+  "concepts/endocrine.json": 80408,
+  "concepts/reproductive.json": 333489,
+  "concepts/urinary.json": 354188,
+  "relationships/edges.json": 2983214,
+  "terminology/ko.json": 65643,
+  "mappings/id_map.json": 831830,
+  "mappings/fma_uberon.json": 230,
+  "mappings/hra.json": 70378,
+  "mappings/z_anatomy.json": 186415,
+  "mappings/legacy.json": 17504,
+  "assets/asset_links.json": 13844,
+  "mechanisms/requirements.json": 34759
+ },
+ "sources": {
+  "bodyparts3d": {
+   "version": "BodyParts3D 4.0 (obj_99)",
+   "license": "CC BY 4.0",
+   "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "download_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+   "zips": {
+    "isa": {
+     "file": "isa_BP3D_4.0_obj_99.zip",
+     "bytes": 142717267,
+     "sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+     "obj_files": 2234
+    },
+    "partof": {
+     "file": "partof_BP3D_4.0_obj_99.zip",
+     "bytes": 64785437,
+     "sha256": "1fba9424c85fafa28ccebf939fd4a6b36cce216f51ae5936f790b0419cccee11",
+     "obj_files": 1258
+    }
+   },
+   "concepts": 3432
+  },
+  "uberon": {
+   "version": "uberon/releases/2026-11-05/subsets/human-view.owl",
+   "url": "http://purl.obolibrary.org/obo/uberon/subsets/human-view.obo",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "sha256": "002450b72156f1bdaf16e12374c3693a55117124a72e7eda90a4e7b045d399fd",
+   "bytes": 12577728,
+   "downloaded": "2026-11-29",
+   "terms": 14894
+  },
+  "fma": {
+   "used": "BodyParts3D의 FMA ID + Uberon 공식 FMA xref만. FMA 온톨로지 파일은 받지 않았다(BioPortal API 키 필요, 재배포 범위 확인 전).",
+   "url": "https://bioportal.bioontology.org/ontologies/FMA/"
+  },
+  "hra": {
+   "downloaded": "2026-11-29",
+   "urls": {
+    "catalog": "https://cdn.humanatlas.io/digital-objects/catalog.json",
+    "reference_organs": "https://apps.humanatlas.io/api/v1/reference-organs",
+    "asctb_pattern": "https://cdn.humanatlas.io/digital-objects/asct-b/<organ>/<version>/assets/<file>.csv"
+   },
+   "files_sha256": {
+    "catalog.json": "4641de45e25c7705ed3b5d556a4bcb3e41a2e33196e73a66e332aa733ca8aa78",
+    "reference-organs.json": "a41e15db3d25768c63740db9db1f32f5cd0a03b1ef9277ac1583191c20ea08bc"
+   },
+   "asctb": {
+    "allen-brain": {
+     "version": "v1.9",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "bone-marrow": {
+     "version": "v1.6",
+     "license": "Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))"
+    },
+    "heart": {
+     "version": "v1.7",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "kidney": {
+     "version": "v1.8",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "large-intestine": {
+     "version": "v1.5",
+     "license": "Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))"
+    },
+    "liver": {
+     "version": "v1.5",
+     "license": "Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))"
+    },
+    "lung": {
+     "version": "v1.6",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "lymph-node": {
+     "version": "v1.4",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "pancreas": {
+     "version": "v1.4",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "skin": {
+     "version": "v1.7",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "small-intestine": {
+     "version": "v1.4",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "spleen": {
+     "version": "v1.6",
+     "license": "Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))"
+    }
+   },
+   "reference_organs": 81
+  },
+  "z_anatomy": {
+   "license": "CC BY-SA 4.0 (object-level exceptions in Readme)",
+   "zip_sha256": "e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736",
+   "objects": 3903
+  },
+  "terms_ko": {
+   "file": "tools/anatomy/terms_ko.json",
+   "status": "Claude 초안(검토 전)"
+  }
+ },
+ "stats": {
+  "concepts": 17419,
+  "by_primary_system": {
+   "cardiovascular": 2291,
+   "digestive": 1028,
+   "endocrine": 102,
+   "integumentary": 443,
+   "lymphatic_immune": 443,
+   "muscular": 1522,
+   "nervous": 3792,
+   "reproductive": 454,
+   "respiratory": 497,
+   "skeletal": 3772,
+   "unassigned": 2601,
+   "urinary": 474
+  },
+  "edges": 38414
+ }
+}

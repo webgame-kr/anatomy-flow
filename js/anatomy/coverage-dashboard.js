@@ -1,0 +1,65 @@
+// Anatomy Coverage Dashboard (STEP 05-A, 개발자 화면)
+// 읽는 것: content/anatomy/registry/coverage/{coverage,validation,requirements-report}.json, search-index/meta.json
+// 계산하지 않고 보여 주기만 한다(수치는 tools/anatomy/*.py가 만든다).
+
+import { createRegistryPanel } from './registry-panel.js';
+import { MODEL_KO, LEVEL_KO, LAT_KO } from './registry-search.js';
+
+const $ = (id) => document.getElementById(id);
+const BASE = 'content/anatomy/registry/';
+const fmt = (n) => (n === null || n === undefined ? '-' : Number(n).toLocaleString());
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const bar = (pct) => `<div class="bar" title="${pct ?? 0}%"><i style="width:${Math.min(100, pct || 0)}%"></i></div>`;
+
+async function j(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); }
+
+async function main() {
+  const t0 = performance.now();
+  const [cov, val, req] = await Promise.all([j(BASE + 'coverage/coverage.json'), j(BASE + 'coverage/validation.json'), j(BASE + 'coverage/requirements-report.json')]);
+  const t = cov.totals;
+  const cards = [
+    ['등록 해부학 개념', t.concepts], ['성인·일반 / 발생학', `${fmt(t.adult_or_unspecified)} / ${fmt(t.developmental)}`], ['한글 이름(확인 / 초안)', `${fmt(t.ko_confirmed)} / ${fmt(t.ko_draft)}`],
+    ['원본 모델 확인', t.source_confirmed], ['원본 다운로드됨', t.downloaded], ['GLB 변환·엔진 연결', t.integrated], ['교육용 개념 모델', t.conceptual], ['모델 없음(조사 후)', t.missing],
+    ['출처 개별 확인 필요', t.source_license_needs_object_check], ['관계 데이터', t.relationships], ['전문가 검토 완료', t.expert_reviewed], ['배포 모델 파일(GLB)', t.model_files_deployed],
+  ];
+  $('cards').innerHTML = cards.map(([k, v]) => `<div class="card"><b>${typeof v === 'number' ? fmt(v) : esc(v)}</b><span>${esc(k)}</span></div>`).join('');
+  const rows = ['core', 'lecture', 'micro'].map((k) => cov.rates[k]);
+  $('rates').innerHTML = '<tr><th>기준(분모)</th><th>분모</th><th>엔진 연결</th><th>확보율</th><th></th><th>원본 확인율</th></tr>'
+    + rows.map((x) => `<tr><td>${esc(x.definition)}</td><td>${fmt(x.denominator)}</td><td>${fmt(x.model_integrated)}</td><td>${x.integrated_pct}%</td><td>${bar(x.integrated_pct)}</td><td>${x.source_pct}%</td></tr>`).join('');
+  $('systems').innerHTML = '<tr><th>계통</th><th>소속 개념</th><th>한글 이름</th><th>장기·장기 부분(분모)</th><th>엔진 연결</th><th>확보율</th><th></th><th>원본 확인율</th></tr>'
+    + Object.values(cov.systems).map((s) => `<tr><td>${esc(s.name_ko)}</td><td>${fmt(s.members)}</td><td>${fmt(s.ko_named)}</td><td>${fmt(s.organ_level_rate.denominator)}</td><td>${fmt(s.organ_level_rate.model_integrated)}</td><td>${s.organ_level_rate.integrated_pct}%</td><td>${bar(s.organ_level_rate.integrated_pct)}</td><td>${s.organ_level_rate.source_pct}%</td></tr>`).join('');
+  $('models').innerHTML = '<tr><th>상태</th><th>개념</th></tr>' + Object.entries(cov.model_status).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(MODEL_KO[k] || k)} <span class="muted">${k}</span></td><td>${fmt(v)}</td></tr>`).join('')
+    + `<tr><td colspan="2" class="muted">엔진 연결 ${fmt(t.integrated)} 중 ${fmt(t.integrated_by_element_coverage)}개는 구성 element가 다른 자산에 들어 있어 센 것(따로 선택 불가일 수 있음, 검토 목록)</td></tr>`;
+  $('levels').innerHTML = '<tr><th>규모</th><th>개념</th></tr>' + Object.entries(cov.levels).map(([k, v]) => `<tr><td>${esc(LEVEL_KO[k] || k)}</td><td>${fmt(v)}</td></tr>`).join('')
+    + '<tr><th>관계</th><th>수</th></tr>' + Object.entries(cov.relationships).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('')
+    + '<tr><th>좌우</th><th>수</th></tr>' + Object.entries(cov.laterality).map(([k, v]) => `<tr><td>${esc(LAT_KO[k] || k)}</td><td>${fmt(v)}</td></tr>`).join('');
+  const vs = val.summary;
+  $('validation').innerHTML = `<p><b class="${vs.errors ? 'bad' : 'ok'}">기술 오류 ${fmt(vs.errors)}건</b> · <b class="warn">검토 목록 ${fmt(vs.reviews)}건</b> (개념 ${fmt(vs.concepts)} · 관계 ${fmt(vs.edges)} · ${esc(vs.checked)})</p>`
+    + `<p class="muted">검토 목록: ${Object.entries(vs.review_codes).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>`
+    + (vs.errors ? `<p class="bad">${Object.entries(vs.error_codes).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>` : '<p class="muted">오류는 자동으로 고치지 않습니다(tools/anatomy/validate_registry.py).</p>');
+  $('mechs').innerHTML = '<tr><th>기전</th><th>구조</th><th>모델 필요</th><th>미연결 용어</th><th>상태 변수</th><th>콘텐츠</th></tr>'
+    + req.mechanisms.map((m, i) => `<tr data-i="${i}" style="cursor:pointer"><td>${esc(m.name_ko)}<br><span class="muted">${esc(m.mechanism_id)}</span></td><td>${m.structures.length}</td><td>${m.models_needed.length}</td><td>${m.unresolved_terms.length}</td><td>${m.state_variables.in_physiology_model.length}/${m.state_variables.required.length}</td><td>${m.lesson_content ? `<a href="play.html?lesson=${esc(m.lesson_content)}">${esc(m.lesson_content)}</a>` : '-'}</td></tr>`).join('');
+  $('mechs').addEventListener('click', (ev) => {
+    const tr = ev.target.closest('tr[data-i]');
+    if (!tr) return;
+    const m = req.mechanisms[Number(tr.dataset.i)];
+    $('mech-detail').innerHTML = `<h3>${esc(m.name_ko)} <span class="muted">${esc(m.mechanism_id)}</span></h3>`
+      + `<p class="muted">유형 ${esc(m.types.join(', '))} · 강의 쪽 ${esc(m.references_pages.join(' / '))}</p>`
+      + '<table><tr><th>구조</th><th>규모</th><th>모델</th><th>자산</th></tr>'
+      + m.structures.map((s) => `<tr><td>${esc(s.name_ko || '')} <span class="muted">${esc(s.name_en || s.anatomical_id)}</span></td><td>${esc(LEVEL_KO[s.level] || s.level || '')}</td><td class="${s.needs_model ? 'warn' : 'ok'}">${esc(MODEL_KO[s.model_status] || s.model_status || '미등록')}${s.subtypes_with_models && s.subtypes_with_models.length ? ' (좌우 모델 있음)' : ''}</td><td>${esc((s.assets || []).join(', '))}</td></tr>`).join('')
+      + '</table>'
+      + `<p><b>미연결 용어:</b> ${esc(m.unresolved_terms.join(', ') || '없음')}</p>`
+      + `<p><b>상태 변수:</b> 모델에 있음 ${esc(m.state_variables.in_physiology_model.join(', ') || '-')} · 없음 ${esc(m.state_variables.missing.join(', ') || '-')}</p>`
+      + `<p><b>관계:</b> 구조 사이 등록 관계 ${m.relations_among_structures}개. ${esc(m.relations_needed_note)}</p>`
+      + `<p><b>경로·애니메이션:</b> ${esc(m.animations_note)}</p>`
+      + `<p class="warn"><b>검토 전:</b> ${esc(m.unreviewed.join(' · '))}</p>`;
+  });
+  $('cands').innerHTML = '<tr><th>#</th><th>구조</th><th>계통</th><th>원본</th><th>점수</th><th>이유</th></tr>'
+    + cov.step05b_candidates.slice(0, 40).map((c, i) => `<tr><td>${i + 1}</td><td>${esc(c.name_ko || '')} <span class="muted">${esc(c.name_en)}</span></td><td>${esc(c.systems.join(', '))}</td><td>${esc(c.source)}${c.bp3d_elements ? ` · element ${c.bp3d_elements}` : ''}</td><td>${c.score}</td><td>${esc(c.why.join(', '))}</td></tr>`).join('');
+  const panel = createRegistryPanel({ container: $('search-panel'), explorer: null });
+  try { panel.setWholeBodyIds(new Set((await j('content/anatomy/whole-body/structures.json')).structures.map((s) => s.anatomical_id))); } catch (_) { /* 없음 */ }
+  $('perf').textContent = `현황 데이터 읽기 ${Math.round(performance.now() - t0)} ms (coverage ${esc(cov.generated)})`;
+  window.__coverage = { cov, val, req, panel };
+}
+
+main().catch((e) => { document.body.insertAdjacentHTML('afterbegin', `<p class="bad" style="padding:16px">현황 데이터를 읽지 못했습니다: ${esc(e.message)}</p>`); });

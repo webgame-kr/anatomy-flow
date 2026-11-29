@@ -490,3 +490,42 @@ v0.1 형식은 그대로 쓸 수 있다(`version` 생략 = 1). `"version": 2`이
 | 그림자·후처리 | 없음(엔진에 없음) | 〃 | 〃 | 〃 |
 - Auto: 2초 단위 평균 프레임 간격과 처리 시간으로 판단한다. 내릴 때 2구간, 올릴 때 5구간 연속 조건. 바꾼 뒤 4초 유지, 올렸다 곧 내려가면 60초 동안 올리지 않는다. 창이 숨겨졌거나 간격이 고르게 묶여 있고(외부 제한) 처리 시간이 짧으면 내리지 않는다. Ultra는 직접 고를 때만.
 - 품질은 화면 표현만 바꾼다. 학습 구조·Hero Actor·핵심 설명·Python 상태는 그대로다.
+
+
+## 10. 전신 해부학 Registry (STEP 05-A)
+기준 위치: `content/anatomy/registry/`. 만드는 도구: `tools/anatomy/`(개발 도구). 3D 모델 목록(`content/assets/manifest.json`)과 다르다.
+
+### 10.1 개념 (`concepts/<계통>.json`)
+파일마다 `defaults`(생략된 필드의 기본값)와 `concepts`가 있다. 읽을 때 defaults를 먼저 채운다.
+
+| 필드 | 뜻 |
+|---|---|
+| `anatomical_id` | 내부 ID. 기존 `cv.*`·`reg.*` 유지, 새 ID `ana.<슬러그>` |
+| `name_ko`, `name_en`, `name_latin`, `synonyms_ko`, `synonyms_en`, `synonyms_en_related`, `abbreviations` | 이름·동의어 |
+| `answer_synonyms_ko` | 학습 정답 허용(콘텐츠 accepted_answers). 검색 동의어와 다르다 |
+| `fma_id`, `fma_ids_all`, `uberon_id`, `external_ids{cl, go}` | 외부 ID(원본에 있는 것만) |
+| `definition_en` | Uberon 정의(앞부분) |
+| `anatomical_systems`, `system_source` | 11개 계통 ID(여러 개 가능), 근거 |
+| `anatomical_region`, `region_source` | 영역(whole_body, head, face, neck, chest, abdomen, pelvis, back, vertebral_column, shoulder, upper_arm, forearm, hand, hip, thigh, lower_leg, foot), 근거(ONTOLOGY_HIERARCHY/NAME_RULE) |
+| `anatomical_level`, `level_source` | BODY, REGION, ORGAN, ORGAN_PART, TISSUE, FUNCTIONAL_UNIT, CELL, ORGANELLE, MOLECULAR, UNKNOWN |
+| `laterality`, `laterality_source` | LEFT, RIGHT, BILATERAL, MIDLINE, NOT_APPLICABLE, UNKNOWN |
+| `sex_specificity`, `developmental_stage` | MALE/FEMALE/UNSPECIFIED, DEVELOPMENTAL/ADULT_OR_UNSPECIFIED |
+| `is_a_ids`, `parent_ids`(PART_OF), `child_ids`, `relationship_ids` | 계층·관계 |
+| `asset_ids`, `asset_nodes[{asset_id, node, how}]` | 모델 연결(how: BP3D_PART_CONCEPT, Z_ANATOMY_NODE_NAME, LEGACY_REGISTRY, CONCEPT_MODEL, CONTAINED_IN_ASSET) |
+| `functional_unit_ids`, `related_mechanisms`, `source_ids` | 기능 단위, 기전, 출처 |
+| `terminology_status` | LECTURE_SEEN, PROJECT_CONTENT, AI_DRAFT, TRANSLATION_NEEDED |
+| `model_status`, `model_sources` | MISSING, UNKNOWN, SOURCE_AVAILABLE, SOURCE_DOWNLOADED, CONVERSION_PENDING, CONVERTED, INTEGRATED, CONCEPTUAL / 근거(bp3d element 수, z_anatomy 후보, hra_reference_organ, parts_with_models, subtypes_with_models, integrated_via) |
+| `verification_status`, `notes` | 의학적 검증과 따로 |
+
+### 10.2 관계 (`relationships/edges.json`)
+`[출발 ID, 유형, 도착 ID, 출처]`. 유형: IS_A, PART_OF, HAS_PART, CONNECTED_TO, CONTINUOUS_WITH, ADJACENT_TO, LOCATED_IN, SUPPLIED_BY, DRAINED_BY, INNERVATED_BY, ARTICULATES_WITH, ATTACHES_TO, CONTAINS, COMPOSED_OF.
+- IS_A와 PART_OF를 섞지 않는다. 위치 관계는 이동 경로가 아니다. 해부학 연결과 생리 인과(8장)는 다르다.
+
+### 10.3 기타
+- `mappings/id_map.json`: 외부 키 → anatomical_id(고정), `deprecated`
+- `mappings/legacy.json`: 기존 ID 이전 표
+- `mappings/fma_uberon.json`, `hra.json`, `z_anatomy.json`: 공급원별 연결
+- `terminology/ko.json`: 한글 용어와 근거
+- `mechanisms/requirements.json`: 기전별 필요 구조(용어 자동 연결)·상태 변수·쪽 번호
+- `coverage/coverage.json`, `validation.json`, `requirements-report.json`: 현황·검사·Resolver 결과
+- `search-index/meta.json` + `index-<계통>.json`: 필드 `id, ko, ko_alt, en, en_alt, fma, uberon, cl, systems, regions, level, lat, sex, model, parent, parent_en, assets`

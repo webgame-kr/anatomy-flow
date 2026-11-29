@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NURSE FLOW · Anatomy Coverage</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/explorer.css">
+  <style>
+    body { margin: 0; background: #f3f5f8; color: #1d2330; font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow: auto; height: auto; }
+    .cv-wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .cv-wrap h1 { font-size: 20px; margin: 0 0 4px; }
+    .cv-wrap h2 { font-size: 15px; margin: 22px 0 8px; }
+    .note { color: #5b6472; font-size: 12.5px; margin: 4px 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .card { background: #fff; border: 1px solid #d5dae2; border-radius: 8px; padding: 10px; }
+    .card b { display: block; font-size: 20px; }
+    .card span { color: #5b6472; font-size: 12px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; font-size: 12.5px; }
+    th, td { border: 1px solid #e1e5ea; padding: 5px 7px; text-align: left; vertical-align: top; }
+    th { background: #f6f7f9; }
+    .tblwrap { overflow-x: auto; }
+    .bar { height: 8px; background: #e6e9ee; border-radius: 4px; overflow: hidden; min-width: 80px; }
+    .bar i { display: block; height: 100%; background: #3e8e5a; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+    .panel { background: #fff; border: 1px solid #d5dae2; border-radius: 8px; padding: 10px; }
+    select, input { font: inherit; }
+    .muted { color: #5b6472; }
+    .ok { color: #1f6f3a; } .warn { color: #7a5600; } .bad { color: #b42318; }
+    .registry-panel { border: 0; padding: 0; }
+    .rp-results { max-height: 50vh; }
+  </style>
+</head>
+<body>
+  <div class="cv-wrap">
+    <h1>전신 해부학 구축 현황 (STEP 05-A)</h1>
+    <p class="note">개발자 화면입니다. 구조(개념) 수와 3D 모델 파일 수는 다릅니다. 확보율마다 분모를 적었으며, 100%는 그 목록 안의 비율일 뿐 인체 전체 완성을 뜻하지 않습니다. 전문가 의학 검토는 아직 없습니다.</p>
+    <p class="note"><a href="explorer.html?scene=whole-body">Explorer 전신 시범 장면</a> · <a href="docs/development/ANATOMY_COVERAGE_REPORT.md">보고서(md)</a> · <a href="docs/development/ANATOMY_MASTER_CATALOG.csv">마스터 카탈로그(csv)</a></p>
+    <div id="cards" class="cards"></div>
+    <h2>확보율 (분모 명시)</h2>
+    <div class="tblwrap"><table id="rates"></table></div>
+    <h2>계통별</h2>
+    <div class="tblwrap"><table id="systems"></table></div>
+    <div class="two">
+      <div><h2>모델 상태</h2><div class="tblwrap"><table id="models"></table></div></div>
+      <div><h2>규모 · 관계 · 좌우</h2><div class="tblwrap"><table id="levels"></table></div></div>
+    </div>
+    <h2>데이터 검사 (Validator)</h2>
+    <div id="validation" class="panel"></div>
+    <h2>기전별 요구사항 (Requirement Resolver)</h2>
+    <p class="note">강의자료 분석에서 구조 용어·상태 변수·쪽 번호만 옮겨 Registry에 자동 연결했습니다(검토 필요). 콘텐츠를 자동으로 만들지 않습니다.</p>
+    <div class="two">
+      <div class="panel"><div class="tblwrap"><table id="mechs"></table></div></div>
+      <div class="panel" id="mech-detail"><p class="muted">왼쪽에서 기전을 고르세요.</p></div>
+    </div>
+    <h2>STEP 05-B 변환 후보 (상위 40)</h2>
+    <div class="tblwrap"><table id="cands"></table></div>
+    <h2>DB 검색</h2>
+    <div class="panel"><section id="search-panel" class="registry-panel"></section></div>
+    <p class="note" id="perf"></p>
+  </div>
+  <script type="module" src="js/anatomy/coverage-dashboard.js"></script>
+</body>
+</html>

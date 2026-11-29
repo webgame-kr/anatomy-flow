@@ -1,0 +1,141 @@
+{
+  "asset_id": "bp3d-rep-brain",
+  "display_name": "Brain (뇌)",
+  "file": "assets/anatomy/representative/brain.glb",
+  "original_name": "brain",
+  "concept_id": [
+    "FMA50801"
+  ],
+  "representation_id": [
+    "BP6687"
+  ],
+  "element_file_ids": {
+    "brain": [
+      "FJ1730",
+      "FJ1731",
+      "FJ1732",
+      "FJ1733",
+      "FJ1738",
+      "FJ1739",
+      "FJ1740",
+      "FJ1743",
+      "FJ1744",
+      "FJ1745",
+      "FJ1746",
+      "FJ1747",
+      "FJ1748",
+      "FJ1749",
+      "FJ1750",
+      "FJ1751",
+      "FJ1758",
+      "FJ1759",
+      "FJ1760",
+      "FJ1762",
+      "FJ1767",
+      "FJ1769",
+      "FJ1770",
+      "FJ1775",
+      "FJ1779",
+      "FJ1780",
+      "FJ1781",
+      "FJ1783",
+      "FJ1784",
+      "FJ1785",
+      "FJ1786",
+      "FJ1787",
+      "FJ1788",
+      "FJ1789",
+      "FJ1790",
+      "FJ1791",
+      "FJ1792",
+      "FJ1795",
+      "FJ1797",
+      "FJ1798",
+      "FJ1800",
+      "FJ1801",
+      "FJ1806",
+      "FJ1807",
+      "FJ1808",
+      "FJ1810",
+      "FJ1814",
+      "FJ1817",
+      "FJ1822",
+      "FJ1826",
+      "FJ1828",
+      "FJ1830",
+      "FJ1831",
+      "FJ1833",
+      "FJ1834",
+      "FJ1835",
+      "FJ1836",
+      "FJ1841",
+      "FJ1842"
+    ]
+  },
+  "source_archive": "partof_BP3D_4.0_obj_99.zip",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+  "license": "CC-BY-4.0",
+  "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "coordinate_system": "glTF Y-up: +X = patient left, +Y = superior, +Z = anterior (BodyParts3D origin, no recentering)",
+  "unit": "m",
+  "transformation": "glTF (x, y, z) = (X_obj, Z_obj, -Y_obj) * 0.001; same for every file",
+  "mesh_count": 1,
+  "triangle_count": 322262,
+  "bounding_box": {
+    "min": [
+      -0.06994,
+      1.4645,
+      -0.01033
+    ],
+    "max": [
+      0.06889,
+      1.63046,
+      0.16968
+    ],
+    "size": [
+      0.13883,
+      0.16596,
+      0.18001
+    ]
+  },
+  "file_size": 8158712,
+  "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+  "modifications": "Selected ELEMENT OBJs joined per part; uniform scale mm->m; axis conversion Z-up->Y-up at glTF export; project materials assigned; no decimation, no recentering, no shape edits",
+  "note": "",
+  "parts": [
+    {
+      "id": "brain",
+      "name": "Brain",
+      "concept_id": "FMA50801",
+      "concept_name": "brain",
+      "material": "neural",
+      "element_count": 59,
+      "triangles": 322262,
+      "mesh_check": {
+        "non_manifold_edges": 39734,
+        "boundary_edges": 39734,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 24,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.06994,
+          1.4645,
+          -0.01033
+        ],
+        "max": [
+          0.06889,
+          1.63046,
+          0.16968
+        ],
+        "size": [
+          0.13883,
+          0.16596,
+          0.18001
+        ]
+      }
+    }
+  ]
+}

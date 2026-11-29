@@ -1,0 +1,3110 @@
+{
+ "generated": "2026-11-29",
+ "note": "등록·모델·관계·상태 변수 조회 결과. 자동으로 콘텐츠를 만들지 않는다. 의학적 검토 전.",
+ "path_count": 44,
+ "animation_count": 77,
+ "mechanisms": [
+  {
+   "mechanism_id": "cv.circulation",
+   "name_ko": "혈액순환 (폐순환·체순환)",
+   "system": "심혈관계",
+   "types": [
+    "circulation",
+    "transport"
+   ],
+   "lesson_content": "cv.blood_circulation",
+   "structures": [
+    {
+     "anatomical_id": "ana.pulmonary_artery",
+     "registered": true,
+     "name_ko": "폐동맥",
+     "name_en": "pulmonary artery",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-preview",
+      "bp3d-cv-pulmonary-vessels"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.pulmonary_vein",
+     "registered": true,
+     "name_ko": "폐정맥",
+     "name_en": "pulmonary vein",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-preview",
+      "bp3d-cv-pulmonary-vessels"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.vein",
+     "registered": true,
+     "name_ko": "정맥",
+     "name_en": "vein",
+     "level": "ORGAN_PART",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.pulmonary_vein",
+      "ana.brachiocephalic_vein"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.aorta",
+     "registered": true,
+     "name_ko": "대동맥",
+     "name_en": "aorta",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-aorta",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.left_atrium",
+     "registered": true,
+     "name_ko": "좌심방",
+     "name_en": "left cardiac atrium",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.left_ventricle",
+     "registered": true,
+     "name_ko": "좌심실",
+     "name_en": "heart left ventricle",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.right_atrium",
+     "registered": true,
+     "name_ko": "우심방",
+     "name_en": "right cardiac atrium",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.right_ventricle",
+     "registered": true,
+     "name_ko": "우심실",
+     "name_en": "heart right ventricle",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "폐",
+    "전신 조직"
+   ],
+   "models_available": [
+    "bp3d-cv-aorta",
+    "bp3d-cv-heart",
+    "bp3d-cv-preview",
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "models_needed": [],
+   "relations_among_structures": 4,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "oxygenation",
+     "current_circulation",
+     "current_structure",
+     "completed_cycles"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "oxygenation",
+     "current_circulation",
+     "current_structure",
+     "completed_cycles"
+    ]
+   },
+   "paths_available": true,
+   "animations_note": "콘텐츠가 있는 기전은 기존 경로·애니메이션을 쓴다",
+   "unreviewed": [
+    "구조 용어 자동 연결 8건(검토 필요)"
+   ],
+   "references_pages": [
+    "건강사정6 p2–5, p23–26",
+    "성인간호학 상권 교재 p485, p610–611",
+    "산소화요구 p6"
+   ]
+  },
+  {
+   "mechanism_id": "cv.cardiac_cycle",
+   "name_ko": "심장주기",
+   "system": "심혈관계",
+   "types": [
+    "morph",
+    "causal"
+   ],
+   "lesson_content": "cv.cardiac_cycle",
+   "structures": [
+    {
+     "anatomical_id": "ana.cardiac_atrium",
+     "registered": true,
+     "name_ko": "심방",
+     "name_en": "cardiac atrium",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "cv.right_atrium",
+      "cv.left_atrium"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.cardiac_valve",
+     "registered": true,
+     "name_ko": "심장판막",
+     "name_en": "cardiac valve",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 1,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.cardiac_ventricle",
+     "registered": true,
+     "name_ko": "심실",
+     "name_en": "cardiac ventricle",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 1,
+     "subtypes_with_models": [
+      "cv.right_ventricle",
+      "cv.left_ventricle"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [],
+   "models_needed": [
+    "ana.cardiac_valve"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "phase",
+     "lv_volume_ml",
+     "av_valve_open",
+     "semilunar_open",
+     "heart_sound"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "phase",
+     "lv_volume_ml",
+     "av_valve_open",
+     "semilunar_open",
+     "heart_sound"
+    ]
+   },
+   "paths_available": true,
+   "animations_note": "콘텐츠가 있는 기전은 기존 경로·애니메이션을 쓴다",
+   "unreviewed": [
+    "구조 용어 자동 연결 4건(검토 필요)"
+   ],
+   "references_pages": [
+    "건강사정6 p5(그림: 심장주기 5단계), p17–19",
+    "교재 p614, 그림 15-7",
+    "산소화요구 p7"
+   ]
+  },
+  {
+   "mechanism_id": "cv.conduction",
+   "name_ko": "심장 전도계",
+   "system": "심혈관계",
+   "types": [
+    "transport",
+    "causal"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.atrioventricular_node",
+     "registered": true,
+     "name_ko": "방실결절",
+     "name_en": "atrioventricular node",
+     "level": "TISSUE",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.sinoatrial_node",
+     "registered": true,
+     "name_ko": "동방결절",
+     "name_en": "sinoatrial node",
+     "level": "TISSUE",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "히스속",
+    "푸르키네섬유",
+    "심근"
+   ],
+   "models_available": [],
+   "models_needed": [
+    "ana.atrioventricular_node",
+    "ana.sinoatrial_node"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "heart_rate",
+     "av_conduction",
+     "refractory"
+    ],
+    "in_physiology_model": [
+     "heart_rate"
+    ],
+    "missing": [
+     "av_conduction",
+     "refractory"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "교재 p611",
+    "9주차 약물1 p28–29, p31, p59",
+    "활력징후 p5–6"
+   ]
+  },
+  {
+   "mechanism_id": "cv.cardiac_output",
+   "name_ko": "심박출량 결정 (전부하·수축력·후부하)",
+   "system": "심혈관계",
+   "types": [
+    "causal"
+   ],
+   "lesson_content": "cv.hemodynamics",
+   "structures": [
+    {
+     "anatomical_id": "cv.aorta",
+     "registered": true,
+     "name_ko": "대동맥",
+     "name_en": "aorta",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-aorta",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.left_ventricle",
+     "registered": true,
+     "name_ko": "좌심실",
+     "name_en": "heart left ventricle",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "말초혈관"
+   ],
+   "models_available": [
+    "bp3d-cv-aorta",
+    "bp3d-cv-heart",
+    "bp3d-cv-preview"
+   ],
+   "models_needed": [],
+   "relations_among_structures": 2,
+   "relations_needed_note": "",
+   "state_variables": {
+    "required": [
+     "preload",
+     "contractility",
+     "afterload",
+     "stroke_volume",
+     "heart_rate",
+     "cardiac_output",
+     "mean_arterial_pressure"
+    ],
+    "in_physiology_model": [
+     "preload",
+     "contractility",
+     "afterload",
+     "stroke_volume",
+     "heart_rate",
+     "cardiac_output",
+     "mean_arterial_pressure"
+    ],
+    "missing": []
+   },
+   "paths_available": true,
+   "animations_note": "콘텐츠가 있는 기전은 기존 경로·애니메이션을 쓴다",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)"
+   ],
+   "references_pages": [
+    "교재 p614–615",
+    "10주차 약물2 p8(그림), p9, p14, p22",
+    "14주 p4",
+    "활동과운동 p5"
+   ]
+  },
+  {
+   "mechanism_id": "cv.baroreceptor",
+   "name_ko": "압력수용체 반사",
+   "system": "심혈관계·신경계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": "cv.baroreflex",
+   "structures": [
+    {
+     "anatomical_id": "ana.arch_of_aorta",
+     "registered": true,
+     "name_ko": "대동맥활",
+     "name_en": "arch of aorta",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-aorta",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.arteriole",
+     "registered": true,
+     "name_ko": "세동맥",
+     "name_en": "arteriole",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.carotid_sinus",
+     "registered": true,
+     "name_ko": "목동맥팽대",
+     "name_en": "carotid sinus",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.aorta",
+     "registered": true,
+     "name_ko": "대동맥",
+     "name_en": "aorta",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-aorta",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.heart",
+     "registered": true,
+     "name_ko": "심장",
+     "name_en": "heart",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart",
+      "bp3d-cv-heart-v2",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "reg.medulla_oblongata",
+     "registered": true,
+     "name_ko": "숨뇌",
+     "name_en": "medulla oblongata",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-reg-brainstem-spinal"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "bp3d-cv-aorta",
+    "bp3d-cv-heart",
+    "bp3d-cv-heart-v2",
+    "bp3d-cv-preview",
+    "bp3d-reg-brainstem-spinal"
+   ],
+   "models_needed": [
+    "ana.arteriole",
+    "ana.carotid_sinus"
+   ],
+   "relations_among_structures": 1,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "mean_arterial_pressure",
+     "baroreceptor_firing",
+     "sympathetic_tone",
+     "vagal_tone",
+     "heart_rate",
+     "vessel_tone"
+    ],
+    "in_physiology_model": [
+     "mean_arterial_pressure",
+     "heart_rate"
+    ],
+    "missing": [
+     "baroreceptor_firing",
+     "sympathetic_tone",
+     "vagal_tone",
+     "vessel_tone"
+    ]
+   },
+   "paths_available": true,
+   "animations_note": "콘텐츠가 있는 기전은 기존 경로·애니메이션을 쓴다",
+   "unreviewed": [
+    "구조 용어 자동 연결 5건(검토 필요)"
+   ],
+   "references_pages": [
+    "14주 p7–9(흐름도), p15",
+    "교재 p615",
+    "9주차 약물1 p40"
+   ]
+  },
+  {
+   "mechanism_id": "cv.raas",
+   "name_ko": "레닌-안지오텐신-알도스테론계(RAAS)",
+   "system": "심혈관계·비뇨계·내분비계",
+   "types": [
+    "composite",
+    "feedback",
+    "branching"
+   ],
+   "lesson_content": "cv.raas",
+   "structures": [
+    {
+     "anatomical_id": "ana.adrenal_cortex",
+     "registered": true,
+     "name_ko": "부신겉질",
+     "name_en": "adrenal cortex",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.hypothalamus",
+     "registered": true,
+     "name_ko": "시상하부",
+     "name_en": "hypothalamus",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-brain"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.kidney",
+     "registered": true,
+     "name_ko": "콩팥",
+     "name_en": "kidney",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.adult_mammalian_kidney",
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.neurohypophysis",
+     "registered": true,
+     "name_ko": "뇌하수체 뒤엽",
+     "name_en": "neurohypophysis",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.pituitary_gland",
+     "registered": true,
+     "name_ko": "뇌하수체",
+     "name_en": "pituitary gland",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "간",
+    "폐",
+    "혈관"
+   ],
+   "models_available": [
+    "bp3d-rep-brain"
+   ],
+   "models_needed": [
+    "ana.adrenal_cortex",
+    "ana.neurohypophysis",
+    "ana.pituitary_gland"
+   ],
+   "relations_among_structures": 2,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "mean_arterial_pressure",
+     "blood_volume",
+     "renin_activity",
+     "angiotensin_ii",
+     "aldosterone",
+     "adh",
+     "sodium"
+    ],
+    "in_physiology_model": [
+     "mean_arterial_pressure",
+     "blood_volume",
+     "renin_activity",
+     "angiotensin_ii",
+     "aldosterone",
+     "adh"
+    ],
+    "missing": [
+     "sodium"
+    ]
+   },
+   "paths_available": true,
+   "animations_note": "콘텐츠가 있는 기전은 기존 경로·애니메이션을 쓴다",
+   "unreviewed": [
+    "구조 용어 자동 연결 4건(검토 필요)"
+   ],
+   "references_pages": [
+    "14주 p11–14, 그림 24.12",
+    "9주차 약물1 p7, p9, p19, p24",
+    "10주차 약물2 p15, p17",
+    "내분비 p5"
+   ]
+  },
+  {
+   "mechanism_id": "cv.ans_heart",
+   "name_ko": "자율신경의 심장·혈관 조절",
+   "system": "신경계·심혈관계",
+   "types": [
+    "branching",
+    "causal"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.adrenal_medulla",
+     "registered": true,
+     "name_ko": "부신속질",
+     "name_en": "adrenal medulla",
+     "level": "UNKNOWN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.sympathetic_trunk",
+     "registered": true,
+     "name_ko": "교감신경줄기",
+     "name_en": "sympathetic trunk",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.vagus_nerve",
+     "registered": true,
+     "name_ko": "미주신경",
+     "name_en": "vagus nerve",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.heart",
+     "registered": true,
+     "name_ko": "심장",
+     "name_en": "heart",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart",
+      "bp3d-cv-heart-v2",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "혈관"
+   ],
+   "models_available": [
+    "bp3d-cv-heart",
+    "bp3d-cv-heart-v2",
+    "bp3d-cv-preview"
+   ],
+   "models_needed": [
+    "ana.adrenal_medulla",
+    "ana.sympathetic_trunk",
+    "ana.vagus_nerve"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "sympathetic_tone",
+     "vagal_tone",
+     "heart_rate",
+     "contractility",
+     "systemic_vascular_resistance"
+    ],
+    "in_physiology_model": [
+     "heart_rate",
+     "contractility",
+     "systemic_vascular_resistance"
+    ],
+    "missing": [
+     "sympathetic_tone",
+     "vagal_tone"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 4건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "자율신경 기관별·수용체별 p1–3",
+    "9주차 약물1 그림 18.7",
+    "7주차 자율신경계약물 p7, p12–13",
+    "3주 신경계 p30–36",
+    "교재 p615"
+   ]
+  },
+  {
+   "mechanism_id": "cv.chemoreceptor",
+   "name_ko": "화학수용체 반사",
+   "system": "심혈관계·호흡계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.artery",
+     "registered": true,
+     "name_ko": "동맥",
+     "name_en": "artery",
+     "level": "ORGAN_PART",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "cv.right_pulmonary_artery",
+      "cv.left_pulmonary_artery",
+      "ana.pulmonary_artery",
+      "cv.pulmonary_trunk",
+      "ana.left_anterior_segmental_artery",
+      "ana.right_marginal_artery",
+      "ana.left_artery_of_caudate_lobe",
+      "ana.right_artery_of_caudate_lobe"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.aorta",
+     "registered": true,
+     "name_ko": "대동맥",
+     "name_en": "aorta",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-aorta",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "reg.medulla_oblongata",
+     "registered": true,
+     "name_ko": "숨뇌",
+     "name_en": "medulla oblongata",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-reg-brainstem-spinal"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "bp3d-cv-aorta",
+    "bp3d-cv-preview",
+    "bp3d-reg-brainstem-spinal"
+   ],
+   "models_needed": [],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "pco2",
+     "ph",
+     "po2",
+     "respiratory_rate",
+     "sympathetic_tone"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "pco2",
+     "ph",
+     "po2",
+     "respiratory_rate",
+     "sympathetic_tone"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "14주 p10",
+    "산소화요구 p6",
+    "건강사정5 p7"
+   ]
+  },
+  {
+   "mechanism_id": "cv.autoregulation",
+   "name_ko": "국소 혈류 자가조절",
+   "system": "심혈관계",
+   "types": [
+    "causal",
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.arteriole",
+     "registered": true,
+     "name_ko": "세동맥",
+     "name_en": "arteriole",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.capillary",
+     "registered": true,
+     "name_ko": "모세혈관",
+     "name_en": "capillary",
+     "level": "ORGAN_PART",
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "nf-micro-tissue-capillary"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "nf-micro-tissue-capillary"
+   ],
+   "models_needed": [
+    "ana.arteriole"
+   ],
+   "relations_among_structures": 2,
+   "relations_needed_note": "",
+   "state_variables": {
+    "required": [
+     "local_o2",
+     "local_co2",
+     "perfusion"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "local_o2",
+     "local_co2",
+     "perfusion"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "14주 p16–18"
+   ]
+  },
+  {
+   "mechanism_id": "cv.hemorrhage",
+   "name_ko": "출혈 시 보상",
+   "system": "심혈관계·내분비계·비뇨계",
+   "types": [
+    "composite"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.adrenal_gland",
+     "registered": true,
+     "name_ko": "부신",
+     "name_en": "adrenal gland",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-reg-kidneys-adrenals"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.bone_marrow",
+     "registered": true,
+     "name_ko": "골수",
+     "name_en": "bone marrow",
+     "level": "TISSUE",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.kidney",
+     "registered": true,
+     "name_ko": "콩팥",
+     "name_en": "kidney",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.adult_mammalian_kidney",
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.heart",
+     "registered": true,
+     "name_ko": "심장",
+     "name_en": "heart",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart",
+      "bp3d-cv-heart-v2",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "혈관"
+   ],
+   "models_available": [
+    "bp3d-cv-heart",
+    "bp3d-cv-heart-v2",
+    "bp3d-cv-preview",
+    "bp3d-reg-kidneys-adrenals"
+   ],
+   "models_needed": [
+    "ana.bone_marrow"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "blood_volume",
+     "mean_arterial_pressure",
+     "heart_rate",
+     "sympathetic_tone",
+     "rbc_production"
+    ],
+    "in_physiology_model": [
+     "blood_volume",
+     "mean_arterial_pressure",
+     "heart_rate"
+    ],
+    "missing": [
+     "sympathetic_tone",
+     "rbc_production"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 4건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "14주 p15(흐름도), p20",
+    "성인간호학 상권 Ch4 쇼크(교재 p85~, 스캔 미분석)"
+   ]
+  },
+  {
+   "mechanism_id": "cv.hf_cycle",
+   "name_ko": "심부전 보상의 악순환",
+   "system": "심혈관계",
+   "types": [
+    "circulation",
+    "causal"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.kidney",
+     "registered": true,
+     "name_ko": "콩팥",
+     "name_en": "kidney",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.adult_mammalian_kidney",
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.heart",
+     "registered": true,
+     "name_ko": "심장",
+     "name_en": "heart",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart",
+      "bp3d-cv-heart-v2",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "혈관"
+   ],
+   "models_available": [
+    "bp3d-cv-heart",
+    "bp3d-cv-heart-v2",
+    "bp3d-cv-preview"
+   ],
+   "models_needed": [],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "cardiac_output",
+     "sympathetic_tone",
+     "raas_activity",
+     "blood_volume",
+     "heart_size"
+    ],
+    "in_physiology_model": [
+     "cardiac_output",
+     "blood_volume"
+    ],
+    "missing": [
+     "sympathetic_tone",
+     "raas_activity",
+     "heart_size"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "10주차 약물2 p7, p18",
+    "성인간호학 상권 Ch15 울혈심부전(교재 p643~, 미분석)"
+   ]
+  },
+  {
+   "mechanism_id": "cv.vasodilator",
+   "name_ko": "혈관확장제의 전부하·후부하 효과",
+   "system": "심혈관계(약리)",
+   "types": [
+    "causal",
+    "branching"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.arteriole",
+     "registered": true,
+     "name_ko": "세동맥",
+     "name_en": "arteriole",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.vein",
+     "registered": true,
+     "name_ko": "정맥",
+     "name_en": "vein",
+     "level": "ORGAN_PART",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.pulmonary_vein",
+      "ana.brachiocephalic_vein"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "cv.heart",
+     "registered": true,
+     "name_ko": "심장",
+     "name_en": "heart",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-cv-heart",
+      "bp3d-cv-heart-v2",
+      "bp3d-cv-preview"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "bp3d-cv-heart",
+    "bp3d-cv-heart-v2",
+    "bp3d-cv-preview"
+   ],
+   "models_needed": [
+    "ana.arteriole"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "preload",
+     "afterload",
+     "heart_rate",
+     "blood_volume"
+    ],
+    "in_physiology_model": [
+     "preload",
+     "afterload",
+     "heart_rate",
+     "blood_volume"
+    ],
+    "missing": []
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "9주차 약물1 p36–37, p39",
+    "10주차 약물2 p14–22"
+   ]
+  },
+  {
+   "mechanism_id": "resp.gas_exchange",
+   "name_ko": "폐포 기체 교환과 운반",
+   "system": "호흡계·심혈관계",
+   "types": [
+    "transport"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.alveolus_of_lung",
+     "registered": true,
+     "name_ko": "허파꽈리",
+     "name_en": "alveolus of lung",
+     "level": "FUNCTIONAL_UNIT",
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "nf-micro-alveolus"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.capillary",
+     "registered": true,
+     "name_ko": "모세혈관",
+     "name_en": "capillary",
+     "level": "ORGAN_PART",
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "nf-micro-tissue-capillary"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.erythrocyte",
+     "registered": true,
+     "name_ko": "적혈구",
+     "name_en": "erythrocyte",
+     "level": "CELL",
+     "model_status": "UNKNOWN",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "nf-micro-alveolus",
+    "nf-micro-tissue-capillary"
+   ],
+   "models_needed": [
+    "ana.erythrocyte"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "po2_alveolar",
+     "pco2",
+     "spo2",
+     "oxygenation"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "po2_alveolar",
+     "pco2",
+     "spo2",
+     "oxygenation"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "교재 p485",
+    "산소화요구 p6",
+    "건강사정5 p5"
+   ]
+  },
+  {
+   "mechanism_id": "resp.ventilation",
+   "name_ko": "폐환기 (흡기·호기)",
+   "system": "호흡계",
+   "types": [
+    "morph",
+    "causal"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.pleura",
+     "registered": true,
+     "name_ko": "가슴막",
+     "name_en": "pleura",
+     "level": "UNKNOWN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "reg.diaphragm",
+     "registered": true,
+     "name_ko": "가로막",
+     "name_en": "diaphragm",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-reg-diaphragm"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "갈비사이근",
+    "폐"
+   ],
+   "models_available": [
+    "bp3d-reg-diaphragm"
+   ],
+   "models_needed": [
+    "ana.pleura"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "phase",
+     "intrapleural_pressure",
+     "lung_volume"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "phase",
+     "intrapleural_pressure",
+     "lung_volume"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "교재 p485, 그림 14-5",
+    "산소화요구 p5"
+   ]
+  },
+  {
+   "mechanism_id": "resp.control",
+   "name_ko": "호흡 조절",
+   "system": "호흡계·신경계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.pons",
+     "registered": true,
+     "name_ko": "다리뇌",
+     "name_en": "pons",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-brain"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "reg.medulla_oblongata",
+     "registered": true,
+     "name_ko": "숨뇌",
+     "name_en": "medulla oblongata",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-reg-brainstem-spinal"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "중추·말초 화학수용체"
+   ],
+   "models_available": [
+    "bp3d-reg-brainstem-spinal",
+    "bp3d-rep-brain"
+   ],
+   "models_needed": [],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "pco2",
+     "respiratory_rate"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "pco2",
+     "respiratory_rate"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "건강사정5 p7",
+    "산소화요구 p6"
+   ]
+  },
+  {
+   "mechanism_id": "renal.urine",
+   "name_ko": "소변 생성 (여과·재흡수·분비)",
+   "system": "비뇨계",
+   "types": [
+    "transport"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.collecting_duct_of_renal_tubule",
+     "registered": true,
+     "name_ko": "집합관",
+     "name_en": "collecting duct of renal tubule",
+     "level": "UNKNOWN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.distal_convoluted_tubule",
+     "registered": true,
+     "name_ko": "먼쪽곱슬세관",
+     "name_en": "distal convoluted tubule",
+     "level": "TISSUE",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.glomerular_capsule",
+     "registered": true,
+     "name_ko": "토리주머니",
+     "name_en": "glomerular capsule",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.loop_of_henle",
+     "registered": true,
+     "name_ko": "콩팥세관고리",
+     "name_en": "loop of Henle",
+     "level": "TISSUE",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.proximal_convoluted_tubule",
+     "registered": true,
+     "name_ko": "토리쪽곱슬세관",
+     "name_en": "proximal convoluted tubule",
+     "level": "TISSUE",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "사구체"
+   ],
+   "models_available": [],
+   "models_needed": [
+    "ana.collecting_duct_of_renal_tubule",
+    "ana.distal_convoluted_tubule",
+    "ana.glomerular_capsule",
+    "ana.loop_of_henle",
+    "ana.proximal_convoluted_tubule"
+   ],
+   "relations_among_structures": 3,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "gfr",
+     "filtrate_volume",
+     "sodium",
+     "urine_volume"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "gfr",
+     "filtrate_volume",
+     "sodium",
+     "urine_volume"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 5건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "신장생리 p24–27, p33",
+    "비뇨계통 p46"
+   ]
+  },
+  {
+   "mechanism_id": "renal.micturition",
+   "name_ko": "배뇨 반사",
+   "system": "비뇨계·신경계",
+   "types": [
+    "branching",
+    "causal"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.telencephalon",
+     "registered": true,
+     "name_ko": "대뇌",
+     "name_en": "telencephalon",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-brain"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.urethra",
+     "registered": true,
+     "name_ko": "요도",
+     "name_en": "urethra",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.urinary_bladder",
+     "registered": true,
+     "name_ko": "방광",
+     "name_en": "urinary bladder",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "배뇨근"
+   ],
+   "models_available": [
+    "bp3d-rep-brain"
+   ],
+   "models_needed": [
+    "ana.urethra",
+    "ana.urinary_bladder"
+   ],
+   "relations_among_structures": 1,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "bladder_volume",
+     "urge"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "bladder_volume",
+     "urge"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "배뇨요구 p4–5",
+    "자율신경 수용체별 p1–3"
+   ]
+  },
+  {
+   "mechanism_id": "gi.defecation",
+   "name_ko": "배변 반사",
+   "system": "소화계·신경계",
+   "types": [
+    "branching",
+    "causal"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.anus",
+     "registered": true,
+     "name_ko": "항문",
+     "name_en": "anus",
+     "level": "UNKNOWN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.colon",
+     "registered": true,
+     "name_ko": "잘록창자",
+     "name_en": "colon",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 2,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.rectum",
+     "registered": true,
+     "name_ko": "곧창자",
+     "name_en": "rectum",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-digestive"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "bp3d-rep-digestive"
+   ],
+   "models_needed": [
+    "ana.anus",
+    "ana.colon"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "rectal_pressure",
+     "urge"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "rectal_pressure",
+     "urge"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "배변요구 p8, p11"
+   ]
+  },
+  {
+   "mechanism_id": "gi.swallow",
+   "name_ko": "저작·연하·소화관 이동",
+   "system": "소화계",
+   "types": [
+    "transport"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.esophagus",
+     "registered": true,
+     "name_ko": "식도",
+     "name_en": "esophagus",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-digestive"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.large_intestine",
+     "registered": true,
+     "name_ko": "큰창자",
+     "name_en": "large intestine",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 1,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.mouth",
+     "registered": true,
+     "name_ko": "입안",
+     "name_en": "mouth",
+     "level": "ORGAN_PART",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.pharynx",
+     "registered": true,
+     "name_ko": "인두",
+     "name_en": "pharynx",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.small_intestine",
+     "registered": true,
+     "name_ko": "작은창자",
+     "name_en": "small intestine",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 1,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [
+      "ana.crypt_of_lieberkuhn_of_small_intestine"
+     ],
+     "functional_units_with_model": [],
+     "level_requested_missing": []
+    }
+   ],
+   "unresolved_terms": [
+    "위"
+   ],
+   "models_available": [
+    "bp3d-rep-digestive"
+   ],
+   "models_needed": [
+    "ana.large_intestine",
+    "ana.mouth",
+    "ana.pharynx",
+    "ana.small_intestine"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "bolus_position"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "bolus_position"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 5건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "소화생리 p15, p47",
+    "위장관 강의 p8, p18"
+   ]
+  },
+  {
+   "mechanism_id": "endo.thyroid",
+   "name_ko": "갑상샘 호르몬 축",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.adenohypophysis",
+     "registered": true,
+     "name_ko": "뇌하수체 앞엽",
+     "name_en": "adenohypophysis",
+     "level": "ORGAN_PART",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.hypothalamus",
+     "registered": true,
+     "name_ko": "시상하부",
+     "name_en": "hypothalamus",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-brain"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.pituitary_gland",
+     "registered": true,
+     "name_ko": "뇌하수체",
+     "name_en": "pituitary gland",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.thyroid_gland",
+     "registered": true,
+     "name_ko": "갑상샘",
+     "name_en": "thyroid gland",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "za-reg-nerves-thyroid"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "bp3d-rep-brain",
+    "za-reg-nerves-thyroid"
+   ],
+   "models_needed": [
+    "ana.adenohypophysis",
+    "ana.pituitary_gland"
+   ],
+   "relations_among_structures": 2,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "trh",
+     "tsh",
+     "t3_t4",
+     "metabolic_rate",
+     "body_temp"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "trh",
+     "tsh",
+     "t3_t4",
+     "metabolic_rate",
+     "body_temp"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "내분비 p3",
+    "대사와 체온조절 p45–46"
+   ]
+  },
+  {
+   "mechanism_id": "endo.cortisol",
+   "name_ko": "코르티솔 분비 축",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.adrenal_cortex",
+     "registered": true,
+     "name_ko": "부신겉질",
+     "name_en": "adrenal cortex",
+     "level": "ORGAN_PART",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.hypothalamus",
+     "registered": true,
+     "name_ko": "시상하부",
+     "name_en": "hypothalamus",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-brain"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.pituitary_gland",
+     "registered": true,
+     "name_ko": "뇌하수체",
+     "name_en": "pituitary gland",
+     "level": "ORGAN",
+     "model_status": "SOURCE_DOWNLOADED",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [],
+   "models_available": [
+    "bp3d-rep-brain"
+   ],
+   "models_needed": [
+    "ana.adrenal_cortex",
+    "ana.pituitary_gland"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "crh",
+     "acth",
+     "cortisol",
+     "blood_glucose"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "crh",
+     "acth",
+     "cortisol",
+     "blood_glucose"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "내분비 p5",
+    "14주 p24"
+   ]
+  },
+  {
+   "mechanism_id": "endo.glucose",
+   "name_ko": "혈당 조절 (인슐린·글루카곤)",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.islet_of_langerhans",
+     "registered": true,
+     "name_ko": "이자섬",
+     "name_en": "islet of Langerhans",
+     "level": "FUNCTIONAL_UNIT",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "reg.pancreas",
+     "registered": true,
+     "name_ko": "이자",
+     "name_en": "pancreas",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-reg-pancreas"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "간",
+    "근육"
+   ],
+   "models_available": [
+    "bp3d-reg-pancreas"
+   ],
+   "models_needed": [
+    "ana.islet_of_langerhans"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "blood_glucose",
+     "insulin",
+     "glucagon"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "blood_glucose",
+     "insulin",
+     "glucagon"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 1건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "내분비 p4–5",
+    "5주차 약물 p37–54"
+   ]
+  },
+  {
+   "mechanism_id": "endo.calcium",
+   "name_ko": "칼슘 조절 (PTH·칼시토닌)",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.kidney",
+     "registered": true,
+     "name_ko": "콩팥",
+     "name_en": "kidney",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.adult_mammalian_kidney",
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.parathyroid_gland",
+     "registered": true,
+     "name_ko": "부갑상샘",
+     "name_en": "parathyroid gland",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.thyroid_gland",
+     "registered": true,
+     "name_ko": "갑상샘",
+     "name_en": "thyroid gland",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "za-reg-nerves-thyroid"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "뼈",
+    "장"
+   ],
+   "models_available": [
+    "za-reg-nerves-thyroid"
+   ],
+   "models_needed": [
+    "ana.parathyroid_gland"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "calcium",
+     "pth",
+     "calcitonin"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "calcium",
+     "pth",
+     "calcitonin"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "내분비 p3–4"
+   ]
+  },
+  {
+   "mechanism_id": "thermo.regulation",
+   "name_ko": "체온 조절",
+   "system": "신경계·내분비계·피부",
+   "types": [
+    "feedback",
+    "branching"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.hypothalamus",
+     "registered": true,
+     "name_ko": "시상하부",
+     "name_en": "hypothalamus",
+     "level": "ORGAN_PART",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-rep-brain"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.sweat_gland",
+     "registered": true,
+     "name_ko": "땀샘",
+     "name_en": "sweat gland",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ctx.body_outline",
+     "registered": true,
+     "name_ko": "피부",
+     "name_en": "skin of body",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-body-skin"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "근육"
+   ],
+   "models_available": [
+    "bp3d-body-skin",
+    "bp3d-rep-brain"
+   ],
+   "models_needed": [
+    "ana.sweat_gland"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "body_temp",
+     "skin_blood_flow",
+     "shivering",
+     "sweat"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "body_temp",
+     "skin_blood_flow",
+     "shivering",
+     "sweat"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 3건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "안위요구 p60, p63",
+    "대사와 체온조절 p45"
+   ]
+  },
+  {
+   "mechanism_id": "neuro.action_potential",
+   "name_ko": "활동전위와 시냅스 전달",
+   "system": "신경계",
+   "types": [
+    "transport"
+   ],
+   "lesson_content": null,
+   "structures": [],
+   "unresolved_terms": [
+    "뉴런",
+    "축삭",
+    "시냅스"
+   ],
+   "models_available": [],
+   "models_needed": [],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "membrane_potential"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "membrane_potential"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 0건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "2주 신경계 p17–25"
+   ]
+  },
+  {
+   "mechanism_id": "neuro.reflex_arc",
+   "name_ko": "반사활",
+   "system": "신경계",
+   "types": [
+    "transport"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "reg.spinal_cord",
+     "registered": true,
+     "name_ko": "척수",
+     "name_en": "spinal cord",
+     "level": "ORGAN",
+     "model_status": "INTEGRATED",
+     "assets": [
+      "bp3d-reg-brainstem-spinal"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "수용기",
+    "감각신경",
+    "운동신경",
+    "골격근"
+   ],
+   "models_available": [
+    "bp3d-reg-brainstem-spinal"
+   ],
+   "models_needed": [],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "-"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "-"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 1건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "3주 신경계 p18",
+    "건강사정10 p4"
+   ]
+  },
+  {
+   "mechanism_id": "immune.inflammation",
+   "name_ko": "염증 반응",
+   "system": "면역계",
+   "types": [
+    "composite"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.capillary",
+     "registered": true,
+     "name_ko": "모세혈관",
+     "name_en": "capillary",
+     "level": "ORGAN_PART",
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "nf-micro-tissue-capillary"
+     ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.leukocyte",
+     "registered": true,
+     "name_ko": "백혈구",
+     "name_en": "leukocyte",
+     "level": "CELL",
+     "model_status": "UNKNOWN",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "손상 조직"
+   ],
+   "models_available": [
+    "nf-micro-tissue-capillary"
+   ],
+   "models_needed": [
+    "ana.leukocyte"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "inflammation_level",
+     "body_temp",
+     "wbc_count"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "inflammation_level",
+     "body_temp",
+     "wbc_count"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "12주차 숙주의 방어 p20, p32",
+    "14주 p24"
+   ]
+  },
+  {
+   "mechanism_id": "infection.chain",
+   "name_ko": "감염 회로",
+   "system": "감염관리",
+   "types": [
+    "circulation"
+   ],
+   "lesson_content": null,
+   "structures": [],
+   "unresolved_terms": [
+    "감염원",
+    "저장소",
+    "탈출구",
+    "전파",
+    "침입구",
+    "숙주"
+   ],
+   "models_available": [],
+   "models_needed": [],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "link_broken"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "link_broken"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 0건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "안전요구 감염관리 p3, p12"
+   ]
+  },
+  {
+   "mechanism_id": "wound.healing",
+   "name_ko": "상처 치유 과정",
+   "system": "피부",
+   "types": [
+    "morph"
+   ],
+   "lesson_content": null,
+   "structures": [],
+   "unresolved_terms": [
+    "상처 조직"
+   ],
+   "models_available": [],
+   "models_needed": [],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "phase",
+     "wound_size"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "phase",
+     "wound_size"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 0건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "상처간호 p5"
+   ]
+  },
+  {
+   "mechanism_id": "acidbase.compensation",
+   "name_ko": "산-염기 조절",
+   "system": "호흡계·비뇨계",
+   "types": [
+    "feedback"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.blood",
+     "registered": true,
+     "name_ko": "혈액",
+     "name_en": "blood",
+     "level": "UNKNOWN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.kidney",
+     "registered": true,
+     "name_ko": "콩팥",
+     "name_en": "kidney",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.adult_mammalian_kidney",
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "폐"
+   ],
+   "models_available": [],
+   "models_needed": [
+    "ana.blood"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "ph",
+     "pco2",
+     "hco3"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "ph",
+     "pco2",
+     "hco3"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "14주 p26–28"
+   ]
+  },
+  {
+   "mechanism_id": "pharm.adme",
+   "name_ko": "약동학 (흡수·분포·대사·배설)",
+   "system": "약리",
+   "types": [
+    "transport"
+   ],
+   "lesson_content": null,
+   "structures": [
+    {
+     "anatomical_id": "ana.blood",
+     "registered": true,
+     "name_ko": "혈액",
+     "name_en": "blood",
+     "level": "UNKNOWN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
+     "needs_model": true,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    },
+    {
+     "anatomical_id": "ana.kidney",
+     "registered": true,
+     "name_ko": "콩팥",
+     "name_en": "kidney",
+     "level": "ORGAN",
+     "model_status": "MISSING",
+     "assets": [],
+     "parts_with_models": 0,
+     "subtypes_with_models": [
+      "ana.adult_mammalian_kidney",
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "needs_model": false,
+     "functional_units": [],
+     "functional_units_with_model": [],
+     "level_requested_missing": [
+      "FUNCTIONAL_UNIT"
+     ]
+    }
+   ],
+   "unresolved_terms": [
+    "위장관",
+    "간"
+   ],
+   "models_available": [],
+   "models_needed": [
+    "ana.blood"
+   ],
+   "relations_among_structures": 0,
+   "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
+   "state_variables": {
+    "required": [
+     "drug_concentration"
+    ],
+    "in_physiology_model": [],
+    "missing": [
+     "drug_concentration"
+    ]
+   },
+   "paths_available": false,
+   "animations_note": "경로·애니메이션 없음(새로 만들어야 함)",
+   "unreviewed": [
+    "구조 용어 자동 연결 2건(검토 필요)",
+    "콘텐츠 없음: 의학적 기전 검토 필요"
+   ],
+   "references_pages": [
+    "1주차 약력학·약동학 p15–28"
+   ]
+  }
+ ]
+}

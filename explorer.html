@@ -20,12 +20,9 @@
   <header class="ex-top">
     <button id="tg-left" type="button" class="only-mobile" aria-label="구조 패널">구조</button>
     <div class="brand"><b>NURSE FLOW</b><span>Anatomy Explorer</span></div>
-    <select id="system-select" aria-label="인체 계통">
+    <select id="system-select" aria-label="장면">
       <option value="cardiovascular" selected>심혈관계</option>
-      <option disabled>소화기계 (준비 중)</option>
-      <option disabled>호흡기계 (준비 중)</option>
-      <option disabled>비뇨기계 (준비 중)</option>
-      <option disabled>림프계 (준비 중)</option>
+      <option value="whole-body">전신 시범 (계통별 대표 장기)</option>
     </select>
     <div class="ex-actions">
       <button id="btn-whole" type="button">전체 보기</button>
@@ -53,6 +50,7 @@
         <ul id="search-results" class="results"></ul>
       </div>
       <div id="layers" class="layers"></div>
+      <section id="registry-panel" class="registry-panel" aria-label="전신 해부학 DB"></section>
     </aside>
 
     <section id="viewport" class="viewport ex-view" aria-label="3D 화면">

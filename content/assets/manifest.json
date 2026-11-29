@@ -7,6 +7,7 @@
    "id": "skeletal",
    "name_ko": "골격계",
    "assets": [
+    "bp3d-rep-musculoskeletal",
     "bp3d-rib-cage"
    ]
   },
@@ -14,7 +15,8 @@
    "id": "muscular",
    "name_ko": "근육계",
    "assets": [
-    "bp3d-reg-diaphragm"
+    "bp3d-reg-diaphragm",
+    "bp3d-rep-musculoskeletal"
    ]
   },
   {
@@ -22,6 +24,7 @@
    "name_ko": "신경계·감각기관",
    "assets": [
     "bp3d-reg-brainstem-spinal",
+    "bp3d-rep-brain",
     "za-reg-nerves-thyroid"
    ]
   },
@@ -51,14 +54,16 @@
    "assets": [
     "bp3d-cv-lungs-airways",
     "bp3d-reg-diaphragm",
-    "nf-micro-alveolus"
+    "nf-micro-alveolus",
+    "za-resp-lung-lobes"
    ]
   },
   {
    "id": "digestive",
    "name_ko": "소화기계",
    "assets": [
-    "bp3d-reg-pancreas"
+    "bp3d-reg-pancreas",
+    "bp3d-rep-digestive"
    ]
   },
   {
@@ -80,7 +85,9 @@
   {
    "id": "lymphatic_immune",
    "name_ko": "림프·면역계",
-   "assets": []
+   "assets": [
+    "bp3d-rep-spleen"
+   ]
   },
   {
    "id": "integumentary",
@@ -869,6 +876,142 @@
    "verification_status": "GEOMETRY_CHECKED LOD (distance to LOD0 surface: LOD→src mean 0.573 / p95 1.161 / max 2.203 mm; src→LOD mean 0.568 / p95 1.369 / max 3.198 mm; bbox Δ 1.177 mm); context model only; NOT medically verified",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
    "sha256": "14cde976e4cd322e548ae1b42e5aa54171b0b82f09797df4a92787fcd5c4ef6a"
+  },
+  {
+   "asset_id": "bp3d-rep-brain",
+   "url": "assets/anatomy/representative/brain.glb",
+   "display_name": "Brain (뇌)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "representative-organs",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-rep-brain",
+   "lod_level": 0,
+   "file_size": 8158712,
+   "triangles": 322262,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "ee63338e7f4540ca0a7fac6960be70ba72553cbcbfa63b8309bd559ca9dda5e0"
+  },
+  {
+   "asset_id": "bp3d-rep-digestive",
+   "url": "assets/anatomy/representative/digestive-organs.glb",
+   "display_name": "Digestive organs (식도·위·간·쓸개·큰창자 일부)",
+   "anatomical_system": [
+    "digestive"
+   ],
+   "registry_system": "representative-organs",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-rep-digestive",
+   "lod_level": 0,
+   "file_size": 5311008,
+   "triangles": 211182,
+   "mesh_count": 9,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A + PART-OF trees, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "5bed8dd4548b59417818fa236467fde7345f598324a2772c55d2307e66915cd8"
+  },
+  {
+   "asset_id": "bp3d-rep-spleen",
+   "url": "assets/anatomy/representative/spleen.glb",
+   "display_name": "Spleen (지라)",
+   "anatomical_system": [
+    "lymphatic_immune"
+   ],
+   "registry_system": "representative-organs",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-rep-spleen",
+   "lod_level": 0,
+   "file_size": 25820,
+   "triangles": 1330,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "6378b305998876ff96e57f030ca71a0f8ab4bbf1f90fe62f1eac81edec3095f3"
+  },
+  {
+   "asset_id": "bp3d-rep-musculoskeletal",
+   "url": "assets/anatomy/representative/bones-muscle-sample.glb",
+   "display_name": "Bones & muscle sample (넙다리뼈·위팔뼈·위팔두갈래근)",
+   "anatomical_system": [
+    "skeletal",
+    "muscular"
+   ],
+   "registry_system": "representative-organs",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-rep-musculoskeletal",
+   "lod_level": 0,
+   "file_size": 282368,
+   "triangles": 13372,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "b7305f661060012876af4fc60a09d07c40fcdd1e2f9bc81c4466c88ba930d306"
+  },
+  {
+   "asset_id": "za-resp-lung-lobes",
+   "url": "assets/anatomy/respiratory/za-lung-lobes.glb",
+   "display_name": "upper/middle/lower lobe of right lung; upper/lower lobe of left lung (lung paren",
+   "anatomical_system": [
+    "respiratory"
+   ],
+   "registry_system": "respiratory",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "za-resp-lung-lobes",
+   "lod_level": 0,
+   "file_size": 765036,
+   "triangles": 42144,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "Z-Anatomy Startup.blend (Z-Anatomy.zip) — derived, separate file",
+   "source_category": "Z-Anatomy",
+   "license": "CC-BY-SA-4.0",
+   "license_file": "assets/licenses/z-anatomy.md",
+   "attribution": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; vagus may be adapted from \"Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0\"",
+   "coordinate_system": "z-anatomy-aligned",
+   "verification_status": "LICENSE_CHECKED (not NC/unknown-source items); ALIGNED by measured translation (BodyParts3D bronchial tree vertices inside lobes: upper_lobe_of_right_lung 88.8% inside any lobe; lower_lobe_of_right_lung 94.5% inside any lobe; upper_lobe_of_left_lung 87.5% inside any lobe); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "8378df645c0f03e1640eda92738e06a9f32a3190534775908b5f933261239dcc"
   }
  ]
 }

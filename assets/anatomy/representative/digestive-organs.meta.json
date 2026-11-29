@@ -1,0 +1,446 @@
+{
+  "asset_id": "bp3d-rep-digestive",
+  "display_name": "Digestive organs (식도·위·간·쓸개·큰창자 일부)",
+  "file": "assets/anatomy/representative/digestive-organs.glb",
+  "original_name": "ascending colon; cecum; descending colon; esophagus; gallbladder; liver; rectum; stomach; transverse colon",
+  "concept_id": [
+    "FMA7131",
+    "FMA7148",
+    "FMA7197",
+    "FMA7202",
+    "FMA14541",
+    "FMA14545",
+    "FMA14546",
+    "FMA14547",
+    "FMA14544"
+  ],
+  "representation_id": [
+    "BP9222",
+    "BP7926",
+    "BP9334",
+    "BP9029",
+    "BP9992",
+    "BP9195",
+    "BP8403",
+    "BP8743",
+    "BP9212"
+  ],
+  "element_file_ids": {
+    "esophagus": [
+      "FJ2563"
+    ],
+    "stomach": [
+      "FJ2564"
+    ],
+    "liver": [
+      "FJ1883",
+      "FJ1893",
+      "FJ1913",
+      "FJ1914",
+      "FJ1916",
+      "FJ2386",
+      "FJ2404",
+      "FJ2405",
+      "FJ2409",
+      "FJ2415",
+      "FJ2416",
+      "FJ2816",
+      "FJ2818",
+      "FJ2819",
+      "FJ2820",
+      "FJ2821",
+      "FJ2822",
+      "FJ2823",
+      "FJ2824",
+      "FJ3071",
+      "FJ3072",
+      "FJ3073",
+      "FJ3074",
+      "FJ3075",
+      "FJ3076",
+      "FJ3077",
+      "FJ3081",
+      "FJ3083",
+      "FJ3086",
+      "FJ3088",
+      "FJ3089",
+      "FJ3090",
+      "FJ3091",
+      "FJ3092",
+      "FJ3093",
+      "FJ3095",
+      "FJ3096",
+      "FJ3102",
+      "FJ3103",
+      "FJ3104",
+      "FJ3105",
+      "FJ3106",
+      "FJ3107",
+      "FJ3108",
+      "FJ3109",
+      "FJ3110",
+      "FJ3111",
+      "FJ3112",
+      "FJ3113",
+      "FJ3114",
+      "FJ3115",
+      "FJ3116",
+      "FJ3117",
+      "FJ3122",
+      "FJ3123",
+      "FJ3124",
+      "FJ3125",
+      "FJ3126",
+      "FJ3127",
+      "FJ3128"
+    ],
+    "gallbladder": [
+      "FJ2817"
+    ],
+    "cecum": [
+      "FJ2599"
+    ],
+    "ascending_colon": [
+      "FJ2566"
+    ],
+    "transverse_colon": [
+      "FJ2572"
+    ],
+    "descending_colon": [
+      "FJ2567"
+    ],
+    "rectum": [
+      "FJ2571"
+    ]
+  },
+  "source_archive": "isa_BP3D_4.0_obj_99.zip + partof_BP3D_4.0_obj_99.zip",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip + https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+  "license": "CC-BY-4.0",
+  "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "coordinate_system": "glTF Y-up: +X = patient left, +Y = superior, +Z = anterior (BodyParts3D origin, no recentering)",
+  "unit": "m",
+  "transformation": "glTF (x, y, z) = (X_obj, Z_obj, -Y_obj) * 0.001; same for every file",
+  "mesh_count": 9,
+  "triangle_count": 211182,
+  "bounding_box": {
+    "min": [
+      -0.12678,
+      0.75733,
+      0.01128
+    ],
+    "max": [
+      0.11748,
+      1.39039,
+      0.20241
+    ],
+    "size": [
+      0.24427,
+      0.63306,
+      0.19113
+    ]
+  },
+  "file_size": 5311008,
+  "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+  "modifications": "Selected ELEMENT OBJs joined per part; uniform scale mm->m; axis conversion Z-up->Y-up at glTF export; project materials assigned; no decimation, no recentering, no shape edits",
+  "note": "",
+  "parts": [
+    {
+      "id": "esophagus",
+      "name": "Esophagus",
+      "concept_id": "FMA7131",
+      "concept_name": "esophagus",
+      "material": "gut",
+      "element_count": 1,
+      "triangles": 578,
+      "mesh_check": {
+        "non_manifold_edges": 72,
+        "boundary_edges": 72,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.00881,
+          1.11599,
+          0.06639
+        ],
+        "max": [
+          0.0236,
+          1.39039,
+          0.12426
+        ],
+        "size": [
+          0.03241,
+          0.2744,
+          0.05788
+        ]
+      }
+    },
+    {
+      "id": "stomach",
+      "name": "Stomach",
+      "concept_id": "FMA7148",
+      "concept_name": "stomach",
+      "material": "gut",
+      "element_count": 1,
+      "triangles": 1810,
+      "mesh_check": {
+        "non_manifold_edges": 22,
+        "boundary_edges": 22,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.02895,
+          1.03988,
+          0.08148
+        ],
+        "max": [
+          0.10552,
+          1.15689,
+          0.19437
+        ],
+        "size": [
+          0.13448,
+          0.11701,
+          0.11289
+        ]
+      }
+    },
+    {
+      "id": "liver",
+      "name": "Liver",
+      "concept_id": "FMA7197",
+      "concept_name": "liver",
+      "material": "liver",
+      "element_count": 60,
+      "triangles": 191622,
+      "mesh_check": {
+        "non_manifold_edges": 28364,
+        "boundary_edges": 28364,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 3,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.11506,
+          1.02794,
+          0.04333
+        ],
+        "max": [
+          0.09437,
+          1.18314,
+          0.20241
+        ],
+        "size": [
+          0.20943,
+          0.1552,
+          0.15908
+        ]
+      }
+    },
+    {
+      "id": "gallbladder",
+      "name": "Gallbladder",
+      "concept_id": "FMA7202",
+      "concept_name": "gallbladder",
+      "material": "bile",
+      "element_count": 1,
+      "triangles": 2396,
+      "mesh_check": {
+        "non_manifold_edges": 6,
+        "boundary_edges": 6,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.06328,
+          1.05107,
+          0.13015
+        ],
+        "max": [
+          -0.02684,
+          1.09148,
+          0.17856
+        ],
+        "size": [
+          0.03644,
+          0.04041,
+          0.04841
+        ]
+      }
+    },
+    {
+      "id": "cecum",
+      "name": "Cecum",
+      "concept_id": "FMA14541",
+      "concept_name": "cecum",
+      "material": "gut",
+      "element_count": 1,
+      "triangles": 288,
+      "mesh_check": {
+        "non_manifold_edges": 26,
+        "boundary_edges": 26,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.07984,
+          0.8701,
+          0.10718
+        ],
+        "max": [
+          -0.05138,
+          0.92326,
+          0.14128
+        ],
+        "size": [
+          0.02847,
+          0.05315,
+          0.0341
+        ]
+      }
+    },
+    {
+      "id": "ascending_colon",
+      "name": "Ascending colon",
+      "concept_id": "FMA14545",
+      "concept_name": "ascending colon",
+      "material": "gut",
+      "element_count": 1,
+      "triangles": 3310,
+      "mesh_check": {
+        "non_manifold_edges": 370,
+        "boundary_edges": 370,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.12678,
+          0.86835,
+          0.09073
+        ],
+        "max": [
+          -0.0639,
+          1.05401,
+          0.14557
+        ],
+        "size": [
+          0.06288,
+          0.18566,
+          0.05484
+        ]
+      }
+    },
+    {
+      "id": "transverse_colon",
+      "name": "Transverse colon",
+      "concept_id": "FMA14546",
+      "concept_name": "transverse colon",
+      "material": "gut",
+      "element_count": 1,
+      "triangles": 3472,
+      "mesh_check": {
+        "non_manifold_edges": 452,
+        "boundary_edges": 452,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.08875,
+          0.99344,
+          0.10683
+        ],
+        "max": [
+          0.09661,
+          1.06473,
+          0.19693
+        ],
+        "size": [
+          0.18536,
+          0.07129,
+          0.0901
+        ]
+      }
+    },
+    {
+      "id": "descending_colon",
+      "name": "Descending colon",
+      "concept_id": "FMA14547",
+      "concept_name": "descending colon",
+      "material": "gut",
+      "element_count": 1,
+      "triangles": 5588,
+      "mesh_check": {
+        "non_manifold_edges": 596,
+        "boundary_edges": 596,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.01792,
+          0.82232,
+          0.05028
+        ],
+        "max": [
+          0.11748,
+          1.06131,
+          0.14183
+        ],
+        "size": [
+          0.1354,
+          0.23899,
+          0.09154
+        ]
+      }
+    },
+    {
+      "id": "rectum",
+      "name": "Rectum",
+      "concept_id": "FMA14544",
+      "concept_name": "rectum",
+      "material": "gut",
+      "element_count": 1,
+      "triangles": 2118,
+      "mesh_check": {
+        "non_manifold_edges": 138,
+        "boundary_edges": 138,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.02621,
+          0.75733,
+          0.01128
+        ],
+        "max": [
+          0.03543,
+          0.87392,
+          0.07358
+        ],
+        "size": [
+          0.06165,
+          0.11659,
+          0.0623
+        ]
+      }
+    }
+  ]
+}

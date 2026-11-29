@@ -172,3 +172,23 @@ js/engine/
 - Scene Manager는 `cache`가 있으면 모델을 캐시 복제본으로 받고, 장면을 내릴 때 참조를 돌려준다(Sandbox). Play·Explorer의 Anatomy Manager는 기존 로더를 그대로 쓴다.
 - Python은 입자를 프레임마다 다루지 않는다. 명령 검사(`scene_commands.check_particle`)와 생리 바인딩(`physiology_commands`, `kind: particles`)만 한다.
 - 명세: `docs/FLOW_SPEC_v0.1.md` 9장.
+
+
+## 전신 해부학 DB (STEP 05-A)
+```
+raw-data/ · raw-models/ (Git 제외 원본)
+  └ tools/anatomy/import_{bp3d,uberon,hra,z_anatomy}.py → tools/out/anatomy/*.json
+      └ merge_catalogs.py → content/anatomy/registry/ (개념·관계·용어·매핑·기전)
+          ├ validate_registry.py → coverage/validation.json (오류 / 검토 목록)
+          ├ build_search_index.py → search-index/ (계통별 조각)
+          ├ generate_coverage.py → coverage/coverage.json, docs/development/ANATOMY_*.{md,csv}
+          ├ resolve_requirements.py → coverage/requirements-report.json
+          └ make_whole_body_scene.py → content/anatomy/whole-body/ (Explorer 전신 시범 장면)
+브라우저
+  js/anatomy/registry-search.js ─ meta → 필요한 조각만, 8 ms마다 양보
+  js/anatomy/registry-panel.js ─ Explorer·Dashboard 공용 검색·상세
+  js/anatomy/coverage-dashboard.js ─ coverage.html
+```
+- 검색 결과는 3D 객체가 아니다. 모델은 장면 자산(지연 로딩)에서만 만든다.
+- Python 게임 코드(`py/`)에는 Registry 메타데이터를 보내지 않는다.
+- 명세: `docs/FLOW_SPEC_v0.1.md` 10장.

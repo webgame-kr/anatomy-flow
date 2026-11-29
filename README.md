@@ -8,7 +8,7 @@
 - 로드맵: `docs/development/ROADMAP.md`
 - 계통별 모델 보유 현황: `docs/development/ANATOMY_COVERAGE.md`
 
-**현재 단계: STEP 04-D 완료 → 다음 STEP 05-A(전신 해부학 데이터베이스)**
+**현재 단계: STEP 05-A 완료 → 다음 STEP 05-B(11개 계통 3D 모델)**
 - 지금 3D 모델과 학습 콘텐츠는 **심혈관계 중심**입니다.
 - 다른 계통 모델은 원본 자료 조사만 했고, 아직 변환하지 않았습니다.
 - 모든 모델과 콘텐츠는 전문가 검토 전입니다.
@@ -22,7 +22,8 @@
 - **STEP 03-D:** Play 화면, Gameplay Controller(상태 머신, 세션 검증), Python 학습 API(`lesson.py`), 3D 콘텐츠 형식(version 2), 심혈관 혈액순환 콘텐츠, 학습 기록 v2 (`docs/development/STEP_03D_REPORT.md`, `docs/FLOW_SPEC_v0.1.md` 6장)
 - **STEP 04-A~C:** 내강 중심선 경로·다중 스케일, 애니메이션 엔진·심장주기, 해부학 자산 확장, 생리 상태·인과·되먹임 엔진 (아래 각 섹션과 `docs/development/STEP_04*_REPORT.md`)
 - **STEP 04-D:** 입자 엔진(InstancedMesh·Points·Emitter·Object Pool), 에셋 매니페스트·캐시·지연 로딩·LOD, 그래픽 품질, 성능 모니터 (`docs/development/STEP_04D_REPORT.md`)
-- **다음 단계:** STEP 05-A~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
+- **STEP 05-A:** 전신 해부학 DB(17,419 개념·관계 38,414, BodyParts3D·Uberon·HRA·Z-Anatomy), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·폐엽 연결 (`docs/development/STEP_05A_REPORT.md`)
+- **다음 단계:** STEP 05-B~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
 
 3D 해부학 모델 출처: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형 내역은 `assets/licenses/bodyparts3d.md`)
 
@@ -230,6 +231,27 @@ commands = [
 
 - 검증은 두 번 합니다. Python(`scene_commands.validate`)과 JavaScript(`command-runner`)가 각각 명령 종류, 대상 ID, 값을 검사합니다.
 - 잘못된 명령은 로그에 남기고 건너뛰며, 나머지 명령은 계속 실행합니다.
+
+## STEP 05-A 전신 해부학 DB
+
+> 등록된 해부학 개념 수는 3D 모델 수와 다릅니다. 모델이 없는 구조도 등록되어 있습니다. 전문가 검토 전입니다.
+
+- **화면**
+  - `coverage.html`: 구축 현황(분모를 밝힌 확보율, 계통별 표, 검사기 결과, 기전별 요구사항, 05-B 후보, DB 검색)
+  - `explorer.html?scene=whole-body`: 전신 시범 장면(계통별 대표 장기, Z-Anatomy 폐엽). `&focus=<anatomical_id>`로 초점
+  - Explorer 왼쪽 "전신 해부학 DB" 패널: 한글·영문·동의어·FMA·UBERON 검색, 계통·영역·좌우·규모·모델 상태 필터
+- **데이터:** `content/anatomy/registry/` (개념·관계·용어·매핑·현황·검색 색인), `docs/development/ANATOMY_MASTER_CATALOG.csv`, `docs/development/ANATOMY_COVERAGE_REPORT.md`
+- **만들기 (개발 도구):** `tools/anatomy/` — 원본(`raw-data/`, `raw-models/`, Git 제외)이 있어야 다시 만들 수 있습니다. 순서는 `CLAUDE.md` "전신 해부학 DB"에 있습니다.
+- **출처:** BodyParts3D(CC BY 4.0), Uberon(CC BY 3.0), Human Reference Atlas ASCT+B(CC BY 4.0), Z-Anatomy(CC BY-SA 4.0, 별도 파일)
+- **테스트:**
+
+  ```powershell
+  python tests/test_anatomy_registry.py
+  ```
+
+  ```powershell
+  python tools/anatomy/validate_registry.py
+  ```
 
 ## STEP 04-D 입자·에셋 스트리밍·성능
 

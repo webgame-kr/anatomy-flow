@@ -19,15 +19,21 @@ import { createAnatomyRegistry } from './anatomy-registry.js';
 import { createAnatomyManager } from './anatomy-manager.js';
 import { createAnatomyLabels } from './anatomy-labels.js';
 import { createAnatomySearch } from './anatomy-search.js';
+import { createRegistryPanel } from './registry-panel.js';
 import { createAnchorManager } from './anchor-manager.js';
 import { createMotionKit } from '../motion/motion-kit.js';
 import { createPathEditor } from '../motion/path-editor.js';
 
 window.__nf3dBooted = true;
 const $ = (id) => document.getElementById(id);
-const SCENE_URL = 'content/anatomy/cardiovascular/scene.json';
+// STEP 05-A: ?scene=cardiovascular(기본) | whole-body(전신 시범). 허용 목록 밖의 값은 쓰지 않는다
+const SCENES = { cardiovascular: 'content/anatomy/cardiovascular/scene.json', 'whole-body': 'content/anatomy/whole-body/scene.json' };
+const PARAMS = new URLSearchParams(location.search);
+const SCENE_KEY = SCENES[PARAMS.get('scene')] ? PARAMS.get('scene') : 'cardiovascular';
+const SCENE_URL = SCENES[SCENE_KEY];
 const STATUS_KO = { AVAILABLE: '모델 있음', PARTIAL: '일부만 있음', MISSING: '모델 없음', NOT_LOADED: '불러오기 전', PARTLY_LOADED: '일부 불러옴' };
-const GROUP_KO = { heart: '심장', heart_internal: '심장 내부 구조', valves: '심장판막', arteries: '주요 동맥', veins: '주요 정맥', lungs: '폐', body: '인체 외형', skeleton: '흉곽' };
+const GROUP_KO = { heart: '심장', heart_internal: '심장 내부 구조', valves: '심장판막', arteries: '주요 동맥', veins: '주요 정맥', lungs: '폐', body: '인체 외형', skeleton: '흉곽',
+  cardiovascular: '심혈관', respiratory: '허파(폐엽)', airways: '기관지·폐 혈관', nervous: '뇌·척수', nerves_endocrine_za: '신경·갑상샘(Z-Anatomy)', digestive: '소화기', urinary_endocrine: '콩팥·부신', lymphatic: '지라', musculoskeletal: '뼈·근육' };
 
 // UI 상태 (boot보다 먼저 선언)
 let E = null;
@@ -181,6 +187,12 @@ async function start(e) {
     renderLayers();
     renderInfo();
     renderAnchors();
+    // STEP 05-A: 전신 해부학 DB 패널. 전신 시범 장면에서 선택 가능한 구조 목록을 함께 넘긴다
+    let wbIds = null;
+    try { wbIds = new Set((await (await fetch('content/anatomy/whole-body/structures.json', { cache: 'no-cache' })).json()).structures.map((s) => s.anatomical_id)); } catch (_) { /* 없으면 링크만 생략 */ }
+    e.registryPanel = createRegistryPanel({ container: $('registry-panel'), explorer: e, wholeBodyIds: wbIds, log });
+    const focusId = PARAMS.get('focus');
+    if (focusId && e.anatomy.has(focusId)) { await e.manager.focus(focusId); e.manager.select(focusId); log(`초점: ${focusId}`); }
   } catch (err) {
     fatal('해부학 장면을 불러오지 못했습니다', String(err.message || err));
     log(err.message, 'error');
@@ -269,6 +281,8 @@ function wireUi(e, getStats) {
   $('tg-right').addEventListener('click', () => { $('ex-right').classList.toggle('open'); $('ex-left').classList.remove('open'); });
 
   // 검색
+  $('system-select').value = SCENE_KEY;
+  $('system-select').addEventListener('change', (ev) => { location.search = `?scene=${encodeURIComponent(ev.target.value)}`; });
   $('search').addEventListener('input', () => renderSearch());
   $('search').addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter') { const first = $('search-results').querySelector('button'); if (first) first.click(); }
@@ -543,8 +557,9 @@ function renderInfo() {
     ['3D 모델', STATUS_KO[status] || status],
     ['FMA', s.fma_id || '-'],
     ['내부 구조', s.internal_structure_available ? '있음 (원본 모델)' : '없음'],
-    ['구성 파일', s.element_file_ids.length ? `BodyParts3D element ${s.element_file_ids.length}개` : '-'],
-    ['출처', s.source ? 'BodyParts3D (CC BY 4.0)' : '-'],
+    ['구성 파일', (s.element_file_ids || []).length ? `BodyParts3D element ${s.element_file_ids.length}개` : '-'],
+    // STEP 05-A: 자산마다 출처·라이선스가 다르다(Z-Anatomy는 CC BY-SA 4.0) → 구조 데이터의 값을 그대로 보여 준다
+    ['출처', s.source ? (/z-anatomy/i.test(s.source) ? `Z-Anatomy (${s.license || 'CC BY-SA 4.0'})` : `BodyParts3D (${s.license && /SA/.test(s.license) ? s.license : 'CC BY 4.0'})`) : '-'],
   ];
   for (const [k, v] of rows) {
     const dt = document.createElement('dt'); dt.textContent = k;

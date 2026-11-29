@@ -1,0 +1,312 @@
+{
+ "scene_id": "whole_body_pilot",
+ "scene_name": "전신 해부학 시범 (STEP 05-A)",
+ "anatomical_system": "multiple",
+ "description": "전신 Registry와 실제 모델 연결 시범. 계통마다 대표 장기만 있다(모든 구조가 아님). 의학적 검토 전.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m"
+ },
+ "unit": "m",
+ "object_mapping": "content/anatomy/whole-body/structures.json",
+ "anchors": "content/anatomy/whole-body/anchors.json",
+ "source": "BodyParts3D 4.0 + Z-Anatomy(별도 파일)",
+ "license": "CC-BY-4.0 / CC-BY-SA-4.0 (자산별)",
+ "credits": "3D 모델: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형: 파트 결합·단위·축 변환·재질) · Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0 (폐엽·미주신경·교감신경줄기·갑상샘, 별도 파일; BodyParts3D CC-BY-SA 2.1 JP 포함)",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "assets": [
+  {
+   "asset_id": "bp3d-cv-heart",
+   "url": "assets/anatomy/cardiovascular/heart.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-aorta",
+   "url": "assets/anatomy/cardiovascular/aorta.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-vena-cava",
+   "url": "assets/anatomy/cardiovascular/vena-cava.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-pulmonary-vessels",
+   "url": "assets/anatomy/cardiovascular/pulmonary-vessels.glb",
+   "load": "lazy"
+  },
+  {
+   "asset_id": "bp3d-cv-systemic-vessels",
+   "url": "assets/anatomy/cardiovascular/systemic-vessels.glb",
+   "load": "lazy"
+  },
+  {
+   "asset_id": "bp3d-reg-carotid-branch",
+   "url": "assets/anatomy/regulation/internal-carotid.glb",
+   "load": "lazy"
+  },
+  {
+   "asset_id": "za-resp-lung-lobes",
+   "url": "assets/anatomy/respiratory/za-lung-lobes.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-lungs-airways",
+   "url": "assets/anatomy/cardiovascular/lungs-airways.glb",
+   "load": "lazy"
+  },
+  {
+   "asset_id": "bp3d-rep-brain",
+   "url": "assets/anatomy/representative/brain.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-reg-brainstem-spinal",
+   "url": "assets/anatomy/regulation/medulla-spinal-cord.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "za-reg-nerves-thyroid",
+   "url": "assets/anatomy/regulation/za-nerves-thyroid.glb",
+   "load": "lazy"
+  },
+  {
+   "asset_id": "bp3d-rep-digestive",
+   "url": "assets/anatomy/representative/digestive-organs.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-reg-pancreas",
+   "url": "assets/anatomy/regulation/pancreas.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-reg-kidneys-adrenals",
+   "url": "assets/anatomy/regulation/kidneys-adrenals.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-rep-spleen",
+   "url": "assets/anatomy/representative/spleen.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-reg-diaphragm",
+   "url": "assets/anatomy/regulation/diaphragm.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-rep-musculoskeletal",
+   "url": "assets/anatomy/representative/bones-muscle-sample.glb",
+   "load": "lazy"
+  },
+  {
+   "asset_id": "bp3d-rib-cage",
+   "url": "assets/anatomy/context/rib-cage.glb",
+   "load": "lazy"
+  },
+  {
+   "asset_id": "bp3d-body-skin",
+   "url": "assets/anatomy/context/body-skin.glb",
+   "load": "lazy"
+  }
+ ],
+ "layers": [
+  {
+   "id": "body",
+   "name_ko": "인체 외형",
+   "name_en": "Body outline",
+   "groups": [
+    "body"
+   ],
+   "visible": false,
+   "opacity": 0.12
+  },
+  {
+   "id": "cardiovascular",
+   "name_ko": "심혈관",
+   "name_en": "Cardiovascular",
+   "groups": [
+    "cardiovascular"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "respiratory",
+   "name_ko": "허파(폐엽, Z-Anatomy)",
+   "name_en": "Lungs (lobes)",
+   "groups": [
+    "respiratory"
+   ],
+   "visible": true,
+   "opacity": 0.55
+  },
+  {
+   "id": "airways",
+   "name_ko": "기관지·폐 혈관(BodyParts3D)",
+   "name_en": "Airways",
+   "groups": [
+    "airways"
+   ],
+   "visible": false,
+   "opacity": 1
+  },
+  {
+   "id": "nervous",
+   "name_ko": "뇌·숨뇌·척수 일부",
+   "name_en": "CNS",
+   "groups": [
+    "nervous"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "nerves_endocrine_za",
+   "name_ko": "미주신경·교감신경줄기·갑상샘(Z-Anatomy)",
+   "name_en": "Nerves/thyroid (Z-Anatomy)",
+   "groups": [
+    "nerves_endocrine_za"
+   ],
+   "visible": false,
+   "opacity": 1
+  },
+  {
+   "id": "digestive",
+   "name_ko": "소화기",
+   "name_en": "Digestive",
+   "groups": [
+    "digestive"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "urinary_endocrine",
+   "name_ko": "콩팥·부신",
+   "name_en": "Kidneys/adrenals",
+   "groups": [
+    "urinary_endocrine"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "lymphatic",
+   "name_ko": "지라",
+   "name_en": "Spleen",
+   "groups": [
+    "lymphatic"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "musculoskeletal",
+   "name_ko": "뼈·근육·가로막",
+   "name_en": "Bones/muscles",
+   "groups": [
+    "musculoskeletal"
+   ],
+   "visible": true,
+   "opacity": 1
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0.95,
+   1.25,
+   1.75
+  ],
+  "target": [
+   0.0,
+   1.15,
+   0.05
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체 보기",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "chest",
+   "name_ko": "가슴",
+   "targets": [
+    "cv.heart",
+    "ana.upper_lobe_of_left_lung",
+    "ana.upper_lobe_of_right_lung"
+   ],
+   "direction": "front"
+  },
+  {
+   "id": "abdomen",
+   "name_ko": "배",
+   "targets": [
+    "ana.liver",
+    "ana.stomach",
+    "ana.transverse_colon",
+    "reg.left_kidney",
+    "reg.right_kidney"
+   ],
+   "direction": "front"
+  },
+  {
+   "id": "head",
+   "name_ko": "머리",
+   "targets": [
+    "ana.brain"
+   ],
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "정면 (앞)"
+  },
+  {
+   "id": "back",
+   "name_ko": "후면 (뒤)"
+  },
+  {
+   "id": "left",
+   "name_ko": "해부학적 좌측"
+  },
+  {
+   "id": "right",
+   "name_ko": "해부학적 우측"
+  },
+  {
+   "id": "top",
+   "name_ko": "위 (상단)"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "major",
+  "major": [
+   "cv.aorta",
+   "cv.heart",
+   "ana.liver",
+   "ana.stomach",
+   "ana.spleen",
+   "reg.diaphragm",
+   "ana.brain",
+   "ana.upper_lobe_of_left_lung",
+   "ana.upper_lobe_of_right_lung",
+   "reg.left_kidney",
+   "reg.right_kidney"
+  ]
+ }
+}

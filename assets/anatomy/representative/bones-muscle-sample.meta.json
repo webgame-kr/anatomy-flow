@@ -1,0 +1,235 @@
+{
+  "asset_id": "bp3d-rep-musculoskeletal",
+  "display_name": "Bones & muscle sample (넙다리뼈·위팔뼈·위팔두갈래근)",
+  "file": "assets/anatomy/representative/bones-muscle-sample.glb",
+  "original_name": "left femur; long head of left biceps brachii; right femur; right humerus; short head of left biceps brachii",
+  "concept_id": [
+    "FMA24474",
+    "FMA24475",
+    "FMA23130",
+    "FMA37687",
+    "FMA37685"
+  ],
+  "representation_id": [
+    "BP8920",
+    "BP9042",
+    "BP9206",
+    "BP8816",
+    "BP9153"
+  ],
+  "element_file_ids": {
+    "right_femur": [
+      "FJ3365"
+    ],
+    "left_femur": [
+      "FJ3259"
+    ],
+    "right_humerus": [
+      "FJ3368"
+    ],
+    "long_head_of_left_biceps_brachii": [
+      "FJ1478M"
+    ],
+    "short_head_of_left_biceps_brachii": [
+      "FJ1512M"
+    ]
+  },
+  "source_archive": "isa_BP3D_4.0_obj_99.zip",
+  "source_url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "license": "CC-BY-4.0",
+  "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "coordinate_system": "glTF Y-up: +X = patient left, +Y = superior, +Z = anterior (BodyParts3D origin, no recentering)",
+  "unit": "m",
+  "transformation": "glTF (x, y, z) = (X_obj, Z_obj, -Y_obj) * 0.001; same for every file",
+  "mesh_count": 5,
+  "triangle_count": 13372,
+  "bounding_box": {
+    "min": [
+      -0.24084,
+      0.36806,
+      0.04948
+    ],
+    "max": [
+      0.22986,
+      1.33942,
+      0.11228
+    ],
+    "size": [
+      0.4707,
+      0.97136,
+      0.06279
+    ]
+  },
+  "file_size": 282368,
+  "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+  "modifications": "Selected ELEMENT OBJs joined per part; uniform scale mm->m; axis conversion Z-up->Y-up at glTF export; project materials assigned; no decimation, no recentering, no shape edits",
+  "note": "",
+  "parts": [
+    {
+      "id": "right_femur",
+      "name": "Right femur",
+      "concept_id": "FMA24474",
+      "concept_name": "right femur",
+      "material": "bone",
+      "element_count": 1,
+      "triangles": 3102,
+      "mesh_check": {
+        "non_manifold_edges": 66,
+        "boundary_edges": 66,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.15013,
+          0.36815,
+          0.04953
+        ],
+        "max": [
+          -0.03189,
+          0.83425,
+          0.11219
+        ],
+        "size": [
+          0.11824,
+          0.4661,
+          0.06266
+        ]
+      }
+    },
+    {
+      "id": "left_femur",
+      "name": "Left femur",
+      "concept_id": "FMA24475",
+      "concept_name": "left femur",
+      "material": "bone",
+      "element_count": 1,
+      "triangles": 3204,
+      "mesh_check": {
+        "non_manifold_edges": 60,
+        "boundary_edges": 60,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          0.03197,
+          0.36806,
+          0.04948
+        ],
+        "max": [
+          0.15024,
+          0.83424,
+          0.11228
+        ],
+        "size": [
+          0.11827,
+          0.46618,
+          0.06279
+        ]
+      }
+    },
+    {
+      "id": "right_humerus",
+      "name": "Right humerus",
+      "concept_id": "FMA23130",
+      "concept_name": "right humerus",
+      "material": "bone",
+      "element_count": 1,
+      "triangles": 3784,
+      "mesh_check": {
+        "non_manifold_edges": 564,
+        "boundary_edges": 564,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          -0.24084,
+          1.0292,
+          0.05104
+        ],
+        "max": [
+          -0.14009,
+          1.33654,
+          0.10022
+        ],
+        "size": [
+          0.10075,
+          0.30734,
+          0.04918
+        ]
+      }
+    },
+    {
+      "id": "long_head_of_left_biceps_brachii",
+      "name": "Long head of left biceps brachii",
+      "concept_id": "FMA37687",
+      "concept_name": "long head of left biceps brachii",
+      "material": "muscle",
+      "element_count": 1,
+      "triangles": 1426,
+      "mesh_check": {
+        "non_manifold_edges": 620,
+        "boundary_edges": 620,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          0.13527,
+          0.99407,
+          0.06781
+        ],
+        "max": [
+          0.22986,
+          1.33942,
+          0.10929
+        ],
+        "size": [
+          0.09459,
+          0.34535,
+          0.04148
+        ]
+      }
+    },
+    {
+      "id": "short_head_of_left_biceps_brachii",
+      "name": "Short head of left biceps brachii",
+      "concept_id": "FMA37685",
+      "concept_name": "short head of left biceps brachii",
+      "material": "muscle",
+      "element_count": 1,
+      "triangles": 1856,
+      "mesh_check": {
+        "non_manifold_edges": 1302,
+        "boundary_edges": 1302,
+        "inconsistent_winding_edges": 0,
+        "degenerate_faces": 0,
+        "loose_vertices": 0
+      },
+      "bbox_gltf_m": {
+        "min": [
+          0.13524,
+          1.06522,
+          0.07596
+        ],
+        "max": [
+          0.21239,
+          1.32776,
+          0.1091
+        ],
+        "size": [
+          0.07715,
+          0.26254,
+          0.03314
+        ]
+      }
+    }
+  ]
+}

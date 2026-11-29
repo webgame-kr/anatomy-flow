@@ -1,0 +1,4502 @@
+{
+ "system": "whole-body",
+ "generated_by": "tools/anatomy/make_whole_body_scene.py",
+ "source_definition": "content/anatomy/registry",
+ "structures": [
+  {
+   "anatomical_id": "cv.left_lung",
+   "name_ko": "왼허파",
+   "name_en": "left lung",
+   "aliases": [
+    "좌폐",
+    "왼폐"
+   ],
+   "fma_id": "FMA7310",
+   "uberon_id": "UBERON:0002168",
+   "anatomical_system": "respiratory",
+   "anatomical_group": "airways",
+   "parent_id": null,
+   "children": [
+    "ana.lower_lobe_of_left_lung",
+    "ana.upper_lobe_of_left_lung"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-lungs-airways",
+     "node": "left_lung_bronchial_tree"
+    },
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_lung_other_pulmonary_arteries"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-lungs-airways",
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2441",
+    "FJ2442",
+    "FJ2443",
+    "FJ2444",
+    "FJ2445",
+    "FJ2446",
+    "FJ2447",
+    "FJ2448",
+    "FJ2460",
+    "FJ2461",
+    "FJ2462",
+    "FJ2463",
+    "FJ2464",
+    "FJ2465",
+    "FJ2466",
+    "FJ2467",
+    "FJ2468",
+    "FJ2469",
+    "FJ2471",
+    "FJ2472",
+    "FJ2473",
+    "FJ2474",
+    "FJ2475",
+    "FJ2476",
+    "FJ2477",
+    "FJ2478",
+    "FJ2479",
+    "FJ2480",
+    "FJ2482",
+    "FJ2483",
+    "FJ2484",
+    "FJ2485",
+    "FJ2527",
+    "FJ2528",
+    "FJ2529",
+    "FJ2530",
+    "FJ2531",
+    "FJ2532",
+    "FJ2533",
+    "FJ2534",
+    "FJ2535",
+    "FJ2536",
+    "FJ2537",
+    "FJ2538",
+    "FJ2540",
+    "FJ2896",
+    "FJ2897",
+    "FJ2898",
+    "FJ2899",
+    "FJ2900",
+    "FJ2901"
+   ],
+   "triangle_count": 14764,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_lung",
+   "name_ko": "오른허파",
+   "name_en": "right lung",
+   "aliases": [
+    "우폐",
+    "오른폐"
+   ],
+   "fma_id": "FMA7309",
+   "uberon_id": "UBERON:0002167",
+   "anatomical_system": "respiratory",
+   "anatomical_group": "airways",
+   "parent_id": null,
+   "children": [
+    "ana.lower_lobe_of_right_lung",
+    "ana.middle_lobe_of_right_lung",
+    "ana.upper_lobe_of_right_lung"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-lungs-airways",
+     "node": "right_lung_bronchial_tree"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-lungs-airways"
+   ],
+   "element_file_ids": [
+    "FJ2449",
+    "FJ2451",
+    "FJ2452",
+    "FJ2453",
+    "FJ2454",
+    "FJ2455",
+    "FJ2456",
+    "FJ2457",
+    "FJ2458",
+    "FJ2459",
+    "FJ2470",
+    "FJ2481",
+    "FJ2486",
+    "FJ2487",
+    "FJ2488",
+    "FJ2489",
+    "FJ2490",
+    "FJ2491",
+    "FJ2492",
+    "FJ2493",
+    "FJ2494",
+    "FJ2495",
+    "FJ2496",
+    "FJ2497",
+    "FJ2498",
+    "FJ2499",
+    "FJ2500",
+    "FJ2501",
+    "FJ2502",
+    "FJ2503",
+    "FJ2504",
+    "FJ2505",
+    "FJ2506",
+    "FJ2507",
+    "FJ2508",
+    "FJ2509",
+    "FJ2510",
+    "FJ2511",
+    "FJ2512",
+    "FJ2513",
+    "FJ2514",
+    "FJ2515",
+    "FJ2516",
+    "FJ2517",
+    "FJ2518",
+    "FJ2519",
+    "FJ2520",
+    "FJ2521",
+    "FJ2522",
+    "FJ2523",
+    "FJ2524",
+    "FJ2525",
+    "FJ2526"
+   ],
+   "triangle_count": 42278,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ctx.body_outline",
+   "name_ko": "피부",
+   "name_en": "skin of body",
+   "aliases": [
+    "인체 외형(피부)",
+    "외형",
+    "entire skin",
+    "skin",
+    "skin organ"
+   ],
+   "fma_id": "FMA7163",
+   "uberon_id": "UBERON:0002097",
+   "anatomical_system": "integumentary",
+   "anatomical_group": "body",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-body-skin",
+     "node": "skin"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-body-skin"
+   ],
+   "element_file_ids": [
+    "FJ2810"
+   ],
+   "triangle_count": 203382,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.aorta",
+   "name_ko": "대동맥",
+   "name_en": "aorta",
+   "aliases": [
+    "상행대동맥",
+    "대동맥궁",
+    "하행대동맥",
+    "trunk of aortic tree",
+    "trunk of systemic arterial tree"
+   ],
+   "fma_id": "FMA3734",
+   "uberon_id": "UBERON:0000947",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-aorta",
+     "node": "aorta"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-aorta"
+   ],
+   "element_file_ids": [
+    "FJ1931",
+    "FJ1932",
+    "FJ3411",
+    "FJ3413",
+    "FJ3427"
+   ],
+   "triangle_count": 10188,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "BILATERAL",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.brachiocephalic_artery",
+   "name_ko": "팔머리동맥",
+   "name_en": "brachiocephalic artery",
+   "aliases": [
+    "완두동맥",
+    "brachiocephalic trunk",
+    "innominate artery",
+    "truncus brachiocephalicus"
+   ],
+   "fma_id": "FMA3932",
+   "uberon_id": "UBERON:0001529",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [
+    "cv.right_common_carotid_artery",
+    "cv.right_subclavian_artery"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "brachiocephalic_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3417"
+   ],
+   "triangle_count": 262,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.cardiac_veins",
+   "name_ko": "심장정맥·관상정맥굴",
+   "name_en": "cv.cardiac_veins",
+   "aliases": [
+    "관상정맥동",
+    "심장정맥"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_coronary_veins"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2655",
+    "FJ2656",
+    "FJ2724",
+    "FJ2727",
+    "FJ2728",
+    "FJ2729",
+    "FJ2731"
+   ],
+   "triangle_count": 4386,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.coronary_arteries",
+   "name_ko": "관상동맥",
+   "name_en": "cv.coronary_arteries",
+   "aliases": [
+    "심장동맥"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_coronary_arteries"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2631",
+    "FJ2632",
+    "FJ2633",
+    "FJ2634",
+    "FJ2635",
+    "FJ2636",
+    "FJ2637",
+    "FJ2638",
+    "FJ2639",
+    "FJ2640",
+    "FJ2641",
+    "FJ2642",
+    "FJ2643",
+    "FJ2644",
+    "FJ2645",
+    "FJ2646",
+    "FJ2647",
+    "FJ2648",
+    "FJ2649",
+    "FJ2650",
+    "FJ2651",
+    "FJ2652",
+    "FJ2653",
+    "FJ2654",
+    "FJ2667",
+    "FJ2668",
+    "FJ2670",
+    "FJ2671",
+    "FJ2672",
+    "FJ2673",
+    "FJ2674",
+    "FJ2675",
+    "FJ2676",
+    "FJ2677",
+    "FJ2692",
+    "FJ2693",
+    "FJ2694",
+    "FJ2695",
+    "FJ2696",
+    "FJ2697",
+    "FJ2698",
+    "FJ2699",
+    "FJ2700",
+    "FJ2714",
+    "FJ2715",
+    "FJ2716",
+    "FJ2717",
+    "FJ2718",
+    "FJ2719",
+    "FJ2720",
+    "FJ2721",
+    "FJ2722",
+    "FJ2723",
+    "FJ2737"
+   ],
+   "triangle_count": 27348,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.heart",
+   "name_ko": "심장",
+   "name_en": "heart",
+   "aliases": [
+    "심장 전체",
+    "chambered heart",
+    "vertebrate heart"
+   ],
+   "fma_id": "FMA7088",
+   "uberon_id": "UBERON:0000948",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [
+    "cv.left_atrium.cavity",
+    "cv.left_ventricle.cavity"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_papillary_muscles"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_coronary_veins"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_coronary_arteries"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_wall_right_atrium"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_wall_left_atrium"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_right_atrium"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2418",
+    "FJ2419",
+    "FJ2424",
+    "FJ2429",
+    "FJ2430",
+    "FJ2437",
+    "FJ2438",
+    "FJ2439",
+    "FJ2631",
+    "FJ2632",
+    "FJ2633",
+    "FJ2634",
+    "FJ2635",
+    "FJ2636",
+    "FJ2637",
+    "FJ2638",
+    "FJ2639",
+    "FJ2640",
+    "FJ2641",
+    "FJ2642",
+    "FJ2643",
+    "FJ2644",
+    "FJ2645",
+    "FJ2646",
+    "FJ2647",
+    "FJ2648",
+    "FJ2649",
+    "FJ2650",
+    "FJ2651",
+    "FJ2652",
+    "FJ2653",
+    "FJ2654",
+    "FJ2655",
+    "FJ2656",
+    "FJ2667",
+    "FJ2668",
+    "FJ2670",
+    "FJ2671",
+    "FJ2672",
+    "FJ2673",
+    "FJ2674",
+    "FJ2675",
+    "FJ2676",
+    "FJ2677",
+    "FJ2692",
+    "FJ2693",
+    "FJ2694",
+    "FJ2695",
+    "FJ2696",
+    "FJ2697",
+    "FJ2698",
+    "FJ2699",
+    "FJ2700",
+    "FJ2714",
+    "FJ2715",
+    "FJ2716",
+    "FJ2717",
+    "FJ2718",
+    "FJ2719",
+    "FJ2720",
+    "FJ2721",
+    "FJ2722",
+    "FJ2723",
+    "FJ2724",
+    "FJ2727",
+    "FJ2728",
+    "FJ2729",
+    "FJ2731",
+    "FJ2737"
+   ],
+   "triangle_count": 63320,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.inferior_vena_cava",
+   "name_ko": "아래대정맥",
+   "name_en": "inferior vena cava",
+   "aliases": [
+    "하대정맥",
+    "inferior caval vein",
+    "posterior vena cava"
+   ],
+   "fma_id": "FMA10951",
+   "uberon_id": "UBERON:0001072",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-vena-cava",
+     "node": "inferior_vena_cava"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-vena-cava"
+   ],
+   "element_file_ids": [
+    "FJ3441",
+    "FJ3659"
+   ],
+   "triangle_count": 3080,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_atrium",
+   "name_ko": "좌심방",
+   "name_en": "left cardiac atrium",
+   "aliases": [
+    "왼심방",
+    "atrium sinistrum",
+    "cardiac left atrium",
+    "heart left atrium",
+    "left atrium",
+    "left atrium of heart"
+   ],
+   "fma_id": "FMA7097",
+   "uberon_id": "UBERON:0002079",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_wall_left_atrium"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_left_atrium"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2425",
+    "FJ2438"
+   ],
+   "triangle_count": 8608,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_atrium.cavity",
+   "name_ko": "좌심방 내강",
+   "name_en": "cavity of left atrium",
+   "aliases": [
+    "left atrial cavity",
+    "left atrium lumen"
+   ],
+   "fma_id": "FMA9465",
+   "uberon_id": "UBERON:0016513",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.heart",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_left_atrium"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2425"
+   ],
+   "triangle_count": 1064,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_atrium.wall",
+   "name_ko": "좌심방벽",
+   "name_en": "wall of left atrium",
+   "aliases": [],
+   "fma_id": "FMA9531",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_wall_left_atrium"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2438"
+   ],
+   "triangle_count": 7544,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_brachiocephalic_vein",
+   "name_ko": "왼팔머리정맥",
+   "name_en": "left brachiocephalic vein",
+   "aliases": [
+    "좌완두정맥"
+   ],
+   "fma_id": "FMA4761",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "left_brachiocephalic_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3482"
+   ],
+   "triangle_count": 748,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_common_carotid_artery",
+   "name_ko": "왼온목동맥",
+   "name_en": "left common carotid artery plus branches",
+   "aliases": [
+    "좌총경동맥",
+    "왼쪽 온목동맥",
+    "left common carotid artery",
+    "trunk of left common carotid tree"
+   ],
+   "fma_id": "FMA4058",
+   "uberon_id": "UBERON:0001536",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "left_common_carotid_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3483"
+   ],
+   "triangle_count": 170,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_common_iliac_vein",
+   "name_ko": "왼온엉덩정맥",
+   "name_en": "left common iliac vein",
+   "aliases": [
+    "좌총장골정맥"
+   ],
+   "fma_id": "FMA21388",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "left_common_iliac_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3465"
+   ],
+   "triangle_count": 430,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_lingular_arteries",
+   "name_ko": "좌폐 혀구역 동맥",
+   "name_en": "cv.left_lingular_arteries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_lung_other_pulmonary_arteries"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2896",
+    "FJ2897",
+    "FJ2898",
+    "FJ2899",
+    "FJ2900",
+    "FJ2901"
+   ],
+   "triangle_count": 4176,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_pulmonary_artery",
+   "name_ko": "좌폐동맥",
+   "name_en": "left pulmonary artery",
+   "aliases": [
+    "left main pulmonary artery",
+    "left pulmonary arterial tree"
+   ],
+   "fma_id": "FMA50873",
+   "uberon_id": "UBERON:0001652",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_pulmonary_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2881",
+    "FJ2882",
+    "FJ2883",
+    "FJ2884",
+    "FJ2885",
+    "FJ2886",
+    "FJ2887",
+    "FJ2888",
+    "FJ2889",
+    "FJ2890",
+    "FJ2891",
+    "FJ2892",
+    "FJ2893",
+    "FJ2894",
+    "FJ2895",
+    "FJ2902",
+    "FJ2903",
+    "FJ2904",
+    "FJ2905",
+    "FJ2906",
+    "FJ2907",
+    "FJ2908",
+    "FJ2909",
+    "FJ2910",
+    "FJ2911",
+    "FJ2912",
+    "FJ2913",
+    "FJ2914",
+    "FJ2915",
+    "FJ2916",
+    "FJ2917",
+    "FJ2918",
+    "FJ2919",
+    "FJ2920",
+    "FJ2921",
+    "FJ2922",
+    "FJ2923",
+    "FJ2924"
+   ],
+   "triangle_count": 22926,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_subclavian_artery",
+   "name_ko": "왼빗장밑동맥",
+   "name_en": "left subclavian artery",
+   "aliases": [
+    "좌쇄골하동맥",
+    "arteria subclavia (sinistra)"
+   ],
+   "fma_id": "FMA4694",
+   "uberon_id": "UBERON:0001584",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "left_subclavian_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3479"
+   ],
+   "triangle_count": 646,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_ventricle",
+   "name_ko": "좌심실",
+   "name_en": "heart left ventricle",
+   "aliases": [
+    "왼심실",
+    "cardiac left ventricle",
+    "left cardiac ventricle",
+    "left ventricle",
+    "left ventricle of heart"
+   ],
+   "fma_id": "FMA7101",
+   "uberon_id": "UBERON:0002084",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_left_ventricle"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2422"
+   ],
+   "triangle_count": 1722,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.left_ventricle.cavity",
+   "name_ko": "좌심실 내강",
+   "name_en": "cavity of left ventricle",
+   "aliases": [
+    "left ventricular cavity"
+   ],
+   "fma_id": "FMA9466",
+   "uberon_id": "UBERON:0016514",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.heart",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_left_ventricle"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2422"
+   ],
+   "triangle_count": 1722,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.papillary_muscles",
+   "name_ko": "유두근",
+   "name_en": "cv.papillary_muscles",
+   "aliases": [
+    "꼭지근"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_papillary_muscles"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2418",
+    "FJ2419",
+    "FJ2429",
+    "FJ2430",
+    "FJ2437"
+   ],
+   "triangle_count": 4014,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.pulmonary_arteries",
+   "name_ko": "폐동맥",
+   "name_en": "cv.pulmonary_arteries",
+   "aliases": [
+    "허파동맥"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "right_pulmonary_artery"
+    },
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_pulmonary_artery"
+    },
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_lung_other_pulmonary_arteries"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2041",
+    "FJ2044",
+    "FJ2881",
+    "FJ2882",
+    "FJ2883",
+    "FJ2884",
+    "FJ2885",
+    "FJ2886",
+    "FJ2887",
+    "FJ2888",
+    "FJ2889",
+    "FJ2890",
+    "FJ2891",
+    "FJ2892",
+    "FJ2893",
+    "FJ2894",
+    "FJ2895",
+    "FJ2896",
+    "FJ2897",
+    "FJ2898",
+    "FJ2899",
+    "FJ2900",
+    "FJ2901",
+    "FJ2902",
+    "FJ2903",
+    "FJ2904",
+    "FJ2905",
+    "FJ2906",
+    "FJ2907",
+    "FJ2908",
+    "FJ2909",
+    "FJ2910",
+    "FJ2911",
+    "FJ2912",
+    "FJ2913",
+    "FJ2914",
+    "FJ2915",
+    "FJ2916",
+    "FJ2917",
+    "FJ2918",
+    "FJ2919",
+    "FJ2920",
+    "FJ2921",
+    "FJ2922",
+    "FJ2923",
+    "FJ2924",
+    "FJ2967",
+    "FJ2968",
+    "FJ2969",
+    "FJ2970",
+    "FJ2971",
+    "FJ2972",
+    "FJ2973",
+    "FJ2974",
+    "FJ2975",
+    "FJ2976",
+    "FJ2977",
+    "FJ2978",
+    "FJ2979",
+    "FJ2980",
+    "FJ2981",
+    "FJ2982",
+    "FJ2983",
+    "FJ2984",
+    "FJ2985",
+    "FJ2986",
+    "FJ2987",
+    "FJ2988",
+    "FJ2989",
+    "FJ2990",
+    "FJ2991",
+    "FJ2992",
+    "FJ2993",
+    "FJ2994",
+    "FJ2995",
+    "FJ2996",
+    "FJ2997",
+    "FJ2998",
+    "FJ2999",
+    "FJ3000",
+    "FJ3001",
+    "FJ3002",
+    "FJ3003",
+    "FJ3004",
+    "FJ3005",
+    "FJ3006",
+    "FJ3007",
+    "FJ3008",
+    "FJ3009",
+    "FJ3010",
+    "FJ3011",
+    "FJ3012",
+    "FJ3013",
+    "FJ3014",
+    "FJ3015",
+    "FJ3016",
+    "FJ3017",
+    "FJ3018",
+    "FJ3019"
+   ],
+   "triangle_count": 47064,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.pulmonary_trunk",
+   "name_ko": "폐동맥줄기",
+   "name_en": "pulmonary trunk",
+   "aliases": [
+    "폐동맥간",
+    "허파동맥줄기",
+    "pulmonary artery (trunk)",
+    "trunk of pulmonary arterial tree"
+   ],
+   "fma_id": "FMA8612",
+   "uberon_id": "UBERON:0002333",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "pulmonary_trunk"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2966"
+   ],
+   "triangle_count": 1302,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.pulmonary_veins",
+   "name_ko": "폐정맥",
+   "name_en": "cv.pulmonary_veins",
+   "aliases": [
+    "허파정맥"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "right_superior_pulmonary_vein"
+    },
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "right_inferior_pulmonary_vein"
+    },
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_superior_pulmonary_vein"
+    },
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_inferior_pulmonary_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2925",
+    "FJ2926",
+    "FJ2927",
+    "FJ2928",
+    "FJ2929",
+    "FJ2930",
+    "FJ2931",
+    "FJ2932",
+    "FJ2933",
+    "FJ2934",
+    "FJ2935",
+    "FJ2936",
+    "FJ2937",
+    "FJ2938",
+    "FJ2939",
+    "FJ2940",
+    "FJ2941",
+    "FJ2942",
+    "FJ2943",
+    "FJ2944",
+    "FJ2945",
+    "FJ2946",
+    "FJ2947",
+    "FJ2948",
+    "FJ2949",
+    "FJ2950",
+    "FJ2951",
+    "FJ2952",
+    "FJ2953",
+    "FJ2954",
+    "FJ2955",
+    "FJ2956",
+    "FJ2957",
+    "FJ2958",
+    "FJ2959",
+    "FJ2960",
+    "FJ2961",
+    "FJ2962",
+    "FJ2963",
+    "FJ2964",
+    "FJ2965",
+    "FJ3020",
+    "FJ3021",
+    "FJ3022",
+    "FJ3023",
+    "FJ3024",
+    "FJ3025",
+    "FJ3026",
+    "FJ3027",
+    "FJ3028",
+    "FJ3029",
+    "FJ3030",
+    "FJ3031",
+    "FJ3032",
+    "FJ3033",
+    "FJ3034",
+    "FJ3035",
+    "FJ3036",
+    "FJ3037",
+    "FJ3038",
+    "FJ3039",
+    "FJ3040",
+    "FJ3041",
+    "FJ3042",
+    "FJ3043",
+    "FJ3044",
+    "FJ3045",
+    "FJ3046",
+    "FJ3047",
+    "FJ3048",
+    "FJ3049",
+    "FJ3050",
+    "FJ3051",
+    "FJ3052",
+    "FJ3053",
+    "FJ3054",
+    "FJ3055",
+    "FJ3056",
+    "FJ3057",
+    "FJ3058",
+    "FJ3059",
+    "FJ3060",
+    "FJ3061",
+    "FJ3062",
+    "FJ3063",
+    "FJ3064",
+    "FJ3065",
+    "FJ3066",
+    "FJ3067",
+    "FJ3068",
+    "FJ3069",
+    "FJ3070"
+   ],
+   "triangle_count": 23546,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.pv.left_inferior",
+   "name_ko": "좌하폐정맥",
+   "name_en": "left inferior pulmonary vein",
+   "aliases": [
+    "Left inferior pulmonary venous tree",
+    "Left lower lobar vein"
+   ],
+   "fma_id": "FMA49913",
+   "uberon_id": "UBERON:8920017",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_inferior_pulmonary_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2944",
+    "FJ2945",
+    "FJ2946",
+    "FJ2948",
+    "FJ2949",
+    "FJ2950",
+    "FJ2951",
+    "FJ2952",
+    "FJ2953",
+    "FJ2954",
+    "FJ2955",
+    "FJ2956",
+    "FJ2957",
+    "FJ2959",
+    "FJ2960"
+   ],
+   "triangle_count": 4554,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.pv.left_superior",
+   "name_ko": "좌상폐정맥",
+   "name_en": "left superior pulmonary vein",
+   "aliases": [
+    "Left superior pulmonary venous tree"
+   ],
+   "fma_id": "FMA49916",
+   "uberon_id": "UBERON:8920019",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "left_superior_pulmonary_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2925",
+    "FJ2926",
+    "FJ2927",
+    "FJ2928",
+    "FJ2929",
+    "FJ2930",
+    "FJ2931",
+    "FJ2932",
+    "FJ2933",
+    "FJ2934",
+    "FJ2935",
+    "FJ2936",
+    "FJ2937",
+    "FJ2938",
+    "FJ2939",
+    "FJ2940",
+    "FJ2941",
+    "FJ2942",
+    "FJ2943",
+    "FJ2947",
+    "FJ2958",
+    "FJ2961",
+    "FJ2962",
+    "FJ2963",
+    "FJ2964",
+    "FJ2965"
+   ],
+   "triangle_count": 6722,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.pv.right_inferior",
+   "name_ko": "우하폐정맥",
+   "name_en": "right inferior pulmonary vein",
+   "aliases": [
+    "Right inferior pulmonary venous tree",
+    "Right lower lobar vein"
+   ],
+   "fma_id": "FMA49911",
+   "uberon_id": "UBERON:8920016",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "right_inferior_pulmonary_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3040",
+    "FJ3041",
+    "FJ3043",
+    "FJ3044",
+    "FJ3045",
+    "FJ3046",
+    "FJ3047",
+    "FJ3048",
+    "FJ3049",
+    "FJ3050",
+    "FJ3051",
+    "FJ3052",
+    "FJ3054",
+    "FJ3055",
+    "FJ3056",
+    "FJ3057",
+    "FJ3058",
+    "FJ3059",
+    "FJ3060",
+    "FJ3061",
+    "FJ3062",
+    "FJ3063",
+    "FJ3065",
+    "FJ3066"
+   ],
+   "triangle_count": 5524,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.pv.right_superior",
+   "name_ko": "우상폐정맥",
+   "name_en": "right superior pulmonary vein",
+   "aliases": [
+    "Right superior pulmonary venous tree"
+   ],
+   "fma_id": "FMA49914",
+   "uberon_id": "UBERON:8920018",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "right_superior_pulmonary_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3020",
+    "FJ3021",
+    "FJ3022",
+    "FJ3023",
+    "FJ3024",
+    "FJ3025",
+    "FJ3026",
+    "FJ3027",
+    "FJ3028",
+    "FJ3029",
+    "FJ3030",
+    "FJ3031",
+    "FJ3032",
+    "FJ3033",
+    "FJ3034",
+    "FJ3035",
+    "FJ3036",
+    "FJ3037",
+    "FJ3038",
+    "FJ3039",
+    "FJ3042",
+    "FJ3053",
+    "FJ3064",
+    "FJ3067",
+    "FJ3068",
+    "FJ3069",
+    "FJ3070"
+   ],
+   "triangle_count": 6746,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_atrium",
+   "name_ko": "우심방",
+   "name_en": "right cardiac atrium",
+   "aliases": [
+    "오른심방",
+    "cardiac right atrium",
+    "heart right atrium",
+    "right atrium",
+    "right atrium of heart"
+   ],
+   "fma_id": "FMA7096",
+   "uberon_id": "UBERON:0002078",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [
+    "cv.right_atrium.cavity",
+    "cv.valve.tricuspid"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_wall_right_atrium"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_right_atrium"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2424",
+    "FJ2439"
+   ],
+   "triangle_count": 20028,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_atrium.cavity",
+   "name_ko": "우심방 내강",
+   "name_en": "cavity of right atrium",
+   "aliases": [
+    "우심방 안",
+    "right atrial cavity"
+   ],
+   "fma_id": "FMA11359",
+   "uberon_id": "UBERON:0016522",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_atrium",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_right_atrium"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2424"
+   ],
+   "triangle_count": 2244,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_atrium.wall",
+   "name_ko": "우심방벽",
+   "name_en": "wall of right atrium",
+   "aliases": [],
+   "fma_id": "FMA9457",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_wall_right_atrium"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2439"
+   ],
+   "triangle_count": 17784,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_axillary_artery",
+   "name_ko": "오른겨드랑동맥",
+   "name_en": "right axillary artery",
+   "aliases": [
+    "우액와동맥"
+   ],
+   "fma_id": "FMA22655",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_axillary_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2268"
+   ],
+   "triangle_count": 1826,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_axillary_vein",
+   "name_ko": "오른겨드랑정맥",
+   "name_en": "right axillary vein",
+   "aliases": [
+    "우액와정맥"
+   ],
+   "fma_id": "FMA13330",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_axillary_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2269"
+   ],
+   "triangle_count": 2146,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_basilic_vein",
+   "name_ko": "오른자쪽피부정맥",
+   "name_en": "right basilic vein",
+   "aliases": [
+    "척측피정맥"
+   ],
+   "fma_id": "FMA22909",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_basilic_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2270"
+   ],
+   "triangle_count": 18150,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_brachial_artery",
+   "name_ko": "오른위팔동맥",
+   "name_en": "right brachial artery",
+   "aliases": [
+    "우상완동맥"
+   ],
+   "fma_id": "FMA22691",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_brachial_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2271"
+   ],
+   "triangle_count": 3112,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_brachiocephalic_vein",
+   "name_ko": "오른팔머리정맥",
+   "name_en": "right brachiocephalic vein",
+   "aliases": [
+    "우완두정맥"
+   ],
+   "fma_id": "FMA4751",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [
+    "cv.right_internal_jugular_vein",
+    "cv.right_subclavian_vein"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_brachiocephalic_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3583"
+   ],
+   "triangle_count": 546,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_cephalic_vein",
+   "name_ko": "오른노쪽피부정맥",
+   "name_en": "right cephalic vein",
+   "aliases": [
+    "요측피정맥",
+    "두정맥"
+   ],
+   "fma_id": "FMA13325",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_cephalic_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2272"
+   ],
+   "triangle_count": 22622,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_common_carotid_artery",
+   "name_ko": "오른온목동맥",
+   "name_en": "right common carotid artery plus branches",
+   "aliases": [
+    "우총경동맥",
+    "오른쪽 온목동맥",
+    "right common carotid artery",
+    "trunk of right common carotid tree"
+   ],
+   "fma_id": "FMA3941",
+   "uberon_id": "UBERON:0001531",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.brachiocephalic_artery",
+   "children": [
+    "reg.right_internal_carotid"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_common_carotid_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3564"
+   ],
+   "triangle_count": 884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_common_iliac_artery",
+   "name_ko": "오른온엉덩동맥",
+   "name_en": "right common iliac artery",
+   "aliases": [
+    "우총장골동맥",
+    "trunk of right common iliac arterial tree"
+   ],
+   "fma_id": "FMA14765",
+   "uberon_id": "UBERON:0035322",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [
+    "cv.right_external_iliac_artery"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_common_iliac_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3565"
+   ],
+   "triangle_count": 220,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_common_iliac_vein",
+   "name_ko": "오른온엉덩정맥",
+   "name_en": "right common iliac vein",
+   "aliases": [
+    "우총장골정맥"
+   ],
+   "fma_id": "FMA21387",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_common_iliac_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3566"
+   ],
+   "triangle_count": 358,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_external_iliac_artery",
+   "name_ko": "오른바깥엉덩동맥",
+   "name_en": "right external iliac artery",
+   "aliases": [
+    "우외장골동맥"
+   ],
+   "fma_id": "FMA18806",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_common_iliac_artery",
+   "children": [
+    "cv.right_femoral_artery"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_external_iliac_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3567"
+   ],
+   "triangle_count": 396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_external_iliac_vein",
+   "name_ko": "오른바깥엉덩정맥",
+   "name_en": "right external iliac vein",
+   "aliases": [
+    "우외장골정맥"
+   ],
+   "fma_id": "FMA18885",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_external_iliac_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3568"
+   ],
+   "triangle_count": 724,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_femoral_artery",
+   "name_ko": "오른넙다리동맥",
+   "name_en": "right femoral artery",
+   "aliases": [
+    "우대퇴동맥"
+   ],
+   "fma_id": "FMA70249",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_external_iliac_artery",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_femoral_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2143"
+   ],
+   "triangle_count": 752,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_femoral_vein",
+   "name_ko": "오른넙다리정맥",
+   "name_en": "right femoral vein",
+   "aliases": [
+    "우대퇴정맥"
+   ],
+   "fma_id": "FMA21188",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_femoral_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2144"
+   ],
+   "triangle_count": 658,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_great_saphenous_vein",
+   "name_ko": "오른큰두렁정맥",
+   "name_en": "right great saphenous vein",
+   "aliases": [
+    "우대복재정맥"
+   ],
+   "fma_id": "FMA21379",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_great_saphenous_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2145"
+   ],
+   "triangle_count": 30036,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_internal_jugular_vein",
+   "name_ko": "오른속목정맥",
+   "name_en": "right internal jugular vein",
+   "aliases": [
+    "우내경정맥"
+   ],
+   "fma_id": "FMA4754",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_brachiocephalic_vein",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_internal_jugular_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3585"
+   ],
+   "triangle_count": 226,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_pulmonary_artery",
+   "name_ko": "우폐동맥",
+   "name_en": "right pulmonary artery",
+   "aliases": [
+    "right main pulmonary artery",
+    "right pulmonary arterial tree"
+   ],
+   "fma_id": "FMA50872",
+   "uberon_id": "UBERON:0001651",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-pulmonary-vessels",
+     "node": "right_pulmonary_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "element_file_ids": [
+    "FJ2041",
+    "FJ2044",
+    "FJ2967",
+    "FJ2968",
+    "FJ2969",
+    "FJ2970",
+    "FJ2971",
+    "FJ2972",
+    "FJ2973",
+    "FJ2974",
+    "FJ2975",
+    "FJ2976",
+    "FJ2977",
+    "FJ2978",
+    "FJ2979",
+    "FJ2980",
+    "FJ2981",
+    "FJ2982",
+    "FJ2983",
+    "FJ2984",
+    "FJ2985",
+    "FJ2986",
+    "FJ2987",
+    "FJ2988",
+    "FJ2989",
+    "FJ2990",
+    "FJ2991",
+    "FJ2992",
+    "FJ2993",
+    "FJ2994",
+    "FJ2995",
+    "FJ2996",
+    "FJ2997",
+    "FJ2998",
+    "FJ2999",
+    "FJ3000",
+    "FJ3001",
+    "FJ3002",
+    "FJ3003",
+    "FJ3004",
+    "FJ3005",
+    "FJ3006",
+    "FJ3007",
+    "FJ3008",
+    "FJ3009",
+    "FJ3010",
+    "FJ3011",
+    "FJ3012",
+    "FJ3013",
+    "FJ3014",
+    "FJ3015",
+    "FJ3016",
+    "FJ3017",
+    "FJ3018",
+    "FJ3019"
+   ],
+   "triangle_count": 19962,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_subclavian_artery",
+   "name_ko": "오른빗장밑동맥",
+   "name_en": "right subclavian artery",
+   "aliases": [
+    "우쇄골하동맥",
+    "arteria subclavia dextra"
+   ],
+   "fma_id": "FMA3953",
+   "uberon_id": "UBERON:0001534",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.brachiocephalic_artery",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_subclavian_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3579"
+   ],
+   "triangle_count": 452,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_subclavian_vein",
+   "name_ko": "오른빗장밑정맥",
+   "name_en": "right subclavian vein",
+   "aliases": [
+    "우쇄골하정맥"
+   ],
+   "fma_id": "FMA4755",
+   "uberon_id": null,
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_brachiocephalic_vein",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-systemic-vessels",
+     "node": "right_subclavian_vein"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-systemic-vessels"
+   ],
+   "element_file_ids": [
+    "FJ3587"
+   ],
+   "triangle_count": 368,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_ventricle",
+   "name_ko": "우심실",
+   "name_en": "heart right ventricle",
+   "aliases": [
+    "오른심실",
+    "cardiac right ventricle",
+    "right ventricle",
+    "right ventricle of heart"
+   ],
+   "fma_id": "FMA7098",
+   "uberon_id": "UBERON:0002080",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [
+    "cv.right_ventricle.cavity"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_right_ventricle"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2423"
+   ],
+   "triangle_count": 1918,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.right_ventricle.cavity",
+   "name_ko": "우심실 내강",
+   "name_en": "cavity of right ventricle",
+   "aliases": [
+    "right ventricle lumen",
+    "right ventricular cavity"
+   ],
+   "fma_id": "FMA9291",
+   "uberon_id": "UBERON:0016509",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_ventricle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_cavity_right_ventricle"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2423"
+   ],
+   "triangle_count": 1918,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.superior_vena_cava",
+   "name_ko": "위대정맥",
+   "name_en": "anterior vena cava",
+   "aliases": [
+    "상대정맥",
+    "superior caval vein",
+    "superior vena cava"
+   ],
+   "fma_id": "FMA4720",
+   "uberon_id": "UBERON:0001585",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-vena-cava",
+     "node": "superior_vena_cava"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-vena-cava"
+   ],
+   "element_file_ids": [
+    "FJ3645"
+   ],
+   "triangle_count": 598,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.valve.aortic",
+   "name_ko": "대동맥판막",
+   "name_en": "aortic valve",
+   "aliases": [
+    "대동맥판"
+   ],
+   "fma_id": "FMA7236",
+   "uberon_id": "UBERON:0002137",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_aortic"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2426",
+    "FJ2431",
+    "FJ2435"
+   ],
+   "triangle_count": 2150,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.valve.mitral",
+   "name_ko": "승모판막",
+   "name_en": "mitral valve",
+   "aliases": [
+    "승모판",
+    "이첨판",
+    "좌방실판",
+    "left atrioventricular valve",
+    "valva atrioventricularis sinistra"
+   ],
+   "fma_id": "FMA7235",
+   "uberon_id": "UBERON:0002135",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_mitral"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2420",
+    "FJ2432"
+   ],
+   "triangle_count": 11378,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.valve.pulmonary",
+   "name_ko": "폐동맥판막",
+   "name_en": "pulmonary valve",
+   "aliases": [
+    "폐동맥판",
+    "허파동맥판",
+    "pulmonic valve"
+   ],
+   "fma_id": "FMA7246",
+   "uberon_id": "UBERON:0002146",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_pulmonary"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2417",
+    "FJ2427",
+    "FJ2434"
+   ],
+   "triangle_count": 3638,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.valve.tricuspid",
+   "name_ko": "삼첨판막",
+   "name_en": "tricuspid valve",
+   "aliases": [
+    "삼첨판",
+    "우방실판",
+    "right atrioventricular valve",
+    "valva atrioventricularis dextra"
+   ],
+   "fma_id": "FMA7234",
+   "uberon_id": "UBERON:0002134",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_atrium",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_tricuspid"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2421",
+    "FJ2433",
+    "FJ2436"
+   ],
+   "triangle_count": 17612,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "cv.valves",
+   "name_ko": "심장판막",
+   "name_en": "cv.valves",
+   "aliases": [
+    "판막"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "cardiovascular",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_tricuspid"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_mitral"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_pulmonary"
+    },
+    {
+     "asset_id": "bp3d-cv-heart",
+     "node": "heart_valve_aortic"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-cv-heart"
+   ],
+   "element_file_ids": [
+    "FJ2417",
+    "FJ2420",
+    "FJ2421",
+    "FJ2426",
+    "FJ2427",
+    "FJ2431",
+    "FJ2432",
+    "FJ2433",
+    "FJ2434",
+    "FJ2435",
+    "FJ2436"
+   ],
+   "triangle_count": 34778,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.right_internal_carotid",
+   "name_ko": "오른속목동맥",
+   "name_en": "right internal carotid artery",
+   "aliases": [
+    "arteria carotis interna dextra"
+   ],
+   "fma_id": "FMA3949",
+   "uberon_id": "UBERON:0007143",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cardiovascular",
+   "parent_id": "cv.right_common_carotid_artery",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-carotid-branch",
+     "node": "right_internal_carotid_artery"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-carotid-branch"
+   ],
+   "element_file_ids": [
+    "FJ1682"
+   ],
+   "triangle_count": 1272,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.ascending_colon",
+   "name_ko": "오름잘록창자",
+   "name_en": "ascending colon",
+   "aliases": [
+    "상행결장",
+    "colon ascendens"
+   ],
+   "fma_id": "FMA14545",
+   "uberon_id": "UBERON:0001156",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "ascending_colon"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2566"
+   ],
+   "triangle_count": 3310,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.caecum",
+   "name_ko": "막창자",
+   "name_en": "caecum",
+   "aliases": [
+    "맹장",
+    "cecum",
+    "intestinum crassum caecum"
+   ],
+   "fma_id": "FMA14541",
+   "uberon_id": "UBERON:0001153",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "cecum"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2599"
+   ],
+   "triangle_count": 288,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.descending_colon",
+   "name_ko": "내림잘록창자",
+   "name_en": "descending colon",
+   "aliases": [
+    "하행결장",
+    "colon descendens"
+   ],
+   "fma_id": "FMA14547",
+   "uberon_id": "UBERON:0001158",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "descending_colon"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2567"
+   ],
+   "triangle_count": 5588,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.esophagus",
+   "name_ko": "식도",
+   "name_en": "esophagus",
+   "aliases": [
+    "gullet",
+    "oesophagus"
+   ],
+   "fma_id": "FMA7131",
+   "uberon_id": "UBERON:0001043",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "esophagus"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2563"
+   ],
+   "triangle_count": 578,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.gallbladder",
+   "name_ko": "쓸개",
+   "name_en": "gallbladder",
+   "aliases": [
+    "담낭",
+    "cholecyst",
+    "gall bladder"
+   ],
+   "fma_id": "FMA7202",
+   "uberon_id": "UBERON:0002110",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "gallbladder"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2817"
+   ],
+   "triangle_count": 2396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.liver",
+   "name_ko": "간",
+   "name_en": "liver",
+   "aliases": [],
+   "fma_id": "FMA7197",
+   "uberon_id": "UBERON:0002107",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "liver"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ1883",
+    "FJ1893",
+    "FJ1913",
+    "FJ1914",
+    "FJ1916",
+    "FJ2386",
+    "FJ2404",
+    "FJ2405",
+    "FJ2409",
+    "FJ2415",
+    "FJ2416",
+    "FJ2816",
+    "FJ2818",
+    "FJ2819",
+    "FJ2820",
+    "FJ2821",
+    "FJ2822",
+    "FJ2823",
+    "FJ2824",
+    "FJ3071",
+    "FJ3072",
+    "FJ3073",
+    "FJ3074",
+    "FJ3075",
+    "FJ3076",
+    "FJ3077",
+    "FJ3081",
+    "FJ3083",
+    "FJ3086",
+    "FJ3088",
+    "FJ3089",
+    "FJ3090",
+    "FJ3091",
+    "FJ3092",
+    "FJ3093",
+    "FJ3095",
+    "FJ3096",
+    "FJ3102",
+    "FJ3103",
+    "FJ3104",
+    "FJ3105",
+    "FJ3106",
+    "FJ3107",
+    "FJ3108",
+    "FJ3109",
+    "FJ3110",
+    "FJ3111",
+    "FJ3112",
+    "FJ3113",
+    "FJ3114",
+    "FJ3115",
+    "FJ3116",
+    "FJ3117",
+    "FJ3122",
+    "FJ3123",
+    "FJ3124",
+    "FJ3125",
+    "FJ3126",
+    "FJ3127",
+    "FJ3128"
+   ],
+   "triangle_count": 191622,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.rectum",
+   "name_ko": "곧창자",
+   "name_en": "rectum",
+   "aliases": [
+    "직장",
+    "terminal portion of intestine"
+   ],
+   "fma_id": "FMA14544",
+   "uberon_id": "UBERON:0001052",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "rectum"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2571"
+   ],
+   "triangle_count": 2118,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.stomach",
+   "name_ko": "위",
+   "name_en": "stomach",
+   "aliases": [],
+   "fma_id": "FMA7148",
+   "uberon_id": "UBERON:0000945",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "stomach"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2564"
+   ],
+   "triangle_count": 1810,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.transverse_colon",
+   "name_ko": "가로잘록창자",
+   "name_en": "transverse colon",
+   "aliases": [
+    "횡행결장",
+    "colon transversum"
+   ],
+   "fma_id": "FMA14546",
+   "uberon_id": "UBERON:0001157",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-digestive",
+     "node": "transverse_colon"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-digestive"
+   ],
+   "element_file_ids": [
+    "FJ2572"
+   ],
+   "triangle_count": 3472,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.pancreas",
+   "name_ko": "이자",
+   "name_en": "pancreas",
+   "aliases": [
+    "췌장"
+   ],
+   "fma_id": "FMA7198",
+   "uberon_id": "UBERON:0001264",
+   "anatomical_system": "digestive",
+   "anatomical_group": "digestive",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-pancreas",
+     "node": "pancreas"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-pancreas"
+   ],
+   "element_file_ids": [
+    "FJ1895"
+   ],
+   "triangle_count": 4890,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.spleen",
+   "name_ko": "지라",
+   "name_en": "spleen",
+   "aliases": [
+    "비장"
+   ],
+   "fma_id": "FMA7196",
+   "uberon_id": "UBERON:0002106",
+   "anatomical_system": "lymphatic_immune",
+   "anatomical_group": "lymphatic",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-spleen",
+     "node": "spleen"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-spleen"
+   ],
+   "element_file_ids": [
+    "FJ2561"
+   ],
+   "triangle_count": 1330,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.left_femur",
+   "name_ko": "왼넙다리뼈",
+   "name_en": "left femur",
+   "aliases": [
+    "좌측 대퇴골"
+   ],
+   "fma_id": "FMA24475",
+   "uberon_id": null,
+   "anatomical_system": "skeletal",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-musculoskeletal",
+     "node": "left_femur"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-musculoskeletal"
+   ],
+   "element_file_ids": [
+    "FJ3259"
+   ],
+   "triangle_count": 3204,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.long_head_of_left_biceps_brachii",
+   "name_ko": "long head of left biceps brachii",
+   "name_en": "long head of left biceps brachii",
+   "aliases": [],
+   "fma_id": "FMA37687",
+   "uberon_id": null,
+   "anatomical_system": "muscular",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-musculoskeletal",
+     "node": "long_head_of_left_biceps_brachii"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-musculoskeletal"
+   ],
+   "element_file_ids": [
+    "FJ1478M"
+   ],
+   "triangle_count": 1426,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.right_femur",
+   "name_ko": "오른넙다리뼈",
+   "name_en": "right femur",
+   "aliases": [
+    "우측 대퇴골"
+   ],
+   "fma_id": "FMA24474",
+   "uberon_id": null,
+   "anatomical_system": "skeletal",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-musculoskeletal",
+     "node": "right_femur"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-musculoskeletal"
+   ],
+   "element_file_ids": [
+    "FJ3365"
+   ],
+   "triangle_count": 3102,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.right_humerus",
+   "name_ko": "오른위팔뼈",
+   "name_en": "right humerus",
+   "aliases": [
+    "우측 상완골"
+   ],
+   "fma_id": "FMA23130",
+   "uberon_id": null,
+   "anatomical_system": "skeletal",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-musculoskeletal",
+     "node": "right_humerus"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-musculoskeletal"
+   ],
+   "element_file_ids": [
+    "FJ3368"
+   ],
+   "triangle_count": 3784,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.short_head_of_left_biceps_brachii",
+   "name_ko": "short head of left biceps brachii",
+   "name_en": "short head of left biceps brachii",
+   "aliases": [],
+   "fma_id": "FMA37685",
+   "uberon_id": null,
+   "anatomical_system": "muscular",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-musculoskeletal",
+     "node": "short_head_of_left_biceps_brachii"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-musculoskeletal"
+   ],
+   "element_file_ids": [
+    "FJ1512M"
+   ],
+   "triangle_count": 1856,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ctx.costal_cartilages",
+   "name_ko": "갈비연골",
+   "name_en": "ctx.costal_cartilages",
+   "aliases": [
+    "늑연골"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "costal_cartilages"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rib-cage"
+   ],
+   "element_file_ids": [
+    "FJ3239",
+    "FJ3242",
+    "FJ3245",
+    "FJ3248",
+    "FJ3251",
+    "FJ3254",
+    "FJ3255",
+    "FJ3333",
+    "FJ3335",
+    "FJ3337",
+    "FJ3339",
+    "FJ3341",
+    "FJ3343",
+    "FJ3345"
+   ],
+   "triangle_count": 15234,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ctx.left_ribs",
+   "name_ko": "왼쪽 갈비뼈",
+   "name_en": "ctx.left_ribs",
+   "aliases": [
+    "좌측 늑골"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "left_ribs"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rib-cage"
+   ],
+   "element_file_ids": [
+    "FJ3225",
+    "FJ3226",
+    "FJ3227",
+    "FJ3228",
+    "FJ3229",
+    "FJ3230",
+    "FJ3231",
+    "FJ3232",
+    "FJ3233",
+    "FJ3234",
+    "FJ3235",
+    "FJ3236"
+   ],
+   "triangle_count": 85402,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ctx.rib_cage",
+   "name_ko": "가슴우리",
+   "name_en": "thoracic rib cage",
+   "aliases": [
+    "흉곽",
+    "갈비뼈",
+    "cavea thoracis",
+    "rib cage",
+    "thoracic cage"
+   ],
+   "fma_id": "FMA7480",
+   "uberon_id": "UBERON:0003252",
+   "anatomical_system": "skeletal",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [
+    "ctx.sternum"
+   ],
+   "objects": [
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "costal_cartilages"
+    },
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "left_ribs"
+    },
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "right_ribs"
+    },
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "sternum"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rib-cage"
+   ],
+   "element_file_ids": [
+    "FJ3153",
+    "FJ3178",
+    "FJ3225",
+    "FJ3226",
+    "FJ3227",
+    "FJ3228",
+    "FJ3229",
+    "FJ3230",
+    "FJ3231",
+    "FJ3232",
+    "FJ3233",
+    "FJ3234",
+    "FJ3235",
+    "FJ3236",
+    "FJ3239",
+    "FJ3242",
+    "FJ3245",
+    "FJ3248",
+    "FJ3251",
+    "FJ3254",
+    "FJ3255",
+    "FJ3290",
+    "FJ3330",
+    "FJ3331",
+    "FJ3332",
+    "FJ3333",
+    "FJ3334",
+    "FJ3335",
+    "FJ3336",
+    "FJ3337",
+    "FJ3338",
+    "FJ3339",
+    "FJ3340",
+    "FJ3341",
+    "FJ3342",
+    "FJ3343",
+    "FJ3344",
+    "FJ3345",
+    "FJ3346",
+    "FJ3347",
+    "FJ3348"
+   ],
+   "triangle_count": 194110,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ctx.right_ribs",
+   "name_ko": "오른쪽 갈비뼈",
+   "name_en": "ctx.right_ribs",
+   "aliases": [
+    "우측 늑골"
+   ],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "right_ribs"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rib-cage"
+   ],
+   "element_file_ids": [
+    "FJ3330",
+    "FJ3331",
+    "FJ3332",
+    "FJ3334",
+    "FJ3336",
+    "FJ3338",
+    "FJ3340",
+    "FJ3342",
+    "FJ3344",
+    "FJ3346",
+    "FJ3347",
+    "FJ3348"
+   ],
+   "triangle_count": 85360,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ctx.sternum",
+   "name_ko": "복장뼈",
+   "name_en": "sternum",
+   "aliases": [
+    "흉골",
+    "vertebrate sternum"
+   ],
+   "fma_id": "FMA7485",
+   "uberon_id": "UBERON:0000975",
+   "anatomical_system": "skeletal",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": "ctx.rib_cage",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rib-cage",
+     "node": "sternum"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rib-cage"
+   ],
+   "element_file_ids": [
+    "FJ3153",
+    "FJ3178",
+    "FJ3290"
+   ],
+   "triangle_count": 8114,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.diaphragm",
+   "name_ko": "가로막",
+   "name_en": "diaphragm",
+   "aliases": [
+    "횡격막",
+    "diaphragm muscle",
+    "diaphragm of thorax",
+    "thoracic diaphragm"
+   ],
+   "fma_id": "FMA13295",
+   "uberon_id": "UBERON:0001103",
+   "anatomical_system": "muscular",
+   "anatomical_group": "musculoskeletal",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-diaphragm",
+     "node": "diaphragm"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-diaphragm"
+   ],
+   "element_file_ids": [
+    "FJ3131"
+   ],
+   "triangle_count": 68522,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.thyroid_gland",
+   "name_ko": "갑상샘",
+   "name_en": "thyroid gland",
+   "aliases": [
+    "갑상선",
+    "thyroid"
+   ],
+   "fma_id": "FMA9603",
+   "uberon_id": "UBERON:0002046",
+   "anatomical_system": "endocrine",
+   "anatomical_group": "nerves_endocrine_za",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-reg-nerves-thyroid",
+     "node": "thyroid_gland"
+    }
+   ],
+   "asset_ids": [
+    "za-reg-nerves-thyroid"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.left_vagus_nerve",
+   "name_ko": "왼미주신경",
+   "name_en": "reg.left_vagus_nerve",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "nerves_endocrine_za",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-reg-nerves-thyroid",
+     "node": "left_vagus_nerve"
+    }
+   ],
+   "asset_ids": [
+    "za-reg-nerves-thyroid"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.right_vagus_nerve",
+   "name_ko": "오른미주신경",
+   "name_en": "reg.right_vagus_nerve",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "nerves_endocrine_za",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-reg-nerves-thyroid",
+     "node": "right_vagus_nerve"
+    }
+   ],
+   "asset_ids": [
+    "za-reg-nerves-thyroid"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.sympathetic_trunk",
+   "name_ko": "교감신경줄기",
+   "name_en": "reg.sympathetic_trunk",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "nerves_endocrine_za",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-reg-nerves-thyroid",
+     "node": "right_sympathetic_trunk"
+    }
+   ],
+   "asset_ids": [
+    "za-reg-nerves-thyroid"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.thyroid_gland",
+   "name_ko": "갑상샘",
+   "name_en": "reg.thyroid_gland",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "anatomical_system": "unassigned",
+   "anatomical_group": "nerves_endocrine_za",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-reg-nerves-thyroid",
+     "node": "thyroid_gland"
+    }
+   ],
+   "asset_ids": [
+    "za-reg-nerves-thyroid"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.brain",
+   "name_ko": "뇌",
+   "name_en": "brain",
+   "aliases": [],
+   "fma_id": "FMA50801",
+   "uberon_id": "UBERON:0000955",
+   "anatomical_system": "nervous",
+   "anatomical_group": "nervous",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-rep-brain",
+     "node": "brain"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-rep-brain"
+   ],
+   "element_file_ids": [
+    "FJ1730",
+    "FJ1731",
+    "FJ1732",
+    "FJ1733",
+    "FJ1738",
+    "FJ1739",
+    "FJ1740",
+    "FJ1743",
+    "FJ1744",
+    "FJ1745",
+    "FJ1746",
+    "FJ1747",
+    "FJ1748",
+    "FJ1749",
+    "FJ1750",
+    "FJ1751",
+    "FJ1758",
+    "FJ1759",
+    "FJ1760",
+    "FJ1762",
+    "FJ1767",
+    "FJ1769",
+    "FJ1770",
+    "FJ1775",
+    "FJ1779",
+    "FJ1780",
+    "FJ1781",
+    "FJ1783",
+    "FJ1784",
+    "FJ1785",
+    "FJ1786",
+    "FJ1787",
+    "FJ1788",
+    "FJ1789",
+    "FJ1790",
+    "FJ1791",
+    "FJ1792",
+    "FJ1795",
+    "FJ1797",
+    "FJ1798",
+    "FJ1800",
+    "FJ1801",
+    "FJ1806",
+    "FJ1807",
+    "FJ1808",
+    "FJ1810",
+    "FJ1814",
+    "FJ1817",
+    "FJ1822",
+    "FJ1826",
+    "FJ1828",
+    "FJ1830",
+    "FJ1831",
+    "FJ1833",
+    "FJ1834",
+    "FJ1835",
+    "FJ1836",
+    "FJ1841",
+    "FJ1842"
+   ],
+   "triangle_count": 322262,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.medulla_oblongata",
+   "name_ko": "숨뇌",
+   "name_en": "medulla oblongata",
+   "aliases": [
+    "연수",
+    "bulbus"
+   ],
+   "fma_id": "FMA62004",
+   "uberon_id": "UBERON:0001896",
+   "anatomical_system": "nervous",
+   "anatomical_group": "nervous",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-brainstem-spinal",
+     "node": "medulla_oblongata"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-brainstem-spinal"
+   ],
+   "element_file_ids": [
+    "FJ1769",
+    "FJ1831"
+   ],
+   "triangle_count": 12096,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.spinal_cord",
+   "name_ko": "척수",
+   "name_en": "spinal cord",
+   "aliases": [],
+   "fma_id": "FMA7647",
+   "uberon_id": "UBERON:0002240",
+   "anatomical_system": "nervous",
+   "anatomical_group": "nervous",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-brainstem-spinal",
+     "node": "spinal_cord"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-brainstem-spinal"
+   ],
+   "element_file_ids": [
+    "FJ1737"
+   ],
+   "triangle_count": 728,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.lower_lobe_of_left_lung",
+   "name_ko": "왼허파 아래엽",
+   "name_en": "lower lobe of left lung",
+   "aliases": [
+    "좌하엽",
+    "inferior lobe of left lung",
+    "left lower lobe",
+    "left lower lobe of lung",
+    "left lung caudal lobe",
+    "lobus inferior (pulmo sinister)",
+    "lobus inferior pulmonis sinistri"
+   ],
+   "fma_id": "FMA7371",
+   "uberon_id": "UBERON:0008953",
+   "anatomical_system": "respiratory",
+   "anatomical_group": "respiratory",
+   "parent_id": "cv.left_lung",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-resp-lung-lobes",
+     "node": "lower_lobe_of_left_lung"
+    }
+   ],
+   "asset_ids": [
+    "za-resp-lung-lobes"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.lower_lobe_of_right_lung",
+   "name_ko": "오른허파 아래엽",
+   "name_en": "lower lobe of right lung",
+   "aliases": [
+    "우하엽",
+    "inferior lobe of right lung",
+    "lobus inferior (pulmo dexter)",
+    "lobus inferior pulmonis dextri",
+    "right caudal lobe of lung",
+    "right lower lobe",
+    "right lower lobe of lung"
+   ],
+   "fma_id": "FMA7337",
+   "uberon_id": "UBERON:0002171",
+   "anatomical_system": "respiratory",
+   "anatomical_group": "respiratory",
+   "parent_id": "cv.right_lung",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-resp-lung-lobes",
+     "node": "lower_lobe_of_right_lung"
+    }
+   ],
+   "asset_ids": [
+    "za-resp-lung-lobes"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.middle_lobe_of_right_lung",
+   "name_ko": "오른허파 중간엽",
+   "name_en": "middle lobe of right lung",
+   "aliases": [
+    "우중엽",
+    "intermediate lobe of right lung",
+    "lobus medius pulmonis dextri",
+    "middle lobe of lung",
+    "right lung middle lobe",
+    "right lung, middle lobe",
+    "right medial lobe of lung",
+    "right middle lobe of lung"
+   ],
+   "fma_id": "FMA7383",
+   "uberon_id": "UBERON:0002174",
+   "anatomical_system": "respiratory",
+   "anatomical_group": "respiratory",
+   "parent_id": "cv.right_lung",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-resp-lung-lobes",
+     "node": "middle_lobe_of_right_lung"
+    }
+   ],
+   "asset_ids": [
+    "za-resp-lung-lobes"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.upper_lobe_of_left_lung",
+   "name_ko": "왼허파 위엽",
+   "name_en": "upper lobe of left lung",
+   "aliases": [
+    "좌상엽",
+    "left lung cranial lobe",
+    "left upper lobe",
+    "left upper lobe of lung",
+    "lobus superior (pulmo sinister)",
+    "lobus superior pulmonis sinistri",
+    "superior lobe of left lung"
+   ],
+   "fma_id": "FMA7370",
+   "uberon_id": "UBERON:0008952",
+   "anatomical_system": "respiratory",
+   "anatomical_group": "respiratory",
+   "parent_id": "cv.left_lung",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-resp-lung-lobes",
+     "node": "upper_lobe_of_left_lung"
+    }
+   ],
+   "asset_ids": [
+    "za-resp-lung-lobes"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "ana.upper_lobe_of_right_lung",
+   "name_ko": "오른허파 위엽",
+   "name_en": "upper lobe of right lung",
+   "aliases": [
+    "우상엽",
+    "lobus superior (pulmo dexter)",
+    "lobus superior pulmonis dextri",
+    "right cranial lobe of lung",
+    "right lung cranial lobe",
+    "right upper lobe",
+    "right upper lobe of lung",
+    "superior lobe of right lung"
+   ],
+   "fma_id": "FMA7333",
+   "uberon_id": "UBERON:0002170",
+   "anatomical_system": "respiratory",
+   "anatomical_group": "respiratory",
+   "parent_id": "cv.right_lung",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "za-resp-lung-lobes",
+     "node": "upper_lobe_of_right_lung"
+    }
+   ],
+   "asset_ids": [
+    "za-resp-lung-lobes"
+   ],
+   "element_file_ids": [],
+   "triangle_count": null,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D -",
+   "license": "CC-BY-SA-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.left_adrenal_gland",
+   "name_ko": "왼부신",
+   "name_en": "left adrenal gland",
+   "aliases": [
+    "glandula suprarenalis sinister",
+    "left suprarenal gland"
+   ],
+   "fma_id": "FMA15630",
+   "uberon_id": "UBERON:0001234",
+   "anatomical_system": "endocrine",
+   "anatomical_group": "urinary_endocrine",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-kidneys-adrenals",
+     "node": "left_adrenal_gland"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-kidneys-adrenals"
+   ],
+   "element_file_ids": [
+    "FJ3129"
+   ],
+   "triangle_count": 3996,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.left_kidney",
+   "name_ko": "왼콩팥",
+   "name_en": "left kidney",
+   "aliases": [
+    "좌측 신장"
+   ],
+   "fma_id": "FMA7205",
+   "uberon_id": "UBERON:0004538",
+   "anatomical_system": "urinary",
+   "anatomical_group": "urinary_endocrine",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-kidneys-adrenals",
+     "node": "left_kidney"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-kidneys-adrenals"
+   ],
+   "element_file_ids": [
+    "FJ3145"
+   ],
+   "triangle_count": 2982,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.right_adrenal_gland",
+   "name_ko": "오른부신",
+   "name_en": "right adrenal gland",
+   "aliases": [
+    "glandula suprarenalis dexter",
+    "right suprarenal gland"
+   ],
+   "fma_id": "FMA15629",
+   "uberon_id": "UBERON:0001233",
+   "anatomical_system": "endocrine",
+   "anatomical_group": "urinary_endocrine",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-kidneys-adrenals",
+     "node": "right_adrenal_gland"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-kidneys-adrenals"
+   ],
+   "element_file_ids": [
+    "FJ3130"
+   ],
+   "triangle_count": 2294,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  },
+  {
+   "anatomical_id": "reg.right_kidney",
+   "name_ko": "오른콩팥",
+   "name_en": "right kidney",
+   "aliases": [
+    "우측 신장"
+   ],
+   "fma_id": "FMA7204",
+   "uberon_id": "UBERON:0004539",
+   "anatomical_system": "urinary",
+   "anatomical_group": "urinary_endocrine",
+   "parent_id": null,
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "bp3d-reg-kidneys-adrenals",
+     "node": "right_kidney"
+    }
+   ],
+   "asset_ids": [
+    "bp3d-reg-kidneys-adrenals"
+   ],
+   "element_file_ids": [
+    "FJ3147"
+   ],
+   "triangle_count": 2310,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "BodyParts3D, © The Database Center for Life Science licensed under CC Attributio",
+   "license": "CC-BY-4.0",
+   "verification_status": "REGISTRY_LINKED (모델 노드 ↔ 개념, 의학적 검토 전)",
+   "registry_model_status": "INTEGRATED",
+   "laterality": "RIGHT",
+   "notes": "전신 Registry에서 생성(tools/anatomy/make_whole_body_scene.py). 이름이 없는 구조는 영문으로 표시."
+  }
+ ]
+}

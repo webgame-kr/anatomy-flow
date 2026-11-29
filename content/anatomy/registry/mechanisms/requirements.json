@@ -1,0 +1,1469 @@
+{
+ "note": "기전별 필요 구조(용어 자동 연결, 검토 필요)·상태 변수·강의 쪽 번호. 원문 문장은 옮기지 않았다.",
+ "mechanisms": [
+  {
+   "mechanism_id": "cv.circulation",
+   "name_ko": "혈액순환 (폐순환·체순환)",
+   "system": "심혈관계",
+   "types": [
+    "circulation",
+    "transport"
+   ],
+   "required_structures": [
+    {
+     "term": "대정맥",
+     "anatomical_ids": [
+      "ana.vein"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "우심방",
+     "anatomical_ids": [
+      "cv.right_atrium"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "우심실",
+     "anatomical_ids": [
+      "cv.right_ventricle"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "폐동맥",
+     "anatomical_ids": [
+      "ana.pulmonary_artery"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "폐",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "폐정맥",
+     "anatomical_ids": [
+      "ana.pulmonary_vein"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "좌심방",
+     "anatomical_ids": [
+      "cv.left_atrium"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "좌심실",
+     "anatomical_ids": [
+      "cv.left_ventricle"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "대동맥",
+     "anatomical_ids": [
+      "cv.aorta"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "전신 조직",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "oxygenation",
+    "current_circulation",
+    "current_structure",
+    "completed_cycles"
+   ],
+   "references_pages": [
+    "건강사정6 p2–5, p23–26",
+    "성인간호학 상권 교재 p485, p610–611",
+    "산소화요구 p6"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.cardiac_cycle",
+   "name_ko": "심장주기",
+   "system": "심혈관계",
+   "types": [
+    "morph",
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "심방",
+     "anatomical_ids": [
+      "ana.cardiac_atrium"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "심실",
+     "anatomical_ids": [
+      "ana.cardiac_ventricle"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "방실판막",
+     "anatomical_ids": [
+      "ana.cardiac_valve"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "반월판막",
+     "anatomical_ids": [
+      "ana.cardiac_valve"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "phase",
+    "lv_volume_ml",
+    "av_valve_open",
+    "semilunar_open",
+    "heart_sound"
+   ],
+   "references_pages": [
+    "건강사정6 p5(그림: 심장주기 5단계), p17–19",
+    "교재 p614, 그림 15-7",
+    "산소화요구 p7"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.conduction",
+   "name_ko": "심장 전도계",
+   "system": "심혈관계",
+   "types": [
+    "transport",
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "굴심방결절",
+     "anatomical_ids": [
+      "ana.sinoatrial_node"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "방실결절",
+     "anatomical_ids": [
+      "ana.atrioventricular_node"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "히스속",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "푸르키네섬유",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "심근",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "heart_rate",
+    "av_conduction",
+    "refractory"
+   ],
+   "references_pages": [
+    "교재 p611",
+    "9주차 약물1 p28–29, p31, p59",
+    "활력징후 p5–6"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.cardiac_output",
+   "name_ko": "심박출량 결정 (전부하·수축력·후부하)",
+   "system": "심혈관계",
+   "types": [
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "좌심실",
+     "anatomical_ids": [
+      "cv.left_ventricle"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "대동맥",
+     "anatomical_ids": [
+      "cv.aorta"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "말초혈관",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "preload",
+    "contractility",
+    "afterload",
+    "stroke_volume",
+    "heart_rate",
+    "cardiac_output",
+    "map"
+   ],
+   "references_pages": [
+    "교재 p614–615",
+    "10주차 약물2 p8(그림), p9, p14, p22",
+    "14주 p4",
+    "활동과운동 p5"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.baroreceptor",
+   "name_ko": "압력수용체 반사",
+   "system": "심혈관계·신경계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "대동맥동(대동맥활)",
+     "anatomical_ids": [
+      "ana.arch_of_aorta",
+      "cv.aorta"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "경동맥동",
+     "anatomical_ids": [
+      "ana.carotid_sinus"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "연수 심혈관 중추",
+     "anatomical_ids": [
+      "reg.medulla_oblongata"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "심장",
+     "anatomical_ids": [
+      "cv.heart"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "세동맥",
+     "anatomical_ids": [
+      "ana.arteriole"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "map",
+    "baroreceptor_firing",
+    "sympathetic_tone",
+    "vagal_tone",
+    "heart_rate",
+    "vessel_tone"
+   ],
+   "references_pages": [
+    "14주 p7–9(흐름도), p15",
+    "교재 p615",
+    "9주차 약물1 p40"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.raas",
+   "name_ko": "레닌-안지오텐신-알도스테론계(RAAS)",
+   "system": "심혈관계·비뇨계·내분비계",
+   "types": [
+    "composite",
+    "feedback",
+    "branching"
+   ],
+   "required_structures": [
+    {
+     "term": "신장 사구체옆세포",
+     "anatomical_ids": [
+      "ana.kidney"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "간",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "폐",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "부신피질",
+     "anatomical_ids": [
+      "ana.adrenal_cortex"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "시상하부",
+     "anatomical_ids": [
+      "ana.hypothalamus"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "뇌하수체 후엽",
+     "anatomical_ids": [
+      "ana.neurohypophysis",
+      "ana.pituitary_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "혈관",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "map",
+    "blood_volume",
+    "renin",
+    "angiotensin_ii",
+    "aldosterone",
+    "adh",
+    "sodium"
+   ],
+   "references_pages": [
+    "14주 p11–14, 그림 24.12",
+    "9주차 약물1 p7, p9, p19, p24",
+    "10주차 약물2 p15, p17",
+    "내분비 p5"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.ans_heart",
+   "name_ko": "자율신경의 심장·혈관 조절",
+   "system": "신경계·심혈관계",
+   "types": [
+    "branching",
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "교감신경줄기",
+     "anatomical_ids": [
+      "ana.sympathetic_trunk"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "미주신경",
+     "anatomical_ids": [
+      "ana.vagus_nerve"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "심장",
+     "anatomical_ids": [
+      "cv.heart"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "혈관",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "부신수질",
+     "anatomical_ids": [
+      "ana.adrenal_medulla"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "sympathetic_tone",
+    "vagal_tone",
+    "heart_rate",
+    "contractility",
+    "tpr"
+   ],
+   "references_pages": [
+    "자율신경 기관별·수용체별 p1–3",
+    "9주차 약물1 그림 18.7",
+    "7주차 자율신경계약물 p7, p12–13",
+    "3주 신경계 p30–36",
+    "교재 p615"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.chemoreceptor",
+   "name_ko": "화학수용체 반사",
+   "system": "심혈관계·호흡계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "경동맥체",
+     "anatomical_ids": [
+      "ana.artery"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "대동맥체",
+     "anatomical_ids": [
+      "cv.aorta"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "연수",
+     "anatomical_ids": [
+      "reg.medulla_oblongata"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "pco2",
+    "ph",
+    "po2",
+    "respiratory_rate",
+    "sympathetic_tone"
+   ],
+   "references_pages": [
+    "14주 p10",
+    "산소화요구 p6",
+    "건강사정5 p7"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.autoregulation",
+   "name_ko": "국소 혈류 자가조절",
+   "system": "심혈관계",
+   "types": [
+    "causal",
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "세동맥",
+     "anatomical_ids": [
+      "ana.arteriole"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "모세혈관 전괄약근",
+     "anatomical_ids": [
+      "ana.capillary"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "local_o2",
+    "local_co2",
+    "perfusion"
+   ],
+   "references_pages": [
+    "14주 p16–18"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.hemorrhage",
+   "name_ko": "출혈 시 보상",
+   "system": "심혈관계·내분비계·비뇨계",
+   "types": [
+    "composite"
+   ],
+   "required_structures": [
+    {
+     "term": "심장",
+     "anatomical_ids": [
+      "cv.heart"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "혈관",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "신장",
+     "anatomical_ids": [
+      "ana.kidney"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "부신",
+     "anatomical_ids": [
+      "ana.adrenal_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "골수",
+     "anatomical_ids": [
+      "ana.bone_marrow"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "blood_volume",
+    "map",
+    "heart_rate",
+    "sympathetic_tone",
+    "rbc_production"
+   ],
+   "references_pages": [
+    "14주 p15(흐름도), p20",
+    "성인간호학 상권 Ch4 쇼크(교재 p85~, 스캔 미분석)"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.hf_cycle",
+   "name_ko": "심부전 보상의 악순환",
+   "system": "심혈관계",
+   "types": [
+    "circulation",
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "심장",
+     "anatomical_ids": [
+      "cv.heart"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "신장",
+     "anatomical_ids": [
+      "ana.kidney"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "혈관",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "cardiac_output",
+    "sympathetic_tone",
+    "raas_activity",
+    "blood_volume",
+    "heart_size"
+   ],
+   "references_pages": [
+    "10주차 약물2 p7, p18",
+    "성인간호학 상권 Ch15 울혈심부전(교재 p643~, 미분석)"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "cv.vasodilator",
+   "name_ko": "혈관확장제의 전부하·후부하 효과",
+   "system": "심혈관계(약리)",
+   "types": [
+    "causal",
+    "branching"
+   ],
+   "required_structures": [
+    {
+     "term": "세동맥",
+     "anatomical_ids": [
+      "ana.arteriole"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "정맥",
+     "anatomical_ids": [
+      "ana.vein"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "심장",
+     "anatomical_ids": [
+      "cv.heart"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "preload",
+    "afterload",
+    "heart_rate",
+    "blood_volume"
+   ],
+   "references_pages": [
+    "9주차 약물1 p36–37, p39",
+    "10주차 약물2 p14–22"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "resp.gas_exchange",
+   "name_ko": "폐포 기체 교환과 운반",
+   "system": "호흡계·심혈관계",
+   "types": [
+    "transport"
+   ],
+   "required_structures": [
+    {
+     "term": "폐포",
+     "anatomical_ids": [
+      "ana.alveolus_of_lung"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "폐모세혈관",
+     "anatomical_ids": [
+      "ana.capillary"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "적혈구",
+     "anatomical_ids": [
+      "ana.erythrocyte"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "po2_alveolar",
+    "pco2",
+    "spo2",
+    "oxygenation"
+   ],
+   "references_pages": [
+    "교재 p485",
+    "산소화요구 p6",
+    "건강사정5 p5"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "resp.ventilation",
+   "name_ko": "폐환기 (흡기·호기)",
+   "system": "호흡계",
+   "types": [
+    "morph",
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "가로막",
+     "anatomical_ids": [
+      "reg.diaphragm"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "갈비사이근",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "가슴막안",
+     "anatomical_ids": [
+      "ana.pleura"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "폐",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "phase",
+    "intrapleural_pressure",
+    "lung_volume"
+   ],
+   "references_pages": [
+    "교재 p485, 그림 14-5",
+    "산소화요구 p5"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "resp.control",
+   "name_ko": "호흡 조절",
+   "system": "호흡계·신경계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "연수",
+     "anatomical_ids": [
+      "reg.medulla_oblongata"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "뇌교",
+     "anatomical_ids": [
+      "ana.pons"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "중추·말초 화학수용체",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "pco2",
+    "respiratory_rate"
+   ],
+   "references_pages": [
+    "건강사정5 p7",
+    "산소화요구 p6"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "renal.urine",
+   "name_ko": "소변 생성 (여과·재흡수·분비)",
+   "system": "비뇨계",
+   "types": [
+    "transport"
+   ],
+   "required_structures": [
+    {
+     "term": "사구체",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "보우만주머니",
+     "anatomical_ids": [
+      "ana.glomerular_capsule"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "근위세뇨관",
+     "anatomical_ids": [
+      "ana.proximal_convoluted_tubule"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "헨레고리",
+     "anatomical_ids": [
+      "ana.loop_of_henle"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "원위세뇨관",
+     "anatomical_ids": [
+      "ana.distal_convoluted_tubule"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "집합관",
+     "anatomical_ids": [
+      "ana.collecting_duct_of_renal_tubule"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "gfr",
+    "filtrate_volume",
+    "sodium",
+    "urine_volume"
+   ],
+   "references_pages": [
+    "신장생리 p24–27, p33",
+    "비뇨계통 p46"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "renal.micturition",
+   "name_ko": "배뇨 반사",
+   "system": "비뇨계·신경계",
+   "types": [
+    "branching",
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "방광",
+     "anatomical_ids": [
+      "ana.urinary_bladder"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "배뇨근",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "요도 괄약근",
+     "anatomical_ids": [
+      "ana.urethra"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "대뇌",
+     "anatomical_ids": [
+      "ana.telencephalon"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "bladder_volume",
+    "urge"
+   ],
+   "references_pages": [
+    "배뇨요구 p4–5",
+    "자율신경 수용체별 p1–3"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "gi.defecation",
+   "name_ko": "배변 반사",
+   "system": "소화계·신경계",
+   "types": [
+    "branching",
+    "causal"
+   ],
+   "required_structures": [
+    {
+     "term": "결장",
+     "anatomical_ids": [
+      "ana.colon"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "직장",
+     "anatomical_ids": [
+      "ana.rectum"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "항문 괄약근",
+     "anatomical_ids": [
+      "ana.anus"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "rectal_pressure",
+    "urge"
+   ],
+   "references_pages": [
+    "배변요구 p8, p11"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "gi.swallow",
+   "name_ko": "저작·연하·소화관 이동",
+   "system": "소화계",
+   "types": [
+    "transport"
+   ],
+   "required_structures": [
+    {
+     "term": "구강",
+     "anatomical_ids": [
+      "ana.mouth"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "인두",
+     "anatomical_ids": [
+      "ana.pharynx"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "식도",
+     "anatomical_ids": [
+      "ana.esophagus"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "위",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "소장",
+     "anatomical_ids": [
+      "ana.small_intestine"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "대장",
+     "anatomical_ids": [
+      "ana.large_intestine"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "bolus_position"
+   ],
+   "references_pages": [
+    "소화생리 p15, p47",
+    "위장관 강의 p8, p18"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "endo.thyroid",
+   "name_ko": "갑상샘 호르몬 축",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "시상하부",
+     "anatomical_ids": [
+      "ana.hypothalamus"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "뇌하수체 전엽",
+     "anatomical_ids": [
+      "ana.adenohypophysis",
+      "ana.pituitary_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "갑상샘",
+     "anatomical_ids": [
+      "ana.thyroid_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "trh",
+    "tsh",
+    "t3_t4",
+    "metabolic_rate",
+    "body_temp"
+   ],
+   "references_pages": [
+    "내분비 p3",
+    "대사와 체온조절 p45–46"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "endo.cortisol",
+   "name_ko": "코르티솔 분비 축",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "시상하부",
+     "anatomical_ids": [
+      "ana.hypothalamus"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "뇌하수체",
+     "anatomical_ids": [
+      "ana.pituitary_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "부신피질",
+     "anatomical_ids": [
+      "ana.adrenal_cortex"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "crh",
+    "acth",
+    "cortisol",
+    "blood_glucose"
+   ],
+   "references_pages": [
+    "내분비 p5",
+    "14주 p24"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "endo.glucose",
+   "name_ko": "혈당 조절 (인슐린·글루카곤)",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "췌장 랑게르한스섬",
+     "anatomical_ids": [
+      "ana.islet_of_langerhans",
+      "reg.pancreas"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "간",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "근육",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "blood_glucose",
+    "insulin",
+    "glucagon"
+   ],
+   "references_pages": [
+    "내분비 p4–5",
+    "5주차 약물 p37–54"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "endo.calcium",
+   "name_ko": "칼슘 조절 (PTH·칼시토닌)",
+   "system": "내분비계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "부갑상샘",
+     "anatomical_ids": [
+      "ana.parathyroid_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "갑상샘",
+     "anatomical_ids": [
+      "ana.thyroid_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "신장",
+     "anatomical_ids": [
+      "ana.kidney"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "뼈",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "장",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "calcium",
+    "pth",
+    "calcitonin"
+   ],
+   "references_pages": [
+    "내분비 p3–4"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "thermo.regulation",
+   "name_ko": "체온 조절",
+   "system": "신경계·내분비계·피부",
+   "types": [
+    "feedback",
+    "branching"
+   ],
+   "required_structures": [
+    {
+     "term": "시상하부",
+     "anatomical_ids": [
+      "ana.hypothalamus"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "피부 혈관",
+     "anatomical_ids": [
+      "ctx.body_outline"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "땀샘",
+     "anatomical_ids": [
+      "ana.sweat_gland"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "근육",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "body_temp",
+    "skin_blood_flow",
+    "shivering",
+    "sweat"
+   ],
+   "references_pages": [
+    "안위요구 p60, p63",
+    "대사와 체온조절 p45"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "neuro.action_potential",
+   "name_ko": "활동전위와 시냅스 전달",
+   "system": "신경계",
+   "types": [
+    "transport"
+   ],
+   "required_structures": [
+    {
+     "term": "뉴런",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "축삭",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "시냅스",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "membrane_potential"
+   ],
+   "references_pages": [
+    "2주 신경계 p17–25"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "neuro.reflex_arc",
+   "name_ko": "반사활",
+   "system": "신경계",
+   "types": [
+    "transport"
+   ],
+   "required_structures": [
+    {
+     "term": "수용기",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "감각신경",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "척수",
+     "anatomical_ids": [
+      "reg.spinal_cord"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "운동신경",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "골격근",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "-"
+   ],
+   "references_pages": [
+    "3주 신경계 p18",
+    "건강사정10 p4"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "immune.inflammation",
+   "name_ko": "염증 반응",
+   "system": "면역계",
+   "types": [
+    "composite"
+   ],
+   "required_structures": [
+    {
+     "term": "손상 조직",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "모세혈관",
+     "anatomical_ids": [
+      "ana.capillary"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "백혈구",
+     "anatomical_ids": [
+      "ana.leukocyte"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "inflammation_level",
+    "body_temp",
+    "wbc_count"
+   ],
+   "references_pages": [
+    "12주차 숙주의 방어 p20, p32",
+    "14주 p24"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "infection.chain",
+   "name_ko": "감염 회로",
+   "system": "감염관리",
+   "types": [
+    "circulation"
+   ],
+   "required_structures": [
+    {
+     "term": "감염원",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "저장소",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "탈출구",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "전파",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "침입구",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "숙주",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "link_broken"
+   ],
+   "references_pages": [
+    "안전요구 감염관리 p3, p12"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "wound.healing",
+   "name_ko": "상처 치유 과정",
+   "system": "피부",
+   "types": [
+    "morph"
+   ],
+   "required_structures": [
+    {
+     "term": "상처 조직",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    }
+   ],
+   "state_variables": [
+    "phase",
+    "wound_size"
+   ],
+   "references_pages": [
+    "상처간호 p5"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "acidbase.compensation",
+   "name_ko": "산-염기 조절",
+   "system": "호흡계·비뇨계",
+   "types": [
+    "feedback"
+   ],
+   "required_structures": [
+    {
+     "term": "폐",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "신장",
+     "anatomical_ids": [
+      "ana.kidney"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "혈액 완충계",
+     "anatomical_ids": [
+      "ana.blood"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "ph",
+    "pco2",
+    "hco3"
+   ],
+   "references_pages": [
+    "14주 p26–28"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  },
+  {
+   "mechanism_id": "pharm.adme",
+   "name_ko": "약동학 (흡수·분포·대사·배설)",
+   "system": "약리",
+   "types": [
+    "transport"
+   ],
+   "required_structures": [
+    {
+     "term": "위장관",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "혈액",
+     "anatomical_ids": [
+      "ana.blood"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    },
+    {
+     "term": "간",
+     "anatomical_ids": [],
+     "resolution": "UNRESOLVED"
+    },
+    {
+     "term": "신장",
+     "anatomical_ids": [
+      "ana.kidney"
+     ],
+     "resolution": "AUTO_TERM_MATCH (검토 필요)"
+    }
+   ],
+   "state_variables": [
+    "drug_concentration"
+   ],
+   "references_pages": [
+    "1주차 약력학·약동학 p15–28"
+   ],
+   "source": "강의자료 분석(references/, 비공개)에서 구조 용어·상태 변수·쪽 번호만 옮김. 원문 없음."
+  }
+ ]
+}

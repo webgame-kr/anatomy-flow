@@ -1,0 +1,2431 @@
+{
+ "generated": "2026-11-29",
+ "note": "구조(개념) 수와 모델 파일 수는 다르다. 확보율 = model_status가 INTEGRATED/CONVERTED인 개념 ÷ 분모. 분모는 항목마다 적었다. 100%는 그 목록 안에서의 비율이며 인체 전체 완성을 뜻하지 않는다.",
+ "totals": {
+  "concepts": 17419,
+  "adult_or_unspecified": 15670,
+  "developmental": 1749,
+  "ko_named": 355,
+  "ko_confirmed": 307,
+  "ko_draft": 48,
+  "translation_needed": 17064,
+  "source_confirmed": 3740,
+  "downloaded": 3726,
+  "glb_converted": 750,
+  "integrated": 750,
+  "integrated_by_element_coverage": 641,
+  "conceptual": 3,
+  "missing": 11803,
+  "unknown": 1873,
+  "source_license_needs_object_check": 282,
+  "relationships": 38414,
+  "expert_reviewed": 0,
+  "model_files_deployed": 29
+ },
+ "model_status": {
+  "MISSING": 11803,
+  "INTEGRATED": 750,
+  "SOURCE_DOWNLOADED": 2976,
+  "UNKNOWN": 1873,
+  "SOURCE_AVAILABLE": 14,
+  "CONCEPTUAL": 3
+ },
+ "terminology_status": {
+  "TRANSLATION_NEEDED": 17064,
+  "AI_DRAFT": 48,
+  "LECTURE_SEEN": 225,
+  "PROJECT_CONTENT": 82
+ },
+ "levels": {
+  "ORGAN_PART": 5387,
+  "CELL": 1626,
+  "UNKNOWN": 4530,
+  "ORGAN": 3315,
+  "TISSUE": 1932,
+  "BODY": 82,
+  "REGION": 248,
+  "FUNCTIONAL_UNIT": 52,
+  "ORGANELLE": 215,
+  "MOLECULAR": 32
+ },
+ "laterality": {
+  "BILATERAL": 778,
+  "UNKNOWN": 12720,
+  "RIGHT": 1007,
+  "LEFT": 965,
+  "NOT_APPLICABLE": 1949
+ },
+ "sex": {
+  "UNSPECIFIED": 16855,
+  "FEMALE": 362,
+  "MALE": 202
+ },
+ "relationships": {
+  "IS_A": 22193,
+  "LOCATED_IN": 1891,
+  "HAS_PART": 677,
+  "PART_OF": 10854,
+  "ADJACENT_TO": 352,
+  "CONTINUOUS_WITH": 126,
+  "CONNECTED_TO": 851,
+  "COMPOSED_OF": 243,
+  "ATTACHES_TO": 548,
+  "CONTAINS": 84,
+  "INNERVATED_BY": 233,
+  "DRAINED_BY": 143,
+  "SUPPLIED_BY": 219
+ },
+ "systems": {
+  "skeletal": {
+   "name_ko": "골격계",
+   "members": 3772,
+   "primary": 3772,
+   "ko_named": 44,
+   "model_status": {
+    "MISSING": 3171,
+    "SOURCE_DOWNLOADED": 479,
+    "UNKNOWN": 44,
+    "INTEGRATED": 78
+   },
+   "organ_level_rate": {
+    "denominator": 2608,
+    "model_integrated": 74,
+    "conceptual": 0,
+    "source_confirmed": 473,
+    "integrated_pct": 2.8,
+    "source_pct": 18.1
+   }
+  },
+  "muscular": {
+   "name_ko": "근육계",
+   "members": 1526,
+   "primary": 1522,
+   "ko_named": 22,
+   "model_status": {
+    "SOURCE_DOWNLOADED": 679,
+    "MISSING": 739,
+    "UNKNOWN": 98,
+    "INTEGRATED": 10
+   },
+   "organ_level_rate": {
+    "denominator": 1070,
+    "model_integrated": 6,
+    "conceptual": 0,
+    "source_confirmed": 654,
+    "integrated_pct": 0.6,
+    "source_pct": 61.1
+   }
+  },
+  "nervous": {
+   "name_ko": "신경계·감각기관",
+   "members": 4037,
+   "primary": 3792,
+   "ko_named": 58,
+   "model_status": {
+    "MISSING": 3152,
+    "UNKNOWN": 368,
+    "SOURCE_DOWNLOADED": 392,
+    "INTEGRATED": 125
+   },
+   "organ_level_rate": {
+    "denominator": 1242,
+    "model_integrated": 32,
+    "conceptual": 0,
+    "source_confirmed": 251,
+    "integrated_pct": 2.6,
+    "source_pct": 20.2
+   }
+  },
+  "cardiovascular": {
+   "name_ko": "심혈관계",
+   "members": 2549,
+   "primary": 2291,
+   "ko_named": 82,
+   "model_status": {
+    "MISSING": 1131,
+    "INTEGRATED": 328,
+    "SOURCE_DOWNLOADED": 914,
+    "UNKNOWN": 173,
+    "SOURCE_AVAILABLE": 1,
+    "CONCEPTUAL": 2
+   },
+   "organ_level_rate": {
+    "denominator": 1898,
+    "model_integrated": 271,
+    "conceptual": 2,
+    "source_confirmed": 1160,
+    "integrated_pct": 14.3,
+    "source_pct": 61.1
+   }
+  },
+  "respiratory": {
+   "name_ko": "호흡기계",
+   "members": 811,
+   "primary": 497,
+   "ko_named": 29,
+   "model_status": {
+    "INTEGRATED": 205,
+    "MISSING": 412,
+    "UNKNOWN": 121,
+    "SOURCE_DOWNLOADED": 71,
+    "CONCEPTUAL": 1,
+    "SOURCE_AVAILABLE": 1
+   },
+   "organ_level_rate": {
+    "denominator": 385,
+    "model_integrated": 139,
+    "conceptual": 0,
+    "source_confirmed": 201,
+    "integrated_pct": 36.1,
+    "source_pct": 52.2
+   }
+  },
+  "digestive": {
+   "name_ko": "소화기계",
+   "members": 1790,
+   "primary": 1028,
+   "ko_named": 38,
+   "model_status": {
+    "MISSING": 1288,
+    "UNKNOWN": 238,
+    "INTEGRATED": 89,
+    "SOURCE_DOWNLOADED": 174,
+    "SOURCE_AVAILABLE": 1
+   },
+   "organ_level_rate": {
+    "denominator": 904,
+    "model_integrated": 65,
+    "conceptual": 0,
+    "source_confirmed": 218,
+    "integrated_pct": 7.2,
+    "source_pct": 24.1
+   }
+  },
+  "urinary": {
+   "name_ko": "비뇨기계",
+   "members": 618,
+   "primary": 474,
+   "ko_named": 24,
+   "model_status": {
+    "MISSING": 427,
+    "UNKNOWN": 166,
+    "SOURCE_DOWNLOADED": 20,
+    "INTEGRATED": 3,
+    "SOURCE_AVAILABLE": 2
+   },
+   "organ_level_rate": {
+    "denominator": 177,
+    "model_integrated": 3,
+    "conceptual": 0,
+    "source_confirmed": 20,
+    "integrated_pct": 1.7,
+    "source_pct": 11.3
+   }
+  },
+  "endocrine": {
+   "name_ko": "내분비계",
+   "members": 357,
+   "primary": 102,
+   "ko_named": 16,
+   "model_status": {
+    "MISSING": 160,
+    "UNKNOWN": 105,
+    "INTEGRATED": 80,
+    "SOURCE_DOWNLOADED": 12
+   },
+   "organ_level_rate": {
+    "denominator": 167,
+    "model_integrated": 59,
+    "conceptual": 0,
+    "source_confirmed": 70,
+    "integrated_pct": 35.3,
+    "source_pct": 41.9
+   }
+  },
+  "lymphatic_immune": {
+   "name_ko": "림프·면역계",
+   "members": 708,
+   "primary": 443,
+   "ko_named": 16,
+   "model_status": {
+    "UNKNOWN": 266,
+    "MISSING": 429,
+    "SOURCE_DOWNLOADED": 11,
+    "SOURCE_AVAILABLE": 1,
+    "INTEGRATED": 1
+   },
+   "organ_level_rate": {
+    "denominator": 295,
+    "model_integrated": 1,
+    "conceptual": 0,
+    "source_confirmed": 12,
+    "integrated_pct": 0.3,
+    "source_pct": 4.1
+   }
+  },
+  "integumentary": {
+   "name_ko": "외피계",
+   "members": 517,
+   "primary": 443,
+   "ko_named": 10,
+   "model_status": {
+    "MISSING": 427,
+    "UNKNOWN": 77,
+    "SOURCE_DOWNLOADED": 9,
+    "INTEGRATED": 3,
+    "SOURCE_AVAILABLE": 1
+   },
+   "organ_level_rate": {
+    "denominator": 255,
+    "model_integrated": 1,
+    "conceptual": 0,
+    "source_confirmed": 10,
+    "integrated_pct": 0.4,
+    "source_pct": 3.9
+   }
+  },
+  "reproductive": {
+   "name_ko": "생식계",
+   "members": 598,
+   "primary": 454,
+   "ko_named": 19,
+   "model_status": {
+    "MISSING": 481,
+    "SOURCE_DOWNLOADED": 31,
+    "UNKNOWN": 79,
+    "SOURCE_AVAILABLE": 7
+   },
+   "organ_level_rate": {
+    "denominator": 309,
+    "model_integrated": 0,
+    "conceptual": 0,
+    "source_confirmed": 33,
+    "integrated_pct": 0.0,
+    "source_pct": 10.7
+   }
+  }
+ },
+ "rates": {
+  "core": {
+   "definition": "tools/anatomy/terms_ko.json 핵심 목록(Claude 작성, 계통별 대표 구조)에 이름이 연결된 개념",
+   "denominator": 280,
+   "model_integrated": 62,
+   "conceptual": 2,
+   "source_confirmed": 164,
+   "integrated_pct": 22.1,
+   "source_pct": 58.6
+  },
+  "lecture": {
+   "definition": "한글 용어가 강의 텍스트에 나오거나(LECTURE_SEEN) 강의 기전 요구 구조로 연결된 개념(자동 연결, 검토 필요)",
+   "denominator": 237,
+   "model_integrated": 37,
+   "conceptual": 2,
+   "source_confirmed": 138,
+   "integrated_pct": 15.6,
+   "source_pct": 58.2
+  },
+  "micro": {
+   "definition": "성인·일반 개념 중 규모가 TISSUE·FUNCTIONAL_UNIT·CELL·ORGANELLE·MOLECULAR",
+   "denominator": 3233,
+   "model_integrated": 2,
+   "conceptual": 1,
+   "source_confirmed": 48,
+   "integrated_pct": 0.1,
+   "source_pct": 1.5
+  },
+  "organ_level_by_system": {
+   "skeletal": {
+    "denominator": 2608,
+    "model_integrated": 74,
+    "conceptual": 0,
+    "source_confirmed": 473,
+    "integrated_pct": 2.8,
+    "source_pct": 18.1
+   },
+   "muscular": {
+    "denominator": 1070,
+    "model_integrated": 6,
+    "conceptual": 0,
+    "source_confirmed": 654,
+    "integrated_pct": 0.6,
+    "source_pct": 61.1
+   },
+   "nervous": {
+    "denominator": 1242,
+    "model_integrated": 32,
+    "conceptual": 0,
+    "source_confirmed": 251,
+    "integrated_pct": 2.6,
+    "source_pct": 20.2
+   },
+   "cardiovascular": {
+    "denominator": 1898,
+    "model_integrated": 271,
+    "conceptual": 2,
+    "source_confirmed": 1160,
+    "integrated_pct": 14.3,
+    "source_pct": 61.1
+   },
+   "respiratory": {
+    "denominator": 385,
+    "model_integrated": 139,
+    "conceptual": 0,
+    "source_confirmed": 201,
+    "integrated_pct": 36.1,
+    "source_pct": 52.2
+   },
+   "digestive": {
+    "denominator": 904,
+    "model_integrated": 65,
+    "conceptual": 0,
+    "source_confirmed": 218,
+    "integrated_pct": 7.2,
+    "source_pct": 24.1
+   },
+   "urinary": {
+    "denominator": 177,
+    "model_integrated": 3,
+    "conceptual": 0,
+    "source_confirmed": 20,
+    "integrated_pct": 1.7,
+    "source_pct": 11.3
+   },
+   "endocrine": {
+    "denominator": 167,
+    "model_integrated": 59,
+    "conceptual": 0,
+    "source_confirmed": 70,
+    "integrated_pct": 35.3,
+    "source_pct": 41.9
+   },
+   "lymphatic_immune": {
+    "denominator": 295,
+    "model_integrated": 1,
+    "conceptual": 0,
+    "source_confirmed": 12,
+    "integrated_pct": 0.3,
+    "source_pct": 4.1
+   },
+   "integumentary": {
+    "denominator": 255,
+    "model_integrated": 1,
+    "conceptual": 0,
+    "source_confirmed": 10,
+    "integrated_pct": 0.4,
+    "source_pct": 3.9
+   },
+   "reproductive": {
+    "denominator": 309,
+    "model_integrated": 0,
+    "conceptual": 0,
+    "source_confirmed": 33,
+    "integrated_pct": 0.0,
+    "source_pct": 10.7
+   }
+  }
+ },
+ "step05b_candidates": [
+  {
+   "anatomical_id": "ana.large_intestine",
+   "name_ko": "큰창자",
+   "name_en": "large intestine",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7201",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 8
+  },
+  {
+   "anatomical_id": "ana.neurohypophysis",
+   "name_ko": "뇌하수체 뒤엽",
+   "name_en": "neurohypophysis",
+   "systems": [
+    "nervous",
+    "endocrine",
+    "reproductive"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:74628",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.pituitary_gland",
+   "name_ko": "뇌하수체",
+   "name_en": "pituitary gland",
+   "systems": [
+    "nervous",
+    "endocrine",
+    "reproductive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:13889",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.small_intestine",
+   "name_ko": "작은창자",
+   "name_en": "small intestine",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7200",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 56
+  },
+  {
+   "anatomical_id": "ana.sympathetic_trunk",
+   "name_ko": "교감신경줄기",
+   "name_en": "sympathetic trunk",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:6258",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.urethra",
+   "name_ko": "요도",
+   "name_en": "urethra",
+   "systems": [
+    "urinary"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:19667",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.urinary_bladder",
+   "name_ko": "방광",
+   "name_en": "urinary bladder",
+   "systems": [
+    "urinary"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:15900",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.vagus_nerve",
+   "name_ko": "미주신경",
+   "name_en": "vagus nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:5731",
+   "score": 9,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.adenohypophysis",
+   "name_ko": "뇌하수체 앞엽",
+   "name_en": "adenohypophysis",
+   "systems": [
+    "nervous",
+    "endocrine",
+    "reproductive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:74627",
+   "score": 8,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.mouth",
+   "name_ko": "입안",
+   "name_en": "mouth",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:49184",
+   "score": 8,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 11
+  },
+  {
+   "anatomical_id": "ana.artery",
+   "name_ko": "동맥",
+   "name_en": "artery",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:50720",
+   "score": 7,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 562
+  },
+  {
+   "anatomical_id": "ana.pleura",
+   "name_ko": "가슴막",
+   "name_en": "pleura",
+   "systems": [
+    "respiratory"
+   ],
+   "level": "UNKNOWN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:9583",
+   "score": 7,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.vein",
+   "name_ko": "정맥",
+   "name_en": "vein",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:50723",
+   "score": 7,
+   "why": [
+    "강의 기전 필요 구조",
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 342
+  },
+  {
+   "anatomical_id": "ana.abducens_nerve",
+   "name_ko": "갓돌림신경",
+   "name_en": "abducens nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:50867",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.carpal_bone",
+   "name_ko": "손목뼈",
+   "name_en": "carpal bone",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:23889",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 16
+  },
+  {
+   "anatomical_id": "ana.cervical_vertebra",
+   "name_ko": "목뼈",
+   "name_en": "cervical vertebra",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9915",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 7
+  },
+  {
+   "anatomical_id": "ana.clavicle_bone",
+   "name_ko": "빗장뼈",
+   "name_en": "clavicle bone",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:13321",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.coccyx",
+   "name_ko": "꼬리뼈",
+   "name_en": "coccyx",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:20229",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.cranial_nerve",
+   "name_ko": "뇌신경",
+   "name_en": "cranial nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:5865",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.external_intercostal_muscle",
+   "name_ko": "바깥갈비사이근",
+   "name_en": "external intercostal muscle",
+   "systems": [
+    "muscular"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9756",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.facial_nerve",
+   "name_ko": "얼굴신경",
+   "name_en": "facial nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:50868",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.fibula",
+   "name_ko": "종아리뼈",
+   "name_en": "fibula",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:24479",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.glossopharyngeal_nerve",
+   "name_ko": "혀인두신경",
+   "name_en": "glossopharyngeal nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:50870",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.gluteus_maximus",
+   "name_ko": "큰볼기근",
+   "name_en": "gluteus maximus",
+   "systems": [
+    "muscular"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:22314",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.humerus",
+   "name_ko": "위팔뼈",
+   "name_en": "humerus",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:13303",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.hypoglossal_nerve",
+   "name_ko": "혀밑신경",
+   "name_en": "hypoglossal nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:50871",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.internal_intercostal_muscle",
+   "name_ko": "속갈비사이근",
+   "name_en": "internal intercostal muscle",
+   "systems": [
+    "muscular"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9757",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.lumbar_vertebra",
+   "name_ko": "허리뼈",
+   "name_en": "lumbar vertebra",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9921",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 5
+  },
+  {
+   "anatomical_id": "ana.lymph_node",
+   "name_ko": "림프절",
+   "name_en": "lymph node",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:5034",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.oculomotor_nerve",
+   "name_ko": "눈돌림신경",
+   "name_en": "oculomotor nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:50864",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.olfactory_nerve",
+   "name_ko": "후각신경",
+   "name_en": "olfactory nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:46787",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.parotid_gland",
+   "name_ko": "귀밑샘",
+   "name_en": "parotid gland",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:59790",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.patella",
+   "name_ko": "무릎뼈",
+   "name_en": "patella",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:24485",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.placenta",
+   "name_ko": "태반",
+   "name_en": "placenta",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "ORGAN",
+   "source": "HRA 3D 참조 장기 (미다운로드)",
+   "fma_id": "FMA:63934",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.prostate_gland",
+   "name_ko": "전립샘",
+   "name_en": "prostate gland",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9600",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.radius_bone",
+   "name_ko": "노뼈",
+   "name_en": "radius bone",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:23463",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.scapula",
+   "name_ko": "어깨뼈",
+   "name_en": "scapula",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:13394",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.seminal_vesicle",
+   "name_ko": "정낭",
+   "name_en": "seminal vesicle",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:19386",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.sternocleidomastoid",
+   "name_ko": "목빗근",
+   "name_en": "sternocleidomastoid",
+   "systems": [
+    "muscular"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:13407",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.testis",
+   "name_ko": "고환",
+   "name_en": "testis",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7210",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.thoracic_vertebra",
+   "name_ko": "등뼈",
+   "name_en": "thoracic vertebra",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9139",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 12
+  },
+  {
+   "anatomical_id": "ana.thymus",
+   "name_ko": "가슴샘",
+   "name_en": "thymus",
+   "systems": [
+    "endocrine",
+    "lymphatic_immune"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9607",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.tibia",
+   "name_ko": "정강뼈",
+   "name_en": "tibia",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:24476",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.trigeminal_nerve",
+   "name_ko": "삼차신경",
+   "name_en": "trigeminal nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:50866",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.trochlear_nerve",
+   "name_ko": "도르래신경",
+   "name_en": "trochlear nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:50865",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.tympanic_membrane",
+   "name_ko": "고막",
+   "name_en": "tympanic membrane",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:9595",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.ulna",
+   "name_ko": "자뼈",
+   "name_en": "ulna",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:23466",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.ureter",
+   "name_ko": "요관",
+   "name_en": "ureter",
+   "systems": [
+    "urinary"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9704",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.vermiform_appendix",
+   "name_ko": "막창자꼬리",
+   "name_en": "vermiform appendix",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:14542",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.vertebra",
+   "name_ko": "척추뼈",
+   "name_en": "vertebra",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9914",
+   "score": 6,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 24
+  },
+  {
+   "anatomical_id": "ana.bile_duct",
+   "name_ko": "쓸개관",
+   "name_en": "bile duct",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9706",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 4
+  },
+  {
+   "anatomical_id": "ana.bony_pelvis",
+   "name_ko": "골반",
+   "name_en": "bony pelvis",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "UNKNOWN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:16580",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 3
+  },
+  {
+   "anatomical_id": "ana.digestive_system",
+   "name_ko": "소화계통",
+   "name_en": "digestive system",
+   "systems": [
+    "digestive"
+   ],
+   "level": "BODY",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7152",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 147
+  },
+  {
+   "anatomical_id": "ana.duodenum",
+   "name_ko": "샘창자",
+   "name_en": "duodenum",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7206",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.epididymis",
+   "name_ko": "부고환",
+   "name_en": "epididymis",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:18255",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.external_ear",
+   "name_ko": "바깥귀",
+   "name_en": "external ear",
+   "systems": [
+    "nervous"
+   ],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:52781",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.ganglion",
+   "name_ko": "신경절",
+   "name_en": "ganglion",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:5884",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.ileum",
+   "name_ko": "돌창자",
+   "name_en": "ileum",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7208",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 32
+  },
+  {
+   "anatomical_id": "ana.jejunum",
+   "name_ko": "빈창자",
+   "name_en": "jejunum",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7207",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 23
+  },
+  {
+   "anatomical_id": "ana.lens_of_camera_type_eye",
+   "name_ko": "수정체",
+   "name_en": "lens of camera-type eye",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:58241",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.ligament",
+   "name_ko": "인대",
+   "name_en": "ligament",
+   "systems": [],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:21496",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "장기 수준"
+   ],
+   "bp3d_elements": 13
+  },
+  {
+   "anatomical_id": "ana.male_reproductive_system",
+   "name_ko": "남성생식계통",
+   "name_en": "male reproductive system",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "BODY",
+   "source": "HRA 3D 참조 장기 (미다운로드)",
+   "fma_id": "FMA:45664",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.renal_system",
+   "name_ko": "비뇨계통",
+   "name_en": "renal system",
+   "systems": [
+    "urinary"
+   ],
+   "level": "BODY",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7159",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 6
+  },
+  {
+   "anatomical_id": "ana.reproductive_system",
+   "name_ko": "생식계통",
+   "name_en": "reproductive system",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "BODY",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7160",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.retina",
+   "name_ko": "망막",
+   "name_en": "retina",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN_PART",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:58301",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.sciatic_nerve",
+   "name_ko": "궁둥신경",
+   "name_en": "sciatic nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN_PART",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:19034",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.sigmoid_colon",
+   "name_ko": "구불잘록창자",
+   "name_en": "sigmoid colon",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:14548",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.skeletal_system",
+   "name_ko": "뼈대계통",
+   "name_en": "skeletal system",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "UNKNOWN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:23881",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 138
+  },
+  {
+   "anatomical_id": "ana.skull",
+   "name_ko": "머리뼈",
+   "name_en": "skull",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "UNKNOWN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:46565",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 43
+  },
+  {
+   "anatomical_id": "ana.uterus",
+   "name_ko": "자궁",
+   "name_en": "uterus",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "HRA 3D 참조 장기 (미다운로드)",
+   "fma_id": "FMA:17558",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.vas_deferens",
+   "name_ko": "정관",
+   "name_en": "vas deferens",
+   "systems": [
+    "reproductive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:19234",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.vertebral_column",
+   "name_ko": "척주",
+   "name_en": "vertebral column",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "UNKNOWN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:13478",
+   "score": 5,
+   "why": [
+    "강의 용어",
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 48
+  },
+  {
+   "anatomical_id": "ana.abdomen",
+   "name_ko": "배",
+   "name_en": "abdomen",
+   "systems": [],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9577",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 24
+  },
+  {
+   "anatomical_id": "ana.breast",
+   "name_ko": "유방",
+   "name_en": "breast",
+   "systems": [],
+   "level": "UNKNOWN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:9601",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.bronchus",
+   "name_ko": "기관지",
+   "name_en": "bronchus",
+   "systems": [
+    "respiratory"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7409",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.calcareous_tooth",
+   "name_ko": "치아",
+   "name_en": "calcareous tooth",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:12516",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 28
+  },
+  {
+   "anatomical_id": "ana.cardiovascular_system",
+   "name_ko": "심장혈관계통",
+   "name_en": "cardiovascular system",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "BODY",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7161",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 627
+  },
+  {
+   "anatomical_id": "ana.chest",
+   "name_ko": "가슴",
+   "name_en": "chest",
+   "systems": [],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9576",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 537
+  },
+  {
+   "anatomical_id": "ana.coronary_artery",
+   "name_ko": "심장동맥",
+   "name_en": "coronary artery",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:49893",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 56
+  },
+  {
+   "anatomical_id": "ana.endocrine_system",
+   "name_ko": "내분비계통",
+   "name_en": "endocrine system",
+   "systems": [
+    "endocrine"
+   ],
+   "level": "UNKNOWN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9668",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 7
+  },
+  {
+   "anatomical_id": "ana.face",
+   "name_ko": "얼굴",
+   "name_en": "face",
+   "systems": [],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:24728",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 80
+  },
+  {
+   "anatomical_id": "ana.femoral_artery",
+   "name_ko": "넙다리동맥",
+   "name_en": "femoral artery",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:70248",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.fused_sacrum",
+   "name_ko": "엉치뼈",
+   "name_en": "fused sacrum",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:16202",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.head",
+   "name_ko": "머리",
+   "name_en": "head",
+   "systems": [],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7154",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 143
+  },
+  {
+   "anatomical_id": "ana.hepatic_portal_vein",
+   "name_ko": "간문맥",
+   "name_en": "hepatic portal vein",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:50735",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 18
+  },
+  {
+   "anatomical_id": "ana.innominate_bone",
+   "name_ko": "볼기뼈",
+   "name_en": "innominate bone",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:16585",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.internal_carotid_artery",
+   "name_ko": "속목동맥",
+   "name_en": "internal carotid artery",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:3947",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.larynx",
+   "name_ko": "후두",
+   "name_en": "larynx",
+   "systems": [
+    "respiratory"
+   ],
+   "level": "ORGAN_PART",
+   "source": "HRA 3D 참조 장기 (미다운로드)",
+   "fma_id": "FMA:55097",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.left_humerus",
+   "name_ko": "왼위팔뼈",
+   "name_en": "left humerus",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:23131",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.mandible",
+   "name_ko": "아래턱뼈",
+   "name_en": "mandible",
+   "systems": [
+    "skeletal",
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:52748",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.maxilla",
+   "name_ko": "위턱뼈",
+   "name_en": "maxilla",
+   "systems": [
+    "skeletal",
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9711",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.metacarpal_bone",
+   "name_ko": "손허리뼈",
+   "name_en": "metacarpal bone",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9612",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 10
+  },
+  {
+   "anatomical_id": "ana.metatarsal_bone",
+   "name_ko": "발허리뼈",
+   "name_en": "metatarsal bone",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:24492",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 10
+  },
+  {
+   "anatomical_id": "ana.neck",
+   "name_ko": "목",
+   "name_en": "neck",
+   "systems": [],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7155",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 13
+  },
+  {
+   "anatomical_id": "ana.nose",
+   "name_ko": "코",
+   "name_en": "nose",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:46472",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 10
+  },
+  {
+   "anatomical_id": "ana.pelvic_region_of_trunk",
+   "name_ko": "골반부위",
+   "name_en": "pelvic region of trunk",
+   "systems": [],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9578",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 8
+  },
+  {
+   "anatomical_id": "ana.rectus_abdominis_muscle",
+   "name_ko": "배곧은근",
+   "name_en": "rectus abdominis muscle",
+   "systems": [
+    "muscular"
+   ],
+   "level": "ORGAN",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:9628",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.renal_artery",
+   "name_ko": "콩팥동맥",
+   "name_en": "renal artery",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:14751",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.renal_vein",
+   "name_ko": "콩팥정맥",
+   "name_en": "renal vein",
+   "systems": [
+    "cardiovascular"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:14334",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 4
+  },
+  {
+   "anatomical_id": "ana.saliva_secreting_gland",
+   "name_ko": "침샘",
+   "name_en": "saliva-secreting gland",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9597",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 4
+  },
+  {
+   "anatomical_id": "ana.tarsal_bone",
+   "name_ko": "발목뼈",
+   "name_en": "tarsal bone",
+   "systems": [
+    "skeletal"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:24491",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 14
+  },
+  {
+   "anatomical_id": "ana.tendon",
+   "name_ko": "힘줄",
+   "name_en": "tendon",
+   "systems": [],
+   "level": "TISSUE",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9721",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 6
+  },
+  {
+   "anatomical_id": "ana.thoracic_segment_of_trunk",
+   "name_ko": "가슴",
+   "name_en": "thoracic segment of trunk",
+   "systems": [],
+   "level": "REGION",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:259209",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 548
+  },
+  {
+   "anatomical_id": "ana.tongue",
+   "name_ko": "혀",
+   "name_en": "tongue",
+   "systems": [
+    "nervous",
+    "digestive"
+   ],
+   "level": "ORGAN",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:54640",
+   "score": 4,
+   "why": [
+    "핵심 목록",
+    "장기 수준",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.trachea",
+   "name_ko": "기관",
+   "name_en": "trachea",
+   "systems": [
+    "respiratory"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:7394",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 1
+  },
+  {
+   "anatomical_id": "ana.accessory_xi_nerve",
+   "name_ko": "더부신경",
+   "name_en": "accessory XI nerve",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN_PART",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:6720",
+   "score": 3,
+   "why": [
+    "강의 용어",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.cranial_nerve_ii",
+   "name_ko": "시각신경",
+   "name_en": "cranial nerve II",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:50863",
+   "score": 3,
+   "why": [
+    "강의 용어",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 4
+  },
+  {
+   "anatomical_id": "ana.dorsal_thalamus",
+   "name_ko": "시상",
+   "name_en": "dorsal thalamus",
+   "systems": [
+    "nervous"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:62007",
+   "score": 3,
+   "why": [
+    "강의 용어",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  },
+  {
+   "anatomical_id": "ana.palatine_tonsil",
+   "name_ko": "목구멍편도",
+   "name_en": "palatine tonsil",
+   "systems": [
+    "respiratory",
+    "digestive",
+    "lymphatic_immune"
+   ],
+   "level": "TISSUE",
+   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
+   "fma_id": "FMA:9610",
+   "score": 3,
+   "why": [
+    "핵심 목록",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": null
+  },
+  {
+   "anatomical_id": "ana.strand_of_hair",
+   "name_ko": "털",
+   "name_en": "strand of hair",
+   "systems": [
+    "integumentary"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:53667",
+   "score": 3,
+   "why": [
+    "강의 용어",
+    "확보율 낮은 계통"
+   ],
+   "bp3d_elements": 2
+  }
+ ]
+}

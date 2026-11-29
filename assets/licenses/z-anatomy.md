@@ -22,3 +22,11 @@
 
 ## 의학적 검증
 전문가가 검증한 모델이 아니다. 신경의 굵기는 원본 표시값이며 실제 굵기가 아니다.
+
+## STEP 05-A 추가 (2026-11-29): `assets/anatomy/respiratory/za-lung-lobes.glb`
+- **쓴 객체 (5개):** `Superior lobe of right lung`, `Middle lobe of right lung`, `Inferior lobe of right lung`, `Superior lobe of left lung`, `Inferior lobe of left lung`
+  - Readme의 출처 불명 "White matter" 계열, NC 조건 모델이 아니다. Z-Anatomy 출처 표기에 BodyParts3D(CC-BY-SA 2.1 Japan)가 모델 출처로 함께 적혀 있다.
+- 이유: BodyParts3D의 폐엽 개념(FMA7333 등)에는 기관지 가지와 구역 혈관 element만 있고 폐 실질 표면이 없다.
+- 수정 내역: `tools/blender/za_extract_lungs.py`(`--disable-autoexec`). Subdivision 수정자 적용, 같은 평행 이동 T를 빼서 BodyParts3D 원점에 맞춤, Z-up → Y-up, 교육용 재질 색.
+  - 정렬 확인: BodyParts3D 기관지 가지 정점이 옮긴 폐엽 메시 안에 들어오는 비율 upper_lobe_of_right_lung 88.8% inside any lobe; lower_lobe_of_right_lung 94.5% inside any lobe; upper_lobe_of_left_lung 87.5% inside any lobe. 기하 근거일 뿐 해부학 검증이 아니다.
+- 이 파일도 **CC BY-SA 4.0**이며 별도 파일이다(BodyParts3D CC BY 4.0 모델과 합치지 않음).

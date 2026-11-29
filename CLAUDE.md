@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 04-D(입자 엔진·에셋 스트리밍·캐시·LOD·그래픽 품질·성능 모니터)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 05-A(전신 해부학 DB·지식 그래프·검색·Coverage Dashboard)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -238,7 +238,8 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 2. (진행: STEP 04-A) 내강 중심선 경로(GEOMETRY_CHECKED 9개), 폐·조직 모세혈관 개념 장면을 만들었다. STEP 04-B+에서 나머지 폐정맥·대동맥 가지·팔다리 혈관 경로 13개(GEOMETRY_CHECKED 9, APPROXIMATE 4)를 더했다. 남은 것은 전공자 경로 검토다. 세부 요구사항은 `references/nursing/analysis/STEP_04_REQUIREMENTS.md`에 있다(로컬 전용).
 3. (진행: STEP 04-B) 범용 애니메이션 엔진과 심장주기 개념 모델을 만들었다. STEP 04-B+에서 BodyParts3D 파생 판막 리깅·심실 벽 영역 모델(교육용 근사)을 Sandbox HV에 만들었다. Play 학습 화면 연결은 아직이다.
    - (완료: STEP 04-C) 생리 상태·계산·인과·되먹임 엔진과 콘텐츠 3개(혈역학, 압력수용체 반사, RAAS).
-   - (완료: STEP 04-D) 입자 엔진(InstancedMesh·Points, Emitter, Object Pool), 에셋 매니페스트·캐시·스트리밍·LOD, 그래픽 품질, 성능 모니터. 다음은 05-A(전신 해부학 데이터베이스)다.
+   - (완료: STEP 04-D) 입자 엔진(InstancedMesh·Points, Emitter, Object Pool), 에셋 매니페스트·캐시·스트리밍·LOD, 그래픽 품질, 성능 모니터.
+   - (완료: STEP 05-A) 전신 해부학 Registry(17,419 개념, 관계 38,414), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·Z-Anatomy 폐엽 연결. 다음은 05-B(11개 계통 3D 모델)다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -285,3 +286,15 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **품질·측정:** 그래픽 품질은 `quality-manager`로만 바꾼다. 측정값은 `performance-monitor`(Sandbox, Play `?perf=1`)와 `tests/perf-bench.html`. 창이 숨겨진 상태의 FPS, 개발 PC의 결과를 모바일 성능으로 보고하지 않는다. GPU 메모리 용량은 측정했다고 쓰지 않는다.
 - **장면 데이터:** 입자 시험 장면(PA~PD, PS)은 `tools/content/make_particle_scenes.py`가 만든다(`scenes.json`에는 끝에 덧붙이기만 한다).
 - **테스트:** `tests/particle-tests.html`(41), `python tests/test_particle_commands.py`(12), 생리 시각 연결 `tests/physiology-tests.html`(21). Play를 건드렸으면 motion-tests(32)·animation-tests(26)·test_lesson(63)도 실행한다.
+
+## 전신 해부학 DB (STEP 05-A, 2026-11-29)
+- **개념 ≠ 모델:** `content/anatomy/registry/`는 해부학 개념 DB다. 3D 모델은 `content/assets/manifest.json`과 `asset_nodes`로만 잇는다. 모델이 없는 구조도 등록하고 삭제하지 않는다. 등록 수와 모델 수를 같게 세지 않는다.
+- **만들기 순서 (개발 도구, 수업 범위 밖, `tools/anatomy/`):** `import_bp3d.py` → `import_uberon.py` → `import_hra.py` → `import_z_anatomy.py` → `merge_catalogs.py` → `validate_registry.py` → `build_search_index.py` → `generate_coverage.py` → `resolve_requirements.py` → `make_whole_body_scene.py`. Registry 파일을 직접 고치지 말고 도구·`terms_ko.json`을 고친 뒤 다시 만든다.
+- **원본:** `raw-data/`(Uberon human-view, HRA 카탈로그·ASCT+B), `raw-models/`(BodyParts3D, Z-Anatomy)는 Git 제외. 새 외부 데이터를 받기 전에 사용자 승인을 받는다(파일·출처·크기).
+- **ID:** 기존 `cv.*`·`reg.*` 유지, 새 ID는 `ana.<영문 슬러그>`, `mappings/id_map.json`이 고정한다. 외부 ID(FMA/UBERON/CL/GO)는 원본에 있는 것만 쓰고 만들지 않는다. ID를 바꾸면 `mappings/legacy.json`(Migration Map)에 남긴다.
+- **매핑:** FMA ↔ Uberon은 Uberon 공식 xref만. 이름 유사도로 잇지 않는다. Z-Anatomy 이름 일치는 "후보"다. OBO 조건부 공리(GCI)는 IS_A로 읽지 않는다. HRA ASCT+B 표 경로는 LOCATED_IN(장기 맥락)이며 PART_OF가 아니다.
+- **관계:** IS_A(분류)와 PART_OF(부분)를 섞지 않는다. 위치 관계(CONTAINS·LOCATED_IN)를 혈류·신경 이동 경로로 바꾸지 않는다. 경로 완성은 05-D.
+- **용어:** `terms_ko.json`은 Claude 초안(AI_DRAFT). 강의 텍스트 출현은 과목별 횟수만 공개 파일에 둔다(원문 금지). 학습 정답 허용은 콘텐츠 `accepted_answers`(`answer_synonyms_ko`)뿐이며 검색 동의어와 다르다.
+- **표시:** 확보율에는 분모를 적는다. 100%를 인체 전체 완성의 뜻으로 쓰지 않는다. 전문가 검토 전 상태를 표시한다. 모델이 없는 구조에 임의 형상을 만들지 않는다.
+- **브라우저:** 검색은 `search-index/meta.json`을 먼저 읽고 계통 조각을 필요할 때만 불러온다(`js/anatomy/registry-search.js`). Explorer `?scene=whole-body`는 전신 시범 장면(허용 목록), `?focus=<anatomical_id>`로 초점. 개발자 현황은 `coverage.html`.
+- **테스트:** `python tests/test_anatomy_registry.py`(27), 검사기 `python tools/anatomy/validate_registry.py`(오류 0이어야 함, 검토 목록은 따로).
