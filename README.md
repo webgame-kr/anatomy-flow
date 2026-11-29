@@ -8,7 +8,7 @@
 - 로드맵: `docs/development/ROADMAP.md`
 - 계통별 모델 보유 현황: `docs/development/ANATOMY_COVERAGE.md`
 
-**현재 단계: STEP 05-A 완료 → 다음 STEP 05-B(11개 계통 3D 모델)**
+**현재 단계: STEP 05-B 완료 → 다음 STEP 05-C(조직·세포·분자 모델)**
 - 지금 3D 모델과 학습 콘텐츠는 **심혈관계 중심**입니다.
 - 다른 계통 모델은 원본 자료 조사만 했고, 아직 변환하지 않았습니다.
 - 모든 모델과 콘텐츠는 전문가 검토 전입니다.
@@ -23,7 +23,8 @@
 - **STEP 04-A~C:** 내강 중심선 경로·다중 스케일, 애니메이션 엔진·심장주기, 해부학 자산 확장, 생리 상태·인과·되먹임 엔진 (아래 각 섹션과 `docs/development/STEP_04*_REPORT.md`)
 - **STEP 04-D:** 입자 엔진(InstancedMesh·Points·Emitter·Object Pool), 에셋 매니페스트·캐시·지연 로딩·LOD, 그래픽 품질, 성능 모니터 (`docs/development/STEP_04D_REPORT.md`)
 - **STEP 05-A:** 전신 해부학 DB(17,419 개념·관계 38,414, BodyParts3D·Uberon·HRA·Z-Anatomy), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·폐엽 연결 (`docs/development/STEP_05A_REPORT.md`)
-- **다음 단계:** STEP 05-B~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
+- **STEP 05-B:** 전신 모델 라이브러리(BodyParts3D element 2,229개·Z-Anatomy 보완, GLB 74개 31 MB), Explorer 전신 Atlas — 11개 계통 레이어·계층 트리·영역 보기·주변 구조 보기 (`docs/development/STEP_05B_REPORT.md`)
+- **다음 단계:** STEP 05-C~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
 
 3D 해부학 모델 출처: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형 내역은 `assets/licenses/bodyparts3d.md`)
 
@@ -231,6 +232,38 @@ commands = [
 
 - 검증은 두 번 합니다. Python(`scene_commands.validate`)과 JavaScript(`command-runner`)가 각각 명령 종류, 대상 ID, 값을 검사합니다.
 - 잘못된 명령은 로그에 남기고 건너뛰며, 나머지 명령은 계속 실행합니다.
+
+## STEP 05-B 전신 Atlas (모델 라이브러리)
+
+> 정상 성인 **남성** 표본 하나(BodyParts3D, Z-Anatomy 보완)입니다. 여성 생식기관 등 없는 구조는 `docs/development/ANATOMY_MODEL_GAPS.md`에 있습니다. 전문가 검토 전입니다. 혈관 색(동맥 빨강·정맥 파랑)은 교육용 구분입니다.
+
+- **화면:** `explorer.html`(기본 장면이 전신 Atlas)
+  - 왼쪽: 계통 레이어 16개
+    - 켜기·끄기, 투명도, '단독' 버튼
+    - 펼치면 Registry 관계 트리(구조가 많으면 영역 폴더)
+  - 아래: 영역 보기(전신·머리·목·가슴·배·골반·팔·다리), 방향(정면·후면·좌·우·위·사선)
+  - 오른쪽: 선택 구조 정보(출처·라이선스·좌우·영역), 초점·격리·나머지 투명·**주변만**·숨기기·투명도·단면
+  - 공유 링크 예:
+    - `explorer.html?layers=heart,vessels,respiratory`
+    - `explorer.html?view=thorax`
+    - `explorer.html?focus=cv.right_lung&mode=ghost`
+    - `explorer.html?focus=reg.right_kidney&mode=near&dir=back`
+  - 이전 장면: `?scene=cardiovascular`(학습 경로·Anchor), `?scene=whole-body`(05-A 시범)
+- **모델:** `assets/anatomy/library/<계통>/bp3d-*.glb`(64개), `assets/anatomy/library/za/za-*.glb`(9개, CC BY-SA)
+  - element 하나 = 노드 하나다. Draco로 압축했다.
+  - 레이어를 켤 때 불러온다.
+- **데이터:** `content/anatomy/atlas/`, 현황 `coverage.html` "전신 모델 라이브러리"
+- **만들기 (개발 도구, 원본 필요):**
+
+  ```powershell
+  python tools/anatomy/library_pipeline.py --with-blender
+  ```
+
+- **테스트:**
+
+  ```powershell
+  python tests/test_anatomy_library.py
+  ```
 
 ## STEP 05-A 전신 해부학 DB
 

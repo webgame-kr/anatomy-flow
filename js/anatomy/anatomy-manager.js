@@ -21,6 +21,18 @@ export function createAnatomyManager(ctx) {
   ctx.scene.add(selectBox);
 
   function emit(kind, data) { for (const fn of listeners) fn(kind, data); }
+  // STEP 05-B: 구조 하나가 여러 레이어에 속할 수 있다(예: 이자 → 소화기·내분비). 없으면 anatomical_group 하나.
+  const groupsOf = (s) => (s ? (s.layer_groups && s.layer_groups.length ? s.layer_groups : [s.anatomical_group]) : []);
+  const LOAD_LIMIT = 4;              // 동시에 받는 GLB 수
+  let layerPreset = null;
+
+  async function runLimited(items, fn) {
+    const queue = [...items];
+    const workers = Array.from({ length: Math.min(LOAD_LIMIT, queue.length) }, async () => {
+      while (queue.length) await fn(queue.shift());
+    });
+    await Promise.all(workers);
+  }
 
   async function loadScene(url) {
     const res = await fetch(url, { cache: 'no-cache' });
@@ -46,20 +58,30 @@ export function createAnatomyManager(ctx) {
     return sceneDef;
   }
 
-  async function start() {
+  // STEP 05-B: 장면 정의의 기본 숨김 구조(다른 장기를 덮는 막 등)
+  function defaultHidden() {
     hidden.clear();
+    for (const s of anatomy.list()) if (s.default_hidden) hidden.add(s.anatomical_id);
+  }
+
+  async function start() {
+    defaultHidden();
     opacityOf.clear();
     selected = null;
     // 초기화하면 레이어도 장면 정의의 기본값으로 (지연 로딩 자산은 다시 불러오지 않는다)
-    for (const l of layers.values()) {
-      l.visible = l.def.visible !== false;
+    // STEP 05-B: 공유 링크(?layers=)로 처음 켤 레이어가 정해졌으면 기본 레이어를 불러오지 않는다(한 번만 적용)
+    for (const [id, l] of layers) {
+      l.visible = layerPreset && !l.def.kind ? layerPreset.has(id) : l.def.visible !== false;
       l.opacity = l.def.opacity ?? 1;
     }
+    layerPreset = null;
     const t0 = performance.now();
     await scenes.load(sceneDef.scene_id, { remember: false });
     anatomy.resolve();
-    // 처음부터 켜진 레이어 중 지연 로딩 자산이 있으면 불러온다
-    for (const [id, l] of layers) if (l.visible && !l.def.kind) await ensureLayerAssets(id);
+    // 처음부터 켜진 레이어 중 지연 로딩 자산이 있으면 불러온다 (STEP 05-B: 여러 개를 함께)
+    const first = new Set();
+    for (const [id, l] of layers) if (l.visible && !l.def.kind) assetsOfLayer(id).forEach((a) => first.add(a));
+    await runLimited([...first].filter((a) => !registry.has(a)), ensureAsset);
     apply();
     const ms = Math.round(performance.now() - t0);
     emit('ready', { ms });
@@ -70,8 +92,12 @@ export function createAnatomyManager(ctx) {
   function assetsOfLayer(layerId) {
     const l = layers.get(layerId);
     if (!l || l.def.kind) return [];
+    // STEP 05-B: 장면 정의의 자산에 layers가 있으면 그것을 쓴다(구조 수천 개를 돌지 않음)
+    if (sceneDef.assets.some((a) => a.layers)) {
+      return sceneDef.assets.filter((a) => (a.layers || []).some((g) => l.def.groups.includes(g))).map((a) => a.asset_id);
+    }
     const ids = new Set();
-    for (const s of anatomy.list()) if (l.def.groups.includes(s.anatomical_group)) s.asset_ids.forEach((a) => ids.add(a));
+    for (const s of anatomy.list()) if (groupsOf(s).some((g) => l.def.groups.includes(g))) s.asset_ids.forEach((a) => ids.add(a));
     return [...ids];
   }
 
@@ -103,15 +129,20 @@ export function createAnatomyManager(ctx) {
   }
 
   async function ensureLayerAssets(layerId) {
-    for (const a of assetsOfLayer(layerId)) await ensureAsset(a);
+    await runLimited(assetsOfLayer(layerId).filter((a) => !registry.has(a)), ensureAsset);
   }
 
   // ---------- 표시 상태 적용 ----------
+  function layersOf(structureId) {
+    const gs = groupsOf(anatomy.get(structureId));
+    const out = [];
+    for (const [id, l] of layers) if (!l.def.kind && gs.some((g) => l.def.groups.includes(g))) out.push({ id, ...l });
+    return out;
+  }
+
   function layerOf(structureId) {
-    const s = anatomy.get(structureId);
-    if (!s) return null;
-    for (const [id, l] of layers) if (!l.def.kind && l.def.groups.includes(s.anatomical_group)) return { id, ...l };
-    return null;
+    const ls = layersOf(structureId);
+    return ls.find((l) => l.visible) || ls[0] || null;
   }
 
   function apply({ silent = false } = {}) {
@@ -121,10 +152,11 @@ export function createAnatomyManager(ctx) {
         if (seen.has(oid)) continue;
         seen.add(oid);
         const owners = anatomy.structuresForObject(oid);
-        const layer = layerOf(owners[0]);
-        const layerOn = layer ? layer.visible : true;
+        const ls = layersOf(owners[0]);
+        const on = ls.filter((l) => l.visible);
+        const layerOn = ls.length ? on.length > 0 : true;
         const indivOn = owners.every((sid) => !hidden.has(sid));
-        let op = layer ? layer.opacity : 1;
+        let op = on.length ? Math.max(...on.map((l) => l.opacity)) : (ls[0] ? ls[0].opacity : 1);
         for (const sid of owners) if (opacityOf.has(sid)) op = Math.min(op, opacityOf.get(sid));
         materials.setVisible(oid, layerOn && indivOn);
         materials.setOpacity(oid, op);
@@ -194,10 +226,11 @@ export function createAnatomyManager(ctx) {
     if (!s) return false;
     if (anatomy.objectIdsOf(id).length === 0) {
       // 지연 로딩 레이어의 구조면 불러온 뒤 초점
-      for (const a of s.asset_ids) await ensureAsset(a);
-      const l = layerOf(id);
-      if (l && !l.visible) await setLayerVisible(l.id, true);
+      await runLimited(s.asset_ids.filter((a) => !registry.has(a)), ensureAsset);
     }
+    // 꺼진 레이어의 구조에 초점을 맞추면 그 레이어를 켠다 (구조가 속한 레이어 중 켜진 것이 하나도 없을 때)
+    const ls = layersOf(id);
+    if (ls.length && !ls.some((l) => l.visible)) await setLayerVisible(ls[0].id, true);
     const box = anatomy.worldBox(id);
     if (box.isEmpty()) return false;
     return camera.focusBox(box, { direction: direction ? camera.directionOf(direction) : null });
@@ -208,7 +241,8 @@ export function createAnatomyManager(ctx) {
     if (!v) return false;
     for (const l of v.show_layers || []) await setLayerVisible(l, true);
     if (v.targets === 'loaded') return camera.overview({ direction: camera.directionOf(v.direction) });
-    const box = boxOfStructures(v.targets);
+    // STEP 05-B: 영역 보기(머리·목, 가슴 …)는 장면 좌표 상자로 정의한다 (구조 ID 목록 대신)
+    const box = v.box ? new THREE.Box3(new THREE.Vector3(...v.box[0]), new THREE.Vector3(...v.box[1])) : boxOfStructures(v.targets);
     if (box.isEmpty()) return false;
     return camera.focusBox(box, { direction: camera.directionOf(v.direction) });
   }
@@ -232,11 +266,44 @@ export function createAnatomyManager(ctx) {
     emit('state');
   }
 
+  // STEP 05-B: 계통 단독 표시 — 이 레이어(들)만 켜고 나머지 레이어는 끈다 (개별 숨김 상태는 유지)
+  async function soloLayers(ids) {
+    const keep = new Set(ids);
+    for (const [id, l] of layers) if (!l.def.kind) l.visible = keep.has(id);
+    const need = new Set();
+    for (const id of keep) assetsOfLayer(id).forEach((a) => need.add(a));
+    await runLimited([...need].filter((a) => !registry.has(a)), ensureAsset);
+    apply();
+    emit('layer', { solo: [...keep] });
+  }
+
+  // STEP 05-B: 선택 구조 주변만 보기 — 선택 구조 상자를 키운 범위와 겹치는 구조만 남긴다(격리 층 사용, 전체 복원으로 해제)
+  function neighbors(id, grow = 0.6) {
+    const box = anatomy.worldBox(id);
+    if (box.isEmpty()) return 0;
+    const size = box.getSize(new THREE.Vector3());
+    const pad = Math.max(size.x, size.y, size.z) * grow + 0.02;
+    box.expandByScalar(pad);
+    const keep = [...anatomy.meshesOf(id)];
+    let count = 1;
+    const vol = (b) => { const v = b.getSize(new THREE.Vector3()); return Math.max(v.x, 1e-3) * Math.max(v.y, 1e-3) * Math.max(v.z, 1e-3); };
+    const limit = vol(box) * 8;      // 주변 범위보다 훨씬 큰 구조(피부·전신 근막·긴 혈관)는 "주변"으로 치지 않는다
+    for (const s of anatomy.list()) {
+      if (s.kind === 'group' || s.anatomical_id === id) continue;
+      const b = anatomy.worldBox(s.anatomical_id, true);
+      if (!b.isEmpty() && b.intersectsBox(box) && vol(b) <= limit) { keep.push(...anatomy.meshesOf(s.anatomical_id)); count += 1; }
+    }
+    materials.clearGhost();
+    materials.isolateSet(keep, `near:${id}`);
+    emit('state');
+    return count;
+  }
+
   // 전체 복원: 격리·고스트·개별 숨김·개별 투명도 해제 (레이어 설정은 유지)
   function restoreAll() {
     materials.clearIsolation();
     materials.clearGhost();
-    hidden.clear();
+    defaultHidden();
     opacityOf.clear();
     apply();
   }
@@ -261,6 +328,11 @@ export function createAnatomyManager(ctx) {
     isolate,
     ghostOthers,
     restoreAll,
+    soloLayers,
+    presetLayers: (ids) => { layerPreset = new Set(ids); },
+    neighbors,
+    layersOf: (id) => layersOf(id).map((l) => l.id),
+    assetsOfLayer,
     setClip,
     apply,
     resolveTargets: (target) => (anatomy.has(target) ? anatomy.objectIdsOf(target) : []),

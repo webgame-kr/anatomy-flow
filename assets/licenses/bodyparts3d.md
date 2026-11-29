@@ -44,3 +44,19 @@
   - 노드 이름·원점·축은 LOD0과 같다.
   - LOD0 표면까지의 거리 측정값은 각 `*.meta.json`의 `verification_status`에 있다.
   - 맥락용 외형 모델에만 만들었다. 학습 대상 구조에는 자동 감소를 쓰지 않았다.
+
+## STEP 05-B 추가 (2026-11-29): 전신 모델 라이브러리 `assets/anatomy/library/<계통>/bp3d-*.glb`
+- **원본:** `isa_BP3D_4.0_obj_99.zip`의 element OBJ 2,234개 전체를 조사했다.
+  - 동일 형상 5개를 뺀 2,229개를 계통·영역별 패키지 64개로 변환했다.
+  - 같은 라이선스(CC BY 4.0)다.
+- **수정 내역:**
+  - element 하나 = glTF 노드 하나(이름 = element file ID). 합치지 않았다.
+  - mm→m(×0.001), 축 변환(glTF Y-up) 한 번.
+  - Draco 압축(위치 14bit·법선 10bit 양자화): 왕복 경계 오차 최대 0.047 mm.
+  - 교육용 재질 색(조직 종류별)을 지정했다.
+  - 형태(정점·면)는 바꾸지 않았다. element별 정점·삼각형 수가 원본과 같은지 검사했다.
+- **도구:**
+  - 계획: `tools/anatomy/library_plan.py`
+  - 변환: `tools/anatomy/library_build.py` → `tools/blender/bp3d_library_glb.py`
+  - 패키지별 `*.meta.json`과 `docs/references/asset_registry.csv`에 기록했다.
+- **화면 출처 표기:** Explorer 전신 Atlas(`content/anatomy/atlas/scene.json`)의 `credits`.

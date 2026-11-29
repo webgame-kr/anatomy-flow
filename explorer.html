@@ -21,8 +21,9 @@
     <button id="tg-left" type="button" class="only-mobile" aria-label="구조 패널">구조</button>
     <div class="brand"><b>NURSE FLOW</b><span>Anatomy Explorer</span></div>
     <select id="system-select" aria-label="장면">
-      <option value="cardiovascular" selected>심혈관계</option>
-      <option value="whole-body">전신 시범 (계통별 대표 장기)</option>
+      <option value="atlas" selected>전신 Atlas (11개 계통)</option>
+      <option value="cardiovascular">심혈관계 (학습 경로·Anchor)</option>
+      <option value="whole-body">전신 시범 (STEP 05-A)</option>
     </select>
     <div class="ex-actions">
       <button id="btn-whole" type="button">전체 보기</button>
@@ -46,7 +47,7 @@
   <main class="ex-work">
     <aside id="ex-left" class="ex-side left" aria-label="구조 목록">
       <div class="search">
-        <input id="search" type="search" placeholder="구조 검색 (예: 좌심실, aorta, FMA7088)" autocomplete="off">
+        <input id="search" type="search" placeholder="구조 검색 (예: 허파, femur, 정중신경, FMA7088)" autocomplete="off">
         <ul id="search-results" class="results"></ul>
       </div>
       <div id="layers" class="layers"></div>
@@ -73,6 +74,7 @@
           <button id="a-focus" type="button">초점 이동</button>
           <button id="a-isolate" type="button">격리</button>
           <button id="a-ghost" type="button">나머지 투명</button>
+          <button id="a-near" type="button" title="선택 구조와 가까운 구조만 남긴다">주변만</button>
           <button id="a-hide" type="button">숨기기</button>
           <button id="a-restore" type="button">전체 복원</button>
         </div>

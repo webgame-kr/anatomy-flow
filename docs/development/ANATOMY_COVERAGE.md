@@ -1,6 +1,14 @@
 # 전신 해부학 모델 보유 현황 (2026-11-29 조사)
 
 > **STEP 05-A 이후 최신 수치는 `ANATOMY_COVERAGE_REPORT.md`(자동 생성)와 `coverage.html`에 있다.** 이 문서는 STEP 05-A 전 조사 기록이다.
+>
+> **STEP 05-B(2026-11-29) 이후의 모델 확보 현황은 다음 문서에 있다(모두 자동 생성).**
+> - `ANATOMY_MODEL_COVERAGE.md`: 계통별 모델·기준 목록 확보율
+> - `ANATOMY_MODEL_GAPS.md`: 미확보 구조와 원인
+> - `ANATOMY_COORDINATE_AUDIT.md`: 좌표 정합
+> - `STEP_05B_REPORT.md`: 전체 보고
+>
+> 아래 2장 "원본 아카이브 안의 계통별 규모"의 BodyParts3D element는 이제 모두(동일 형상 5개 제외 2,229개) 변환되어 Explorer 전신 Atlas(`explorer.html`)에 있다.
 
 - 최종 목표: 11개 인체 계통 전체의 해부학 데이터베이스와 3D 모델(`ROADMAP.md`)
 - 이 문서는 **조사 결과**다. 여기 적힌 "원본에 있음"은 변환·검수·배포가 끝났다는 뜻이 아니다.

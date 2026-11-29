@@ -30,3 +30,23 @@
 - 수정 내역: `tools/blender/za_extract_lungs.py`(`--disable-autoexec`). Subdivision 수정자 적용, 같은 평행 이동 T를 빼서 BodyParts3D 원점에 맞춤, Z-up → Y-up, 교육용 재질 색.
   - 정렬 확인: BodyParts3D 기관지 가지 정점이 옮긴 폐엽 메시 안에 들어오는 비율 upper_lobe_of_right_lung 88.8% inside any lobe; lower_lobe_of_right_lung 94.5% inside any lobe; upper_lobe_of_left_lung 87.5% inside any lobe. 기하 근거일 뿐 해부학 검증이 아니다.
 - 이 파일도 **CC BY-SA 4.0**이며 별도 파일이다(BodyParts3D CC BY 4.0 모델과 합치지 않음).
+
+## STEP 05-B 추가 (2026-11-29): 전신 모델 라이브러리 `assets/anatomy/library/za/za-*.glb` (9개)
+- **패키지:** 말초신경·신경얼기·뇌신경, 림프절·편도, 눈물기관·고막·귓바퀴·귀관, 가슴막·그물막·창자간막·귀밑샘·인두 점막·뇌하수체 엽·갑상샘·손발톱, 경막·대뇌낫·소뇌천막, 근육·근막·윤활주머니 보완, 관절주머니·인대·관절원판 보완, 꼬리뼈·갈비연골 보완, 구불결장·물렁입천장·목젖.
+  - 사양: `tools/asset-processing/specs/za-library.json`
+  - 보완 선택 근거: `tools/anatomy/za_supplement.py`
+- **고른 방법:**
+  - BodyParts3D에 같은 이름이 없을 것.
+  - 같은 조직 종류의 BodyParts3D 표면과 겹치는 비율이 0.5 미만일 것(형상 기준).
+  - 뼈·내장은 허용 목록만 고른다.
+- **제외 (라이선스):**
+  - 속귀(Anatomy of the Inner Ear, Dundee, CC-BY-NC-SA 4.0)
+  - 콩팥·콩팥깔때기(Lissie Cowley, CC-BY-NC 4.0)
+  - 'White matter'·Brainder 계열(출처 불명)
+  - 귓속뼈(속귀 모델과 같은 출처일 수 있어 확인 전까지)
+- **수정 내역:**
+  - 수정자 적용, 평행 이동 −T로 BodyParts3D 원점에 맞춤, Z-up → Y-up, 교육용 재질 색, Draco 압축.
+  - 신경 곡선(Curve)은 원본 굵기(bevel)로 관 메시를 만들었다. 웹용으로 관 분할을 줄였다(둘레 12→6면, 구간 12→4). 경로 제어점과 굵기는 그대로다.
+- **표시:** 림프절은 Z-Anatomy가 위치를 나타내려고 둔 단순한 둥근 형상이다. 실제 림프절의 모양이나 개수가 아니다.
+- **정렬 거리 검사:** 정중신경↔위팔동맥 4.6 mm, 넙다리신경↔넙다리동맥 15.3 mm, 미주신경↔온목동맥 12.6 mm(중앙값). 기하 근거일 뿐 해부학 검증이 아니다.
+- 모두 **CC BY-SA 4.0**이며, BodyParts3D(CC BY 4.0) 패키지와 합치지 않은 별도 파일이다.

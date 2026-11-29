@@ -1,0 +1,50 @@
+{
+ "asset_id": "bp3d-digestive-abdomen-composite",
+ "file": "assets/anatomy/library/digestive/bp3d-digestive-abdomen-composite.glb",
+ "sha256": "4a3c6225f9e73f961502c9167712b385fd218aa0e0f6efa1160de8c94d121cad",
+ "file_size": 42468,
+ "source_dataset": "BodyParts3D 4.0 (isa)",
+ "source_version": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99.zip)",
+ "license": "CC-BY-4.0",
+ "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+ "coordinate_frame": "bp3d_gltf (BodyParts3D 원본 좌표 그대로)",
+ "compression": "KHR_draco_mesh_compression (pos 14bit, normal 10bit)",
+ "generated_by": "tools/blender/bp3d_library_glb.py (via tools/anatomy/library_build.py)",
+ "input_hash": "109aa2301a653c93",
+ "nodes": [
+  {
+   "node": "FJ1895",
+   "original_object_id": "FJ1895",
+   "concept_id": "FMA7198",
+   "concept_source": "obj_header",
+   "name_en": "Pancreas",
+   "anatomical_id": "reg.pancreas",
+   "tissue": "gland",
+   "region": "abdomen",
+   "side": "mid",
+   "flags": [
+    "COMPOSITE_SURFACE"
+   ],
+   "triangles": 4890,
+   "vertices": 2462,
+   "zip_crc32": "d14509b4"
+  },
+  {
+   "node": "FJ2630",
+   "original_object_id": "FJ2630",
+   "concept_id": "FMA63103",
+   "concept_source": "obj_header",
+   "name_en": "Pancreatic duct tree",
+   "anatomical_id": "ana.pancreatic_duct_tree",
+   "tissue": "gland",
+   "region": "abdomen",
+   "side": "mid",
+   "flags": [
+    "COMPOSITE_SURFACE"
+   ],
+   "triangles": 4432,
+   "vertices": 4340,
+   "zip_crc32": "af9301fc"
+  }
+ ]
+}

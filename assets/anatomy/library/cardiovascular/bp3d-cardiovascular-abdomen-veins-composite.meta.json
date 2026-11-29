@@ -1,0 +1,50 @@
+{
+ "asset_id": "bp3d-cardiovascular-abdomen-veins-composite",
+ "file": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-veins-composite.glb",
+ "sha256": "abeabd10f4caa9134561a9d715a24f1b51f769721605c0c887c9d073590068fe",
+ "file_size": 18860,
+ "source_dataset": "BodyParts3D 4.0 (isa)",
+ "source_version": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99.zip)",
+ "license": "CC-BY-4.0",
+ "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+ "coordinate_frame": "bp3d_gltf (BodyParts3D 원본 좌표 그대로)",
+ "compression": "KHR_draco_mesh_compression (pos 14bit, normal 10bit)",
+ "generated_by": "tools/blender/bp3d_library_glb.py (via tools/anatomy/library_build.py)",
+ "input_hash": "6dac813df10824b0",
+ "nodes": [
+  {
+   "node": "FJ1893",
+   "original_object_id": "FJ1893",
+   "concept_id": "FMA15415",
+   "concept_source": "obj_header",
+   "name_en": "Left portal vein",
+   "anatomical_id": "ana.left_portal_vein.composite",
+   "tissue": "portal",
+   "region": "abdomen",
+   "side": "left",
+   "flags": [
+    "COMPOSITE_SURFACE"
+   ],
+   "triangles": 1354,
+   "vertices": 786,
+   "zip_crc32": "0f74f259"
+  },
+  {
+   "node": "FJ1913",
+   "original_object_id": "FJ1913",
+   "concept_id": "FMA15414",
+   "concept_source": "obj_header",
+   "name_en": "Right portal vein",
+   "anatomical_id": "ana.right_portal_vein.composite",
+   "tissue": "portal",
+   "region": "abdomen",
+   "side": "right",
+   "flags": [
+    "COMPOSITE_SURFACE"
+   ],
+   "triangles": 3286,
+   "vertices": 1910,
+   "zip_crc32": "316bd7e2"
+  }
+ ]
+}

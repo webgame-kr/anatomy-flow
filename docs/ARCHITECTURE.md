@@ -192,3 +192,24 @@ raw-data/ · raw-models/ (Git 제외 원본)
 - 검색 결과는 3D 객체가 아니다. 모델은 장면 자산(지연 로딩)에서만 만든다.
 - Python 게임 코드(`py/`)에는 Registry 메타데이터를 보내지 않는다.
 - 명세: `docs/FLOW_SPEC_v0.1.md` 10장.
+
+## 전신 모델 라이브러리·Atlas (STEP 05-B)
+
+```
+raw-models/ (Git 제외)
+  BodyParts3D isa ZIP ──library_plan──▶ 분류·패키지 계획 ──library_build──▶ Blender(bp3d_library_glb) ──▶ assets/anatomy/library/<계통>/bp3d-*.glb (+meta)
+  Z-Anatomy Startup.blend ──za_candidates_dump·za_supplement·za_library_extract──▶ assets/anatomy/library/za/za-*.glb (+meta, CC BY-SA)
+                                   │
+                         make_atlas ▼
+content/anatomy/atlas/{scene,structures,library}.json ──library_register──▶ 대장·manifest·docs/ANATOMY_*
+                                   │                     merge_catalogs ──▶ Registry model_status(ATLAS_NODE)
+explorer.html (?scene=atlas) ◀─────┘
+  anatomy-manager: 레이어 = 장면 자산의 layers, 구조 layer_groups(여러 레이어), 4개씩 지연 로딩,
+                   영역 상자 보기, soloLayers, neighbors(주변만), default_hidden, presetLayers(?layers=)
+  anatomy-explorer: 지연 생성 트리(영역 폴더), 공유 링크(?layers ?view ?dir ?focus&mode), data-ready
+```
+
+- **구조 종류:**
+  - 모델 구조(`kind: model`): Registry 개념 하나 = 노드 여러 개
+  - 상위 구조(`kind: group`): Registry PART_OF·좌우 IS_A. objects는 하위 노드의 합집합
+- **기존 장면과의 관계:** 기존 장면은 그대로다. Atlas만 라이브러리를 쓴다(같은 BodyParts3D 좌표, 모델 파일은 따로).

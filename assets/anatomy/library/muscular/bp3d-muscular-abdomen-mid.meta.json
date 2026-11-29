@@ -1,0 +1,46 @@
+{
+ "asset_id": "bp3d-muscular-abdomen-mid",
+ "file": "assets/anatomy/library/muscular/bp3d-muscular-abdomen-mid.glb",
+ "sha256": "6697a6954e5ee823b558c4e4002a8b58d616cc1f42afb0a112d5fd1d56f82702",
+ "file_size": 183552,
+ "source_dataset": "BodyParts3D 4.0 (isa)",
+ "source_version": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99.zip)",
+ "license": "CC-BY-4.0",
+ "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+ "coordinate_frame": "bp3d_gltf (BodyParts3D 원본 좌표 그대로)",
+ "compression": "KHR_draco_mesh_compression (pos 14bit, normal 10bit)",
+ "generated_by": "tools/blender/bp3d_library_glb.py (via tools/anatomy/library_build.py)",
+ "input_hash": "d5df5a64ab5e6492",
+ "nodes": [
+  {
+   "node": "FJ1448",
+   "original_object_id": "FJ1448",
+   "concept_id": "FMA11336",
+   "concept_source": "obj_header",
+   "name_en": "Linea alba",
+   "anatomical_id": "ana.linea_alba",
+   "tissue": "tendon",
+   "region": "abdomen",
+   "side": "mid",
+   "flags": [],
+   "triangles": 1990,
+   "vertices": 1114,
+   "zip_crc32": "ce32a102"
+  },
+  {
+   "node": "FJ3131",
+   "original_object_id": "FJ3131",
+   "concept_id": "FMA13295",
+   "concept_source": "obj_header",
+   "name_en": "Diaphragm",
+   "anatomical_id": "reg.diaphragm",
+   "tissue": "muscle",
+   "region": "abdomen",
+   "side": "mid",
+   "flags": [],
+   "triangles": 68522,
+   "vertices": 35527,
+   "zip_crc32": "b9ae3c3b"
+  }
+ ]
+}

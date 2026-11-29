@@ -26,12 +26,20 @@ import { createPathEditor } from '../motion/path-editor.js';
 
 window.__nf3dBooted = true;
 const $ = (id) => document.getElementById(id);
-// STEP 05-A: ?scene=cardiovascular(기본) | whole-body(전신 시범). 허용 목록 밖의 값은 쓰지 않는다
-const SCENES = { cardiovascular: 'content/anatomy/cardiovascular/scene.json', 'whole-body': 'content/anatomy/whole-body/scene.json' };
+// STEP 05-A: ?scene=cardiovascular | whole-body(전신 시범). STEP 05-B: atlas(전신 Atlas, 기본). 허용 목록 밖의 값은 쓰지 않는다
+const SCENES = {
+  atlas: 'content/anatomy/atlas/scene.json',
+  cardiovascular: 'content/anatomy/cardiovascular/scene.json',
+  'whole-body': 'content/anatomy/whole-body/scene.json',
+};
 const PARAMS = new URLSearchParams(location.search);
-const SCENE_KEY = SCENES[PARAMS.get('scene')] ? PARAMS.get('scene') : 'cardiovascular';
+const SCENE_KEY = SCENES[PARAMS.get('scene')] ? PARAMS.get('scene') : 'atlas';
 const SCENE_URL = SCENES[SCENE_KEY];
 const STATUS_KO = { AVAILABLE: '모델 있음', PARTIAL: '일부만 있음', MISSING: '모델 없음', NOT_LOADED: '불러오기 전', PARTLY_LOADED: '일부 불러옴' };
+const REGION_KO = { head_neck: '머리·목', thorax: '가슴', abdomen: '배', pelvis: '골반·샅', upper_limb: '팔', lower_limb: '다리', whole: '전신' };
+const SIDE_KO = { LEFT: '왼쪽', RIGHT: '오른쪽', MIDLINE: '가운데', BILATERAL: '양쪽', UNKNOWN: '-' };
+const groupsOf = (s) => (s.layer_groups && s.layer_groups.length ? s.layer_groups : [s.anatomical_group]);
+const layerName = (g) => { const l = E && E.manager.layerState(g); return (l && l.def.name_ko) || GROUP_KO[g] || g; };
 const GROUP_KO = { heart: '심장', heart_internal: '심장 내부 구조', valves: '심장판막', arteries: '주요 동맥', veins: '주요 정맥', lungs: '폐', body: '인체 외형', skeleton: '흉곽',
   cardiovascular: '심혈관', respiratory: '허파(폐엽)', airways: '기관지·폐 혈관', nervous: '뇌·척수', nerves_endocrine_za: '신경·갑상샘(Z-Anatomy)', digestive: '소화기', urinary_endocrine: '콩팥·부신', lymphatic: '지라', musculoskeletal: '뼈·근육' };
 
@@ -181,6 +189,9 @@ async function start(e) {
     renderCameraBar(def);
     const anchorsJson = await (await fetch(def.anchors, { cache: 'no-cache' })).json();
     e.anchors.load(anchorsJson);
+    // STEP 05-B: ?layers= 가 있으면 그 레이어만 처음부터 불러온다
+    const preset = (PARAMS.get('layers') || '').split(',').map((x) => x.trim()).filter((x) => def.layers.some((l) => l.id === x && !l.kind));
+    if (preset.length) e.manager.presetLayers(preset);
     const ms = await e.manager.start();
     $('ex-loading').hidden = true;
     log(`장면 준비: ${def.scene_name} · ${ms}ms · 구조 ${e.anatomy.list().length}개`);
@@ -188,11 +199,29 @@ async function start(e) {
     renderInfo();
     renderAnchors();
     // STEP 05-A: 전신 해부학 DB 패널. 전신 시범 장면에서 선택 가능한 구조 목록을 함께 넘긴다
+    // STEP 05-B: 전신 Atlas에서 볼 수 있는 구조 ID (지금 장면이 Atlas면 이미 불러온 목록을 쓴다)
     let wbIds = null;
-    try { wbIds = new Set((await (await fetch('content/anatomy/whole-body/structures.json', { cache: 'no-cache' })).json()).structures.map((s) => s.anatomical_id)); } catch (_) { /* 없으면 링크만 생략 */ }
-    e.registryPanel = createRegistryPanel({ container: $('registry-panel'), explorer: e, wholeBodyIds: wbIds, log });
+    try {
+      wbIds = SCENE_KEY === 'atlas' ? new Set(e.anatomy.list().map((s) => s.anatomical_id))
+        : new Set((await (await fetch('content/anatomy/atlas/structures.json', { cache: 'no-cache' })).json()).structures.map((s) => s.anatomical_id));
+    } catch (_) { /* 없으면 링크만 생략 */ }
+    e.registryPanel = createRegistryPanel({ container: $('registry-panel'), explorer: e, wholeBodyIds: wbIds, sceneKey: 'atlas', log });
+    // STEP 05-B: 공유 링크 상태 — ?layers=skeletal,heart(이 레이어만) ?view=thorax ?dir=back ?focus=<id>&mode=isolate|ghost|near
+    if (preset.length) { renderLayers(); log(`레이어: ${preset.join(', ')}`); }
+    const viewParam = PARAMS.get('view');
+    if (viewParam) await e.manager.view(viewParam);
     const focusId = PARAMS.get('focus');
-    if (focusId && e.anatomy.has(focusId)) { await e.manager.focus(focusId); e.manager.select(focusId); log(`초점: ${focusId}`); }
+    if (focusId && e.anatomy.has(focusId)) {
+      await e.manager.focus(focusId, PARAMS.get('dir'));
+      e.manager.select(focusId);
+      const mode = PARAMS.get('mode');
+      if (mode === 'isolate') e.manager.isolate(focusId);
+      if (mode === 'ghost') e.manager.ghostOthers(focusId);
+      if (mode === 'near') e.manager.neighbors(focusId);
+      if (mode) await e.manager.focus(focusId, PARAMS.get('dir'));
+      log(`초점: ${focusId}`);
+    } else if (PARAMS.get('dir')) e.manager.direction(PARAMS.get('dir'));
+    document.body.dataset.ready = '1';
   } catch (err) {
     fatal('해부학 장면을 불러오지 못했습니다', String(err.message || err));
     log(err.message, 'error');
@@ -293,6 +322,11 @@ function wireUi(e, getStats) {
   $('a-isolate').addEventListener('click', () => e.manager.selected && e.manager.isolate(e.manager.selected));
   $('a-ghost').addEventListener('click', () => e.manager.selected && e.manager.ghostOthers(e.manager.selected));
   $('a-restore').addEventListener('click', () => e.manager.restoreAll());
+  $('a-near').addEventListener('click', () => {
+    if (!e.manager.selected) return;
+    const n = e.manager.neighbors(e.manager.selected);
+    log(`주변 구조만 보기: ${n}개 (전체 복원으로 해제)`);
+  });
   $('a-hide').addEventListener('click', () => {
     const id = e.manager.selected;
     if (id) e.manager.setStructureVisible(id, e.manager.isHidden(id));
@@ -446,7 +480,8 @@ function renderLayers() {
     const wrap = document.createElement('details');
     wrap.className = 'layer';
     wrap.dataset.layer = l.id;
-    if (open.has(l.id) || (open.size === 0 && ['heart', 'valves'].includes(l.id))) wrap.open = true;
+    const lazy = E.manager.scene.ui && E.manager.scene.ui.tree === 'lazy';
+    if (open.has(l.id) || (!lazy && open.size === 0 && ['heart', 'valves'].includes(l.id))) wrap.open = true;
     const head = document.createElement('summary');
     head.className = 'layer-head';
     const cb = document.createElement('input');
@@ -477,52 +512,143 @@ function renderLayers() {
       op.addEventListener('click', (ev) => ev.stopPropagation());
       op.addEventListener('input', () => E.manager.setLayerOpacity(l.id, Number(op.value)));
       head.appendChild(op);
+      if (lazy) {
+        // STEP 05-B: 계통 단독 표시 (같은 계통의 레이어를 함께: 예) 심장 + 혈관)
+        const solo = btn('단독', async (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          $('ex-loading').hidden = false;
+          const ids = l.system ? E.manager.layersList().filter((x) => x.system === l.system).map((x) => x.id) : [l.id];
+          await E.manager.soloLayers(ids);
+          $('ex-loading').hidden = true;
+          log(`단독 표시: ${ids.join(', ')}`);
+        }, 'solo');
+        solo.title = l.system ? '이 계통만 보기 (같은 계통의 레이어 포함)' : '이 레이어만 보기';
+        head.appendChild(solo);
+        if (l.structures) {
+          const n = document.createElement('span');
+          n.className = 'count';
+          n.textContent = l.structures;
+          head.appendChild(n);
+        }
+      }
     }
     wrap.appendChild(head);
-    if (!l.kind) wrap.appendChild(structureTree(l));
+    if (!l.kind) {
+      if (!lazy) wrap.appendChild(structureTree(l));
+      else {
+        const fill = () => { if (wrap.open && !wrap.dataset.filled) { wrap.dataset.filled = '1'; wrap.appendChild(structureTree(l, true)); } };
+        wrap.addEventListener('toggle', fill);
+        fill();
+      }
+    }
     box.appendChild(wrap);
   }
   markActive();
 }
 
-function structureTree(layer) {
-  const inLayer = E.anatomy.list().filter((s) => layer.groups.includes(s.anatomical_group));
+// 구조 목록. STEP 05-B: lazy=true면 하위 목록을 펼칠 때만 만든다(구조 수천 개), 루트가 많으면 영역 폴더로 나눈다
+const openNodes = new Set();
+function structureTree(layer, lazy = false) {
+  const inLayer = E.anatomy.list().filter((s) => groupsOf(s).some((g) => layer.groups.includes(g)));
   const ids = new Set(inLayer.map((s) => s.anatomical_id));
   const ul = document.createElement('ul');
-  const add = (parentUl, s) => {
-    const li = document.createElement('li');
-    const row = document.createElement('div');
-    row.className = 's-row';
-    row.dataset.id = s.anatomical_id;
+  const kidsOf = (s) => s.children.map((c) => E.anatomy.get(c)).filter((c) => c && ids.has(c.anatomical_id));
+  const row = (s) => {
+    const r = document.createElement('div');
+    r.className = 's-row';
+    r.dataset.id = s.anatomical_id;
     const status = E.anatomy.status(s.anatomical_id);
     const hiddenNow = E.manager.isHidden(s.anatomical_id);
-    if (hiddenNow) row.classList.add('off');
-    const eye = btn(hiddenNow ? '○' : '●', () => E.manager.setStructureVisible(s.anatomical_id, hiddenNow), 'eye');
+    if (hiddenNow) r.classList.add('off');
+    const eye = btn(hiddenNow ? '○' : '●', (ev) => { ev.preventDefault(); E.manager.setStructureVisible(s.anatomical_id, hiddenNow); }, 'eye');
     eye.title = hiddenNow ? '보이기' : '숨기기';
     eye.disabled = status === 'MISSING';
-    const nm = btn(s.name_ko, async () => {
+    const nm = btn(s.name_ko, async (ev) => {
+      ev.preventDefault();
       if (status === 'MISSING') { E.manager.select(s.anatomical_id); return; }
       E.manager.select(s.anatomical_id);
       await E.manager.focus(s.anatomical_id);
     }, 'nm');
     nm.title = `${s.name_en} · ${s.anatomical_id}`;
-    row.append(eye, nm);
-    if (status !== 'AVAILABLE') {
+    r.append(eye, nm);
+    if (s.kind === 'group' && s.leaf_count) {
+      const c = document.createElement('span');
+      c.className = 'count';
+      c.textContent = s.leaf_count;
+      r.appendChild(c);
+    }
+    if (status !== 'AVAILABLE' && !(lazy && status === 'NOT_LOADED')) {
       const b = document.createElement('span');
       b.className = `badge ${status}`;
       b.textContent = STATUS_KO[status] || status;
-      row.appendChild(b);
+      r.appendChild(b);
     }
-    li.appendChild(row);
-    const kids = s.children.map((c) => E.anatomy.get(c)).filter((c) => c && ids.has(c.anatomical_id));
-    if (kids.length) {
-      const sub = document.createElement('ul');
-      kids.forEach((k) => add(sub, k));
-      li.appendChild(sub);
+    return r;
+  };
+  const add = (parentUl, s) => {
+    const li = document.createElement('li');
+    const kids = kidsOf(s);
+    if (!lazy || !kids.length) {
+      li.appendChild(row(s));
+      if (kids.length) {
+        const sub = document.createElement('ul');
+        kids.forEach((k) => add(sub, k));
+        li.appendChild(sub);
+      }
+    } else {
+      const d = document.createElement('details');
+      d.className = 'node';
+      const sum = document.createElement('summary');
+      sum.appendChild(row(s));
+      d.appendChild(sum);
+      const fill = () => {
+        if (d.open) openNodes.add(s.anatomical_id); else openNodes.delete(s.anatomical_id);
+        if (!d.open || d.dataset.filled) return;
+        d.dataset.filled = '1';
+        const sub = document.createElement('ul');
+        kids.forEach((k) => add(sub, k));
+        d.appendChild(sub);
+      };
+      d.addEventListener('toggle', fill);
+      if (openNodes.has(s.anatomical_id)) { d.open = true; fill(); }
+      li.appendChild(d);
     }
     parentUl.appendChild(li);
   };
-  for (const s of inLayer) if (!s.parent_id || !ids.has(s.parent_id)) add(ul, s);
+  const roots = inLayer.filter((s) => !s.parent_id || !ids.has(s.parent_id))
+    .sort((a, b) => (b.kind === 'group') - (a.kind === 'group') || String(a.name_ko).localeCompare(String(b.name_ko), 'ko'));
+  const folders = lazy && E.manager.scene.ui && E.manager.scene.ui.region_folders && roots.length > 30;
+  if (!folders) { for (const s of roots) add(ul, s); return ul; }
+  const byRegion = new Map();
+  for (const s of roots) {
+    const k = s.region || 'whole';
+    if (!byRegion.has(k)) byRegion.set(k, []);
+    byRegion.get(k).push(s);
+  }
+  for (const k of ['head_neck', 'thorax', 'abdomen', 'pelvis', 'upper_limb', 'lower_limb', 'whole']) {
+    const list = byRegion.get(k);
+    if (!list) continue;
+    const li = document.createElement('li');
+    const d = document.createElement('details');
+    d.className = 'folder';
+    const sum = document.createElement('summary');
+    sum.textContent = `${REGION_KO[k] || k} (${list.length})`;
+    d.appendChild(sum);
+    const key = `${layer.id}:${k}`;
+    const fill = () => {
+      if (d.open) openNodes.add(key); else openNodes.delete(key);
+      if (!d.open || d.dataset.filled) return;
+      d.dataset.filled = '1';
+      const sub = document.createElement('ul');
+      list.forEach((s) => add(sub, s));
+      d.appendChild(sub);
+    };
+    d.addEventListener('toggle', fill);
+    if (openNodes.has(key)) { d.open = true; fill(); }
+    li.appendChild(d);
+    ul.appendChild(li);
+  }
   return ul;
 }
 
@@ -553,7 +679,7 @@ function renderInfo() {
   const dl = document.createElement('dl');
   dl.className = 'kv';
   const rows = [
-    ['분류', GROUP_KO[s.anatomical_group] || s.anatomical_group],
+    ['분류', groupsOf(s).map(layerName).join(' · ')],
     ['3D 모델', STATUS_KO[status] || status],
     ['FMA', s.fma_id || '-'],
     ['내부 구조', s.internal_structure_available ? '있음 (원본 모델)' : '없음'],
@@ -561,6 +687,15 @@ function renderInfo() {
     // STEP 05-A: 자산마다 출처·라이선스가 다르다(Z-Anatomy는 CC BY-SA 4.0) → 구조 데이터의 값을 그대로 보여 준다
     ['출처', s.source ? (/z-anatomy/i.test(s.source) ? `Z-Anatomy (${s.license || 'CC BY-SA 4.0'})` : `BodyParts3D (${s.license && /SA/.test(s.license) ? s.license : 'CC BY 4.0'})`) : '-'],
   ];
+  // STEP 05-B: Atlas 구조의 추가 정보
+  if (s.kind) {
+    rows[3] = ['구성', s.kind === 'group' ? `하위 구조 ${s.leaf_count || 0}개 (Registry 관계로 묶음)` : `모델 노드 ${s.objects.length}개`];
+    rows[4] = ['구성 파일', (s.element_file_ids || []).length ? `BodyParts3D element ${s.element_file_ids.length}개` : (s.source || '-')];
+    rows[5] = ['출처·라이선스', s.source ? `${s.source} (${s.license})` : '-'];
+    rows.push(['좌우', SIDE_KO[s.laterality] || s.laterality || '-'], ['영역', REGION_KO[s.region] || '-'], ['Uberon', s.uberon_id || '-']);
+    if (s.name_ko_status && s.name_ko_status !== 'REGISTRY') rows.push(['한글 이름', s.name_ko_status === 'TRANSLATION_NEEDED' ? '번역 필요 (영문 표시)' : '좌우 접두어로 만든 이름 (검토 전)']);
+    rows.push(['검증', s.verification_status]);
+  }
   for (const [k, v] of rows) {
     const dt = document.createElement('dt'); dt.textContent = k;
     const dd = document.createElement('dd'); dd.textContent = v;
@@ -576,17 +711,18 @@ function renderInfo() {
   const chips = document.createElement('div');
   chips.className = 'chips';
   if (parent) chips.appendChild(btn(`↑ ${parent.name_ko}`, () => E.manager.select(parent.anatomical_id)));
-  for (const c of s.children) {
+  for (const c of s.children.slice(0, 40)) {
     const k = E.anatomy.get(c);
     if (k) chips.appendChild(btn(k.name_ko, () => E.manager.select(c)));
   }
+  if (s.children.length > 40) { const more = document.createElement('span'); more.className = 'muted'; more.textContent = ` 외 ${s.children.length - 40}개`; chips.appendChild(more); }
   if (chips.children.length) box.appendChild(chips);
   $('a-hide').textContent = E.manager.isHidden(id) ? '보이기' : '숨기기';
   const op = E.manager.opacityOf(id);
   $('a-opacity').value = String(op);
   $('a-opacity-val').textContent = op.toFixed(2);
   const missing = status === 'MISSING';
-  for (const b of ['a-focus', 'a-isolate', 'a-ghost', 'a-hide']) $(b).disabled = missing;
+  for (const b of ['a-focus', 'a-isolate', 'a-ghost', 'a-hide', 'a-near']) $(b).disabled = missing;
   if (devOn()) renderDev();
 }
 

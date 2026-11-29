@@ -1,0 +1,1131 @@
+{
+ "scene_id": "anatomy_atlas",
+ "scene_name": "전신 해부학 Atlas (STEP 05-B)",
+ "anatomical_system": "multiple",
+ "description": "BodyParts3D 전신 element 2,229개(계통·영역 패키지, 지연 로딩) + Z-Anatomy 보완 패키지. 정상 성인 남성 표본 하나(BodyParts3D). 의학적 검토 전.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m",
+  "origin": "BodyParts3D 원점 (발바닥 근처, 중심 정렬 없음)"
+ },
+ "unit": "m",
+ "object_mapping": "content/anatomy/atlas/structures.json",
+ "anchors": "content/anatomy/atlas/anchors.json",
+ "source": "BodyParts3D 4.0 + Z-Anatomy (별도 파일)",
+ "license": "CC-BY-4.0 / CC-BY-SA-4.0 (자산별)",
+ "credits": "3D 모델: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형: element별 노드 유지, mm→m·축 변환, Draco 압축, 교육용 재질) · Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0 (BodyParts3D CC-BY-SA 2.1 JP 포함) — 폐엽·말초신경·림프절·눈물기관·고막·가슴막·그물막·수막 등, 별도 파일(동일조건변경허락). 혈관 색(동맥 빨강·정맥 파랑)은 교육용 구분이다. 의학적 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": true
+ },
+ "assets": [
+  {
+   "asset_id": "bp3d-cardiovascular-abdomen-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-arteries.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 608104,
+   "triangles": 140582
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-abdomen-arteries-composite",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-arteries-composite.glb",
+   "load": "lazy",
+   "layers": [
+    "alternates"
+   ],
+   "bytes": 15872,
+   "triangles": 2778
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-abdomen-veins",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-veins.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 595256,
+   "triangles": 148668
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-abdomen-veins-composite",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-veins-composite.glb",
+   "load": "lazy",
+   "layers": [
+    "alternates"
+   ],
+   "bytes": 18860,
+   "triangles": 4640
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-head-neck-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-head-neck-arteries.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 877396,
+   "triangles": 189814
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-head-neck-veins",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-head-neck-veins.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 4712,
+   "triangles": 506
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-lower-limb-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-lower-limb-arteries.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 705536,
+   "triangles": 249028
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-lower-limb-veins-left",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-lower-limb-veins-left.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 404848,
+   "triangles": 152576
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-lower-limb-veins-right",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-lower-limb-veins-right.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 414172,
+   "triangles": 154256
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-lower-limb-veins-mid",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-lower-limb-veins-mid.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 9136,
+   "triangles": 2356
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-pelvis-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-pelvis-arteries.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 139012,
+   "triangles": 42726
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-pelvis-veins",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-pelvis-veins.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 410072,
+   "triangles": 138576
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-thorax-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-thorax-arteries.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 635672,
+   "triangles": 169940
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-thorax-heart",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-thorax-heart.glb",
+   "load": "lazy",
+   "layers": [
+    "heart"
+   ],
+   "bytes": 391468,
+   "triangles": 108510
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-thorax-pulmonary",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-thorax-pulmonary.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 441516,
+   "triangles": 67746
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-thorax-veins",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-thorax-veins.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 529556,
+   "triangles": 152992
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-upper-limb-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-upper-limb-arteries.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 470652,
+   "triangles": 134620
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-upper-limb-veins",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-upper-limb-veins.glb",
+   "load": "lazy",
+   "layers": [
+    "vessels"
+   ],
+   "bytes": 481468,
+   "triangles": 170664
+  },
+  {
+   "asset_id": "bp3d-digestive-abdomen",
+   "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen.glb",
+   "load": "lazy",
+   "layers": [
+    "digestive"
+   ],
+   "bytes": 811752,
+   "triangles": 212356
+  },
+  {
+   "asset_id": "bp3d-digestive-abdomen-composite",
+   "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen-composite.glb",
+   "load": "lazy",
+   "layers": [
+    "alternates"
+   ],
+   "bytes": 42468,
+   "triangles": 9322
+  },
+  {
+   "asset_id": "bp3d-digestive-head-neck",
+   "url": "assets/anatomy/library/digestive/bp3d-digestive-head-neck.glb",
+   "load": "lazy",
+   "layers": [
+    "digestive"
+   ],
+   "bytes": 56412,
+   "triangles": 10000
+  },
+  {
+   "asset_id": "bp3d-digestive-pelvis",
+   "url": "assets/anatomy/library/digestive/bp3d-digestive-pelvis.glb",
+   "load": "lazy",
+   "layers": [
+    "digestive"
+   ],
+   "bytes": 441824,
+   "triangles": 65972
+  },
+  {
+   "asset_id": "bp3d-digestive-thorax",
+   "url": "assets/anatomy/library/digestive/bp3d-digestive-thorax.glb",
+   "load": "lazy",
+   "layers": [
+    "digestive"
+   ],
+   "bytes": 3680,
+   "triangles": 578
+  },
+  {
+   "asset_id": "bp3d-endocrine-whole",
+   "url": "assets/anatomy/library/endocrine/bp3d-endocrine-whole.glb",
+   "load": "lazy",
+   "layers": [
+    "endocrine"
+   ],
+   "bytes": 32468,
+   "triangles": 8370
+  },
+  {
+   "asset_id": "bp3d-integumentary-whole",
+   "url": "assets/anatomy/library/integumentary/bp3d-integumentary-whole.glb",
+   "load": "lazy",
+   "layers": [
+    "skin"
+   ],
+   "bytes": 628512,
+   "triangles": 232260
+  },
+  {
+   "asset_id": "bp3d-lymphatic-whole",
+   "url": "assets/anatomy/library/lymphatic/bp3d-lymphatic-whole.glb",
+   "load": "lazy",
+   "layers": [
+    "lymphatic"
+   ],
+   "bytes": 6320,
+   "triangles": 1330
+  },
+  {
+   "asset_id": "bp3d-muscular-abdomen-left",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-abdomen-left.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 575384,
+   "triangles": 164544
+  },
+  {
+   "asset_id": "bp3d-muscular-abdomen-right",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-abdomen-right.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 575708,
+   "triangles": 164544
+  },
+  {
+   "asset_id": "bp3d-muscular-abdomen-mid",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-abdomen-mid.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 183552,
+   "triangles": 70512
+  },
+  {
+   "asset_id": "bp3d-muscular-head-neck-left1",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-head-neck-left1.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 584128,
+   "triangles": 152160
+  },
+  {
+   "asset_id": "bp3d-muscular-head-neck-left2",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-head-neck-left2.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 590456,
+   "triangles": 141992
+  },
+  {
+   "asset_id": "bp3d-muscular-head-neck-right1",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-head-neck-right1.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 657836,
+   "triangles": 170738
+  },
+  {
+   "asset_id": "bp3d-muscular-head-neck-right2",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-head-neck-right2.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 586528,
+   "triangles": 146138
+  },
+  {
+   "asset_id": "bp3d-muscular-head-neck-mid",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-head-neck-mid.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 33204,
+   "triangles": 6580
+  },
+  {
+   "asset_id": "bp3d-muscular-lower-limb-left",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-lower-limb-left.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 628456,
+   "triangles": 132932
+  },
+  {
+   "asset_id": "bp3d-muscular-lower-limb-right",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-lower-limb-right.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 628456,
+   "triangles": 132936
+  },
+  {
+   "asset_id": "bp3d-muscular-pelvis",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-pelvis.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 486344,
+   "triangles": 91672
+  },
+  {
+   "asset_id": "bp3d-muscular-thorax-left1",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-thorax-left1.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 1274620,
+   "triangles": 289896
+  },
+  {
+   "asset_id": "bp3d-muscular-thorax-left2",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-thorax-left2.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 691472,
+   "triangles": 159478
+  },
+  {
+   "asset_id": "bp3d-muscular-thorax-right1",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-thorax-right1.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 1143844,
+   "triangles": 261256
+  },
+  {
+   "asset_id": "bp3d-muscular-thorax-right2",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-thorax-right2.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 823352,
+   "triangles": 188118
+  },
+  {
+   "asset_id": "bp3d-muscular-upper-limb",
+   "url": "assets/anatomy/library/muscular/bp3d-muscular-upper-limb.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 1058040,
+   "triangles": 180928
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_pns"
+   ],
+   "bytes": 793440,
+   "triangles": 248854
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck-brain-left",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-left.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_cns"
+   ],
+   "bytes": 917008,
+   "triangles": 248654
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck-brain-right1",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-right1.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_cns"
+   ],
+   "bytes": 529112,
+   "triangles": 142986
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck-brain-right2",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-right2.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_cns"
+   ],
+   "bytes": 484556,
+   "triangles": 136964
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck-brain-mid",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-mid.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_cns"
+   ],
+   "bytes": 221676,
+   "triangles": 61584
+  },
+  {
+   "asset_id": "bp3d-reproductive-whole",
+   "url": "assets/anatomy/library/reproductive/bp3d-reproductive-whole.glb",
+   "load": "lazy",
+   "layers": [
+    "reproductive"
+   ],
+   "bytes": 42388,
+   "triangles": 6608
+  },
+  {
+   "asset_id": "bp3d-respiratory-abdomen",
+   "url": "assets/anatomy/library/respiratory/bp3d-respiratory-abdomen.glb",
+   "load": "lazy",
+   "layers": [
+    "respiratory"
+   ],
+   "bytes": 10200,
+   "triangles": 730
+  },
+  {
+   "asset_id": "bp3d-respiratory-head-neck",
+   "url": "assets/anatomy/library/respiratory/bp3d-respiratory-head-neck.glb",
+   "load": "lazy",
+   "layers": [
+    "respiratory"
+   ],
+   "bytes": 105736,
+   "triangles": 19838
+  },
+  {
+   "asset_id": "bp3d-respiratory-thorax",
+   "url": "assets/anatomy/library/respiratory/bp3d-respiratory-thorax.glb",
+   "load": "lazy",
+   "layers": [
+    "respiratory"
+   ],
+   "bytes": 346704,
+   "triangles": 65622
+  },
+  {
+   "asset_id": "bp3d-skeletal-abdomen",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-abdomen.glb",
+   "load": "lazy",
+   "layers": [
+    "skeletal"
+   ],
+   "bytes": 286472,
+   "triangles": 86808
+  },
+  {
+   "asset_id": "bp3d-skeletal-abdomen-joints",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-abdomen-joints.glb",
+   "load": "lazy",
+   "layers": [
+    "joints"
+   ],
+   "bytes": 161568,
+   "triangles": 23784
+  },
+  {
+   "asset_id": "bp3d-skeletal-head-neck",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-head-neck.glb",
+   "load": "lazy",
+   "layers": [
+    "skeletal"
+   ],
+   "bytes": 774168,
+   "triangles": 191806
+  },
+  {
+   "asset_id": "bp3d-skeletal-head-neck-joints",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-head-neck-joints.glb",
+   "load": "lazy",
+   "layers": [
+    "joints"
+   ],
+   "bytes": 288332,
+   "triangles": 61702
+  },
+  {
+   "asset_id": "bp3d-skeletal-lower-limb",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-lower-limb.glb",
+   "load": "lazy",
+   "layers": [
+    "skeletal"
+   ],
+   "bytes": 281304,
+   "triangles": 51118
+  },
+  {
+   "asset_id": "bp3d-skeletal-lower-limb-joints",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-lower-limb-joints.glb",
+   "load": "lazy",
+   "layers": [
+    "joints"
+   ],
+   "bytes": 82056,
+   "triangles": 16724
+  },
+  {
+   "asset_id": "bp3d-skeletal-pelvis",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-pelvis.glb",
+   "load": "lazy",
+   "layers": [
+    "skeletal"
+   ],
+   "bytes": 67464,
+   "triangles": 18520
+  },
+  {
+   "asset_id": "bp3d-skeletal-pelvis-joints",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-pelvis-joints.glb",
+   "load": "lazy",
+   "layers": [
+    "joints"
+   ],
+   "bytes": 17656,
+   "triangles": 3498
+  },
+  {
+   "asset_id": "bp3d-skeletal-thorax",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-thorax.glb",
+   "load": "lazy",
+   "layers": [
+    "skeletal"
+   ],
+   "bytes": 635384,
+   "triangles": 203262
+  },
+  {
+   "asset_id": "bp3d-skeletal-thorax-joints",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-thorax-joints.glb",
+   "load": "lazy",
+   "layers": [
+    "joints"
+   ],
+   "bytes": 106700,
+   "triangles": 17272
+  },
+  {
+   "asset_id": "bp3d-skeletal-upper-limb",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-upper-limb.glb",
+   "load": "lazy",
+   "layers": [
+    "skeletal"
+   ],
+   "bytes": 183324,
+   "triangles": 30538
+  },
+  {
+   "asset_id": "bp3d-skeletal-upper-limb-joints",
+   "url": "assets/anatomy/library/skeletal/bp3d-skeletal-upper-limb-joints.glb",
+   "load": "lazy",
+   "layers": [
+    "joints"
+   ],
+   "bytes": 21972,
+   "triangles": 3176
+  },
+  {
+   "asset_id": "bp3d-urinary-whole",
+   "url": "assets/anatomy/library/urinary/bp3d-urinary-whole.glb",
+   "load": "lazy",
+   "layers": [
+    "urinary"
+   ],
+   "bytes": 43180,
+   "triangles": 10520
+  },
+  {
+   "asset_id": "za-nervous-peripheral",
+   "url": "assets/anatomy/library/za/za-nervous-peripheral.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_pns"
+   ],
+   "bytes": 773512,
+   "triangles": 252294
+  },
+  {
+   "asset_id": "za-lymphoid",
+   "url": "assets/anatomy/library/za/za-lymphoid.glb",
+   "load": "lazy",
+   "layers": [
+    "lymph_nodes",
+    "lymphatic"
+   ],
+   "bytes": 446196,
+   "triangles": 109368
+  },
+  {
+   "asset_id": "za-sense-organs",
+   "url": "assets/anatomy/library/za/za-sense-organs.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_pns"
+   ],
+   "bytes": 80760,
+   "triangles": 21070
+  },
+  {
+   "asset_id": "za-viscera-extra",
+   "url": "assets/anatomy/library/za/za-viscera-extra.glb",
+   "load": "lazy",
+   "layers": [
+    "digestive",
+    "endocrine",
+    "respiratory",
+    "skin"
+   ],
+   "bytes": 62444,
+   "triangles": 13756
+  },
+  {
+   "asset_id": "za-meninges",
+   "url": "assets/anatomy/library/za/za-meninges.glb",
+   "load": "lazy",
+   "layers": [
+    "nervous_cns"
+   ],
+   "bytes": 105736,
+   "triangles": 40893
+  },
+  {
+   "asset_id": "za-muscular-extra",
+   "url": "assets/anatomy/library/za/za-muscular-extra.glb",
+   "load": "lazy",
+   "layers": [
+    "muscular"
+   ],
+   "bytes": 1937068,
+   "triangles": 575135
+  },
+  {
+   "asset_id": "za-joints-extra",
+   "url": "assets/anatomy/library/za/za-joints-extra.glb",
+   "load": "lazy",
+   "layers": [
+    "joints"
+   ],
+   "bytes": 369096,
+   "triangles": 68165
+  },
+  {
+   "asset_id": "za-skeletal-extra",
+   "url": "assets/anatomy/library/za/za-skeletal-extra.glb",
+   "load": "lazy",
+   "layers": [
+    "skeletal"
+   ],
+   "bytes": 24408,
+   "triangles": 4664
+  },
+  {
+   "asset_id": "za-visceral-extra2",
+   "url": "assets/anatomy/library/za/za-visceral-extra2.glb",
+   "load": "lazy",
+   "layers": [
+    "digestive"
+   ],
+   "bytes": 14800,
+   "triangles": 3383
+  },
+  {
+   "asset_id": "za-resp-lung-lobes",
+   "url": "assets/anatomy/respiratory/za-lung-lobes.glb",
+   "load": "lazy",
+   "layers": [
+    "respiratory"
+   ],
+   "bytes": 765036,
+   "triangles": 42144
+  }
+ ],
+ "layers": [
+  {
+   "id": "skin",
+   "name_ko": "피부",
+   "name_en": "Skin",
+   "system": "integumentary",
+   "groups": [
+    "skin"
+   ],
+   "visible": true,
+   "opacity": 0.14,
+   "structures": 6
+  },
+  {
+   "id": "skeletal",
+   "name_ko": "골격계",
+   "name_en": "Skeletal",
+   "system": "skeletal",
+   "groups": [
+    "skeletal"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 262
+  },
+  {
+   "id": "joints",
+   "name_ko": "관절·연골·인대",
+   "name_en": "Joints & ligaments",
+   "system": "skeletal",
+   "groups": [
+    "joints"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "structures": 144
+  },
+  {
+   "id": "muscular",
+   "name_ko": "근육계",
+   "name_en": "Muscular",
+   "system": "muscular",
+   "groups": [
+    "muscular"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "structures": 563
+  },
+  {
+   "id": "nervous_cns",
+   "name_ko": "뇌·척수",
+   "name_en": "Brain & spinal cord",
+   "system": "nervous",
+   "groups": [
+    "nervous_cns"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 118
+  },
+  {
+   "id": "nervous_pns",
+   "name_ko": "말초신경·감각기관",
+   "name_en": "Nerves & sense organs",
+   "system": "nervous",
+   "groups": [
+    "nervous_pns"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "structures": 232
+  },
+  {
+   "id": "heart",
+   "name_ko": "심장",
+   "name_en": "Heart",
+   "system": "cardiovascular",
+   "groups": [
+    "heart"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 23
+  },
+  {
+   "id": "vessels",
+   "name_ko": "혈관",
+   "name_en": "Blood vessels",
+   "system": "cardiovascular",
+   "groups": [
+    "vessels"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "structures": 636
+  },
+  {
+   "id": "respiratory",
+   "name_ko": "호흡기계",
+   "name_en": "Respiratory",
+   "system": "respiratory",
+   "groups": [
+    "respiratory"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 122
+  },
+  {
+   "id": "digestive",
+   "name_ko": "소화기계",
+   "name_en": "Digestive",
+   "system": "digestive",
+   "groups": [
+    "digestive"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 147
+  },
+  {
+   "id": "urinary",
+   "name_ko": "비뇨기계",
+   "name_en": "Urinary",
+   "system": "urinary",
+   "groups": [
+    "urinary"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 13
+  },
+  {
+   "id": "endocrine",
+   "name_ko": "내분비계",
+   "name_en": "Endocrine",
+   "system": "endocrine",
+   "groups": [
+    "endocrine"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 59
+  },
+  {
+   "id": "lymphatic",
+   "name_ko": "림프·면역계 (지라·가슴샘·편도)",
+   "name_en": "Lymphoid organs",
+   "system": "lymphatic_immune",
+   "groups": [
+    "lymphatic"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "structures": 5
+  },
+  {
+   "id": "lymph_nodes",
+   "name_ko": "림프절 (Z-Anatomy 위치 표시 형상)",
+   "name_en": "Lymph nodes (schematic)",
+   "system": "lymphatic_immune",
+   "groups": [
+    "lymph_nodes"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "structures": 108
+  },
+  {
+   "id": "reproductive",
+   "name_ko": "생식계 (남성 모델)",
+   "name_en": "Reproductive (male model)",
+   "system": "reproductive",
+   "groups": [
+    "reproductive"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "structures": 20
+  },
+  {
+   "id": "alternates",
+   "name_ko": "대체 표면 (겹침, 기본 숨김)",
+   "name_en": "Alternate composite surfaces",
+   "system": null,
+   "groups": [
+    "alternates"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "structures": 8
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0.0,
+   0.95,
+   3.1
+  ],
+  "target": [
+   0.0,
+   0.88,
+   0.08
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전신",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "head_neck",
+   "name_ko": "머리·목",
+   "box": [
+    [
+     -0.061,
+     1.354,
+     0.019
+    ],
+    [
+     0.06,
+     1.585,
+     0.178
+    ]
+   ],
+   "direction": "front"
+  },
+  {
+   "id": "thorax",
+   "name_ko": "가슴",
+   "box": [
+    [
+     -0.137,
+     1.074,
+     0.001
+    ],
+    [
+     0.136,
+     1.38,
+     0.192
+    ]
+   ],
+   "direction": "front"
+  },
+  {
+   "id": "abdomen",
+   "name_ko": "배",
+   "box": [
+    [
+     -0.114,
+     0.849,
+     0.023
+    ],
+    [
+     0.11,
+     1.187,
+     0.2
+    ]
+   ],
+   "direction": "front"
+  },
+  {
+   "id": "pelvis",
+   "name_ko": "골반·샅",
+   "box": [
+    [
+     -0.128,
+     0.734,
+     0.01
+    ],
+    [
+     0.126,
+     1.015,
+     0.169
+    ]
+   ],
+   "direction": "front"
+  },
+  {
+   "id": "upper_limb",
+   "name_ko": "팔 (왼쪽)",
+   "box": [
+    [
+     0.12,
+     0.665,
+     0.046
+    ],
+    [
+     0.306,
+     1.327,
+     0.184
+    ]
+   ],
+   "direction": "left"
+  },
+  {
+   "id": "lower_limb",
+   "name_ko": "다리",
+   "box": [
+    [
+     -0.148,
+     -0.07,
+     0.026
+    ],
+    [
+     0.146,
+     0.798,
+     0.217
+    ]
+   ],
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "정면 (앞)"
+  },
+  {
+   "id": "back",
+   "name_ko": "후면 (뒤)"
+  },
+  {
+   "id": "left",
+   "name_ko": "해부학적 좌측"
+  },
+  {
+   "id": "right",
+   "name_ko": "해부학적 우측"
+  },
+  {
+   "id": "top",
+   "name_ko": "위 (상단)"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": [
+   "cv.heart",
+   "ana.brain",
+   "ana.liver",
+   "ana.stomach",
+   "ana.urinary_bladder",
+   "ana.spleen",
+   "cv.left_lung",
+   "cv.right_lung",
+   "ana.left_femur",
+   "ana.right_femur",
+   "ana.trachea",
+   "ana.esophagus"
+  ]
+ }
+}

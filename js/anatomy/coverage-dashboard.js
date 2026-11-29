@@ -23,6 +23,22 @@ async function main() {
     ['출처 개별 확인 필요', t.source_license_needs_object_check], ['관계 데이터', t.relationships], ['전문가 검토 완료', t.expert_reviewed], ['배포 모델 파일(GLB)', t.model_files_deployed],
   ];
   $('cards').innerHTML = cards.map(([k, v]) => `<div class="card"><b>${typeof v === 'number' ? fmt(v) : esc(v)}</b><span>${esc(k)}</span></div>`).join('');
+  // STEP 05-B: 전신 모델 라이브러리 (model-library.json, tools/anatomy/library_coverage.py)
+  try {
+    const lib = await j(BASE + 'coverage/model-library.json');
+    const m = lib.summary;
+    const lc = [['Atlas 모델 구조(선택 단위)', m.atlas_model_structures], ['  Registry 개념 연결', m.atlas_model_structures_registry],
+      ['  Registry 밖(Z-Anatomy 매핑 필요)', m.atlas_model_structures_unmapped_za], ['상위 구조(Registry 관계)', m.atlas_group_structures],
+      ['전신 좌표 통합 구조', m.in_whole_body_coordinates], ['독립 장면 전용', m.standalone_scene_only], ['라이브러리 GLB 파일', m.model_files_library],
+      ['라이브러리 노드', m.model_nodes_library], ['삼각형', m.triangles_library], ['파일 크기(MB)', (m.bytes_library / 1e6).toFixed(1)],
+      ['기본 숨김(겹침·덮는 막)', m.composite_alternates_hidden + m.default_hidden_membranes], ['전문가 검토 완료', m.expert_reviewed]];
+    $('lib-cards').innerHTML = lc.map(([k, v]) => `<div class="card"><b>${typeof v === 'number' ? fmt(v) : esc(v)}</b><span>${esc(k)}</span></div>`).join('');
+    $('lib-layers').innerHTML = '<tr><th>레이어</th><th>모델 구조</th><th>노드</th><th>삼각형</th><th>파일</th><th>MB</th><th>기본 표시</th><th>출처</th></tr>'
+      + Object.values(lib.layers).map((x) => `<tr><td>${esc(x.name_ko)}</td><td>${fmt(x.model_structures)}</td><td>${fmt(x.nodes)}</td><td>${fmt(x.triangles)}</td><td>${x.files}</td><td>${(x.bytes / 1e6).toFixed(2)}</td><td>${x.default_visible ? '예' : '-'}</td><td>${esc(x.sources.join(', '))}</td></tr>`).join('');
+    const ST = { PRESENT: '있음', PARTIAL: '일부', MISSING: '없음' };
+    $('lib-check').innerHTML = '<tr><th>계통 기준 목록</th><th>항목</th><th>있음</th><th>일부</th><th>없음</th><th>있음 비율</th><th></th><th>없는 구조</th></tr>'
+      + Object.entries(lib.checklist_rate).map(([k, r]) => `<tr><td>${esc(k)}</td><td>${r.items}</td><td>${r.present}</td><td>${r.partial}</td><td>${r.missing}</td><td>${r.present_pct}%</td><td>${bar(r.present_pct)}</td><td class="muted">${esc(lib.checklist[k].filter((x) => x.status !== 'PRESENT').map((x) => `${x.item}(${ST[x.status]})`).join(', '))}</td></tr>`).join('');
+  } catch (err) { $('lib-cards').innerHTML = `<p class="muted">모델 라이브러리 현황 없음: ${esc(err.message)}</p>`; }
   const rows = ['core', 'lecture', 'micro'].map((k) => cov.rates[k]);
   $('rates').innerHTML = '<tr><th>기준(분모)</th><th>분모</th><th>엔진 연결</th><th>확보율</th><th></th><th>원본 확인율</th></tr>'
     + rows.map((x) => `<tr><td>${esc(x.definition)}</td><td>${fmt(x.denominator)}</td><td>${fmt(x.model_integrated)}</td><td>${x.integrated_pct}%</td><td>${bar(x.integrated_pct)}</td><td>${x.source_pct}%</td></tr>`).join('');
@@ -56,10 +72,11 @@ async function main() {
   });
   $('cands').innerHTML = '<tr><th>#</th><th>구조</th><th>계통</th><th>원본</th><th>점수</th><th>이유</th></tr>'
     + cov.step05b_candidates.slice(0, 40).map((c, i) => `<tr><td>${i + 1}</td><td>${esc(c.name_ko || '')} <span class="muted">${esc(c.name_en)}</span></td><td>${esc(c.systems.join(', '))}</td><td>${esc(c.source)}${c.bp3d_elements ? ` · element ${c.bp3d_elements}` : ''}</td><td>${c.score}</td><td>${esc(c.why.join(', '))}</td></tr>`).join('');
-  const panel = createRegistryPanel({ container: $('search-panel'), explorer: null });
-  try { panel.setWholeBodyIds(new Set((await j('content/anatomy/whole-body/structures.json')).structures.map((s) => s.anatomical_id))); } catch (_) { /* 없음 */ }
+  const panel = createRegistryPanel({ container: $('search-panel'), explorer: null, sceneKey: 'atlas' });
+  try { panel.setWholeBodyIds(new Set((await j('content/anatomy/atlas/structures.json')).structures.map((s) => s.anatomical_id))); } catch (_) { /* 없음 */ }
   $('perf').textContent = `현황 데이터 읽기 ${Math.round(performance.now() - t0)} ms (coverage ${esc(cov.generated)})`;
   window.__coverage = { cov, val, req, panel };
+  document.body.dataset.ready = '1';
 }
 
 main().catch((e) => { document.body.insertAdjacentHTML('afterbegin', `<p class="bad" style="padding:16px">현황 데이터를 읽지 못했습니다: ${esc(e.message)}</p>`); });

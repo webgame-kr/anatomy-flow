@@ -62,6 +62,13 @@ def main():
         for s in json.load(open(os.path.join(ROOT, f), encoding='utf-8'))['structures']:
             for a in s.get('asset_ids', []):
                 by_asset.setdefault(a, []).append(s['anatomical_id'])
+    # STEP 05-B: 전신 Atlas 구조(모델 구조만) ↔ 라이브러리 패키지
+    atlas_path = os.path.join(ROOT, 'content/anatomy/atlas/structures.json')
+    if os.path.exists(atlas_path):
+        for s in json.load(open(atlas_path, encoding='utf-8'))['structures']:
+            if s.get('kind') == 'model':
+                for a in s.get('asset_ids', []):
+                    by_asset.setdefault(a, []).append(s.get('side_of') or s['anatomical_id'])
     for s in json.load(open(os.path.join(ROOT, 'content/anatomy/regulation/prep-04c.json'), encoding='utf-8'))['structures']:
         m = s.get('model') or ''
         if ':' in m:
@@ -81,7 +88,7 @@ def main():
         systems = SYSTEM_OF.get(base)
         if not systems:
             reg = r.get('anatomical_system', '')
-            systems = ['cardiovascular'] if 'cardiovascular' in reg or 'systemic' in reg else ['UNKNOWN']
+            systems = [reg] if reg in SYSTEMS else (['cardiovascular'] if 'cardiovascular' in reg or 'systemic' in reg else ['UNKNOWN'])
         cat = r.get('source_category', '')
         coord = 'concept' if cat == 'Self-made' else ('z-anatomy-aligned' if cat == 'Z-Anatomy' else 'bp3d')
         deps = []

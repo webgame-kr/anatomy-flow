@@ -1,0 +1,70 @@
+{
+ "asset_id": "za-visceral-extra2",
+ "file": "assets/anatomy/library/za/za-visceral-extra2.glb",
+ "sha256": "4c5d75540a3c0a4970caa93f7602900b2e13992f88704fd84ddaf252d43f39bf",
+ "file_size": 14800,
+ "source_dataset": "Z-Anatomy Startup.blend",
+ "source_version": "Z-Anatomy Startup.blend (Z-Anatomy.zip, downloaded 2026-11-28)",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0 (BodyParts3D CC-BY-SA 2.1 JP 포함)",
+ "coordinate_frame": "za → bp3d (평행 이동 −T, STEP 04-B+ 측정)",
+ "compression": "KHR_draco_mesh_compression (pos 14bit, normal 10bit)",
+ "generated_by": "tools/blender/za_library_extract.py",
+ "input_hash": null,
+ "nodes": [
+  {
+   "node": "za_sigmoid_colon",
+   "original_object_id": "Sigmoid colon",
+   "concept_id": null,
+   "name_en": "Sigmoid colon",
+   "anatomical_id": "ana.sigmoid_colon",
+   "tissue": "gut",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 1665,
+   "vertices": 858,
+   "source_type": "MESH",
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_soft_palate",
+   "original_object_id": "Soft palate",
+   "concept_id": null,
+   "name_en": "Soft palate",
+   "anatomical_id": "ana.soft_palate",
+   "tissue": "gut",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 216,
+   "vertices": 133,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "MIRROR",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_uvula_of_palate",
+   "original_object_id": "Uvula of palate",
+   "concept_id": null,
+   "name_en": "Uvula of palate",
+   "anatomical_id": "ana.palatine_uvula",
+   "tissue": "gut",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 1502,
+   "vertices": 753,
+   "source_type": "MESH",
+   "modifiers": [],
+   "curve_original": null
+  }
+ ]
+}

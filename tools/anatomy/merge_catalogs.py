@@ -306,6 +306,20 @@ def main():
             for o in L['objects']:
                 if o.get('asset_id') in deployed and not any(x['asset_id'] == o['asset_id'] and x['node'] == o.get('node') for x in concept_assets[key]):
                     concept_assets[key].append({'asset_id': o['asset_id'], 'node': o.get('node'), 'how': 'LEGACY_REGISTRY'})
+    # STEP 05-B: 전신 Atlas — 구조별로 선택 가능한 모델 노드(라이브러리 패키지)를 직접 연결한다
+    atlas_path = os.path.join(ROOT, 'content', 'anatomy', 'atlas', 'structures.json')
+    if os.path.exists(atlas_path):
+        key_of = {v: k for k, v in idmap.items()}
+        for st in jload(atlas_path)['structures']:
+            if st.get('kind') != 'model':
+                continue
+            key = key_of.get(st.get('side_of') or st['anatomical_id'])
+            if not key:
+                continue
+            for o in st['objects']:
+                if o['asset_id'] in deployed and not any(x['asset_id'] == o['asset_id'] and x['node'] == o['node'] for x in concept_assets[key]):
+                    concept_assets[key].append({'asset_id': o['asset_id'], 'node': o['node'], 'how': 'ATLAS_NODE'})
+                    asset_links[o['asset_id']].append({'node': o['node'], 'key': key})
     converted_elements = defaultdict(set)
     for r in bp['concepts']:
         for aid, node in r['converted_in']:
@@ -486,7 +500,7 @@ def main():
         if els:
             conv = sum(1 for e in els if converted_elements.get(e))
             msrc['bp3d'] = {'elements': len(els), 'converted_elements': conv}
-        direct = [a for a in assets if a['how'] in ('BP3D_PART_CONCEPT', 'Z_ANATOMY_NODE_NAME', 'LEGACY_REGISTRY')]
+        direct = [a for a in assets if a['how'] in ('BP3D_PART_CONCEPT', 'Z_ANATOMY_NODE_NAME', 'LEGACY_REGISTRY', 'ATLAS_NODE')]
         if direct:
             status = 'INTEGRATED'
         elif els and msrc['bp3d']['converted_elements'] >= 0.95 * len(els):

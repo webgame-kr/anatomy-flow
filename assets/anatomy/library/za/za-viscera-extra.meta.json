@@ -1,0 +1,357 @@
+{
+ "asset_id": "za-viscera-extra",
+ "file": "assets/anatomy/library/za/za-viscera-extra.glb",
+ "sha256": "92fdc5ddacaad6aed1c0250fc6ede78be949ba112664ad0ab6f95b621ff5a897",
+ "file_size": 62444,
+ "source_dataset": "Z-Anatomy Startup.blend",
+ "source_version": "Z-Anatomy Startup.blend (Z-Anatomy.zip, downloaded 2026-11-28)",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0 (BodyParts3D CC-BY-SA 2.1 JP 포함)",
+ "coordinate_frame": "za → bp3d (평행 이동 −T, STEP 04-B+ 측정)",
+ "compression": "KHR_draco_mesh_compression (pos 14bit, normal 10bit)",
+ "generated_by": "tools/blender/za_library_extract.py",
+ "input_hash": null,
+ "nodes": [
+  {
+   "node": "za_adenohypophysis",
+   "original_object_id": "Adenohypophysis",
+   "concept_id": null,
+   "name_en": "Adenohypophysis",
+   "anatomical_id": "ana.adenohypophysis",
+   "tissue": "gland",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 680,
+   "vertices": 369,
+   "source_type": "MESH",
+   "modifiers": [],
+   "curve_original": null
+  },
+  {
+   "node": "za_greater_omentum",
+   "original_object_id": "Greater omentum",
+   "concept_id": null,
+   "name_en": "Greater omentum",
+   "anatomical_id": "ana.greater_omentum",
+   "tissue": "gut",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 2382,
+   "vertices": 1259,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_laryngopharynx",
+   "original_object_id": "Laryngopharynx",
+   "concept_id": null,
+   "name_en": "Laryngopharynx",
+   "anatomical_id": "ana.hypopharynx",
+   "tissue": "airway",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 144,
+   "vertices": 91,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "MIRROR",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_lesser_omentum",
+   "original_object_id": "Lesser omentum",
+   "concept_id": null,
+   "name_en": "Lesser omentum",
+   "anatomical_id": "ana.lesser_omentum",
+   "tissue": "gut",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 139,
+   "vertices": 89,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_meso_appendix",
+   "original_object_id": "Meso-appendix",
+   "concept_id": null,
+   "name_en": "Meso-appendix",
+   "anatomical_id": "ana.mesoappendix",
+   "tissue": "gut",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 190,
+   "vertices": 118,
+   "source_type": "MESH",
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_mesocolon",
+   "original_object_id": "Mesocolon",
+   "concept_id": null,
+   "name_en": "Mesocolon",
+   "anatomical_id": "ana.mesentery_of_colon",
+   "tissue": "gut",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 475,
+   "vertices": 271,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_mucosa_of_nasal_cavity",
+   "original_object_id": "Mucosa of nasal cavity",
+   "concept_id": null,
+   "name_en": "Mucosa of nasal cavity",
+   "anatomical_id": "za.mucosa_of_nasal_cavity",
+   "tissue": "airway",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 600,
+   "vertices": 318,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "MIRROR",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_nail_plate_foot_l",
+   "original_object_id": "Nail plate (foot).l",
+   "concept_id": null,
+   "name_en": "Nail plate (foot).l",
+   "anatomical_id": "ana.nail_plate.left",
+   "tissue": "skin",
+   "region": null,
+   "side": "left",
+   "flags": [],
+   "triangles": 198,
+   "vertices": 148,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_nail_plate_foot_r",
+   "original_object_id": "Nail plate (foot).r",
+   "concept_id": null,
+   "name_en": "Nail plate (foot).r",
+   "anatomical_id": "ana.nail_plate.right",
+   "tissue": "skin",
+   "region": null,
+   "side": "right",
+   "flags": [],
+   "triangles": 198,
+   "vertices": 148,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_nail_plate_l",
+   "original_object_id": "Nail plate.l",
+   "concept_id": null,
+   "name_en": "Nail plate.l",
+   "anatomical_id": "ana.nail_plate.left",
+   "tissue": "skin",
+   "region": null,
+   "side": "left",
+   "flags": [],
+   "triangles": 283,
+   "vertices": 197,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_nail_plate_r",
+   "original_object_id": "Nail plate.r",
+   "concept_id": null,
+   "name_en": "Nail plate.r",
+   "anatomical_id": "ana.nail_plate.right",
+   "tissue": "skin",
+   "region": null,
+   "side": "right",
+   "flags": [],
+   "triangles": 283,
+   "vertices": 197,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_nasopharynx",
+   "original_object_id": "Nasopharynx",
+   "concept_id": null,
+   "name_en": "Nasopharynx",
+   "anatomical_id": "ana.nasopharynx",
+   "tissue": "airway",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 112,
+   "vertices": 73,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "MIRROR",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_neurohypophysis",
+   "original_object_id": "Neurohypophysis",
+   "concept_id": null,
+   "name_en": "Neurohypophysis",
+   "anatomical_id": "ana.neurohypophysis",
+   "tissue": "gland",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 592,
+   "vertices": 325,
+   "source_type": "MESH",
+   "modifiers": [],
+   "curve_original": null
+  },
+  {
+   "node": "za_oropharynx",
+   "original_object_id": "Oropharynx",
+   "concept_id": null,
+   "name_en": "Oropharynx",
+   "anatomical_id": "ana.oropharynx",
+   "tissue": "airway",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 139,
+   "vertices": 92,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "MIRROR",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_parotid_gland_l",
+   "original_object_id": "Parotid gland.l",
+   "concept_id": null,
+   "name_en": "Parotid gland.l",
+   "anatomical_id": "ana.parotid_gland.left",
+   "tissue": "gland",
+   "region": null,
+   "side": "left",
+   "flags": [],
+   "triangles": 170,
+   "vertices": 103,
+   "source_type": "MESH",
+   "modifiers": [
+    "SOLIDIFY",
+    "SUBSURF"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_parotid_gland_r",
+   "original_object_id": "Parotid gland.r",
+   "concept_id": null,
+   "name_en": "Parotid gland.r",
+   "anatomical_id": "ana.parotid_gland.right",
+   "tissue": "gland",
+   "region": null,
+   "side": "right",
+   "flags": [],
+   "triangles": 170,
+   "vertices": 103,
+   "source_type": "MESH",
+   "modifiers": [
+    "SOLIDIFY",
+    "SUBSURF"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_pleura",
+   "original_object_id": "Pleura",
+   "concept_id": null,
+   "name_en": "Pleura",
+   "anatomical_id": "ana.pleura",
+   "tissue": "airway",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 6876,
+   "vertices": 3442,
+   "source_type": "MESH",
+   "modifiers": [
+    "SUBSURF",
+    "SOLIDIFY",
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_thyroid_gland",
+   "original_object_id": "Thyroid gland",
+   "concept_id": null,
+   "name_en": "Thyroid gland",
+   "anatomical_id": "ana.thyroid_gland",
+   "tissue": "gland",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 125,
+   "vertices": 84,
+   "source_type": "MESH",
+   "modifiers": [
+    "MIRROR",
+    "SOLIDIFY",
+    "SUBSURF"
+   ],
+   "curve_original": null
+  }
+ ]
+}

@@ -8,7 +8,7 @@ import { createRegistrySearch, MODEL_KO, LEVEL_KO, LAT_KO, REGION_KO } from './r
 
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
 
-export function createRegistryPanel({ container, explorer, wholeBodyIds = null, log = () => {} }) {
+export function createRegistryPanel({ container, explorer, wholeBodyIds = null, sceneKey = 'whole-body', log = () => {} }) {
   const rs = createRegistrySearch();
   let wb = wholeBodyIds;      // 전신 시범 장면에서 선택할 수 있는 구조 ID
   container.innerHTML = '';
@@ -88,8 +88,8 @@ export function createRegistryPanel({ container, explorer, wholeBodyIds = null, 
       b.addEventListener('click', async () => { await explorer.manager.focus(x.id); explorer.manager.select(x.id); });
       acts.append(b);
     } else if (wb && wb.has(x.id)) {
-      const a = el('a', 'btn', '전신 시범 장면에서 보기');
-      a.href = `explorer.html?scene=whole-body&focus=${encodeURIComponent(x.id)}`;
+      const a = el('a', 'btn', sceneKey === 'atlas' ? '전신 Atlas에서 보기' : '전신 시범 장면에서 보기');
+      a.href = `explorer.html?scene=${sceneKey}&focus=${encodeURIComponent(x.id)}`;
       acts.append(a);
     } else {
       acts.append(el('span', 'muted', x.model_status === 'INTEGRATED' ? '모델은 있으나 이 장면에서 따로 선택할 수 없습니다(상위 구조 메시에 포함될 수 있음).' : '사용할 수 있는 3D 모델이 없습니다. 임의 형상을 만들지 않습니다.'));

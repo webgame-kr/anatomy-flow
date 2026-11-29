@@ -1,0 +1,6572 @@
+{
+ "generated": "2026-11-29",
+ "generated_by": "tools/anatomy/library_coverage.py",
+ "note": "파일 수와 구조 수는 다르다. 기준 목록은 요구서 8장 최소 범위이며 이름(정규식) 일치만 본다 — 해부학 검증 아님. 확보율 100%는 그 목록 안의 비율이다.",
+ "summary": {
+  "registry_concepts": 17419,
+  "source_model_confirmed": 3747,
+  "source_downloaded": 3733,
+  "glb_converted_concepts": 2199,
+  "engine_integrated_concepts": 2199,
+  "integrated_by_element_coverage": 394,
+  "atlas_model_structures": 2221,
+  "atlas_model_structures_registry": 1863,
+  "atlas_model_structures_unmapped_za": 358,
+  "atlas_group_structures": 719,
+  "independently_selectable_structures": 2221,
+  "in_whole_body_coordinates": 2221,
+  "standalone_scene_only": 0,
+  "missing_concepts": 11796,
+  "conceptual_models": 3,
+  "license_pending_objects": 187,
+  "expert_reviewed": 0,
+  "model_files_library": 74,
+  "model_nodes_library": 3072,
+  "model_files_deployed_total": 102,
+  "triangles_library": 7807030,
+  "bytes_library": 30677580,
+  "composite_alternates_hidden": 8,
+  "default_hidden_membranes": 79
+ },
+ "layers": {
+  "skin": {
+   "name_ko": "피부",
+   "system": "integumentary",
+   "model_structures": 6,
+   "nodes": 8,
+   "triangles": 233222,
+   "files": 2,
+   "bytes": 690956,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "skeletal": {
+   "name_ko": "골격계",
+   "system": "skeletal",
+   "model_structures": 262,
+   "nodes": 267,
+   "triangles": 586716,
+   "files": 7,
+   "bytes": 2252524,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "joints": {
+   "name_ko": "관절·연골·인대",
+   "system": "skeletal",
+   "model_structures": 144,
+   "nodes": 184,
+   "triangles": 194321,
+   "files": 7,
+   "bytes": 1047380,
+   "default_visible": false,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "muscular": {
+   "name_ko": "근육계",
+   "system": "muscular",
+   "model_structures": 563,
+   "nodes": 685,
+   "triangles": 3029559,
+   "files": 17,
+   "bytes": 12458448,
+   "default_visible": false,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "nervous_cns": {
+   "name_ko": "뇌·척수",
+   "system": "nervous",
+   "model_structures": 118,
+   "nodes": 140,
+   "triangles": 637179,
+   "files": 5,
+   "bytes": 2258088,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "nervous_pns": {
+   "name_ko": "말초신경·감각기관",
+   "system": "nervous",
+   "model_structures": 232,
+   "nodes": 335,
+   "triangles": 528612,
+   "files": 3,
+   "bytes": 1647712,
+   "default_visible": false,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "heart": {
+   "name_ko": "심장",
+   "system": "cardiovascular",
+   "model_structures": 23,
+   "nodes": 23,
+   "triangles": 108510,
+   "files": 1,
+   "bytes": 391468,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0"
+   ]
+  },
+  "vessels": {
+   "name_ko": "혈관",
+   "system": "cardiovascular",
+   "model_structures": 636,
+   "nodes": 1024,
+   "triangles": 1915050,
+   "files": 15,
+   "bytes": 6727108,
+   "default_visible": false,
+   "sources": [
+    "BodyParts3D 4.0"
+   ]
+  },
+  "respiratory": {
+   "name_ko": "호흡기계",
+   "system": "respiratory",
+   "model_structures": 122,
+   "nodes": 315,
+   "triangles": 452105,
+   "files": 5,
+   "bytes": 1290120,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "digestive": {
+   "name_ko": "소화기계",
+   "system": "digestive",
+   "model_structures": 147,
+   "nodes": 204,
+   "triangles": 636003,
+   "files": 6,
+   "bytes": 1390912,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "urinary": {
+   "name_ko": "비뇨기계",
+   "system": "urinary",
+   "model_structures": 13,
+   "nodes": 14,
+   "triangles": 12922,
+   "files": 1,
+   "bytes": 43180,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0"
+   ]
+  },
+  "endocrine": {
+   "name_ko": "내분비계",
+   "system": "endocrine",
+   "model_structures": 59,
+   "nodes": 67,
+   "triangles": 200391,
+   "files": 2,
+   "bytes": 94912,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "lymphatic": {
+   "name_ko": "림프·면역계 (지라·가슴샘·편도)",
+   "system": "lymphatic_immune",
+   "model_structures": 5,
+   "nodes": 5,
+   "triangles": 3746,
+   "files": 2,
+   "bytes": 452516,
+   "default_visible": true,
+   "sources": [
+    "BodyParts3D 4.0",
+    "Z-Anatomy"
+   ]
+  },
+  "lymph_nodes": {
+   "name_ko": "림프절 (Z-Anatomy 위치 표시 형상)",
+   "system": "lymphatic_immune",
+   "model_structures": 108,
+   "nodes": 153,
+   "triangles": 109032,
+   "files": 1,
+   "bytes": 446196,
+   "default_visible": false,
+   "sources": [
+    "Z-Anatomy"
+   ]
+  },
+  "reproductive": {
+   "name_ko": "생식계 (남성 모델)",
+   "system": "reproductive",
+   "model_structures": 20,
+   "nodes": 22,
+   "triangles": 35986,
+   "files": 1,
+   "bytes": 42388,
+   "default_visible": false,
+   "sources": [
+    "BodyParts3D 4.0"
+   ]
+  },
+  "alternates": {
+   "name_ko": "대체 표면 (겹침, 기본 숨김)",
+   "system": null,
+   "model_structures": 8,
+   "nodes": 9,
+   "triangles": 16740,
+   "files": 3,
+   "bytes": 77200,
+   "default_visible": false,
+   "sources": [
+    "BodyParts3D 4.0"
+   ]
+  }
+ },
+ "checklist_rate": {
+  "skeletal": {
+   "items": 29,
+   "present": 28,
+   "partial": 0,
+   "missing": 1,
+   "present_pct": 96.6
+  },
+  "muscular": {
+   "items": 17,
+   "present": 16,
+   "partial": 0,
+   "missing": 1,
+   "present_pct": 94.1
+  },
+  "nervous": {
+   "items": 28,
+   "present": 22,
+   "partial": 1,
+   "missing": 5,
+   "present_pct": 78.6
+  },
+  "cardiovascular": {
+   "items": 24,
+   "present": 20,
+   "partial": 0,
+   "missing": 4,
+   "present_pct": 83.3
+  },
+  "respiratory": {
+   "items": 18,
+   "present": 14,
+   "partial": 0,
+   "missing": 4,
+   "present_pct": 77.8
+  },
+  "digestive": {
+   "items": 26,
+   "present": 26,
+   "partial": 0,
+   "missing": 0,
+   "present_pct": 100.0
+  },
+  "urinary": {
+   "items": 12,
+   "present": 6,
+   "partial": 0,
+   "missing": 6,
+   "present_pct": 50.0
+  },
+  "endocrine": {
+   "items": 9,
+   "present": 7,
+   "partial": 0,
+   "missing": 2,
+   "present_pct": 77.8
+  },
+  "lymphatic_immune": {
+   "items": 14,
+   "present": 9,
+   "partial": 0,
+   "missing": 5,
+   "present_pct": 64.3
+  },
+  "integumentary": {
+   "items": 8,
+   "present": 4,
+   "partial": 0,
+   "missing": 4,
+   "present_pct": 50.0
+  },
+  "reproductive": {
+   "items": 15,
+   "present": 6,
+   "partial": 0,
+   "missing": 9,
+   "present_pct": 40.0
+  }
+ },
+ "checklist": {
+  "skeletal": [
+   {
+    "item": "머리뼈 구성 뼈",
+    "pattern": "frontal bone|parietal bone|occipital bone|temporal bone|sphenoid|ethmoid",
+    "min": 5,
+    "matched": 14,
+    "status": "PRESENT",
+    "examples": [
+     "ethmoid bone",
+     "left anterior ethmoidal nerve",
+     "left parietal bone",
+     "left posterior ethmoidal nerve",
+     "left temporal bone",
+     "occipital bone"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "얼굴뼈",
+    "pattern": "maxilla|mandible|zygomatic bone|nasal bone|lacrimal bone|palatine bone|vomer|inferior nasal concha",
+    "min": 5,
+    "matched": 17,
+    "status": "PRESENT",
+    "examples": [
+     "Meningeal branch of maxillary nerve",
+     "left inferior nasal concha",
+     "left lacrimal bone",
+     "left maxillary nerve",
+     "left nasal bone",
+     "left palatine bone"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "목뼈",
+    "pattern": "cervical vertebra|atlas|axis",
+    "min": 5,
+    "matched": 13,
+    "status": "PRESENT",
+    "examples": [
+     "intervertebral disk of axis",
+     "intervertebral disk of fifth cervical vertebra",
+     "intervertebral disk of fourth cervical vertebra",
+     "intervertebral disk of seventh cervical vertebra",
+     "intervertebral disk of sixth cervical vertebra",
+     "intervertebral disk of third cervical vertebra"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "등뼈",
+    "pattern": "thoracic vertebra",
+    "min": 10,
+    "matched": 23,
+    "status": "PRESENT",
+    "examples": [
+     "intervertebral disk of eighth thoracic vertebra",
+     "intervertebral disk of eleventh thoracic vertebra",
+     "intervertebral disk of fifth thoracic vertebra",
+     "intervertebral disk of first thoracic vertebra",
+     "intervertebral disk of fourth thoracic vertebra",
+     "intervertebral disk of ninth thoracic vertebra"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "허리뼈",
+    "pattern": "lumbar vertebra",
+    "min": 5,
+    "matched": 10,
+    "status": "PRESENT",
+    "examples": [
+     "intervertebral disk of fifth lumbar vertebra",
+     "intervertebral disk of first lumbar vertebra",
+     "intervertebral disk of fourth lumbar vertebra",
+     "intervertebral disk of second lumbar vertebra",
+     "intervertebral disk of third lumbar vertebra",
+     "lumbar vertebra 1"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "엉치뼈",
+    "pattern": "\\bsacrum\\b",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "엉치뼈"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "꼬리뼈",
+    "pattern": "coccyx|coccygeal vertebra",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "꼬리뼈"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "갈비뼈",
+    "pattern": "\\brib\\b",
+    "min": 20,
+    "matched": 29,
+    "status": "PRESENT",
+    "examples": [
+     "Costal cartilage of eighth rib",
+     "Costal cartilage of first rib",
+     "Costal cartilage of ninth rib",
+     "Costal cartilage of tenth rib",
+     "Radiate ligament of head of rib",
+     "left eighth rib"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "복장뼈",
+    "pattern": "sternum|manubrium|xiphoid|body of sternum",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "body of sternum",
+     "manubrium of sternum",
+     "xiphoid process"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "빗장뼈",
+    "pattern": "clavicle",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "left clavicle",
+     "right clavicle"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "어깨뼈",
+    "pattern": "scapula",
+    "min": 2,
+    "matched": 25,
+    "status": "PRESENT",
+    "examples": [
+     "Dorsal scapular nerve",
+     "Inferior subscapular nerve",
+     "Scapular spinal part of deltoid muscle",
+     "Superior subscapular nerve",
+     "Suprascapular nerve",
+     "left circumflex scapular artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "위팔뼈",
+    "pattern": "humerus",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른위팔뼈",
+     "왼위팔뼈"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "노뼈",
+    "pattern": "radius",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "left radius",
+     "right radius"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "자뼈",
+    "pattern": "\\bulna\\b",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른자뼈",
+     "왼자뼈"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "손목뼈",
+    "pattern": "scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate",
+    "min": 12,
+    "matched": 16,
+    "status": "PRESENT",
+    "examples": [
+     "left capitate",
+     "left hamate",
+     "left lunate",
+     "left pisiform",
+     "left scaphoid",
+     "left trapezium"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "손허리뼈",
+    "pattern": "metacarpal bone",
+    "min": 8,
+    "matched": 10,
+    "status": "PRESENT",
+    "examples": [
+     "left fifth metacarpal bone",
+     "left first metacarpal bone",
+     "left fourth metacarpal bone",
+     "left second metacarpal bone",
+     "left third metacarpal bone",
+     "right fifth metacarpal bone"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "손가락뼈",
+    "pattern": "phalanx of .*(finger|thumb)|phalanx of .*hand",
+    "min": 20,
+    "matched": 28,
+    "status": "PRESENT",
+    "examples": [
+     "distal phalanx of left index finger",
+     "distal phalanx of left little finger",
+     "distal phalanx of left middle finger",
+     "distal phalanx of left ring finger",
+     "distal phalanx of left thumb",
+     "distal phalanx of right index finger"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "골반뼈",
+    "pattern": "hip bone",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "left hip bone",
+     "right hip bone"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "넙다리뼈",
+    "pattern": "femur",
+    "min": 2,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "Ligament of head of femur",
+     "오른넙다리뼈",
+     "왼넙다리뼈"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "무릎뼈",
+    "pattern": "patella",
+    "min": 2,
+    "matched": 10,
+    "status": "PRESENT",
+    "examples": [
+     "Deep infrapatellar bursa",
+     "Infrapatellar branch of saphenous nerve",
+     "Subcutaneous prepatellar bursa",
+     "Subfacial prepatellar bursa",
+     "Subtendinous prepatellar bursa",
+     "Suprapatellar bursa"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "정강뼈",
+    "pattern": "tibia\\b",
+    "min": 2,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "Subcutaneous bursa of tuberosity of tibia",
+     "오른정강뼈",
+     "왼정강뼈"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "종아리뼈",
+    "pattern": "fibula\\b",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른종아리뼈",
+     "왼종아리뼈"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "발목뼈",
+    "pattern": "talus|calcaneus|navicular|cuboid|cuneiform bone",
+    "min": 10,
+    "matched": 14,
+    "status": "PRESENT",
+    "examples": [
+     "left calcaneus",
+     "left cuboid bone",
+     "left intermediate cuneiform bone",
+     "left lateral cuneiform bone",
+     "left medial cuneiform bone",
+     "left talus"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "발허리뼈",
+    "pattern": "metatarsal bone",
+    "min": 8,
+    "matched": 10,
+    "status": "PRESENT",
+    "examples": [
+     "left fifth metatarsal bone",
+     "left first metatarsal bone",
+     "left fourth metatarsal bone",
+     "left second metatarsal bone",
+     "left third metatarsal bone",
+     "right fifth metatarsal bone"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "발가락뼈",
+    "pattern": "phalanx of .*(toe|foot)",
+    "min": 20,
+    "matched": 28,
+    "status": "PRESENT",
+    "examples": [
+     "distal phalanx of left big toe",
+     "distal phalanx of left fourth toe",
+     "distal phalanx of left little toe",
+     "distal phalanx of left second toe",
+     "distal phalanx of left third toe",
+     "distal phalanx of right big toe"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "관절연골",
+    "pattern": "articular cartilage",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "BodyParts3D·Z-Anatomy에서 관절연골 독립 메시를 찾지 못함(이름 검색).",
+    "next_step": "STEP 05-F/05-C에서 관절 단면 개념 모델"
+   },
+   {
+    "item": "인대",
+    "pattern": "ligament",
+    "min": 10,
+    "matched": 54,
+    "status": "PRESENT",
+    "examples": [
+     "Anterior sacro-iliac ligament",
+     "Collateral interphalangeal ligaments of foot",
+     "Collateral interphalangeal ligaments of hand",
+     "Collateral metacarpophalangeal ligaments",
+     "Collateral metatarsophalangeal ligaments",
+     "Costotransverse ligament"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "추간판",
+    "pattern": "intervertebral dis[ck]",
+    "min": 5,
+    "matched": 38,
+    "status": "PRESENT",
+    "examples": [
+     "Intervertebral disc C2-C3",
+     "Intervertebral disc C3-C4",
+     "Intervertebral disc C4-C5",
+     "Intervertebral disc C6-C7",
+     "Intervertebral disc C7-T1",
+     "Intervertebral disc L4-L5"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "갈비연골",
+    "pattern": "costal cartilage",
+    "min": 5,
+    "matched": 18,
+    "status": "PRESENT",
+    "examples": [
+     "Costal cartilage of eighth rib",
+     "Costal cartilage of first rib",
+     "Costal cartilage of ninth rib",
+     "Costal cartilage of tenth rib",
+     "left fifth costal cartilage",
+     "left first costal cartilage"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   }
+  ],
+  "muscular": [
+   {
+    "item": "얼굴 근육",
+    "pattern": "orbicularis|zygomaticus|frontal belly|nasalis|buccinator|mentalis|depressor|levator labii|risorius|procerus|platysma",
+    "min": 5,
+    "matched": 25,
+    "status": "PRESENT",
+    "examples": [
+     "Depressor anguli oris",
+     "Orbital part of orbicularis oculi",
+     "Palpebral part of orbicularis oculi",
+     "Procerus muscle",
+     "left depressor labii inferioris",
+     "left depressor septi nasi"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "씹기근육",
+    "pattern": "masseter|temporalis|pterygoid",
+    "min": 4,
+    "matched": 11,
+    "status": "PRESENT",
+    "examples": [
+     "Inferior head of lateral pterygoid muscle",
+     "Masseteric fascia",
+     "Superior head of lateral pterygoid muscle",
+     "left deep part of masseter muscle",
+     "left medial pterygoid muscle",
+     "left superficial part of masseter muscle"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "목 근육",
+    "pattern": "sternocleidomastoid|scalen|longus colli|hyoid|digastric|omohyoid|sternothyroid|thyrohyoid",
+    "min": 8,
+    "matched": 38,
+    "status": "PRESENT",
+    "examples": [
+     "Nerve to mylohyoid muscle",
+     "hyoid bone",
+     "inferior oblique part of left longus colli",
+     "left digastric",
+     "left geniohyoid",
+     "left jugulodigastric lymph node"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "가슴 근육",
+    "pattern": "pectoralis|serratus anterior|subclavius|intercostal",
+    "min": 4,
+    "matched": 31,
+    "status": "PRESENT",
+    "examples": [
+     "Clavicular head of pectoralis major muscle",
+     "External intercostal membrane",
+     "Intercostal nerves",
+     "Intercostal nodes",
+     "Internal intercostal membrane",
+     "Sternocostal head of pectoralis major muscle"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "등 근육",
+    "pattern": "trapezius|latissimus|rhomboid|erector|spinalis|longissimus|iliocostalis|multifidus|rotator",
+    "min": 8,
+    "matched": 40,
+    "status": "PRESENT",
+    "examples": [
+     "ascending part of left trapezius",
+     "ascending part of right trapezius",
+     "descending part of left trapezius",
+     "descending part of right trapezius",
+     "left cervical rotator",
+     "left iliocostalis cervicis"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "배 근육",
+    "pattern": "rectus abdominis|external oblique|internal oblique|transversus abdominis|pyramidalis|quadratus lumborum",
+    "min": 4,
+    "matched": 9,
+    "status": "PRESENT",
+    "examples": [
+     "Quadratus lumborum muscle",
+     "left external oblique",
+     "left pyramidalis",
+     "left transversus abdominis muscle",
+     "right external oblique",
+     "right pyramidalis"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "어깨 근육",
+    "pattern": "deltoid|supraspinatus|infraspinatus|teres|subscapularis",
+    "min": 6,
+    "matched": 27,
+    "status": "PRESENT",
+    "examples": [
+     "Deltoid fascia",
+     "Scapular spinal part of deltoid muscle",
+     "Subdeltoid bursa",
+     "Subtendinous bursa of infraspinatus muscle",
+     "Subtendinous bursa of teres major muscle",
+     "acromial part of left deltoid"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "위팔 근육",
+    "pattern": "biceps brachii|brachialis|coracobrachialis|triceps",
+    "min": 4,
+    "matched": 15,
+    "status": "PRESENT",
+    "examples": [
+     "Subtendinous bursa of triceps brachii muscle",
+     "lateral head of left triceps brachii",
+     "lateral head of right triceps brachii",
+     "left brachialis",
+     "left coracobrachialis",
+     "long head of left biceps brachii"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "아래팔 근육",
+    "pattern": "flexor carpi|extensor carpi|pronator|supinator|brachioradialis|flexor digitorum|extensor digitorum|palmaris",
+    "min": 10,
+    "matched": 42,
+    "status": "PRESENT",
+    "examples": [
+     "Humeral head of extensor carpi ulnaris",
+     "Tendon of extensor digitorum longus",
+     "Tendon sheath of extensor digitorum and extensor indicis",
+     "Tendon sheath of flexor digitorum longus",
+     "humeral head of left flexor carpi ulnaris",
+     "humeral head of left pronator teres"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "손 근육",
+    "pattern": "lumbrical|interosse|thenar|opponens|abductor pollicis|adductor pollicis|abductor digiti minimi of hand|flexor pollicis brevis",
+    "min": 6,
+    "matched": 54,
+    "status": "PRESENT",
+    "examples": [
+     "Anterior interosseous nerve of forearm",
+     "Dorsal interossei muscles of foot",
+     "Dorsal interossei muscles of hand",
+     "Plantar interossei muscles",
+     "Posterior interosseous nerve of forearm",
+     "Talocalcaneal interosseous ligament"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "골반 근육",
+    "pattern": "gluteus|piriformis|obturator|gemellus|levator ani|coccygeus|iliacus|psoas",
+    "min": 6,
+    "matched": 49,
+    "status": "PRESENT",
+    "examples": [
+     "Anterior branch of obturator nerve",
+     "Bursa of piriformis muscle",
+     "Iliopsoas fascia",
+     "Nerve to piriformis muscle",
+     "Obturator membrane",
+     "Obturator nodes"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "넓적다리 근육",
+    "pattern": "quadriceps|rectus femoris|vastus|sartorius|gracilis|adductor|biceps femoris|semitendinosus|semimembranosus|pectineus|tensor fasciae",
+    "min": 10,
+    "matched": 44,
+    "status": "PRESENT",
+    "examples": [
+     "Inferior subtendinous bursa of biceps femoris muscle",
+     "Semimembranosus bursa",
+     "Subtendinous bursa of sartorius muscle",
+     "Superior bursa of biceps femoris muscle",
+     "left adductor brevis",
+     "left adductor longus"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "종아리 근육",
+    "pattern": "gastrocnemius|soleus|tibialis|fibularis|peroneus|popliteus|plantaris|extensor hallucis|flexor hallucis longus|extensor digitorum longus",
+    "min": 8,
+    "matched": 36,
+    "status": "PRESENT",
+    "examples": [
+     "Common tendon sheath of fibularis muscles",
+     "Medial subtendinous bursa of gastrocnemius muscle",
+     "Plantar tendon sheath of fibularis longus muscle",
+     "Subtendinous bursa of tibialis anterior",
+     "Tendon of extensor digitorum longus",
+     "Tendon sheath of flexor hallucis longus"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "발 근육",
+    "pattern": "abductor hallucis|flexor digitorum brevis|quadratus plantae|lumbrical of foot|interosseous of foot|abductor digiti minimi of foot|extensor digitorum brevis|dorsal interosse|plantar interosse",
+    "min": 4,
+    "matched": 18,
+    "status": "PRESENT",
+    "examples": [
+     "Dorsal interossei muscles of foot",
+     "Dorsal interossei muscles of hand",
+     "Plantar interossei muscles",
+     "Quadratus plantae muscle",
+     "first plantar interosseous of left foot",
+     "first plantar interosseous of right foot"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "주요 힘줄",
+    "pattern": "tendon|aponeurosis|tract",
+    "min": 4,
+    "matched": 21,
+    "status": "PRESENT",
+    "examples": [
+     "Common tendon sheath of fibularis muscles",
+     "Palmar aponeurosis",
+     "Plantar tendon sheath of fibularis longus muscle",
+     "Tendon of extensor digitorum longus",
+     "Tendon sheath - abd. pollicis longus - ext. pollicis brevis",
+     "Tendon sheath of extensor digitorum and extensor indicis"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "근막",
+    "pattern": "fascia|retinaculum|linea alba",
+    "min": 2,
+    "matched": 29,
+    "status": "PRESENT",
+    "examples": [
+     "Antebrachial fascia",
+     "Anterior layer of thoracolumbar fascia",
+     "Brachial fascia",
+     "Crural fascia",
+     "Deltoid fascia",
+     "Dorsal fascia of hand"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "표층·심층 구분",
+    "pattern": "__flag_superficial_deep__",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "BodyParts3D 이름·IS-A에 표층/심층 구분 정보가 거의 없다. 이름으로 임의 판정하지 않았다.",
+    "next_step": "STEP 05-D 관계 데이터(층 정보)로 연결"
+   }
+  ],
+  "nervous": [
+   {
+    "item": "대뇌반구",
+    "pattern": "cerebral hemisphere|cerebral cortex|white matter of .*cerebral hemisphere|gyrus|lobe of .*cerebr|frontal lobe|parietal lobe|occipital lobe|temporal lobe",
+    "min": 2,
+    "matched": 37,
+    "status": "PRESENT",
+    "examples": [
+     "anterior part of left superior temporal gyrus",
+     "anterior part of right superior temporal gyrus",
+     "branch of left middle cerebral artery to left angular gyrus",
+     "branch of right middle cerebral artery to right angular gyrus",
+     "choroid plexus",
+     "lamina terminalis of cerebral hemisphere"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "대뇌엽",
+    "pattern": "\\b(frontal|parietal|occipital|temporal) lobe\\b|\\binsula\\b",
+    "min": 8,
+    "matched": 4,
+    "status": "PARTIAL",
+    "examples": [
+     "left insula",
+     "left occipital lobe",
+     "right insula",
+     "right occipital lobe"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "BodyParts3D에는 뒤통수엽·섬엽만 독립 element가 있고 이마엽·마루엽·관자엽은 반구 표면에 합쳐져 있다.",
+    "next_step": "Z-Anatomy 대뇌 이랑은 출처 불명(Brainder) 계열이라 제외 → 다른 공개 모델 조사"
+   },
+   {
+    "item": "뇌실",
+    "pattern": "ventricle|cerebral aqueduct",
+    "min": 3,
+    "matched": 14,
+    "status": "PRESENT",
+    "examples": [
+     "anterior papillary muscle of right ventricle",
+     "anterolateral head of lateral papillary muscle of left ventricle",
+     "fourth ventricle",
+     "heart ventricle wall",
+     "lateral papillary muscle of left ventricle",
+     "left lateral ventricle"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "뇌량",
+    "pattern": "corpus callosum",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "corpus callosum"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "시상",
+    "pattern": "thalamus",
+    "min": 1,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "left stria medullaris of thalamus",
+     "right stria medullaris of thalamus",
+     "시상하부",
+     "오른시상",
+     "왼시상"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "시상하부",
+    "pattern": "hypothalamus",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "시상하부"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "중간뇌",
+    "pattern": "midbrain",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "cerebral peduncle",
+     "midbrain cerebral aqueduct",
+     "중간뇌"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "다리뇌",
+    "pattern": "pons",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "다리뇌"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "숨뇌",
+    "pattern": "medulla oblongata",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "숨뇌"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "소뇌",
+    "pattern": "cerebell",
+    "min": 1,
+    "matched": 15,
+    "status": "PRESENT",
+    "examples": [
+     "anterior inferior cerebellar artery",
+     "lateral branch of left superior cerebellar artery",
+     "lateral branch of right superior cerebellar artery",
+     "left posterior inferior cerebellar artery",
+     "left superior cerebellar artery",
+     "left tentorium cerebelli"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "척수",
+    "pattern": "(^|\\|\\| )spinal cord($| \\|\\|)|segment of spinal cord|(cervical|thoracic|lumbar|sacral) part of spinal cord",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "BodyParts3D에는 척수 중심관·뒤뿌리 등 일부만 있고 척수 전체 표면이 없다. Z-Anatomy 척수(White matter 계열)는 출처 불명이라 제외.",
+    "next_step": "HRA 척수 모델(CC BY 4.0) 조사 또는 개념 모델"
+   },
+   {
+    "item": "척수신경",
+    "pattern": "spinal nerve|ramus|intercostal nerve|cervical nerve|thoracic nerve|lumbar nerve|sacral nerve",
+    "min": 4,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "Anterior root of spinal nerve",
+     "Intercostal nerves",
+     "Long thoracic nerve",
+     "left dorsal root of spinal cord",
+     "right dorsal root of spinal cord"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "뇌신경 12쌍",
+    "pattern": "olfactory|optic nerve|oculomotor|trochlear|trigeminal|abducens|facial nerve|vestibulocochlear|cochlear nerve|glossopharyngeal|vagus|accessory nerve|hypoglossal",
+    "min": 10,
+    "matched": 41,
+    "status": "PRESENT",
+    "examples": [
+     "Supratrochlear nodes",
+     "cochlear nerve",
+     "inferior branch of left oculomotor nerve",
+     "inferior branch of right oculomotor nerve",
+     "left chorda tympani branch of facial nerve",
+     "left cochlear nerve"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "신경얼기",
+    "pattern": "plexus|trunk of brachial|division of .*trunk",
+    "min": 4,
+    "matched": 12,
+    "status": "PRESENT",
+    "examples": [
+     "Anterior division of inferior trunk of brachial plexus",
+     "Anterior division of middle trunk of brachial plexus",
+     "Anterior division of superior trunk of brachial plexus",
+     "Inferior trunk of brachial plexus",
+     "Middle trunk of brachial plexus",
+     "Posterior cord of brachial plexus"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "주요 말초신경",
+    "pattern": "median nerve|ulnar nerve|radial nerve|musculocutaneous|axillary nerve|femoral nerve|sciatic|tibial nerve|fibular nerve|obturator nerve",
+    "min": 8,
+    "matched": 57,
+    "status": "PRESENT",
+    "examples": [
+     "(Communicating branch of median nerve with ulnar nerve)",
+     "Anterior branch of obturator nerve",
+     "Anterior cutaneous branches of femoral nerve",
+     "Common palmar digital branches of median nerve",
+     "Common palmar digital branches of ulnar nerve",
+     "Deep branch of radial nerve"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "교감신경계",
+    "pattern": "sympathetic",
+    "min": 2,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "Ganglia of sympathetic trunk",
+     "Sympathetic nerves",
+     "오른교감신경줄기",
+     "왼교감신경줄기"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "부교감신경계",
+    "pattern": "vagus|pelvic splanchnic|parasympath",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른미주신경",
+     "왼미주신경"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "신경절",
+    "pattern": "ganglion|ganglia",
+    "min": 2,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "Ganglia of sympathetic trunk",
+     "communicating branch of left nasociliary nerve with left ciliary ganglion",
+     "communicating branch of right nasociliary nerve with right ciliary ganglion",
+     "left ciliary ganglion",
+     "right ciliary ganglion"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "안구",
+    "pattern": "eyeball|sclera|vitreous",
+    "min": 2,
+    "matched": 7,
+    "status": "PRESENT",
+    "examples": [
+     "Suspensory ligament of eyeball",
+     "anterior chamber of left eyeball",
+     "anterior chamber of right eyeball",
+     "left sclera",
+     "left vitreous body",
+     "right sclera"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "각막",
+    "pattern": "cornea",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "left cornea",
+     "right cornea"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "수정체",
+    "pattern": "lens",
+    "min": 2,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "left lens",
+     "right lens",
+     "suspensory ligament of left lens",
+     "suspensory ligament of right lens"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "망막",
+    "pattern": "retina",
+    "min": 2,
+    "matched": 10,
+    "status": "PRESENT",
+    "examples": [
+     "Extensor retinaculum of wrist",
+     "Flexor retinaculum of ankle",
+     "Inferior extensor retinaculum of ankle",
+     "Inferior fibular retinaculum",
+     "Superior extensor retinaculum of ankle",
+     "Superior fibular retinaculum"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "시신경",
+    "pattern": "optic nerve",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "left optic nerve",
+     "right optic nerve"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "외이",
+    "pattern": "auricle|external acoustic|tympanic membrane",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른고막",
+     "왼고막"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "중이",
+    "pattern": "malleus|incus|stapes|tympanic cavity|auditory ossicle",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "LICENSE",
+    "gap_reason": "귓속뼈(망치뼈·모루뼈·등자뼈)는 BodyParts3D에 없다. Z-Anatomy 귓속뼈는 속귀 모델(CC-BY-NC-SA)과 같은 출처일 수 있어 제외. 귀관(Z-Anatomy)·고막만 있다.",
+    "next_step": "출처 확인 후 추가 또는 개념 모델"
+   },
+   {
+    "item": "내이",
+    "pattern": "(bony|membranous) labyrinth|semicircular|cochlea(?!r)|vestibule of (inner )?ear",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "LICENSE",
+    "gap_reason": "Z-Anatomy 속귀는 'Anatomy of the Inner Ear - University of Dundee - CC-BY-NC-SA 4.0'(비상업) → 공개 배포 제외. 달팽이신경(뇌신경)만 있다.",
+    "next_step": "상업 이용 가능한 공개 모델 조사 또는 개념 모델"
+   },
+   {
+    "item": "달팽이관",
+    "pattern": "cochlea\\b",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "LICENSE",
+    "gap_reason": "위와 같음(비상업 조건).",
+    "next_step": "개념 모델"
+   },
+   {
+    "item": "반고리관",
+    "pattern": "semicircular",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "LICENSE",
+    "gap_reason": "위와 같음(비상업 조건).",
+    "next_step": "개념 모델"
+   }
+  ],
+  "cardiovascular": [
+   {
+    "item": "심장 외부",
+    "pattern": "heart|cardiac",
+    "min": 3,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "anterior cardiac vein",
+     "great vein of heart",
+     "heart ventricle wall",
+     "middle cardiac vein",
+     "small cardiac vein"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "심장벽",
+    "pattern": "wall of|myocardium|ventricular wall|wall of heart",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "heart ventricle wall",
+     "우심방벽",
+     "좌심방벽"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "심방",
+    "pattern": "atrium",
+    "min": 2,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "우심방 내강",
+     "우심방벽",
+     "좌심방 내강",
+     "좌심방벽"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "심실",
+    "pattern": "ventricle",
+    "min": 2,
+    "matched": 13,
+    "status": "PRESENT",
+    "examples": [
+     "anterior papillary muscle of right ventricle",
+     "anterolateral head of lateral papillary muscle of left ventricle",
+     "fourth ventricle",
+     "heart ventricle wall",
+     "lateral papillary muscle of left ventricle",
+     "left lateral ventricle"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "심실중격",
+    "pattern": "interventricular septum",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "BodyParts3D에 심실중격 독립 메시가 없다(통합 심실 벽 FJ2428만). 임의로 자르지 않았다.",
+    "next_step": "05-F 교육용 영역 모델(heart-v2-ventricle-regions는 근사, 검증 전)"
+   },
+   {
+    "item": "심장판막",
+    "pattern": "valve|cusp|leaflet",
+    "min": 4,
+    "matched": 11,
+    "status": "PRESENT",
+    "examples": [
+     "anterior cusp of aortic valve",
+     "anterior leaflet of mitral valve",
+     "anterior leaflet of tricuspid valve",
+     "left anterior cusp of pulmonary valve",
+     "left posterior cusp of aortic valve",
+     "posterior cusp of pulmonary valve"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "유두근",
+    "pattern": "papillary",
+    "min": 2,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "anterior papillary muscle of right ventricle",
+     "anterolateral head of lateral papillary muscle of left ventricle",
+     "lateral papillary muscle of left ventricle",
+     "posterior papillary muscle of right ventricle",
+     "septal papillary muscle of right ventricle"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "힘줄끈",
+    "pattern": "chordae|tendinous cord",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "힘줄끈은 방실판막 첨판 element 안에 합쳐져 있다(STEP 04-B+ 조사).",
+    "next_step": "판막 element로 표시"
+   },
+   {
+    "item": "심장 전도계",
+    "pattern": "sinoatrial|atrioventricular node|bundle of his|purkinje|conducting system",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "BodyParts3D·Z-Anatomy에 전도계 메시가 없다.",
+    "next_step": "개념 모델(STEP 05-C)"
+   },
+   {
+    "item": "관상동맥",
+    "pattern": "coronary artery|interventricular branch|circumflex",
+    "min": 2,
+    "matched": 31,
+    "status": "PRESENT",
+    "examples": [
+     "circumflex branch of left coronary artery",
+     "conus branch of anterior interventricular branch of left coronary artery",
+     "descending branch of left lateral circumflex femoral artery",
+     "descending branch of right lateral circumflex femoral artery",
+     "diagonal branch of anterior descending branch of left coronary artery",
+     "first anterior ventricular branch of right coronary artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "관상정맥",
+    "pattern": "cardiac vein|coronary sinus",
+    "min": 2,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "anterior cardiac vein",
+     "coronary sinus",
+     "great vein of heart",
+     "middle cardiac vein",
+     "small cardiac vein"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "대동맥",
+    "pattern": "aorta",
+    "min": 2,
+    "matched": 7,
+    "status": "PRESENT",
+    "examples": [
+     "abdominal aorta",
+     "ascending aorta",
+     "bronchial branch of arch of aorta",
+     "descending aorta",
+     "descending thoracic aorta",
+     "set of oesophageal branches of thoracic aorta"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "전신 주요 동맥",
+    "pattern": "carotid|subclavian|brachial artery|radial artery|ulnar artery|femoral artery|popliteal artery|tibial artery|iliac artery|renal artery|celiac|mesenteric artery",
+    "min": 15,
+    "matched": 69,
+    "status": "PRESENT",
+    "examples": [
+     "Subclavian nerve",
+     "anterior division of left renal artery",
+     "anterior division of right renal artery",
+     "celiac artery",
+     "celiac trunk",
+     "descending branch of left lateral circumflex femoral artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "전신 주요 정맥",
+    "pattern": "jugular vein|subclavian vein|brachiocephalic vein|axillary vein|femoral vein|saphenous|iliac vein|renal vein|azygos",
+    "min": 10,
+    "matched": 38,
+    "status": "PRESENT",
+    "examples": [
+     "Infrapatellar branch of saphenous nerve",
+     "Medial crural cutaneous branches of saphenous nerve",
+     "Node of arch of azygos vein",
+     "accessory hemiazygos vein",
+     "azygos vein",
+     "hemiazygos vein"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "상대정맥",
+    "pattern": "superior vena cava",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "위대정맥"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "하대정맥",
+    "pattern": "inferior vena cava",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "아래대정맥"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "폐동맥",
+    "pattern": "pulmonary trunk|pulmonary artery",
+    "min": 2,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "우폐동맥",
+     "좌폐동맥",
+     "폐동맥줄기"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "폐정맥",
+    "pattern": "pulmonary vein",
+    "min": 2,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "우상폐정맥",
+     "우하폐정맥",
+     "좌상폐정맥",
+     "좌하폐정맥"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "간문맥",
+    "pattern": "portal vein",
+    "min": 1,
+    "matched": 18,
+    "status": "PRESENT",
+    "examples": [
+     "anterior inferior segmental branch of right portal vein",
+     "anterior superior segmental branch of right portal vein",
+     "caudate lobe branch of left portal vein",
+     "caudate lobe branch of right portal vein",
+     "lateral inferior segmental branch of left portal vein",
+     "lateral superior segmental branch of left portal vein"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "신장 혈관",
+    "pattern": "renal artery|renal vein",
+    "min": 2,
+    "matched": 24,
+    "status": "PRESENT",
+    "examples": [
+     "anterior division of left renal artery",
+     "anterior division of right renal artery",
+     "inferior segmental branch of left renal artery",
+     "inferior segmental branch of right renal artery",
+     "left inferior suprarenal artery",
+     "left middle suprarenal artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "뇌혈관",
+    "pattern": "cerebral artery|basilar|vertebral artery|communicating artery|cerebellar artery",
+    "min": 6,
+    "matched": 43,
+    "status": "PRESENT",
+    "examples": [
+     "anterior communicating artery",
+     "anterior inferior cerebellar artery",
+     "anterolateral central branch of left middle cerebral artery",
+     "anterolateral central branch of right middle cerebral artery",
+     "basilar artery",
+     "branch of left middle cerebral artery to left angular gyrus"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "상지 혈관",
+    "pattern": "brachial|radial artery|ulnar artery|cephalic|basilic|palmar arch",
+    "min": 6,
+    "matched": 56,
+    "status": "PRESENT",
+    "examples": [
+     "Antebrachial fascia",
+     "Anterior branch of medial antebrachial cutaneous nerve",
+     "Anterior division of inferior trunk of brachial plexus",
+     "Anterior division of middle trunk of brachial plexus",
+     "Anterior division of superior trunk of brachial plexus",
+     "Brachial fascia"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "하지 혈관",
+    "pattern": "femoral|popliteal|tibial|dorsalis pedis|plantar|saphenous",
+    "min": 6,
+    "matched": 110,
+    "status": "PRESENT",
+    "examples": [
+     "(Anterior tibial node)",
+     "(Posterior tibial node)",
+     "Anterior cutaneous branches of femoral nerve",
+     "Anterior root of posterior femoral cutaneous nerve",
+     "Common plantar digital branches of lateral plantar nerve",
+     "Common plantar digital branches of medial plantar nerve"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "미세혈관",
+    "pattern": "capillar|arteriole|venule",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "CONCEPT_NEEDED",
+    "gap_reason": "해부 모델에 미세혈관은 없다(정상). 기존 개념 장면(content/micro, STEP 04-A)이 있다.",
+    "next_step": "STEP 05-C 미세 구조 모델"
+   }
+  ],
+  "respiratory": [
+   {
+    "item": "코",
+    "pattern": "nose|nasal cartilage|alar",
+    "min": 1,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "cartilage of nasal septum",
+     "left lateral nasal cartilage",
+     "left major alar cartilage",
+     "right lateral nasal cartilage",
+     "right major alar cartilage"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "비강",
+    "pattern": "nasal cavity|nasal concha|nasal septum|mucosa of nasal",
+    "min": 1,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "Mucosa of nasal cavity",
+     "cartilage of nasal septum",
+     "left inferior nasal concha",
+     "right inferior nasal concha"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "코곁굴",
+    "pattern": "sinus of|maxillary sinus|frontal sinus|sphenoidal sinus|ethmoidal",
+    "min": 1,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "left anterior ethmoidal nerve",
+     "left posterior ethmoidal nerve",
+     "right anterior ethmoidal nerve",
+     "right posterior ethmoidal nerve"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "인두",
+    "pattern": "pharynx|pharyngeal",
+    "min": 1,
+    "matched": 13,
+    "status": "PRESENT",
+    "examples": [
+     "Retropharyngeal nodes",
+     "hypopharynx",
+     "left inferior pharyngeal constrictor",
+     "left middle pharyngeal constrictor",
+     "left superior pharyngeal constrictor",
+     "nasopharynx"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "후두",
+    "pattern": "larynx|thyroid cartilage|cricoid|arytenoid",
+    "min": 2,
+    "matched": 13,
+    "status": "PRESENT",
+    "examples": [
+     "cricoid cartilage",
+     "left arytenoid cartilage",
+     "left lateral crico-arytenoid",
+     "left oblique arytenoid",
+     "left posterior crico-arytenoid",
+     "left thyro-arytenoid"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "후두덮개",
+    "pattern": "epiglott",
+    "min": 1,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "epiglottis",
+     "hyoepiglottic ligament",
+     "left aryepiglotticus",
+     "right aryepiglotticus",
+     "thyroepiglottic ligament"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "기관",
+    "pattern": "trachea",
+    "min": 1,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "Paratracheal cervical nodes",
+     "Paratracheal thoracic nodes",
+     "Pretracheal nodes",
+     "기관"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "기관연골",
+    "pattern": "tracheal cartilage|cartilage of trachea",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "기관은 element 하나(연골 고리 분리 없음).",
+    "next_step": "-"
+   },
+   {
+    "item": "주기관지",
+    "pattern": "main bronchus|principal bronchus",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "right main bronchus proper",
+     "왼주기관지"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "엽기관지",
+    "pattern": "lobar bronch|lobar bronchial tree|superior lobar|middle lobar|inferior lobar",
+    "min": 2,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "이름 기준 목록 일치 수가 부족(원본 이름이 다를 수 있음 → 검토 필요).",
+    "next_step": "이름 재검색"
+   },
+   {
+    "item": "구역기관지",
+    "pattern": "segmental bronch",
+    "min": 8,
+    "matched": 18,
+    "status": "PRESENT",
+    "examples": [
+     "lateral segmental bronchial tree",
+     "left anterior basal segmental bronchial tree",
+     "left anterior segmental bronchial tree",
+     "left apical segmental bronchial tree",
+     "left lateral basal segmental bronchial tree",
+     "left medial basal segmental bronchial tree"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "좌폐·우폐",
+    "pattern": "lobe of (left|right) lung|left lung|right lung",
+    "min": 5,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "오른허파 아래엽",
+     "오른허파 위엽",
+     "오른허파 중간엽",
+     "왼허파 아래엽",
+     "왼허파 위엽"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "폐엽",
+    "pattern": "lobe of .*lung",
+    "min": 5,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "오른허파 아래엽",
+     "오른허파 위엽",
+     "오른허파 중간엽",
+     "왼허파 아래엽",
+     "왼허파 위엽"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "폐열",
+    "pattern": "fissure",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "폐열은 폐엽 사이 경계로만 보인다(독립 메시 없음).",
+    "next_step": "-"
+   },
+   {
+    "item": "기관지폐구역",
+    "pattern": "bronchopulmonary segment|segment of .*lung",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "구역 표면 메시가 없다(구역 기관지·혈관 element만).",
+    "next_step": "개념 모델(구역 색 구분)"
+   },
+   {
+    "item": "흉막",
+    "pattern": "pleura",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "가슴막"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "횡격막",
+    "pattern": "diaphragm",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "Inferior diaphragmatic nodes",
+     "Superior diaphragmatic nodes",
+     "가로막"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "호흡 관련 근육",
+    "pattern": "intercostal|scalen|serratus posterior",
+    "min": 3,
+    "matched": 27,
+    "status": "PRESENT",
+    "examples": [
+     "External intercostal membrane",
+     "Intercostal nerves",
+     "Intercostal nodes",
+     "Internal intercostal membrane",
+     "innermost intercostal muscle",
+     "left first posterior intercostal artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   }
+  ],
+  "digestive": [
+   {
+    "item": "구강",
+    "pattern": "oral cavity|palate|gingiva|lip",
+    "min": 1,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "gingiva of lower jaw",
+     "gingiva of upper jaw",
+     "lip",
+     "palatine uvula",
+     "soft palate"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "치아",
+    "pattern": "tooth",
+    "min": 20,
+    "matched": 28,
+    "status": "PRESENT",
+    "examples": [
+     "left lower central secondary incisor tooth",
+     "left lower first secondary molar tooth",
+     "left lower first secondary premolar tooth",
+     "left lower lateral secondary incisor tooth",
+     "left lower second secondary molar tooth",
+     "left lower second secondary premolar tooth"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "혀",
+    "pattern": "tongue",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "혀"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "침샘",
+    "pattern": "parotid|submandibular gland|sublingual gland",
+    "min": 3,
+    "matched": 8,
+    "status": "PRESENT",
+    "examples": [
+     "Intraglandular parotid nodes",
+     "Superficial parotid nodes",
+     "left sublingual gland",
+     "left submandibular gland",
+     "right sublingual gland",
+     "right submandibular gland"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "인두",
+    "pattern": "pharynx",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "hypopharynx",
+     "nasopharynx",
+     "oropharynx"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "식도",
+    "pattern": "esophag",
+    "min": 1,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "Juxta-oesophageal nodes",
+     "esophageal artery",
+     "set of oesophageal branches of thoracic aorta",
+     "식도"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "위",
+    "pattern": "stomach",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "위"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "위의 세부 영역",
+    "pattern": "fundus|body of stomach|pyloric|cardia|antrum",
+    "min": 1,
+    "matched": 11,
+    "status": "PRESENT",
+    "examples": [
+     "(Retropyloric nodes)",
+     "(Subpyloric nodes)",
+     "Lateral pericardial nodes",
+     "Prepericardial nodes",
+     "anterior cardiac vein",
+     "great vein of heart"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "십이지장",
+    "pattern": "duoden",
+    "min": 1,
+    "matched": 9,
+    "status": "PRESENT",
+    "examples": [
+     "Superior pancreaticoduodenal nodes",
+     "anterior inferior pancreaticoduodenal artery",
+     "anterior superior pancreaticoduodenal artery",
+     "inferior pancreaticoduodenal artery",
+     "pancreaticoduodenal vein",
+     "posterior inferior pancreaticoduodenal artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "공장",
+    "pattern": "jejun",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "distal part of jejunum",
+     "middle part of jejunum",
+     "proximal part of jejunum"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "회장",
+    "pattern": "ileum",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "distal part of ileum",
+     "middle part of ileum",
+     "proximal part of ileum"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "맹장",
+    "pattern": "cecum|caecum|ileocecal",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "ileocecal junction"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "충수",
+    "pattern": "appendix",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "mesoappendix",
+     "막창자꼬리"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "오름결장",
+    "pattern": "ascending colon",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "오름잘록창자"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "가로결장",
+    "pattern": "transverse colon",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "가로잘록창자"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "내림결장",
+    "pattern": "descending colon",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "내림잘록창자"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "구불결장",
+    "pattern": "sigmoid colon",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "구불잘록창자"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "직장",
+    "pattern": "rectum",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "곧창자"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "항문",
+    "pattern": "anal canal|anus|anal sphincter",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "external anal sphincter"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "간",
+    "pattern": "hepatovenous segment|lobe of liver|liver",
+    "min": 4,
+    "matched": 10,
+    "status": "PRESENT",
+    "examples": [
+     "caudate lobe of liver",
+     "hepatovenous segment ii",
+     "hepatovenous segment iii",
+     "hepatovenous segment iv",
+     "hepatovenous segment ix",
+     "hepatovenous segment v"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "담낭",
+    "pattern": "gallbladder",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "쓸개"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "담관",
+    "pattern": "bile duct|hepatic duct|cystic duct|biliary",
+    "min": 2,
+    "matched": 13,
+    "status": "PRESENT",
+    "examples": [
+     "anterior inferior tributary of right hepatic biliary tree",
+     "anterior superior tributary of right hepatic biliary tree",
+     "caudate lobe tributary of left hepatic biliary tree",
+     "common hepatic duct",
+     "cystic duct",
+     "lateral inferior tributary of left hepatic biliary tree"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "췌장",
+    "pattern": "pancrea",
+    "min": 1,
+    "matched": 17,
+    "status": "PRESENT",
+    "examples": [
+     "Inferior pancreatic nodes",
+     "Superior pancreatic nodes",
+     "Superior pancreaticoduodenal nodes",
+     "anterior inferior pancreaticoduodenal artery",
+     "anterior superior pancreaticoduodenal artery",
+     "caudal pancreatic artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "췌관",
+    "pattern": "pancreatic duct",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "pancreatic duct",
+     "pancreatic duct tree"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "장간막",
+    "pattern": "mesentery|mesocolon",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "mesentery of colon",
+     "mesentery of small intestine",
+     "transverse mesocolon"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "복막 관련 구조",
+    "pattern": "omentum|peritone",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "greater omentum",
+     "lesser omentum"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   }
+  ],
+  "urinary": [
+   {
+    "item": "좌우 신장",
+    "pattern": "kidney",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른콩팥",
+     "왼콩팥"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "신피질",
+    "pattern": "renal cortex|cortex of kidney",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NO_INTERNAL",
+    "gap_reason": "BodyParts3D 콩팥은 외부 표면뿐(내부 구조 없음). Z-Anatomy 콩팥은 NC 조건(Lissie Cowley)이라 제외.",
+    "next_step": "STEP 05-C 콩팥 단면 개념 모델"
+   },
+   {
+    "item": "신수질",
+    "pattern": "renal medulla|medulla of kidney",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NO_INTERNAL",
+    "gap_reason": "위와 같음.",
+    "next_step": "STEP 05-C"
+   },
+   {
+    "item": "신장피라미드",
+    "pattern": "renal pyramid",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NO_INTERNAL",
+    "gap_reason": "위와 같음.",
+    "next_step": "STEP 05-C"
+   },
+   {
+    "item": "신배",
+    "pattern": "calyx|calyces",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NO_INTERNAL",
+    "gap_reason": "위와 같음.",
+    "next_step": "STEP 05-C"
+   },
+   {
+    "item": "신우",
+    "pattern": "renal pelvis",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "LICENSE",
+    "gap_reason": "Z-Anatomy 신우는 NC 콩팥 모델과 함께 제외.",
+    "next_step": "STEP 05-C"
+   },
+   {
+    "item": "신장동맥",
+    "pattern": "renal artery",
+    "min": 2,
+    "matched": 20,
+    "status": "PRESENT",
+    "examples": [
+     "anterior division of left renal artery",
+     "anterior division of right renal artery",
+     "inferior segmental branch of left renal artery",
+     "inferior segmental branch of right renal artery",
+     "left inferior suprarenal artery",
+     "left middle suprarenal artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "신장정맥",
+    "pattern": "renal vein",
+    "min": 2,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "left suprarenal vein",
+     "right suprarenal vein",
+     "오른콩팥정맥",
+     "왼콩팥정맥"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "좌우 요관",
+    "pattern": "ureter",
+    "min": 2,
+    "matched": 4,
+    "status": "PRESENT",
+    "examples": [
+     "ureteric segment of left renal artery",
+     "ureteric segment of right renal artery",
+     "오른요관",
+     "왼요관"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "방광",
+    "pattern": "bladder",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "방광",
+     "쓸개"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "요도",
+    "pattern": "urethra",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "요도"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "관련 조임근",
+    "pattern": "urethral sphincter|sphincter urethrae|vesical sphincter|sphincter of urethra",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "요도 조임근 element를 찾지 못함(항문 조임근만 있음).",
+    "next_step": "조사"
+   }
+  ],
+  "endocrine": [
+   {
+    "item": "시상하부",
+    "pattern": "hypothalamus",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "시상하부"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "뇌하수체",
+    "pattern": "pituitary|hypophysis",
+    "min": 1,
+    "matched": 3,
+    "status": "PRESENT",
+    "examples": [
+     "뇌하수체",
+     "뇌하수체 뒤엽",
+     "뇌하수체 앞엽"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "송과샘",
+    "pattern": "pineal",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "솔방울샘"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "갑상샘",
+    "pattern": "thyroid gland",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "갑상샘"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "부갑상샘",
+    "pattern": "parathyroid",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "LOW_QUALITY",
+    "gap_reason": "Z-Anatomy 부갑상샘은 4면짜리 표시점(형상 아님)이라 제외.",
+    "next_step": "개념 모델"
+   },
+   {
+    "item": "좌우 부신",
+    "pattern": "adrenal|suprarenal gland",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른부신",
+     "왼부신"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "췌장",
+    "pattern": "pancrea",
+    "min": 1,
+    "matched": 17,
+    "status": "PRESENT",
+    "examples": [
+     "Inferior pancreatic nodes",
+     "Superior pancreatic nodes",
+     "Superior pancreaticoduodenal nodes",
+     "anterior inferior pancreaticoduodenal artery",
+     "anterior superior pancreaticoduodenal artery",
+     "caudal pancreatic artery"
+    ],
+    "sources": [
+     "BodyParts3D 4.0",
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "난소",
+    "pattern": "ovary",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "BodyParts3D·Z-Anatomy 모두 남성 표본(여성 생식기관 없음).",
+    "next_step": "HRA 여성 장기(CC BY 4.0, 다른 인체 → 독립 장면) — 다운로드 승인 필요"
+   },
+   {
+    "item": "고환",
+    "pattern": "testis",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른고환",
+     "왼고환"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   }
+  ],
+  "lymphatic_immune": [
+   {
+    "item": "대표 림프관",
+    "pattern": "lymphatic vessel|lymph vessel",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "림프관 메시를 찾지 못함(BodyParts3D·Z-Anatomy).",
+    "next_step": "HRA·기타 공개 모델 조사, 임의 제작 금지"
+   },
+   {
+    "item": "림프줄기",
+    "pattern": "lymphatic trunk|jugular trunk|subclavian trunk|bronchomediastinal|intestinal trunk|lumbar trunk",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "조사"
+   },
+   {
+    "item": "림프절",
+    "pattern": "node",
+    "min": 20,
+    "matched": 108,
+    "status": "PRESENT",
+    "examples": [
+     "(Anterior tibial node)",
+     "(Lateral lacunar node)",
+     "(Posterior tibial node)",
+     "(Retropyloric nodes)",
+     "(Subpyloric nodes)",
+     "Anterior axillary nodes"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "목 림프절",
+    "pattern": "cervical node|jugular node|jugulodigastric|submandibular node|parotid node|occipital node",
+    "min": 2,
+    "matched": 12,
+    "status": "PRESENT",
+    "examples": [
+     "Anterior inferior jugular nodes",
+     "Inferior deep lateral cervical nodes",
+     "Intraglandular parotid nodes",
+     "Lateral superior jugular node",
+     "Occipital nodes",
+     "Paratracheal cervical nodes"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "겨드랑 림프절",
+    "pattern": "axillary node",
+    "min": 2,
+    "matched": 5,
+    "status": "PRESENT",
+    "examples": [
+     "Anterior axillary nodes",
+     "Apical axillary nodes",
+     "Central axillary nodes",
+     "Lateral axillary nodes",
+     "Posterior axillary nodes"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "가슴 림프절",
+    "pattern": "tracheobronchial|mediastinal|intercostal node|parasternal|pericardial",
+    "min": 2,
+    "matched": 6,
+    "status": "PRESENT",
+    "examples": [
+     "Inferior tracheobronchial nodes",
+     "Intercostal nodes",
+     "Lateral pericardial nodes",
+     "Parasternal nodes",
+     "Prepericardial nodes",
+     "Superior tracheobronchial nodes"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "복부 림프절",
+    "pattern": "coeliac node|mesenteric node|lumbar node|aortic node|caval node|iliac node|pancreatic node|colic node",
+    "min": 3,
+    "matched": 23,
+    "status": "PRESENT",
+    "examples": [
+     "Central superior mesenteric nodes",
+     "Coeliac nodes",
+     "Ileocolic nodes",
+     "Inferior pancreatic nodes",
+     "Intermediate common iliac nodes",
+     "Intermediate external iliac nodes"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "샅 림프절",
+    "pattern": "inguinal node",
+    "min": 2,
+    "matched": 7,
+    "status": "PRESENT",
+    "examples": [
+     "Inferior superficial inguinal nodes",
+     "Superolateral superficial inguinal nodes",
+     "Superomedial superficial inguinal nodes",
+     "left intermediate deep inguinal lymph node",
+     "left proximal deep inguinal lymph node",
+     "right intermediate deep inguinal lymph node"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "가슴림프관",
+    "pattern": "thoracic duct",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "가슴림프관 메시를 찾지 못함.",
+    "next_step": "조사"
+   },
+   {
+    "item": "오른림프관",
+    "pattern": "right lymphatic duct",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "조사"
+   },
+   {
+    "item": "비장",
+    "pattern": "spleen",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "지라"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "흉선",
+    "pattern": "thymus",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "left thymus lobe",
+     "right thymus lobe"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "편도",
+    "pattern": "tonsil",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른목구멍편도",
+     "왼목구멍편도"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "골수",
+    "pattern": "bone marrow",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "CONCEPT_NEEDED",
+    "gap_reason": "골수 메시는 없다(뼈 내부).",
+    "next_step": "STEP 05-C 조직 개념 모델"
+   }
+  ],
+  "integumentary": [
+   {
+    "item": "전신 피부 표면",
+    "pattern": "\\bskin\\b",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "피부"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "머리 피부",
+    "pattern": "scalp|skin of head",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "BodyParts3D 피부는 전신 한 메시(부위 분리 없음).",
+    "next_step": "-"
+   },
+   {
+    "item": "몸통 피부",
+    "pattern": "skin of trunk",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "위와 같음.",
+    "next_step": "-"
+   },
+   {
+    "item": "상지 피부",
+    "pattern": "skin of upper limb",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "위와 같음.",
+    "next_step": "-"
+   },
+   {
+    "item": "하지 피부",
+    "pattern": "skin of lower limb",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_SEPARABLE",
+    "gap_reason": "위와 같음.",
+    "next_step": "-"
+   },
+   {
+    "item": "피하조직",
+    "pattern": "subcutaneous",
+    "min": 1,
+    "matched": 6,
+    "status": "PRESENT",
+    "examples": [
+     "Subcutaneous acromial bursa",
+     "Subcutaneous bursa of lateral malleolus",
+     "Subcutaneous bursa of tuberosity of tibia",
+     "Subcutaneous calcaneal bursa",
+     "Subcutaneous prepatellar bursa",
+     "Subcutaneous trochanteric bursa"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "손발톱",
+    "pattern": "nail",
+    "min": 1,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "left nail plate",
+     "right nail plate"
+    ],
+    "sources": [
+     "Z-Anatomy"
+    ]
+   },
+   {
+    "item": "눈썹",
+    "pattern": "eyebrow",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "eyebrow"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   }
+  ],
+  "reproductive": [
+   {
+    "item": "고환",
+    "pattern": "testis",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른고환",
+     "왼고환"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "부고환",
+    "pattern": "epididym",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른부고환",
+     "왼부고환"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "정관",
+    "pattern": "ductus deferens|vas deferens",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "이름 기준 목록 일치 수가 부족(원본 이름이 다를 수 있음 → 검토 필요).",
+    "next_step": "이름 재검색"
+   },
+   {
+    "item": "정낭",
+    "pattern": "seminal vesicle|seminal gland",
+    "min": 2,
+    "matched": 2,
+    "status": "PRESENT",
+    "examples": [
+     "오른정낭",
+     "왼정낭"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "전립샘",
+    "pattern": "prostate",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "전립샘"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "요도(남성)",
+    "pattern": "urethra",
+    "min": 1,
+    "matched": 1,
+    "status": "PRESENT",
+    "examples": [
+     "요도"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "외부 생식기관(남성)",
+    "pattern": "penis|corpus cavernosum|corpus spongiosum|glans|scrotum",
+    "min": 2,
+    "matched": 9,
+    "status": "PRESENT",
+    "examples": [
+     "corpus cavernosum penis",
+     "corpus spongiosum of penis",
+     "deep dorsal vein of penis",
+     "glans penis",
+     "left dorsal artery of penis",
+     "left superficial dorsal vein of penis"
+    ],
+    "sources": [
+     "BodyParts3D 4.0"
+    ]
+   },
+   {
+    "item": "난소",
+    "pattern": "ovary",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "BodyParts3D·Z-Anatomy 모두 남성 표본.",
+    "next_step": "HRA 여성 생식기관(CC BY 4.0) — 다운로드 승인 필요, 다른 인체라 독립 장면"
+   },
+   {
+    "item": "자궁관",
+    "pattern": "uterine tube|fallopian",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "HRA"
+   },
+   {
+    "item": "자궁",
+    "pattern": "uterus",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "HRA"
+   },
+   {
+    "item": "자궁내막",
+    "pattern": "endometrium",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "STEP 05-C 조직"
+   },
+   {
+    "item": "자궁경부",
+    "pattern": "cervix of uterus|uterine cervix",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "HRA"
+   },
+   {
+    "item": "질",
+    "pattern": "vagina",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "HRA"
+   },
+   {
+    "item": "외부 생식기관(여성)",
+    "pattern": "vulva|clitoris|labium",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "위와 같음.",
+    "next_step": "조사"
+   },
+   {
+    "item": "유방",
+    "pattern": "breast|mammary gland",
+    "min": 1,
+    "matched": 0,
+    "status": "MISSING",
+    "examples": [],
+    "sources": [],
+    "gap_category": "NOT_IN_SOURCE",
+    "gap_reason": "유방 조직 메시 없음(Z-Anatomy는 영역 표시뿐).",
+    "next_step": "HRA 조사"
+   }
+  ]
+ },
+ "unmapped_za_objects": [
+  {
+   "node": "za-nervous-peripheral:za_communicating_branch_of_median_nerve_with_ulnar_nerve_l",
+   "object": "(Communicating branch of median nerve with ulnar nerve).l",
+   "internal_id": "za.communicating_branch_of_median_nerve_with_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_communicating_branch_of_median_nerve_with_ulnar_nerve_r",
+   "object": "(Communicating branch of median nerve with ulnar nerve).r",
+   "internal_id": "za.communicating_branch_of_median_nerve_with_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_branch_of_medial_antebrachial_cutaneous_nerve_l",
+   "object": "Anterior branch of medial antebrachial cutaneous nerve.l",
+   "internal_id": "za.anterior_branch_of_medial_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_branch_of_medial_antebrachial_cutaneous_nerve_r",
+   "object": "Anterior branch of medial antebrachial cutaneous nerve.r",
+   "internal_id": "za.anterior_branch_of_medial_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_branch_of_obturator_nerve_l",
+   "object": "Anterior branch of obturator nerve.l",
+   "internal_id": "za.anterior_branch_of_obturator_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_branch_of_obturator_nerve_r",
+   "object": "Anterior branch of obturator nerve.r",
+   "internal_id": "za.anterior_branch_of_obturator_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_cutaneous_branches_of_femoral_nerve_l",
+   "object": "Anterior cutaneous branches of femoral nerve.l",
+   "internal_id": "za.anterior_cutaneous_branches_of_femoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_cutaneous_branches_of_femoral_nerve_r",
+   "object": "Anterior cutaneous branches of femoral nerve.r",
+   "internal_id": "za.anterior_cutaneous_branches_of_femoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_inferior_trunk_of_brachial_plexus_l",
+   "object": "Anterior division of inferior trunk of brachial plexus.l",
+   "internal_id": "za.anterior_division_of_inferior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_inferior_trunk_of_brachial_plexus_r",
+   "object": "Anterior division of inferior trunk of brachial plexus.r",
+   "internal_id": "za.anterior_division_of_inferior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_mandibular_nerve_l",
+   "object": "Anterior division of mandibular nerve.l",
+   "internal_id": "za.anterior_division_of_mandibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_mandibular_nerve_r",
+   "object": "Anterior division of mandibular nerve.r",
+   "internal_id": "za.anterior_division_of_mandibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_middle_trunk_of_brachial_plexus_l",
+   "object": "Anterior division of middle trunk of brachial plexus.l",
+   "internal_id": "za.anterior_division_of_middle_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_middle_trunk_of_brachial_plexus_r",
+   "object": "Anterior division of middle trunk of brachial plexus.r",
+   "internal_id": "za.anterior_division_of_middle_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_superior_trunk_of_brachial_plexus_l",
+   "object": "Anterior division of superior trunk of brachial plexus.l",
+   "internal_id": "za.anterior_division_of_superior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_division_of_superior_trunk_of_brachial_plexus_r",
+   "object": "Anterior division of superior trunk of brachial plexus.r",
+   "internal_id": "za.anterior_division_of_superior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_interosseous_nerve_of_forearm_l",
+   "object": "Anterior interosseous nerve of forearm.l",
+   "internal_id": "za.anterior_interosseous_nerve_of_forearm"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_interosseous_nerve_of_forearm_r",
+   "object": "Anterior interosseous nerve of forearm.r",
+   "internal_id": "za.anterior_interosseous_nerve_of_forearm"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_root_of_posterior_femoral_cutaneous_nerve_l",
+   "object": "Anterior root of posterior femoral cutaneous nerve.l",
+   "internal_id": "za.anterior_root_of_posterior_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_root_of_posterior_femoral_cutaneous_nerve_r",
+   "object": "Anterior root of posterior femoral cutaneous nerve.r",
+   "internal_id": "za.anterior_root_of_posterior_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_root_of_spinal_nerve_l",
+   "object": "Anterior root of spinal nerve.l",
+   "internal_id": "za.anterior_root_of_spinal_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_anterior_root_of_spinal_nerve_r",
+   "object": "Anterior root of spinal nerve.r",
+   "internal_id": "za.anterior_root_of_spinal_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_palmar_digital_branches_of_median_nerve_l",
+   "object": "Common palmar digital branches of median nerve.l",
+   "internal_id": "za.common_palmar_digital_branches_of_median_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_palmar_digital_branches_of_median_nerve_r",
+   "object": "Common palmar digital branches of median nerve.r",
+   "internal_id": "za.common_palmar_digital_branches_of_median_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_palmar_digital_branches_of_ulnar_nerve_l",
+   "object": "Common palmar digital branches of ulnar nerve.l",
+   "internal_id": "za.common_palmar_digital_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_palmar_digital_branches_of_ulnar_nerve_r",
+   "object": "Common palmar digital branches of ulnar nerve.r",
+   "internal_id": "za.common_palmar_digital_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_plantar_digital_branches_of_lateral_plantar_nerve_l",
+   "object": "Common plantar digital branches of lateral plantar nerve.l",
+   "internal_id": "za.common_plantar_digital_branches_of_lateral_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_plantar_digital_branches_of_lateral_plantar_nerve_r",
+   "object": "Common plantar digital branches of lateral plantar nerve.r",
+   "internal_id": "za.common_plantar_digital_branches_of_lateral_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_plantar_digital_branches_of_medial_plantar_nerve",
+   "object": "Common plantar digital branches of medial plantar nerve",
+   "internal_id": "za.common_plantar_digital_branches_of_medial_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_common_plantar_digital_branches_of_medial_plantar_nerve_l",
+   "object": "Common plantar digital branches of medial plantar nerve.l",
+   "internal_id": "za.common_plantar_digital_branches_of_medial_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_deep_branch_of_radial_nerve_l",
+   "object": "Deep branch of radial nerve.l",
+   "internal_id": "za.deep_branch_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_deep_branch_of_radial_nerve_r",
+   "object": "Deep branch of radial nerve.r",
+   "internal_id": "za.deep_branch_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_deep_branch_of_ulnar_nerve_l",
+   "object": "Deep branch of ulnar nerve.l",
+   "internal_id": "za.deep_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_deep_branch_of_ulnar_nerve_r",
+   "object": "Deep branch of ulnar nerve.r",
+   "internal_id": "za.deep_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_branch_of_ulnar_nerve_l",
+   "object": "Dorsal branch of ulnar nerve.l",
+   "internal_id": "za.dorsal_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_branch_of_ulnar_nerve_r",
+   "object": "Dorsal branch of ulnar nerve.r",
+   "internal_id": "za.dorsal_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_deep_fibular_nerve_l",
+   "object": "Dorsal digital branches of deep fibular nerve.l",
+   "internal_id": "za.dorsal_digital_branches_of_deep_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_deep_fibular_nerve_r",
+   "object": "Dorsal digital branches of deep fibular nerve.r",
+   "internal_id": "za.dorsal_digital_branches_of_deep_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_radial_nerve_l",
+   "object": "Dorsal digital branches of radial nerve.l",
+   "internal_id": "za.dorsal_digital_branches_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_radial_nerve_r",
+   "object": "Dorsal digital branches of radial nerve.r",
+   "internal_id": "za.dorsal_digital_branches_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_superficial_fibular_nerve_l",
+   "object": "Dorsal digital branches of superficial fibular nerve.l",
+   "internal_id": "za.dorsal_digital_branches_of_superficial_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_superficial_fibular_nerve_r",
+   "object": "Dorsal digital branches of superficial fibular nerve.r",
+   "internal_id": "za.dorsal_digital_branches_of_superficial_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_ulnar_nerve_l",
+   "object": "Dorsal digital branches of ulnar nerve.l",
+   "internal_id": "za.dorsal_digital_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_digital_branches_of_ulnar_nerve_r",
+   "object": "Dorsal digital branches of ulnar nerve.r",
+   "internal_id": "za.dorsal_digital_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_scapular_nerve_l",
+   "object": "Dorsal scapular nerve.l",
+   "internal_id": "za.dorsal_scapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_dorsal_scapular_nerve_r",
+   "object": "Dorsal scapular nerve.r",
+   "internal_id": "za.dorsal_scapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_femoral_branch_of_genitofemoral_nerve_l",
+   "object": "Femoral branch of genitofemoral nerve.l",
+   "internal_id": "za.femoral_branch_of_genitofemoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_femoral_branch_of_genitofemoral_nerve_r",
+   "object": "Femoral branch of genitofemoral nerve.r",
+   "internal_id": "za.femoral_branch_of_genitofemoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_ganglia_of_sympathetic_trunk_l",
+   "object": "Ganglia of sympathetic trunk.l",
+   "internal_id": "za.ganglia_of_sympathetic_trunk"
+  },
+  {
+   "node": "za-nervous-peripheral:za_ganglia_of_sympathetic_trunk_r",
+   "object": "Ganglia of sympathetic trunk.r",
+   "internal_id": "za.ganglia_of_sympathetic_trunk"
+  },
+  {
+   "node": "za-nervous-peripheral:za_genital_branch_of_genitofemoral_nerve_l",
+   "object": "Genital branch of genitofemoral nerve.l",
+   "internal_id": "za.genital_branch_of_genitofemoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_genital_branch_of_genitofemoral_nerve_r",
+   "object": "Genital branch of genitofemoral nerve.r",
+   "internal_id": "za.genital_branch_of_genitofemoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_genitofemoral_nerve_l",
+   "object": "Genitofemoral nerve.l",
+   "internal_id": "za.genitofemoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_genitofemoral_nerve_r",
+   "object": "Genitofemoral nerve.r",
+   "internal_id": "za.genitofemoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_ilio_inguinal_nerve_l",
+   "object": "Ilio-inguinal nerve.l",
+   "internal_id": "za.ilio_inguinal_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_ilio_inguinal_nerve_r",
+   "object": "Ilio-inguinal nerve.r",
+   "internal_id": "za.ilio_inguinal_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_iliohypogastric_nerve_l",
+   "object": "Iliohypogastric nerve.l",
+   "internal_id": "za.iliohypogastric_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_iliohypogastric_nerve_r",
+   "object": "Iliohypogastric nerve.r",
+   "internal_id": "za.iliohypogastric_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_inferior_lateral_brachial_cutaneous_nerve_l",
+   "object": "Inferior lateral brachial cutaneous nerve.l",
+   "internal_id": "za.inferior_lateral_brachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_inferior_lateral_brachial_cutaneous_nerve_r",
+   "object": "Inferior lateral brachial cutaneous nerve.r",
+   "internal_id": "za.inferior_lateral_brachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_inferior_subscapular_nerve_l",
+   "object": "Inferior subscapular nerve.l",
+   "internal_id": "za.inferior_subscapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_inferior_subscapular_nerve_r",
+   "object": "Inferior subscapular nerve.r",
+   "internal_id": "za.inferior_subscapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_inferior_trunk_of_brachial_plexus_l",
+   "object": "Inferior trunk of brachial plexus.l",
+   "internal_id": "za.inferior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_inferior_trunk_of_brachial_plexus_r",
+   "object": "Inferior trunk of brachial plexus.r",
+   "internal_id": "za.inferior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_infrapatellar_branch_of_saphenous_nerve_l",
+   "object": "Infrapatellar branch of saphenous nerve.l",
+   "internal_id": "za.infrapatellar_branch_of_saphenous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_infrapatellar_branch_of_saphenous_nerve_r",
+   "object": "Infrapatellar branch of saphenous nerve.r",
+   "internal_id": "za.infrapatellar_branch_of_saphenous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_intercostal_nerves_l",
+   "object": "Intercostal nerves.l",
+   "internal_id": "za.intercostal_nerves"
+  },
+  {
+   "node": "za-nervous-peripheral:za_intercostal_nerves_r",
+   "object": "Intercostal nerves.r",
+   "internal_id": "za.intercostal_nerves"
+  },
+  {
+   "node": "za-nervous-peripheral:za_intermediate_dorsal_cutaneous_nerve_of_foot_l",
+   "object": "Intermediate dorsal cutaneous nerve of foot.l",
+   "internal_id": "za.intermediate_dorsal_cutaneous_nerve_of_foot"
+  },
+  {
+   "node": "za-nervous-peripheral:za_intermediate_dorsal_cutaneous_nerve_of_foot_r",
+   "object": "Intermediate dorsal cutaneous nerve of foot.r",
+   "internal_id": "za.intermediate_dorsal_cutaneous_nerve_of_foot"
+  },
+  {
+   "node": "za-nervous-peripheral:za_lateral_antebrachial_cutaneous_nerve_l",
+   "object": "Lateral antebrachial cutaneous nerve.l",
+   "internal_id": "za.lateral_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_lateral_antebrachial_cutaneous_nerve_r",
+   "object": "Lateral antebrachial cutaneous nerve.r",
+   "internal_id": "za.lateral_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_lateral_femoral_cutaneous_nerve_l",
+   "object": "Lateral femoral cutaneous nerve.l",
+   "internal_id": "za.lateral_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_lateral_femoral_cutaneous_nerve_r",
+   "object": "Lateral femoral cutaneous nerve.r",
+   "internal_id": "za.lateral_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_lateral_pectoral_nerve_l",
+   "object": "Lateral pectoral nerve.l",
+   "internal_id": "za.lateral_pectoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_lateral_pectoral_nerve_r",
+   "object": "Lateral pectoral nerve.r",
+   "internal_id": "za.lateral_pectoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_long_thoracic_nerve_l",
+   "object": "Long thoracic nerve.l",
+   "internal_id": "za.long_thoracic_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_long_thoracic_nerve_r",
+   "object": "Long thoracic nerve.r",
+   "internal_id": "za.long_thoracic_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_antebrachial_cutaneous_nerve_l",
+   "object": "Medial antebrachial cutaneous nerve.l",
+   "internal_id": "za.medial_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_antebrachial_cutaneous_nerve_r",
+   "object": "Medial antebrachial cutaneous nerve.r",
+   "internal_id": "za.medial_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_brachial_cutaneous_nerve_l",
+   "object": "Medial brachial cutaneous nerve.l",
+   "internal_id": "za.medial_brachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_brachial_cutaneous_nerve_r",
+   "object": "Medial brachial cutaneous nerve.r",
+   "internal_id": "za.medial_brachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_crural_cutaneous_branches_of_saphenous_nerve_l",
+   "object": "Medial crural cutaneous branches of saphenous nerve.l",
+   "internal_id": "za.medial_crural_cutaneous_branches_of_saphenous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_crural_cutaneous_branches_of_saphenous_nerve_r",
+   "object": "Medial crural cutaneous branches of saphenous nerve.r",
+   "internal_id": "za.medial_crural_cutaneous_branches_of_saphenous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_dorsal_cutaneous_nerve_of_foot_l",
+   "object": "Medial dorsal cutaneous nerve of foot.l",
+   "internal_id": "za.medial_dorsal_cutaneous_nerve_of_foot"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_dorsal_cutaneous_nerve_of_foot_r",
+   "object": "Medial dorsal cutaneous nerve of foot.r",
+   "internal_id": "za.medial_dorsal_cutaneous_nerve_of_foot"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_pectoral_nerve_l",
+   "object": "Medial pectoral nerve.l",
+   "internal_id": "za.medial_pectoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_pectoral_nerve_r",
+   "object": "Medial pectoral nerve.r",
+   "internal_id": "za.medial_pectoral_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_sural_cutaneous_nerve_l",
+   "object": "Medial sural cutaneous nerve.l",
+   "internal_id": "za.medial_sural_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_medial_sural_cutaneous_nerve_r",
+   "object": "Medial sural cutaneous nerve.r",
+   "internal_id": "za.medial_sural_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_meningeal_branch_of_maxillary_nerve_l",
+   "object": "Meningeal branch of maxillary nerve.l",
+   "internal_id": "za.meningeal_branch_of_maxillary_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_meningeal_branch_of_maxillary_nerve_r",
+   "object": "Meningeal branch of maxillary nerve.r",
+   "internal_id": "za.meningeal_branch_of_maxillary_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_middle_trunk_of_brachial_plexus_l",
+   "object": "Middle trunk of brachial plexus.l",
+   "internal_id": "za.middle_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_middle_trunk_of_brachial_plexus_r",
+   "object": "Middle trunk of brachial plexus.r",
+   "internal_id": "za.middle_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_axillary_nerve_l",
+   "object": "Muscular branches of axillary nerve.l",
+   "internal_id": "za.muscular_branches_of_axillary_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_axillary_nerve_r",
+   "object": "Muscular branches of axillary nerve.r",
+   "internal_id": "za.muscular_branches_of_axillary_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_deep_fibular_nerve_l",
+   "object": "Muscular branches of deep fibular nerve.l",
+   "internal_id": "za.muscular_branches_of_deep_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_deep_fibular_nerve_r",
+   "object": "Muscular branches of deep fibular nerve.r",
+   "internal_id": "za.muscular_branches_of_deep_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_median_nerve_l",
+   "object": "Muscular branches of median nerve.l",
+   "internal_id": "za.muscular_branches_of_median_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_median_nerve_r",
+   "object": "Muscular branches of median nerve.r",
+   "internal_id": "za.muscular_branches_of_median_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_radial_nerve_l",
+   "object": "Muscular branches of radial nerve.l",
+   "internal_id": "za.muscular_branches_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_radial_nerve_r",
+   "object": "Muscular branches of radial nerve.r",
+   "internal_id": "za.muscular_branches_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_ulnar_nerve_l",
+   "object": "Muscular branches of ulnar nerve.l",
+   "internal_id": "za.muscular_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_muscular_branches_of_ulnar_nerve_r",
+   "object": "Muscular branches of ulnar nerve.r",
+   "internal_id": "za.muscular_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_nerve_to_mylohyoid_muscle_l",
+   "object": "Nerve to mylohyoid muscle.l",
+   "internal_id": "za.nerve_to_mylohyoid_muscle"
+  },
+  {
+   "node": "za-nervous-peripheral:za_nerve_to_mylohyoid_muscle_r",
+   "object": "Nerve to mylohyoid muscle.r",
+   "internal_id": "za.nerve_to_mylohyoid_muscle"
+  },
+  {
+   "node": "za-nervous-peripheral:za_nerve_to_piriformis_muscle_l",
+   "object": "Nerve to piriformis muscle.l",
+   "internal_id": "za.nerve_to_piriformis_muscle"
+  },
+  {
+   "node": "za-nervous-peripheral:za_nerve_to_piriformis_muscle_r",
+   "object": "Nerve to piriformis muscle.r",
+   "internal_id": "za.nerve_to_piriformis_muscle"
+  },
+  {
+   "node": "za-nervous-peripheral:za_nerve_to_quadratus_femoris_muscle_l",
+   "object": "Nerve to quadratus femoris muscle.l",
+   "internal_id": "za.nerve_to_quadratus_femoris_muscle"
+  },
+  {
+   "node": "za-nervous-peripheral:za_nerve_to_quadratus_femoris_muscle_r",
+   "object": "Nerve to quadratus femoris muscle.r",
+   "internal_id": "za.nerve_to_quadratus_femoris_muscle"
+  },
+  {
+   "node": "za-nervous-peripheral:za_palmar_branch_of_ulnar_nerve_l",
+   "object": "Palmar branch of ulnar nerve.l",
+   "internal_id": "za.palmar_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_palmar_branch_of_ulnar_nerve_r",
+   "object": "Palmar branch of ulnar nerve.r",
+   "internal_id": "za.palmar_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_antebrachial_cutaneous_nerve_l",
+   "object": "Posterior antebrachial cutaneous nerve.l",
+   "internal_id": "za.posterior_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_antebrachial_cutaneous_nerve_r",
+   "object": "Posterior antebrachial cutaneous nerve.r",
+   "internal_id": "za.posterior_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_branch_of_medial_antebrachial_cutaneous_nerve_l",
+   "object": "Posterior branch of medial antebrachial cutaneous nerve.l",
+   "internal_id": "za.posterior_branch_of_medial_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_branch_of_medial_antebrachial_cutaneous_nerve_r",
+   "object": "Posterior branch of medial antebrachial cutaneous nerve.r",
+   "internal_id": "za.posterior_branch_of_medial_antebrachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_branch_of_obturator_nerve_l",
+   "object": "Posterior branch of obturator nerve.l",
+   "internal_id": "za.posterior_branch_of_obturator_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_branch_of_obturator_nerve_r",
+   "object": "Posterior branch of obturator nerve.r",
+   "internal_id": "za.posterior_branch_of_obturator_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_cord_of_brachial_plexus_l",
+   "object": "Posterior cord of brachial plexus.l",
+   "internal_id": "za.posterior_cord_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_cord_of_brachial_plexus_r",
+   "object": "Posterior cord of brachial plexus.r",
+   "internal_id": "za.posterior_cord_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_inferior_trunk_of_brachial_plexus_l",
+   "object": "Posterior division of inferior trunk of brachial plexus.l",
+   "internal_id": "za.posterior_division_of_inferior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_inferior_trunk_of_brachial_plexus_r",
+   "object": "Posterior division of inferior trunk of brachial plexus.r",
+   "internal_id": "za.posterior_division_of_inferior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_mandibular_nerve_l",
+   "object": "Posterior division of mandibular nerve.l",
+   "internal_id": "za.posterior_division_of_mandibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_mandibular_nerve_r",
+   "object": "Posterior division of mandibular nerve.r",
+   "internal_id": "za.posterior_division_of_mandibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_middle_trunk_of_brachial_plexus_l",
+   "object": "Posterior division of middle trunk of brachial plexus.l",
+   "internal_id": "za.posterior_division_of_middle_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_middle_trunk_of_brachial_plexus_r",
+   "object": "Posterior division of middle trunk of brachial plexus.r",
+   "internal_id": "za.posterior_division_of_middle_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_superior_trunk_of_brachial_plexus_l",
+   "object": "Posterior division of superior trunk of brachial plexus.l",
+   "internal_id": "za.posterior_division_of_superior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_division_of_superior_trunk_of_brachial_plexus_r",
+   "object": "Posterior division of superior trunk of brachial plexus.r",
+   "internal_id": "za.posterior_division_of_superior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_femoral_cutaneous_nerve_l",
+   "object": "Posterior femoral cutaneous nerve.l",
+   "internal_id": "za.posterior_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_femoral_cutaneous_nerve_r",
+   "object": "Posterior femoral cutaneous nerve.r",
+   "internal_id": "za.posterior_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_interosseous_nerve_of_forearm_l",
+   "object": "Posterior interosseous nerve of forearm.l",
+   "internal_id": "za.posterior_interosseous_nerve_of_forearm"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_interosseous_nerve_of_forearm_r",
+   "object": "Posterior interosseous nerve of forearm.r",
+   "internal_id": "za.posterior_interosseous_nerve_of_forearm"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_root_of_posterior_femoral_cutaneous_nerve_l",
+   "object": "Posterior root of posterior femoral cutaneous nerve.l",
+   "internal_id": "za.posterior_root_of_posterior_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_posterior_root_of_posterior_femoral_cutaneous_nerve_r",
+   "object": "Posterior root of posterior femoral cutaneous nerve.r",
+   "internal_id": "za.posterior_root_of_posterior_femoral_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_palmar_digital_branches_of_median_nerve_l",
+   "object": "Proper palmar digital branches of median nerve.l",
+   "internal_id": "za.proper_palmar_digital_branches_of_median_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_palmar_digital_branches_of_median_nerve_r",
+   "object": "Proper palmar digital branches of median nerve.r",
+   "internal_id": "za.proper_palmar_digital_branches_of_median_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_palmar_digital_branches_of_ulnar_nerve_l",
+   "object": "Proper palmar digital branches of ulnar nerve.l",
+   "internal_id": "za.proper_palmar_digital_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_palmar_digital_branches_of_ulnar_nerve_r",
+   "object": "Proper palmar digital branches of ulnar nerve.r",
+   "internal_id": "za.proper_palmar_digital_branches_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_plantar_digital_branches_of_lateral_plantar_nerve_l",
+   "object": "Proper plantar digital branches of lateral plantar nerve.l",
+   "internal_id": "za.proper_plantar_digital_branches_of_lateral_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_plantar_digital_branches_of_lateral_plantar_nerve_r",
+   "object": "Proper plantar digital branches of lateral plantar nerve.r",
+   "internal_id": "za.proper_plantar_digital_branches_of_lateral_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_plantar_digital_branches_of_medial_plantar_nerve_l",
+   "object": "Proper plantar digital branches of medial plantar nerve.l",
+   "internal_id": "za.proper_plantar_digital_branches_of_medial_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_proper_plantar_digital_branches_of_medial_plantar_nerve_r",
+   "object": "Proper plantar digital branches of medial plantar nerve.r",
+   "internal_id": "za.proper_plantar_digital_branches_of_medial_plantar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_roots_of_brachial_plexus_l",
+   "object": "Roots of brachial plexus.l",
+   "internal_id": "za.roots_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_roots_of_brachial_plexus_r",
+   "object": "Roots of brachial plexus.r",
+   "internal_id": "za.roots_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_subclavian_nerve_l",
+   "object": "Subclavian nerve.l",
+   "internal_id": "za.subclavian_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_subclavian_nerve_r",
+   "object": "Subclavian nerve.r",
+   "internal_id": "za.subclavian_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superficial_branch_of_radial_nerve_l",
+   "object": "Superficial branch of radial nerve.l",
+   "internal_id": "za.superficial_branch_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superficial_branch_of_radial_nerve_r",
+   "object": "Superficial branch of radial nerve.r",
+   "internal_id": "za.superficial_branch_of_radial_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superficial_branch_of_ulnar_nerve_l",
+   "object": "Superficial branch of ulnar nerve.l",
+   "internal_id": "za.superficial_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superficial_branch_of_ulnar_nerve_r",
+   "object": "Superficial branch of ulnar nerve.r",
+   "internal_id": "za.superficial_branch_of_ulnar_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_gluteal_nerve_l",
+   "object": "Superior gluteal nerve.l",
+   "internal_id": "za.superior_gluteal_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_gluteal_nerve_r",
+   "object": "Superior gluteal nerve.r",
+   "internal_id": "za.superior_gluteal_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_lateral_brachial_cutaneous_nerve_l",
+   "object": "Superior lateral brachial cutaneous nerve.l",
+   "internal_id": "za.superior_lateral_brachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_lateral_brachial_cutaneous_nerve_r",
+   "object": "Superior lateral brachial cutaneous nerve.r",
+   "internal_id": "za.superior_lateral_brachial_cutaneous_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_subscapular_nerve_l",
+   "object": "Superior subscapular nerve.l",
+   "internal_id": "za.superior_subscapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_subscapular_nerve_r",
+   "object": "Superior subscapular nerve.r",
+   "internal_id": "za.superior_subscapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_trunk_of_brachial_plexus_l",
+   "object": "Superior trunk of brachial plexus.l",
+   "internal_id": "za.superior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_superior_trunk_of_brachial_plexus_r",
+   "object": "Superior trunk of brachial plexus.r",
+   "internal_id": "za.superior_trunk_of_brachial_plexus"
+  },
+  {
+   "node": "za-nervous-peripheral:za_suprascapular_nerve_l",
+   "object": "Suprascapular nerve.l",
+   "internal_id": "za.suprascapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_suprascapular_nerve_r",
+   "object": "Suprascapular nerve.r",
+   "internal_id": "za.suprascapular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_sural_communicating_branch_of_common_fibular_nerve_l",
+   "object": "Sural communicating branch of common fibular nerve.l",
+   "internal_id": "za.sural_communicating_branch_of_common_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_sural_communicating_branch_of_common_fibular_nerve_r",
+   "object": "Sural communicating branch of common fibular nerve.r",
+   "internal_id": "za.sural_communicating_branch_of_common_fibular_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_sympathetic_nerves_l",
+   "object": "Sympathetic nerves.l",
+   "internal_id": "za.sympathetic_nerves"
+  },
+  {
+   "node": "za-nervous-peripheral:za_sympathetic_nerves_r",
+   "object": "Sympathetic nerves.r",
+   "internal_id": "za.sympathetic_nerves"
+  },
+  {
+   "node": "za-nervous-peripheral:za_thoracodorsal_nerve_l",
+   "object": "Thoracodorsal nerve.l",
+   "internal_id": "za.thoracodorsal_nerve"
+  },
+  {
+   "node": "za-nervous-peripheral:za_thoracodorsal_nerve_r",
+   "object": "Thoracodorsal nerve.r",
+   "internal_id": "za.thoracodorsal_nerve"
+  },
+  {
+   "node": "za-lymphoid:za_anterior_tibial_node_l",
+   "object": "(Anterior tibial node).l",
+   "internal_id": "za.anterior_tibial_node"
+  },
+  {
+   "node": "za-lymphoid:za_anterior_tibial_node_r",
+   "object": "(Anterior tibial node).r",
+   "internal_id": "za.anterior_tibial_node"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_lacunar_node_l",
+   "object": "(Lateral lacunar node).l",
+   "internal_id": "za.lateral_lacunar_node"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_lacunar_node_r",
+   "object": "(Lateral lacunar node).r",
+   "internal_id": "za.lateral_lacunar_node"
+  },
+  {
+   "node": "za-lymphoid:za_posterior_tibial_node_l",
+   "object": "(Posterior tibial node).l",
+   "internal_id": "za.posterior_tibial_node"
+  },
+  {
+   "node": "za-lymphoid:za_posterior_tibial_node_r",
+   "object": "(Posterior tibial node).r",
+   "internal_id": "za.posterior_tibial_node"
+  },
+  {
+   "node": "za-lymphoid:za_retropyloric_nodes",
+   "object": "(Retropyloric nodes)",
+   "internal_id": "za.retropyloric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_subpyloric_nodes",
+   "object": "(Subpyloric nodes)",
+   "internal_id": "za.subpyloric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_anterior_axillary_nodes_l",
+   "object": "Anterior axillary nodes.l",
+   "internal_id": "za.anterior_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_anterior_axillary_nodes_r",
+   "object": "Anterior axillary nodes.r",
+   "internal_id": "za.anterior_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_anterior_inferior_jugular_nodes_l",
+   "object": "Anterior inferior jugular nodes.l",
+   "internal_id": "za.anterior_inferior_jugular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_anterior_inferior_jugular_nodes_r",
+   "object": "Anterior inferior jugular nodes.r",
+   "internal_id": "za.anterior_inferior_jugular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_apical_axillary_nodes_l",
+   "object": "Apical axillary nodes.l",
+   "internal_id": "za.apical_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_apical_axillary_nodes_r",
+   "object": "Apical axillary nodes.r",
+   "internal_id": "za.apical_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_appendicular_nodes",
+   "object": "Appendicular nodes",
+   "internal_id": "za.appendicular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_brachial_nodes_l",
+   "object": "Brachial nodes.l",
+   "internal_id": "za.brachial_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_brachial_nodes_r",
+   "object": "Brachial nodes.r",
+   "internal_id": "za.brachial_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_brachiocephalic_nodes",
+   "object": "Brachiocephalic nodes",
+   "internal_id": "za.brachiocephalic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_bucinator_node_l",
+   "object": "Bucinator node.l",
+   "internal_id": "za.bucinator_node"
+  },
+  {
+   "node": "za-lymphoid:za_bucinator_node_r",
+   "object": "Bucinator node.r",
+   "internal_id": "za.bucinator_node"
+  },
+  {
+   "node": "za-lymphoid:za_central_axillary_nodes_l",
+   "object": "Central axillary nodes.l",
+   "internal_id": "za.central_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_central_axillary_nodes_r",
+   "object": "Central axillary nodes.r",
+   "internal_id": "za.central_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_central_superior_mesenteric_nodes",
+   "object": "Central superior mesenteric nodes",
+   "internal_id": "za.central_superior_mesenteric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_coeliac_nodes",
+   "object": "Coeliac nodes",
+   "internal_id": "za.coeliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_cubital_nodes_l",
+   "object": "Cubital nodes.l",
+   "internal_id": "za.cubital_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_cubital_nodes_r",
+   "object": "Cubital nodes.r",
+   "internal_id": "za.cubital_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_deep_popliteal_nodes_l",
+   "object": "Deep popliteal nodes.l",
+   "internal_id": "za.deep_popliteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_deep_popliteal_nodes_r",
+   "object": "Deep popliteal nodes.r",
+   "internal_id": "za.deep_popliteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_ileocolic_nodes",
+   "object": "Ileocolic nodes",
+   "internal_id": "za.ileocolic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_deep_lateral_cervical_nodes_l",
+   "object": "Inferior deep lateral cervical nodes.l",
+   "internal_id": "za.inferior_deep_lateral_cervical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_deep_lateral_cervical_nodes_r",
+   "object": "Inferior deep lateral cervical nodes.r",
+   "internal_id": "za.inferior_deep_lateral_cervical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_diaphragmatic_nodes",
+   "object": "Inferior diaphragmatic nodes",
+   "internal_id": "za.inferior_diaphragmatic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_epigastric_nodes_l",
+   "object": "Inferior epigastric nodes.l",
+   "internal_id": "za.inferior_epigastric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_epigastric_nodes_r",
+   "object": "Inferior epigastric nodes.r",
+   "internal_id": "za.inferior_epigastric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_gluteal_nodes_l",
+   "object": "Inferior gluteal nodes.l",
+   "internal_id": "za.inferior_gluteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_gluteal_nodes_r",
+   "object": "Inferior gluteal nodes.r",
+   "internal_id": "za.inferior_gluteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_pancreatic_nodes",
+   "object": "Inferior pancreatic nodes",
+   "internal_id": "za.inferior_pancreatic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_superficial_inguinal_nodes_l",
+   "object": "Inferior superficial inguinal nodes.l",
+   "internal_id": "za.inferior_superficial_inguinal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_superficial_inguinal_nodes_r",
+   "object": "Inferior superficial inguinal nodes.r",
+   "internal_id": "za.inferior_superficial_inguinal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_inferior_tracheobronchial_nodes",
+   "object": "Inferior tracheobronchial nodes",
+   "internal_id": "za.inferior_tracheobronchial_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_infra_auricular_nodes_l",
+   "object": "Infra-auricular nodes.l",
+   "internal_id": "za.infra_auricular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_infra_auricular_nodes_r",
+   "object": "Infra-auricular nodes.r",
+   "internal_id": "za.infra_auricular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_infraclavicular_nodes_l",
+   "object": "Infraclavicular nodes.l",
+   "internal_id": "za.infraclavicular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_infraclavicular_nodes_r",
+   "object": "Infraclavicular nodes.r",
+   "internal_id": "za.infraclavicular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intercostal_nodes_l",
+   "object": "Intercostal nodes.l",
+   "internal_id": "za.intercostal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intercostal_nodes_r",
+   "object": "Intercostal nodes.r",
+   "internal_id": "za.intercostal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intermediate_common_iliac_nodes",
+   "object": "Intermediate common iliac nodes",
+   "internal_id": "za.intermediate_common_iliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intermediate_external_iliac_nodes_l",
+   "object": "Intermediate external iliac nodes.l",
+   "internal_id": "za.intermediate_external_iliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intermediate_external_iliac_nodes_r",
+   "object": "Intermediate external iliac nodes.r",
+   "internal_id": "za.intermediate_external_iliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intermediate_lumbar_nodes",
+   "object": "Intermediate lumbar nodes",
+   "internal_id": "za.intermediate_lumbar_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_interpectoral_nodes_l",
+   "object": "Interpectoral nodes.l",
+   "internal_id": "za.interpectoral_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_interpectoral_nodes_r",
+   "object": "Interpectoral nodes.r",
+   "internal_id": "za.interpectoral_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intraglandular_parotid_nodes_l",
+   "object": "Intraglandular parotid nodes.l",
+   "internal_id": "za.intraglandular_parotid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intraglandular_parotid_nodes_r",
+   "object": "Intraglandular parotid nodes.r",
+   "internal_id": "za.intraglandular_parotid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_intrapulmonary_nodes",
+   "object": "Intrapulmonary nodes",
+   "internal_id": "za.intrapulmonary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_juxta_intestinal_mesenteric_nodes",
+   "object": "Juxta-intestinal mesenteric nodes",
+   "internal_id": "za.juxta_intestinal_mesenteric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_juxta_oesophageal_nodes",
+   "object": "Juxta-oesophageal nodes",
+   "internal_id": "za.juxta_oesophageal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_aortic_nodes",
+   "object": "Lateral aortic nodes",
+   "internal_id": "za.lateral_aortic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_axillary_nodes_l",
+   "object": "Lateral axillary nodes.l",
+   "internal_id": "za.lateral_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_axillary_nodes_r",
+   "object": "Lateral axillary nodes.r",
+   "internal_id": "za.lateral_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_caval_nodes",
+   "object": "Lateral caval nodes",
+   "internal_id": "za.lateral_caval_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_common_iliac_nodes",
+   "object": "Lateral common iliac nodes",
+   "internal_id": "za.lateral_common_iliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_pericardial_nodes",
+   "object": "Lateral pericardial nodes",
+   "internal_id": "za.lateral_pericardial_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_sacral_nodes_l",
+   "object": "Lateral sacral nodes.l",
+   "internal_id": "za.lateral_sacral_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_sacral_nodes_r",
+   "object": "Lateral sacral nodes.r",
+   "internal_id": "za.lateral_sacral_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_superior_jugular_node_l",
+   "object": "Lateral superior jugular node.l",
+   "internal_id": "za.lateral_superior_jugular_node"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_superior_jugular_node_r",
+   "object": "Lateral superior jugular node.r",
+   "internal_id": "za.lateral_superior_jugular_node"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_vesical_nodes_l",
+   "object": "Lateral vesical nodes.l",
+   "internal_id": "za.lateral_vesical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_lateral_vesical_nodes_r",
+   "object": "Lateral vesical nodes.r",
+   "internal_id": "za.lateral_vesical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_left_colic_nodes",
+   "object": "Left colic nodes",
+   "internal_id": "za.left_colic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_mastoid_nodes_l",
+   "object": "Mastoid nodes.l",
+   "internal_id": "za.mastoid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_mastoid_nodes_r",
+   "object": "Mastoid nodes.r",
+   "internal_id": "za.mastoid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_medial_common_iliac_nodes",
+   "object": "Medial common iliac nodes",
+   "internal_id": "za.medial_common_iliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_medial_external_iliac_nodes_l",
+   "object": "Medial external iliac nodes.l",
+   "internal_id": "za.medial_external_iliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_medial_external_iliac_nodes_r",
+   "object": "Medial external iliac nodes.r",
+   "internal_id": "za.medial_external_iliac_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_middle_colic_nodes",
+   "object": "Middle colic nodes",
+   "internal_id": "za.middle_colic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_node_of_arch_of_azygos_vein",
+   "object": "Node of arch of azygos vein",
+   "internal_id": "za.node_of_arch_of_azygos_vein"
+  },
+  {
+   "node": "za-lymphoid:za_obturator_nodes_l",
+   "object": "Obturator nodes.l",
+   "internal_id": "za.obturator_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_obturator_nodes_r",
+   "object": "Obturator nodes.r",
+   "internal_id": "za.obturator_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_occipital_nodes_l",
+   "object": "Occipital nodes.l",
+   "internal_id": "za.occipital_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_occipital_nodes_r",
+   "object": "Occipital nodes.r",
+   "internal_id": "za.occipital_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_paracolic_superior_mesenteric_nodes",
+   "object": "Paracolic superior mesenteric nodes",
+   "internal_id": "za.paracolic_superior_mesenteric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_pararectal_nodes",
+   "object": "Pararectal nodes",
+   "internal_id": "za.pararectal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_parasternal_nodes_l",
+   "object": "Parasternal nodes.l",
+   "internal_id": "za.parasternal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_parasternal_nodes_r",
+   "object": "Parasternal nodes.r",
+   "internal_id": "za.parasternal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_paratracheal_cervical_nodes",
+   "object": "Paratracheal cervical nodes",
+   "internal_id": "za.paratracheal_cervical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_paratracheal_thoracic_nodes",
+   "object": "Paratracheal thoracic nodes",
+   "internal_id": "za.paratracheal_thoracic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_posterior_axillary_nodes_l",
+   "object": "Posterior axillary nodes.l",
+   "internal_id": "za.posterior_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_posterior_axillary_nodes_r",
+   "object": "Posterior axillary nodes.r",
+   "internal_id": "za.posterior_axillary_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_postvesical_nodes",
+   "object": "Postvesical nodes",
+   "internal_id": "za.postvesical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_pre_aortic_nodes",
+   "object": "Pre-aortic nodes",
+   "internal_id": "za.pre_aortic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_pre_auricular_nodes_l",
+   "object": "Pre-auricular nodes.l",
+   "internal_id": "za.pre_auricular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_pre_auricular_nodes_r",
+   "object": "Pre-auricular nodes.r",
+   "internal_id": "za.pre_auricular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_precaecal_nodes",
+   "object": "Precaecal nodes",
+   "internal_id": "za.precaecal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_precaval_nodes",
+   "object": "Precaval nodes",
+   "internal_id": "za.precaval_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_prepericardial_nodes",
+   "object": "Prepericardial nodes",
+   "internal_id": "za.prepericardial_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_pretracheal_nodes_l",
+   "object": "Pretracheal nodes.l",
+   "internal_id": "za.pretracheal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_pretracheal_nodes_r",
+   "object": "Pretracheal nodes.r",
+   "internal_id": "za.pretracheal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_prevertebral_nodes",
+   "object": "Prevertebral nodes",
+   "internal_id": "za.prevertebral_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_prevesical_nodes",
+   "object": "Prevesical nodes",
+   "internal_id": "za.prevesical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_retro_aortic_nodes",
+   "object": "Retro-aortic nodes",
+   "internal_id": "za.retro_aortic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_retrocaecal_nodes",
+   "object": "Retrocaecal nodes",
+   "internal_id": "za.retrocaecal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_retrocaval_nodes",
+   "object": "Retrocaval nodes",
+   "internal_id": "za.retrocaval_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_retropharyngeal_nodes_l",
+   "object": "Retropharyngeal nodes.l",
+   "internal_id": "za.retropharyngeal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_retropharyngeal_nodes_r",
+   "object": "Retropharyngeal nodes.r",
+   "internal_id": "za.retropharyngeal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_right_colic_nodes",
+   "object": "Right colic nodes",
+   "internal_id": "za.right_colic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_right_gastric_nodes",
+   "object": "Right gastric nodes",
+   "internal_id": "za.right_gastric_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_right_gastro_omental_nodes",
+   "object": "Right gastro-omental nodes",
+   "internal_id": "za.right_gastro_omental_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_sigmoid_nodes",
+   "object": "Sigmoid nodes",
+   "internal_id": "za.sigmoid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_splenic_nodes",
+   "object": "Splenic nodes",
+   "internal_id": "za.splenic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_subaortic_nodes",
+   "object": "Subaortic nodes",
+   "internal_id": "za.subaortic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_submandibular_nodes_l",
+   "object": "Submandibular nodes.l",
+   "internal_id": "za.submandibular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_submandibular_nodes_r",
+   "object": "Submandibular nodes.r",
+   "internal_id": "za.submandibular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_submental_nodes_l",
+   "object": "Submental nodes.l",
+   "internal_id": "za.submental_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_submental_nodes_r",
+   "object": "Submental nodes.r",
+   "internal_id": "za.submental_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superficial_anterior_cervical_nodes",
+   "object": "Superficial anterior cervical nodes",
+   "internal_id": "za.superficial_anterior_cervical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superficial_lateral_cervical_nodes_l",
+   "object": "Superficial lateral cervical nodes.l",
+   "internal_id": "za.superficial_lateral_cervical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superficial_lateral_cervical_nodes_r",
+   "object": "Superficial lateral cervical nodes.r",
+   "internal_id": "za.superficial_lateral_cervical_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superficial_parotid_nodes_l",
+   "object": "Superficial parotid nodes.l",
+   "internal_id": "za.superficial_parotid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superficial_parotid_nodes_r",
+   "object": "Superficial parotid nodes.r",
+   "internal_id": "za.superficial_parotid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superficial_popliteal_nodes_l",
+   "object": "Superficial popliteal nodes.l",
+   "internal_id": "za.superficial_popliteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superficial_popliteal_nodes_r",
+   "object": "Superficial popliteal nodes.r",
+   "internal_id": "za.superficial_popliteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superior_diaphragmatic_nodes",
+   "object": "Superior diaphragmatic nodes",
+   "internal_id": "za.superior_diaphragmatic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superior_gluteal_nodes_l",
+   "object": "Superior gluteal nodes.l",
+   "internal_id": "za.superior_gluteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superior_gluteal_nodes_r",
+   "object": "Superior gluteal nodes.r",
+   "internal_id": "za.superior_gluteal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superior_pancreatic_nodes",
+   "object": "Superior pancreatic nodes",
+   "internal_id": "za.superior_pancreatic_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superior_pancreaticoduodenal_nodes",
+   "object": "Superior pancreaticoduodenal nodes",
+   "internal_id": "za.superior_pancreaticoduodenal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superior_tracheobronchial_nodes",
+   "object": "Superior tracheobronchial nodes",
+   "internal_id": "za.superior_tracheobronchial_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superolateral_superficial_inguinal_nodes_l",
+   "object": "Superolateral superficial inguinal nodes.l",
+   "internal_id": "za.superolateral_superficial_inguinal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superolateral_superficial_inguinal_nodes_r",
+   "object": "Superolateral superficial inguinal nodes.r",
+   "internal_id": "za.superolateral_superficial_inguinal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superomedial_superficial_inguinal_nodes_l",
+   "object": "Superomedial superficial inguinal nodes.l",
+   "internal_id": "za.superomedial_superficial_inguinal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_superomedial_superficial_inguinal_nodes_r",
+   "object": "Superomedial superficial inguinal nodes.r",
+   "internal_id": "za.superomedial_superficial_inguinal_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_supraclavicular_nodes_l",
+   "object": "Supraclavicular nodes.l",
+   "internal_id": "za.supraclavicular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_supraclavicular_nodes_r",
+   "object": "Supraclavicular nodes.r",
+   "internal_id": "za.supraclavicular_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_supratrochlear_nodes_l",
+   "object": "Supratrochlear nodes.l",
+   "internal_id": "za.supratrochlear_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_supratrochlear_nodes_r",
+   "object": "Supratrochlear nodes.r",
+   "internal_id": "za.supratrochlear_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_thyroid_nodes_l",
+   "object": "Thyroid nodes.l",
+   "internal_id": "za.thyroid_nodes"
+  },
+  {
+   "node": "za-lymphoid:za_thyroid_nodes_r",
+   "object": "Thyroid nodes.r",
+   "internal_id": "za.thyroid_nodes"
+  },
+  {
+   "node": "za-sense-organs:za_ampulla_of_lacrimal_canaliculus_l",
+   "object": "Ampulla of lacrimal canaliculus.l",
+   "internal_id": "za.ampulla_of_lacrimal_canaliculus"
+  },
+  {
+   "node": "za-sense-organs:za_ampulla_of_lacrimal_canaliculus_r",
+   "object": "Ampulla of lacrimal canaliculus.r",
+   "internal_id": "za.ampulla_of_lacrimal_canaliculus"
+  },
+  {
+   "node": "za-sense-organs:za_suspensory_ligament_of_eyeball_l",
+   "object": "Suspensory ligament of eyeball.l",
+   "internal_id": "za.suspensory_ligament_of_eyeball"
+  },
+  {
+   "node": "za-sense-organs:za_suspensory_ligament_of_eyeball_r",
+   "object": "Suspensory ligament of eyeball.r",
+   "internal_id": "za.suspensory_ligament_of_eyeball"
+  },
+  {
+   "node": "za-viscera-extra:za_mucosa_of_nasal_cavity",
+   "object": "Mucosa of nasal cavity",
+   "internal_id": "za.mucosa_of_nasal_cavity"
+  },
+  {
+   "node": "za-meninges:za_spinal_dura",
+   "object": "Spinal dura",
+   "internal_id": "za.spinal_dura"
+  },
+  {
+   "node": "za-muscular-extra:za_iliopectineal_bursa_l",
+   "object": "(Iliopectineal bursa).l",
+   "internal_id": "za.iliopectineal_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_iliopectineal_bursa_r",
+   "object": "(Iliopectineal bursa).r",
+   "internal_id": "za.iliopectineal_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_antebrachial_fascia_l",
+   "object": "Antebrachial fascia.l",
+   "internal_id": "za.antebrachial_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_antebrachial_fascia_r",
+   "object": "Antebrachial fascia.r",
+   "internal_id": "za.antebrachial_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_anterior_layer_of_thoracolumbar_fascia_l",
+   "object": "Anterior layer of thoracolumbar fascia.l",
+   "internal_id": "za.anterior_layer_of_thoracolumbar_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_anterior_layer_of_thoracolumbar_fascia_r",
+   "object": "Anterior layer of thoracolumbar fascia.r",
+   "internal_id": "za.anterior_layer_of_thoracolumbar_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_brachial_fascia_l",
+   "object": "Brachial fascia.l",
+   "internal_id": "za.brachial_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_brachial_fascia_r",
+   "object": "Brachial fascia.r",
+   "internal_id": "za.brachial_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_bucinator_l",
+   "object": "Bucinator.l",
+   "internal_id": "za.bucinator"
+  },
+  {
+   "node": "za-muscular-extra:za_bucinator_r",
+   "object": "Bucinator.r",
+   "internal_id": "za.bucinator"
+  },
+  {
+   "node": "za-muscular-extra:za_bursa_of_piriformis_muscle_l",
+   "object": "Bursa of piriformis muscle.l",
+   "internal_id": "za.bursa_of_piriformis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_bursa_of_piriformis_muscle_r",
+   "object": "Bursa of piriformis muscle.r",
+   "internal_id": "za.bursa_of_piriformis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_clavicular_head_of_pectoralis_major_muscle_r",
+   "object": "Clavicular head of pectoralis major muscle.r",
+   "internal_id": "za.clavicular_head_of_pectoralis_major_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_common_tendon_sheath_of_fibularis_muscles_l",
+   "object": "Common tendon sheath of fibularis muscles.l",
+   "internal_id": "za.common_tendon_sheath_of_fibularis_muscles"
+  },
+  {
+   "node": "za-muscular-extra:za_common_tendon_sheath_of_fibularis_muscles_r",
+   "object": "Common tendon sheath of fibularis muscles.r",
+   "internal_id": "za.common_tendon_sheath_of_fibularis_muscles"
+  },
+  {
+   "node": "za-muscular-extra:za_corrugator_supercilii_l",
+   "object": "Corrugator supercilii.l",
+   "internal_id": "za.corrugator_supercilii"
+  },
+  {
+   "node": "za-muscular-extra:za_corrugator_supercilii_r",
+   "object": "Corrugator supercilii.r",
+   "internal_id": "za.corrugator_supercilii"
+  },
+  {
+   "node": "za-muscular-extra:za_cruciform_part_of_fibrous_sheath_of_digit_of_hand_l",
+   "object": "Cruciform part of fibrous sheath of digit of hand.l",
+   "internal_id": "za.cruciform_part_of_fibrous_sheath_of_digit_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_cruciform_part_of_fibrous_sheath_of_digit_of_hand_r",
+   "object": "Cruciform part of fibrous sheath of digit of hand.r",
+   "internal_id": "za.cruciform_part_of_fibrous_sheath_of_digit_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_crural_fascia_l",
+   "object": "Crural fascia.l",
+   "internal_id": "za.crural_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_crural_fascia_r",
+   "object": "Crural fascia.r",
+   "internal_id": "za.crural_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_deep_infrapatellar_bursa_l",
+   "object": "Deep infrapatellar bursa.l",
+   "internal_id": "za.deep_infrapatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_deep_infrapatellar_bursa_r",
+   "object": "Deep infrapatellar bursa.r",
+   "internal_id": "za.deep_infrapatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_deltoid_fascia_l",
+   "object": "Deltoid fascia.l",
+   "internal_id": "za.deltoid_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_deltoid_fascia_r",
+   "object": "Deltoid fascia.r",
+   "internal_id": "za.deltoid_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_depressor_anguli_oris_l",
+   "object": "Depressor anguli oris.l",
+   "internal_id": "za.depressor_anguli_oris"
+  },
+  {
+   "node": "za-muscular-extra:za_depressor_anguli_oris_r",
+   "object": "Depressor anguli oris.r",
+   "internal_id": "za.depressor_anguli_oris"
+  },
+  {
+   "node": "za-muscular-extra:za_dorsal_fascia_of_hand_l",
+   "object": "Dorsal fascia of hand.l",
+   "internal_id": "za.dorsal_fascia_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_dorsal_fascia_of_hand_r",
+   "object": "Dorsal fascia of hand.r",
+   "internal_id": "za.dorsal_fascia_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_dorsal_interossei_muscles_of_foot_l",
+   "object": "Dorsal interossei muscles of foot.l",
+   "internal_id": "za.dorsal_interossei_muscles_of_foot"
+  },
+  {
+   "node": "za-muscular-extra:za_dorsal_interossei_muscles_of_foot_r",
+   "object": "Dorsal interossei muscles of foot.r",
+   "internal_id": "za.dorsal_interossei_muscles_of_foot"
+  },
+  {
+   "node": "za-muscular-extra:za_dorsal_interossei_muscles_of_hand_l",
+   "object": "Dorsal interossei muscles of hand.l",
+   "internal_id": "za.dorsal_interossei_muscles_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_dorsal_interossei_muscles_of_hand_r",
+   "object": "Dorsal interossei muscles of hand.r",
+   "internal_id": "za.dorsal_interossei_muscles_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_extensor_retinaculum_of_wrist_l",
+   "object": "Extensor retinaculum of wrist.l",
+   "internal_id": "za.extensor_retinaculum_of_wrist"
+  },
+  {
+   "node": "za-muscular-extra:za_extensor_retinaculum_of_wrist_r",
+   "object": "Extensor retinaculum of wrist.r",
+   "internal_id": "za.extensor_retinaculum_of_wrist"
+  },
+  {
+   "node": "za-muscular-extra:za_flexor_digiti_minimi_of_foot_l",
+   "object": "Flexor digiti minimi of foot.l",
+   "internal_id": "za.flexor_digiti_minimi_of_foot"
+  },
+  {
+   "node": "za-muscular-extra:za_flexor_digiti_minimi_of_foot_r",
+   "object": "Flexor digiti minimi of foot.r",
+   "internal_id": "za.flexor_digiti_minimi_of_foot"
+  },
+  {
+   "node": "za-muscular-extra:za_flexor_retinaculum_of_ankle_l",
+   "object": "Flexor retinaculum of ankle.l",
+   "internal_id": "za.flexor_retinaculum_of_ankle"
+  },
+  {
+   "node": "za-muscular-extra:za_flexor_retinaculum_of_ankle_r",
+   "object": "Flexor retinaculum of ankle.r",
+   "internal_id": "za.flexor_retinaculum_of_ankle"
+  },
+  {
+   "node": "za-muscular-extra:za_frontalis_muscle_l",
+   "object": "Frontalis muscle.l",
+   "internal_id": "za.frontalis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_frontalis_muscle_r",
+   "object": "Frontalis muscle.r",
+   "internal_id": "za.frontalis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_humeral_head_of_extensor_carpi_ulnaris_l",
+   "object": "Humeral head of extensor carpi ulnaris.l",
+   "internal_id": "za.humeral_head_of_extensor_carpi_ulnaris"
+  },
+  {
+   "node": "za-muscular-extra:za_humeral_head_of_extensor_carpi_ulnaris_r",
+   "object": "Humeral head of extensor carpi ulnaris.r",
+   "internal_id": "za.humeral_head_of_extensor_carpi_ulnaris"
+  },
+  {
+   "node": "za-muscular-extra:za_iliopsoas_fascia_l",
+   "object": "Iliopsoas fascia.l",
+   "internal_id": "za.iliopsoas_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_iliopsoas_fascia_r",
+   "object": "Iliopsoas fascia.r",
+   "internal_id": "za.iliopsoas_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_extensor_retinaculum_of_ankle_l",
+   "object": "Inferior extensor retinaculum of ankle.l",
+   "internal_id": "za.inferior_extensor_retinaculum_of_ankle"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_extensor_retinaculum_of_ankle_r",
+   "object": "Inferior extensor retinaculum of ankle.r",
+   "internal_id": "za.inferior_extensor_retinaculum_of_ankle"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_fibular_retinaculum_l",
+   "object": "Inferior fibular retinaculum.l",
+   "internal_id": "za.inferior_fibular_retinaculum"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_fibular_retinaculum_r",
+   "object": "Inferior fibular retinaculum.r",
+   "internal_id": "za.inferior_fibular_retinaculum"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_head_of_lateral_pterygoid_muscle_l",
+   "object": "Inferior head of lateral pterygoid muscle.l",
+   "internal_id": "za.inferior_head_of_lateral_pterygoid_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_head_of_lateral_pterygoid_muscle_r",
+   "object": "Inferior head of lateral pterygoid muscle.r",
+   "internal_id": "za.inferior_head_of_lateral_pterygoid_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_subtendinous_bursa_of_biceps_femoris_muscle_l",
+   "object": "Inferior subtendinous bursa of biceps femoris muscle.l",
+   "internal_id": "za.inferior_subtendinous_bursa_of_biceps_femoris_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_inferior_subtendinous_bursa_of_biceps_femoris_muscle_r",
+   "object": "Inferior subtendinous bursa of biceps femoris muscle.r",
+   "internal_id": "za.inferior_subtendinous_bursa_of_biceps_femoris_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_intermuscular_gluteal_bursae_l",
+   "object": "Intermuscular gluteal bursae.l",
+   "internal_id": "za.intermuscular_gluteal_bursae"
+  },
+  {
+   "node": "za-muscular-extra:za_intermuscular_gluteal_bursae_r",
+   "object": "Intermuscular gluteal bursae.r",
+   "internal_id": "za.intermuscular_gluteal_bursae"
+  },
+  {
+   "node": "za-muscular-extra:za_internal_abdominal_oblique_muscle_l",
+   "object": "Internal abdominal oblique muscle.l",
+   "internal_id": "za.internal_abdominal_oblique_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_internal_abdominal_oblique_muscle_r",
+   "object": "Internal abdominal oblique muscle.r",
+   "internal_id": "za.internal_abdominal_oblique_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_investing_abdominal_fascia_l",
+   "object": "Investing abdominal fascia.l",
+   "internal_id": "za.investing_abdominal_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_investing_abdominal_fascia_r",
+   "object": "Investing abdominal fascia.r",
+   "internal_id": "za.investing_abdominal_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_lateral_intermuscular_septum_of_arm_l",
+   "object": "Lateral intermuscular septum of arm.l",
+   "internal_id": "za.lateral_intermuscular_septum_of_arm"
+  },
+  {
+   "node": "za-muscular-extra:za_lateral_intermuscular_septum_of_arm_r",
+   "object": "Lateral intermuscular septum of arm.r",
+   "internal_id": "za.lateral_intermuscular_septum_of_arm"
+  },
+  {
+   "node": "za-muscular-extra:za_masseteric_fascia_l",
+   "object": "Masseteric fascia.l",
+   "internal_id": "za.masseteric_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_masseteric_fascia_r",
+   "object": "Masseteric fascia.r",
+   "internal_id": "za.masseteric_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_medial_femoral_intermuscular_septum_l",
+   "object": "Medial femoral intermuscular septum.l",
+   "internal_id": "za.medial_femoral_intermuscular_septum"
+  },
+  {
+   "node": "za-muscular-extra:za_medial_femoral_intermuscular_septum_r",
+   "object": "Medial femoral intermuscular septum.r",
+   "internal_id": "za.medial_femoral_intermuscular_septum"
+  },
+  {
+   "node": "za-muscular-extra:za_medial_intermuscular_septum_of_arm_l",
+   "object": "Medial intermuscular septum of arm.l",
+   "internal_id": "za.medial_intermuscular_septum_of_arm"
+  },
+  {
+   "node": "za-muscular-extra:za_medial_intermuscular_septum_of_arm_r",
+   "object": "Medial intermuscular septum of arm.r",
+   "internal_id": "za.medial_intermuscular_septum_of_arm"
+  },
+  {
+   "node": "za-muscular-extra:za_medial_subtendinous_bursa_of_gastrocnemius_muscle_r",
+   "object": "Medial subtendinous bursa of gastrocnemius muscle.r",
+   "internal_id": "za.medial_subtendinous_bursa_of_gastrocnemius_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_middle_layer_of_thoracolumbar_fascia_l",
+   "object": "Middle layer of thoracolumbar fascia.l",
+   "internal_id": "za.middle_layer_of_thoracolumbar_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_middle_layer_of_thoracolumbar_fascia_r",
+   "object": "Middle layer of thoracolumbar fascia.r",
+   "internal_id": "za.middle_layer_of_thoracolumbar_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_obliquus_inferior_capitis_muscle_l",
+   "object": "Obliquus inferior capitis muscle.l",
+   "internal_id": "za.obliquus_inferior_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_obliquus_superior_capitis_muscle_l",
+   "object": "Obliquus superior capitis muscle.l",
+   "internal_id": "za.obliquus_superior_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_obliquus_superior_capitis_muscle_r",
+   "object": "Obliquus superior capitis muscle.r",
+   "internal_id": "za.obliquus_superior_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_occipitalis_muscle_l",
+   "object": "Occipitalis muscle.l",
+   "internal_id": "za.occipitalis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_occipitalis_muscle_r",
+   "object": "Occipitalis muscle.r",
+   "internal_id": "za.occipitalis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_orbital_part_of_orbicularis_oculi_l",
+   "object": "Orbital part of orbicularis oculi.l",
+   "internal_id": "za.orbital_part_of_orbicularis_oculi"
+  },
+  {
+   "node": "za-muscular-extra:za_orbital_part_of_orbicularis_oculi_r",
+   "object": "Orbital part of orbicularis oculi.r",
+   "internal_id": "za.orbital_part_of_orbicularis_oculi"
+  },
+  {
+   "node": "za-muscular-extra:za_palmar_aponeurosis_l",
+   "object": "Palmar aponeurosis.l",
+   "internal_id": "za.palmar_aponeurosis"
+  },
+  {
+   "node": "za-muscular-extra:za_palmar_aponeurosis_r",
+   "object": "Palmar aponeurosis.r",
+   "internal_id": "za.palmar_aponeurosis"
+  },
+  {
+   "node": "za-muscular-extra:za_palpebral_part_of_orbicularis_oculi_l",
+   "object": "Palpebral part of orbicularis oculi.l",
+   "internal_id": "za.palpebral_part_of_orbicularis_oculi"
+  },
+  {
+   "node": "za-muscular-extra:za_palpebral_part_of_orbicularis_oculi_r",
+   "object": "Palpebral part of orbicularis oculi.r",
+   "internal_id": "za.palpebral_part_of_orbicularis_oculi"
+  },
+  {
+   "node": "za-muscular-extra:za_pectoral_fascia_l",
+   "object": "Pectoral fascia.l",
+   "internal_id": "za.pectoral_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_pectoral_fascia_r",
+   "object": "Pectoral fascia.r",
+   "internal_id": "za.pectoral_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_piriformis_fascia_l",
+   "object": "Piriformis fascia.l",
+   "internal_id": "za.piriformis_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_piriformis_fascia_r",
+   "object": "Piriformis fascia.r",
+   "internal_id": "za.piriformis_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_plantar_interossei_muscles_l",
+   "object": "Plantar interossei muscles.l",
+   "internal_id": "za.plantar_interossei_muscles"
+  },
+  {
+   "node": "za-muscular-extra:za_plantar_interossei_muscles_r",
+   "object": "Plantar interossei muscles.r",
+   "internal_id": "za.plantar_interossei_muscles"
+  },
+  {
+   "node": "za-muscular-extra:za_plantar_tendon_sheath_of_fibularis_longus_muscle_l",
+   "object": "Plantar tendon sheath of fibularis longus muscle.l",
+   "internal_id": "za.plantar_tendon_sheath_of_fibularis_longus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_plantar_tendon_sheath_of_fibularis_longus_muscle_r",
+   "object": "Plantar tendon sheath of fibularis longus muscle.r",
+   "internal_id": "za.plantar_tendon_sheath_of_fibularis_longus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_popliteal_fascia_l",
+   "object": "Popliteal fascia.l",
+   "internal_id": "za.popliteal_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_popliteal_fascia_r",
+   "object": "Popliteal fascia.r",
+   "internal_id": "za.popliteal_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_posterior_intermuscular_septum_of_leg_l",
+   "object": "Posterior intermuscular septum of leg.l",
+   "internal_id": "za.posterior_intermuscular_septum_of_leg"
+  },
+  {
+   "node": "za-muscular-extra:za_posterior_intermuscular_septum_of_leg_r",
+   "object": "Posterior intermuscular septum of leg.r",
+   "internal_id": "za.posterior_intermuscular_septum_of_leg"
+  },
+  {
+   "node": "za-muscular-extra:za_procerus_muscle_l",
+   "object": "Procerus muscle.l",
+   "internal_id": "za.procerus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_procerus_muscle_r",
+   "object": "Procerus muscle.r",
+   "internal_id": "za.procerus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_pubo_analis_muscle_r",
+   "object": "Pubo-analis muscle.r",
+   "internal_id": "za.pubo_analis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_quadratus_lumborum_muscle_l",
+   "object": "Quadratus lumborum muscle.l",
+   "internal_id": "za.quadratus_lumborum_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_quadratus_lumborum_muscle_r",
+   "object": "Quadratus lumborum muscle.r",
+   "internal_id": "za.quadratus_lumborum_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_quadratus_plantae_muscle_l",
+   "object": "Quadratus plantae muscle.l",
+   "internal_id": "za.quadratus_plantae_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_quadratus_plantae_muscle_r",
+   "object": "Quadratus plantae muscle.r",
+   "internal_id": "za.quadratus_plantae_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_rectus_lateralis_capitis_muscle_l",
+   "object": "Rectus lateralis capitis muscle.l",
+   "internal_id": "za.rectus_lateralis_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_rectus_posterior_major_capitis_muscle_l",
+   "object": "Rectus posterior major capitis muscle.l",
+   "internal_id": "za.rectus_posterior_major_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_rectus_posterior_major_capitis_muscle_r",
+   "object": "Rectus posterior major capitis muscle.r",
+   "internal_id": "za.rectus_posterior_major_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_rectus_posterior_minor_capitis_muscle_l",
+   "object": "Rectus posterior minor capitis muscle.l",
+   "internal_id": "za.rectus_posterior_minor_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_rectus_posterior_minor_capitis_muscle_r",
+   "object": "Rectus posterior minor capitis muscle.r",
+   "internal_id": "za.rectus_posterior_minor_capitis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_scapular_spinal_part_of_deltoid_muscle_l",
+   "object": "Scapular spinal part of deltoid muscle.l",
+   "internal_id": "za.scapular_spinal_part_of_deltoid_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_scapular_spinal_part_of_deltoid_muscle_r",
+   "object": "Scapular spinal part of deltoid muscle.r",
+   "internal_id": "za.scapular_spinal_part_of_deltoid_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_sciatic_bursa_of_obturator_internus_l",
+   "object": "Sciatic bursa of obturator internus.l",
+   "internal_id": "za.sciatic_bursa_of_obturator_internus"
+  },
+  {
+   "node": "za-muscular-extra:za_sciatic_bursa_of_obturator_internus_r",
+   "object": "Sciatic bursa of obturator internus.r",
+   "internal_id": "za.sciatic_bursa_of_obturator_internus"
+  },
+  {
+   "node": "za-muscular-extra:za_semimembranosus_bursa_r",
+   "object": "Semimembranosus bursa.r",
+   "internal_id": "za.semimembranosus_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_sternocostal_head_of_pectoralis_major_muscle_l",
+   "object": "Sternocostal head of pectoralis major muscle.l",
+   "internal_id": "za.sternocostal_head_of_pectoralis_major_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_sternocostal_head_of_pectoralis_major_muscle_r",
+   "object": "Sternocostal head of pectoralis major muscle.r",
+   "internal_id": "za.sternocostal_head_of_pectoralis_major_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_acromial_bursa_l",
+   "object": "Subcutaneous acromial bursa.l",
+   "internal_id": "za.subcutaneous_acromial_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_acromial_bursa_r",
+   "object": "Subcutaneous acromial bursa.r",
+   "internal_id": "za.subcutaneous_acromial_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_bursa_of_lateral_malleolus_l",
+   "object": "Subcutaneous bursa of lateral malleolus.l",
+   "internal_id": "za.subcutaneous_bursa_of_lateral_malleolus"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_bursa_of_lateral_malleolus_r",
+   "object": "Subcutaneous bursa of lateral malleolus.r",
+   "internal_id": "za.subcutaneous_bursa_of_lateral_malleolus"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_bursa_of_tuberosity_of_tibia_l",
+   "object": "Subcutaneous bursa of tuberosity of tibia.l",
+   "internal_id": "za.subcutaneous_bursa_of_tuberosity_of_tibia"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_bursa_of_tuberosity_of_tibia_r",
+   "object": "Subcutaneous bursa of tuberosity of tibia.r",
+   "internal_id": "za.subcutaneous_bursa_of_tuberosity_of_tibia"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_calcaneal_bursa_l",
+   "object": "Subcutaneous calcaneal bursa.l",
+   "internal_id": "za.subcutaneous_calcaneal_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_calcaneal_bursa_r",
+   "object": "Subcutaneous calcaneal bursa.r",
+   "internal_id": "za.subcutaneous_calcaneal_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_prepatellar_bursa_l",
+   "object": "Subcutaneous prepatellar bursa.l",
+   "internal_id": "za.subcutaneous_prepatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_prepatellar_bursa_r",
+   "object": "Subcutaneous prepatellar bursa.r",
+   "internal_id": "za.subcutaneous_prepatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_trochanteric_bursa_l",
+   "object": "Subcutaneous trochanteric bursa.l",
+   "internal_id": "za.subcutaneous_trochanteric_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subcutaneous_trochanteric_bursa_r",
+   "object": "Subcutaneous trochanteric bursa.r",
+   "internal_id": "za.subcutaneous_trochanteric_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subdeltoid_bursa_l",
+   "object": "Subdeltoid bursa.l",
+   "internal_id": "za.subdeltoid_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subdeltoid_bursa_r",
+   "object": "Subdeltoid bursa.r",
+   "internal_id": "za.subdeltoid_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subfacial_prepatellar_bursa_l",
+   "object": "Subfacial prepatellar bursa.l",
+   "internal_id": "za.subfacial_prepatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subfacial_prepatellar_bursa_r",
+   "object": "Subfacial prepatellar bursa.r",
+   "internal_id": "za.subfacial_prepatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_iliacus_muscle_l",
+   "object": "Subtendinous bursa of iliacus muscle.l",
+   "internal_id": "za.subtendinous_bursa_of_iliacus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_iliacus_muscle_r",
+   "object": "Subtendinous bursa of iliacus muscle.r",
+   "internal_id": "za.subtendinous_bursa_of_iliacus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_infraspinatus_muscle_l",
+   "object": "Subtendinous bursa of infraspinatus muscle.l",
+   "internal_id": "za.subtendinous_bursa_of_infraspinatus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_infraspinatus_muscle_r",
+   "object": "Subtendinous bursa of infraspinatus muscle.r",
+   "internal_id": "za.subtendinous_bursa_of_infraspinatus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_obturator_internus_l",
+   "object": "Subtendinous bursa of obturator internus.l",
+   "internal_id": "za.subtendinous_bursa_of_obturator_internus"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_obturator_internus_r",
+   "object": "Subtendinous bursa of obturator internus.r",
+   "internal_id": "za.subtendinous_bursa_of_obturator_internus"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_sartorius_muscle_l",
+   "object": "Subtendinous bursa of sartorius muscle.l",
+   "internal_id": "za.subtendinous_bursa_of_sartorius_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_sartorius_muscle_r",
+   "object": "Subtendinous bursa of sartorius muscle.r",
+   "internal_id": "za.subtendinous_bursa_of_sartorius_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_teres_major_muscle_l",
+   "object": "Subtendinous bursa of teres major muscle.l",
+   "internal_id": "za.subtendinous_bursa_of_teres_major_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_teres_major_muscle_r",
+   "object": "Subtendinous bursa of teres major muscle.r",
+   "internal_id": "za.subtendinous_bursa_of_teres_major_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_tibialis_anterior_l",
+   "object": "Subtendinous bursa of tibialis anterior.l",
+   "internal_id": "za.subtendinous_bursa_of_tibialis_anterior"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_tibialis_anterior_r",
+   "object": "Subtendinous bursa of tibialis anterior.r",
+   "internal_id": "za.subtendinous_bursa_of_tibialis_anterior"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_triceps_brachii_muscle_l",
+   "object": "Subtendinous bursa of triceps brachii muscle.l",
+   "internal_id": "za.subtendinous_bursa_of_triceps_brachii_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_bursa_of_triceps_brachii_muscle_r",
+   "object": "Subtendinous bursa of triceps brachii muscle.r",
+   "internal_id": "za.subtendinous_bursa_of_triceps_brachii_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_calcaneal_bursa_l",
+   "object": "Subtendinous calcaneal bursa.l",
+   "internal_id": "za.subtendinous_calcaneal_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_calcaneal_bursa_r",
+   "object": "Subtendinous calcaneal bursa.r",
+   "internal_id": "za.subtendinous_calcaneal_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_prepatellar_bursa_l",
+   "object": "Subtendinous prepatellar bursa.l",
+   "internal_id": "za.subtendinous_prepatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_subtendinous_prepatellar_bursa_r",
+   "object": "Subtendinous prepatellar bursa.r",
+   "internal_id": "za.subtendinous_prepatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_superficial_investing_cervical_fascia_l",
+   "object": "Superficial investing cervical fascia.l",
+   "internal_id": "za.superficial_investing_cervical_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_superficial_investing_cervical_fascia_r",
+   "object": "Superficial investing cervical fascia.r",
+   "internal_id": "za.superficial_investing_cervical_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_superficial_layer_of_temporal_fascia_l",
+   "object": "Superficial layer of temporal fascia.l",
+   "internal_id": "za.superficial_layer_of_temporal_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_superficial_layer_of_temporal_fascia_r",
+   "object": "Superficial layer of temporal fascia.r",
+   "internal_id": "za.superficial_layer_of_temporal_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_superficial_transverse_metacarpal_ligament_l",
+   "object": "Superficial transverse metacarpal ligament.l",
+   "internal_id": "za.superficial_transverse_metacarpal_ligament"
+  },
+  {
+   "node": "za-muscular-extra:za_superficial_transverse_metacarpal_ligament_r",
+   "object": "Superficial transverse metacarpal ligament.r",
+   "internal_id": "za.superficial_transverse_metacarpal_ligament"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_bursa_of_biceps_femoris_muscle_l",
+   "object": "Superior bursa of biceps femoris muscle.l",
+   "internal_id": "za.superior_bursa_of_biceps_femoris_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_bursa_of_biceps_femoris_muscle_r",
+   "object": "Superior bursa of biceps femoris muscle.r",
+   "internal_id": "za.superior_bursa_of_biceps_femoris_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_extensor_retinaculum_of_ankle_l",
+   "object": "Superior extensor retinaculum of ankle.l",
+   "internal_id": "za.superior_extensor_retinaculum_of_ankle"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_extensor_retinaculum_of_ankle_r",
+   "object": "Superior extensor retinaculum of ankle.r",
+   "internal_id": "za.superior_extensor_retinaculum_of_ankle"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_fibular_retinaculum_l",
+   "object": "Superior fibular retinaculum.l",
+   "internal_id": "za.superior_fibular_retinaculum"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_fibular_retinaculum_r",
+   "object": "Superior fibular retinaculum.r",
+   "internal_id": "za.superior_fibular_retinaculum"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_head_of_lateral_pterygoid_muscle_l",
+   "object": "Superior head of lateral pterygoid muscle.l",
+   "internal_id": "za.superior_head_of_lateral_pterygoid_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_superior_head_of_lateral_pterygoid_muscle_r",
+   "object": "Superior head of lateral pterygoid muscle.r",
+   "internal_id": "za.superior_head_of_lateral_pterygoid_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_suprapatellar_bursa_l",
+   "object": "Suprapatellar bursa.l",
+   "internal_id": "za.suprapatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_suprapatellar_bursa_r",
+   "object": "Suprapatellar bursa.r",
+   "internal_id": "za.suprapatellar_bursa"
+  },
+  {
+   "node": "za-muscular-extra:za_synovial_sheaths_of_digits_of_hand_l",
+   "object": "Synovial sheaths of digits of hand.l",
+   "internal_id": "za.synovial_sheaths_of_digits_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_synovial_sheaths_of_digits_of_hand_r",
+   "object": "Synovial sheaths of digits of hand.r",
+   "internal_id": "za.synovial_sheaths_of_digits_of_hand"
+  },
+  {
+   "node": "za-muscular-extra:za_temporoparietalis_muscle_l",
+   "object": "Temporoparietalis muscle.l",
+   "internal_id": "za.temporoparietalis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_temporoparietalis_muscle_r",
+   "object": "Temporoparietalis muscle.r",
+   "internal_id": "za.temporoparietalis_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_of_extensor_digitorum_longus_l",
+   "object": "Tendon of extensor digitorum longus.l",
+   "internal_id": "za.tendon_of_extensor_digitorum_longus"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_of_extensor_digitorum_longus_r",
+   "object": "Tendon of extensor digitorum longus.r",
+   "internal_id": "za.tendon_of_extensor_digitorum_longus"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis_l",
+   "object": "Tendon sheath - abd. pollicis longus - ext. pollicis brevis.l",
+   "internal_id": "za.tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis_r",
+   "object": "Tendon sheath - abd. pollicis longus - ext. pollicis brevis.r",
+   "internal_id": "za.tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_extensor_digitorum_and_extensor_indicis_l",
+   "object": "Tendon sheath of extensor digitorum and extensor indicis.l",
+   "internal_id": "za.tendon_sheath_of_extensor_digitorum_and_extensor_indicis"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_extensor_digitorum_and_extensor_indicis_r",
+   "object": "Tendon sheath of extensor digitorum and extensor indicis.r",
+   "internal_id": "za.tendon_sheath_of_extensor_digitorum_and_extensor_indicis"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_extensors_carpi_radialis_l",
+   "object": "Tendon sheath of extensors carpi radialis.l",
+   "internal_id": "za.tendon_sheath_of_extensors_carpi_radialis"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_extensors_carpi_radialis_r",
+   "object": "Tendon sheath of extensors carpi radialis.r",
+   "internal_id": "za.tendon_sheath_of_extensors_carpi_radialis"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_flexor_digitorum_longus_l",
+   "object": "Tendon sheath of flexor digitorum longus.l",
+   "internal_id": "za.tendon_sheath_of_flexor_digitorum_longus"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_flexor_digitorum_longus_r",
+   "object": "Tendon sheath of flexor digitorum longus.r",
+   "internal_id": "za.tendon_sheath_of_flexor_digitorum_longus"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_flexor_hallucis_longus_l",
+   "object": "Tendon sheath of flexor hallucis longus.l",
+   "internal_id": "za.tendon_sheath_of_flexor_hallucis_longus"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_flexor_hallucis_longus_r",
+   "object": "Tendon sheath of flexor hallucis longus.r",
+   "internal_id": "za.tendon_sheath_of_flexor_hallucis_longus"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_tibialis_anterior_l",
+   "object": "Tendon sheath of tibialis anterior.l",
+   "internal_id": "za.tendon_sheath_of_tibialis_anterior"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_tibialis_anterior_r",
+   "object": "Tendon sheath of tibialis anterior.r",
+   "internal_id": "za.tendon_sheath_of_tibialis_anterior"
+  },
+  {
+   "node": "za-muscular-extra:za_tendon_sheath_of_tibialis_posterior_muscle_r",
+   "object": "Tendon sheath of tibialis posterior muscle.r",
+   "internal_id": "za.tendon_sheath_of_tibialis_posterior_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_transversalis_fascia",
+   "object": "Transversalis fascia",
+   "internal_id": "za.transversalis_fascia"
+  },
+  {
+   "node": "za-muscular-extra:za_transverse_intermuscular_septum_of_leg_l",
+   "object": "Transverse intermuscular septum of leg.l",
+   "internal_id": "za.transverse_intermuscular_septum_of_leg"
+  },
+  {
+   "node": "za-muscular-extra:za_transverse_intermuscular_septum_of_leg_r",
+   "object": "Transverse intermuscular septum of leg.r",
+   "internal_id": "za.transverse_intermuscular_septum_of_leg"
+  },
+  {
+   "node": "za-muscular-extra:za_trochanteric_bursa_of_gluteus_maximus_muscle_l",
+   "object": "Trochanteric bursa of gluteus maximus muscle.l",
+   "internal_id": "za.trochanteric_bursa_of_gluteus_maximus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_trochanteric_bursa_of_gluteus_maximus_muscle_r",
+   "object": "Trochanteric bursa of gluteus maximus muscle.r",
+   "internal_id": "za.trochanteric_bursa_of_gluteus_maximus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_trochanteric_bursa_of_gluteus_medius_muscle_l",
+   "object": "Trochanteric bursa of gluteus medius muscle.l",
+   "internal_id": "za.trochanteric_bursa_of_gluteus_medius_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_trochanteric_bursa_of_gluteus_medius_muscle_r",
+   "object": "Trochanteric bursa of gluteus medius muscle.r",
+   "internal_id": "za.trochanteric_bursa_of_gluteus_medius_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_trochanteric_bursa_of_gluteus_minimus_muscle_l",
+   "object": "Trochanteric bursa of gluteus minimus muscle.l",
+   "internal_id": "za.trochanteric_bursa_of_gluteus_minimus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_trochanteric_bursa_of_gluteus_minimus_muscle_r",
+   "object": "Trochanteric bursa of gluteus minimus muscle.r",
+   "internal_id": "za.trochanteric_bursa_of_gluteus_minimus_muscle"
+  },
+  {
+   "node": "za-muscular-extra:za_ventral_parts_of_lateral_intertransversarii_lumborum_muscles_l",
+   "object": "Ventral parts of lateral intertransversarii lumborum muscles.l",
+   "internal_id": "za.ventral_parts_of_lateral_intertransversarii_lumborum_muscles"
+  },
+  {
+   "node": "za-muscular-extra:za_ventral_parts_of_lateral_intertransversarii_lumborum_muscles_r",
+   "object": "Ventral parts of lateral intertransversarii lumborum muscles.r",
+   "internal_id": "za.ventral_parts_of_lateral_intertransversarii_lumborum_muscles"
+  },
+  {
+   "node": "za-joints-extra:za_anterior_sacro_iliac_ligament_l",
+   "object": "Anterior sacro-iliac ligament.l",
+   "internal_id": "za.anterior_sacro_iliac_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_anterior_sacro_iliac_ligament_r",
+   "object": "Anterior sacro-iliac ligament.r",
+   "internal_id": "za.anterior_sacro_iliac_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_elbow_joint_l",
+   "object": "Articular capsule of elbow joint.l",
+   "internal_id": "za.articular_capsule_of_elbow_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_elbow_joint_r",
+   "object": "Articular capsule of elbow joint.r",
+   "internal_id": "za.articular_capsule_of_elbow_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_interphalangeal_joint_of_great_toe_l",
+   "object": "Articular capsule of interphalangeal joint of great toe.l",
+   "internal_id": "za.articular_capsule_of_interphalangeal_joint_of_great_toe"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_interphalangeal_joint_of_great_toe_r",
+   "object": "Articular capsule of interphalangeal joint of great toe.r",
+   "internal_id": "za.articular_capsule_of_interphalangeal_joint_of_great_toe"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_knee_joint_l",
+   "object": "Articular capsule of knee joint.l",
+   "internal_id": "za.articular_capsule_of_knee_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_knee_joint_r",
+   "object": "Articular capsule of knee joint.r",
+   "internal_id": "za.articular_capsule_of_knee_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_radiocarpal_joint_l",
+   "object": "Articular capsule of radiocarpal joint.l",
+   "internal_id": "za.articular_capsule_of_radiocarpal_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_radiocarpal_joint_r",
+   "object": "Articular capsule of radiocarpal joint.r",
+   "internal_id": "za.articular_capsule_of_radiocarpal_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_superior_tibiofibular_joint_l",
+   "object": "Articular capsule of superior tibiofibular joint.l",
+   "internal_id": "za.articular_capsule_of_superior_tibiofibular_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsule_of_superior_tibiofibular_joint_r",
+   "object": "Articular capsule of superior tibiofibular joint.r",
+   "internal_id": "za.articular_capsule_of_superior_tibiofibular_joint"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_distal_interphalangeal_joints_of_foot_l",
+   "object": "Articular capsules of distal interphalangeal joints of foot.l",
+   "internal_id": "za.articular_capsules_of_distal_interphalangeal_joints_of_foot"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_distal_interphalangeal_joints_of_foot_r",
+   "object": "Articular capsules of distal interphalangeal joints of foot.r",
+   "internal_id": "za.articular_capsules_of_distal_interphalangeal_joints_of_foot"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_distal_interphalangeal_joints_l",
+   "object": "Articular capsules of distal interphalangeal joints.l",
+   "internal_id": "za.articular_capsules_of_distal_interphalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_distal_interphalangeal_joints_r",
+   "object": "Articular capsules of distal interphalangeal joints.r",
+   "internal_id": "za.articular_capsules_of_distal_interphalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_metacarpophalangeal_joints_l",
+   "object": "Articular capsules of metacarpophalangeal joints.l",
+   "internal_id": "za.articular_capsules_of_metacarpophalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_metacarpophalangeal_joints_r",
+   "object": "Articular capsules of metacarpophalangeal joints.r",
+   "internal_id": "za.articular_capsules_of_metacarpophalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_metatarsophalangeal_joints_l",
+   "object": "Articular capsules of metatarsophalangeal joints.l",
+   "internal_id": "za.articular_capsules_of_metatarsophalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_metatarsophalangeal_joints_r",
+   "object": "Articular capsules of metatarsophalangeal joints.r",
+   "internal_id": "za.articular_capsules_of_metatarsophalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_proximal_interphalangeal_joints_of_foot_l",
+   "object": "Articular capsules of proximal interphalangeal joints of foot.l",
+   "internal_id": "za.articular_capsules_of_proximal_interphalangeal_joints_of_foot"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_proximal_interphalangeal_joints_of_foot_r",
+   "object": "Articular capsules of proximal interphalangeal joints of foot.r",
+   "internal_id": "za.articular_capsules_of_proximal_interphalangeal_joints_of_foot"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_proximal_interphalangeal_joints_l",
+   "object": "Articular capsules of proximal interphalangeal joints.l",
+   "internal_id": "za.articular_capsules_of_proximal_interphalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_articular_capsules_of_proximal_interphalangeal_joints_r",
+   "object": "Articular capsules of proximal interphalangeal joints.r",
+   "internal_id": "za.articular_capsules_of_proximal_interphalangeal_joints"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_interphalangeal_ligaments_of_foot_l",
+   "object": "Collateral interphalangeal ligaments of foot.l",
+   "internal_id": "za.collateral_interphalangeal_ligaments_of_foot"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_interphalangeal_ligaments_of_foot_r",
+   "object": "Collateral interphalangeal ligaments of foot.r",
+   "internal_id": "za.collateral_interphalangeal_ligaments_of_foot"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_interphalangeal_ligaments_of_hand_l",
+   "object": "Collateral interphalangeal ligaments of hand.l",
+   "internal_id": "za.collateral_interphalangeal_ligaments_of_hand"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_interphalangeal_ligaments_of_hand_r",
+   "object": "Collateral interphalangeal ligaments of hand.r",
+   "internal_id": "za.collateral_interphalangeal_ligaments_of_hand"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_metacarpophalangeal_ligaments_l",
+   "object": "Collateral metacarpophalangeal ligaments.l",
+   "internal_id": "za.collateral_metacarpophalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_metacarpophalangeal_ligaments_r",
+   "object": "Collateral metacarpophalangeal ligaments.r",
+   "internal_id": "za.collateral_metacarpophalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_metatarsophalangeal_ligaments_l",
+   "object": "Collateral metatarsophalangeal ligaments.l",
+   "internal_id": "za.collateral_metatarsophalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_collateral_metatarsophalangeal_ligaments_r",
+   "object": "Collateral metatarsophalangeal ligaments.r",
+   "internal_id": "za.collateral_metatarsophalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_costotransverse_ligament_l",
+   "object": "Costotransverse ligament.l",
+   "internal_id": "za.costotransverse_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_costotransverse_ligament_r",
+   "object": "Costotransverse ligament.r",
+   "internal_id": "za.costotransverse_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_descending_part_of_iliofemoral_ligament_l",
+   "object": "Descending part of iliofemoral ligament.l",
+   "internal_id": "za.descending_part_of_iliofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_descending_part_of_iliofemoral_ligament_r",
+   "object": "Descending part of iliofemoral ligament.r",
+   "internal_id": "za.descending_part_of_iliofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_dorsal_intercarpal_ligaments_l",
+   "object": "Dorsal intercarpal ligaments.l",
+   "internal_id": "za.dorsal_intercarpal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_dorsal_intercarpal_ligaments_r",
+   "object": "Dorsal intercarpal ligaments.r",
+   "internal_id": "za.dorsal_intercarpal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_external_intercostal_membrane_l",
+   "object": "External intercostal membrane.l",
+   "internal_id": "za.external_intercostal_membrane"
+  },
+  {
+   "node": "za-joints-extra:za_external_intercostal_membrane_r",
+   "object": "External intercostal membrane.r",
+   "internal_id": "za.external_intercostal_membrane"
+  },
+  {
+   "node": "za-joints-extra:za_frenula_capsulae_l",
+   "object": "Frenula capsulae.l",
+   "internal_id": "za.frenula_capsulae"
+  },
+  {
+   "node": "za-joints-extra:za_frenula_capsulae_r",
+   "object": "Frenula capsulae.r",
+   "internal_id": "za.frenula_capsulae"
+  },
+  {
+   "node": "za-joints-extra:za_glenoid_labrum_l",
+   "object": "Glenoid labrum.l",
+   "internal_id": "za.glenoid_labrum"
+  },
+  {
+   "node": "za-joints-extra:za_glenoid_labrum_r",
+   "object": "Glenoid labrum.r",
+   "internal_id": "za.glenoid_labrum"
+  },
+  {
+   "node": "za-joints-extra:za_internal_intercostal_membrane_l",
+   "object": "Internal intercostal membrane.l",
+   "internal_id": "za.internal_intercostal_membrane"
+  },
+  {
+   "node": "za-joints-extra:za_internal_intercostal_membrane_r",
+   "object": "Internal intercostal membrane.r",
+   "internal_id": "za.internal_intercostal_membrane"
+  },
+  {
+   "node": "za-joints-extra:za_interpubic_disc",
+   "object": "Interpubic disc",
+   "internal_id": "za.interpubic_disc"
+  },
+  {
+   "node": "za-joints-extra:za_interspinous_ligaments",
+   "object": "Interspinous ligaments",
+   "internal_id": "za.interspinous_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_c2_c3",
+   "object": "Intervertebral disc C2-C3",
+   "internal_id": "za.intervertebral_disc_c2_c3"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_c3_c4",
+   "object": "Intervertebral disc C3-C4",
+   "internal_id": "za.intervertebral_disc_c3_c4"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_c4_c5",
+   "object": "Intervertebral disc C4-C5",
+   "internal_id": "za.intervertebral_disc_c4_c5"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_c6_c7",
+   "object": "Intervertebral disc C6-C7",
+   "internal_id": "za.intervertebral_disc_c6_c7"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_c7_t1",
+   "object": "Intervertebral disc C7-T1",
+   "internal_id": "za.intervertebral_disc_c7_t1"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_l4_l5",
+   "object": "Intervertebral disc L4-L5",
+   "internal_id": "za.intervertebral_disc_l4_l5"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_l5_s1",
+   "object": "Intervertebral disc L5-S1",
+   "internal_id": "za.intervertebral_disc_l5_s1"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t1_t2",
+   "object": "Intervertebral disc T1-T2",
+   "internal_id": "za.intervertebral_disc_t1_t2"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t2_t3",
+   "object": "Intervertebral disc T2-T3",
+   "internal_id": "za.intervertebral_disc_t2_t3"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t3_t4",
+   "object": "Intervertebral disc T3-T4",
+   "internal_id": "za.intervertebral_disc_t3_t4"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t4_t5",
+   "object": "Intervertebral disc T4-T5",
+   "internal_id": "za.intervertebral_disc_t4_t5"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t5_t6",
+   "object": "Intervertebral disc T5-T6",
+   "internal_id": "za.intervertebral_disc_t5_t6"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t6_t7",
+   "object": "Intervertebral disc T6-T7",
+   "internal_id": "za.intervertebral_disc_t6_t7"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t7_t8",
+   "object": "Intervertebral disc T7-T8",
+   "internal_id": "za.intervertebral_disc_t7_t8"
+  },
+  {
+   "node": "za-joints-extra:za_intervertebral_disc_t8_t9",
+   "object": "Intervertebral disc T8-T9",
+   "internal_id": "za.intervertebral_disc_t8_t9"
+  },
+  {
+   "node": "za-joints-extra:za_ischiofemoral_ligament_l",
+   "object": "Ischiofemoral ligament.l",
+   "internal_id": "za.ischiofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_ischiofemoral_ligament_r",
+   "object": "Ischiofemoral ligament.r",
+   "internal_id": "za.ischiofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_lateral_meniscus_l",
+   "object": "Lateral meniscus.l",
+   "internal_id": "za.lateral_meniscus"
+  },
+  {
+   "node": "za-joints-extra:za_lateral_meniscus_r",
+   "object": "Lateral meniscus.r",
+   "internal_id": "za.lateral_meniscus"
+  },
+  {
+   "node": "za-joints-extra:za_ligament_of_head_of_femur_l",
+   "object": "Ligament of head of femur.l",
+   "internal_id": "za.ligament_of_head_of_femur"
+  },
+  {
+   "node": "za-joints-extra:za_ligament_of_head_of_femur_r",
+   "object": "Ligament of head of femur.r",
+   "internal_id": "za.ligament_of_head_of_femur"
+  },
+  {
+   "node": "za-joints-extra:za_ligamenta_flava",
+   "object": "Ligamenta flava",
+   "internal_id": "za.ligamenta_flava"
+  },
+  {
+   "node": "za-joints-extra:za_medial_meniscus_l",
+   "object": "Medial meniscus.l",
+   "internal_id": "za.medial_meniscus"
+  },
+  {
+   "node": "za-joints-extra:za_medial_meniscus_r",
+   "object": "Medial meniscus.r",
+   "internal_id": "za.medial_meniscus"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_c2_c3",
+   "object": "Nucleus pulposus C2-C3",
+   "internal_id": "za.nucleus_pulposus_c2_c3"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_c3_c4",
+   "object": "Nucleus pulposus C3-C4",
+   "internal_id": "za.nucleus_pulposus_c3_c4"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_c4_c5",
+   "object": "Nucleus pulposus C4-C5",
+   "internal_id": "za.nucleus_pulposus_c4_c5"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_c5_c6",
+   "object": "Nucleus pulposus C5-C6",
+   "internal_id": "za.nucleus_pulposus_c5_c6"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_c6_c7",
+   "object": "Nucleus pulposus C6-C7",
+   "internal_id": "za.nucleus_pulposus_c6_c7"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_c7_t1",
+   "object": "Nucleus pulposus C7-T1",
+   "internal_id": "za.nucleus_pulposus_c7_t1"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_l3_l4",
+   "object": "Nucleus pulposus L3-L4",
+   "internal_id": "za.nucleus_pulposus_l3_l4"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t1_t2",
+   "object": "Nucleus pulposus T1-T2",
+   "internal_id": "za.nucleus_pulposus_t1_t2"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t2_t3",
+   "object": "Nucleus pulposus T2-T3",
+   "internal_id": "za.nucleus_pulposus_t2_t3"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t3_t4",
+   "object": "Nucleus pulposus T3-T4",
+   "internal_id": "za.nucleus_pulposus_t3_t4"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t4_t5",
+   "object": "Nucleus pulposus T4-T5",
+   "internal_id": "za.nucleus_pulposus_t4_t5"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t5_t6",
+   "object": "Nucleus pulposus T5-T6",
+   "internal_id": "za.nucleus_pulposus_t5_t6"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t6_t7",
+   "object": "Nucleus pulposus T6-T7",
+   "internal_id": "za.nucleus_pulposus_t6_t7"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t7_t8",
+   "object": "Nucleus pulposus T7-T8",
+   "internal_id": "za.nucleus_pulposus_t7_t8"
+  },
+  {
+   "node": "za-joints-extra:za_nucleus_pulposus_t8_t9",
+   "object": "Nucleus pulposus T8-T9",
+   "internal_id": "za.nucleus_pulposus_t8_t9"
+  },
+  {
+   "node": "za-joints-extra:za_obturator_membrane_l",
+   "object": "Obturator membrane.l",
+   "internal_id": "za.obturator_membrane"
+  },
+  {
+   "node": "za-joints-extra:za_obturator_membrane_r",
+   "object": "Obturator membrane.r",
+   "internal_id": "za.obturator_membrane"
+  },
+  {
+   "node": "za-joints-extra:za_palmar_interphalangeal_ligaments_l",
+   "object": "Palmar interphalangeal ligaments.l",
+   "internal_id": "za.palmar_interphalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_palmar_interphalangeal_ligaments_r",
+   "object": "Palmar interphalangeal ligaments.r",
+   "internal_id": "za.palmar_interphalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_plantar_interphalangeal_ligaments_l",
+   "object": "Plantar interphalangeal ligaments.l",
+   "internal_id": "za.plantar_interphalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_plantar_interphalangeal_ligaments_r",
+   "object": "Plantar interphalangeal ligaments.r",
+   "internal_id": "za.plantar_interphalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_plantar_metatarsophalangeal_ligaments_l",
+   "object": "Plantar metatarsophalangeal ligaments.l",
+   "internal_id": "za.plantar_metatarsophalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_plantar_metatarsophalangeal_ligaments_r",
+   "object": "Plantar metatarsophalangeal ligaments.r",
+   "internal_id": "za.plantar_metatarsophalangeal_ligaments"
+  },
+  {
+   "node": "za-joints-extra:za_posterior_sacro_iliac_ligament_l",
+   "object": "Posterior sacro-iliac ligament.l",
+   "internal_id": "za.posterior_sacro_iliac_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_posterior_sacro_iliac_ligament_r",
+   "object": "Posterior sacro-iliac ligament.r",
+   "internal_id": "za.posterior_sacro_iliac_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_pubofemoral_ligament_l",
+   "object": "Pubofemoral ligament.l",
+   "internal_id": "za.pubofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_pubofemoral_ligament_r",
+   "object": "Pubofemoral ligament.r",
+   "internal_id": "za.pubofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_radiate_ligament_of_head_of_rib_l",
+   "object": "Radiate ligament of head of rib.l",
+   "internal_id": "za.radiate_ligament_of_head_of_rib"
+  },
+  {
+   "node": "za-joints-extra:za_radiate_ligament_of_head_of_rib_r",
+   "object": "Radiate ligament of head of rib.r",
+   "internal_id": "za.radiate_ligament_of_head_of_rib"
+  },
+  {
+   "node": "za-joints-extra:za_sacrotuberous_ligament_l",
+   "object": "Sacrotuberous ligament.l",
+   "internal_id": "za.sacrotuberous_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_sacrotuberous_ligament_r",
+   "object": "Sacrotuberous ligament.r",
+   "internal_id": "za.sacrotuberous_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_supraspinous_ligament",
+   "object": "Supraspinous ligament",
+   "internal_id": "za.supraspinous_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_talocalcaneal_interosseous_ligament_l",
+   "object": "Talocalcaneal interosseous ligament.l",
+   "internal_id": "za.talocalcaneal_interosseous_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_talocalcaneal_interosseous_ligament_r",
+   "object": "Talocalcaneal interosseous ligament.r",
+   "internal_id": "za.talocalcaneal_interosseous_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_transverse_acetabular_ligament_l",
+   "object": "Transverse acetabular ligament.l",
+   "internal_id": "za.transverse_acetabular_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_transverse_acetabular_ligament_r",
+   "object": "Transverse acetabular ligament.r",
+   "internal_id": "za.transverse_acetabular_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_transverse_ligament_of_knee_l",
+   "object": "Transverse ligament of knee.l",
+   "internal_id": "za.transverse_ligament_of_knee"
+  },
+  {
+   "node": "za-joints-extra:za_transverse_ligament_of_knee_r",
+   "object": "Transverse ligament of knee.r",
+   "internal_id": "za.transverse_ligament_of_knee"
+  },
+  {
+   "node": "za-joints-extra:za_transverse_part_of_iliofemoral_ligament_l",
+   "object": "Transverse part of iliofemoral ligament.l",
+   "internal_id": "za.transverse_part_of_iliofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_transverse_part_of_iliofemoral_ligament_r",
+   "object": "Transverse part of iliofemoral ligament.r",
+   "internal_id": "za.transverse_part_of_iliofemoral_ligament"
+  },
+  {
+   "node": "za-joints-extra:za_triradiate_cartilage_l",
+   "object": "Triradiate cartilage.l",
+   "internal_id": "za.triradiate_cartilage"
+  },
+  {
+   "node": "za-joints-extra:za_triradiate_cartilage_r",
+   "object": "Triradiate cartilage.r",
+   "internal_id": "za.triradiate_cartilage"
+  },
+  {
+   "node": "za-skeletal-extra:za_costal_cartilage_of_eighth_rib_l",
+   "object": "Costal cartilage of eighth rib.l",
+   "internal_id": "za.costal_cartilage_of_eighth_rib"
+  },
+  {
+   "node": "za-skeletal-extra:za_costal_cartilage_of_eighth_rib_r",
+   "object": "Costal cartilage of eighth rib.r",
+   "internal_id": "za.costal_cartilage_of_eighth_rib"
+  },
+  {
+   "node": "za-skeletal-extra:za_costal_cartilage_of_first_rib_l",
+   "object": "Costal cartilage of first rib.l",
+   "internal_id": "za.costal_cartilage_of_first_rib"
+  },
+  {
+   "node": "za-skeletal-extra:za_costal_cartilage_of_ninth_rib_l",
+   "object": "Costal cartilage of ninth rib.l",
+   "internal_id": "za.costal_cartilage_of_ninth_rib"
+  },
+  {
+   "node": "za-skeletal-extra:za_costal_cartilage_of_ninth_rib_r",
+   "object": "Costal cartilage of ninth rib.r",
+   "internal_id": "za.costal_cartilage_of_ninth_rib"
+  },
+  {
+   "node": "za-skeletal-extra:za_costal_cartilage_of_tenth_rib_l",
+   "object": "Costal cartilage of tenth rib.l",
+   "internal_id": "za.costal_cartilage_of_tenth_rib"
+  },
+  {
+   "node": "za-skeletal-extra:za_costal_cartilage_of_tenth_rib_r",
+   "object": "Costal cartilage of tenth rib.r",
+   "internal_id": "za.costal_cartilage_of_tenth_rib"
+  }
+ ]
+}

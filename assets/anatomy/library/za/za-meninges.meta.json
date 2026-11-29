@@ -1,0 +1,88 @@
+{
+ "asset_id": "za-meninges",
+ "file": "assets/anatomy/library/za/za-meninges.glb",
+ "sha256": "685e3520ca9a5599fb2d8d963b43e9aefbafbe28f427c8ead3d4e9a83715c526",
+ "file_size": 105736,
+ "source_dataset": "Z-Anatomy Startup.blend",
+ "source_version": "Z-Anatomy Startup.blend (Z-Anatomy.zip, downloaded 2026-11-28)",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0 (BodyParts3D CC-BY-SA 2.1 JP 포함)",
+ "coordinate_frame": "za → bp3d (평행 이동 −T, STEP 04-B+ 측정)",
+ "compression": "KHR_draco_mesh_compression (pos 14bit, normal 10bit)",
+ "generated_by": "tools/blender/za_library_extract.py",
+ "input_hash": null,
+ "nodes": [
+  {
+   "node": "za_falx_cerebri",
+   "original_object_id": "Falx cerebri",
+   "concept_id": null,
+   "name_en": "Falx cerebri",
+   "anatomical_id": "ana.falx_cerebri",
+   "tissue": "ligament",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 1675,
+   "vertices": 844,
+   "source_type": "MESH",
+   "modifiers": [
+    "SOLIDIFY",
+    "SUBSURF",
+    "NODES"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_spinal_dura",
+   "original_object_id": "Spinal dura",
+   "concept_id": null,
+   "name_en": "Spinal dura",
+   "anatomical_id": "za.spinal_dura",
+   "tissue": "ligament",
+   "region": null,
+   "side": "mid",
+   "flags": [],
+   "triangles": 35002,
+   "vertices": 18104,
+   "source_type": "MESH",
+   "modifiers": [],
+   "curve_original": null
+  },
+  {
+   "node": "za_tentorium_cerebelli_l",
+   "original_object_id": "Tentorium cerebelli.l",
+   "concept_id": null,
+   "name_en": "Tentorium cerebelli.l",
+   "anatomical_id": "ana.tentorium_cerebelli.left",
+   "tissue": "ligament",
+   "region": null,
+   "side": "left",
+   "flags": [],
+   "triangles": 2108,
+   "vertices": 1121,
+   "source_type": "MESH",
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  },
+  {
+   "node": "za_tentorium_cerebelli_r",
+   "original_object_id": "Tentorium cerebelli.r",
+   "concept_id": null,
+   "name_en": "Tentorium cerebelli.r",
+   "anatomical_id": "ana.tentorium_cerebelli.right",
+   "tissue": "ligament",
+   "region": null,
+   "side": "right",
+   "flags": [],
+   "triangles": 2108,
+   "vertices": 1121,
+   "source_type": "MESH",
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "curve_original": null
+  }
+ ]
+}

@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 05-A(전신 해부학 DB·지식 그래프·검색·Coverage Dashboard)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 05-B(전신 모델 라이브러리·Explorer 전신 Atlas)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -239,7 +239,8 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 3. (진행: STEP 04-B) 범용 애니메이션 엔진과 심장주기 개념 모델을 만들었다. STEP 04-B+에서 BodyParts3D 파생 판막 리깅·심실 벽 영역 모델(교육용 근사)을 Sandbox HV에 만들었다. Play 학습 화면 연결은 아직이다.
    - (완료: STEP 04-C) 생리 상태·계산·인과·되먹임 엔진과 콘텐츠 3개(혈역학, 압력수용체 반사, RAAS).
    - (완료: STEP 04-D) 입자 엔진(InstancedMesh·Points, Emitter, Object Pool), 에셋 매니페스트·캐시·스트리밍·LOD, 그래픽 품질, 성능 모니터.
-   - (완료: STEP 05-A) 전신 해부학 Registry(17,419 개념, 관계 38,414), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·Z-Anatomy 폐엽 연결. 다음은 05-B(11개 계통 3D 모델)다.
+   - (완료: STEP 05-A) 전신 해부학 Registry(17,419 개념, 관계 38,414), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·Z-Anatomy 폐엽 연결.
+   - (완료: STEP 05-B) 전신 모델 라이브러리(BodyParts3D element 2,229개 + Z-Anatomy 보완 9 패키지, GLB 74개), Explorer 전신 Atlas(11개 계통 레이어·계층 트리·영역 보기). 다음은 05-C(조직·세포·분자)다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -298,3 +299,29 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **표시:** 확보율에는 분모를 적는다. 100%를 인체 전체 완성의 뜻으로 쓰지 않는다. 전문가 검토 전 상태를 표시한다. 모델이 없는 구조에 임의 형상을 만들지 않는다.
 - **브라우저:** 검색은 `search-index/meta.json`을 먼저 읽고 계통 조각을 필요할 때만 불러온다(`js/anatomy/registry-search.js`). Explorer `?scene=whole-body`는 전신 시범 장면(허용 목록), `?focus=<anatomical_id>`로 초점. 개발자 현황은 `coverage.html`.
 - **테스트:** `python tests/test_anatomy_registry.py`(27), 검사기 `python tools/anatomy/validate_registry.py`(오류 0이어야 함, 검토 목록은 따로).
+
+## 전신 모델 라이브러리·Atlas (STEP 05-B, 2026-11-29)
+- **만들기 (개발 도구, 수업 범위 밖):** `python tools/anatomy/library_pipeline.py [--with-blender]`
+  - 순서: `library_plan` → `library_build`(Blender `bp3d_library_glb.py`, 바뀐 패키지만) → `za_candidates_dump`·`za_supplement`·`za_library_extract` → `make_atlas` → `library_register` → `make_asset_manifest` → Registry 도구들 → `library_coverage`
+  - 결과 GLB·`content/anatomy/atlas/*`·대장 행을 직접 고치지 않는다. 도구나 사양(`tools/asset-processing/specs/za-library.json`, `tools/anatomy/b05_checklist.json`)을 고친다.
+- **노드 = element:** BodyParts3D element 하나 = glTF 노드 하나(이름 = FJ ID). 합치지 않는다. 형태(정점·면)를 바꾸지 않고 Draco(위치 14bit·법선 10bit)로만 압축한다.
+- **분류:** 계통·조직(재질)·영역은 `library_plan.py` 규칙이다. IS-A 조상 → Registry → 이름 순이다.
+  - 영역은 경계 상자 중심으로 정한 패키지용 구분(GEOMETRY_DERIVED)이다.
+  - 이름에 'venous'가 있어도 간 구역(hepatovenous segment)은 간이다. 규칙을 바꾸면 Atlas 화면으로 확인한다.
+- **겹침:**
+  - 같은 형상 element는 하나만 쓴다(`DUPLICATE_GEOMETRY`).
+  - 부분 element들이 표면의 80% 이상을 덮는 복합 element(이자 전체·복강동맥 등)는 '대체 표면' 레이어에 두고 기본으로 숨긴다. 삭제하지 않는다.
+  - 다른 장기를 덮는 막(가슴막·그물막·창자간막·척수경막·근막)은 `default_hidden`이다.
+- **Z-Anatomy 보완:**
+  - 고르는 조건: BodyParts3D에 같은 이름이 없을 것. 같은 조직 종류의 BodyParts3D 표면과 겹치는 비율이 0.5 미만일 것. 뼈·내장은 허용 목록만이다.
+  - NC 조건(속귀·콩팥)과 출처 불명(White matter·Brainder), 귓속뼈는 제외한다.
+  - 패키지마다 별도 CC BY-SA 파일로 둔다.
+  - 매핑되지 않은 객체는 내부 ID `za.<이름>`이다(외부 ID 아님, Gap 보고서에 목록).
+- **Atlas (`explorer.html`, 기본 장면 `?scene=atlas`):**
+  - 레이어 = 계통(일부는 나눔: 심장/혈관, 뇌·척수/말초신경, 골격/관절, 림프 기관/림프절). 구조는 `layer_groups`로 여러 레이어에 속할 수 있다.
+  - 자산은 레이어를 켤 때 4개씩 지연 로딩한다.
+  - 상위 구조(그룹)는 Registry PART_OF(영역·전신 개념 제외)와 좌우 짝 IS_A로만 만든다. objects = 하위 구조 노드의 합집합이다.
+  - URL: `?layers=a,b` `?view=thorax` `?dir=back` `?focus=<id>&mode=isolate|ghost|near`. 준비가 끝나면 `body[data-ready="1"]`이다.
+- **기존 장면 보존:** 심혈관·Play·전신 시범 장면과 기존 GLB·Anchor·Path는 그대로다. Atlas는 새 파일만 쓴다(같은 BodyParts3D 좌표).
+- **화면 검증·성능:** `node tools/validation/cdp-shot.mjs <jobs.json> <out>`(헤드리스 Edge, `NF_GPU=1`이면 GPU). 헤드리스 결과를 모바일 성능으로 보고하지 않는다.
+- **테스트:** `python tests/test_anatomy_library.py`(37, 라이브러리·Atlas 데이터 일관성), `python tests/test_anatomy_registry.py`(27)
