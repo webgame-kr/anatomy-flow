@@ -62,6 +62,25 @@ ANIMATION = {
     'set_biological_visual_state': 'none',
     'model_transition': 'logical',
 }
+# STEP 04-D 입자 명령 -> 대상 종류 (emitter: Emitter ID, emitter_or_type: Emitter 또는 입자 종류, particle: 입자 또는 Emitter, none: 대상 없음)
+# 입자는 화면 표현이다. 학습 상태·판정에 쓰지 않는다(입자 수가 줄어도 학습 결과는 같다).
+PARTICLE = {
+    'particle_spawn': 'none',
+    'particle_remove': 'particle',
+    'emitter_start': 'emitter',
+    'emitter_stop': 'emitter',
+    'emitter_pause': 'emitter',
+    'emitter_set_rate': 'emitter',
+    'particle_set_state': 'emitter_or_type',
+    'particle_set_path': 'emitter',
+    'particle_clear': 'optional',
+    'particle_quality': 'none',
+}
+QUALITY = ('low', 'medium', 'high', 'ultra', 'auto')
+emitter_ids = []    # Emitter ID
+particle_types = [] # 입자 종류
+particle_ids = []   # 이름 붙인 입자 ID
+
 animations = {}     # 애니메이션 ID -> 종류
 timelines = []      # 타임라인 ID
 structures = {}     # 구조 ID -> 상태 목록
@@ -164,6 +183,54 @@ def check_animation(command):
             return '논리 ID(target)가 필요합니다'
         if type(command.get('value')) != str:
             return 'value는 상태 이름'
+    return ''
+
+
+def set_particles(info):
+    # JS 입자 엔진이 보낸 Emitter·입자 종류 목록 (좌표·개수는 받지 않는다)
+    global emitter_ids, particle_types, particle_ids
+    emitter_ids = list(info.get('emitters', []))
+    particle_types = list(info.get('types', []))
+    particle_ids = list(info.get('particles', []))
+    return {'ok': True, 'emitters': len(emitter_ids), 'types': len(particle_types)}
+
+
+def check_particle(command):
+    # 입자 명령 검사. 문제가 없으면 빈 문자열
+    action = command['action']
+    kind = PARTICLE[action]
+    target = command.get('target')
+    if kind == 'emitter' and target not in emitter_ids:
+        return '없는 Emitter: {}'.format(target)
+    if kind == 'emitter_or_type' and target not in emitter_ids and target not in particle_types:
+        return '없는 Emitter 또는 입자 종류: {}'.format(target)
+    if kind == 'particle' and target not in emitter_ids and target not in particle_ids:
+        return '없는 입자 또는 Emitter: {}'.format(target)
+    if kind == 'optional' and target != None and target not in emitter_ids and target not in particle_types:
+        return '없는 Emitter 또는 입자 종류: {}'.format(target)
+    if action == 'emitter_set_rate':
+        if 'value' not in command and 'scale' not in command:
+            return 'value(초당 개수) 또는 scale(배율)이 필요합니다'
+        for key in ('value', 'scale'):
+            if key in command and (not is_number(command[key]) or command[key] < 0):
+                return '{}는 0 이상 숫자'.format(key)
+    if action == 'particle_set_path' and command.get('path_id') not in paths:
+        return '없는 경로: {}'.format(command.get('path_id'))
+    if action == 'particle_set_state':
+        if type(command.get('value')) != str or command.get('value') == '':
+            return 'value는 상태 이름'
+    if action == 'particle_spawn':
+        if command.get('particle_type') not in particle_types:
+            return '없는 입자 종류: {}'.format(command.get('particle_type'))
+        count = command.get('count', 1)
+        if type(count) != int or count < 1 or count > 5000:
+            return 'count는 1~5000 정수'
+        if 'path_id' in command and command['path_id'] not in paths:
+            return '없는 경로: {}'.format(command['path_id'])
+        if 'path_id' not in command and 'position' not in command:
+            return 'path_id 또는 position이 필요합니다'
+    if action == 'particle_quality' and command.get('value') not in QUALITY:
+        return 'value는 {} 중 하나'.format(', '.join(QUALITY))
     return ''
 
 
@@ -309,6 +376,8 @@ def validate(command):
         return check_motion(command)
     if action in ANIMATION:
         return check_animation(command)
+    if action in PARTICLE:
+        return check_particle(command)
     if action not in ACTIONS:
         return '지원하지 않는 명령: {}'.format(action)
     if action not in NO_TARGET:

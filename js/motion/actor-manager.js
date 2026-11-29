@@ -8,11 +8,11 @@ import * as THREE from 'three';
 
 // 적혈구 단면: Evans & Fung(1972) 양면 오목 원반 식을 정규화해 쓴다 (반지름 1 기준)
 // 반두께 z(x) = 0.5 · sqrt(1 − x²) · (c0 + c1·x² + c2·x⁴)
-function rbcGeometry() {
+export function rbcGeometry(n = 24, segments = 40) {   // STEP 04-D: 배경 입자는 더 적은 분할로 쓴다
   const c0 = 0.207161;
   const c1 = 2.002558;
   const c2 = -1.122762;
-  const n = 24;
+
   const top = [];
   for (let i = 0; i <= n; i += 1) {
     const x = Math.min(0.999, i / n);
@@ -22,7 +22,7 @@ function rbcGeometry() {
   const profile = [...top, ...top.slice().reverse().map((p) => new THREE.Vector2(p.x, -p.y))];
   profile[0].x = 0.0001;
   profile[profile.length - 1].x = 0.0001;
-  const g = new THREE.LatheGeometry(profile, 40);
+  const g = new THREE.LatheGeometry(profile, segments);
   g.rotateX(Math.PI / 2);        // 원반 면이 진행 방향(+Z)을 향하지 않도록, 원반 축을 Z로
   g.computeVertexNormals();
   return g;
@@ -31,7 +31,7 @@ function rbcGeometry() {
 // 모델 표: geometry는 만드는 함수, states는 biological_state에 따른 색
 export const ACTOR_MODELS = {
   rbc: {
-    name_ko: '적혈구 (교육용 형태)', real_size_m: 7.8e-6, make: rbcGeometry,
+    name_ko: '적혈구 (교육용 형태)', real_size_m: 7.8e-6, make: () => rbcGeometry(),
     states: { oxygenated: '#d62839', deoxygenated: '#8a1c3c', default: '#c7253e' },
     state_key: 'oxygenation',
     note: '양면 오목 원반 근사(Evans–Fung 식). 색은 교육용 구분이며 혈액은 산소 상태와 무관하게 붉은색이다.',

@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "scene_id": "px_neural",
+ "description": "PC 신경 신호 — 엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "marker_size": 0.01,
+ "follow": {
+  "distance": 0.6,
+  "height": 0.2,
+  "side": 0
+ },
+ "paths": [
+  {
+   "path_id": "px.axon",
+   "name_ko": "축삭 (개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -1.6,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -1.0,
+      0.05,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.5,
+      -0.03,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.18,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.6,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 04-D test scene)",
+   "notes": "개념 축삭. 실제 신경 주행이 아니다."
+  }
+ ],
+ "actors": [
+  {
+   "actor_id": "hero_signal",
+   "actor_type": "nerve_signal",
+   "model_id": "nerve_signal",
+   "display_size": 0.08,
+   "path_id": "px.axon",
+   "speed": 0.6
+  }
+ ]
+}

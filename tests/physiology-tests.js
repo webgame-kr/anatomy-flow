@@ -15,6 +15,7 @@ import { createMotionController } from '../js/motion/motion-controller.js';
 import { createMotionCommands } from '../js/motion/motion-commands.js';
 import { createAnimationKit } from '../js/animation/animation-kit.js';
 import { createSignalManager } from '../js/physiology/signal-manager.js';
+import { createParticleEngine } from '../js/particles/particle-engine.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -33,16 +34,18 @@ async function rig() {
   const kit = createAnimationKit({ scene, registry, tracker, materials });
   const motionKit = { actors, paths, commands: { run: (c) => mcmd.run(c) } };
   const signals = createSignalManager({ kit: motionKit, materials, registry });
-  const runner = createCommandRunner({ whenSettled: () => Promise.resolve() }, { registry, materials, camera: fakeCam, motion: mcmd, animation: kit.commands, physiology: signals });
+  const particles = createParticleEngine({ scene, paths, registry, tracker, seed: 3 });   // STEP 04-D: 호르몬 입자 Emitter (생리 상태 바인딩)
+  const runner = createCommandRunner({ whenSettled: () => Promise.resolve() }, { registry, materials, camera: fakeCam, motion: mcmd, animation: kit.commands, physiology: signals, particles });
   kit.setRunner(runner);
   const doc = await (await fetch('../content/animations/physiology-concept.json', { cache: 'no-cache' })).json();
   const r = kit.apply(doc);
   for (const p of doc.motion.paths) paths.create(p);
   for (const a of doc.motion.actors) { const c = actors.create(a); if (c.ok && a.path_id) motion.setPath(a.actor_id, a.path_id); }
   signals.setSignalActors(doc.motion.actors.filter((a) => a.signal_actor).map((a) => a.actor_id));
+  const pr = doc.particles ? particles.load(doc.particles) : { ok: false, errors: ['particles 블록 없음'] };
   let timer = null;
-  const drive = (on = true) => { clearInterval(timer); if (on) timer = setInterval(() => { kit.tick(1 / 30); motion.tick(1 / 30); paths.tick(); }, 4); };
-  return { scene, registry, tracker, materials, paths, actors, motion, kit, runner, signals, drive, doc, applied: r };
+  const drive = (on = true) => { clearInterval(timer); if (on) timer = setInterval(() => { kit.tick(1 / 30); motion.tick(1 / 30); paths.tick(); particles.update(1 / 30); }, 4); };
+  return { scene, registry, tracker, materials, paths, actors, motion, kit, runner, signals, particles, particlesLoaded: pr, drive, doc, applied: r };
 }
 
 export async function run({ log = console.log } = {}) {
@@ -62,6 +65,9 @@ export async function run({ log = console.log } = {}) {
   check('기준 상태: 박동 반복 재생, 속도 1 (명령의 수축력 가중치 0.8)', s.failed === 0 && st0 && st0.speed === 1 && beatCmd.weight === 0.8,
     `실패 ${s.failed}, speed ${st0 && st0.speed}, weight ${beatCmd.weight}`);
   check('기준 상태: 세동맥 BASELINE', r.kit.visual.get('vessel.phy_arteriole') === 'BASELINE');
+  const em0 = r.particles.emitter('em.phy.renin');
+  check('입자 Emitter 불러오기·기준 상태 발생 배율 0 (생리 바인딩)', r.particlesLoaded.ok && em0 && em0.rateScale === 0 && r.particles.stats().active === 0,
+    `${(r.particlesLoaded.errors || []).join(' / ')} rateScale ${em0 && em0.rateScale}`);
 
   // 혈압 감소 → 반사 한 단계
   await r.runner.run(fx.bp_drop_start.map((c) => ({ ...c })));
@@ -89,6 +95,14 @@ export async function run({ log = console.log } = {}) {
   s = await r.runner.run(fx.raas_step.map((c) => ({ ...c })));
   const sig2 = r.signals.recent.map((x) => x.signal_type);
   check('RAAS: 효소(레닌)·호르몬(안지오텐신·알도스테론·ADH) 신호', s.failed === 0 && sig2.includes('enzyme') && sig2.filter((x) => x === 'hormone').length >= 4);
+  // STEP 04-D: 생리 상태(Python) → 입자 발생 배율. 품질(density)을 낮춰도 생리 명령은 같고 화면 개수만 줄어든다
+  const raasScale = fx.raas_step.filter((c) => c.action === 'emitter_set_rate').map((c) => `${c.target}:${c.scale}`);
+  await sleep(1500);
+  const n1 = r.particles.stats().active;
+  check('RAAS 단계: 호르몬 Emitter 배율 > 0 → 입자 생성', raasScale.length > 0 && raasScale.some((x) => !x.endsWith(':0')) && n1 > 0, `${raasScale.join(', ')} · 활성 ${n1}`);
+  r.particles.setQuality({ density: 0 });
+  check('품질 0: 배경 입자 정리, Emitter 배율(생리 바인딩 값)은 그대로', r.particles.stats().active === 0 && r.particles.emitter('em.phy.renin').rateScale > 0);
+  r.particles.setQuality({ density: 1 });
 
   // 검증: 없는 신호 Actor·Checkpoint
   s = await r.runner.run([{ action: 'signal_emit', target: 'nope', signal_type: 'hormone', from: 'x', to: 'y', wait: true }]);
@@ -112,6 +126,8 @@ export async function run({ log = console.log } = {}) {
   check('장면 재시작(cancelAll): 신호 Actor 숨김', !r.materials.getState('phy_sig_renin').visible);
 
   r.drive(false);
+  r.particles.clear();
+  check('입자 정리: 활성 0, 인스턴스 그룹 0', r.particles.stats().active === 0 && r.particles.stats().groups === 0);
   // 정리: 장면을 내리면 신호 Actor 형상·재질을 해제
   const geoBefore = r.tracker.stats ? r.tracker.stats().geometries : null;
   r.kit.unload();

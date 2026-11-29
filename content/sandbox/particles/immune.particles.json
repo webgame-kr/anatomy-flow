@@ -1,0 +1,228 @@
+{
+ "version": 1,
+ "scene_id": "px_immune",
+ "note": "엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "particle_types": {
+  "red_blood_cell": {
+   "render": "mesh",
+   "model": "rbc",
+   "size": 0.04,
+   "color": "#c7253e",
+   "orient": "tangent"
+  },
+  "platelet": {
+   "render": "mesh",
+   "model": "platelet",
+   "size": 0.025,
+   "color": "#f0c27a",
+   "states": {
+    "activated": "#e08a2c"
+   }
+  },
+  "white_blood_cell": {
+   "render": "mesh",
+   "model": "wbc",
+   "size": 0.06,
+   "color": "#eef0f4",
+   "states": {
+    "activated": "#b9d7ff"
+   },
+   "selectable": true
+  },
+  "antigen": {
+   "render": "mesh",
+   "model": "food",
+   "size": 0.02,
+   "color": "#e5484d"
+  },
+  "antibody": {
+   "render": "points",
+   "size": 0.02,
+   "color": "#3e63dd",
+   "states": {
+    "bound": "#46a758"
+   }
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.rbc_tis",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "px.tis_cap",
+   "emission_rate": 12,
+   "max_particles": 150,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.15,
+    0.2
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "loop",
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.antigen",
+   "particle_type": "antigen",
+   "emitter_type": "volume",
+   "mode": "burst",
+   "burst_count": 40,
+   "max_particles": 40,
+   "source": [
+    0.15,
+    -0.22,
+    0.18
+   ],
+   "size": [
+    0.2,
+    0.1,
+    0.2
+   ],
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.01,
+    0.02
+   ],
+   "motion": {
+    "mode": "wander",
+    "end": "loop",
+    "wander_radius": 0.08
+   }
+  },
+  {
+   "emitter_id": "em.platelet",
+   "particle_type": "platelet",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "spawn_condition": "manual",
+   "source": [
+    0.12,
+    -0.03,
+    0.05
+   ],
+   "size": [
+    0.2,
+    0.04,
+    0.1
+   ],
+   "emission_rate": 25,
+   "max_particles": 120,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.04,
+    0.06
+   ],
+   "motion": {
+    "mode": "seek",
+    "end": "stop",
+    "target": [
+     0.13,
+     -0.08,
+     0.1
+    ],
+    "target_radius": 0.04,
+    "jitter": 0.05
+   },
+   "initial_state": "activated",
+   "stop_condition": {
+    "after_count": 120
+   }
+  },
+  {
+   "emitter_id": "em.wbc",
+   "particle_type": "white_blood_cell",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "spawn_condition": "manual",
+   "source": [
+    0.0,
+    -0.02,
+    0.0
+   ],
+   "size": [
+    0.6,
+    0.04,
+    0.05
+   ],
+   "emission_rate": 3,
+   "max_particles": 24,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.025,
+    0.035
+   ],
+   "motion": {
+    "mode": "seek",
+    "end": "stop",
+    "target": [
+     0.15,
+     -0.22,
+     0.18
+    ],
+    "target_radius": 0.08,
+    "jitter": 0.06
+   },
+   "initial_state": "activated"
+  },
+  {
+   "emitter_id": "em.antibody",
+   "particle_type": "antibody",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "spawn_condition": "manual",
+   "source": [
+    0.0,
+    -0.02,
+    0.0
+   ],
+   "size": [
+    0.8,
+    0.04,
+    0.05
+   ],
+   "emission_rate": 40,
+   "max_particles": 300,
+   "lifetime": [
+    6,
+    8
+   ],
+   "speed": [
+    0.04,
+    0.06
+   ],
+   "motion": {
+    "mode": "seek",
+    "end": "bind",
+    "target": [
+     0.15,
+     -0.22,
+     0.18
+    ],
+    "target_radius": 0.09,
+    "jitter": 0.15
+   }
+  }
+ ],
+ "scene_objects": {
+  "injury": [
+   0.15,
+   -0.22,
+   0.18
+  ]
+ }
+}

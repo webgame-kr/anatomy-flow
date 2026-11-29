@@ -329,6 +329,11 @@ B = [
     {'binding_id': 'b.sig_ang2a', 'variable': 'angiotensin_ii', 'kind': 'signal', 'signal_id': 'sig.ang2_adrenal', 'when': 'increase'},
     {'binding_id': 'b.sig_aldo', 'variable': 'aldosterone', 'kind': 'signal', 'signal_id': 'sig.aldosterone', 'when': 'increase'},
     {'binding_id': 'b.sig_adh', 'variable': 'adh', 'kind': 'signal', 'signal_id': 'sig.adh', 'when': 'increase'},
+    # STEP 04-D 입자: 상태 단계 → 배경 입자 발생 배율(교육용 화면 밀도). 실제 농도가 아니다. 그래픽 품질 배율은 JS가 따로 곱한다
+    {'binding_id': 'b.px_renin', 'variable': 'renin_activity', 'kind': 'particles', 'target': 'em.phy.renin', 'map': {'-2': 0, '-1': 0, '0': 0, '1': 1, '2': 2}},
+    {'binding_id': 'b.px_ang2', 'variable': 'angiotensin_ii', 'kind': 'particles', 'target': 'em.phy.ang2', 'map': {'-2': 0, '-1': 0, '0': 0, '1': 1, '2': 2}},
+    {'binding_id': 'b.px_aldo', 'variable': 'aldosterone', 'kind': 'particles', 'target': 'em.phy.aldo', 'map': {'-2': 0, '-1': 0, '0': 0, '1': 1, '2': 2}},
+    {'binding_id': 'b.px_adh', 'variable': 'adh', 'kind': 'particles', 'target': 'em.phy.adh', 'map': {'-2': 0, '-1': 0, '0': 0, '1': 1, '2': 2}},
 ]
 
 SC = [

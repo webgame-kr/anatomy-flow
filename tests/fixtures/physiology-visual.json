@@ -86,6 +86,30 @@
    "target": "phy.blood_pool",
    "value": "#c04040",
    "binding": "b.bv_color"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.renin",
+   "scale": 0,
+   "binding": "b.px_renin"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.ang2",
+   "scale": 0,
+   "binding": "b.px_ang2"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.aldo",
+   "scale": 0,
+   "binding": "b.px_aldo"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.adh",
+   "scale": 0,
+   "binding": "b.px_adh"
   }
  ],
  "bp_drop_start": [
@@ -174,6 +198,30 @@
    "target": "phy.blood_pool",
    "value": "#c04040",
    "binding": "b.bv_color"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.renin",
+   "scale": 0,
+   "binding": "b.px_renin"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.ang2",
+   "scale": 0,
+   "binding": "b.px_ang2"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.aldo",
+   "scale": 0,
+   "binding": "b.px_aldo"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.adh",
+   "scale": 0,
+   "binding": "b.px_adh"
   }
  ],
  "bp_drop_step": [
@@ -401,6 +449,30 @@
    "target": "phy.blood_pool",
    "value": "#c04040",
    "binding": "b.bv_color"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.renin",
+   "scale": 0,
+   "binding": "b.px_renin"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.ang2",
+   "scale": 0,
+   "binding": "b.px_ang2"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.aldo",
+   "scale": 0,
+   "binding": "b.px_aldo"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.adh",
+   "scale": 0,
+   "binding": "b.px_adh"
   }
  ],
  "raas_step": [
@@ -424,6 +496,12 @@
    "target": "phy.kidney_jg",
    "value": "#f0c75e",
    "binding": "b.renin_color"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.renin",
+   "scale": 1,
+   "binding": "b.px_renin"
   },
   {
    "action": "signal_emit",
@@ -471,6 +549,12 @@
    "wait": true
   },
   {
+   "action": "emitter_set_rate",
+   "target": "em.phy.ang2",
+   "scale": 1,
+   "binding": "b.px_ang2"
+  },
+  {
    "action": "signal_emit",
    "target": "phy_sig_adh",
    "signal_id": "sig.adh",
@@ -484,6 +568,12 @@
     "kind": "particle"
    },
    "wait": true
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.adh",
+   "scale": 1,
+   "binding": "b.px_adh"
   },
   {
    "action": "set_biological_visual_state",
@@ -513,6 +603,12 @@
    "target": "phy.adrenal",
    "value": "#ffc94d",
    "binding": "b.aldo_adrenal"
+  },
+  {
+   "action": "emitter_set_rate",
+   "target": "em.phy.aldo",
+   "scale": 1,
+   "binding": "b.px_aldo"
   },
   {
    "action": "set_color",

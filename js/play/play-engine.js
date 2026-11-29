@@ -26,6 +26,9 @@ import { createScaleManager } from '../scale/scale-manager.js';
 import { createMicroScene } from '../scale/micro-scene.js';
 import { createAnimationKit } from '../animation/animation-kit.js';
 import { createSignalManager } from '../physiology/signal-manager.js';
+import { createParticleEngine } from '../particles/particle-engine.js';
+import { createQualityManager } from '../engine/quality-manager.js';
+import { createPerformanceMonitor } from '../engine/performance-monitor.js';
 
 export { checkWebGL };
 export const DEFAULT_WALL_OPACITY = 0.55;
@@ -38,6 +41,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
       e.objects.tick(dt);
       e.anim.tick(dt);         // STEP 04-B: 애니메이션 (경로 갱신·이동보다 먼저)
       e.kit.tick(dt);
+      e.particles.update(dt);  // STEP 04-D: 배경 입자 (학습 상태와 무관한 장식, Python 호출 없음)
       e.camera.tick(dt);
       if (e.manager) e.manager.tick();
       if (e.anchors) e.anchors.tick();
@@ -47,6 +51,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
       conceptLabelsTick();
     },
     onStats: (s) => { e.stats = s; onStats(s); },
+    onFrameTime: (interval, work, info) => { if (e.quality) e.quality.feed(interval, work); if (e.perf) e.perf.frame(interval, work, info); },
     onContextLost: () => log('그래픽 컨텍스트를 잃었습니다. 페이지를 새로고침하세요.', 'error'),
   });
   const { scene, renderer, camera, controls } = e.viewport;
@@ -88,6 +93,21 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.kit.paths.setVertexResolver((mesh, i) => e.anim.morph.deformedVertex(mesh, i));
   // STEP 04-C: 생리 신호 표시 (신경 신호·호르몬 Actor). 생리 상태는 Python이 정하고 여기서는 보여 주기만 한다
   e.signals = createSignalManager({ kit: e.kit, materials: e.materials, registry: e.registry, log });
+  // STEP 04-D: 배경 입자 엔진. Hero Actor(rbc_01)와 분리되어 있고, 입자 수·품질은 학습 판정에 영향을 주지 않는다
+  e.particles = createParticleEngine({ scene, paths: e.kit.paths, registry: e.registry, tracker: e.tracker, log });
+  e.quality = createQualityManager();
+  e.particles.setQualityHook((m) => e.quality.setMode(m));
+  let decorativeOff = false;      // 애니메이션 줄이기: 장식용 배경 입자를 끈다
+  function applyQuality(q) {
+    e.viewport.setPixelRatioCap(q.pixelRatio);
+    // 품질은 개수만 줄이고(Low 25%), 배경 입자를 완전히 끄는 것은 '애니메이션 줄이기'만 한다
+    e.particles.setQuality({ density: decorativeOff ? 0 : q.particleDensity, maxParticles: q.maxParticles });
+  }
+  e.quality.onChange((q) => applyQuality(q));
+  applyQuality(e.quality.settings());
+  e.setDecorativeParticles = (on) => { decorativeOff = !on; applyQuality(e.quality.settings()); };
+  // 개발용 성능 정보 (?perf=1일 때만 만든다)
+  if (new URLSearchParams(location.search).get('perf') === '1') e.perf = createPerformanceMonitor({ renderer, scene, providers: { '입자': () => e.particles.stats().active } });
   e.runner = createCommandRunner(e.objects, {
     registry: e.registry, materials: e.materials, camera: e.camera, scenes: e.scenes, onLog: log,
     resolve: (t) => (e.manager ? e.manager.resolveTargets(t) : []), focusMany: (ids) => (e.manager ? e.manager.focusObjects(ids) : null),
@@ -95,6 +115,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     scale: e.scale.commands,
     animation: e.anim.commands,
     physiology: e.signals,
+    particles: e.particles,
   });
   e.anim.setRunner(e.runner);
   e.client = createPythonClient({ onStatus: onPythonStatus });
@@ -251,6 +272,8 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     e.scale.reset(organSceneId);
     await enterStartScale();
     e.kit.paths.setShowPaths(false);
+    particleDocs = { anatomy: null };
+    await loadParticles();
     e.labels.setMode('both');
     // 물질이 심장·혈관 안쪽을 지나므로 기본으로 반투명하게 둔다 (설정에서 바꿀 수 있음)
     viewSt.heartBox = null;
@@ -273,6 +296,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
 
   async function loadSandbox(catalogUrl, sceneId) {
     e.kind = 'sandbox';
+    e.particles.clear();
     await loadMicro(null);
     await loadConcept(null);
     e.viewport.grid.visible = true;
@@ -283,6 +307,20 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     await e.kit.loadUrl(def.motion);
     e.kit.paths.setShowPaths(true);
     return Math.round(performance.now() - t0);
+  }
+
+  // STEP 04-D: 배경 입자 데이터 (경로를 쓰므로 경로·개념 장면 뒤에 부른다). 실패해도 학습은 계속된다
+  let particleDocs = { anatomy: null };
+  async function loadParticles() {
+    e.particles.clear();
+    const url = sceneInfo && sceneInfo.motion && sceneInfo.motion.particles;
+    try {
+      if (url && !particleDocs.anatomy) particleDocs.anatomy = await (await fetch(url, { cache: 'no-cache' })).json();
+      if (url && particleDocs.anatomy) e.particles.load(particleDocs.anatomy);
+      if (conceptDoc && conceptDoc.particles) e.particles.load(conceptDoc.particles);
+    } catch (err) {
+      log(`배경 입자 데이터를 읽지 못했습니다 (학습에는 영향 없음): ${err.message}`, 'warn');
+    }
   }
 
   // 시작 위치로 (Actor·경로·카메라). 모델은 다시 불러오지 않는다
@@ -298,6 +336,8 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
       await enterStartScale();
     } else await e.kit.loadUrl(sceneInfo.motion.paths);
     e.kit.paths.setShowPaths(e.kind === 'sandbox');
+    if (e.kind === 'anatomy') await loadParticles();
+    else e.particles.clear();
   }
 
   function structureBox(id) {

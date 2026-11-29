@@ -17,12 +17,13 @@ export function checkWebGL() {
   }
 }
 
-export function createViewport(container, { onFrame, onStats, onContextLost } = {}) {
+export function createViewport(container, { onFrame, onStats, onContextLost, onFrameTime } = {}) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xf3f5f8);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  let pixelRatioCap = 2;            // STEP 04-D: 그래픽 품질이 정한다 (기본은 기존과 같이 최대 2)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
@@ -72,10 +73,14 @@ export function createViewport(container, { onFrame, onStats, onContextLost } = 
   let frames = 0;
   let statTime = 0;
   renderer.setAnimationLoop(() => {
-    const dt = Math.min(clock.getDelta(), 0.1);
+    const raw = clock.getDelta();
+    const dt = Math.min(raw, 0.1);
+    const t0 = performance.now();
     if (onFrame) onFrame(dt);
     controls.update();
     renderer.render(scene, camera);
+    // STEP 04-D: 프레임 간격(raw, 초)과 이번 프레임 처리 시간(ms, CPU 제출 기준 — GPU 완료 시간은 아님)
+    if (onFrameTime) onFrameTime(raw, performance.now() - t0, renderer.info.render);
     frames += 1;
     statTime += dt;
     if (statTime >= 0.5) {
@@ -135,5 +140,13 @@ export function createViewport(container, { onFrame, onStats, onContextLost } = 
     if (background) scene.background = new THREE.Color(background);
   }
 
-  return { THREE, scene, renderer, camera, controls, grid, axes, onPick, resetCamera, setLighting };
+  // STEP 04-D: 픽셀 비율 상한 (그래픽 품질). 화면 크기를 다시 맞춘다
+  function setPixelRatioCap(cap) {
+    if (!(cap > 0)) return;
+    pixelRatioCap = cap;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
+    resize();
+  }
+
+  return { THREE, scene, renderer, camera, controls, grid, axes, onPick, resetCamera, setLighting, setPixelRatioCap, get pixelRatio() { return renderer.getPixelRatio(); } };
 }

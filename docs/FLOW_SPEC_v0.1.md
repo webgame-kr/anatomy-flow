@@ -423,3 +423,70 @@ v0.1 형식은 그대로 쓸 수 있다(`version` 생략 = 1). `"version": 2`이
 - Edge `physiology_hide`: 암기·추론 모드에서 제출 전 상태 모니터가 숨길 변수.
 - 물질 이동 Actor 없이 상태만 바뀌는 단계는 `transition_type: "jump"`로 쓴다.
 - 문맥: `mechanism`(학습, 정답으로만 바뀜) · `experiment`(자유 실험) · `observe`(자동 관찰). 상태·기록을 따로 둔다.
+
+
+## 9. 입자·에셋 스트리밍·품질 (STEP 04-D)
+입자는 화면 표현이다. 입자 수·크기·속도는 실제 세포 수·농도·유속이 아니다. 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학을 계산하지 않는다.
+
+### 9.1 Hero Actor와 배경 입자
+| | Hero Actor (`js/motion/actor-manager.js`) | 배경 입자 (`js/particles/`) |
+|---|---|---|
+| 역할 | 학습자가 따라가는 핵심 객체 | 주변 혈액·세포·분자 |
+| 등록 | Object Registry `type: actor` (선택·스냅샷·Python) | 등록하지 않음 (슬롯 번호만) |
+| 학습 연결 | Checkpoint, 카메라 추적, `lesson.arrived` | 없음. 지우거나 품질 0이어도 학습 결과 같음 |
+| 렌더링 | Mesh 하나씩 | InstancedMesh(형태 관찰) 또는 Points(분자·신호), 종류마다 Draw Call 1 |
+
+### 9.2 입자 데이터 (`*.particles.json`, 개념 장면의 `particles` 블록)
+```json
+{ "particle_types": { "<이름>": { "render": "mesh|points", "model": "rbc|wbc|platelet|...", "size": 0.004, "color": "#rrggbb",
+                                  "states": { "<시각 상태>": "#rrggbb" }, "orient": "tangent", "selectable": false } },
+  "emitters": [ { "emitter_id": "em.x", "particle_type": "red_blood_cell",
+                  "emitter_type": "point|area|volume|path|surface|burst|continuous", "mode": "burst|continuous",
+                  "path_id": "..." , "paths": [{ "path_id": "...", "weight": 1 }],
+                  "source": [x,y,z] | {"anchor_id"} | {"space":"object_local", ...}, "source_anchor": "...", "source_object": "<객체 ID>",
+                  "target": [x,y,z], "target_anchor": "...", "size": [w,h,d], "radius": 0.01,
+                  "emission_rate": 10, "burst_count": 25, "max_particles": 200, "lifetime": [min, max], "speed": [min, max],
+                  "direction": [x,y,z], "spread": 0.3, "scale": 1, "rate_scale": 1, "initial_state": "oxygenated", "density_scaled": true,
+                  "spawn_condition": "start|manual", "stop_condition": { "after_s": 1 } | { "after_count": 120 },
+                  "motion": { "mode": "path|directional|wander|seek|diffuse|disperse|still", "end": "die|stop|loop|branch|bind",
+                              "next": { "<경로>": [{ "path_id": "...", "weight": 1 }] }, "state_on_path": { "<경로>": "<상태>" },
+                              "offset_radius": 0.004, "start_progress": 0, "spread_along": true, "target": [x,y,z], "targets": [[x,y,z], ...],
+                              "target_radius": 0.05, "bounds": { "min": [..], "max": [..] }, "wander_radius": 0.03, "center": [x,y,z], "jitter": 0.02 } } ] }
+```
+- 기본 입자 종류(16): red_blood_cell, white_blood_cell, platelet, lymph, oxygen, carbon_dioxide, nutrient, water, electrolyte, hormone, neurotransmitter, enzyme, antigen, antibody, drug, custom. 장면 데이터가 크기·색을 바꿀 수 있고, 장면을 정리하면 기본값으로 돌아간다.
+- `emitter_type`의 point·area·volume·path·surface는 생성 위치(모양), burst·continuous는 생성 방식이다. 둘을 함께 쓰려면 모양 + `mode`.
+- 경로는 기존 Path Engine을 쓴다(128점 표본표). 검증 상태는 경로 데이터의 것을 그대로 따른다. 내강 모델이 없는 혈관 경로를 검증된 혈류 경로로 표시하지 않는다.
+- 무작위 움직임은 Seed(`createParticleEngine({seed})`)로 재현할 수 있다.
+
+### 9.3 입자 명령 (command-runner, Python `scene_commands.PARTICLE`이 먼저 검사)
+| action | 필드 | 뜻 |
+|---|---|---|
+| `particle_spawn` | `particle_type`, `count`(1~5000), `path_id` 또는 `position`, `motion`, `particle_id`(1개일 때), `lifetime`, `speed`, `state` | 입자 만들기 |
+| `particle_remove` | `target`(입자 ID 또는 Emitter ID) | 지우기 (Emitter면 Emitter째) |
+| `emitter_start` / `emitter_stop` / `emitter_pause` | `target`, (`clear`) | Emitter 상태 |
+| `emitter_set_rate` | `target`, `value`(초당 개수) 또는 `scale`(배율) | 발생량. 생리 바인딩은 `scale`만 쓴다 |
+| `particle_set_state` | `target`(Emitter 또는 종류), `value`(시각 상태) | 색 상태 (예: oxygenated) |
+| `particle_set_path` | `target`, `path_id` | Emitter 경로 바꾸기 |
+| `particle_clear` | (`target`) | 전체·Emitter·종류별 정리 |
+| `particle_quality` | `value`: low, medium, high, ultra, auto | 그래픽 품질 |
+
+### 9.4 생리 상태 → 입자 (`visual_bindings`의 `kind: "particles"`)
+`{binding_id, variable, kind: "particles", target: <emitter_id>, map: {"-2": 0, ..., "2": 2}}` → `emitter_set_rate {target, scale}`.
+- Python은 단계에 따른 배율만 정한다. 입자 개수·그래픽 품질 배율(density)은 JS가 곱하며 Python 상태에 들어가지 않는다.
+
+### 9.5 에셋 매니페스트 (`content/assets/manifest.json`, 생성기 `tools/content/make_asset_manifest.py`)
+`{asset_id, url(상대 경로), anatomical_system[](11개 계통 ID), anatomical_ids[], scale_level(body|organ|tissue|cell|molecule), lod_group, lod_level, file_size, triangles, dependencies[], load_priority(1 높음~5 낮음, 미리 불러오기 9), source, source_category, license, license_file, attribution, coordinate_system(bp3d|z-anatomy-aligned|concept), verification_status, anatomy_review_status, sha256}`
+- 해부학 개념 ID와 자산 ID를 나눈다. 한 구조 → 여러 자산, 한 자산 → 여러 구조.
+- `lod_groups`에는 실제 파일이 있는 수준만 적는다. LOD 파일은 그룹 ID로 레지스트리에 등록되어 노드 ID가 같다.
+- 배포할 수 없는 자산(NC, 원본, 라이선스 미확인)은 넣지 않는다.
+
+### 9.6 그래픽 품질
+| 항목 | Low | Medium | High | Ultra |
+|---|---|---|---|---|
+| 픽셀 비율 상한 | 1 | 1.25 | 1.5 | 2 |
+| 배경 입자 배율 / 최대 | 0.25 / 800 | 0.5 / 2,000 | 1 / 5,000 | 1.5 / 10,000 |
+| LOD 거리 배율 | 0.6 | 0.8 | 1 | 1.4 |
+| 모델 동시 로딩 | 1 | 2 | 3 | 4 |
+| 그림자·후처리 | 없음(엔진에 없음) | 〃 | 〃 | 〃 |
+- Auto: 2초 단위 평균 프레임 간격과 처리 시간으로 판단한다. 내릴 때 2구간, 올릴 때 5구간 연속 조건. 바꾼 뒤 4초 유지, 올렸다 곧 내려가면 60초 동안 올리지 않는다. 창이 숨겨졌거나 간격이 고르게 묶여 있고(외부 제한) 처리 시간이 짧으면 내리지 않는다. Ultra는 직접 고를 때만.
+- 품질은 화면 표현만 바꾼다. 학습 구조·Hero Actor·핵심 설명·Python 상태는 그대로다.

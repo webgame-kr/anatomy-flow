@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NURSE FLOW · Performance Benchmark</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; background: #f6f7f9; color: #1d2330; }
+    pre { background: #fff; border: 1px solid #d5dae2; border-radius: 6px; padding: 8px; overflow-x: auto; font-size: 12px; }
+    code { background: #eceff3; padding: 1px 4px; border-radius: 4px; }
+  </style>
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <h1>STEP 04-D 벤치마크: 개별 Mesh ↔ InstancedMesh</h1>
+  <p>같은 Geometry·Material 종류·경로 이동. 프레임 = 이동 갱신 + 렌더링 + GPU 완료 대기(1픽셀 읽기). 환산 FPS는 화면 주사율 제한이 없는 계산값이며 실제 화면 FPS가 아닙니다. <code>?counts=100,1000</code>로 개수를 고를 수 있습니다.</p>
+  <p><button id="go" type="button">실행</button> <button id="dl" type="button" disabled>JSON 내려받기</button> <span id="sum"></span></p>
+  <pre id="out"></pre>
+  <script type="module">
+    import { runBench, COUNTS } from './perf-bench.js';
+    const out = document.getElementById('out');
+    const q = new URLSearchParams(location.search).get('counts');
+    const counts = q ? q.split(',').map(Number).filter((n) => n > 0) : COUNTS;
+    let last = null;
+    document.getElementById('go').addEventListener('click', async () => {
+      out.textContent = '';
+      document.getElementById('sum').textContent = '실행 중…';
+      last = await runBench({ counts, log: (s) => { out.textContent += s + '\n'; } });
+      window.__bench = last;
+      document.getElementById('sum').textContent = '완료';
+      document.getElementById('dl').disabled = false;
+    });
+    document.getElementById('dl').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(last, null, 1)], { type: 'application/json' }));
+      a.download = `perf-bench-${Date.now()}.json`;
+      a.click();
+    });
+    if (new URLSearchParams(location.search).get('auto') === '1') document.getElementById('go').click();
+  </script>
+</body>
+</html>

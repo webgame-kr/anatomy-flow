@@ -1,0 +1,764 @@
+{
+ "version": 1,
+ "scene_id": "px_blood",
+ "description": "PA 혈류 — 엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "marker_size": 0.002,
+ "follow": {
+  "distance": 0.05,
+  "height": 0.015,
+  "side": 0
+ },
+ "paths": [
+  {
+   "path_id": "px.aorta",
+   "name_ko": "대동맥판 → 오름대동맥 → 대동맥활 → 내림대동맥",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.011003,
+      1.257569,
+      0.122428
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.007234,
+      1.268737,
+      0.124906
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.00682,
+      1.281084,
+      0.124553
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.006846,
+      1.293036,
+      0.121106
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.011698,
+      1.30171,
+      0.113236
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.016596,
+      1.305387,
+      0.10231
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.020398,
+      1.304897,
+      0.090614
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.022939,
+      1.301187,
+      0.079262
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.022297,
+      1.293451,
+      0.069363
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.022414,
+      1.282403,
+      0.063398
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.021675,
+      1.270464,
+      0.060105
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.021253,
+      1.258508,
+      0.058859
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.020765,
+      1.246488,
+      0.059064
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.020077,
+      1.234583,
+      0.060665
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.01904,
+      1.222937,
+      0.063479
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.017904,
+      1.211518,
+      0.067024
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.016785,
+      1.200219,
+      0.070916
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.015633,
+      1.188984,
+      0.074975
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.014492,
+      1.177739,
+      0.079004
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.013485,
+      1.16643,
+      0.082891
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.012554,
+      1.155053,
+      0.086596
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.011621,
+      1.143643,
+      0.090194
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.009771,
+      1.131865,
+      0.092376
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.009865,
+      1.120351,
+      0.097236
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.009271,
+      1.108854,
+      0.100626
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.008761,
+      1.097319,
+      0.103899
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.008355,
+      1.085731,
+      0.106991
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.008034,
+      1.07414,
+      0.11008
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.007737,
+      1.062555,
+      0.113195
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.00739,
+      1.050945,
+      0.116211
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.007018,
+      1.039255,
+      0.118903
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.006672,
+      1.027475,
+      0.12118
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.006396,
+      1.015595,
+      0.122886
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.006222,
+      1.003629,
+      0.123868
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.006044,
+      0.991633,
+      0.124301
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.005849,
+      0.979635,
+      0.124477
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.00567,
+      0.967636,
+      0.124341
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.005573,
+      0.95565,
+      0.123677
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-aorta/aorta",
+     "position": [
+      0.005663,
+      0.947679,
+      0.122844
+     ]
+    }
+   ],
+   "default_speed": 0.02,
+   "checkpoints": [],
+   "verification_status": "APPROXIMATE",
+   "method": "centerline:aorta (from aortic valve)",
+   "source": "BodyParts3D 4.0 (CC BY 4.0) 메시 기하에서 계산",
+   "notes": "cv.aorta 사본에서 Anchor 점 1개를 뺐다(Sandbox용). 원본 경로의 기하 검사 결과를 이어받지 않는다."
+  },
+  {
+   "path_id": "px.svc",
+   "name_ko": "상대정맥 → 우심방",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/superior_vena_cava",
+     "position": [
+      -0.015556,
+      1.309287,
+      0.119659
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/superior_vena_cava",
+     "position": [
+      -0.015214,
+      1.303293,
+      0.117178
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/superior_vena_cava",
+     "position": [
+      -0.015319,
+      1.29734,
+      0.11633
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/superior_vena_cava",
+     "position": [
+      -0.015411,
+      1.291358,
+      0.115787
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/superior_vena_cava",
+     "position": [
+      -0.015399,
+      1.285367,
+      0.1154
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/superior_vena_cava",
+     "position": [
+      -0.015379,
+      1.279373,
+      0.115102
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/superior_vena_cava",
+     "position": [
+      -0.015357,
+      1.276383,
+      0.114841
+     ]
+    }
+   ],
+   "default_speed": 0.02,
+   "checkpoints": [],
+   "verification_status": "APPROXIMATE",
+   "method": "centerline:superior_vena_cava",
+   "source": "BodyParts3D 4.0 (CC BY 4.0) 메시 기하에서 계산",
+   "notes": "cv.svc_to_ra 사본에서 Anchor 점 1개를 뺐다(Sandbox용). 원본 경로의 기하 검사 결과를 이어받지 않는다."
+  },
+  {
+   "path_id": "px.ivc",
+   "name_ko": "하대정맥 → 우심방",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.009231,
+      0.956726,
+      0.116704
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.009696,
+      0.968594,
+      0.118925
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.010174,
+      0.980505,
+      0.120325
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.010735,
+      0.992492,
+      0.120713
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.011158,
+      1.004483,
+      0.120311
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.011397,
+      1.016439,
+      0.119277
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.011683,
+      1.028383,
+      0.118154
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.011997,
+      1.040326,
+      0.117027
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.012256,
+      1.052267,
+      0.11586
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.012526,
+      1.06424,
+      0.11509
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.013093,
+      1.076229,
+      0.114941
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.013831,
+      1.088207,
+      0.115093
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.014603,
+      1.100183,
+      0.11503
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015139,
+      1.112169,
+      0.114796
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015393,
+      1.124167,
+      0.114888
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015421,
+      1.136167,
+      0.114957
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015425,
+      1.148167,
+      0.114985
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015426,
+      1.160167,
+      0.115023
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015422,
+      1.172167,
+      0.115045
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015422,
+      1.184167,
+      0.115044
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-vena-cava/inferior_vena_cava",
+     "position": [
+      -0.015582,
+      1.190167,
+      0.114907
+     ]
+    }
+   ],
+   "default_speed": 0.02,
+   "checkpoints": [],
+   "verification_status": "APPROXIMATE",
+   "method": "centerline:inferior_vena_cava",
+   "source": "BodyParts3D 4.0 (CC BY 4.0) 메시 기하에서 계산",
+   "notes": "cv.ivc_to_ra 사본에서 Anchor 점 1개를 뺐다(Sandbox용). 원본 경로의 기하 검사 결과를 이어받지 않는다."
+  },
+  {
+   "path_id": "px.pt_lung",
+   "name_ko": "폐동맥줄기 → 오른폐동맥 → 폐 안쪽",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+     "position": [
+      0.018738,
+      1.291542,
+      0.116758
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      0.014028,
+      1.287744,
+      0.109723
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      0.006656,
+      1.284785,
+      0.104789
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      -0.00057,
+      1.281803,
+      0.099845
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      -0.006022,
+      1.275425,
+      0.095601
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      -0.014874,
+      1.271947,
+      0.094452
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      -0.024132,
+      1.275333,
+      0.094692
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      -0.027313,
+      1.285994,
+      0.092426
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cv-pulmonary-vessels/right_pulmonary_artery",
+     "position": [
+      -0.031901,
+      1.290355,
+      0.092294
+     ]
+    }
+   ],
+   "default_speed": 0.02,
+   "checkpoints": [],
+   "verification_status": "GEOMETRY_CHECKED",
+   "method": "centerline:right_pulmonary_artery (main branch toward right lung)",
+   "source": "BodyParts3D 4.0 (CC BY 4.0) 메시 기하에서 계산",
+   "notes": "cv.pt_to_lung 사본(점 그대로). 원본 verification_status 유지."
+  }
+ ],
+ "actors": [
+  {
+   "actor_id": "hero_rbc",
+   "actor_type": "red_blood_cell",
+   "model_id": "rbc",
+   "name": "Hero 적혈구 (교육용 확대)",
+   "display_size": 0.005,
+   "path_id": "px.aorta",
+   "speed": 0.03,
+   "rotation_mode": "tangent",
+   "biological_state": {
+    "oxygenation": "oxygenated"
+   }
+  }
+ ]
+}

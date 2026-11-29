@@ -1,0 +1,874 @@
+{
+ "version": 1,
+ "generated_by": "tools/content/make_asset_manifest.py",
+ "note": "배포 가능한 해부학·개념 GLB 목록. 해부학 개념 ID(anatomical_ids)와 자산 ID를 나눈다. 계통 이름은 11개 계통 ID. 등록 구조 수와 모델 확보 수는 다르다(docs/development/ANATOMY_COVERAGE.md).",
+ "systems": [
+  {
+   "id": "skeletal",
+   "name_ko": "골격계",
+   "assets": [
+    "bp3d-rib-cage"
+   ]
+  },
+  {
+   "id": "muscular",
+   "name_ko": "근육계",
+   "assets": [
+    "bp3d-reg-diaphragm"
+   ]
+  },
+  {
+   "id": "nervous",
+   "name_ko": "신경계·감각기관",
+   "assets": [
+    "bp3d-reg-brainstem-spinal",
+    "za-reg-nerves-thyroid"
+   ]
+  },
+  {
+   "id": "cardiovascular",
+   "name_ko": "심혈관계",
+   "assets": [
+    "bp3d-cv-aorta",
+    "bp3d-cv-heart",
+    "bp3d-cv-heart-v2",
+    "bp3d-cv-heart-v2-regions",
+    "bp3d-cv-heart-v2-valves-rig",
+    "bp3d-cv-lungs-airways",
+    "bp3d-cv-preview",
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels",
+    "bp3d-cv-vena-cava",
+    "bp3d-reg-carotid-branch",
+    "nf-micro-alveolus",
+    "nf-micro-tissue-capillary",
+    "nf-micro-vessel-wall"
+   ]
+  },
+  {
+   "id": "respiratory",
+   "name_ko": "호흡기계",
+   "assets": [
+    "bp3d-cv-lungs-airways",
+    "bp3d-reg-diaphragm",
+    "nf-micro-alveolus"
+   ]
+  },
+  {
+   "id": "digestive",
+   "name_ko": "소화기계",
+   "assets": [
+    "bp3d-reg-pancreas"
+   ]
+  },
+  {
+   "id": "urinary",
+   "name_ko": "비뇨기계",
+   "assets": [
+    "bp3d-reg-kidneys-adrenals"
+   ]
+  },
+  {
+   "id": "endocrine",
+   "name_ko": "내분비계",
+   "assets": [
+    "bp3d-reg-kidneys-adrenals",
+    "bp3d-reg-pancreas",
+    "za-reg-nerves-thyroid"
+   ]
+  },
+  {
+   "id": "lymphatic_immune",
+   "name_ko": "림프·면역계",
+   "assets": []
+  },
+  {
+   "id": "integumentary",
+   "name_ko": "외피계",
+   "assets": [
+    "bp3d-body-skin",
+    "bp3d-body-skin-lod1",
+    "bp3d-body-skin-lod2",
+    "bp3d-body-skin-lod3"
+   ]
+  },
+  {
+   "id": "reproductive",
+   "name_ko": "생식계",
+   "assets": []
+  }
+ ],
+ "scale_levels": [
+  "body",
+  "organ",
+  "tissue",
+  "cell",
+  "molecule"
+ ],
+ "coordinate_systems": {
+  "bp3d": "BodyParts3D 원점, glTF Y-up (+X 환자 왼쪽, +Y 위, +Z 앞), m. glTF (x,y,z) = (X,Z,-Y)×0.001",
+  "z-anatomy-aligned": "Z-Anatomy 좌표에서 측정한 평행 이동 T = (+0.0013, +0.0975, +0.0643) m(Blender Z-up)를 빼서 BodyParts3D 원점에 맞춤(정렬 근사)",
+  "concept": "개념 모델 공간 (실제 인체 좌표 아님)"
+ },
+ "lod_groups": {
+  "bp3d-body-skin": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "assets": [
+  {
+   "asset_id": "bp3d-cv-heart",
+   "url": "assets/anatomy/cardiovascular/heart.glb",
+   "display_name": "Heart (심장)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [
+    "cv.cardiac_veins",
+    "cv.coronary_arteries",
+    "cv.heart",
+    "cv.left_atrium",
+    "cv.left_atrium.cavity",
+    "cv.left_atrium.wall",
+    "cv.left_ventricle",
+    "cv.left_ventricle.cavity",
+    "cv.papillary_muscles",
+    "cv.right_atrium",
+    "cv.right_atrium.cavity",
+    "cv.right_atrium.wall",
+    "cv.right_ventricle",
+    "cv.right_ventricle.cavity",
+    "cv.valve.aortic",
+    "cv.valve.mitral",
+    "cv.valve.pulmonary",
+    "cv.valve.tricuspid",
+    "cv.valves"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-heart",
+   "lod_level": 0,
+   "file_size": 2069080,
+   "triangles": 102802,
+   "mesh_count": 13,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "a16ee2cc55eb8b71860e47060c23d35d78cb98c45d47349c229926b63a446bcc"
+  },
+  {
+   "asset_id": "bp3d-cv-aorta",
+   "url": "assets/anatomy/cardiovascular/aorta.glb",
+   "display_name": "Aorta (대동맥)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [
+    "cv.aorta",
+    "reg.aortic_arch"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-aorta",
+   "lod_level": 0,
+   "file_size": 192468,
+   "triangles": 10188,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "dc57b0814d2b50ce5fad61c6456509488d1e42bdd852017fb5a9753fed517ebc"
+  },
+  {
+   "asset_id": "bp3d-cv-vena-cava",
+   "url": "assets/anatomy/cardiovascular/vena-cava.glb",
+   "display_name": "Venae cavae (대정맥)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [
+    "cv.inferior_vena_cava",
+    "cv.superior_vena_cava"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-vena-cava",
+   "lod_level": 0,
+   "file_size": 74192,
+   "triangles": 3678,
+   "mesh_count": 2,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "cdf157907fdad338044a230832ad84b840de01e78fdabc91df0aabc6aa271632"
+  },
+  {
+   "asset_id": "bp3d-cv-pulmonary-vessels",
+   "url": "assets/anatomy/cardiovascular/pulmonary-vessels.glb",
+   "display_name": "Pulmonary vessels (폐혈관)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [
+    "cv.left_lingular_arteries",
+    "cv.left_pulmonary_artery",
+    "cv.pulmonary_arteries",
+    "cv.pulmonary_trunk",
+    "cv.pulmonary_veins",
+    "cv.pv.left_inferior",
+    "cv.pv.left_superior",
+    "cv.pv.right_inferior",
+    "cv.pv.right_superior",
+    "cv.right_pulmonary_artery"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-pulmonary-vessels",
+   "lod_level": 0,
+   "file_size": 1445760,
+   "triangles": 71912,
+   "mesh_count": 8,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "c392ff3151bda3e015760367a63f55d3bf59245e2cec88567a52c7bcd21d5783"
+  },
+  {
+   "asset_id": "bp3d-cv-lungs-airways",
+   "url": "assets/anatomy/cardiovascular/lungs-airways.glb",
+   "display_name": "Lungs — bronchial trees (폐 기관지 가지)",
+   "anatomical_system": [
+    "respiratory",
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [
+    "cv.left_lung",
+    "cv.right_lung"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-lungs-airways",
+   "lod_level": 0,
+   "file_size": 1095016,
+   "triangles": 52866,
+   "mesh_count": 2,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "2660c327e0c161d1460305e4161cebd770f49001b6d79d42b4f9d0311c13d938"
+  },
+  {
+   "asset_id": "bp3d-cv-preview",
+   "url": "assets/anatomy/cardiovascular/cardiovascular-preview.glb",
+   "display_name": "Cardiovascular preview (심혈관계 통합)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-preview",
+   "lod_level": 0,
+   "file_size": 4875284,
+   "triangles": 241446,
+   "mesh_count": 26,
+   "dependencies": [],
+   "load_priority": 5,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "2fd90cdc85b70d9094ef9abec50f53dc820a2b6363224af4299fdeff6583988d"
+  },
+  {
+   "asset_id": "bp3d-body-skin",
+   "url": "assets/anatomy/context/body-skin.glb",
+   "display_name": "Body outline — skin (인체 외형)",
+   "anatomical_system": [
+    "integumentary"
+   ],
+   "registry_system": "context",
+   "anatomical_ids": [
+    "ctx.body_outline"
+   ],
+   "scale_level": "body",
+   "lod_group": "bp3d-body-skin",
+   "lod_level": 0,
+   "file_size": 4901116,
+   "triangles": 203382,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 4,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "57845ecf07aa9ac397dfc321a6a78e75c4c3a5042315ec3711cea9a902909561"
+  },
+  {
+   "asset_id": "bp3d-rib-cage",
+   "url": "assets/anatomy/context/rib-cage.glb",
+   "display_name": "Rib cage (흉곽)",
+   "anatomical_system": [
+    "skeletal"
+   ],
+   "registry_system": "context",
+   "anatomical_ids": [
+    "ctx.costal_cartilages",
+    "ctx.left_ribs",
+    "ctx.rib_cage",
+    "ctx.right_ribs",
+    "ctx.sternum"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-rib-cage",
+   "lod_level": 0,
+   "file_size": 3583268,
+   "triangles": 194110,
+   "mesh_count": 4,
+   "dependencies": [],
+   "load_priority": 4,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — PART-OF tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "084fae138d5a2e7cf370a19cde9eaf38de598275fcabcbeeb24ed35b1263157a"
+  },
+  {
+   "asset_id": "bp3d-cv-heart-v2",
+   "url": "assets/anatomy/cardiovascular/heart-v2.glb",
+   "display_name": "Heart v2 (심장, 심실 벽·첨판 분리)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular-v2",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-heart-v2",
+   "lod_level": 0,
+   "file_size": 2806272,
+   "triangles": 140244,
+   "mesh_count": 21,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A + PART-OF trees, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "92b5e58a5c3d03ac909718c46cfa21d5bfdd88282c3ba2ed493f1b8ec1223146"
+  },
+  {
+   "asset_id": "bp3d-cv-systemic-vessels",
+   "url": "assets/anatomy/cardiovascular/systemic-vessels.glb",
+   "display_name": "Systemic vessels (체순환 주요 동맥·정맥)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "systemic-vessels",
+   "anatomical_ids": [
+    "cv.brachiocephalic_artery",
+    "cv.left_brachiocephalic_vein",
+    "cv.left_common_carotid_artery",
+    "cv.left_common_iliac_vein",
+    "cv.left_subclavian_artery",
+    "cv.right_axillary_artery",
+    "cv.right_axillary_vein",
+    "cv.right_basilic_vein",
+    "cv.right_brachial_artery",
+    "cv.right_brachiocephalic_vein",
+    "cv.right_cephalic_vein",
+    "cv.right_common_carotid_artery",
+    "cv.right_common_iliac_artery",
+    "cv.right_common_iliac_vein",
+    "cv.right_external_iliac_artery",
+    "cv.right_external_iliac_vein",
+    "cv.right_femoral_artery",
+    "cv.right_femoral_vein",
+    "cv.right_great_saphenous_vein",
+    "cv.right_internal_jugular_vein",
+    "cv.right_subclavian_artery",
+    "cv.right_subclavian_vein",
+    "reg.right_common_carotid"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-systemic-vessels",
+   "lod_level": 0,
+   "file_size": 1577564,
+   "triangles": 85732,
+   "mesh_count": 22,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "f3ecddc8392b6154d24d26cc5e96e53215d15f2b10a5e74c9344e7b27041527a"
+  },
+  {
+   "asset_id": "bp3d-reg-brainstem-spinal",
+   "url": "assets/anatomy/regulation/medulla-spinal-cord.glb",
+   "display_name": "Medulla oblongata & spinal cord (숨뇌·척수)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "regulation-prep",
+   "anatomical_ids": [
+    "reg.medulla_oblongata",
+    "reg.spinal_cord"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-reg-brainstem-spinal",
+   "lod_level": 0,
+   "file_size": 244848,
+   "triangles": 12824,
+   "mesh_count": 2,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A + PART-OF trees, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "1dab489151cba07f1c876e1692fcf8fbd973f5bd547266d1e0c783b04e2acac8"
+  },
+  {
+   "asset_id": "bp3d-reg-kidneys-adrenals",
+   "url": "assets/anatomy/regulation/kidneys-adrenals.glb",
+   "display_name": "Kidneys & adrenal glands (콩팥·부신)",
+   "anatomical_system": [
+    "urinary",
+    "endocrine"
+   ],
+   "registry_system": "regulation-prep",
+   "anatomical_ids": [
+    "reg.left_adrenal_gland",
+    "reg.left_kidney",
+    "reg.right_adrenal_gland",
+    "reg.right_kidney"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-reg-kidneys-adrenals",
+   "lod_level": 0,
+   "file_size": 213028,
+   "triangles": 11582,
+   "mesh_count": 4,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "d0654fd281d65ce93e018f13c91e3a7dac6d0f3b472c1bdf5b8dc7624d591460"
+  },
+  {
+   "asset_id": "bp3d-reg-diaphragm",
+   "url": "assets/anatomy/regulation/diaphragm.glb",
+   "display_name": "Diaphragm (가로막)",
+   "anatomical_system": [
+    "muscular",
+    "respiratory"
+   ],
+   "registry_system": "regulation-prep",
+   "anatomical_ids": [
+    "reg.diaphragm"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-reg-diaphragm",
+   "lod_level": 0,
+   "file_size": 1265116,
+   "triangles": 68522,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "72ceb31664bf427a3f5bc178b6632d70fb55c4622d47a07a1c83e27a05ca901c"
+  },
+  {
+   "asset_id": "bp3d-reg-pancreas",
+   "url": "assets/anatomy/regulation/pancreas.glb",
+   "display_name": "Pancreas (이자)",
+   "anatomical_system": [
+    "digestive",
+    "endocrine"
+   ],
+   "registry_system": "regulation-prep",
+   "anatomical_ids": [
+    "reg.pancreas"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-reg-pancreas",
+   "lod_level": 0,
+   "file_size": 89748,
+   "triangles": 4890,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "69d37a8e0c47df1add40d9348b18cf869cad6e15a807c72221ca37ac617f028f"
+  },
+  {
+   "asset_id": "bp3d-reg-carotid-branch",
+   "url": "assets/anatomy/regulation/internal-carotid.glb",
+   "display_name": "Right internal carotid artery (오른속목동맥 — 목동맥팽대 위치 표시용)",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "regulation-prep",
+   "anatomical_ids": [
+    "reg.right_internal_carotid"
+   ],
+   "scale_level": "organ",
+   "lod_group": "bp3d-reg-carotid-branch",
+   "lod_level": 0,
+   "file_size": 24632,
+   "triangles": 1272,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "BodyParts3D 4.0 (Database Center for Life Science) — IS-A tree, derived",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "SOURCE_TRACED (ids, element files, bbox checked); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "07b0220bdabea7a33e5481a684d08ae2dbbc543b6a4f10dac66eed6810fbeb79"
+  },
+  {
+   "asset_id": "bp3d-cv-heart-v2-regions",
+   "url": "assets/anatomy/cardiovascular/heart-v2-ventricle-regions.glb",
+   "display_name": "wall of ventricle (FJ2428) split into LV free wall / RV free wall / septal regio",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-heart-v2-regions",
+   "lod_level": 0,
+   "file_size": 1332368,
+   "triangles": 37442,
+   "mesh_count": 3,
+   "dependencies": [],
+   "load_priority": 3,
+   "source": "BodyParts3D 4.0 IS-A FJ2428 + PART-OF cavities FJ2422, FJ2423 — derived (geometric split)",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "GEOMETRY_DERIVED split (face-to-cavity distance, septum = between both cavities within 15 mm); NOT an anatomical segmentation; NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "a32b41a9d551a529823f969ccf5ae507559326e6c86eb0eb7369ec4fb53d5ae2"
+  },
+  {
+   "asset_id": "bp3d-cv-heart-v2-valves-rig",
+   "url": "assets/anatomy/cardiovascular/heart-v2-valves-rig.glb",
+   "display_name": "11 valve leaflets/cusps (incl. chordae in AV leaflet elements) + 5 papillary mus",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular",
+   "anatomical_ids": [],
+   "scale_level": "organ",
+   "lod_group": "bp3d-cv-heart-v2-valves-rig",
+   "lod_level": 0,
+   "file_size": 1318848,
+   "triangles": 38792,
+   "mesh_count": 16,
+   "dependencies": [],
+   "load_priority": 3,
+   "source": "BodyParts3D 4.0 PART-OF leaflet/cusp/papillary OBJs — derived (rig)",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "EDUCATIONAL_APPROXIMATION (hinge-rotation shape keys); not tissue deformation; NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "7940aa2b4ba2df059203a5e1bdee9b06288d4b72d20fce33413d6fc1a7b3412c"
+  },
+  {
+   "asset_id": "nf-micro-alveolus",
+   "url": "assets/micro/alveolus-concept.glb",
+   "display_name": "alveolar sac (cut-away), alveolar wall, pulmonary capillary network, exchange-zo",
+   "anatomical_system": [
+    "respiratory",
+    "cardiovascular"
+   ],
+   "registry_system": "respiratory/cardiovascular (micro)",
+   "anatomical_ids": [],
+   "scale_level": "tissue",
+   "lod_group": "nf-micro-alveolus",
+   "lod_level": 0,
+   "file_size": 689904,
+   "triangles": 27616,
+   "mesh_count": 54,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "Project-made (tools/blender/make_micro_concepts.py)",
+   "source_category": "Self-made",
+   "license": "Project-made (same terms as this repository)",
+   "license_file": "assets/licenses/nf-micro-concept.md",
+   "attribution": "NURSE FLOW 3D project",
+   "coordinate_system": "concept",
+   "verification_status": "CONCEPTUAL; simplified educational shapes; NOT an anatomical model; NOT medically verified",
+   "anatomy_review_status": "CONCEPTUAL (not an anatomical model)",
+   "sha256": "b00ff5719646f1edca3562fe82c48b720807cb29aa73d3f55b08ae1d7b9e213c"
+  },
+  {
+   "asset_id": "nf-micro-tissue-capillary",
+   "url": "assets/micro/tissue-capillary-concept.glb",
+   "display_name": "arteriole with smooth muscle rings, capillary network, venule, tissue cells, RBC",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular (micro)",
+   "anatomical_ids": [],
+   "scale_level": "tissue",
+   "lod_group": "nf-micro-tissue-capillary",
+   "lod_level": 0,
+   "file_size": 514616,
+   "triangles": 16652,
+   "mesh_count": 85,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "Project-made (tools/blender/make_micro_concepts.py)",
+   "source_category": "Self-made",
+   "license": "Project-made (same terms as this repository)",
+   "license_file": "assets/licenses/nf-micro-concept.md",
+   "attribution": "NURSE FLOW 3D project",
+   "coordinate_system": "concept",
+   "verification_status": "CONCEPTUAL; simplified educational shapes; NOT an anatomical model; NOT medically verified",
+   "anatomy_review_status": "CONCEPTUAL (not an anatomical model)",
+   "sha256": "494f5f83ae001c46f4fb15736fcb51af9704fe22a7a01d2d460ea0625786aa39"
+  },
+  {
+   "asset_id": "nf-micro-vessel-wall",
+   "url": "assets/micro/vessel-wall-concept.glb",
+   "display_name": "artery wall cross-section 270°: intima, internal elastic lamina, media + smooth ",
+   "anatomical_system": [
+    "cardiovascular"
+   ],
+   "registry_system": "cardiovascular (micro)",
+   "anatomical_ids": [],
+   "scale_level": "tissue",
+   "lod_group": "nf-micro-vessel-wall",
+   "lod_level": 0,
+   "file_size": 1905060,
+   "triangles": 46648,
+   "mesh_count": 8,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "Project-made (tools/blender/make_micro_concepts.py)",
+   "source_category": "Self-made",
+   "license": "Project-made (same terms as this repository)",
+   "license_file": "assets/licenses/nf-micro-concept.md",
+   "attribution": "NURSE FLOW 3D project",
+   "coordinate_system": "concept",
+   "verification_status": "CONCEPTUAL; simplified educational shapes; NOT an anatomical model; NOT medically verified",
+   "anatomy_review_status": "CONCEPTUAL (not an anatomical model)",
+   "sha256": "5238917362ba92a073bff2bb26d7a15343cc9895652942329d0c15a5ab820895"
+  },
+  {
+   "asset_id": "za-reg-nerves-thyroid",
+   "url": "assets/anatomy/regulation/za-nerves-thyroid.glb",
+   "display_name": "thyroid gland; left/right vagus nerve; left/right sympathetic trunk; left/right ",
+   "anatomical_system": [
+    "nervous",
+    "endocrine"
+   ],
+   "registry_system": "nervous/endocrine (STEP 04-C prep)",
+   "anatomical_ids": [
+    "reg.left_vagus_nerve",
+    "reg.right_vagus_nerve",
+    "reg.sympathetic_trunk",
+    "reg.thyroid_gland"
+   ],
+   "scale_level": "organ",
+   "lod_group": "za-reg-nerves-thyroid",
+   "lod_level": 0,
+   "file_size": 3727116,
+   "triangles": 164440,
+   "mesh_count": 7,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "Z-Anatomy Startup.blend (Z-Anatomy.zip) — derived, separate file",
+   "source_category": "Z-Anatomy",
+   "license": "CC-BY-SA-4.0",
+   "license_file": "assets/licenses/z-anatomy.md",
+   "attribution": "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; includes BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; vagus may be adapted from \"Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0\"",
+   "coordinate_system": "z-anatomy-aligned",
+   "verification_status": "LICENSE_CHECKED per object (not NC items); ALIGNED by measured translation (right vagus to right CCA median 12.6 mm); NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "f895c59ee5d195d5f127f49f596c858c634113f93b059300b381d279f974ddd0"
+  },
+  {
+   "asset_id": "bp3d-body-skin-lod1",
+   "url": "assets/anatomy/context/body-skin-lod1.glb",
+   "display_name": "skin (body outline) — LOD 1 of bp3d-body-skin",
+   "anatomical_system": [
+    "integumentary"
+   ],
+   "registry_system": "context (integumentary outline)",
+   "anatomical_ids": [
+    "ctx.body_outline"
+   ],
+   "scale_level": "body",
+   "lod_group": "bp3d-body-skin",
+   "lod_level": 1,
+   "file_size": 1481568,
+   "triangles": 81351,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 4,
+   "source": "BodyParts3D 4.0 PART-OF FJ2810 via assets/anatomy/context/body-skin.glb — derived (decimated LOD)",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "GEOMETRY_CHECKED LOD (distance to LOD0 surface: LOD→src mean 0.054 / p95 0.123 / max 0.214 mm; src→LOD mean 0.052 / p95 0.118 / max 0.23 mm; bbox Δ 0.1 mm); context model only; NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "a344c97d1c793751abea893ca5ce747e6917e0743f3e011042b7d737069bd494"
+  },
+  {
+   "asset_id": "bp3d-body-skin-lod2",
+   "url": "assets/anatomy/context/body-skin-lod2.glb",
+   "display_name": "skin (body outline) — LOD 2 of bp3d-body-skin",
+   "anatomical_system": [
+    "integumentary"
+   ],
+   "registry_system": "context (integumentary outline)",
+   "anatomical_ids": [
+    "ctx.body_outline"
+   ],
+   "scale_level": "body",
+   "lod_group": "bp3d-body-skin",
+   "lod_level": 2,
+   "file_size": 452576,
+   "triangles": 24405,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 4,
+   "source": "BodyParts3D 4.0 PART-OF FJ2810 via assets/anatomy/context/body-skin.glb — derived (decimated LOD)",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "GEOMETRY_CHECKED LOD (distance to LOD0 surface: LOD→src mean 0.169 / p95 0.359 / max 0.956 mm; src→LOD mean 0.162 / p95 0.383 / max 0.841 mm; bbox Δ 0.345 mm); context model only; NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "2e23b09daeb39557f40d4281efd2eb22e7490cece64af887dbe4c867135c06ee"
+  },
+  {
+   "asset_id": "bp3d-body-skin-lod3",
+   "url": "assets/anatomy/context/body-skin-lod3.glb",
+   "display_name": "skin (body outline) — LOD 3 of bp3d-body-skin",
+   "anatomical_system": [
+    "integumentary"
+   ],
+   "registry_system": "context (integumentary outline)",
+   "anatomical_ids": [
+    "ctx.body_outline"
+   ],
+   "scale_level": "body",
+   "lod_group": "bp3d-body-skin",
+   "lod_level": 3,
+   "file_size": 113824,
+   "triangles": 6100,
+   "mesh_count": 1,
+   "dependencies": [],
+   "load_priority": 4,
+   "source": "BodyParts3D 4.0 PART-OF FJ2810 via assets/anatomy/context/body-skin.glb — derived (decimated LOD)",
+   "source_category": "BodyParts3D",
+   "license": "CC-BY-4.0",
+   "license_file": "assets/licenses/bodyparts3d.md",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "coordinate_system": "bp3d",
+   "verification_status": "GEOMETRY_CHECKED LOD (distance to LOD0 surface: LOD→src mean 0.573 / p95 1.161 / max 2.203 mm; src→LOD mean 0.568 / p95 1.369 / max 3.198 mm; bbox Δ 1.177 mm); context model only; NOT medically verified",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "14cde976e4cd322e548ae1b42e5aa54171b0b82f09797df4a92787fcd5c4ef6a"
+  }
+ ]
+}

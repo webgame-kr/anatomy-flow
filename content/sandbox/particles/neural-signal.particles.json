@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "scene_id": "px_neural",
+ "note": "엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "particle_types": {
+  "action_potential": {
+   "render": "points",
+   "size": 0.05,
+   "color": "#ffd23f",
+   "name_ko": "활동전위 효과 (표시용)"
+  },
+  "neurotransmitter": {
+   "render": "points",
+   "size": 0.025,
+   "color": "#ffd23f",
+   "states": {
+    "bound": "#46a758"
+   },
+   "name_ko": "신경전달물질 (표시용)"
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.ap",
+   "particle_type": "action_potential",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "px.axon",
+   "spawn_condition": "manual",
+   "emission_rate": 80,
+   "max_particles": 120,
+   "lifetime": [
+    1.6,
+    1.8
+   ],
+   "speed": [
+    0.9,
+    1.0
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.03
+   },
+   "stop_condition": {
+    "after_s": 0.6
+   }
+  },
+  {
+   "emitter_id": "em.nt",
+   "particle_type": "neurotransmitter",
+   "emitter_type": "volume",
+   "mode": "burst",
+   "burst_count": 160,
+   "max_particles": 400,
+   "spawn_condition": "manual",
+   "source": [
+    0.12,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.25,
+    0.25
+   ],
+   "lifetime": [
+    5,
+    6
+   ],
+   "speed": [
+    0.15,
+    0.25
+   ],
+   "motion": {
+    "mode": "seek",
+    "end": "bind",
+    "targets": [
+     [
+      0.39,
+      0.15,
+      0.1
+     ],
+     [
+      0.39,
+      -0.1,
+      0.15
+     ],
+     [
+      0.39,
+      0.05,
+      -0.15
+     ],
+     [
+      0.39,
+      -0.18,
+      -0.05
+     ],
+     [
+      0.39,
+      0.2,
+      -0.12
+     ]
+    ],
+    "target_radius": 0.03,
+    "jitter": 0.4
+   }
+  },
+  {
+   "emitter_id": "em.nt_free",
+   "particle_type": "neurotransmitter",
+   "emitter_type": "volume",
+   "mode": "burst",
+   "burst_count": 120,
+   "max_particles": 300,
+   "spawn_condition": "manual",
+   "source": [
+    0.22,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.08,
+    0.4,
+    0.4
+   ],
+   "lifetime": [
+    3,
+    4
+   ],
+   "speed": [
+    0.05,
+    0.08
+   ],
+   "motion": {
+    "mode": "wander",
+    "end": "die",
+    "bounds": {
+     "min": [
+      0.14,
+      -0.3,
+      -0.3
+     ],
+     "max": [
+      0.36,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  }
+ ],
+ "scene_objects": {
+  "receptors": [
+   [
+    0.39,
+    0.15,
+    0.1
+   ],
+   [
+    0.39,
+    -0.1,
+    0.15
+   ],
+   [
+    0.39,
+    0.05,
+    -0.15
+   ],
+   [
+    0.39,
+    -0.18,
+    -0.05
+   ],
+   [
+    0.39,
+    0.2,
+    -0.12
+   ]
+  ]
+ }
+}

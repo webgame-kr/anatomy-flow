@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "scene_id": "px_gas",
+ "note": "엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "particle_types": {
+  "oxygen": {
+   "render": "points",
+   "size": 0.03,
+   "color": "#2f8cff",
+   "name_ko": "산소 (표시용)"
+  },
+  "carbon_dioxide": {
+   "render": "points",
+   "size": 0.03,
+   "color": "#b0b4ba",
+   "name_ko": "이산화탄소 (표시용)"
+  },
+  "red_blood_cell": {
+   "render": "mesh",
+   "model": "rbc",
+   "size": 0.05,
+   "color": "#c7253e",
+   "states": {
+    "oxygenated": "#d62839",
+    "deoxygenated": "#8a1c3c"
+   },
+   "orient": "tangent"
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.rbc_cap",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "px.cap_in",
+   "emission_rate": 6,
+   "max_particles": 120,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.1,
+    0.14
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "branch",
+    "spread_along": false,
+    "offset_radius": 0.015,
+    "next": {
+     "px.cap_in": [
+      {
+       "path_id": "px.cap_a",
+       "weight": 1
+      },
+      {
+       "path_id": "px.cap_b",
+       "weight": 1
+      },
+      {
+       "path_id": "px.cap_c",
+       "weight": 1
+      }
+     ],
+     "px.cap_a": [
+      {
+       "path_id": "px.cap_out",
+       "weight": 1
+      }
+     ],
+     "px.cap_b": [
+      {
+       "path_id": "px.cap_out",
+       "weight": 1
+      }
+     ],
+     "px.cap_c": [
+      {
+       "path_id": "px.cap_out",
+       "weight": 1
+      }
+     ]
+    },
+    "state_on_path": {
+     "px.cap_out": "oxygenated"
+    }
+   },
+   "initial_state": "deoxygenated"
+  },
+  {
+   "emitter_id": "em.o2",
+   "particle_type": "oxygen",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "source": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "emission_rate": 60,
+   "max_particles": 600,
+   "lifetime": [
+    4,
+    6
+   ],
+   "speed": [
+    0.06,
+    0.1
+   ],
+   "motion": {
+    "mode": "diffuse",
+    "end": "die",
+    "targets": [
+     [
+      0.0,
+      0.63,
+      0.0
+     ],
+     [
+      0.0,
+      0.3936,
+      -0.4919
+     ],
+     [
+      0.0,
+      0.4185,
+      0.4709
+     ],
+     [
+      -0.4645,
+      0.4129,
+      -0.1032
+     ],
+     [
+      0.4645,
+      0.4129,
+      -0.1032
+     ]
+    ],
+    "target_radius": 0.06
+   }
+  },
+  {
+   "emitter_id": "em.co2",
+   "particle_type": "carbon_dioxide",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "paths": [
+    {
+     "path_id": "px.cap_a"
+    },
+    {
+     "path_id": "px.cap_b"
+    },
+    {
+     "path_id": "px.cap_c"
+    }
+   ],
+   "emission_rate": 50,
+   "max_particles": 500,
+   "lifetime": [
+    4,
+    6
+   ],
+   "speed": [
+    0.06,
+    0.1
+   ],
+   "motion": {
+    "mode": "diffuse",
+    "end": "die",
+    "target": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "target_radius": 0.25
+   }
+  }
+ ]
+}

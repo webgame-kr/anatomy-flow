@@ -448,6 +448,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     engine.kit.motion.pauseAll();
     engine.anim.pauseAll();
     engine.scale.pause();
+    if (engine.particles) engine.particles.pause();   // STEP 04-D: 배경 입자도 멈춘다
     engine.camera.stopFollow();
     session.hold('pause');
     sm.to('paused', 'user');
@@ -461,6 +462,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     engine.kit.motion.resumeAll();
     engine.anim.resumeAll();
     engine.scale.resume();
+    if (engine.particles) engine.particles.resume();
     if (back === 'transitioning' && options.cameraMode === 'auto' && !options.reducedMotion) engine.camera.startFollow(actorId());
     session.release('pause');
     sm.to(back, 'resume');
@@ -542,7 +544,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
       if (k === 'showPath') engine.kit.paths.setShowPaths(!!v);
       if (k === 'cameraMode' && v === 'free') engine.camera.stopFollow();
       if (k === 'reducedMotion' && v) engine.camera.stopFollow();
-      if (k === 'reducedMotion') { engine.scale.setReducedMotion(!!v); engine.anim.setReducedMotion(!!v); if (engine.signals) engine.signals.setReducedMotion(!!v); }
+      if (k === 'reducedMotion') { engine.scale.setReducedMotion(!!v); engine.anim.setReducedMotion(!!v); if (engine.signals) engine.signals.setReducedMotion(!!v); if (engine.setDecorativeParticles) engine.setDecorativeParticles(!v); }
       emit('options');
     },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },

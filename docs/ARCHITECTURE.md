@@ -151,3 +151,24 @@ py/content_loader.py ─── + version 2 별칭 변환(upgrade), 3D 필드 검
 - JS(`js/physiology/`): `signal-manager`(command-runner의 `signal_emit` 처리, Actor·Path 재사용), `physiology-monitor`(Play 상태·그래프·자유 실험·자동 관찰), `physiology-editor`(Sandbox 편집기). 생리 값은 Python 스냅샷으로만 표시한다.
 - Python은 상태가 바뀔 때만 부른다(정답·실험 입력·관찰 시작). 프레임마다 부르지 않는다. 그래프도 상태가 바뀔 때만 다시 그린다.
 - 명세: `docs/FLOW_SPEC_v0.1.md` 8장.
+
+
+## 입자·스트리밍·성능 (STEP 04-D)
+```
+js/particles/
+ ├ particle-pool.js ──── TypedArray 슬롯 풀(생성·반납·재사용, 용량은 늘 때만), Seed 난수
+ ├ particle-emitter.js ─ Emitter 정의 검사·상태·발생 개수(품질 배율과 생리 배율 분리)
+ ├ instanced-renderer.js 종류별 InstancedMesh / Points, 행렬 직접 기록, Bounding Sphere 갱신, instanceId 선택
+ ├ particle-engine.js ── 이동(경로 LUT·분기·무작위·접근·결합·확산·분산), 수명, 명령 처리기(particle_*, emitter_*)
+ └ particle-panel.js ─── Sandbox 패널 (장면 데이터의 particle_actions, 스트리밍·LOD·캐시 표시)
+js/engine/
+ ├ asset-cache.js ────── 원본 보관 + 복제본(Geometry·Material 공유), 참조 수, 예산 정리, 늦은 결과 무시
+ ├ asset-streaming.js ── 매니페스트 질의(계통·구조·규모·LOD), 우선순위 큐, 세션, 미리 불러오기, 해제
+ ├ lod-manager.js ────── 화면 크기 기준 LOD 교체(있는 수준만), 고해상도 고정 조건, 상태·선택 이어 받기
+ ├ quality-manager.js ── Low·Medium·High·Ultra·Auto (왕복 방지)
+ └ performance-monitor.js 프레임 간격·처리 시간 분포, Draw Call·삼각형·자원 수, CSV/JSON 내보내기
+```
+- 프레임 루프: `anim.tick` → `kit.tick`(경로·Hero 이동) → `particles.update`(배경 입자) → `lod.tick`(0.25초마다 판단) → `camera.tick` → render. viewport가 `onFrameTime(간격, 처리 시간)`을 성능 모니터·Auto 품질에 넘긴다.
+- Scene Manager는 `cache`가 있으면 모델을 캐시 복제본으로 받고, 장면을 내릴 때 참조를 돌려준다(Sandbox). Play·Explorer의 Anatomy Manager는 기존 로더를 그대로 쓴다.
+- Python은 입자를 프레임마다 다루지 않는다. 명령 검사(`scene_commands.check_particle`)와 생리 바인딩(`physiology_commands`, `kind: particles`)만 한다.
+- 명세: `docs/FLOW_SPEC_v0.1.md` 9장.

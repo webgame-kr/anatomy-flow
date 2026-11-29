@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "scene_id": "cardiovascular",
+ "note": "Play 배경 입자(장식). 엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "particle_types": {},
+ "emitters": [
+  {
+   "emitter_id": "em.bg_venous",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "paths": [
+    {
+     "path_id": "cv.svc_to_ra",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.ivc_to_ra",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.ra_to_rv",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.rv_to_pt",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.pt_to_lung",
+     "weight": 1
+    }
+   ],
+   "emission_rate": 40,
+   "max_particles": 400,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.012,
+    0.02
+   ],
+   "scale": 0.5,
+   "initial_state": "deoxygenated",
+   "motion": {
+    "mode": "path",
+    "end": "loop",
+    "offset_radius": 0.004
+   }
+  },
+  {
+   "emitter_id": "em.bg_arterial",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "paths": [
+    {
+     "path_id": "cv.pv_to_la",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.la_to_lv",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.lv_to_av",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.aorta",
+     "weight": 2
+    }
+   ],
+   "emission_rate": 40,
+   "max_particles": 400,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.015,
+    0.025
+   ],
+   "scale": 0.5,
+   "initial_state": "oxygenated",
+   "motion": {
+    "mode": "path",
+    "end": "loop",
+    "offset_radius": 0.004
+   }
+  }
+ ]
+}

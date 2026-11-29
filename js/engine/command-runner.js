@@ -46,7 +46,7 @@ export function createCommandRunner(manager, ctx = {}) {
 
   // 시간이 걸리는 확장 명령 처리기 (이동, 스케일 전환): handles/validate/run, 결과는 {status}
   // STEP 04-C: ctx.physiology = 생리 신호 표시(signal_emit)
-  const handlerOf = (cmd) => [ctx.motion, ctx.scale, ctx.animation, ctx.physiology].find((h) => h && h.handles(cmd.action)) || null;
+  const handlerOf = (cmd) => [ctx.motion, ctx.scale, ctx.animation, ctx.physiology, ctx.particles].find((h) => h && h.handles(cmd.action)) || null;
   const isMotion = (cmd) => !!handlerOf(cmd);
 
   function validateAction(cmd) {

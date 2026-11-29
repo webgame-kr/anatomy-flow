@@ -141,6 +141,24 @@ doc = {
     'animations': anims, 'structures': structures, 'timelines': [],
     'motion': {'scene_id': 'concept.physiology', 'marker_size': 0.02, 'paths': paths, 'actors': actors},
     'labels': labels,
+    # STEP 04-D: 배경 입자 Emitter. 발생 배율은 생리 상태 바인딩(kind particles)이 정한다(기준 상태 0 → 입자 없음).
+    # 입자 수는 화면 표현이다. 실제 호르몬 농도·효소 양이 아니다.
+    'particles': {
+        'note': '교육용 표시. 입자 수는 실제 농도가 아니다. 생리 값은 Python이 정하고, 그래픽 품질은 화면 개수만 바꾼다.',
+        'particle_types': {'enzyme': {'render': 'points', 'size': 0.035, 'color': '#f5d90a'},
+                           'hormone': {'render': 'points', 'size': 0.04, 'color': '#b07de8'}},
+        'emitters': [
+            {'emitter_id': 'em.phy.renin', 'particle_type': 'enzyme', 'emitter_type': 'path', 'mode': 'continuous', 'path_id': 'phy.path.kidney_liver', 'rate_scale': 0,
+             'emission_rate': 10, 'max_particles': 60, 'lifetime': [0, 0], 'speed': [0.25, 0.35], 'motion': {'mode': 'path', 'end': 'die', 'spread_along': False, 'offset_radius': 0.04}},
+            {'emitter_id': 'em.phy.ang2', 'particle_type': 'hormone', 'emitter_type': 'path', 'mode': 'continuous',
+             'paths': [{'path_id': 'phy.path.lung_vessel'}, {'path_id': 'phy.path.lung_adrenal'}], 'rate_scale': 0,
+             'emission_rate': 12, 'max_particles': 80, 'lifetime': [0, 0], 'speed': [0.25, 0.35], 'motion': {'mode': 'path', 'end': 'die', 'spread_along': False, 'offset_radius': 0.04}},
+            {'emitter_id': 'em.phy.aldo', 'particle_type': 'hormone', 'emitter_type': 'path', 'mode': 'continuous', 'path_id': 'phy.path.adrenal_tubule', 'rate_scale': 0,
+             'emission_rate': 10, 'max_particles': 60, 'lifetime': [0, 0], 'speed': [0.25, 0.35], 'motion': {'mode': 'path', 'end': 'die', 'spread_along': False, 'offset_radius': 0.04}},
+            {'emitter_id': 'em.phy.adh', 'particle_type': 'hormone', 'emitter_type': 'path', 'mode': 'continuous', 'path_id': 'phy.path.pituitary_tubule', 'rate_scale': 0,
+             'emission_rate': 10, 'max_particles': 60, 'lifetime': [0, 0], 'speed': [0.25, 0.35], 'motion': {'mode': 'path', 'end': 'die', 'spread_along': False, 'offset_radius': 0.04}},
+        ],
+    },
     'generator': 'tools/content/make_physiology_concept.py',
 }
 out = os.path.join(ROOT, 'content', 'animations', 'physiology-concept.json')

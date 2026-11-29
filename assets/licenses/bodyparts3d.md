@@ -37,3 +37,10 @@
   - `cardiovascular/heart-v2-ventricle-regions.glb` — FJ2428 심실 벽의 면을 좌·우 심실 내강까지 거리로 나눠 좌심실 자유벽·우심실 자유벽·중격 영역 3개 객체로 분리하고, 내강 중심 쪽으로 당기는 Shape Key `contract`를 더했다(`tools/blender/split_ventricle_wall.py`). 기하 분할이며 해부학적 경계가 아니다.
   - `cardiovascular/heart-v2-valves-rig.glb` — 첨판 11개와 유두근 5개에 개폐 Shape Key `open`(판륜 경첩 회전 근사)과 클립을 더했다(`tools/blender/rig_valves.py`). 교육용 근사이며 실제 첨판 변형이 아니다.
 - 화면 출처 표기: Sandbox 장면 HC·HV·RP의 `credits`.
+
+## STEP 04-D 추가 (2026-11-29)
+- **형태를 바꾼 파생 모델 (변경 표시):** `context/body-skin-lod1.glb`, `body-skin-lod2.glb`, `body-skin-lod3.glb`
+  - `body-skin.glb`(LOD0)를 Blender Decimate(Collapse)로 줄인 세부 수준 모델이다(`tools/blender/make_lod.py`, 비율 0.40 / 0.12 / 0.03).
+  - 노드 이름·원점·축은 LOD0과 같다.
+  - LOD0 표면까지의 거리 측정값은 각 `*.meta.json`의 `verification_status`에 있다.
+  - 맥락용 외형 모델에만 만들었다. 학습 대상 구조에는 자동 감소를 쓰지 않았다.

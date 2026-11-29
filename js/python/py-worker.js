@@ -19,7 +19,7 @@ const ALLOWED = new Set([
   'sandbox3d.toggle_visible', 'sandbox3d.arrange_circle', 'sandbox3d.get_state',
   'scene_commands.set_snapshot', 'scene_commands.demo', 'scene_commands.restore_demo',
   'scene_commands.error_test', 'scene_commands.change_scene', 'scene_commands.build',
-  'scene_commands.count_types',
+  'scene_commands.count_types', 'scene_commands.set_particles',
   // STEP 03-C 이동 명령
   'scene_commands.set_paths', 'scene_commands.route_demo', 'scene_commands.motion_error_test',
   'scene_commands.move_to',

@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "scene_id": "px_gas",
+ "description": "PB 기체 교환 — 엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "marker_size": 0.01,
+ "follow": {
+  "distance": 0.35,
+  "height": 0.12,
+  "side": 0
+ },
+ "paths": [
+  {
+   "path_id": "px.cap_in",
+   "name_ko": "모세혈관 유입 (개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -0.62,
+      -0.05,
+      -0.3
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.45,
+      0.0,
+      -0.3
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.34,
+      0.05,
+      -0.3
+     ]
+    }
+   ],
+   "default_speed": 0.15,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 04-D test scene)",
+   "notes": "폐포 개념 모델 위의 교육용 경로. 실제 모세혈관 주행이 아니다."
+  },
+  {
+   "path_id": "px.cap_a",
+   "name_ko": "모세혈관 가지 A (개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -0.34,
+      0.05,
+      -0.3
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.3746,
+      0.281,
+      -0.4214
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      0.3936,
+      -0.4919
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.3746,
+      0.281,
+      -0.4214
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.34,
+      0.05,
+      -0.3
+     ]
+    }
+   ],
+   "default_speed": 0.15,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 04-D test scene)",
+   "notes": "폐포 개념 모델 위의 교육용 경로. 실제 모세혈관 주행이 아니다."
+  },
+  {
+   "path_id": "px.cap_b",
+   "name_ko": "모세혈관 가지 B (개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -0.34,
+      0.05,
+      -0.3
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.4645,
+      0.4129,
+      -0.1032
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      0.63,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.4645,
+      0.4129,
+      -0.1032
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.34,
+      0.05,
+      -0.3
+     ]
+    }
+   ],
+   "default_speed": 0.15,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 04-D test scene)",
+   "notes": "폐포 개념 모델 위의 교육용 경로. 실제 모세혈관 주행이 아니다."
+  },
+  {
+   "path_id": "px.cap_c",
+   "name_ko": "모세혈관 가지 C (개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -0.34,
+      0.05,
+      -0.3
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.4322,
+      0.3241,
+      0.3241
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      0.4185,
+      0.4709
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.4322,
+      0.3241,
+      0.3241
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.34,
+      0.05,
+      -0.3
+     ]
+    }
+   ],
+   "default_speed": 0.15,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 04-D test scene)",
+   "notes": "폐포 개념 모델 위의 교육용 경로. 실제 모세혈관 주행이 아니다."
+  },
+  {
+   "path_id": "px.cap_out",
+   "name_ko": "모세혈관 유출 (개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      0.34,
+      0.05,
+      -0.3
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.45,
+      0.0,
+      -0.3
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.62,
+      -0.05,
+      -0.3
+     ]
+    }
+   ],
+   "default_speed": 0.15,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 04-D test scene)",
+   "notes": "폐포 개념 모델 위의 교육용 경로. 실제 모세혈관 주행이 아니다."
+  }
+ ],
+ "actors": [
+  {
+   "actor_id": "hero_rbc_gas",
+   "actor_type": "red_blood_cell",
+   "model_id": "rbc",
+   "display_size": 0.06,
+   "path_id": "px.cap_b",
+   "speed": 0.08,
+   "rotation_mode": "tangent",
+   "biological_state": {
+    "oxygenation": "deoxygenated"
+   }
+  }
+ ]
+}

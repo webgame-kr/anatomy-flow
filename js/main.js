@@ -24,6 +24,13 @@ import { createAnimationKit } from './animation/animation-kit.js';
 import { createAnimationEditor } from './animation/animation-editor.js';
 import { createSignalManager } from './physiology/signal-manager.js';
 import { createPhysiologyEditor } from './physiology/physiology-editor.js';
+import { createParticleEngine } from './particles/particle-engine.js';
+import { createParticlePanel } from './particles/particle-panel.js';
+import { createAssetCache } from './engine/asset-cache.js';
+import { createAssetStreaming, loadManifest } from './engine/asset-streaming.js';
+import { createLodManager } from './engine/lod-manager.js';
+import { createQualityManager } from './engine/quality-manager.js';
+import { createPerformanceMonitor } from './engine/performance-monitor.js';
 
 window.__nf3dBooted = true;
 
@@ -75,6 +82,8 @@ function buildEngine() {
       e.objects.tick(dt);
       e.anim.tick(dt);         // STEP 04-B: 애니메이션 (Morph 변형이 경로 점에 반영되도록 경로 갱신보다 먼저)
       e.kit.tick(dt);          // STEP 03-C: 경로 갱신과 Actor 이동 (카메라 추적보다 먼저)
+      e.particles.update(dt);  // STEP 04-D: 배경 입자 (Hero Actor와 분리, Python 호출 없음)
+      if (e.lod) e.lod.tick(dt);
       e.camera.tick(dt);
       e.selection.tick();
     },
@@ -84,6 +93,10 @@ function buildEngine() {
       dbg.objects(e.registry.size);
       if (e.selection.selectedId) e.inspector.show(e.registry.info(e.selection.selectedId));
       if (dbg.debugOn) dbg.debug(debugText(e, s));
+    },
+    onFrameTime: (interval, work, info) => {   // STEP 04-D: 성능 모니터·Auto 품질
+      if (e.perf) e.perf.frame(interval, work, info);
+      if (e.quality) e.quality.feed(interval, work);
     },
     onContextLost: () => {
       showFatal('그래픽 컨텍스트를 잃었습니다', '그래픽 드라이버가 재설정되었거나 GPU 메모리가 부족합니다. 페이지를 새로고침하세요.');
@@ -110,9 +123,11 @@ function buildEngine() {
     dbg.loading(state, d);
     if (state === 'warn') log(`모델 경고: ${d.message}`, 'warn');
   } });
+  // STEP 04-D: 모델 캐시 (같은 모델 재사용·중복 로딩 방지·예산 정리)
+  e.cache = createAssetCache({ loader: e.loader, tracker: e.tracker, log });
   e.scenes = createSceneManager({
     viewport: e.viewport, registry: e.registry, tracker: e.tracker, objects: e.objects, materials: e.materials,
-    selection: e.selection, clipping: e.clipping, camera: e.camera, loader: e.loader, log,
+    selection: e.selection, clipping: e.clipping, camera: e.camera, loader: e.loader, log, cache: e.cache,
   });
   // STEP 03-C: 경로·Actor·이동 (Sandbox에는 Anchor가 없어 scene/object_local 좌표만 쓴다)
   e.kit = createMotionKit({ scene, registry: e.registry, tracker: e.tracker, materials: e.materials, camera: e.camera, log });
@@ -121,13 +136,34 @@ function buildEngine() {
   e.kit.paths.setVertexResolver((mesh, i) => e.anim.morph.deformedVertex(mesh, i));
   // STEP 04-C: 생리 신호 표시 (signal_emit)
   e.signals = createSignalManager({ kit: e.kit, materials: e.materials, registry: e.registry, log });
+  // STEP 04-D: 입자 엔진 (배경 입자 — Object Registry에 등록하지 않는다)
+  e.particles = createParticleEngine({ scene, paths: e.kit.paths, registry: e.registry, tracker: e.tracker, log });
+  e.quality = createQualityManager();
+  e.particles.setQualityHook((m) => e.quality.setMode(m));
   e.runner = createCommandRunner(e.objects, {
     registry: e.registry, materials: e.materials, camera: e.camera, scenes: e.scenes, onLog: log,
     motion: e.kit.commands,
     animation: e.anim.commands,
     physiology: e.signals,
+    particles: e.particles,
   });
   e.anim.setRunner(e.runner);
+  // STEP 04-D: Python 왕복 시간 기록 (성능 모니터)
+  if (!client.__timed) {
+    const call0 = client.call;
+    client.call = async (...a) => { const t0 = performance.now(); try { return await call0(...a); } finally { if (e.perf) e.perf.recordPython(performance.now() - t0); } };
+    client.__timed = true;
+  }
+  e.perf = createPerformanceMonitor({
+    renderer, scene,
+    providers: {
+      '입자': () => { const st = e.particles.stats(); return { 활성: st.active, 그룹: st.groups, Emitter: st.emitters, 갱신ms: st.updateMs }; },
+      'Actor': () => e.kit.actors.ids().length,
+      '모델 캐시': () => { const c = e.cache.stats(); return { 준비: c.ready, 로딩: c.loading, 참조: c.refs, hit: c.hits, miss: c.misses }; },
+    },
+  });
+  e.quality.onChange((q) => applyQuality(e, q));
+  applyQuality(e, e.quality.settings());
   e.bridge = createPythonBridge({ client, runner: e.runner, log, guard: () => e.kit.motion.session });
 
   e.hierarchy = createHierarchyPanel($('hierarchy'), $('hier-count'), {
@@ -216,6 +252,9 @@ function wireUi(e) {
     if (kind === 'loading') {
       e.anim.unload();         // STEP 04-B: 재생·타임라인 취소, 개념 모델·Mixer 해제
       e.kit.unload();          // 이전 장면의 이동·이벤트·경로 정리 (session 증가)
+      e.particles.clear();     // STEP 04-D: 입자·Emitter·인스턴스 그룹 해제 (session 증가)
+      if (e.streaming) e.streaming.nextSession();   // 대기 중인 지연 로딩 취소, 늦게 온 결과 무시
+      if (e.lod) e.lod.clear();
       $('btn-reset').disabled = true;
       sceneSelect.disabled = true;
     }
@@ -335,6 +374,37 @@ function wireUi(e) {
   e.animEditor = createAnimationEditor({ container: $('anim-panel'), kit: e.anim, motionKit: e.kit, registry: e.registry, camera: e.camera, log });
   // STEP 04-C: 생리 상태 편집기 (Python 생리 엔진 직접 호출)
   e.physEditor = createPhysiologyEditor({ container: $('phys-panel'), client, runner: e.runner, log });
+  // STEP 04-D: 성능 모니터·입자·스트리밍 패널
+  e.perf.mount($('perf-panel'), { quality: e.quality });
+  e.pxPanel = createParticlePanel({
+    container: $('px-panel'), particles: e.particles, runCommands: (cmds, label) => runParticleCommands(e, cmds, label),
+    streaming: null, cache: e.cache, lod: null, log,
+  });
+  loadManifest('content/assets/manifest.json').then((manifest) => {
+    e.streaming = createAssetStreaming({
+      manifest, cache: e.cache, log,
+      addModel: (res, id, placement) => e.scenes.addModel(res, id, placement),
+      removeModel: (id) => e.registry.unregister(id),
+      concurrency: e.quality.settings().loadConcurrency,
+    });
+    e.lod = createLodManager({
+      streaming: e.streaming, cache: e.cache, registry: e.registry, materials: e.materials, camera3d: camera3d(e),
+      selection: e.selection, cameraCtl: e.camera, clipping: e.clipping,
+      addModel: (res, id, placement) => e.scenes.addModel(res, id, placement), removeModel: (id) => e.registry.unregister(id), log,
+    });
+    e.lod.onChange((kind, d) => {
+      if (kind !== 'swap') return;
+      for (const id of e.kit.paths.ids()) e.kit.paths.build(id);   // object_local 경로가 새 객체를 참조하도록
+      e.particles.invalidatePaths();
+      log(`LOD ${d.group}: L${d.from} → L${d.to} (${d.asset_id}, ${d.ms} ms)`);
+    });
+    e.pxPanel = createParticlePanel({
+      container: $('px-panel'), particles: e.particles, runCommands: (cmds, label) => runParticleCommands(e, cmds, label),
+      streaming: e.streaming, cache: e.cache, lod: e.lod, log,
+    });
+    applyQuality(e, e.quality.settings());
+    if (e.scenes.current) e.pxPanel.render(e.scenes.current);
+  }).catch((err) => log(`에셋 매니페스트를 읽지 못했습니다: ${err.message}`, 'error'));
   async function loadMotion(sceneDef) {
     // 애니메이션 데이터를 먼저: 개념 모델이 있어야 경로 점(object_local, mesh_vertex)이 계산된다
     if (sceneDef.animation) {
@@ -351,13 +421,28 @@ function wireUi(e) {
       }
     }
     e.animEditor.render();
-    if (!sceneDef.motion) { e.editor.render(); return; }
-    try {
-      await e.kit.loadUrl(sceneDef.motion);
-    } catch (err) {
-      log(`이동 데이터를 읽지 못했습니다: ${err.message}`, 'error');
+    if (sceneDef.motion) {
+      try {
+        await e.kit.loadUrl(sceneDef.motion);
+      } catch (err) {
+        log(`이동 데이터를 읽지 못했습니다: ${err.message}`, 'error');
+      }
     }
     e.editor.render();
+    // STEP 04-D: 입자 데이터 (경로를 쓰므로 이동 데이터 뒤에)
+    if (sceneDef.particles) {
+      try {
+        const session = e.particles.session;
+        const doc = await (await fetch(sceneDef.particles, { cache: 'no-cache' })).json();
+        if (session === e.particles.session) {
+          const r = e.particles.load(doc);
+          log(`입자 데이터: Emitter ${r.emitters}개${r.errors.length ? ` · 오류 ${r.errors.length}` : ''}`, r.errors.length ? 'warn' : '');
+        }
+      } catch (err) {
+        log(`입자 데이터를 읽지 못했습니다: ${err.message}`, 'error');
+      }
+    }
+    if (e.pxPanel) e.pxPanel.render(sceneDef);
   }
 
   // 단면 UI
@@ -449,6 +534,7 @@ async function sendSnapshot(verbose = true) {
   try {
     const r = await e.bridge.call('scene_commands.set_snapshot', e.registry.snapshot(), scenes, e.scenes.current.scene_id);
     await e.bridge.call('scene_commands.set_paths', e.kit.pathSnapshot());
+    await e.bridge.call('scene_commands.set_particles', { emitters: e.particles.emitterIds(), types: e.particles.types(), particles: [] });
     if (verbose) log(`Python 스냅샷: ${r.count}개 · 종류 ${JSON.stringify(r.types)}`);
     return r;
   } catch (err) {
@@ -573,3 +659,24 @@ window.__nf3d = {
   client,
   sendSnapshot,
 };
+
+// STEP 04-D: 그래픽 품질 적용 (화면 표현만 바꾼다. Python 상태·학습 구조는 그대로)
+function applyQuality(e, q) {
+  e.viewport.setPixelRatioCap(q.pixelRatio);
+  e.particles.setQuality({ density: q.particleDensity, maxParticles: q.maxParticles });
+  if (e.lod) e.lod.setDistanceScale(q.lodDistanceScale);
+  if (e.streaming) e.streaming.setConcurrency(q.loadConcurrency);
+}
+
+// STEP 04-D: 입자 장면 버튼 명령. Python이 준비되었으면 scene_commands.build로 검사한 뒤 실행한다
+async function runParticleCommands(e, cmds, label) {
+  if (pyReady()) {
+    await sendSnapshot(false);
+    const { summary } = await e.bridge.run('scene_commands.build', cmds);
+    if (summary) log(`${label}: 적용 ${summary.applied}${summary.failed ? ` · 실패 ${summary.failed}` : ''}`);
+    return summary;
+  }
+  const summary = await e.runner.run(cmds);
+  log(`${label} (Python 없이 JS 검사만): 적용 ${summary.applied}${summary.failed ? ` · 실패 ${summary.failed}` : ''}`);
+  return summary;
+}

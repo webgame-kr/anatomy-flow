@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "scene_id": "px_immune",
+ "description": "PD 면역 반응 — 엔진 검증용 장면(STEP 04-D). 입자 움직임은 교육용 연출이며 유체역학·화학 반응·분자 동역학 계산이 아니다. 입자 수는 실제 세포 수나 농도가 아니다.",
+ "marker_size": 0.01,
+ "follow": {
+  "distance": 0.4,
+  "height": 0.12,
+  "side": 0
+ },
+ "paths": [
+  {
+   "path_id": "px.tis_cap",
+   "name_ko": "세동맥 → 모세혈관 → 세정맥 (개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -1.3,
+      0.05,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.7,
+      0.02,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      -0.02,
+      -0.01
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.7,
+      0.02,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.3,
+      0.05,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.2,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 04-D test scene)",
+   "notes": "조직 모세혈관 개념 모델 위의 교육용 경로."
+  }
+ ],
+ "actors": []
+}

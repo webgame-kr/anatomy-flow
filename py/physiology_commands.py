@@ -22,7 +22,7 @@ contexts = {}          # 문맥 이름 -> 스냅샷 (다른 문맥에 있을 때
 info = {'context': 'mechanism', 'loaded': False, 'time_scale_ms': 600, 'next_id': 1}
 pending = {}           # 이벤트 id -> {'snap', 'events'} (확정 전)
 committed = []         # 확정한 이벤트 id (중복 방지)
-BINDING_KINDS = ('animation_speed', 'morph', 'structure_state', 'material', 'signal')
+BINDING_KINDS = ('animation_speed', 'morph', 'structure_state', 'material', 'signal', 'particles')
 SIGNAL_TYPES = ('neural_afferent', 'neural_efferent', 'hormone', 'enzyme', 'neurotransmitter', 'paracrine', 'electrical')
 MAX_SIGNAL_LOG = 30
 
@@ -388,6 +388,12 @@ def binding_command(b, var_id):
         return {'action': 'set_biological_visual_state', 'value': value, 'wait': False, 'binding': b.get('binding_id', '')}
     if kind == 'material':
         return {'action': 'set_color', 'target': b['target'], 'value': mapping[key], 'binding': b.get('binding_id', '')}
+    if kind == 'particles':
+        # STEP 04-D: 상태 단계 → Emitter 발생 배율(교육용 화면 밀도). 실제 농도·세포 수가 아니다.
+        # 그래픽 품질(입자 수)은 JS가 따로 곱한다. 여기 값은 품질과 무관하다.
+        scale = mapping[key]
+        cmd = {'action': 'emitter_set_rate', 'target': b['target'], 'scale': scale, 'binding': b.get('binding_id', '')}
+        return cmd
     return None
 
 

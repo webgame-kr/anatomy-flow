@@ -1,0 +1,28 @@
+{
+  "asset_id": "bp3d-body-skin-lod2",
+  "file_name": "assets/anatomy/context/body-skin-lod2.glb",
+  "anatomical_system": "context (integumentary outline)",
+  "anatomical_structure": "skin (body outline) — LOD 2 of bp3d-body-skin",
+  "source": "BodyParts3D 4.0 PART-OF FJ2810 via assets/anatomy/context/body-skin.glb — derived (decimated LOD)",
+  "license": "CC-BY-4.0",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "processing_status": "GENERATED (tools/blender/make_lod.py, Decimate Collapse ratio 0.12)",
+  "source_category": "BodyParts3D",
+  "source_version": "4.0 obj_99",
+  "verification_status": "GEOMETRY_CHECKED LOD (distance to LOD0 surface: LOD→src mean 0.169 / p95 0.359 / max 0.956 mm; src→LOD mean 0.162 / p95 0.383 / max 0.841 mm; bbox Δ 0.345 mm); context model only; NOT medically verified",
+  "notes": "STEP 04-D LOD 시험용. 맥락용 외형(학습 대상 아님)에만 만들었다. 노드 이름 skin·원점·축은 LOD0과 같다. 혈관·판막·신경 등 형상에 민감한 모델에는 자동 감소를 쓰지 않는다.",
+  "modifications": "Decimate (Collapse, triangulate) ratio 0.12 of LOD0; same node name/origin/axes; uniform scale unchanged",
+  "license_file": "assets/licenses/bodyparts3d.md",
+  "technical_status": "BUILT; LOD swap tested in Sandbox (PS)",
+  "glb": {
+    "bytes": 452576,
+    "sha256": "2e23b09daeb39557f40d4281efd2eb22e7490cece64af887dbe4c867135c06ee",
+    "meshes": 1,
+    "mesh_nodes": [
+      "skin"
+    ],
+    "triangles": 24405,
+    "clips": [],
+    "morph_targets": []
+  }
+}

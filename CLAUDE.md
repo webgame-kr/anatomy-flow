@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 04-C(생리 상태·인과·되먹임 엔진, 혈압·심박출량·압력수용체 반사·RAAS 콘텐츠)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 04-D(입자 엔진·에셋 스트리밍·캐시·LOD·그래픽 품질·성능 모니터)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -231,13 +231,14 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
   - `tests/animation-tests.html` (26개)
   - `python tests/test_cardiac_cycle.py` (27개)
   - 이동·Play를 건드렸으면 motion-tests(32), test_lesson(63)도 실행한다.
-  - Worker 파일을 바꾸면 `WORKER_VERSION`을 올린다(현재 04c-1).
+  - Worker 파일을 바꾸면 `WORKER_VERSION`을 올린다(현재 04d-1).
 
 ## STEP 04 방향
 1. (완료: STEP 03-A~D) 해부학 모델, 레지스트리, Anchor, 이동 엔진, 학습 게임
 2. (진행: STEP 04-A) 내강 중심선 경로(GEOMETRY_CHECKED 9개), 폐·조직 모세혈관 개념 장면을 만들었다. STEP 04-B+에서 나머지 폐정맥·대동맥 가지·팔다리 혈관 경로 13개(GEOMETRY_CHECKED 9, APPROXIMATE 4)를 더했다. 남은 것은 전공자 경로 검토다. 세부 요구사항은 `references/nursing/analysis/STEP_04_REQUIREMENTS.md`에 있다(로컬 전용).
 3. (진행: STEP 04-B) 범용 애니메이션 엔진과 심장주기 개념 모델을 만들었다. STEP 04-B+에서 BodyParts3D 파생 판막 리깅·심실 벽 영역 모델(교육용 근사)을 Sandbox HV에 만들었다. Play 학습 화면 연결은 아직이다.
-   - (완료: STEP 04-C) 생리 상태·계산·인과·되먹임 엔진과 콘텐츠 3개(혈역학, 압력수용체 반사, RAAS). 다음은 04-D(대규모 입자·InstancedMesh)다.
+   - (완료: STEP 04-C) 생리 상태·계산·인과·되먹임 엔진과 콘텐츠 3개(혈역학, 압력수용체 반사, RAAS).
+   - (완료: STEP 04-D) 입자 엔진(InstancedMesh·Points, Emitter, Object Pool), 에셋 매니페스트·캐시·스트리밍·LOD, 그래픽 품질, 성능 모니터. 다음은 05-A(전신 해부학 데이터베이스)다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -270,4 +271,17 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **학습 연결:** Edge `physiology.ops`는 `lesson.submit`에서 begin, `arrived`에서 commit, 실패·복구에서 rollback한다. 학습(mechanism) 문맥은 `lesson.physiology`로 바꾸지 못한다. 자유 실험·자동 관찰은 별도 문맥이고 암기·추론 모드에서는 완료 뒤에만 연다. 모니터는 정답 변수(기준값 포함)를 숨긴다.
 - **시각 바인딩:** 상태 → 시각 한 방향만(`bindings`). 신호는 `js/physiology/signal-manager.js`(command-runner `signal_emit`)가 기존 Actor·Path로 보여 준다. 신경 경로는 개념 경로이며 실제 주행이라고 쓰지 않는다.
 - **데이터:** `content/physiology/cardiovascular-model.json`, `content/animations/physiology-concept.json`, 세 콘텐츠는 `tools/content/make_physiology_*.py`로 만든다. 직접 고치지 말고 생성기를 고친다. 계산 문제의 정답은 엔진으로 만든다.
-- **테스트:** `python tests/test_biological_state.py`(34), `test_formula_engine.py`(25), `test_causal_engine.py`(26), `test_feedback_engine.py`(30), `test_physiology_lesson.py`(53), 브라우저 `tests/physiology-tests.html`(17). Play를 건드렸으면 test_lesson(63)·motion-tests(32)·animation-tests(26)도 실행한다.
+- **테스트:** `python tests/test_biological_state.py`(34), `test_formula_engine.py`(25), `test_causal_engine.py`(26), `test_feedback_engine.py`(30), `test_physiology_lesson.py`(53), 브라우저 `tests/physiology-tests.html`(21, STEP 04-D에서 입자 바인딩 4개 추가). Play를 건드렸으면 test_lesson(63)·motion-tests(32)·animation-tests(26)도 실행한다.
+
+## 입자·스트리밍·성능 (STEP 04-D, 2026-11-29)
+- **Hero와 배경 분리:** 학습·카메라·Checkpoint와 연결된 객체는 Actor(`actor-manager`)로 만든다. 장식용 대량 입자는 `js/particles/`(Registry에 등록하지 않음)로 만든다. 배경 입자를 지우거나 품질을 낮춰도 학습 판정·진행이 바뀌면 안 된다.
+- **입자 표현:** 형태 관찰이 필요한 것(적혈구 등)은 InstancedMesh, 멀리서 보는 분자·신호는 Points. 재질·투명도·Morph·뼈대가 다르면 같은 그룹에 넣지 않는다(입자 종류 = 그룹). 배경 적혈구는 Hero와 같은 단면 식으로 분할 수만 줄인다.
+- **프레임 규칙:** 입자 상태는 TypedArray 풀에 둔다. 프레임마다 Vector3·배열을 만들지 않는다. 입자 위치를 바꾸면 Bounding Sphere를 갱신한다(Frustum Culling).
+- **연출 표시:** 입자 수·움직임은 교육용 연출이다. 실제 세포 수·농도·유체역학·분자 동역학이라고 쓰지 않는다. 내강 모델이 없는 혈관 경로를 검증된 혈류 경로로 올리지 않는다.
+- **생리 연결:** 생리 상태는 바인딩 `kind: particles`로 Emitter 발생 배율(`scale`)만 정한다. 입자 수·그래픽 품질은 Python 상태에 넣지 않는다.
+- **명령:** `particle_*`, `emitter_*`는 Python `scene_commands.check_particle`과 JS `particle-engine.validate`가 각각 검사한다. Worker 허용 목록에 `scene_commands.set_particles`가 있다.
+- **에셋:** 해부학 모델 목록은 `content/assets/manifest.json`(생성기 `tools/content/make_asset_manifest.py`, 대장을 바꾼 뒤 다시 실행). 해부학 ID와 자산 ID를 나눈다. 처음에 모든 모델을 불러오지 않는다(`asset-streaming`). 캐시(`asset-cache`)는 복제본에 Geometry·Material을 공유하고 참조 수로 해제한다.
+- **LOD:** 실제로 있는 수준만 쓴다. 자동 감소는 형상에 덜 민감한 맥락 모델에만, 측정(`tools/blender/make_lod.py`: LOD0 표면까지 거리, 노드 이름·원점·경계 상자)한 뒤 쓴다. 혈관·판막·신경·학습 대상에는 쓰지 않는다. 선택·추적·단면·고정(pin) 대상은 고해상도를 유지한다.
+- **품질·측정:** 그래픽 품질은 `quality-manager`로만 바꾼다. 측정값은 `performance-monitor`(Sandbox, Play `?perf=1`)와 `tests/perf-bench.html`. 창이 숨겨진 상태의 FPS, 개발 PC의 결과를 모바일 성능으로 보고하지 않는다. GPU 메모리 용량은 측정했다고 쓰지 않는다.
+- **장면 데이터:** 입자 시험 장면(PA~PD, PS)은 `tools/content/make_particle_scenes.py`가 만든다(`scenes.json`에는 끝에 덧붙이기만 한다).
+- **테스트:** `tests/particle-tests.html`(41), `python tests/test_particle_commands.py`(12), 생리 시각 연결 `tests/physiology-tests.html`(21). Play를 건드렸으면 motion-tests(32)·animation-tests(26)·test_lesson(63)도 실행한다.

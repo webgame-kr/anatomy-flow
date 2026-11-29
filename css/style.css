@@ -167,3 +167,9 @@ code { background: var(--bg); padding: 1px 4px; border-radius: 4px; }
 .phe .row { flex-wrap: wrap; gap: 3px; }
 .phe .err { color: #b3261e; font-size: 11px; margin: 2px 0; }
 .phe input { min-width: 0; }
+
+/* STEP 04-D: 성능 모니터·입자 패널 */
+.perf-pre { font: 11px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; background: var(--panel-2, #f6f7f9); border: 1px solid var(--line); border-radius: 6px; padding: 6px; margin: 6px 0 0; max-height: 260px; overflow: auto; }
+#px-panel h3 { font-size: 12px; margin: 8px 0 4px; }
+#px-panel .row, #perf-panel .row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+#px-panel select { max-width: 100%; }

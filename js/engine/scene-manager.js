@@ -7,6 +7,8 @@ import { boxOf } from './object-registry.js';
 
 export function createSceneManager(ctx) {
   const { viewport, registry, tracker, objects, materials, selection, clipping, camera, loader, log } = ctx;
+  const cache = ctx.cache || null;   // STEP 04-D: 있으면 모델을 캐시에서 복제해 쓰고, 장면을 내릴 때 참조를 돌려준다
+  let acquired = [];                 // 이 장면이 캐시에서 얻은 asset_id
   let catalog = { scenes: [], assets: {} };
   let current = null;
   let token = 0;                 // 빠르게 연달아 전환할 때 이전 비동기 로딩을 무시하기 위한 번호
@@ -52,6 +54,7 @@ export function createSceneManager(ctx) {
     materials.showAll();
     objects.cancelTweens();
     registry.clear();
+    if (cache) { for (const id of acquired) cache.release(id); acquired = []; }
   }
 
   function retainModel(root) {
@@ -89,7 +92,14 @@ export function createSceneManager(ctx) {
       return asset.asset_id;
     }
     try {
-      const result = await loader.loadUrl(meta.url, asset.display_name || asset.asset_id);
+      let result;
+      if (cache) {
+        result = await cache.acquire(asset.asset_id, { url: meta.url, bytes: meta.file_size || null, isCurrent: () => myToken === token });
+        if (!result) return null;           // 그사이 다른 장면으로 바뀜 (캐시가 참조를 돌려받았다)
+        acquired.push(asset.asset_id);
+      } else {
+        result = await loader.loadUrl(meta.url, asset.display_name || asset.asset_id);
+      }
       if (myToken !== token) return null;   // 그사이 다른 장면으로 바뀜
       return addModel(result, asset.asset_id, asset);
     } catch (err) {

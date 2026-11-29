@@ -8,7 +8,7 @@
 - 로드맵: `docs/development/ROADMAP.md`
 - 계통별 모델 보유 현황: `docs/development/ANATOMY_COVERAGE.md`
 
-**현재 단계: STEP 04-C 완료 → 다음 STEP 04-D(입자·성능), 이어서 STEP 05(전신 해부학)**
+**현재 단계: STEP 04-D 완료 → 다음 STEP 05-A(전신 해부학 데이터베이스)**
 - 지금 3D 모델과 학습 콘텐츠는 **심혈관계 중심**입니다.
 - 다른 계통 모델은 원본 자료 조사만 했고, 아직 변환하지 않았습니다.
 - 모든 모델과 콘텐츠는 전문가 검토 전입니다.
@@ -21,7 +21,8 @@
 - **STEP 03-C:** 경로 엔진(호 길이 기반 이동), Checkpoint(건너뛰기 없는 감지), Actor(적혈구 교육용 모델 등), 추적 카메라, 경로 편집기, Python 이동 명령 (`docs/development/STEP_03C_REPORT.md`, `docs/development/MOTION_DATA_SPEC.md`)
 - **STEP 03-D:** Play 화면, Gameplay Controller(상태 머신, 세션 검증), Python 학습 API(`lesson.py`), 3D 콘텐츠 형식(version 2), 심혈관 혈액순환 콘텐츠, 학습 기록 v2 (`docs/development/STEP_03D_REPORT.md`, `docs/FLOW_SPEC_v0.1.md` 6장)
 - **STEP 04-A~C:** 내강 중심선 경로·다중 스케일, 애니메이션 엔진·심장주기, 해부학 자산 확장, 생리 상태·인과·되먹임 엔진 (아래 각 섹션과 `docs/development/STEP_04*_REPORT.md`)
-- **다음 단계:** STEP 04-D 입자·성능 → STEP 05-A~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
+- **STEP 04-D:** 입자 엔진(InstancedMesh·Points·Emitter·Object Pool), 에셋 매니페스트·캐시·지연 로딩·LOD, 그래픽 품질, 성능 모니터 (`docs/development/STEP_04D_REPORT.md`)
+- **다음 단계:** STEP 05-A~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
 
 3D 해부학 모델 출처: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형 내역은 `assets/licenses/bodyparts3d.md`)
 
@@ -229,6 +230,32 @@ commands = [
 
 - 검증은 두 번 합니다. Python(`scene_commands.validate`)과 JavaScript(`command-runner`)가 각각 명령 종류, 대상 ID, 값을 검사합니다.
 - 잘못된 명령은 로그에 남기고 건너뛰며, 나머지 명령은 계속 실행합니다.
+
+## STEP 04-D 입자·에셋 스트리밍·성능
+
+> 입자 수와 움직임은 교육용 연출입니다. 실제 세포 수·농도·유체역학 계산이 아닙니다.
+
+- **Sandbox 시험 장면** (`index.html?scene=<id>`, 오른쪽 "Particles & Streaming"·"Performance" 패널)
+
+  | 장면 | 내용 |
+  |---|---|
+  | `px_blood` (PA) | 기존 혈관 모델 + Hero 적혈구 1 + 배경 적혈구·백혈구·혈소판, Hero 추적 |
+  | `px_gas` (PB) | 폐포 개념 모델 + O₂·CO₂ 입자 + 모세혈관 분기 경로 |
+  | `px_neural` (PC) | 개념 축삭·시냅스: 활동전위 효과 → 신경전달물질 분비 → 수용체 결합 연출 |
+  | `px_immune` (PD) | 조직 모세혈관 개념 모델: 혈소판 집합, 백혈구 이동, 항원·항체 |
+  | `px_stream` (PS) | 계통·구조별 지연 로딩, 캐시 재사용·해제, body-skin LOD 0~3 교체 |
+
+- **Play:** 혈액순환 장면에 배경 적혈구(장식), 생리 콘텐츠에 호르몬 입자(생리 상태가 발생 배율을 정함). 설정의 "애니메이션 줄이기"는 배경 입자를 끕니다. 개발용 성능 정보는 `play.html?...&perf=1`일 때만 만듭니다.
+- **모듈:** `js/particles/`(pool, emitter, instanced-renderer, engine, panel), `js/engine/asset-cache.js`, `asset-streaming.js`, `lod-manager.js`, `quality-manager.js`, `performance-monitor.js`
+- **데이터:** `content/assets/manifest.json`(`tools/content/make_asset_manifest.py`), `content/sandbox/particles/*.json`·Play `content/anatomy/cardiovascular/particles.json`(`tools/content/make_particle_scenes.py`), LOD 모델 `assets/anatomy/context/body-skin-lod1~3.glb`(`tools/blender/make_lod.py`)
+- **테스트:**
+
+  ```powershell
+  python tests/test_particle_commands.py
+  ```
+
+  브라우저: `tests/particle-tests.html`, `tests/physiology-tests.html`, 벤치마크 `tests/perf-bench.html`
+- **보고서:** `docs/development/STEP_04D_REPORT.md` (벤치마크 원자료 `docs/development/perf/step04d-bench.json`)
 
 ## STEP 04-C 생리 상태·인과·되먹임 엔진
 
