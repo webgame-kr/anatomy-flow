@@ -1,0 +1,761 @@
+{
+ "network": "exchange",
+ "note": "05-D 연결망. 관계 종류와 이동 매체를 구분한다. Uberon 관계는 SOURCE_FOUND(DB 출처), 교재·강의 관계는 TEXTBOOK/LECTURE_CHECKED.",
+ "nodes": [
+  {
+   "id": "ana.alveolus_of_lung",
+   "name_en": "alveolus of lung",
+   "name_ko": "허파꽈리",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "BILATERAL",
+   "level": "FUNCTIONAL_UNIT",
+   "micro": [
+    "fu.respiratory_membrane"
+   ]
+  },
+  {
+   "id": "ana.blood",
+   "name_en": "blood",
+   "name_ko": "혈액",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.bowman_s_space",
+   "name_en": "Bowman's space",
+   "name_ko": "보우만공간",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.renal_corpuscle"
+   ]
+  },
+  {
+   "id": "ana.capillary",
+   "name_en": "capillary",
+   "name_ko": "모세혈관",
+   "systems": [
+    "cardiovascular"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.cytoplasm",
+   "name_en": "cytoplasm",
+   "name_ko": "cytoplasm",
+   "systems": [],
+   "in_registry": true,
+   "model_status": "UNKNOWN",
+   "laterality": "NOT_APPLICABLE",
+   "level": "ORGANELLE",
+   "micro": []
+  },
+  {
+   "id": "ana.endocrine_cell",
+   "name_en": "endocrine cell",
+   "name_ko": "endocrine cell",
+   "systems": [
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "UNKNOWN",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": []
+  },
+  {
+   "id": "ana.glomerular_capillary",
+   "name_en": "glomerular capillary",
+   "name_ko": "사구체 모세혈관",
+   "systems": [
+    "cardiovascular",
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.renal_corpuscle"
+   ]
+  },
+  {
+   "id": "ana.interstitial_fluid",
+   "name_en": "interstitial fluid",
+   "name_ko": "조직액",
+   "systems": [],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.intervillous_space",
+   "name_en": "intervillous space",
+   "name_ko": "intervillous space",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.lacteal",
+   "name_en": "lacteal",
+   "name_ko": "암죽관",
+   "systems": [
+    "cardiovascular",
+    "digestive",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.villus"
+   ]
+  },
+  {
+   "id": "ana.lumen_of_intestine",
+   "name_en": "lumen of intestine",
+   "name_ko": "창자 내강",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.lymphatic_capillary",
+   "name_en": "lymphatic capillary",
+   "name_ko": "림프모세관",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.lymph_capillary"
+   ]
+  },
+  {
+   "id": "ana.motor_neuron",
+   "name_en": "motor neuron",
+   "name_ko": "날신경섬유",
+   "systems": [
+    "nervous"
+   ],
+   "in_registry": true,
+   "model_status": "UNKNOWN",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": []
+  },
+  {
+   "id": "ana.peritubular_capillary",
+   "name_en": "peritubular capillary",
+   "name_ko": "세관주위모세혈관",
+   "systems": [
+    "cardiovascular",
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.proximal_tubule_section"
+   ]
+  },
+  {
+   "id": "ana.postsynaptic_membrane",
+   "name_en": "postsynaptic membrane",
+   "name_ko": "연접이후 세포막 수용체",
+   "systems": [],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "ORGANELLE",
+   "micro": []
+  },
+  {
+   "id": "ana.proximal_convoluted_tubule",
+   "name_en": "proximal convoluted tubule",
+   "name_ko": "토리쪽곱슬세관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": [
+    "fu.proximal_tubule_section"
+   ]
+  },
+  {
+   "id": "ana.pulmonary_capillary",
+   "name_en": "pulmonary capillary",
+   "name_ko": "폐 모세혈관",
+   "systems": [
+    "cardiovascular",
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.skeletal_muscle_fiber",
+   "name_en": "skeletal muscle fiber",
+   "name_ko": "골격근섬유",
+   "systems": [
+    "muscular"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": [
+    "fu.sarcomere"
+   ]
+  },
+  {
+   "id": "cx.axon_terminal",
+   "name_en": "axon terminal",
+   "name_ko": "축삭종말",
+   "systems": [
+    "nervous"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [
+    "fu.synapse"
+   ],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.brain_capillary_lumen",
+   "name_en": "brain capillary lumen",
+   "name_ko": "brain capillary lumen",
+   "systems": [],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.brain_interstitial_space",
+   "name_en": "brain interstitial space",
+   "name_ko": "brain interstitial space",
+   "systems": [],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.extracellular_fluid",
+   "name_en": "extracellular fluid",
+   "name_ko": "extracellular fluid",
+   "systems": [],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.fetal_capillary",
+   "name_en": "fetal capillary",
+   "name_ko": "fetal capillary",
+   "systems": [],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.villus_capillary",
+   "name_en": "villus capillary",
+   "name_ko": "창자융모 모세혈관그물",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [
+    "fu.villus"
+   ],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.02232",
+   "source_anatomical_id": "ana.alveolus_of_lung",
+   "target_anatomical_id": "ana.pulmonary_capillary",
+   "relationship_type": "DIFFUSES_ACROSS",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "BIDIRECTIONAL",
+   "source_port_id": "ana.alveolus_of_lung.out.o2",
+   "target_port_id": "ana.pulmonary_capillary.in.o2",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "O2",
+    "CO2"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.alveolus_capillary",
+   "source_reference_ids": [
+    [
+     "R.AT",
+     "p485"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.alveolus_capillary — 장벽 fu.respiratory_membrane"
+  },
+  {
+   "edge_id": "e.02233",
+   "source_anatomical_id": "ana.capillary",
+   "target_anatomical_id": "ana.interstitial_fluid",
+   "relationship_type": "EXCHANGES_WITH",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.capillary.out.o2",
+   "target_port_id": "ana.interstitial_fluid.in.o2",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "O2",
+    "CO2",
+    "nutrient",
+    "water"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.capillary_tissue_fluid",
+   "source_reference_ids": [
+    [
+     "R.HA6",
+     "p26"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.capillary_tissue_fluid — 장벽 fu.capillary_types"
+  },
+  {
+   "edge_id": "e.02234",
+   "source_anatomical_id": "ana.interstitial_fluid",
+   "target_anatomical_id": "ana.lymphatic_capillary",
+   "relationship_type": "TRANSPORTS_ACROSS",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.interstitial_fluid.out.tissue_fluid",
+   "target_port_id": "ana.lymphatic_capillary.in.tissue_fluid",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "tissue fluid",
+    "lymph"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.tissue_fluid_lymph",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.tissue_fluid_lymph — 장벽 fu.lymph_capillary"
+  },
+  {
+   "edge_id": "e.02235",
+   "source_anatomical_id": "ana.lumen_of_intestine",
+   "target_anatomical_id": "cx.villus_capillary",
+   "relationship_type": "TRANSPORTS_ACROSS",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lumen_of_intestine.out.monosaccharide",
+   "target_port_id": "cx.villus_capillary.in.monosaccharide",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "monosaccharide",
+    "amino acid"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.villus_capillary",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18"
+    ],
+    [
+     "R.D",
+     "p32–33"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.villus_capillary — 장벽 fu.villus"
+  },
+  {
+   "edge_id": "e.02236",
+   "source_anatomical_id": "ana.lumen_of_intestine",
+   "target_anatomical_id": "ana.lacteal",
+   "relationship_type": "TRANSPORTS_ACROSS",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lumen_of_intestine.out.monoglyceride",
+   "target_port_id": "ana.lacteal.in.monoglyceride",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "monoglyceride",
+    "fatty acid",
+    "chylomicron"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.villus_lacteal",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.villus_lacteal — 장벽 fu.villus"
+  },
+  {
+   "edge_id": "e.02237",
+   "source_anatomical_id": "ana.glomerular_capillary",
+   "target_anatomical_id": "ana.bowman_s_space",
+   "relationship_type": "EXCHANGES_WITH",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.glomerular_capillary.out.water",
+   "target_port_id": "ana.bowman_s_space.in.water",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "water",
+    "ion",
+    "glucose",
+    "small solute"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [
+    "blocked_entity:blood cell",
+    "blocked_entity:protein(70,000 dalton 초과·음전하)"
+   ],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.glomerular_filtration",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p6, p8–11"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.glomerular_filtration — 장벽 fu.filtration_barrier"
+  },
+  {
+   "edge_id": "e.02238",
+   "source_anatomical_id": "ana.proximal_convoluted_tubule",
+   "target_anatomical_id": "ana.peritubular_capillary",
+   "relationship_type": "TRANSPORTS_ACROSS",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.proximal_convoluted_tubule.out.water",
+   "target_port_id": "ana.peritubular_capillary.in.water",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "water",
+    "glucose",
+    "amino acid",
+    "Na+"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.tubular_reabsorption",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p6, p24"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.tubular_reabsorption — 장벽 fu.proximal_tubule_section"
+  },
+  {
+   "edge_id": "e.02239",
+   "source_anatomical_id": "cx.axon_terminal",
+   "target_anatomical_id": "ana.postsynaptic_membrane",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.axon_terminal.out.neurotransmitter",
+   "target_port_id": "ana.postsynaptic_membrane.in.neurotransmitter",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "neurotransmitter"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.synapse",
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p24–25"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.synapse — 장벽 fu.synapse"
+  },
+  {
+   "edge_id": "e.02240",
+   "source_anatomical_id": "ana.motor_neuron",
+   "target_anatomical_id": "ana.skeletal_muscle_fiber",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.motor_neuron.out.acetylcholine",
+   "target_port_id": "ana.skeletal_muscle_fiber.in.acetylcholine",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "acetylcholine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.nmj",
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p24–25"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.nmj — 장벽 fu.nmj"
+  },
+  {
+   "edge_id": "e.02241",
+   "source_anatomical_id": "cx.brain_capillary_lumen",
+   "target_anatomical_id": "cx.brain_interstitial_space",
+   "relationship_type": "TRANSPORTS_ACROSS",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "BIDIRECTIONAL",
+   "source_port_id": "cx.brain_capillary_lumen.out.transcellular_only",
+   "target_port_id": "cx.brain_interstitial_space.in.transcellular_only",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "transcellular only"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [
+    "blocked_entity:세포 사이 경로(치밀결합)"
+   ],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.blood_brain_barrier",
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p11–12"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.blood_brain_barrier — 장벽 fu.blood_brain_barrier"
+  },
+  {
+   "edge_id": "e.02242",
+   "source_anatomical_id": "ana.endocrine_cell",
+   "target_anatomical_id": "ana.blood",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.endocrine_cell.out.hormone",
+   "target_port_id": "ana.blood.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.endocrine_blood",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.endocrine_blood — 장벽 fu.pituitary"
+  },
+  {
+   "edge_id": "e.02243",
+   "source_anatomical_id": "cx.extracellular_fluid",
+   "target_anatomical_id": "ana.cytoplasm",
+   "relationship_type": "TRANSPORTS_ACROSS",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.extracellular_fluid.out.na",
+   "target_port_id": "ana.cytoplasm.in.na",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "Na+",
+    "K+",
+    "glucose",
+    "water"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.membrane_transport",
+   "source_reference_ids": [
+    [
+     "R.D",
+     "p32"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.membrane_transport — 장벽 mem.plasma_membrane_transport"
+  },
+  {
+   "edge_id": "e.02244",
+   "source_anatomical_id": "ana.intervillous_space",
+   "target_anatomical_id": "cx.fetal_capillary",
+   "relationship_type": "EXCHANGES_WITH",
+   "relationship_class": "exchange",
+   "network_type": "EXCHANGE",
+   "direction": "BIDIRECTIONAL",
+   "source_port_id": "ana.intervillous_space.out.o2",
+   "target_port_id": "cx.fetal_capillary.in.o2",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "O2",
+    "CO2",
+    "nutrient",
+    "waste"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:if.placenta",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": null,
+   "limitations": "교환 인터페이스 if.placenta — 장벽 fu.placental_villus"
+  }
+ ]
+}

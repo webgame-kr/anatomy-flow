@@ -7,7 +7,7 @@
   "scanned_image_only_files": 9,
   "unreadable_files": 1,
   "duplicate_files": 0,
-  "read_in_detail": 12,
+  "read_in_detail": 18,
   "transcripts_found": 1
  },
  "aliases": {
@@ -82,6 +82,42 @@
    "label": "신장생리 강의",
    "source_type": "LECTURE",
    "subject": "간호생리학"
+  },
+  "R.N1": {
+   "reference_id": "ref.f2e44f2197",
+   "label": "신경계 강의: 뇌·뇌신경",
+   "source_type": "LECTURE",
+   "subject": "해부학"
+  },
+  "R.N3": {
+   "reference_id": "ref.86318014bd",
+   "label": "신경계 강의: 척수·자율신경",
+   "source_type": "LECTURE",
+   "subject": "해부학"
+  },
+  "R.HA5": {
+   "reference_id": "ref.14d5ec5b7c",
+   "label": "건강사정 강의: 흉곽과 폐",
+   "source_type": "LECTURE",
+   "subject": "건강사정"
+  },
+  "R.HA6": {
+   "reference_id": "ref.cc2e4f0ea5",
+   "label": "건강사정 강의: 심장과 혈관",
+   "source_type": "LECTURE",
+   "subject": "건강사정"
+  },
+  "R.AT": {
+   "reference_id": "ref.cad541fcf4",
+   "label": "성인간호학 상권 교재(스캔)",
+   "source_type": "TEXTBOOK",
+   "subject": "성인간호학"
+  },
+  "R.FU": {
+   "reference_id": "ref.d5a0d9dd5d",
+   "label": "기본간호학 강의: 배뇨요구",
+   "source_type": "LECTURE",
+   "subject": "기본간호학"
   }
  },
  "files": [
@@ -297,16 +333,16 @@
   },
   {
    "reference_id": "ref.f2e44f2197",
-   "alias": null,
+   "alias": "R.N1",
    "subject": "인체구조와기능(해부)",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "신경계 강의: 뇌·뇌신경",
    "pages": 52,
    "text_pages": 27,
    "image_pages": 47,
    "text_status": "PARTIAL_TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -339,16 +375,16 @@
   },
   {
    "reference_id": "ref.86318014bd",
-   "alias": null,
+   "alias": "R.N3",
    "subject": "인체구조와기능(해부)",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "신경계 강의: 척수·자율신경",
    "pages": 44,
    "text_pages": 32,
    "image_pages": 36,
    "text_status": "PARTIAL_TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -703,16 +739,16 @@
   },
   {
    "reference_id": "ref.d5a0d9dd5d",
-   "alias": null,
+   "alias": "R.FU",
    "subject": "기본간호학",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "기본간호학 강의: 배뇨요구",
    "pages": 66,
    "text_pages": 56,
    "image_pages": 63,
    "text_status": "TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -955,30 +991,30 @@
   },
   {
    "reference_id": "ref.14d5ec5b7c",
-   "alias": null,
+   "alias": "R.HA5",
    "subject": "건강사정",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "건강사정 강의: 흉곽과 폐",
    "pages": 26,
    "text_pages": 20,
    "image_pages": 25,
    "text_status": "PARTIAL_TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
    "reference_id": "ref.cc2e4f0ea5",
-   "alias": null,
+   "alias": "R.HA6",
    "subject": "건강사정",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "건강사정 강의: 심장과 혈관",
    "pages": 39,
    "text_pages": 36,
    "image_pages": 38,
    "text_status": "TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -1333,16 +1369,16 @@
   },
   {
    "reference_id": "ref.cad541fcf4",
-   "alias": null,
+   "alias": "R.AT",
    "subject": "스캔(교재 추정)",
-   "source_type": "TEXTBOOK_SCAN",
-   "label": null,
+   "source_type": "TEXTBOOK",
+   "label": "성인간호학 상권 교재(스캔)",
    "pages": 289,
    "text_pages": 0,
    "image_pages": 0,
    "text_status": "SCANNED_IMAGE_ONLY",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {

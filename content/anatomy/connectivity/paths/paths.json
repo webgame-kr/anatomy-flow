@@ -1,0 +1,465 @@
+{
+ "note": "실제 3D 경로: 기존 STEP 04 경로 22개(심혈관 장면) + 05-D 새 중심선(Atlas, traced-atlas.json). 나머지 연결은 LOGICAL_ONLY·CONCEPTUAL_PATH.",
+ "paths": [
+  {
+   "path_id": "cv.svc_to_ra",
+   "name_ko": "상대정맥 → 우심방",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.svc",
+    "cp.ra"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00014"
+   ]
+  },
+  {
+   "path_id": "cv.ivc_to_ra",
+   "name_ko": "하대정맥 → 우심방",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.ivc",
+    "cp.ivc_ra"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00015"
+   ]
+  },
+  {
+   "path_id": "cv.ra_to_rv",
+   "name_ko": "우심방 → 삼첨판 → 우심실",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.tricuspid",
+    "cp.rv"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00017",
+    "e.00018"
+   ]
+  },
+  {
+   "path_id": "cv.rv_to_pt",
+   "name_ko": "우심실 → 폐동맥판 → 폐동맥줄기",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.pulmonary_valve",
+    "cp.pt"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00001",
+    "e.00002"
+   ]
+  },
+  {
+   "path_id": "cv.pt_to_lung",
+   "name_ko": "폐동맥줄기 → 오른폐동맥 → 폐 안쪽",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.rpa",
+    "cp.lung_in"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00003"
+   ]
+  },
+  {
+   "path_id": "cv.pv_to_la",
+   "name_ko": "폐정맥(오른위폐정맥) → 좌심방",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.pv_lung",
+    "cp.pv_la"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00006"
+   ]
+  },
+  {
+   "path_id": "cv.la_to_lv",
+   "name_ko": "좌심방 → 승모판 → 좌심실",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.la",
+    "cp.mitral",
+    "cp.lv"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00007",
+    "e.00008"
+   ]
+  },
+  {
+   "path_id": "cv.lv_to_av",
+   "name_ko": "좌심실 → 대동맥판",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.aortic_valve"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00009"
+   ]
+  },
+  {
+   "path_id": "cv.aorta",
+   "name_ko": "대동맥판 → 오름대동맥 → 대동맥활 → 내림대동맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.asc_aorta",
+    "cp.aortic_arch",
+    "cp.desc_aorta"
+   ],
+   "lazy_assets": [],
+   "edges": [
+    "e.00010",
+    "e.00011",
+    "e.00012"
+   ]
+  },
+  {
+   "path_id": "cv.pv_ri_to_la",
+   "name_ko": "폐정맥(오른아래폐정맥) → 좌심방",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "APPROXIMATE",
+   "checkpoints": [
+    "cp.pv_ri_lung",
+    "cp.pv_ri_la"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": []
+  },
+  {
+   "path_id": "cv.pv_ls_to_la",
+   "name_ko": "폐정맥(왼위폐정맥) → 좌심방",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "APPROXIMATE",
+   "checkpoints": [
+    "cp.pv_ls_lung",
+    "cp.pv_ls_la"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": []
+  },
+  {
+   "path_id": "cv.pv_li_to_la",
+   "name_ko": "폐정맥(왼아래폐정맥) → 좌심방",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "APPROXIMATE",
+   "checkpoints": [
+    "cp.pv_li_lung",
+    "cp.pv_li_la"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": []
+  },
+  {
+   "path_id": "cv.arch_to_r_carotid",
+   "name_ko": "대동맥활 → 팔머리동맥 → 오른온목동맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.brachiocephalic_artery",
+    "cp.right_common_carotid_artery"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00042",
+    "e.00043"
+   ]
+  },
+  {
+   "path_id": "cv.bca_to_r_arm",
+   "name_ko": "팔머리동맥 → 오른빗장밑동맥 → 겨드랑동맥 → 위팔동맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.right_subclavian_artery",
+    "cp.right_axillary_artery",
+    "cp.right_brachial_artery"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00044",
+    "e.00045",
+    "e.00046"
+   ]
+  },
+  {
+   "path_id": "cv.arch_to_l_carotid",
+   "name_ko": "대동맥활 → 왼온목동맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.left_common_carotid_artery"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00047"
+   ]
+  },
+  {
+   "path_id": "cv.arch_to_l_subclavian",
+   "name_ko": "대동맥활 → 왼빗장밑동맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.left_subclavian_artery"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00048"
+   ]
+  },
+  {
+   "path_id": "cv.aorta_to_r_leg",
+   "name_ko": "배대동맥 끝 → 오른온엉덩동맥 → 바깥엉덩동맥 → 넙다리동맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.right_common_iliac_artery",
+    "cp.right_external_iliac_artery",
+    "cp.right_femoral_artery"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00049",
+    "e.00050",
+    "e.00051"
+   ]
+  },
+  {
+   "path_id": "cv.r_arm_vein_to_svc",
+   "name_ko": "오른자쪽피부정맥 → 겨드랑정맥 → 빗장밑정맥 → 오른팔머리정맥 → 상대정맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.right_basilic_vein",
+    "cp.right_axillary_vein",
+    "cp.right_subclavian_vein",
+    "cp.right_brachiocephalic_vein"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00055",
+    "e.00056",
+    "e.00057",
+    "e.00058"
+   ]
+  },
+  {
+   "path_id": "cv.r_ij_to_svc",
+   "name_ko": "오른속목정맥 → 오른팔머리정맥 → 상대정맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "APPROXIMATE",
+   "checkpoints": [
+    "cp.right_internal_jugular_vein",
+    "cp.right_brachiocephalic_vein"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00059"
+   ]
+  },
+  {
+   "path_id": "cv.l_bcv_to_svc",
+   "name_ko": "왼팔머리정맥 → 상대정맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.left_brachiocephalic_vein"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00060"
+   ]
+  },
+  {
+   "path_id": "cv.r_leg_vein_to_ivc",
+   "name_ko": "오른넙다리정맥 → 바깥엉덩정맥 → 온엉덩정맥 → 하대정맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.right_femoral_vein",
+    "cp.right_external_iliac_vein",
+    "cp.right_common_iliac_vein"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00061",
+    "e.00062",
+    "e.00063"
+   ]
+  },
+  {
+   "path_id": "cv.l_iliac_vein_to_ivc",
+   "name_ko": "왼온엉덩정맥 → 하대정맥",
+   "scene_id": "anatomy_cardiovascular",
+   "file": "content/anatomy/cardiovascular/paths-branches.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [
+    "cp.left_common_iliac_vein"
+   ],
+   "lazy_assets": [
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels"
+   ],
+   "edges": [
+    "e.00064"
+   ]
+  },
+  {
+   "path_id": "cx.aorta_to_right_renal_artery",
+   "name_ko": "배대동맥 → 오른콩팥동맥",
+   "scene_id": "atlas",
+   "file": "content/anatomy/connectivity/paths/traced-atlas.json",
+   "verification_status": "APPROXIMATE",
+   "checkpoints": [],
+   "lazy_assets": [
+    "bp3d-cardiovascular-abdomen-arteries",
+    "bp3d-cardiovascular-abdomen-arteries-composite"
+   ],
+   "edges": [
+    "e.00021",
+    "e.00052"
+   ],
+   "new_in_05d": true,
+   "geometry_check": {
+    "date": "2026-11-29",
+    "samples": 81,
+    "outside_ratio": 0.012,
+    "enclosed_ratio": 0.988,
+    "surface_crossings": 12,
+    "min_clearance_mm": 0.01,
+    "length_m": 0.0572,
+    "outside_at": [
+     1
+    ],
+    "runs": [
+     "0.00:FJ1932+FJ3427+FJ3476+FJ3576",
+     "0.14:FJ1932+FJ3427+FJ3576",
+     "0.17:FJ3427+FJ3576",
+     "0.23:FJ3576",
+     "0.75:FJ3575+FJ3576",
+     "0.81:FJ3575+FJ3576+FJ3584",
+     "0.84:FJ3575+FJ3576",
+     "0.89:FJ3576",
+     "0.90:FJ3558+FJ3576",
+     "0.91:FJ3558+FJ3559+FJ3576",
+     "0.95:FJ3559+FJ3576",
+     "0.99:FJ3576",
+     "1.00:OUTSIDE"
+    ],
+    "note": "표면 메시 기하 근거일 뿐 해부학적 내강 검증이 아니다"
+   },
+   "method": "centerline chain: fj2038"
+  },
+  {
+   "path_id": "cx.aorta_to_left_renal_artery",
+   "name_ko": "배대동맥 → 왼콩팥동맥",
+   "scene_id": "atlas",
+   "file": "content/anatomy/connectivity/paths/traced-atlas.json",
+   "verification_status": "GEOMETRY_CHECKED",
+   "checkpoints": [],
+   "lazy_assets": [
+    "bp3d-cardiovascular-abdomen-arteries",
+    "bp3d-cardiovascular-abdomen-arteries-composite"
+   ],
+   "edges": [],
+   "new_in_05d": true,
+   "geometry_check": {
+    "date": "2026-11-29",
+    "samples": 81,
+    "outside_ratio": 0,
+    "enclosed_ratio": 1,
+    "surface_crossings": 5,
+    "min_clearance_mm": 0.04,
+    "length_m": 0.037,
+    "outside_at": [],
+    "runs": [
+     "0.00:FJ1932+FJ3427+FJ3476+FJ3576",
+     "0.24:FJ1932+FJ3427+FJ3476",
+     "0.28:FJ1932+FJ3476",
+     "0.33:FJ3476",
+     "0.38:FJ3473+FJ3476",
+     "0.39:FJ3476"
+    ],
+    "note": "표면 메시 기하 근거일 뿐 해부학적 내강 검증이 아니다"
+   },
+   "method": "centerline chain: fj2046"
+  }
+ ]
+}

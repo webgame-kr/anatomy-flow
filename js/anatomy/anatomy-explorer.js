@@ -21,6 +21,8 @@ import { createAnatomyLabels } from './anatomy-labels.js';
 import { createAnatomySearch } from './anatomy-search.js';
 import { createRegistryPanel } from './registry-panel.js';
 import { loadMicroIndex, createMicroPanel, renderMicroBadge, microUrl } from './micro-panel.js';
+import { createNetworkPanel } from './network-panel.js';   // STEP 05-D 연결 관계·Route Finder
+import { composePaths } from './path-composer.js';
 import { createAnchorManager } from './anchor-manager.js';
 import { createMotionKit } from '../motion/motion-kit.js';
 import { createPathEditor } from '../motion/path-editor.js';
@@ -235,6 +237,33 @@ async function start(e) {
       if (mode) await e.manager.focus(focusId, PARAMS.get('dir'));
       log(`초점: ${focusId}`);
     } else if (PARAMS.get('dir')) e.manager.direction(PARAMS.get('dir'));
+    // STEP 05-D: ?route=시작~목표~이동대상 — 경로 탐색을 바로 실행(검증·공유용). 결과는 정보 패널 아래에 표시
+    if (PARAMS.get('route')) {
+      const [src, tgt, ent] = PARAMS.get('route').split('~');
+      if (e.anatomy.get(src)) e.manager.select(src);
+      const out = document.createElement('div');
+      out.id = 'route-auto';
+      out.className = 'net-result';
+      $('info').appendChild(out);
+      e.routeResult = e.network.runRoute(src, tgt, ent || 'blood', out).then(async (r) => {
+        document.body.dataset.route = r && r.ok ? 'ok' : 'fail';
+        // &play=1: 이동 데이터가 있는 장면(심혈관)에서 조립한 3D 경로를 따라 기존 Actor를 실제로 움직인다(Path Composer → motion 명령)
+        if (r && r.ok && PARAMS.get('play') && e.manager.scene.motion) {
+          $('set-dev').checked = true;
+          await syncMotion();
+          const defs = {};
+          for (const f of [e.manager.scene.motion.paths, e.manager.scene.motion.branch_paths].filter(Boolean)) {
+            for (const p of (await (await fetch(f, { cache: 'no-cache' })).json()).paths || []) defs[p.path_id] = p;
+          }
+          const comp = composePaths(r, defs);
+          e.routeComposition = comp;
+          const res = comp.commands.length ? await e.runner.run(comp.commands) : null;
+          out.insertAdjacentHTML('beforeend', `<p><b>Path Composer</b>: 조각 ${comp.segments.length}개(${comp.segments.map((x) => x.kind === 'path' ? '3D ' + x.paths.join('→') : x.kind === 'scene' ? '◆ 미세 장면 ' + x.edges.length : '논리 ' + x.edges.length).join(' / ')}) · 가장 약한 조각 ${comp.weakest} · 이어짐 검사 ${comp.continuity.map((c) => c.from + '→' + c.to + (c.linked ? ' 연결' : ' 끊김')).join(', ') || '-'}</p>`);
+          document.body.dataset.play = res ? 'done' : 'none';
+        }
+        return r;
+      });
+    }
     document.body.dataset.ready = '1';
   } catch (err) {
     fatal('해부학 장면을 불러오지 못했습니다', String(err.message || err));
@@ -293,6 +322,8 @@ async function sendSnapshot(e) {
 // ---------- UI ----------
 function wireUi(e, getStats) {
   E = e;
+  e.THREE = THREE;
+  e.network = createNetworkPanel({ E: e, select: (id) => e.manager.select(id) });   // STEP 05-D
   statsOf = getStats;
   $('btn-whole').addEventListener('click', () => e.manager.view('whole'));
   $('btn-reset').addEventListener('click', async () => {
@@ -725,6 +756,8 @@ function renderInfo() {
     box2.innerHTML = '▼ 미세 구조로 확대: ' + micro.slice(0, 8).map((m) => `<a href="${microUrl(m.id, E.manager.scene.micro ? E.manager.scene.micro.id : `atlas:${id}`)}">${m.ko}</a>`).join(' · ');
     box.appendChild(box2);
   }
+  // STEP 05-D: 선택한 구조와 직접 이어진 연결 관계(공급·배액·신경 지배·흐름·교환·부착) + 경로 찾기
+  if (E.network && !E.manager.scene.micro) E.network.render(box, id);
   if (s.notes) {
     const n = document.createElement('p');
     n.className = 'note';

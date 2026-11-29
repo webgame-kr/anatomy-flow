@@ -128,10 +128,10 @@ function fromPoint(e, spec) {
   return null;
 }
 
-export async function run(e, { only = null } = {}) {
+export async function run(e, { only = null, chains = null } = {}) {   // 05-D: chains로 다른 장면(Atlas)의 사슬도 추적
   const paths = [];
   const report = [];
-  for (const spec of CHAINS) {
+  for (const spec of (chains || CHAINS)) {
     if (only && !only.includes(spec.path_id)) continue;
     const notes = [];
     if (!spec.chain.every((id) => e.registry.has(id))) { report.push({ path_id: spec.path_id, error: '메시 없음: ' + spec.chain.filter((id) => !e.registry.has(id)).join(', ') }); continue; }

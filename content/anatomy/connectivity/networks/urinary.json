@@ -1,0 +1,1034 @@
+{
+ "network": "urinary",
+ "note": "05-D 연결망. 관계 종류와 이동 매체를 구분한다. Uberon 관계는 SOURCE_FOUND(DB 출처), 교재·강의 관계는 TEXTBOOK/LECTURE_CHECKED.",
+ "nodes": [
+  {
+   "id": "ana.bowman_s_space",
+   "name_en": "Bowman's space",
+   "name_ko": "보우만공간",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.renal_corpuscle"
+   ]
+  },
+  {
+   "id": "ana.cortical_collecting_duct",
+   "name_en": "cortical collecting duct",
+   "name_ko": "겉질집합관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.descending_thin_limb",
+   "name_en": "descending thin limb",
+   "name_ko": "내림가는다리",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.distal_convoluted_tubule",
+   "name_en": "distal convoluted tubule",
+   "name_ko": "먼쪽곱슬세관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": []
+  },
+  {
+   "id": "ana.inner_medullary_collecting_duct",
+   "name_en": "inner medullary collecting duct",
+   "name_ko": "속속질집합관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.nephron"
+   ]
+  },
+  {
+   "id": "ana.internal_urethral_sphincter",
+   "name_en": "internal urethral sphincter",
+   "name_ko": "속요도조임근",
+   "systems": [
+    "muscular",
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.kidney",
+   "name_en": "kidney",
+   "name_ko": "콩팥",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "BILATERAL",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.loop_of_henle_ascending_limb_thin_segment",
+   "name_en": "loop of Henle ascending limb thin segment",
+   "name_ko": "오름가는다리",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": []
+  },
+  {
+   "id": "ana.major_calyx",
+   "name_en": "major calyx",
+   "name_ko": "콩팥잔",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.minor_calyx",
+   "name_en": "minor calyx",
+   "name_ko": "콩팥잔",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.outer_medullary_collecting_duct",
+   "name_en": "outer medullary collecting duct",
+   "name_ko": "바깥속질집합관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.proximal_convoluted_tubule",
+   "name_en": "proximal convoluted tubule",
+   "name_ko": "토리쪽곱슬세관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": [
+    "fu.proximal_tubule_section"
+   ]
+  },
+  {
+   "id": "ana.proximal_straight_tubule",
+   "name_en": "proximal straight tubule",
+   "name_ko": "토리쪽곧은세관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": []
+  },
+  {
+   "id": "ana.renal_connecting_tubule",
+   "name_en": "renal connecting tubule",
+   "name_ko": "연결세관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": []
+  },
+  {
+   "id": "ana.renal_pelvis",
+   "name_en": "renal pelvis",
+   "name_ko": "콩팥깔때기",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.subcardinal_vein",
+   "name_en": "subcardinal vein",
+   "name_ko": "subcardinal vein",
+   "systems": [
+    "cardiovascular"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.thick_ascending_limb_of_loop_of_henle",
+   "name_en": "thick ascending limb of loop of Henle",
+   "name_ko": "굵은오름다리",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": []
+  },
+  {
+   "id": "ana.ureter",
+   "name_en": "ureter",
+   "name_ko": "요관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "BILATERAL",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.urethra",
+   "name_en": "urethra",
+   "name_ko": "요도",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.urinary_bladder",
+   "name_en": "urinary bladder",
+   "name_ko": "방광",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": [
+    "tis.transitional"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.00112",
+   "source_anatomical_id": "ana.bowman_s_space",
+   "target_anatomical_id": "ana.proximal_convoluted_tubule",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.bowman_s_space.out.filtrate",
+   "target_port_id": "ana.proximal_convoluted_tubule.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.proximal_tubule_section",
+     "fu.renal_corpuscle"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00113",
+   "source_anatomical_id": "ana.proximal_convoluted_tubule",
+   "target_anatomical_id": "ana.proximal_straight_tubule",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.proximal_convoluted_tubule.out.filtrate",
+   "target_port_id": "ana.proximal_straight_tubule.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.proximal_tubule_section"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00114",
+   "source_anatomical_id": "ana.proximal_straight_tubule",
+   "target_anatomical_id": "ana.descending_thin_limb",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.proximal_straight_tubule.out.filtrate",
+   "target_port_id": "ana.descending_thin_limb.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00115",
+   "source_anatomical_id": "ana.descending_thin_limb",
+   "target_anatomical_id": "ana.loop_of_henle_ascending_limb_thin_segment",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.descending_thin_limb.out.filtrate",
+   "target_port_id": "ana.loop_of_henle_ascending_limb_thin_segment.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00116",
+   "source_anatomical_id": "ana.loop_of_henle_ascending_limb_thin_segment",
+   "target_anatomical_id": "ana.thick_ascending_limb_of_loop_of_henle",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.loop_of_henle_ascending_limb_thin_segment.out.filtrate",
+   "target_port_id": "ana.thick_ascending_limb_of_loop_of_henle.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00117",
+   "source_anatomical_id": "ana.thick_ascending_limb_of_loop_of_henle",
+   "target_anatomical_id": "ana.distal_convoluted_tubule",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.thick_ascending_limb_of_loop_of_henle.out.filtrate",
+   "target_port_id": "ana.distal_convoluted_tubule.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00118",
+   "source_anatomical_id": "ana.distal_convoluted_tubule",
+   "target_anatomical_id": "ana.renal_connecting_tubule",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.distal_convoluted_tubule.out.filtrate",
+   "target_port_id": "ana.renal_connecting_tubule.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00119",
+   "source_anatomical_id": "ana.renal_connecting_tubule",
+   "target_anatomical_id": "ana.cortical_collecting_duct",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.renal_connecting_tubule.out.filtrate",
+   "target_port_id": "ana.cortical_collecting_duct.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00120",
+   "source_anatomical_id": "ana.cortical_collecting_duct",
+   "target_anatomical_id": "ana.outer_medullary_collecting_duct",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.cortical_collecting_duct.out.filtrate",
+   "target_port_id": "ana.outer_medullary_collecting_duct.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00121",
+   "source_anatomical_id": "ana.outer_medullary_collecting_duct",
+   "target_anatomical_id": "ana.inner_medullary_collecting_duct",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.outer_medullary_collecting_duct.out.filtrate",
+   "target_port_id": "ana.inner_medullary_collecting_duct.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.nephron"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00122",
+   "source_anatomical_id": "ana.inner_medullary_collecting_duct",
+   "target_anatomical_id": "ana.minor_calyx",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.inner_medullary_collecting_duct.out.filtrate",
+   "target_port_id": "ana.minor_calyx.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.nephron"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2(작은술잔·큰술잔·콩팥깔때기 이름)"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": "유두관 단계는 강의에 없음"
+  },
+  {
+   "edge_id": "e.00123",
+   "source_anatomical_id": "ana.minor_calyx",
+   "target_anatomical_id": "ana.major_calyx",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.minor_calyx.out.filtrate",
+   "target_port_id": "ana.major_calyx.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00124",
+   "source_anatomical_id": "ana.major_calyx",
+   "target_anatomical_id": "ana.renal_pelvis",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.major_calyx.out.filtrate",
+   "target_port_id": "ana.renal_pelvis.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00125",
+   "source_anatomical_id": "ana.renal_pelvis",
+   "target_anatomical_id": "ana.ureter",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.renal_pelvis.out.filtrate",
+   "target_port_id": "ana.ureter.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00126",
+   "source_anatomical_id": "ana.ureter",
+   "target_anatomical_id": "ana.urinary_bladder",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ureter.out.filtrate",
+   "target_port_id": "ana.urinary_bladder.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "tis.transitional"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.FU",
+     "p4"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00127",
+   "source_anatomical_id": "ana.urinary_bladder",
+   "target_anatomical_id": "ana.internal_urethral_sphincter",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.urinary_bladder.out.filtrate",
+   "target_port_id": "ana.internal_urethral_sphincter.in.filtrate",
+   "path_id": null,
+   "gate_id": "gate.internal_urethral_sphincter",
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [
+    "gate_open:gate.internal_urethral_sphincter"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "tis.transitional"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.FU",
+     "p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00128",
+   "source_anatomical_id": "ana.internal_urethral_sphincter",
+   "target_anatomical_id": "ana.urethra",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.internal_urethral_sphincter.out.filtrate",
+   "target_port_id": "ana.urethra.in.filtrate",
+   "path_id": null,
+   "gate_id": "gate.external_urethral_sphincter",
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [
+    "gate_open:gate.external_urethral_sphincter"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00129",
+   "source_anatomical_id": "ana.descending_thin_limb",
+   "target_anatomical_id": "ana.thick_ascending_limb_of_loop_of_henle",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.descending_thin_limb.out.filtrate",
+   "target_port_id": "ana.thick_ascending_limb_of_loop_of_henle.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:uri.urine_flow",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p2, p21, p26, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": "피질네프론(짧은 고리: 오름가는다리 없음, 강의 p26)"
+  },
+  {
+   "edge_id": "e.00230",
+   "source_anatomical_id": "ana.urinary_bladder",
+   "target_anatomical_id": "ana.urethra",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.urinary_bladder.out.filtrate",
+   "target_port_id": "ana.urethra.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "tis.transitional"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_from",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00409",
+   "source_anatomical_id": "ana.kidney",
+   "target_anatomical_id": "ana.renal_pelvis",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.kidney.out.filtrate",
+   "target_port_id": "ana.renal_pelvis.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_from",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.01158",
+   "source_anatomical_id": "ana.kidney",
+   "target_anatomical_id": "ana.subcardinal_vein",
+   "relationship_type": "URINE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "URINARY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.kidney.out.filtrate",
+   "target_port_id": "ana.subcardinal_vein.in.filtrate",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "filtrate",
+    "urine"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_from",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  }
+ ]
+}

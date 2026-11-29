@@ -1,0 +1,697 @@
+{
+ "links": [
+  {
+   "from": "ana.renal_afferent_arteriole",
+   "from_name_ko": "수입소동맥",
+   "to": "fu.renal_corpuscle",
+   "to_name_ko": "콩팥소체·사구체곁장치",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.renal_corpuscle"
+  },
+  {
+   "from": "ana.glomerular_capillary",
+   "from_name_ko": "사구체 모세혈관",
+   "to": "fu.renal_corpuscle",
+   "to_name_ko": "콩팥소체·사구체곁장치",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.renal_corpuscle"
+  },
+  {
+   "from": "ana.peritubular_capillary",
+   "from_name_ko": "세관주위모세혈관",
+   "to": "fu.proximal_tubule_section",
+   "to_name_ko": "토리쪽세관(근위세관) 단면(재흡수·분비 지점)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.proximal_tubule_section"
+  },
+  {
+   "from": "ana.renal_interlobular_vein",
+   "from_name_ko": "소엽사이정맥",
+   "to": "fu.hepatic_lobule",
+   "to_name_ko": "간소엽",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.hepatic_lobule"
+  },
+  {
+   "from": "ana.hepatic_sinusoid",
+   "from_name_ko": "굴모세혈관",
+   "to": "fu.hepatic_lobule",
+   "to_name_ko": "간소엽",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.hepatic_lobule"
+  },
+  {
+   "from": "ana.central_vein_of_liver",
+   "from_name_ko": "중심정맥",
+   "to": "fu.hepatic_lobule",
+   "to_name_ko": "간소엽",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.hepatic_lobule"
+  },
+  {
+   "from": "ana.trachea",
+   "from_name_ko": "기관",
+   "to": "tis.pseudostratified",
+   "to_name_ko": "거짓중층섬모원주상피",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.pseudostratified"
+  },
+  {
+   "from": "ana.trachea",
+   "from_name_ko": "기관",
+   "to": "tis.hyaline_cartilage",
+   "to_name_ko": "유리연골",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.hyaline_cartilage"
+  },
+  {
+   "from": "ana.bronchiole",
+   "from_name_ko": "세기관지",
+   "to": "fu.bronchiole_wall",
+   "to_name_ko": "세기관지 벽(섬모상피·평활근)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.bronchiole_wall"
+  },
+  {
+   "from": "ana.respiratory_bronchiole",
+   "from_name_ko": "호흡세기관지",
+   "to": "fu.alveolar_acinus",
+   "to_name_ko": "폐포·폐포관(호흡세기관지 → 폐포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.alveolar_acinus"
+  },
+  {
+   "from": "ana.alveolus_of_lung",
+   "from_name_ko": "허파꽈리",
+   "to": "fu.respiratory_membrane",
+   "to_name_ko": "호흡막(기체 교환면)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.respiratory_membrane"
+  },
+  {
+   "from": "ana.esophagus",
+   "from_name_ko": "식도",
+   "to": "tis.stratified_squamous",
+   "to_name_ko": "중층편평상피",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.stratified_squamous"
+  },
+  {
+   "from": "ana.esophagus",
+   "from_name_ko": "식도",
+   "to": "fu.gi_wall",
+   "to_name_ko": "소화관 벽 4층",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.gi_wall"
+  },
+  {
+   "from": "ana.stomach",
+   "from_name_ko": "위",
+   "to": "fu.gastric_gland",
+   "to_name_ko": "위샘(벽세포·으뜸세포·G세포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.gastric_gland"
+  },
+  {
+   "from": "ana.duodenum",
+   "from_name_ko": "샘창자",
+   "to": "fu.gi_wall",
+   "to_name_ko": "소화관 벽 4층",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.gi_wall"
+  },
+  {
+   "from": "ana.jejunum",
+   "from_name_ko": "빈창자",
+   "to": "fu.villus",
+   "to_name_ko": "창자융모·창자샘",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.villus"
+  },
+  {
+   "from": "ana.jejunum",
+   "from_name_ko": "빈창자",
+   "to": "fu.gi_wall",
+   "to_name_ko": "소화관 벽 4층",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.gi_wall"
+  },
+  {
+   "from": "ana.ileum",
+   "from_name_ko": "돌창자",
+   "to": "fu.villus",
+   "to_name_ko": "창자융모·창자샘",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.villus"
+  },
+  {
+   "from": "ana.bile_canaliculus",
+   "from_name_ko": "쓸개모세관",
+   "to": "fu.hepatic_lobule",
+   "to_name_ko": "간소엽",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.hepatic_lobule"
+  },
+  {
+   "from": "ana.pancreatic_acinus",
+   "from_name_ko": "이자꽈리",
+   "to": "fu.pancreas_islet",
+   "to_name_ko": "이자섬·이자꽈리",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.pancreas_islet"
+  },
+  {
+   "from": "ana.enterocyte",
+   "from_name_ko": "창자 흡수상피세포",
+   "to": "fu.villus",
+   "to_name_ko": "창자융모·창자샘",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.villus"
+  },
+  {
+   "from": "cx.villus_capillary",
+   "from_name_ko": "창자융모 모세혈관그물",
+   "to": "fu.villus",
+   "to_name_ko": "창자융모·창자샘",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.villus"
+  },
+  {
+   "from": "ana.lacteal",
+   "from_name_ko": "암죽관",
+   "to": "fu.villus",
+   "to_name_ko": "창자융모·창자샘",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.villus"
+  },
+  {
+   "from": "ana.bowman_s_space",
+   "from_name_ko": "보우만공간",
+   "to": "fu.renal_corpuscle",
+   "to_name_ko": "콩팥소체·사구체곁장치",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.renal_corpuscle"
+  },
+  {
+   "from": "ana.proximal_convoluted_tubule",
+   "from_name_ko": "토리쪽곱슬세관",
+   "to": "fu.proximal_tubule_section",
+   "to_name_ko": "토리쪽세관(근위세관) 단면(재흡수·분비 지점)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.proximal_tubule_section"
+  },
+  {
+   "from": "ana.inner_medullary_collecting_duct",
+   "from_name_ko": "속속질집합관",
+   "to": "fu.nephron",
+   "to_name_ko": "콩팥단위(네프론, 피질·수질옆 비교)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.nephron"
+  },
+  {
+   "from": "ana.urinary_bladder",
+   "from_name_ko": "방광",
+   "to": "tis.transitional",
+   "to_name_ko": "이행상피",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.transitional"
+  },
+  {
+   "from": "ana.lymphatic_capillary",
+   "from_name_ko": "림프모세관",
+   "to": "fu.lymph_capillary",
+   "to_name_ko": "림프모세혈관·판막",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.lymph_capillary"
+  },
+  {
+   "from": "ana.lymph_node",
+   "from_name_ko": "림프절",
+   "to": "fu.lymph_node",
+   "to_name_ko": "림프절",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.lymph_node"
+  },
+  {
+   "from": "cx.axon_terminal",
+   "from_name_ko": "축삭종말",
+   "to": "fu.synapse",
+   "to_name_ko": "화학적 시냅스",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.synapse"
+  },
+  {
+   "from": "ana.synaptic_cleft",
+   "from_name_ko": "연접틈새",
+   "to": "fu.synapse",
+   "to_name_ko": "화학적 시냅스",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.synapse"
+  },
+  {
+   "from": "ana.retina",
+   "from_name_ko": "망막",
+   "to": "fu.retina",
+   "to_name_ko": "망막 층(빛수용기세포·양극세포·신경절세포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.retina"
+  },
+  {
+   "from": "cx.otolithic_membrane",
+   "from_name_ko": "평형모래막",
+   "to": "fu.vestibular_macula",
+   "to_name_ko": "안뜰 반(털세포·평형모래막·이석)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.vestibular_macula"
+  },
+  {
+   "from": "ana.vestibular_hair_cell",
+   "from_name_ko": "털세포",
+   "to": "fu.vestibular_macula",
+   "to_name_ko": "안뜰 반(털세포·평형모래막·이석)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.vestibular_macula"
+  },
+  {
+   "from": "ana.retinal_rod_cell",
+   "from_name_ko": "막대세포(간상세포)",
+   "to": "fu.retina",
+   "to_name_ko": "망막 층(빛수용기세포·양극세포·신경절세포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.retina"
+  },
+  {
+   "from": "ana.retinal_ganglion_cell",
+   "from_name_ko": "신경절세포",
+   "to": "fu.retina",
+   "to_name_ko": "망막 층(빛수용기세포·양극세포·신경절세포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.retina"
+  },
+  {
+   "from": "ana.myenteric_nerve_plexus",
+   "from_name_ko": "근육층신경얼기",
+   "to": "fu.gi_wall",
+   "to_name_ko": "소화관 벽 4층",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.gi_wall"
+  },
+  {
+   "from": "ana.gastric_gland",
+   "from_name_ko": "위샘",
+   "to": "fu.gastric_gland",
+   "to_name_ko": "위샘(벽세포·으뜸세포·G세포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.gastric_gland"
+  },
+  {
+   "from": "ana.hypothalamus",
+   "from_name_ko": "시상하부",
+   "to": "fu.pituitary",
+   "to_name_ko": "시상하부–뇌하수체(앞엽·뒤엽·문맥)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.pituitary"
+  },
+  {
+   "from": "ana.adenohypophysis",
+   "from_name_ko": "뇌하수체 앞엽",
+   "to": "fu.pituitary",
+   "to_name_ko": "시상하부–뇌하수체(앞엽·뒤엽·문맥)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.pituitary"
+  },
+  {
+   "from": "ana.sertoli_cell",
+   "from_name_ko": "영양세포",
+   "to": "fu.seminiferous_tubule",
+   "to_name_ko": "정세관·사이질",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.seminiferous_tubule"
+  },
+  {
+   "from": "ana.ovarian_follicle",
+   "from_name_ko": "난포",
+   "to": "fu.ovarian_follicles",
+   "to_name_ko": "난포 발달(원시~삼차난포·황체·백체)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.ovarian_follicles"
+  },
+  {
+   "from": "ana.endometrium",
+   "from_name_ko": "자궁속막",
+   "to": "fu.endometrium",
+   "to_name_ko": "자궁벽 층(자궁속막·자궁샘)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.endometrium"
+  },
+  {
+   "from": "ana.thyroid_gland",
+   "from_name_ko": "갑상샘",
+   "to": "fu.thyroid_follicles",
+   "to_name_ko": "갑상샘소포",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.thyroid_follicles"
+  },
+  {
+   "from": "ana.adrenal_cortex",
+   "from_name_ko": "부신겉질",
+   "to": "fu.adrenal_cortex",
+   "to_name_ko": "부신 피질·수질 층",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.adrenal_cortex"
+  },
+  {
+   "from": "ana.collecting_duct_of_renal_tubule",
+   "from_name_ko": "집합관",
+   "to": "fu.nephron",
+   "to_name_ko": "콩팥단위(네프론, 피질·수질옆 비교)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.nephron"
+  },
+  {
+   "from": "ana.type_b_pancreatic_cell",
+   "from_name_ko": "베타세포",
+   "to": "fu.pancreas_islet",
+   "to_name_ko": "이자섬·이자꽈리",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.pancreas_islet"
+  },
+  {
+   "from": "ana.type_g_enteroendocrine_cell",
+   "from_name_ko": "G세포",
+   "to": "fu.gastric_gland",
+   "to_name_ko": "위샘(벽세포·으뜸세포·G세포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.gastric_gland"
+  },
+  {
+   "from": "ana.macula_densa",
+   "from_name_ko": "치밀반점",
+   "to": "fu.renal_corpuscle",
+   "to_name_ko": "콩팥소체·사구체곁장치",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.renal_corpuscle"
+  },
+  {
+   "from": "cx.juxtaglomerular_cell",
+   "from_name_ko": "토리곁세포",
+   "to": "fu.renal_corpuscle",
+   "to_name_ko": "콩팥소체·사구체곁장치",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.renal_corpuscle"
+  },
+  {
+   "from": "ana.liver",
+   "from_name_ko": "간",
+   "to": "fu.hepatic_lobule",
+   "to_name_ko": "간소엽",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.hepatic_lobule"
+  },
+  {
+   "from": "cx.collecting_duct_principal_cell",
+   "from_name_ko": "집합관 주세포",
+   "to": "fu.nephron",
+   "to_name_ko": "콩팥단위(네프론, 피질·수질옆 비교)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.nephron"
+  },
+  {
+   "from": "ana.seminiferous_tubule_of_testis",
+   "from_name_ko": "정세관",
+   "to": "fu.seminiferous_tubule",
+   "to_name_ko": "정세관·사이질",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.seminiferous_tubule"
+  },
+  {
+   "from": "ana.uterine_lumen",
+   "from_name_ko": "자궁안",
+   "to": "fu.endometrium",
+   "to_name_ko": "자궁벽 층(자궁속막·자궁샘)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.endometrium"
+  },
+  {
+   "from": "ana.neuromuscular_junction",
+   "from_name_ko": "신경근육접합부",
+   "to": "fu.nmj",
+   "to_name_ko": "신경근접합부",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.nmj"
+  },
+  {
+   "from": "ana.skeletal_muscle_fiber",
+   "from_name_ko": "골격근섬유",
+   "to": "fu.sarcomere",
+   "to_name_ko": "근절(근원섬유 마디, 수축 애니메이션)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.sarcomere"
+  },
+  {
+   "from": "ctx.body_outline",
+   "from_name_ko": "피부",
+   "to": "fu.skin",
+   "to_name_ko": "피부 단면(정상)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.skin"
+  },
+  {
+   "from": "ana.femur",
+   "from_name_ko": "넙다리뼈",
+   "to": "fu.bone_tissue",
+   "to_name_ko": "골조직(골원·해면골·골수)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.bone_tissue"
+  },
+  {
+   "from": "ana.femur",
+   "from_name_ko": "넙다리뼈",
+   "to": "fu.articular_cartilage",
+   "to_name_ko": "관절연골 층",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.articular_cartilage"
+  },
+  {
+   "from": "ana.right_testis",
+   "from_name_ko": "right testis",
+   "to": "fu.seminiferous_tubule",
+   "to_name_ko": "정세관·사이질",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.seminiferous_tubule"
+  },
+  {
+   "from": "ana.left_testis",
+   "from_name_ko": "left testis",
+   "to": "fu.seminiferous_tubule",
+   "to_name_ko": "정세관·사이질",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.seminiferous_tubule"
+  },
+  {
+   "from": "reg.diaphragm",
+   "from_name_ko": "가로막",
+   "to": "tis.skeletal_muscle",
+   "to_name_ko": "골격근 조직",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.skeletal_muscle"
+  },
+  {
+   "from": "cv.aorta",
+   "from_name_ko": "대동맥",
+   "to": "fu.vessel_walls",
+   "to_name_ko": "혈관벽(동맥·정맥·세동맥·세정맥)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.vessel_walls"
+  },
+  {
+   "from": "reg.right_kidney",
+   "from_name_ko": "오른콩팥",
+   "to": "fu.nephron",
+   "to_name_ko": "콩팥단위(네프론, 피질·수질옆 비교)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.nephron"
+  },
+  {
+   "from": "reg.left_kidney",
+   "from_name_ko": "왼콩팥",
+   "to": "fu.nephron",
+   "to_name_ko": "콩팥단위(네프론, 피질·수질옆 비교)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.nephron"
+  },
+  {
+   "from": "ana.median_nerve",
+   "from_name_ko": "median nerve",
+   "to": "tis.peripheral_nerve",
+   "to_name_ko": "말초신경 단면",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.peripheral_nerve"
+  },
+  {
+   "from": "ana.spleen",
+   "from_name_ko": "지라",
+   "to": "fu.spleen",
+   "to_name_ko": "비장 백색속질·적색속질",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.spleen"
+  },
+  {
+   "from": "ana.brain",
+   "from_name_ko": "뇌",
+   "to": "tis.nervous",
+   "to_name_ko": "신경조직(신경세포·신경아교세포·뇌실막)",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.nervous"
+  },
+  {
+   "from": "ana.brain",
+   "from_name_ko": "뇌",
+   "to": "fu.blood_brain_barrier",
+   "to_name_ko": "혈액뇌장벽",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.blood_brain_barrier"
+  },
+  {
+   "from": "ana.eye",
+   "from_name_ko": "눈",
+   "to": "fu.retina",
+   "to_name_ko": "망막 층(빛수용기세포·양극세포·신경절세포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.retina"
+  },
+  {
+   "from": "cv.heart",
+   "from_name_ko": "심장",
+   "to": "tis.cardiac_muscle",
+   "to_name_ko": "심근 조직",
+   "to_level": "TISSUE",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=tis.cardiac_muscle"
+  },
+  {
+   "from": "cv.right_lung",
+   "from_name_ko": "오른허파",
+   "to": "fu.alveolar_acinus",
+   "to_name_ko": "폐포·폐포관(호흡세기관지 → 폐포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.alveolar_acinus"
+  },
+  {
+   "from": "cv.right_lung",
+   "from_name_ko": "오른허파",
+   "to": "fu.bronchiole_wall",
+   "to_name_ko": "세기관지 벽(섬모상피·평활근)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.bronchiole_wall"
+  },
+  {
+   "from": "cv.left_lung",
+   "from_name_ko": "왼허파",
+   "to": "fu.alveolar_acinus",
+   "to_name_ko": "폐포·폐포관(호흡세기관지 → 폐포)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.alveolar_acinus"
+  },
+  {
+   "from": "cv.left_lung",
+   "from_name_ko": "왼허파",
+   "to": "fu.bronchiole_wall",
+   "to_name_ko": "세기관지 벽(섬모상피·평활근)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.bronchiole_wall"
+  },
+  {
+   "from": "ana.pituitary_gland",
+   "from_name_ko": "뇌하수체",
+   "to": "fu.pituitary",
+   "to_name_ko": "시상하부–뇌하수체(앞엽·뒤엽·문맥)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.pituitary"
+  },
+  {
+   "from": "reg.pancreas",
+   "from_name_ko": "이자",
+   "to": "fu.pancreas_islet",
+   "to_name_ko": "이자섬·이자꽈리",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.pancreas_islet"
+  }
+ ]
+}

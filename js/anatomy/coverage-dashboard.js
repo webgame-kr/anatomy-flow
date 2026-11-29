@@ -39,6 +39,15 @@ async function main() {
     $('lib-check').innerHTML = '<tr><th>계통 기준 목록</th><th>항목</th><th>있음</th><th>일부</th><th>없음</th><th>있음 비율</th><th></th><th>없는 구조</th></tr>'
       + Object.entries(lib.checklist_rate).map(([k, r]) => `<tr><td>${esc(k)}</td><td>${r.items}</td><td>${r.present}</td><td>${r.partial}</td><td>${r.missing}</td><td>${r.present_pct}%</td><td>${bar(r.present_pct)}</td><td class="muted">${esc(lib.checklist[k].filter((x) => x.status !== 'PRESENT').map((x) => `${x.item}(${ST[x.status]})`).join(', '))}</td></tr>`).join('');
   } catch (err) { $('lib-cards').innerHTML = `<p class="muted">모델 라이브러리 현황 없음: ${esc(err.message)}</p>`; }
+  // STEP 05-D: 해부 연결망·기전 준비도 (connectivity.json, tools/anatomy/mechanism_resolver.py)
+  try {
+    const cn = (await j(BASE + 'coverage/connectivity.json')).metrics;
+    const KO = { textbook_structures_checked: '교재·강의에서 확인한 구조 항목', textbook_relations: '교재에서 확인한 관계', lecture_relations: '강의자료로 대조한 관계',
+      registered_relations: '등록된 관계', relations_with_model: '실제 모델이 연결된 관계', logical_routes: '논리 이동 경로(이동·신호·교환 관계)', paths_3d: '실제 3D 경로',
+      paths_geometry_checked: '기하 검사 완료 경로', paths_lumen_validated: '내강 검증 경로', mechanisms_registered: '등록 기전', mechanisms_demo_ready: '시범 구현 가능 기전',
+      mechanisms_missing_asset: '모델 부족 기전', mechanisms_missing_path: '3D 경로 부족 기전', mechanisms_missing_rule: '규칙 부족 기전', mechanisms_insufficient_evidence: '근거 부족 기전', expert_reviewed: '전문가 검토 완료' };
+    $('conn-table').innerHTML = '<tr><th>지표</th><th>값</th><th>분모·기준</th></tr>' + Object.entries(cn).map(([k, [v, n]]) => `<tr><td>${esc(KO[k] || k)}</td><td>${fmt(v)}</td><td class="muted">${esc(n)}</td></tr>`).join('');
+  } catch (err) { $('conn-table').innerHTML = `<tr><td class="muted">연결망 현황 없음: ${esc(err.message)}</td></tr>`; }
   // STEP 05-C+: 교재·강의 기준 검증 (textbook-validation.json, tools/references/make_evidence_registry.py)
   try {
     const tv = await j(BASE + 'coverage/textbook-validation.json');

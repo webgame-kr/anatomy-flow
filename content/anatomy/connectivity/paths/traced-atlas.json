@@ -1,0 +1,357 @@
+{
+ "note": "STEP 05-D 새 중심선(Atlas 장면, BodyParts3D 좌표). tools/validation/trace-branch-paths.mjs(centerline-tracer 단면 중심 추적) + checkPathGeometryAsync. 외부 표면 메시 기준 — 내강 검증 아님. scene_points = 장면 좌표(m).",
+ "scene_id": "atlas",
+ "requires_assets": [
+  "bp3d-cardiovascular-abdomen-arteries",
+  "bp3d-cardiovascular-abdomen-arteries-composite"
+ ],
+ "paths": [
+  {
+   "path_id": "cx.aorta_to_right_renal_artery",
+   "name_ko": "배대동맥 → 오른콩팥동맥",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      0.011561,
+      1.044289,
+      0.116744
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      0.006237,
+      1.042971,
+      0.114231
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      0.00094,
+      1.041353,
+      0.111914
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.004262,
+      1.039612,
+      0.109476
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.009568,
+      1.037918,
+      0.107237
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.015156,
+      1.036118,
+      0.105793
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.020861,
+      1.034299,
+      0.104969
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.026467,
+      1.032604,
+      0.10365
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.031991,
+      1.030852,
+      0.102073
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.037473,
+      1.029209,
+      0.100245
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2038",
+     "position": [
+      -0.040265,
+      1.028488,
+      0.099411
+     ]
+    }
+   ],
+   "default_speed": 0.02,
+   "checkpoints": [],
+   "verification_status": "APPROXIMATE",
+   "method": "centerline chain: fj2038",
+   "geometry_check": {
+    "date": "2026-11-29",
+    "samples": 81,
+    "outside_ratio": 0.012,
+    "enclosed_ratio": 0.988,
+    "surface_crossings": 12,
+    "min_clearance_mm": 0.01,
+    "length_m": 0.0572,
+    "outside_at": [
+     1
+    ],
+    "runs": [
+     "0.00:FJ1932+FJ3427+FJ3476+FJ3576",
+     "0.14:FJ1932+FJ3427+FJ3576",
+     "0.17:FJ3427+FJ3576",
+     "0.23:FJ3576",
+     "0.75:FJ3575+FJ3576",
+     "0.81:FJ3575+FJ3576+FJ3584",
+     "0.84:FJ3575+FJ3576",
+     "0.89:FJ3576",
+     "0.90:FJ3558+FJ3576",
+     "0.91:FJ3558+FJ3559+FJ3576",
+     "0.95:FJ3559+FJ3576",
+     "0.99:FJ3576",
+     "1.00:OUTSIDE"
+    ],
+    "note": "표면 메시 기하 근거일 뿐 해부학적 내강 검증이 아니다"
+   },
+   "source": "BodyParts3D 4.0 (CC BY 4.0) 메시 단면에서 계산",
+   "notes": "fj2038: 20점, 5.7 cm, 멈춤 open_end / 메시 밖 표본 1개(진행 1…) — 이음부·끝부분. 그래서 APPROXIMATE",
+   "scene_points": [
+    [
+     0.011561,
+     1.044289,
+     0.116744
+    ],
+    [
+     0.006237,
+     1.042971,
+     0.114231
+    ],
+    [
+     0.00094,
+     1.041353,
+     0.111914
+    ],
+    [
+     -0.004262,
+     1.039612,
+     0.109476
+    ],
+    [
+     -0.009568,
+     1.037918,
+     0.107237
+    ],
+    [
+     -0.015156,
+     1.036118,
+     0.105793
+    ],
+    [
+     -0.020861,
+     1.034299,
+     0.104969
+    ],
+    [
+     -0.026467,
+     1.032604,
+     0.10365
+    ],
+    [
+     -0.031991,
+     1.030852,
+     0.102073
+    ],
+    [
+     -0.037473,
+     1.029209,
+     0.100245
+    ],
+    [
+     -0.040265,
+     1.028488,
+     0.099411
+    ]
+   ]
+  },
+  {
+   "path_id": "cx.aorta_to_left_renal_artery",
+   "name_ko": "배대동맥 → 왼콩팥동맥",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2046",
+     "position": [
+      0.004624,
+      1.04001,
+      0.118095
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2046",
+     "position": [
+      0.009947,
+      1.040385,
+      0.115273
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2046",
+     "position": [
+      0.015023,
+      1.042966,
+      0.112409
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2046",
+     "position": [
+      0.020923,
+      1.042088,
+      0.110004
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2046",
+     "position": [
+      0.026212,
+      1.04154,
+      0.107155
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2046",
+     "position": [
+      0.031148,
+      1.040924,
+      0.103732
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "bp3d-cardiovascular-abdomen-arteries-composite/fj2046",
+     "position": [
+      0.036023,
+      1.040592,
+      0.100232
+     ]
+    }
+   ],
+   "default_speed": 0.02,
+   "checkpoints": [],
+   "verification_status": "GEOMETRY_CHECKED",
+   "method": "centerline chain: fj2046",
+   "geometry_check": {
+    "date": "2026-11-29",
+    "samples": 81,
+    "outside_ratio": 0,
+    "enclosed_ratio": 1,
+    "surface_crossings": 5,
+    "min_clearance_mm": 0.04,
+    "length_m": 0.037,
+    "outside_at": [],
+    "runs": [
+     "0.00:FJ1932+FJ3427+FJ3476+FJ3576",
+     "0.24:FJ1932+FJ3427+FJ3476",
+     "0.28:FJ1932+FJ3476",
+     "0.33:FJ3476",
+     "0.38:FJ3473+FJ3476",
+     "0.39:FJ3476"
+    ],
+    "note": "표면 메시 기하 근거일 뿐 해부학적 내강 검증이 아니다"
+   },
+   "source": "BodyParts3D 4.0 (CC BY 4.0) 메시 단면에서 계산",
+   "notes": "fj2046: 13점, 3.7 cm, 멈춤 open_end",
+   "scene_points": [
+    [
+     0.004624,
+     1.04001,
+     0.118095
+    ],
+    [
+     0.009947,
+     1.040385,
+     0.115273
+    ],
+    [
+     0.015023,
+     1.042966,
+     0.112409
+    ],
+    [
+     0.020923,
+     1.042088,
+     0.110004
+    ],
+    [
+     0.026212,
+     1.04154,
+     0.107155
+    ],
+    [
+     0.031148,
+     1.040924,
+     0.103732
+    ],
+    [
+     0.036023,
+     1.040592,
+     0.100232
+    ]
+   ]
+  }
+ ],
+ "report": [
+  {
+   "path_id": "cx.aorta_to_right_renal_artery",
+   "status": "APPROXIMATE",
+   "length_cm": 5.7,
+   "outside": 0.012,
+   "enclosed": 0.988,
+   "notes": "fj2038: 20점, 5.7 cm, 멈춤 open_end / 메시 밖 표본 1개(진행 1…) — 이음부·끝부분. 그래서 APPROXIMATE"
+  },
+  {
+   "path_id": "cx.aorta_to_left_renal_artery",
+   "status": "GEOMETRY_CHECKED",
+   "length_cm": 3.7,
+   "outside": 0,
+   "enclosed": 1,
+   "notes": "fj2046: 13점, 3.7 cm, 멈춤 open_end"
+  }
+ ]
+}

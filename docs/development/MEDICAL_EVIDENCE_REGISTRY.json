@@ -2448,5 +2448,6956 @@
    "unresolved_issue": "새 모델(3단계 정지 장면) — 단계 전환 애니메이션 없음",
    "last_reviewed": "2026-11-30"
   }
- ]
+ ],
+ "connectivity_entries": [
+  {
+   "evidence_id": "evc.e.00001",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "우심실 BLOOD_FLOW_TO 폐동맥판막",
+   "applicable_conditions": [
+    "gate_open:gate.pulmonary_valve"
+   ],
+   "anatomical_ids": [
+    "cv.right_ventricle",
+    "cv.valve.pulmonary"
+   ],
+   "relationship_ids": [
+    "e.00001"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00001",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "우심실 BLOOD_FLOW_TO 폐동맥판막",
+   "applicable_conditions": [
+    "gate_open:gate.pulmonary_valve"
+   ],
+   "anatomical_ids": [
+    "cv.right_ventricle",
+    "cv.valve.pulmonary"
+   ],
+   "relationship_ids": [
+    "e.00001"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00002",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐동맥판막 BLOOD_FLOW_TO 폐동맥줄기",
+   "applicable_conditions": [
+    "gate_open:gate.pulmonary_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.pulmonary",
+    "cv.pulmonary_trunk"
+   ],
+   "relationship_ids": [
+    "e.00002"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00002",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐동맥판막 BLOOD_FLOW_TO 폐동맥줄기",
+   "applicable_conditions": [
+    "gate_open:gate.pulmonary_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.pulmonary",
+    "cv.pulmonary_trunk"
+   ],
+   "relationship_ids": [
+    "e.00002"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00003",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐동맥줄기 BLOOD_FLOW_TO 우폐동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.pulmonary_trunk",
+    "cv.right_pulmonary_artery"
+   ],
+   "relationship_ids": [
+    "e.00003"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00003",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐동맥줄기 BLOOD_FLOW_TO 우폐동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.pulmonary_trunk",
+    "cv.right_pulmonary_artery"
+   ],
+   "relationship_ids": [
+    "e.00003"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00004",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "우폐동맥 BLOOD_FLOW_TO 폐 모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_pulmonary_artery",
+    "ana.pulmonary_capillary"
+   ],
+   "relationship_ids": [
+    "e.00004"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00004",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "우폐동맥 BLOOD_FLOW_TO 폐 모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_pulmonary_artery",
+    "ana.pulmonary_capillary"
+   ],
+   "relationship_ids": [
+    "e.00004"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00005",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐 모세혈관 BLOOD_FLOW_TO 폐정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pulmonary_capillary",
+    "ana.pulmonary_vein"
+   ],
+   "relationship_ids": [
+    "e.00005"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00005",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐 모세혈관 BLOOD_FLOW_TO 폐정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pulmonary_capillary",
+    "ana.pulmonary_vein"
+   ],
+   "relationship_ids": [
+    "e.00005"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00006",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐정맥 BLOOD_FLOW_TO 좌심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pulmonary_vein",
+    "cv.left_atrium"
+   ],
+   "relationship_ids": [
+    "e.00006"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00006",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐정맥 BLOOD_FLOW_TO 좌심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pulmonary_vein",
+    "cv.left_atrium"
+   ],
+   "relationship_ids": [
+    "e.00006"
+   ],
+   "mechanism_ids": [
+    "cv.pulmonary_circulation"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00007",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485, p610–615",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "좌심방 BLOOD_FLOW_TO 승모판막",
+   "applicable_conditions": [
+    "gate_open:gate.mitral_valve"
+   ],
+   "anatomical_ids": [
+    "cv.left_atrium",
+    "cv.valve.mitral"
+   ],
+   "relationship_ids": [
+    "e.00007"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00007",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p3, p5, p16",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "좌심방 BLOOD_FLOW_TO 승모판막",
+   "applicable_conditions": [
+    "gate_open:gate.mitral_valve"
+   ],
+   "anatomical_ids": [
+    "cv.left_atrium",
+    "cv.valve.mitral"
+   ],
+   "relationship_ids": [
+    "e.00007"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00008",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485, p610–615",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "승모판막 BLOOD_FLOW_TO 좌심실",
+   "applicable_conditions": [
+    "gate_open:gate.mitral_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.mitral",
+    "cv.left_ventricle"
+   ],
+   "relationship_ids": [
+    "e.00008"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00008",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p3, p5, p16",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "승모판막 BLOOD_FLOW_TO 좌심실",
+   "applicable_conditions": [
+    "gate_open:gate.mitral_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.mitral",
+    "cv.left_ventricle"
+   ],
+   "relationship_ids": [
+    "e.00008"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00009",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485, p610–615",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "좌심실 BLOOD_FLOW_TO 대동맥판막",
+   "applicable_conditions": [
+    "gate_open:gate.aortic_valve"
+   ],
+   "anatomical_ids": [
+    "cv.left_ventricle",
+    "cv.valve.aortic"
+   ],
+   "relationship_ids": [
+    "e.00009"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00009",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p3, p5, p16",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "좌심실 BLOOD_FLOW_TO 대동맥판막",
+   "applicable_conditions": [
+    "gate_open:gate.aortic_valve"
+   ],
+   "anatomical_ids": [
+    "cv.left_ventricle",
+    "cv.valve.aortic"
+   ],
+   "relationship_ids": [
+    "e.00009"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00010",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485, p610–615",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "대동맥판막 BLOOD_FLOW_TO 오름대동맥",
+   "applicable_conditions": [
+    "gate_open:gate.aortic_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.aortic",
+    "ana.ascending_aorta"
+   ],
+   "relationship_ids": [
+    "e.00010"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00010",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p3, p5, p16",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "대동맥판막 BLOOD_FLOW_TO 오름대동맥",
+   "applicable_conditions": [
+    "gate_open:gate.aortic_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.aortic",
+    "ana.ascending_aorta"
+   ],
+   "relationship_ids": [
+    "e.00010"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00011",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485, p610–615",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "오름대동맥 BLOOD_FLOW_TO 대동맥활",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ascending_aorta",
+    "ana.arch_of_aorta"
+   ],
+   "relationship_ids": [
+    "e.00011"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00011",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p3, p5, p16",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "오름대동맥 BLOOD_FLOW_TO 대동맥활",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ascending_aorta",
+    "ana.arch_of_aorta"
+   ],
+   "relationship_ids": [
+    "e.00011"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00012",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485, p610–615",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "대동맥활 BLOOD_FLOW_TO 내림대동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.arch_of_aorta",
+    "ana.descending_aorta"
+   ],
+   "relationship_ids": [
+    "e.00012"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00012",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p3, p5, p16",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "대동맥활 BLOOD_FLOW_TO 내림대동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.arch_of_aorta",
+    "ana.descending_aorta"
+   ],
+   "relationship_ids": [
+    "e.00012"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00013",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485, p610–615",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "내림대동맥 BLOOD_FLOW_TO 배대동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.descending_aorta",
+    "ana.abdominal_aorta"
+   ],
+   "relationship_ids": [
+    "e.00013"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00013",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p3, p5, p16",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "내림대동맥 BLOOD_FLOW_TO 배대동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.descending_aorta",
+    "ana.abdominal_aorta"
+   ],
+   "relationship_ids": [
+    "e.00013"
+   ],
+   "mechanism_ids": [
+    "cv.systemic_heart"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00014",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "위대정맥 BLOOD_FLOW_TO 우심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.superior_vena_cava",
+    "cv.right_atrium"
+   ],
+   "relationship_ids": [
+    "e.00014"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00014",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p611",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "위대정맥 BLOOD_FLOW_TO 우심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.superior_vena_cava",
+    "cv.right_atrium"
+   ],
+   "relationship_ids": [
+    "e.00014"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00015",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "아래대정맥 BLOOD_FLOW_TO 우심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.inferior_vena_cava",
+    "cv.right_atrium"
+   ],
+   "relationship_ids": [
+    "e.00015"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00015",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p611",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "아래대정맥 BLOOD_FLOW_TO 우심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.inferior_vena_cava",
+    "cv.right_atrium"
+   ],
+   "relationship_ids": [
+    "e.00015"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00016",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "관상정맥동 BLOOD_FLOW_TO 우심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.coronary_sinus",
+    "cv.right_atrium"
+   ],
+   "relationship_ids": [
+    "e.00016"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00016",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p611",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "관상정맥동 BLOOD_FLOW_TO 우심방",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.coronary_sinus",
+    "cv.right_atrium"
+   ],
+   "relationship_ids": [
+    "e.00016"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00017",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "우심방 BLOOD_FLOW_TO 삼첨판막",
+   "applicable_conditions": [
+    "gate_open:gate.tricuspid_valve"
+   ],
+   "anatomical_ids": [
+    "cv.right_atrium",
+    "cv.valve.tricuspid"
+   ],
+   "relationship_ids": [
+    "e.00017"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00017",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p611",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "우심방 BLOOD_FLOW_TO 삼첨판막",
+   "applicable_conditions": [
+    "gate_open:gate.tricuspid_valve"
+   ],
+   "anatomical_ids": [
+    "cv.right_atrium",
+    "cv.valve.tricuspid"
+   ],
+   "relationship_ids": [
+    "e.00017"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00018",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p5",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "삼첨판막 BLOOD_FLOW_TO 우심실",
+   "applicable_conditions": [
+    "gate_open:gate.tricuspid_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.tricuspid",
+    "cv.right_ventricle"
+   ],
+   "relationship_ids": [
+    "e.00018"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00018",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p611",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "삼첨판막 BLOOD_FLOW_TO 우심실",
+   "applicable_conditions": [
+    "gate_open:gate.tricuspid_valve"
+   ],
+   "anatomical_ids": [
+    "cv.valve.tricuspid",
+    "cv.right_ventricle"
+   ],
+   "relationship_ids": [
+    "e.00018"
+   ],
+   "mechanism_ids": [
+    "cv.venous_return"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00019",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p23, p26",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "세동맥 BLOOD_FLOW_TO 모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.arteriole",
+    "ana.capillary"
+   ],
+   "relationship_ids": [
+    "e.00019"
+   ],
+   "mechanism_ids": [
+    "cv.microcirculation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00020",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p23, p26",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "모세혈관 BLOOD_FLOW_TO 세정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.capillary",
+    "ana.venule"
+   ],
+   "relationship_ids": [
+    "e.00020"
+   ],
+   "mechanism_ids": [
+    "cv.microcirculation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00021",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "배대동맥 BLOOD_FLOW_TO 콩팥동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.abdominal_aorta",
+    "ana.renal_artery"
+   ],
+   "relationship_ids": [
+    "e.00021"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00022",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥동맥 BLOOD_FLOW_TO 활꼴동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_artery",
+    "ana.arcuate_artery_of_foot"
+   ],
+   "relationship_ids": [
+    "e.00022"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00023",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "활꼴동맥 BLOOD_FLOW_TO 수입소동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.arcuate_artery_of_foot",
+    "ana.renal_afferent_arteriole"
+   ],
+   "relationship_ids": [
+    "e.00023"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00024",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "수입소동맥 BLOOD_FLOW_TO 사구체 모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_afferent_arteriole",
+    "ana.glomerular_capillary"
+   ],
+   "relationship_ids": [
+    "e.00024"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00025",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "사구체 모세혈관 BLOOD_FLOW_TO 수출소동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.glomerular_capillary",
+    "ana.renal_efferent_arteriole"
+   ],
+   "relationship_ids": [
+    "e.00025"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00026",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "수출소동맥 BLOOD_FLOW_TO 세관주위모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_efferent_arteriole",
+    "ana.peritubular_capillary"
+   ],
+   "relationship_ids": [
+    "e.00026"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00027",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "세관주위모세혈관 BLOOD_FLOW_TO 활꼴정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.peritubular_capillary",
+    "cx.arcuate_vein"
+   ],
+   "relationship_ids": [
+    "e.00027"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00028",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "활꼴정맥 BLOOD_FLOW_TO 콩팥정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.arcuate_vein",
+    "ana.renal_vein"
+   ],
+   "relationship_ids": [
+    "e.00028"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00029",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥정맥 BLOOD_FLOW_TO 아래대정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_vein",
+    "cv.inferior_vena_cava"
+   ],
+   "relationship_ids": [
+    "e.00029"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00030",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "수출소동맥 BLOOD_FLOW_TO 곧은혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_efferent_arteriole",
+    "ana.vasa_recta"
+   ],
+   "relationship_ids": [
+    "e.00030"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": "수질옆네프론",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00031",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "곧은혈관 BLOOD_FLOW_TO 활꼴정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.vasa_recta",
+    "cx.arcuate_vein"
+   ],
+   "relationship_ids": [
+    "e.00031"
+   ],
+   "mechanism_ids": [
+    "cv.renal_circulation"
+   ],
+   "limitations": "수질옆네프론",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00032",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "위창자간막정맥 BLOOD_FLOW_TO 간문맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.superior_mesenteric_vein",
+    "ana.hepatic_portal_vein"
+   ],
+   "relationship_ids": [
+    "e.00032"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00033",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "지라정맥 BLOOD_FLOW_TO 간문맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.splenic_vein",
+    "ana.hepatic_portal_vein"
+   ],
+   "relationship_ids": [
+    "e.00033"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00034",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "아래창자간막정맥 BLOOD_FLOW_TO 지라정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.inferior_mesenteric_vein",
+    "ana.splenic_vein"
+   ],
+   "relationship_ids": [
+    "e.00034"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00035",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "간문맥 BLOOD_FLOW_TO 소엽사이정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.hepatic_portal_vein",
+    "ana.renal_interlobular_vein"
+   ],
+   "relationship_ids": [
+    "e.00035"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00036",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "고유간동맥 BLOOD_FLOW_TO 소엽사이동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.proper_hepatic_artery",
+    "ana.interlobular_artery"
+   ],
+   "relationship_ids": [
+    "e.00036"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00037",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "소엽사이정맥 BLOOD_FLOW_TO 굴모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_interlobular_vein",
+    "ana.hepatic_sinusoid"
+   ],
+   "relationship_ids": [
+    "e.00037"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00038",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "소엽사이동맥 BLOOD_FLOW_TO 굴모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.interlobular_artery",
+    "ana.hepatic_sinusoid"
+   ],
+   "relationship_ids": [
+    "e.00038"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00039",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "굴모세혈관 BLOOD_FLOW_TO 중심정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.hepatic_sinusoid",
+    "ana.central_vein_of_liver"
+   ],
+   "relationship_ids": [
+    "e.00039"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00040",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "중심정맥 BLOOD_FLOW_TO 간정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.central_vein_of_liver",
+    "ana.hepatic_vein"
+   ],
+   "relationship_ids": [
+    "e.00040"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00041",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17, 16-15, 16-14",
+   "lecture_timestamp": null,
+   "checked_claim": "간정맥 BLOOD_FLOW_TO 아래대정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.hepatic_vein",
+    "cv.inferior_vena_cava"
+   ],
+   "relationship_ids": [
+    "e.00041"
+   ],
+   "mechanism_ids": [
+    "cv.hepatic_portal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00042",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "대동맥활 BRANCHES_INTO 팔머리동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.arch_of_aorta",
+    "cv.brachiocephalic_artery"
+   ],
+   "relationship_ids": [
+    "e.00042"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00043",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "팔머리동맥 BRANCHES_INTO 오른온목동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.brachiocephalic_artery",
+    "cv.right_common_carotid_artery"
+   ],
+   "relationship_ids": [
+    "e.00043"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00044",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "팔머리동맥 BRANCHES_INTO 오른빗장밑동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.brachiocephalic_artery",
+    "cv.right_subclavian_artery"
+   ],
+   "relationship_ids": [
+    "e.00044"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00045",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른빗장밑동맥 BRANCHES_INTO 오른겨드랑동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_subclavian_artery",
+    "cv.right_axillary_artery"
+   ],
+   "relationship_ids": [
+    "e.00045"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00046",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른겨드랑동맥 BRANCHES_INTO 오른위팔동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_axillary_artery",
+    "cv.right_brachial_artery"
+   ],
+   "relationship_ids": [
+    "e.00046"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00047",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "대동맥활 BRANCHES_INTO 왼온목동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.arch_of_aorta",
+    "cv.left_common_carotid_artery"
+   ],
+   "relationship_ids": [
+    "e.00047"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00048",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "대동맥활 BRANCHES_INTO 왼빗장밑동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.arch_of_aorta",
+    "cv.left_subclavian_artery"
+   ],
+   "relationship_ids": [
+    "e.00048"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00049",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "배대동맥 BRANCHES_INTO 오른온엉덩동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.abdominal_aorta",
+    "cv.right_common_iliac_artery"
+   ],
+   "relationship_ids": [
+    "e.00049"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00050",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른온엉덩동맥 BRANCHES_INTO 오른바깥엉덩동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_common_iliac_artery",
+    "cv.right_external_iliac_artery"
+   ],
+   "relationship_ids": [
+    "e.00050"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00051",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른바깥엉덩동맥 BRANCHES_INTO 오른넙다리동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_external_iliac_artery",
+    "cv.right_femoral_artery"
+   ],
+   "relationship_ids": [
+    "e.00051"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00052",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p52(콩팥엽 혈관분포)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "배대동맥 BRANCHES_INTO 콩팥동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.abdominal_aorta",
+    "ana.renal_artery"
+   ],
+   "relationship_ids": [
+    "e.00052"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00053",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "배대동맥 BRANCHES_INTO 위창자간막동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.abdominal_aorta",
+    "ana.superior_mesenteric_artery"
+   ],
+   "relationship_ids": [
+    "e.00053"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00054",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "배대동맥 BRANCHES_INTO 아래창자간막동맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.abdominal_aorta",
+    "ana.inferior_mesenteric_artery"
+   ],
+   "relationship_ids": [
+    "e.00054"
+   ],
+   "mechanism_ids": [
+    "cv.arterial_branches"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00055",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른자쪽피부정맥 MERGES_INTO 오른겨드랑정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_basilic_vein",
+    "cv.right_axillary_vein"
+   ],
+   "relationship_ids": [
+    "e.00055"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00056",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른겨드랑정맥 MERGES_INTO 오른빗장밑정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_axillary_vein",
+    "cv.right_subclavian_vein"
+   ],
+   "relationship_ids": [
+    "e.00056"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00057",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른빗장밑정맥 MERGES_INTO 오른팔머리정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_subclavian_vein",
+    "cv.right_brachiocephalic_vein"
+   ],
+   "relationship_ids": [
+    "e.00057"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00058",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른팔머리정맥 MERGES_INTO 위대정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_brachiocephalic_vein",
+    "cv.superior_vena_cava"
+   ],
+   "relationship_ids": [
+    "e.00058"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00059",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른속목정맥 MERGES_INTO 오른팔머리정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_internal_jugular_vein",
+    "cv.right_brachiocephalic_vein"
+   ],
+   "relationship_ids": [
+    "e.00059"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00060",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "왼팔머리정맥 MERGES_INTO 위대정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.left_brachiocephalic_vein",
+    "cv.superior_vena_cava"
+   ],
+   "relationship_ids": [
+    "e.00060"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00061",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른넙다리정맥 MERGES_INTO 오른바깥엉덩정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_femoral_vein",
+    "cv.right_external_iliac_vein"
+   ],
+   "relationship_ids": [
+    "e.00061"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00062",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른바깥엉덩정맥 MERGES_INTO 오른온엉덩정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_external_iliac_vein",
+    "cv.right_common_iliac_vein"
+   ],
+   "relationship_ids": [
+    "e.00062"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00063",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "오른온엉덩정맥 MERGES_INTO 아래대정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.right_common_iliac_vein",
+    "cv.inferior_vena_cava"
+   ],
+   "relationship_ids": [
+    "e.00063"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00064",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": null,
+   "figure_number": "그림 9-1·9-2(04-A 대조)",
+   "lecture_timestamp": null,
+   "checked_claim": "왼온엉덩정맥 MERGES_INTO 아래대정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cv.left_common_iliac_vein",
+    "cv.inferior_vena_cava"
+   ],
+   "relationship_ids": [
+    "e.00064"
+   ],
+   "mechanism_ids": [
+    "cv.venous_tributaries"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00065",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "코안 AIR_FLOW_TO 인두",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.nasal_cavity",
+    "ana.pharynx"
+   ],
+   "relationship_ids": [
+    "e.00065"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00066",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "인두 AIR_FLOW_TO 후두",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pharynx",
+    "ana.larynx"
+   ],
+   "relationship_ids": [
+    "e.00066"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00067",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "후두 AIR_FLOW_TO 기관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.larynx",
+    "ana.trachea"
+   ],
+   "relationship_ids": [
+    "e.00067"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00068",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "기관 AIR_FLOW_TO 주기관지",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.trachea",
+    "ana.main_bronchus"
+   ],
+   "relationship_ids": [
+    "e.00068"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00069",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "주기관지 AIR_FLOW_TO 엽기관지",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.main_bronchus",
+    "ana.lobar_bronchus"
+   ],
+   "relationship_ids": [
+    "e.00069"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00070",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "엽기관지 AIR_FLOW_TO 구역기관지",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lobar_bronchus",
+    "ana.segmental_bronchus"
+   ],
+   "relationship_ids": [
+    "e.00070"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00071",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5(기관지·세기관지)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "구역기관지 AIR_FLOW_TO 세기관지",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.segmental_bronchus",
+    "ana.bronchiole"
+   ],
+   "relationship_ids": [
+    "e.00071"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00072",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "세기관지 AIR_FLOW_TO 종말세기관지",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.bronchiole",
+    "ana.terminal_bronchiole"
+   ],
+   "relationship_ids": [
+    "e.00072"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00073",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "종말세기관지 AIR_FLOW_TO 호흡세기관지",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.terminal_bronchiole",
+    "ana.respiratory_bronchiole"
+   ],
+   "relationship_ids": [
+    "e.00073"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00074",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "호흡세기관지 AIR_FLOW_TO 폐포관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.respiratory_bronchiole",
+    "ana.pulmonary_alveolar_duct"
+   ],
+   "relationship_ids": [
+    "e.00074"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00075",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐포관 AIR_FLOW_TO 폐포낭",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pulmonary_alveolar_duct",
+    "ana.alveolar_sac"
+   ],
+   "relationship_ids": [
+    "e.00075"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": "강의에 폐포낭 없음 — Uberon 관계로 보완",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.00076",
+   "reference_id": "ref.14d5ec5b7c",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 흉곽과 폐",
+   "subject": "건강사정",
+   "page": "p5–6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "폐포낭 AIR_FLOW_TO 허파꽈리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.alveolar_sac",
+    "ana.alveolus_of_lung"
+   ],
+   "relationship_ids": [
+    "e.00076"
+   ],
+   "mechanism_ids": [
+    "resp.airway"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00077",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "입안 DIGESTIVE_FLOW_TO 인두",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.oral_cavity",
+    "ana.pharynx"
+   ],
+   "relationship_ids": [
+    "e.00077"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00078",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "인두 DIGESTIVE_FLOW_TO 식도",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pharynx",
+    "ana.esophagus"
+   ],
+   "relationship_ids": [
+    "e.00078"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00079",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "식도 DIGESTIVE_FLOW_TO 아래식도조임근",
+   "applicable_conditions": [
+    "gate_open:gate.lower_esophageal_sphincter"
+   ],
+   "anatomical_ids": [
+    "ana.esophagus",
+    "cx.lower_esophageal_sphincter"
+   ],
+   "relationship_ids": [
+    "e.00079"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00080",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "아래식도조임근 DIGESTIVE_FLOW_TO 위",
+   "applicable_conditions": [
+    "gate_open:gate.lower_esophageal_sphincter"
+   ],
+   "anatomical_ids": [
+    "cx.lower_esophageal_sphincter",
+    "ana.stomach"
+   ],
+   "relationship_ids": [
+    "e.00080"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00081",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "위 DIGESTIVE_FLOW_TO 날문",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.stomach",
+    "ana.pylorus"
+   ],
+   "relationship_ids": [
+    "e.00081"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00082",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "날문 DIGESTIVE_FLOW_TO 샘창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pylorus",
+    "ana.duodenum"
+   ],
+   "relationship_ids": [
+    "e.00082"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00083",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "샘창자 DIGESTIVE_FLOW_TO 빈창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.duodenum",
+    "ana.jejunum"
+   ],
+   "relationship_ids": [
+    "e.00083"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00084",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "빈창자 DIGESTIVE_FLOW_TO 돌창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.jejunum",
+    "ana.ileum"
+   ],
+   "relationship_ids": [
+    "e.00084"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00085",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "돌창자 DIGESTIVE_FLOW_TO 돌막창자판막",
+   "applicable_conditions": [
+    "gate_open:gate.ileocecal_valve"
+   ],
+   "anatomical_ids": [
+    "ana.ileum",
+    "ana.ileocecal_valve"
+   ],
+   "relationship_ids": [
+    "e.00085"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00086",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "돌막창자판막 DIGESTIVE_FLOW_TO 막창자",
+   "applicable_conditions": [
+    "gate_open:gate.ileocecal_valve"
+   ],
+   "anatomical_ids": [
+    "ana.ileocecal_valve",
+    "ana.caecum"
+   ],
+   "relationship_ids": [
+    "e.00086"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00087",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "막창자 DIGESTIVE_FLOW_TO 오름잘록창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.caecum",
+    "ana.ascending_colon"
+   ],
+   "relationship_ids": [
+    "e.00087"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00088",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "오름잘록창자 DIGESTIVE_FLOW_TO 가로잘록창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ascending_colon",
+    "ana.transverse_colon"
+   ],
+   "relationship_ids": [
+    "e.00088"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00089",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "가로잘록창자 DIGESTIVE_FLOW_TO 내림잘록창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.transverse_colon",
+    "ana.descending_colon"
+   ],
+   "relationship_ids": [
+    "e.00089"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00090",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "내림잘록창자 DIGESTIVE_FLOW_TO 구불잘록창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.descending_colon",
+    "ana.sigmoid_colon"
+   ],
+   "relationship_ids": [
+    "e.00090"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00091",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "구불잘록창자 DIGESTIVE_FLOW_TO 곧창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.sigmoid_colon",
+    "ana.rectum"
+   ],
+   "relationship_ids": [
+    "e.00091"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00092",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "곧창자 DIGESTIVE_FLOW_TO 항문",
+   "applicable_conditions": [
+    "gate_open:gate.anal_sphincters"
+   ],
+   "anatomical_ids": [
+    "ana.rectum",
+    "ana.anal_canal"
+   ],
+   "relationship_ids": [
+    "e.00092"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00093",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-1, 16-7, 16-8, 16-10, 16-17",
+   "lecture_timestamp": null,
+   "checked_claim": "항문 DIGESTIVE_FLOW_TO 항문",
+   "applicable_conditions": [
+    "gate_open:gate.anal_sphincters"
+   ],
+   "anatomical_ids": [
+    "ana.anal_canal",
+    "ana.anus"
+   ],
+   "relationship_ids": [
+    "e.00093"
+   ],
+   "mechanism_ids": [
+    "dig.tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00094",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "쓸개모세관 SECRETES_INTO 소엽사이쓸개관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.bile_canaliculus",
+    "ana.interlobular_bile_duct"
+   ],
+   "relationship_ids": [
+    "e.00094"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00095",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "소엽사이쓸개관 SECRETES_INTO 온간관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.interlobular_bile_duct",
+    "ana.common_hepatic_duct"
+   ],
+   "relationship_ids": [
+    "e.00095"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00096",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "온간관 SECRETES_INTO 온쓸개관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.common_hepatic_duct",
+    "ana.common_bile_duct"
+   ],
+   "relationship_ids": [
+    "e.00096"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00097",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "쓸개 SECRETES_INTO 쓸개주머니관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.gallbladder",
+    "ana.cystic_duct"
+   ],
+   "relationship_ids": [
+    "e.00097"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00098",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "쓸개주머니관 SECRETES_INTO 온쓸개관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cystic_duct",
+    "ana.common_bile_duct"
+   ],
+   "relationship_ids": [
+    "e.00098"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00099",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "온쓸개관 SECRETES_INTO 쓸개이자관팽대조임근",
+   "applicable_conditions": [
+    "gate_open:gate.hepatopancreatic_sphincter"
+   ],
+   "anatomical_ids": [
+    "ana.common_bile_duct",
+    "cx.hepatopancreatic_sphincter"
+   ],
+   "relationship_ids": [
+    "e.00099"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00100",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "이자꽈리 SECRETES_INTO 이자관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pancreatic_acinus",
+    "ana.pancreatic_duct"
+   ],
+   "relationship_ids": [
+    "e.00100"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00101",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "이자관 SECRETES_INTO 쓸개이자관팽대조임근",
+   "applicable_conditions": [
+    "gate_open:gate.hepatopancreatic_sphincter"
+   ],
+   "anatomical_ids": [
+    "ana.pancreatic_duct",
+    "cx.hepatopancreatic_sphincter"
+   ],
+   "relationship_ids": [
+    "e.00101"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00102",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "쓸개이자관팽대조임근 SECRETES_INTO 샘창자유두",
+   "applicable_conditions": [
+    "gate_open:gate.hepatopancreatic_sphincter"
+   ],
+   "anatomical_ids": [
+    "cx.hepatopancreatic_sphincter",
+    "ana.major_duodenal_papilla"
+   ],
+   "relationship_ids": [
+    "e.00102"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00103",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-13, 16-15, 16-16",
+   "lecture_timestamp": null,
+   "checked_claim": "샘창자유두 SECRETES_INTO 샘창자",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.major_duodenal_papilla",
+    "ana.duodenum"
+   ],
+   "relationship_ids": [
+    "e.00103"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00104",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-5",
+   "lecture_timestamp": null,
+   "checked_claim": "귀밑샘 SECRETES_INTO 귀밑샘관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.parotid_gland",
+    "cx.parotid_duct"
+   ],
+   "relationship_ids": [
+    "e.00104"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00105",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-5",
+   "lecture_timestamp": null,
+   "checked_claim": "귀밑샘관 SECRETES_INTO 입안",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.parotid_duct",
+    "ana.oral_cavity"
+   ],
+   "relationship_ids": [
+    "e.00105"
+   ],
+   "mechanism_ids": [
+    "dig.biliary_pancreatic"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00106",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18, 16-11c",
+   "lecture_timestamp": null,
+   "checked_claim": "창자 내강 ABSORBS_FROM 창자 흡수상피세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lumen_of_intestine",
+    "ana.enterocyte"
+   ],
+   "relationship_ids": [
+    "e.00106"
+   ],
+   "mechanism_ids": [
+    "dig.absorption"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00107",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18, 16-11c",
+   "lecture_timestamp": null,
+   "checked_claim": "창자 흡수상피세포 ABSORBS_FROM 창자융모 모세혈관그물",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.enterocyte",
+    "cx.villus_capillary"
+   ],
+   "relationship_ids": [
+    "e.00107"
+   ],
+   "mechanism_ids": [
+    "dig.absorption"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00108",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18, 16-11c",
+   "lecture_timestamp": null,
+   "checked_claim": "창자 흡수상피세포 ABSORBS_FROM 암죽관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.enterocyte",
+    "ana.lacteal"
+   ],
+   "relationship_ids": [
+    "e.00108"
+   ],
+   "mechanism_ids": [
+    "dig.absorption"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00109",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18, 16-11c",
+   "lecture_timestamp": null,
+   "checked_claim": "창자융모 모세혈관그물 BLOOD_FLOW_TO 간문맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.villus_capillary",
+    "ana.hepatic_portal_vein"
+   ],
+   "relationship_ids": [
+    "e.00109"
+   ],
+   "mechanism_ids": [
+    "dig.absorption"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00110",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18, 16-11c",
+   "lecture_timestamp": null,
+   "checked_claim": "암죽관 LYMPH_FLOW_TO 가슴림프관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lacteal",
+    "ana.thoracic_duct"
+   ],
+   "relationship_ids": [
+    "e.00110"
+   ],
+   "mechanism_ids": [
+    "dig.absorption"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00111",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18, 16-11c",
+   "lecture_timestamp": null,
+   "checked_claim": "가슴림프관 LYMPH_FLOW_TO 왼빗장밑정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.thoracic_duct",
+    "ana.left_subclavian_vein"
+   ],
+   "relationship_ids": [
+    "e.00111"
+   ],
+   "mechanism_ids": [
+    "dig.absorption"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00112",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "보우만공간 URINE_FLOW_TO 토리쪽곱슬세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.bowman_s_space",
+    "ana.proximal_convoluted_tubule"
+   ],
+   "relationship_ids": [
+    "e.00112"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00112",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "보우만공간 URINE_FLOW_TO 토리쪽곱슬세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.bowman_s_space",
+    "ana.proximal_convoluted_tubule"
+   ],
+   "relationship_ids": [
+    "e.00112"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00113",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "토리쪽곱슬세관 URINE_FLOW_TO 토리쪽곧은세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.proximal_convoluted_tubule",
+    "ana.proximal_straight_tubule"
+   ],
+   "relationship_ids": [
+    "e.00113"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00113",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "토리쪽곱슬세관 URINE_FLOW_TO 토리쪽곧은세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.proximal_convoluted_tubule",
+    "ana.proximal_straight_tubule"
+   ],
+   "relationship_ids": [
+    "e.00113"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00114",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "토리쪽곧은세관 URINE_FLOW_TO 내림가는다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.proximal_straight_tubule",
+    "ana.descending_thin_limb"
+   ],
+   "relationship_ids": [
+    "e.00114"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00114",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "토리쪽곧은세관 URINE_FLOW_TO 내림가는다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.proximal_straight_tubule",
+    "ana.descending_thin_limb"
+   ],
+   "relationship_ids": [
+    "e.00114"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00115",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "내림가는다리 URINE_FLOW_TO 오름가는다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.descending_thin_limb",
+    "ana.loop_of_henle_ascending_limb_thin_segment"
+   ],
+   "relationship_ids": [
+    "e.00115"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00115",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "내림가는다리 URINE_FLOW_TO 오름가는다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.descending_thin_limb",
+    "ana.loop_of_henle_ascending_limb_thin_segment"
+   ],
+   "relationship_ids": [
+    "e.00115"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00116",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "오름가는다리 URINE_FLOW_TO 굵은오름다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.loop_of_henle_ascending_limb_thin_segment",
+    "ana.thick_ascending_limb_of_loop_of_henle"
+   ],
+   "relationship_ids": [
+    "e.00116"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00116",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "오름가는다리 URINE_FLOW_TO 굵은오름다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.loop_of_henle_ascending_limb_thin_segment",
+    "ana.thick_ascending_limb_of_loop_of_henle"
+   ],
+   "relationship_ids": [
+    "e.00116"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00117",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "굵은오름다리 URINE_FLOW_TO 먼쪽곱슬세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.thick_ascending_limb_of_loop_of_henle",
+    "ana.distal_convoluted_tubule"
+   ],
+   "relationship_ids": [
+    "e.00117"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00117",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "굵은오름다리 URINE_FLOW_TO 먼쪽곱슬세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.thick_ascending_limb_of_loop_of_henle",
+    "ana.distal_convoluted_tubule"
+   ],
+   "relationship_ids": [
+    "e.00117"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00118",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "먼쪽곱슬세관 URINE_FLOW_TO 연결세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.distal_convoluted_tubule",
+    "ana.renal_connecting_tubule"
+   ],
+   "relationship_ids": [
+    "e.00118"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00118",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "먼쪽곱슬세관 URINE_FLOW_TO 연결세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.distal_convoluted_tubule",
+    "ana.renal_connecting_tubule"
+   ],
+   "relationship_ids": [
+    "e.00118"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00119",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "연결세관 URINE_FLOW_TO 겉질집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_connecting_tubule",
+    "ana.cortical_collecting_duct"
+   ],
+   "relationship_ids": [
+    "e.00119"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00119",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "연결세관 URINE_FLOW_TO 겉질집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_connecting_tubule",
+    "ana.cortical_collecting_duct"
+   ],
+   "relationship_ids": [
+    "e.00119"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00120",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "겉질집합관 URINE_FLOW_TO 바깥속질집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cortical_collecting_duct",
+    "ana.outer_medullary_collecting_duct"
+   ],
+   "relationship_ids": [
+    "e.00120"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00120",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "겉질집합관 URINE_FLOW_TO 바깥속질집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cortical_collecting_duct",
+    "ana.outer_medullary_collecting_duct"
+   ],
+   "relationship_ids": [
+    "e.00120"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00121",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "바깥속질집합관 URINE_FLOW_TO 속속질집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.outer_medullary_collecting_duct",
+    "ana.inner_medullary_collecting_duct"
+   ],
+   "relationship_ids": [
+    "e.00121"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00121",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "바깥속질집합관 URINE_FLOW_TO 속속질집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.outer_medullary_collecting_duct",
+    "ana.inner_medullary_collecting_duct"
+   ],
+   "relationship_ids": [
+    "e.00121"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00122",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2(작은술잔·큰술잔·콩팥깔때기 이름)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "속속질집합관 URINE_FLOW_TO 콩팥잔",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.inner_medullary_collecting_duct",
+    "ana.minor_calyx"
+   ],
+   "relationship_ids": [
+    "e.00122"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": "유두관 단계는 강의에 없음",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00123",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥잔 URINE_FLOW_TO 콩팥잔",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.minor_calyx",
+    "ana.major_calyx"
+   ],
+   "relationship_ids": [
+    "e.00123"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00123",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥잔 URINE_FLOW_TO 콩팥잔",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.minor_calyx",
+    "ana.major_calyx"
+   ],
+   "relationship_ids": [
+    "e.00123"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00124",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥잔 URINE_FLOW_TO 콩팥깔때기",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.major_calyx",
+    "ana.renal_pelvis"
+   ],
+   "relationship_ids": [
+    "e.00124"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00124",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥잔 URINE_FLOW_TO 콩팥깔때기",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.major_calyx",
+    "ana.renal_pelvis"
+   ],
+   "relationship_ids": [
+    "e.00124"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00125",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥깔때기 URINE_FLOW_TO 요관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_pelvis",
+    "ana.ureter"
+   ],
+   "relationship_ids": [
+    "e.00125"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00125",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "콩팥깔때기 URINE_FLOW_TO 요관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.renal_pelvis",
+    "ana.ureter"
+   ],
+   "relationship_ids": [
+    "e.00125"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00126",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "요관 URINE_FLOW_TO 방광",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ureter",
+    "ana.urinary_bladder"
+   ],
+   "relationship_ids": [
+    "e.00126"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00127",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "방광 URINE_FLOW_TO 속요도조임근",
+   "applicable_conditions": [
+    "gate_open:gate.internal_urethral_sphincter"
+   ],
+   "anatomical_ids": [
+    "ana.urinary_bladder",
+    "ana.internal_urethral_sphincter"
+   ],
+   "relationship_ids": [
+    "e.00127"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00128",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "속요도조임근 URINE_FLOW_TO 요도",
+   "applicable_conditions": [
+    "gate_open:gate.external_urethral_sphincter"
+   ],
+   "anatomical_ids": [
+    "ana.internal_urethral_sphincter",
+    "ana.urethra"
+   ],
+   "relationship_ids": [
+    "e.00128"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00128",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "속요도조임근 URINE_FLOW_TO 요도",
+   "applicable_conditions": [
+    "gate_open:gate.external_urethral_sphincter"
+   ],
+   "anatomical_ids": [
+    "ana.internal_urethral_sphincter",
+    "ana.urethra"
+   ],
+   "relationship_ids": [
+    "e.00128"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00129",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p2, p21, p26, p65",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "내림가는다리 URINE_FLOW_TO 굵은오름다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.descending_thin_limb",
+    "ana.thick_ascending_limb_of_loop_of_henle"
+   ],
+   "relationship_ids": [
+    "e.00129"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": "피질네프론(짧은 고리: 오름가는다리 없음, 강의 p26)",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00129",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "내림가는다리 URINE_FLOW_TO 굵은오름다리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.descending_thin_limb",
+    "ana.thick_ascending_limb_of_loop_of_henle"
+   ],
+   "relationship_ids": [
+    "e.00129"
+   ],
+   "mechanism_ids": [
+    "uri.urine_flow"
+   ],
+   "limitations": "피질네프론(짧은 고리: 오름가는다리 없음, 강의 p26)",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00130",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-11b·c, 16-18",
+   "lecture_timestamp": null,
+   "checked_claim": "조직액 LYMPH_FLOW_TO 림프모세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.interstitial_fluid",
+    "ana.lymphatic_capillary"
+   ],
+   "relationship_ids": [
+    "e.00130"
+   ],
+   "mechanism_ids": [
+    "lym.lymph_flow"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00131",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-11b·c, 16-18",
+   "lecture_timestamp": null,
+   "checked_claim": "림프모세관 LYMPH_FLOW_TO 림프관",
+   "applicable_conditions": [
+    "gate_open:gate.lymph_valve"
+   ],
+   "anatomical_ids": [
+    "ana.lymphatic_capillary",
+    "ana.lymphatic_vessel"
+   ],
+   "relationship_ids": [
+    "e.00131"
+   ],
+   "mechanism_ids": [
+    "lym.lymph_flow"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00132",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "림프관 LYMPH_FLOW_TO 들림프관",
+   "applicable_conditions": [
+    "gate_open:gate.lymph_valve"
+   ],
+   "anatomical_ids": [
+    "ana.lymphatic_vessel",
+    "ana.afferent_lymphatic_vessel"
+   ],
+   "relationship_ids": [
+    "e.00132"
+   ],
+   "mechanism_ids": [
+    "lym.lymph_flow"
+   ],
+   "limitations": "들·날림프관·림프절 순서: 05-C 림프절 모델 사양(교과서 일반) — 강의 쪽 미확인",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.00133",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "들림프관 LYMPH_FLOW_TO 림프절",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.afferent_lymphatic_vessel",
+    "ana.lymph_node"
+   ],
+   "relationship_ids": [
+    "e.00133"
+   ],
+   "mechanism_ids": [
+    "lym.lymph_flow"
+   ],
+   "limitations": "강의 쪽 미확인",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.00134",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "림프절 LYMPH_FLOW_TO 날림프관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lymph_node",
+    "ana.efferent_lymphatic_vessel"
+   ],
+   "relationship_ids": [
+    "e.00134"
+   ],
+   "mechanism_ids": [
+    "lym.lymph_flow"
+   ],
+   "limitations": "강의 쪽 미확인",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.00135",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "날림프관 LYMPH_FLOW_TO 가슴림프관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.efferent_lymphatic_vessel",
+    "ana.thoracic_duct"
+   ],
+   "relationship_ids": [
+    "e.00135"
+   ],
+   "mechanism_ids": [
+    "lym.lymph_flow"
+   ],
+   "limitations": "강의 쪽 미확인",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.00136",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-11b·c, 16-18",
+   "lecture_timestamp": null,
+   "checked_claim": "가슴림프관 LYMPH_FLOW_TO 왼빗장밑정맥",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.thoracic_duct",
+    "ana.left_subclavian_vein"
+   ],
+   "relationship_ids": [
+    "e.00136"
+   ],
+   "mechanism_ids": [
+    "lym.lymph_flow"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00137",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p24–25",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "축삭종말 ACTIVATES 연접소포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.axon_terminal",
+    "cx.synaptic_vesicle"
+   ],
+   "relationship_ids": [
+    "e.00137"
+   ],
+   "mechanism_ids": [
+    "neu.synapse"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00138",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p24–25",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "연접소포 SECRETES_INTO 연접틈새",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.synaptic_vesicle",
+    "ana.synaptic_cleft"
+   ],
+   "relationship_ids": [
+    "e.00138"
+   ],
+   "mechanism_ids": [
+    "neu.synapse"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00139",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p24–25",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "연접틈새 BINDS_TO 연접이후 세포막 수용체",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.synaptic_cleft",
+    "ana.postsynaptic_membrane"
+   ],
+   "relationship_ids": [
+    "e.00139"
+   ],
+   "mechanism_ids": [
+    "neu.synapse"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00140",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18(수용기: 근육·힘줄 감각신경종말)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "근육방추(수용기) SIGNAL_TO 들신경섬유",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.muscle_spindle",
+    "ana.sensory_neuron"
+   ],
+   "relationship_ids": [
+    "e.00140"
+   ],
+   "mechanism_ids": [
+    "neu.stretch_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00141",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18, p21",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "들신경섬유 SIGNAL_TO 척수(통합 중추)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.sensory_neuron",
+    "ana.gray_matter_of_spinal_cord"
+   ],
+   "relationship_ids": [
+    "e.00141"
+   ],
+   "mechanism_ids": [
+    "neu.stretch_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00142",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18, p21",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "척수(통합 중추) SIGNAL_TO 날신경섬유",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.gray_matter_of_spinal_cord",
+    "ana.motor_neuron"
+   ],
+   "relationship_ids": [
+    "e.00142"
+   ],
+   "mechanism_ids": [
+    "neu.stretch_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00143",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18, p21",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "날신경섬유 SIGNAL_TO 넙다리네갈래근",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.motor_neuron",
+    "ana.quadriceps_femoris"
+   ],
+   "relationship_ids": [
+    "e.00143"
+   ],
+   "mechanism_ids": [
+    "neu.stretch_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00144",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p21",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "척수(통합 중추) INHIBITS 넙다리뒤근육",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.gray_matter_of_spinal_cord",
+    "ana.muscle_of_posterior_compartment_of_hindlimb_stylopod"
+   ],
+   "relationship_ids": [
+    "e.00144"
+   ],
+   "mechanism_ids": [
+    "neu.stretch_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00145",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "통각수용기 SIGNAL_TO 들신경섬유",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pain_receptor_cell",
+    "ana.sensory_neuron"
+   ],
+   "relationship_ids": [
+    "e.00145"
+   ],
+   "mechanism_ids": [
+    "neu.withdrawal_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00146",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18, p24",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "들신경섬유 SIGNAL_TO 사이신경세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.sensory_neuron",
+    "ana.interneuron"
+   ],
+   "relationship_ids": [
+    "e.00146"
+   ],
+   "mechanism_ids": [
+    "neu.withdrawal_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00147",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18(통합 중추)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "사이신경세포 SIGNAL_TO 날신경섬유",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.interneuron",
+    "ana.motor_neuron"
+   ],
+   "relationship_ids": [
+    "e.00147"
+   ],
+   "mechanism_ids": [
+    "neu.withdrawal_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00148",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p18, p24",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "날신경섬유 SIGNAL_TO 굽힘근(같은 쪽)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.motor_neuron",
+    "ana.flexor_muscle"
+   ],
+   "relationship_ids": [
+    "e.00148"
+   ],
+   "mechanism_ids": [
+    "neu.withdrawal_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00149",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p24",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "사이신경세포 SIGNAL_TO 반대쪽 폄근",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.interneuron",
+    "cx.contralateral_extensor_muscle"
+   ],
+   "relationship_ids": [
+    "e.00149"
+   ],
+   "mechanism_ids": [
+    "neu.withdrawal_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00150",
+   "reference_id": "ref.f2e44f2197",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 뇌·뇌신경",
+   "subject": "해부학",
+   "page": "p49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "망막 SIGNAL_TO 시각신경",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.retina",
+    "ana.cranial_nerve_ii"
+   ],
+   "relationship_ids": [
+    "e.00150"
+   ],
+   "mechanism_ids": [
+    "neu.pupillary_light_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00151",
+   "reference_id": "ref.f2e44f2197",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 뇌·뇌신경",
+   "subject": "해부학",
+   "page": "p49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "시각신경 SIGNAL_TO 중뇌 pretectal area",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cranial_nerve_ii",
+    "ana.pretectal_region"
+   ],
+   "relationship_ids": [
+    "e.00151"
+   ],
+   "mechanism_ids": [
+    "neu.pupillary_light_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00152",
+   "reference_id": "ref.f2e44f2197",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 뇌·뇌신경",
+   "subject": "해부학",
+   "page": "p49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "중뇌 pretectal area SIGNAL_TO 동안신경 부교감핵(Edinger-Westphal)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pretectal_region",
+    "ana.parvocellular_oculomotor_nucleus"
+   ],
+   "relationship_ids": [
+    "e.00152"
+   ],
+   "mechanism_ids": [
+    "neu.pupillary_light_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00153",
+   "reference_id": "ref.f2e44f2197",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 뇌·뇌신경",
+   "subject": "해부학",
+   "page": "p49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "동안신경 부교감핵(Edinger-Westphal) SIGNAL_TO 눈돌림신경",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.parvocellular_oculomotor_nucleus",
+    "ana.oculomotor_nerve"
+   ],
+   "relationship_ids": [
+    "e.00153"
+   ],
+   "mechanism_ids": [
+    "neu.pupillary_light_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00154",
+   "reference_id": "ref.f2e44f2197",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 뇌·뇌신경",
+   "subject": "해부학",
+   "page": "p49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "눈돌림신경 SIGNAL_TO 동공괄약근",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.oculomotor_nerve",
+    "ana.sphincter_pupillae"
+   ],
+   "relationship_ids": [
+    "e.00154"
+   ],
+   "mechanism_ids": [
+    "neu.pupillary_light_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00155",
+   "reference_id": "ref.f2e44f2197",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 뇌·뇌신경",
+   "subject": "해부학",
+   "page": "p49(시각 경로 ❶)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "시각신경 SIGNAL_TO 가쪽무릎핵",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cranial_nerve_ii",
+    "ana.lateral_geniculate_body"
+   ],
+   "relationship_ids": [
+    "e.00155"
+   ],
+   "mechanism_ids": [
+    "neu.pupillary_light_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00156",
+   "reference_id": "ref.f2e44f2197",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 뇌·뇌신경",
+   "subject": "해부학",
+   "page": "p49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "가쪽무릎핵 SIGNAL_TO 시각피질",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lateral_geniculate_body",
+    "ana.visual_cortex"
+   ],
+   "relationship_ids": [
+    "e.00156"
+   ],
+   "mechanism_ids": [
+    "neu.pupillary_light_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00157",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "배뇨근 신전수용체 SIGNAL_TO 구심 신경(방광 → 척수)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.stretch_receptor_of_bladder",
+    "cx.pelvic_splanchnic_afferent"
+   ],
+   "relationship_ids": [
+    "e.00157"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00157",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p42",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "배뇨근 신전수용체 SIGNAL_TO 구심 신경(방광 → 척수)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.stretch_receptor_of_bladder",
+    "cx.pelvic_splanchnic_afferent"
+   ],
+   "relationship_ids": [
+    "e.00157"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00158",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "구심 신경(방광 → 척수) SIGNAL_TO 배뇨반사중추(척수 S2–4)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.pelvic_splanchnic_afferent",
+    "cx.sacral_micturition_center"
+   ],
+   "relationship_ids": [
+    "e.00158"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00158",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p42",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "구심 신경(방광 → 척수) SIGNAL_TO 배뇨반사중추(척수 S2–4)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.pelvic_splanchnic_afferent",
+    "cx.sacral_micturition_center"
+   ],
+   "relationship_ids": [
+    "e.00158"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00159",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "배뇨반사중추(척수 S2–4) SIGNAL_TO 부교감신경",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.sacral_micturition_center",
+    "cx.parasympathetic_efferent"
+   ],
+   "relationship_ids": [
+    "e.00159"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00159",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p42",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "배뇨반사중추(척수 S2–4) SIGNAL_TO 부교감신경",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.sacral_micturition_center",
+    "cx.parasympathetic_efferent"
+   ],
+   "relationship_ids": [
+    "e.00159"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00160",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "부교감신경 SIGNAL_TO 배뇨근",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.parasympathetic_efferent",
+    "ana.urinary_bladder_detrusor_smooth_muscle"
+   ],
+   "relationship_ids": [
+    "e.00160"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00160",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p42",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "부교감신경 SIGNAL_TO 배뇨근",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.parasympathetic_efferent",
+    "ana.urinary_bladder_detrusor_smooth_muscle"
+   ],
+   "relationship_ids": [
+    "e.00160"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00161",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p6(이완)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "부교감신경 INHIBITS 속요도조임근",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.parasympathetic_efferent",
+    "ana.internal_urethral_sphincter"
+   ],
+   "relationship_ids": [
+    "e.00161"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00162",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p4, p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "배뇨반사중추(척수 S2–4) SIGNAL_TO 대뇌겉질",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.sacral_micturition_center",
+    "ana.cerebral_cortex"
+   ],
+   "relationship_ids": [
+    "e.00162"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00163",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p6",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "대뇌겉질 INHIBITS 배뇨반사중추(척수 S2–4)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cerebral_cortex",
+    "cx.sacral_micturition_center"
+   ],
+   "relationship_ids": [
+    "e.00163"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00163",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p42",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "대뇌겉질 INHIBITS 배뇨반사중추(척수 S2–4)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cerebral_cortex",
+    "cx.sacral_micturition_center"
+   ],
+   "relationship_ids": [
+    "e.00163"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00164",
+   "reference_id": "ref.d5a0d9dd5d",
+   "source_type": "LECTURE",
+   "source_file": "기본간호학 강의: 배뇨요구",
+   "subject": "기본간호학",
+   "page": "p6(수의적)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "대뇌겉질 REGULATES 바깥요도조임근",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.cerebral_cortex",
+    "ana.external_urethral_sphincter"
+   ],
+   "relationship_ids": [
+    "e.00164"
+   ],
+   "mechanism_ids": [
+    "neu.micturition_reflex"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00165",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p26–29",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "평형모래막 SIGNAL_TO 털세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.otolithic_membrane",
+    "ana.vestibular_hair_cell"
+   ],
+   "relationship_ids": [
+    "e.00165"
+   ],
+   "mechanism_ids": [
+    "neu.vestibular"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00166",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p26–29",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "털세포 SIGNAL_TO 안뜰신경",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.vestibular_hair_cell",
+    "ana.vestibular_nerve"
+   ],
+   "relationship_ids": [
+    "e.00166"
+   ],
+   "mechanism_ids": [
+    "neu.vestibular"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00167",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p26–29",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "안뜰신경 SIGNAL_TO 속귀신경",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.vestibular_nerve",
+    "ana.vestibulocochlear_nerve"
+   ],
+   "relationship_ids": [
+    "e.00167"
+   ],
+   "mechanism_ids": [
+    "neu.vestibular"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00168",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p26–29",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "속귀신경 SIGNAL_TO 다리뇌",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.vestibulocochlear_nerve",
+    "ana.pons"
+   ],
+   "relationship_ids": [
+    "e.00168"
+   ],
+   "mechanism_ids": [
+    "neu.vestibular"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00169",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p29",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "다리뇌 SIGNAL_TO 소뇌",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pons",
+    "ana.cerebellum"
+   ],
+   "relationship_ids": [
+    "e.00169"
+   ],
+   "mechanism_ids": [
+    "neu.vestibular"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00170",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p46–49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "막대세포(간상세포) SIGNAL_TO 양극세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.retinal_rod_cell",
+    "ana.retinal_bipolar_neuron"
+   ],
+   "relationship_ids": [
+    "e.00170"
+   ],
+   "mechanism_ids": [
+    "neu.visual_transduction"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00171",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p46–49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "양극세포 SIGNAL_TO 신경절세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.retinal_bipolar_neuron",
+    "ana.retinal_ganglion_cell"
+   ],
+   "relationship_ids": [
+    "e.00171"
+   ],
+   "mechanism_ids": [
+    "neu.visual_transduction"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00172",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p46–49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "신경절세포 SIGNAL_TO 시각신경",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.retinal_ganglion_cell",
+    "ana.cranial_nerve_ii"
+   ],
+   "relationship_ids": [
+    "e.00172"
+   ],
+   "mechanism_ids": [
+    "neu.visual_transduction"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00173",
+   "reference_id": "ref.01ded4b59b",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 감각계통",
+   "subject": "해부학",
+   "page": "p46, p49",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "원뿔세포(원추세포) SIGNAL_TO 양극세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.retinal_cone_cell",
+    "ana.retinal_bipolar_neuron"
+   ],
+   "relationship_ids": [
+    "e.00173"
+   ],
+   "mechanism_ids": [
+    "neu.visual_transduction"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00174",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p44",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "근육층신경얼기 INNERVATES 근육층(돌림·세로)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.myenteric_nerve_plexus",
+    "cx.muscularis_externa"
+   ],
+   "relationship_ids": [
+    "e.00174"
+   ],
+   "mechanism_ids": [
+    "neu.enteric"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00174",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-2, 16-9",
+   "lecture_timestamp": null,
+   "checked_claim": "근육층신경얼기 INNERVATES 근육층(돌림·세로)",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.myenteric_nerve_plexus",
+    "cx.muscularis_externa"
+   ],
+   "relationship_ids": [
+    "e.00174"
+   ],
+   "mechanism_ids": [
+    "neu.enteric"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00175",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p44",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "점막밑신경얼기 INNERVATES 위샘",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.submucous_nerve_plexus",
+    "ana.gastric_gland"
+   ],
+   "relationship_ids": [
+    "e.00175"
+   ],
+   "mechanism_ids": [
+    "neu.enteric"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00175",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-2, 16-9",
+   "lecture_timestamp": null,
+   "checked_claim": "점막밑신경얼기 INNERVATES 위샘",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.submucous_nerve_plexus",
+    "ana.gastric_gland"
+   ],
+   "relationship_ids": [
+    "e.00175"
+   ],
+   "mechanism_ids": [
+    "neu.enteric"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00176",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-9(뇌조절기)",
+   "lecture_timestamp": null,
+   "checked_claim": "미주신경 INNERVATES 점막밑신경얼기",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.vagus_nerve",
+    "ana.submucous_nerve_plexus"
+   ],
+   "relationship_ids": [
+    "e.00176"
+   ],
+   "mechanism_ids": [
+    "neu.enteric"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00177",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "시상하부 SECRETES_INTO 뇌하수체 앞엽",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.hypothalamus",
+    "ana.adenohypophysis"
+   ],
+   "relationship_ids": [
+    "e.00177"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00177",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p12, p14–15",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "시상하부 SECRETES_INTO 뇌하수체 앞엽",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.hypothalamus",
+    "ana.adenohypophysis"
+   ],
+   "relationship_ids": [
+    "e.00177"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00178",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 앞엽 SECRETES_INTO 영양세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.adenohypophysis",
+    "ana.sertoli_cell"
+   ],
+   "relationship_ids": [
+    "e.00178"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00179",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 앞엽 SECRETES_INTO 사이질세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.adenohypophysis",
+    "ana.leydig_cell"
+   ],
+   "relationship_ids": [
+    "e.00179"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00180",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "사이질세포 SECRETES_INTO 영양세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.leydig_cell",
+    "ana.sertoli_cell"
+   ],
+   "relationship_ids": [
+    "e.00180"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00181",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "영양세포 SECRETES_INTO 뇌하수체 앞엽",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.sertoli_cell",
+    "ana.adenohypophysis"
+   ],
+   "relationship_ids": [
+    "e.00181"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00182",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "사이질세포 SECRETES_INTO 시상하부",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.leydig_cell",
+    "ana.hypothalamus"
+   ],
+   "relationship_ids": [
+    "e.00182"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00183",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 앞엽 SECRETES_INTO 난포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.adenohypophysis",
+    "ana.ovarian_follicle"
+   ],
+   "relationship_ids": [
+    "e.00183"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00184",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "난포 SECRETES_INTO 뇌하수체 앞엽",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ovarian_follicle",
+    "ana.adenohypophysis"
+   ],
+   "relationship_ids": [
+    "e.00184"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00185",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "황체 SECRETES_INTO 자궁속막",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.corpus_luteum",
+    "ana.endometrium"
+   ],
+   "relationship_ids": [
+    "e.00185"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00186",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-7, 19-14, 표 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "황체 SECRETES_INTO 시상하부",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.corpus_luteum",
+    "ana.hypothalamus"
+   ],
+   "relationship_ids": [
+    "e.00186"
+   ],
+   "mechanism_ids": [
+    "endo.hp_gonadal"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00187",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p12, p14–15",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 앞엽 SECRETES_INTO 갑상샘",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.adenohypophysis",
+    "ana.thyroid_gland"
+   ],
+   "relationship_ids": [
+    "e.00187"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00188",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p12, p14–15",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "갑상샘 SECRETES_INTO 뇌하수체 앞엽",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.thyroid_gland",
+    "ana.adenohypophysis"
+   ],
+   "relationship_ids": [
+    "e.00188"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00189",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p12, p14–15",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 앞엽 SECRETES_INTO 부신겉질",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.adenohypophysis",
+    "ana.adrenal_cortex"
+   ],
+   "relationship_ids": [
+    "e.00189"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00190",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p12, p14–15",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "부신겉질 SECRETES_INTO 뇌하수체 앞엽",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.adrenal_cortex",
+    "ana.adenohypophysis"
+   ],
+   "relationship_ids": [
+    "e.00190"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00191",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p12",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "시상하부 SECRETES_INTO 뇌하수체 뒤엽",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.hypothalamus",
+    "cx.posterior_lobe_of_pituitary_gland"
+   ],
+   "relationship_ids": [
+    "e.00191"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00192",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p19",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 뒤엽 SECRETES_INTO 집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.posterior_lobe_of_pituitary_gland",
+    "ana.collecting_duct_of_renal_tubule"
+   ],
+   "relationship_ids": [
+    "e.00192"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00192",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p37(AQP2)",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 뒤엽 SECRETES_INTO 집합관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.posterior_lobe_of_pituitary_gland",
+    "ana.collecting_duct_of_renal_tubule"
+   ],
+   "relationship_ids": [
+    "e.00192"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00193",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p19",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "뇌하수체 뒤엽 SECRETES_INTO 자궁근육층",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.posterior_lobe_of_pituitary_gland",
+    "ana.myometrium"
+   ],
+   "relationship_ids": [
+    "e.00193"
+   ],
+   "mechanism_ids": [
+    "endo.hp_thyroid_adrenal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00194",
+   "reference_id": "ref.8204d76f6b",
+   "source_type": "LECTURE_TRANSCRIPT",
+   "source_file": "내분비 강의 정리(녹음 시간 표시)",
+   "subject": "간호생리학",
+   "page": "p4 [80:51]",
+   "figure_number": null,
+   "lecture_timestamp": "80:51",
+   "checked_claim": "베타세포 SECRETES_INTO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.type_b_pancreatic_cell",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.00194"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00194",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-12, 표 16-1",
+   "lecture_timestamp": null,
+   "checked_claim": "베타세포 SECRETES_INTO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.type_b_pancreatic_cell",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.00194"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00195",
+   "reference_id": "ref.8204d76f6b",
+   "source_type": "LECTURE_TRANSCRIPT",
+   "source_file": "내분비 강의 정리(녹음 시간 표시)",
+   "subject": "간호생리학",
+   "page": "p4 [80:51]",
+   "figure_number": null,
+   "lecture_timestamp": "80:51",
+   "checked_claim": "알파세포 SECRETES_INTO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pancreatic_a_cell",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.00195"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00195",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-12, 표 16-1",
+   "lecture_timestamp": null,
+   "checked_claim": "알파세포 SECRETES_INTO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.pancreatic_a_cell",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.00195"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00196",
+   "reference_id": "ref.8204d76f6b",
+   "source_type": "LECTURE_TRANSCRIPT",
+   "source_file": "내분비 강의 정리(녹음 시간 표시)",
+   "subject": "간호생리학",
+   "page": "p4 [80:51]",
+   "figure_number": null,
+   "lecture_timestamp": "80:51",
+   "checked_claim": "샘창자 SECRETES_INTO 베타세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.duodenum",
+    "ana.type_b_pancreatic_cell"
+   ],
+   "relationship_ids": [
+    "e.00196"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00196",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-12, 표 16-1",
+   "lecture_timestamp": null,
+   "checked_claim": "샘창자 SECRETES_INTO 베타세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.duodenum",
+    "ana.type_b_pancreatic_cell"
+   ],
+   "relationship_ids": [
+    "e.00196"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00197",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-12, 표 16-1",
+   "lecture_timestamp": null,
+   "checked_claim": "G세포 SECRETES_INTO 벽세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.type_g_enteroendocrine_cell",
+    "ana.parietal_cell"
+   ],
+   "relationship_ids": [
+    "e.00197"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00198",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "표 16-1",
+   "lecture_timestamp": null,
+   "checked_claim": "샘창자 SECRETES_INTO 이자꽈리",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.duodenum",
+    "ana.pancreatic_acinus"
+   ],
+   "relationship_ids": [
+    "e.00198"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00199",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "표 16-1",
+   "lecture_timestamp": null,
+   "checked_claim": "샘창자 SECRETES_INTO 쓸개",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.duodenum",
+    "ana.gallbladder"
+   ],
+   "relationship_ids": [
+    "e.00199"
+   ],
+   "mechanism_ids": [
+    "endo.pancreas_gi"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00200",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p30, p33, p37",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "치밀반점 CONVERTS_TO 토리곁세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.macula_densa",
+    "cx.juxtaglomerular_cell"
+   ],
+   "relationship_ids": [
+    "e.00200"
+   ],
+   "mechanism_ids": [
+    "endo.raas"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00200",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "표 16-2",
+   "lecture_timestamp": null,
+   "checked_claim": "치밀반점 CONVERTS_TO 토리곁세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.macula_densa",
+    "cx.juxtaglomerular_cell"
+   ],
+   "relationship_ids": [
+    "e.00200"
+   ],
+   "mechanism_ids": [
+    "endo.raas"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00201",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p30, p33, p37",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "토리곁세포 CONVERTS_TO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.juxtaglomerular_cell",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.00201"
+   ],
+   "mechanism_ids": [
+    "endo.raas"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00201",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "표 16-2",
+   "lecture_timestamp": null,
+   "checked_claim": "토리곁세포 CONVERTS_TO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.juxtaglomerular_cell",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.00201"
+   ],
+   "mechanism_ids": [
+    "endo.raas"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00202",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "표 16-2(안지오텐시노겐 합성)",
+   "lecture_timestamp": null,
+   "checked_claim": "간 CONVERTS_TO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.liver",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.00202"
+   ],
+   "mechanism_ids": [
+    "endo.raas"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00203",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "혈액 CONVERTS_TO 부신겉질",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.blood",
+    "ana.adrenal_cortex"
+   ],
+   "relationship_ids": [
+    "e.00203"
+   ],
+   "mechanism_ids": [
+    "endo.raas"
+   ],
+   "limitations": "ACE 위치·안지오텐신 변환 단계는 이번 자료에서 미확인 — 04-C RAAS 콘텐츠의 기존 근거",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.00204",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p37",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "부신겉질 CONVERTS_TO 집합관 주세포",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.adrenal_cortex",
+    "cx.collecting_duct_principal_cell"
+   ],
+   "relationship_ids": [
+    "e.00204"
+   ],
+   "mechanism_ids": [
+    "endo.raas"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00205",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1, 19-2a, 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "정세관 SPERM_FLOW_TO 고환그물",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.seminiferous_tubule_of_testis",
+    "ana.rete_testis"
+   ],
+   "relationship_ids": [
+    "e.00205"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00206",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1, 19-2a, 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "고환그물 SPERM_FLOW_TO 고환날세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.rete_testis",
+    "ana.efferent_duct"
+   ],
+   "relationship_ids": [
+    "e.00206"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00207",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1, 19-2a, 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "고환날세관 SPERM_FLOW_TO 부고환",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.efferent_duct",
+    "ana.epididymis"
+   ],
+   "relationship_ids": [
+    "e.00207"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00208",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1, 19-2a, 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "부고환 SPERM_FLOW_TO 정관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.epididymis",
+    "ana.vas_deferens"
+   ],
+   "relationship_ids": [
+    "e.00208"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00209",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1, 19-2a, 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "정관 SPERM_FLOW_TO 정관팽대",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.vas_deferens",
+    "cx.ampulla_of_ductus_deferens"
+   ],
+   "relationship_ids": [
+    "e.00209"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00210",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1, 19-2a, 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "정관팽대 SPERM_FLOW_TO 사정관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.ampulla_of_ductus_deferens",
+    "ana.ejaculatory_duct"
+   ],
+   "relationship_ids": [
+    "e.00210"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00211",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1, 19-2a, 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "사정관 SPERM_FLOW_TO 요도",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ejaculatory_duct",
+    "ana.urethra"
+   ],
+   "relationship_ids": [
+    "e.00211"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00212",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-5",
+   "lecture_timestamp": null,
+   "checked_claim": "정낭 SECRETES_INTO 사정관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.seminal_vesicle",
+    "ana.ejaculatory_duct"
+   ],
+   "relationship_ids": [
+    "e.00212"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00213",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-1",
+   "lecture_timestamp": null,
+   "checked_claim": "전립샘 SECRETES_INTO 요도",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.prostate_gland",
+    "ana.urethra"
+   ],
+   "relationship_ids": [
+    "e.00213"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00214",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-6b",
+   "lecture_timestamp": null,
+   "checked_claim": "망울요도샘 SECRETES_INTO 요도",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.bulbo_urethral_gland",
+    "ana.urethra"
+   ],
+   "relationship_ids": [
+    "e.00214"
+   ],
+   "mechanism_ids": [
+    "rep.male_ducts"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00215",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-8b, 19-10, 19-11",
+   "lecture_timestamp": null,
+   "checked_claim": "난포 OOCYTE_FLOW_TO 자궁관술",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ovarian_follicle",
+    "ana.fimbria_of_fallopian_tube"
+   ],
+   "relationship_ids": [
+    "e.00215"
+   ],
+   "mechanism_ids": [
+    "rep.female_tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00216",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-8b, 19-10, 19-11",
+   "lecture_timestamp": null,
+   "checked_claim": "자궁관술 OOCYTE_FLOW_TO 자궁관깔때기",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.fimbria_of_fallopian_tube",
+    "ana.uterine_tube_infundibulum"
+   ],
+   "relationship_ids": [
+    "e.00216"
+   ],
+   "mechanism_ids": [
+    "rep.female_tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00217",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-8b, 19-10, 19-11",
+   "lecture_timestamp": null,
+   "checked_claim": "자궁관깔때기 OOCYTE_FLOW_TO 자궁관팽대",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.uterine_tube_infundibulum",
+    "ana.ampulla_of_fallopian_tube"
+   ],
+   "relationship_ids": [
+    "e.00217"
+   ],
+   "mechanism_ids": [
+    "rep.female_tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00218",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-8b, 19-10, 19-11",
+   "lecture_timestamp": null,
+   "checked_claim": "자궁관팽대 OOCYTE_FLOW_TO 자궁관잘록",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.ampulla_of_fallopian_tube",
+    "cx.isthmus_of_uterine_tube"
+   ],
+   "relationship_ids": [
+    "e.00218"
+   ],
+   "mechanism_ids": [
+    "rep.female_tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00219",
+   "reference_id": "ref.f16575b64d",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 19-8b, 19-10, 19-11",
+   "lecture_timestamp": null,
+   "checked_claim": "자궁관잘록 OOCYTE_FLOW_TO 자궁안",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.isthmus_of_uterine_tube",
+    "ana.uterine_lumen"
+   ],
+   "relationship_ids": [
+    "e.00219"
+   ],
+   "mechanism_ids": [
+    "rep.female_tract"
+   ],
+   "limitations": null,
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00220",
+   "reference_id": "ref.d8d4ca384b",
+   "source_type": "LECTURE",
+   "source_file": "미생물학 강의: 숙주의 방어",
+   "subject": "미생물학",
+   "page": "p22, p14",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "적색골수(조혈줄기세포) MIGRATES_TO 가슴샘",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.red_bone_marrow",
+    "ana.thymus"
+   ],
+   "relationship_ids": [
+    "e.00220"
+   ],
+   "mechanism_ids": [
+    "imm.cell_development"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00221",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "가슴샘 MIGRATES_TO 림프절",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.thymus",
+    "ana.lymph_node"
+   ],
+   "relationship_ids": [
+    "e.00221"
+   ],
+   "mechanism_ids": [
+    "imm.cell_development"
+   ],
+   "limitations": "성숙 T세포의 이동 경로는 자료에 없음 — 논리 연결",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.00222",
+   "reference_id": "ref.d8d4ca384b",
+   "source_type": "LECTURE",
+   "source_file": "미생물학 강의: 숙주의 방어",
+   "subject": "미생물학",
+   "page": "p22, p14",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "가지세포 MIGRATES_TO 림프절",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.dendritic_cell",
+    "ana.lymph_node"
+   ],
+   "relationship_ids": [
+    "e.00222"
+   ],
+   "mechanism_ids": [
+    "imm.cell_development"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00223",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p21",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "넙다리네갈래근 CONTRACTS_TO_MOVE 무릎관절",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.quadriceps_femoris",
+    "ana.knee_joint"
+   ],
+   "relationship_ids": [
+    "e.00223"
+   ],
+   "mechanism_ids": [
+    "msk.stretch_example"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00224",
+   "reference_id": "ref.86318014bd",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 척수·자율신경",
+   "subject": "해부학",
+   "page": "p21",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "넙다리뒤근육 CONTRACTS_TO_MOVE 무릎관절",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.muscle_of_posterior_compartment_of_hindlimb_stylopod",
+    "ana.knee_joint"
+   ],
+   "relationship_ids": [
+    "e.00224"
+   ],
+   "mechanism_ids": [
+    "msk.stretch_example"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00225",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p24–25",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "날신경섬유 SIGNAL_TO 신경근육접합부",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.motor_neuron",
+    "ana.neuromuscular_junction"
+   ],
+   "relationship_ids": [
+    "e.00225"
+   ],
+   "mechanism_ids": [
+    "nmj.signal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.00226",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p24–25",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "신경근육접합부 SIGNAL_TO 골격근섬유",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.neuromuscular_junction",
+    "ana.skeletal_muscle_fiber"
+   ],
+   "relationship_ids": [
+    "e.00226"
+   ],
+   "mechanism_ids": [
+    "nmj.signal"
+   ],
+   "limitations": null,
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02232",
+   "reference_id": "ref.cad541fcf4",
+   "source_type": "TEXTBOOK",
+   "source_file": "성인간호학 상권 교재(스캔)",
+   "subject": "성인간호학",
+   "page": "p485",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "허파꽈리 DIFFUSES_ACROSS 폐 모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.alveolus_of_lung",
+    "ana.pulmonary_capillary"
+   ],
+   "relationship_ids": [
+    "e.02232"
+   ],
+   "mechanism_ids": [
+    "if.alveolus_capillary"
+   ],
+   "limitations": "교환 인터페이스 if.alveolus_capillary — 장벽 fu.respiratory_membrane",
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02233",
+   "reference_id": "ref.cc2e4f0ea5",
+   "source_type": "LECTURE",
+   "source_file": "건강사정 강의: 심장과 혈관",
+   "subject": "건강사정",
+   "page": "p26",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "모세혈관 EXCHANGES_WITH 조직액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.capillary",
+    "ana.interstitial_fluid"
+   ],
+   "relationship_ids": [
+    "e.02233"
+   ],
+   "mechanism_ids": [
+    "if.capillary_tissue_fluid"
+   ],
+   "limitations": "교환 인터페이스 if.capillary_tissue_fluid — 장벽 fu.capillary_types",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02234",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "조직액 TRANSPORTS_ACROSS 림프모세관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.interstitial_fluid",
+    "ana.lymphatic_capillary"
+   ],
+   "relationship_ids": [
+    "e.02234"
+   ],
+   "mechanism_ids": [
+    "if.tissue_fluid_lymph"
+   ],
+   "limitations": "교환 인터페이스 if.tissue_fluid_lymph — 장벽 fu.lymph_capillary",
+   "review_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "evidence_id": "evc.e.02235",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18",
+   "lecture_timestamp": null,
+   "checked_claim": "창자 내강 TRANSPORTS_ACROSS 창자융모 모세혈관그물",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lumen_of_intestine",
+    "cx.villus_capillary"
+   ],
+   "relationship_ids": [
+    "e.02235"
+   ],
+   "mechanism_ids": [
+    "if.villus_capillary"
+   ],
+   "limitations": "교환 인터페이스 if.villus_capillary — 장벽 fu.villus",
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02235",
+   "reference_id": "ref.b519612103",
+   "source_type": "LECTURE",
+   "source_file": "소화생리 강의",
+   "subject": "간호생리학",
+   "page": "p32–33",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "창자 내강 TRANSPORTS_ACROSS 창자융모 모세혈관그물",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lumen_of_intestine",
+    "cx.villus_capillary"
+   ],
+   "relationship_ids": [
+    "e.02235"
+   ],
+   "mechanism_ids": [
+    "if.villus_capillary"
+   ],
+   "limitations": "교환 인터페이스 if.villus_capillary — 장벽 fu.villus",
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02236",
+   "reference_id": "ref.335239c08e",
+   "source_type": "TEXTBOOK",
+   "source_file": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "subject": "해부학",
+   "page": null,
+   "figure_number": "그림 16-18",
+   "lecture_timestamp": null,
+   "checked_claim": "창자 내강 TRANSPORTS_ACROSS 암죽관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.lumen_of_intestine",
+    "ana.lacteal"
+   ],
+   "relationship_ids": [
+    "e.02236"
+   ],
+   "mechanism_ids": [
+    "if.villus_lacteal"
+   ],
+   "limitations": "교환 인터페이스 if.villus_lacteal — 장벽 fu.villus",
+   "review_status": "TEXTBOOK_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02237",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p6, p8–11",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "사구체 모세혈관 EXCHANGES_WITH 보우만공간",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.glomerular_capillary",
+    "ana.bowman_s_space"
+   ],
+   "relationship_ids": [
+    "e.02237"
+   ],
+   "mechanism_ids": [
+    "if.glomerular_filtration"
+   ],
+   "limitations": "교환 인터페이스 if.glomerular_filtration — 장벽 fu.filtration_barrier",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02238",
+   "reference_id": "ref.7f8192b084",
+   "source_type": "LECTURE",
+   "source_file": "비뇨계통 강의",
+   "subject": "해부학(조직)",
+   "page": "p6, p24",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "토리쪽곱슬세관 TRANSPORTS_ACROSS 세관주위모세혈관",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.proximal_convoluted_tubule",
+    "ana.peritubular_capillary"
+   ],
+   "relationship_ids": [
+    "e.02238"
+   ],
+   "mechanism_ids": [
+    "if.tubular_reabsorption"
+   ],
+   "limitations": "교환 인터페이스 if.tubular_reabsorption — 장벽 fu.proximal_tubule_section",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02239",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p24–25",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "축삭종말 SECRETES_INTO 연접이후 세포막 수용체",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.axon_terminal",
+    "ana.postsynaptic_membrane"
+   ],
+   "relationship_ids": [
+    "e.02239"
+   ],
+   "mechanism_ids": [
+    "if.synapse"
+   ],
+   "limitations": "교환 인터페이스 if.synapse — 장벽 fu.synapse",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02240",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p24–25",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "날신경섬유 SECRETES_INTO 골격근섬유",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.motor_neuron",
+    "ana.skeletal_muscle_fiber"
+   ],
+   "relationship_ids": [
+    "e.02240"
+   ],
+   "mechanism_ids": [
+    "if.nmj"
+   ],
+   "limitations": "교환 인터페이스 if.nmj — 장벽 fu.nmj",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02241",
+   "reference_id": "ref.f7589918aa",
+   "source_type": "LECTURE",
+   "source_file": "신경계 강의: 신경조직",
+   "subject": "해부학",
+   "page": "p11–12",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "brain capillary lumen TRANSPORTS_ACROSS brain interstitial space",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.brain_capillary_lumen",
+    "cx.brain_interstitial_space"
+   ],
+   "relationship_ids": [
+    "e.02241"
+   ],
+   "mechanism_ids": [
+    "if.blood_brain_barrier"
+   ],
+   "limitations": "교환 인터페이스 if.blood_brain_barrier — 장벽 fu.blood_brain_barrier",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02242",
+   "reference_id": "ref.70a97040b7",
+   "source_type": "LECTURE",
+   "source_file": "내분비생리 강의",
+   "subject": "간호생리학",
+   "page": "p12",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "endocrine cell SECRETES_INTO 혈액",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.endocrine_cell",
+    "ana.blood"
+   ],
+   "relationship_ids": [
+    "e.02242"
+   ],
+   "mechanism_ids": [
+    "if.endocrine_blood"
+   ],
+   "limitations": "교환 인터페이스 if.endocrine_blood — 장벽 fu.pituitary",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02243",
+   "reference_id": "ref.b519612103",
+   "source_type": "LECTURE",
+   "source_file": "소화생리 강의",
+   "subject": "간호생리학",
+   "page": "p32",
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "extracellular fluid TRANSPORTS_ACROSS cytoplasm",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "cx.extracellular_fluid",
+    "ana.cytoplasm"
+   ],
+   "relationship_ids": [
+    "e.02243"
+   ],
+   "mechanism_ids": [
+    "if.membrane_transport"
+   ],
+   "limitations": "교환 인터페이스 if.membrane_transport — 장벽 mem.plasma_membrane_transport",
+   "review_status": "LECTURE_CHECKED"
+  },
+  {
+   "evidence_id": "evc.e.02244",
+   "reference_id": null,
+   "source_type": null,
+   "source_file": null,
+   "subject": null,
+   "page": null,
+   "figure_number": null,
+   "lecture_timestamp": null,
+   "checked_claim": "intervillous space EXCHANGES_WITH fetal capillary",
+   "applicable_conditions": [],
+   "anatomical_ids": [
+    "ana.intervillous_space",
+    "cx.fetal_capillary"
+   ],
+   "relationship_ids": [
+    "e.02244"
+   ],
+   "mechanism_ids": [
+    "if.placenta"
+   ],
+   "limitations": "교환 인터페이스 if.placenta — 장벽 fu.placental_villus",
+   "review_status": "SOURCE_INSUFFICIENT"
+  }
+ ],
+ "connectivity_note": "05-D 연결망 관계의 근거(교재·강의 연결망만). Uberon 관계는 DB 출처(SOURCE_FOUND)이며 교재 대조가 아니다."
 }

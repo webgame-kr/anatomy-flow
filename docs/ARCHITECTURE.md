@@ -238,3 +238,26 @@ index.html?scene=mt_a…mt_g     (motion·particles·animation 데이터, make_m
 - **스케일 수준:** BODY · ORGAN · TISSUE · FUNCTIONAL_UNIT · CELL · ORGANELLE · MOLECULAR(JS `scale-manager.LEVELS` = Python `scene_commands.LEVELS`).
   - Explorer에서는 URL로 수준을 옮긴다(`from` = 돌아가기).
   - Play `scale_change`에 미세 라이브러리 장면을 쓰려면 장면을 `register`해야 한다(아직 연결하지 않음).
+
+
+## 해부 연결망·Route Finder (STEP 05-D)
+
+```
+tools/anatomy/connectivity/curated_networks.json (교재·강의 근거)   raw-data/uberon/human-view.obo (Uberon 관계, Git 제외)
+        └──────────────── make_connectivity.py ────────────────┘
+content/anatomy/connectivity/{networks/*, ports, junctions, gates, interfaces, paths(+traced-atlas), scale-links, pathology, manifests, runtime/graph.json·relations.json}
+        │ connectivity_validator.py → verification/validation.json, PATH_VALIDATION_REPORT
+        │ mechanism_resolver.py(Route Finder로 실제 탐색) → MECHANISM_KNOWLEDGE_GRAPH·REQUIREMENTS, coverage/connectivity.json
+        ▼
+py/anatomical_graph.py (load·neighbors) + py/route_finder.py (반복 BFS: 매체·운반·Gate·병태·검증 수준·역방향 조건, 캐시)
+        ▲ Worker 호출(이벤트 때만)
+js/anatomy/anatomy-network.js (불러오기·세션·그리기) ── network-panel.js (Explorer 정보 패널 "연결 관계"·경로 찾기, ?route=)
+js/anatomy/path-composer.js (links로 이어진 3D 경로만 합침 → actor_set_path + actor_move route) ── 심혈관 장면 Actor 이동(&play=1)
+network-editor.html + js/anatomy/network-editor.js (노드 그래프 편집·검증·되돌리기·JSON·Python 경로 시험)
+```
+
+- **좌표:** 연결망 그래프에는 좌표가 없다. 3D는 경로(Path)가 맡는다.
+  - 심혈관 장면: 기존 STEP 04 경로
+  - Atlas: 05-D 새 중심선 `scene_points`
+  - 그 밖의 구간은 구조 경계 상자 중심을 잇는 표시선(점선)이다. 실제 내강 경로가 아니다.
+- **미세 장면:** 독립 장면이다(공간 정합 아님). 연결은 `scale_transition`과 Explorer 링크로 한다. Play `scale_change` 등록은 아직 하지 않았다.

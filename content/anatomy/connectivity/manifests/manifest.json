@@ -1,0 +1,170 @@
+{
+ "generated": "2026-11-30",
+ "generated_by": "tools/anatomy/make_connectivity.py",
+ "counts": {
+  "nodes": 1911,
+  "nodes_not_in_registry": 23,
+  "edges": 2244,
+  "edges_curated": 239,
+  "edges_uberon": 2005,
+  "edges_with_3d_path": 36,
+  "paths_3d": 24,
+  "paths_geometry_checked": 19,
+  "paths_lumen_validated": 0,
+  "ports": 756,
+  "ports_with_anchor": 60,
+  "junctions": 109,
+  "gates": 11,
+  "interfaces": 13,
+  "scale_links": 77,
+  "pathology_states": 3,
+  "expert_reviewed": 0
+ },
+ "by_network": {
+  "CARDIOVASCULAR": {
+   "edges": 724,
+   "textbook_or_lecture": 64,
+   "uberon": 660,
+   "with_3d_path": 36
+  },
+  "RESPIRATORY": {
+   "edges": 13,
+   "textbook_or_lecture": 11,
+   "uberon": 1,
+   "with_3d_path": 0
+  },
+  "DIGESTIVE": {
+   "edges": 44,
+   "textbook_or_lecture": 35,
+   "uberon": 9,
+   "with_3d_path": 0
+  },
+  "URINARY": {
+   "edges": 21,
+   "textbook_or_lecture": 18,
+   "uberon": 3,
+   "with_3d_path": 0
+  },
+  "LYMPHATIC": {
+   "edges": 7,
+   "textbook_or_lecture": 3,
+   "uberon": 0,
+   "with_3d_path": 0
+  },
+  "NEURAL": {
+   "edges": 292,
+   "textbook_or_lecture": 42,
+   "uberon": 250,
+   "with_3d_path": 0
+  },
+  "ENDOCRINE": {
+   "edges": 28,
+   "textbook_or_lecture": 27,
+   "uberon": 0,
+   "with_3d_path": 0
+  },
+  "REPRODUCTIVE": {
+   "edges": 15,
+   "textbook_or_lecture": 15,
+   "uberon": 0,
+   "with_3d_path": 0
+  },
+  "IMMUNE": {
+   "edges": 3,
+   "textbook_or_lecture": 2,
+   "uberon": 0,
+   "with_3d_path": 0
+  },
+  "MUSCULOSKELETAL": {
+   "edges": 422,
+   "textbook_or_lecture": 2,
+   "uberon": 420,
+   "with_3d_path": 0
+  },
+  "STRUCTURAL": {
+   "edges": 662,
+   "textbook_or_lecture": 0,
+   "uberon": 662,
+   "with_3d_path": 0
+  },
+  "EXCHANGE": {
+   "edges": 13,
+   "textbook_or_lecture": 11,
+   "uberon": 0,
+   "with_3d_path": 0
+  }
+ },
+ "uberon_relations_imported": {
+  "CONTINUOUS_WITH": 126,
+  "ATTACHES_TO": 156,
+  "URINE_FLOW_TO": 3,
+  "INSERTION_ATTACHMENT": 213,
+  "ORIGIN_ATTACHMENT": 207,
+  "BRANCHES_INTO": 246,
+  "INNERVATES": 233,
+  "CONNECTED_TO": 287,
+  "DRAINS": 143,
+  "SUPPLIES": 219,
+  "DIGESTIVE_FLOW_TO": 9,
+  "MERGES_INTO": 150,
+  "BLOOD_FLOW_TO": 13
+ },
+ "curated_networks": {
+  "cv.pulmonary_circulation": 6,
+  "cv.systemic_heart": 7,
+  "cv.venous_return": 5,
+  "cv.microcirculation": 2,
+  "cv.renal_circulation": 11,
+  "cv.hepatic_portal": 10,
+  "cv.arterial_branches": 13,
+  "cv.venous_tributaries": 10,
+  "resp.airway": 12,
+  "dig.tract": 17,
+  "dig.biliary_pancreatic": 12,
+  "dig.absorption": 6,
+  "uri.urine_flow": 18,
+  "lym.lymph_flow": 7,
+  "neu.synapse": 3,
+  "neu.stretch_reflex": 5,
+  "neu.withdrawal_reflex": 5,
+  "neu.pupillary_light_reflex": 7,
+  "neu.micturition_reflex": 8,
+  "neu.vestibular": 5,
+  "neu.visual_transduction": 4,
+  "neu.enteric": 3,
+  "endo.hp_gonadal": 10,
+  "endo.hp_thyroid_adrenal": 7,
+  "endo.pancreas_gi": 6,
+  "endo.raas": 5,
+  "rep.male_ducts": 10,
+  "rep.female_tract": 5,
+  "imm.cell_development": 3,
+  "msk.stretch_example": 2,
+  "nmj.signal": 2
+ },
+ "files": [
+  "content/anatomy/connectivity/gates/gates.json",
+  "content/anatomy/connectivity/interfaces/interfaces.json",
+  "content/anatomy/connectivity/junctions/junctions.json",
+  "content/anatomy/connectivity/manifests/manifest.json",
+  "content/anatomy/connectivity/networks/cardiovascular.json",
+  "content/anatomy/connectivity/networks/digestive.json",
+  "content/anatomy/connectivity/networks/endocrine.json",
+  "content/anatomy/connectivity/networks/exchange.json",
+  "content/anatomy/connectivity/networks/lymphatic.json",
+  "content/anatomy/connectivity/networks/musculoskeletal.json",
+  "content/anatomy/connectivity/networks/nervous.json",
+  "content/anatomy/connectivity/networks/reproductive.json",
+  "content/anatomy/connectivity/networks/respiratory.json",
+  "content/anatomy/connectivity/networks/structural.json",
+  "content/anatomy/connectivity/networks/urinary.json",
+  "content/anatomy/connectivity/pathology/states.json",
+  "content/anatomy/connectivity/paths/paths.json",
+  "content/anatomy/connectivity/paths/traced-atlas.json",
+  "content/anatomy/connectivity/ports/ports.json",
+  "content/anatomy/connectivity/runtime/graph.json",
+  "content/anatomy/connectivity/runtime/relations.json",
+  "content/anatomy/connectivity/scale-links/scale-links.json",
+  "content/anatomy/connectivity/verification/validation.json"
+ ]
+}

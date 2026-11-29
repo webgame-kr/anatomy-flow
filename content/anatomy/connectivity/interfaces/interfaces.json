@@ -1,0 +1,392 @@
+{
+ "interfaces": [
+  {
+   "interface_id": "if.alveolus_capillary",
+   "source_compartment": "ana.alveolus_of_lung",
+   "target_compartment": "ana.pulmonary_capillary",
+   "source_name_ko": "허파꽈리",
+   "target_name_ko": "폐 모세혈관",
+   "barrier_structure": "fu.respiratory_membrane",
+   "barrier_model_available": true,
+   "transport_type": "DIFFUSES_ACROSS",
+   "accepted_entities": [
+    "O2",
+    "CO2"
+   ],
+   "blocked_entities": [],
+   "direction": "O₂: 폐포 → 혈액, CO₂: 혈액 → 폐포",
+   "required_conditions": "분압 차",
+   "state_dependencies": [
+    "PAO2",
+    "PaO2",
+    "PaCO2"
+   ],
+   "animation_ids": [
+    "test-a.particles(MTA)"
+   ],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.AT",
+     "p485"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.capillary_tissue_fluid",
+   "source_compartment": "ana.capillary",
+   "target_compartment": "ana.interstitial_fluid",
+   "source_name_ko": "모세혈관",
+   "target_name_ko": "조직액",
+   "barrier_structure": "fu.capillary_types",
+   "barrier_model_available": true,
+   "transport_type": "EXCHANGES_WITH",
+   "accepted_entities": [
+    "O2",
+    "CO2",
+    "nutrient",
+    "water"
+   ],
+   "blocked_entities": [],
+   "direction": "양방향(물질별)",
+   "required_conditions": "세동맥과 세정맥 사이 물질 교환",
+   "state_dependencies": [],
+   "animation_ids": [],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.HA6",
+     "p26"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.tissue_fluid_lymph",
+   "source_compartment": "ana.interstitial_fluid",
+   "target_compartment": "ana.lymphatic_capillary",
+   "source_name_ko": "조직액",
+   "target_name_ko": "림프모세관",
+   "barrier_structure": "fu.lymph_capillary",
+   "barrier_model_available": true,
+   "transport_type": "TRANSPORTS_ACROSS",
+   "accepted_entities": [
+    "tissue fluid",
+    "lymph"
+   ],
+   "blocked_entities": [],
+   "direction": "조직액 → 림프",
+   "required_conditions": "자료 미확인",
+   "state_dependencies": [],
+   "animation_ids": [],
+   "transforms": null,
+   "source_reference_ids": [],
+   "limitations": null,
+   "verification_status": "SOURCE_INSUFFICIENT"
+  },
+  {
+   "interface_id": "if.villus_capillary",
+   "source_compartment": "ana.lumen_of_intestine",
+   "target_compartment": "cx.villus_capillary",
+   "source_name_ko": "창자 내강",
+   "target_name_ko": "창자융모 모세혈관그물",
+   "barrier_structure": "fu.villus",
+   "barrier_model_available": true,
+   "transport_type": "TRANSPORTS_ACROSS",
+   "accepted_entities": [
+    "monosaccharide",
+    "amino acid"
+   ],
+   "blocked_entities": [],
+   "direction": "내강 → 상피 → 모세혈관",
+   "required_conditions": "촉진확산·공동수송(그림 16-18)",
+   "state_dependencies": [],
+   "animation_ids": [
+    "test-e.particles(MTE)"
+   ],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18"
+    ],
+    [
+     "R.D",
+     "p32–33"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.villus_lacteal",
+   "source_compartment": "ana.lumen_of_intestine",
+   "target_compartment": "ana.lacteal",
+   "source_name_ko": "창자 내강",
+   "target_name_ko": "암죽관",
+   "barrier_structure": "fu.villus",
+   "barrier_model_available": true,
+   "transport_type": "TRANSPORTS_ACROSS",
+   "accepted_entities": [
+    "monoglyceride",
+    "fatty acid",
+    "chylomicron"
+   ],
+   "blocked_entities": [],
+   "direction": "내강 → 상피(암죽미립) → 암죽관",
+   "required_conditions": "미포 → 확산 → 세포외유출(그림 16-18)",
+   "state_dependencies": [],
+   "animation_ids": [
+    "test-e.particles(MTE)"
+   ],
+   "transforms": "monoglyceride → chylomicron",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.glomerular_filtration",
+   "source_compartment": "ana.glomerular_capillary",
+   "target_compartment": "ana.bowman_s_space",
+   "source_name_ko": "사구체 모세혈관",
+   "target_name_ko": "보우만공간",
+   "barrier_structure": "fu.filtration_barrier",
+   "barrier_model_available": true,
+   "transport_type": "EXCHANGES_WITH",
+   "accepted_entities": [
+    "water",
+    "ion",
+    "glucose",
+    "small solute"
+   ],
+   "blocked_entities": [
+    "blood cell",
+    "protein(70,000 dalton 초과·음전하)"
+   ],
+   "direction": "혈액 → 보우만공간(한 방향)",
+   "required_conditions": "크기·전하·유연성(p11)",
+   "state_dependencies": [
+    "GFR"
+   ],
+   "animation_ids": [
+    "test-b.particles(MTB)"
+   ],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p6, p8–11"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.tubular_reabsorption",
+   "source_compartment": "ana.proximal_convoluted_tubule",
+   "target_compartment": "ana.peritubular_capillary",
+   "source_name_ko": "토리쪽곱슬세관",
+   "target_name_ko": "세관주위모세혈관",
+   "barrier_structure": "fu.proximal_tubule_section",
+   "barrier_model_available": true,
+   "transport_type": "TRANSPORTS_ACROSS",
+   "accepted_entities": [
+    "water",
+    "glucose",
+    "amino acid",
+    "Na+"
+   ],
+   "blocked_entities": [],
+   "direction": "재흡수: 내강 → 상피 → 간질 → 모세혈관 / 분비: 반대",
+   "required_conditions": "SGLT·AQP1·Na⁺/K⁺ 펌프(바닥쪽)",
+   "state_dependencies": [],
+   "animation_ids": [],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p6, p24"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.synapse",
+   "source_compartment": "cx.axon_terminal",
+   "target_compartment": "ana.postsynaptic_membrane",
+   "source_name_ko": "축삭종말",
+   "target_name_ko": "연접이후 세포막 수용체",
+   "barrier_structure": "fu.synapse",
+   "barrier_model_available": true,
+   "transport_type": "SECRETES_INTO",
+   "accepted_entities": [
+    "neurotransmitter"
+   ],
+   "blocked_entities": [],
+   "direction": "연접이전 → 이후",
+   "required_conditions": "활동전위 → Ca²⁺ 유입",
+   "state_dependencies": [],
+   "animation_ids": [
+    "test-c.particles(MTC)"
+   ],
+   "transforms": "action potential → neurotransmitter → postsynaptic potential",
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p24–25"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.nmj",
+   "source_compartment": "ana.motor_neuron",
+   "target_compartment": "ana.skeletal_muscle_fiber",
+   "source_name_ko": "날신경섬유",
+   "target_name_ko": "골격근섬유",
+   "barrier_structure": "fu.nmj",
+   "barrier_model_available": true,
+   "transport_type": "SECRETES_INTO",
+   "accepted_entities": [
+    "acetylcholine"
+   ],
+   "blocked_entities": [],
+   "direction": "신경 → 근육",
+   "required_conditions": "자료: 일반 연접 설명만",
+   "state_dependencies": [],
+   "animation_ids": [],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p24–25"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.blood_brain_barrier",
+   "source_compartment": "cx.brain_capillary_lumen",
+   "target_compartment": "cx.brain_interstitial_space",
+   "source_name_ko": "brain capillary lumen",
+   "target_name_ko": "brain interstitial space",
+   "barrier_structure": "fu.blood_brain_barrier",
+   "barrier_model_available": true,
+   "transport_type": "TRANSPORTS_ACROSS",
+   "accepted_entities": [
+    "transcellular only"
+   ],
+   "blocked_entities": [
+    "세포 사이 경로(치밀결합)"
+   ],
+   "direction": "혈액 ↔ 뇌조직(세포를 통과해야 함)",
+   "required_conditions": "내피 치밀결합 + 별아교세포 혈관주위발",
+   "state_dependencies": [],
+   "animation_ids": [],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p11–12"
+    ]
+   ],
+   "limitations": "물질별 투과성·약물 농도는 계산하지 않음",
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.endocrine_blood",
+   "source_compartment": "ana.endocrine_cell",
+   "target_compartment": "ana.blood",
+   "source_name_ko": "endocrine cell",
+   "target_name_ko": "혈액",
+   "barrier_structure": "fu.pituitary",
+   "barrier_model_available": true,
+   "transport_type": "SECRETES_INTO",
+   "accepted_entities": [
+    "hormone"
+   ],
+   "blocked_entities": [],
+   "direction": "분비세포 → 모세혈관",
+   "required_conditions": "자극 호르몬·신경 자극",
+   "state_dependencies": [],
+   "animation_ids": [],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.membrane_transport",
+   "source_compartment": "cx.extracellular_fluid",
+   "target_compartment": "ana.cytoplasm",
+   "source_name_ko": "extracellular fluid",
+   "target_name_ko": "cytoplasm",
+   "barrier_structure": "mem.plasma_membrane_transport",
+   "barrier_model_available": true,
+   "transport_type": "TRANSPORTS_ACROSS",
+   "accepted_entities": [
+    "Na+",
+    "K+",
+    "glucose",
+    "water"
+   ],
+   "blocked_entities": [],
+   "direction": "운반체마다 다름(펌프 3Na⁺ 밖·2K⁺ 안)",
+   "required_conditions": "운반체·통로 종류",
+   "state_dependencies": [],
+   "animation_ids": [
+    "test-g.particles(MTG)"
+   ],
+   "transforms": null,
+   "source_reference_ids": [
+    [
+     "R.D",
+     "p32"
+    ]
+   ],
+   "limitations": null,
+   "verification_status": "LECTURE_CHECKED"
+  },
+  {
+   "interface_id": "if.placenta",
+   "source_compartment": "ana.intervillous_space",
+   "target_compartment": "cx.fetal_capillary",
+   "source_name_ko": "intervillous space",
+   "target_name_ko": "fetal capillary",
+   "barrier_structure": "fu.placental_villus",
+   "barrier_model_available": true,
+   "transport_type": "EXCHANGES_WITH",
+   "accepted_entities": [
+    "O2",
+    "CO2",
+    "nutrient",
+    "waste"
+   ],
+   "blocked_entities": [],
+   "direction": "모체 혈액 ↔ 태아 혈액(섞이지 않음)",
+   "required_conditions": "임신 상태",
+   "state_dependencies": [],
+   "animation_ids": [],
+   "transforms": null,
+   "source_reference_ids": [],
+   "limitations": "SOURCE_INSUFFICIENT",
+   "verification_status": "SOURCE_INSUFFICIENT"
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "generated": "2026-11-30",
+ "mechanisms": [
+  {
+   "mechanism_id": "mx.A_circulation",
+   "name_ko": "혈액순환(심장 → 신장 포함)",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.B_gas_exchange",
+   "name_ko": "폐환기와 기체 교환",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.C_glucose_absorption",
+   "name_ko": "포도당 소화·흡수",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.D_insulin",
+   "name_ko": "인슐린 작용",
+   "readiness": "MISSING_RULE",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH",
+    "MISSING_RULE"
+   ]
+  },
+  {
+   "mechanism_id": "mx.E_urine_formation",
+   "name_ko": "소변 생성",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.F_raas",
+   "name_ko": "RAAS",
+   "readiness": "INSUFFICIENT_EVIDENCE",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.G_micturition",
+   "name_ko": "배뇨 반사",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.H_lymph",
+   "name_ko": "림프순환",
+   "readiness": "INSUFFICIENT_EVIDENCE",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.I_muscle_contraction",
+   "name_ko": "근수축",
+   "readiness": "MISSING_RULE",
+   "issue_categories": [
+    "MISSING_PATH",
+    "MISSING_RULE"
+   ]
+  },
+  {
+   "mechanism_id": "mx.J_wound_healing",
+   "name_ko": "상처 치유",
+   "readiness": "MISSING_RULE",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_RULE"
+   ]
+  },
+  {
+   "mechanism_id": "mx.K_atherosclerosis",
+   "name_ko": "죽상경화",
+   "readiness": "MISSING_ASSET",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_ASSET"
+   ]
+  },
+  {
+   "mechanism_id": "mx.L_sensory",
+   "name_ko": "감각 전달(시각·평형)",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.M_bbb",
+   "name_ko": "혈액뇌장벽",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.N_endocytosis",
+   "name_ko": "세포내이입",
+   "readiness": "MISSING_ASSET",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_ASSET"
+   ]
+  },
+  {
+   "mechanism_id": "mx.O_growth_plate",
+   "name_ko": "성장판 골화",
+   "readiness": "BLOCKED",
+   "issue_categories": [
+    "BLOCKED",
+    "MISSING_ANIMATION",
+    "MISSING_ASSET"
+   ]
+  },
+  {
+   "mechanism_id": "mx.P_pituitary_axis",
+   "name_ko": "뇌하수체 호르몬 조절",
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "mx.Q_reproductive",
+   "name_ko": "생식세포 이동·태반 교환",
+   "readiness": "INSUFFICIENT_EVIDENCE",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ]
+  },
+  {
+   "mechanism_id": "cv.cardiac_cycle",
+   "name_ko": "심장주기",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.conduction",
+   "name_ko": "심장 전도계",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.cardiac_output",
+   "name_ko": "심박출량 결정 (전부하·수축력·후부하)",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.baroreceptor",
+   "name_ko": "압력수용체 반사",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.ans_heart",
+   "name_ko": "자율신경의 심장·혈관 조절",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.chemoreceptor",
+   "name_ko": "화학수용체 반사",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.autoregulation",
+   "name_ko": "국소 혈류 자가조절",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.hemorrhage",
+   "name_ko": "출혈 시 보상",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.hf_cycle",
+   "name_ko": "심부전 보상의 악순환",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "cv.vasodilator",
+   "name_ko": "혈관확장제의 전부하·후부하 효과",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "resp.ventilation",
+   "name_ko": "폐환기 (흡기·호기)",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "resp.control",
+   "name_ko": "호흡 조절",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "gi.defecation",
+   "name_ko": "배변 반사",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "gi.swallow",
+   "name_ko": "저작·연하·소화관 이동",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "endo.cortisol",
+   "name_ko": "코르티솔 분비 축",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "endo.calcium",
+   "name_ko": "칼슘 조절 (PTH·칼시토닌)",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "thermo.regulation",
+   "name_ko": "체온 조절",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "neuro.action_potential",
+   "name_ko": "활동전위와 시냅스 전달",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "neuro.reflex_arc",
+   "name_ko": "반사활",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "immune.inflammation",
+   "name_ko": "염증 반응",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "infection.chain",
+   "name_ko": "감염 회로",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "acidbase.compensation",
+   "name_ko": "산-염기 조절",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  },
+  {
+   "mechanism_id": "pharm.adme",
+   "name_ko": "약동학 (흡수·분포·대사·배설)",
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ]
+  }
+ ]
+}

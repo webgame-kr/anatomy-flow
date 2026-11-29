@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 05-C(조직·세포·분자 미세 구조 라이브러리)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 05-D(해부 연결망·Route Finder·기전 준비도)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -241,7 +241,9 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
    - (완료: STEP 04-D) 입자 엔진(InstancedMesh·Points, Emitter, Object Pool), 에셋 매니페스트·캐시·스트리밍·LOD, 그래픽 품질, 성능 모니터.
    - (완료: STEP 05-A) 전신 해부학 Registry(17,419 개념, 관계 38,414), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·Z-Anatomy 폐엽 연결.
    - (완료: STEP 05-B) 전신 모델 라이브러리(BodyParts3D element 2,229개 + Z-Anatomy 보완 9 패키지, GLB 74개), Explorer 전신 Atlas(11개 계통 레이어·계층 트리·영역 보기).
-   - (완료: STEP 05-C) 미세 구조 라이브러리(GLB 152개: 조직·기능 단위·세포 56·세포소기관·막·분자 38), Tissue Assembly System, Explorer 미세 장면, 시험 장면 MTA~MTG. 다음은 05-D(관계·연결 데이터)다.
+   - (완료: STEP 05-C) 미세 구조 라이브러리(GLB 152개: 조직·기능 단위·세포 56·세포소기관·막·분자 38), Tissue Assembly System, Explorer 미세 장면, 시험 장면 MTA~MTG.
+   - (완료: STEP 05-C+) 교재·강의 기반 검증(근거 DB, 모델 대조·수정).
+   - (완료: STEP 05-D) 해부 연결망(관계 2,244, Port·Gate·교환 인터페이스), Python Route Finder, Path Composer, 기전 준비도 검사, 연결망 편집기. 다음은 05-E(통합 Atlas)다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -397,3 +399,43 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **비공개:** 교재·강의 PDF, 추출 텍스트, 쪽 이미지, 상세 근거(`references/nursing/analysis/`)는 Git·Pages에 넣지 않는다. 공개 문서에는 자료 별칭·과목·쪽·그림 번호와 직접 쓴 짧은 항목명만 둔다.
 - **새 콘텐츠 전 자동 검사:** Requirement Resolver(`resolve_requirements.py`) 결과에 더해 `MEDICAL_CONTENT_GAPS.md`와 `PHYSIOLOGY_MECHANISM_AUDIT.csv`를 확인한다. 근거·모델이 없으면 누락 항목을 구체적으로 알리고 임의로 완성하지 않는다.
 - **보고서:** `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`
+
+
+## 해부 연결망·Route Finder (STEP 05-D, 2026-11-30)
+- **만드는 순서 (개발 도구, 수업 범위 밖):**
+  1. `tools/references/make_evidence_registry.py`
+  2. `tools/anatomy/make_connectivity.py`
+  3. `connectivity_validator.py` — 오류 0이어야 한다.
+  4. `mechanism_resolver.py`
+  5. `make_connectivity_reports.py`
+  - `content/anatomy/connectivity/*`는 직접 고치지 않는다. 원본(`tools/anatomy/connectivity/curated_networks.json`, `mechanisms.json`)을 고친다.
+- **관계를 만드는 근거:** 교재·강의 쪽·그림(별칭 + 쪽) 또는 Uberon 공식 관계(SOURCE_FOUND)만 쓴다.
+  - 공간이 가깝다고, 모델이 닿아 있다고 잇지 않는다.
+  - Uberon GCI(조건부 공리)는 읽지 않는다.
+  - 근거가 없는 연결은 `SOURCE_INSUFFICIENT`로 두고 검토 목록에 남긴다.
+- **관계 종류를 섞지 않는다:**
+  - 구조 관계(IS_A·PART_OF·인접·신경·뼈의 가지)는 이동 그래프에 넣지 않는다.
+  - SUPPLIES·DRAINS·INNERVATES는 기능 관계이며 이동 경로가 아니다.
+  - 신호(action potential)는 혈액 관계로 이동하지 않는다.
+  - 동맥·정맥은 산소량이 아니라 흐름 방향으로 정한다.
+- **이동 대상:**
+  - 물질은 교환 인터페이스(흡수·여과·확산)를 지나야 혈액·림프·소변 운반 매체를 따라간다.
+  - 혈액은 폐포·요관으로 가지 않는다. 소화물은 혈관으로 바로 가지 않는다.
+  - 이 규칙을 바꾸면 `tests/test_route_finder.py`의 부정 테스트를 함께 고친다.
+- **Python:** `py/anatomical_graph.py`, `py/route_finder.py`
+  - 수업 범위 문법으로 쓴다(반복문 BFS, 재귀·class 없음).
+  - Worker 허용 목록에 추가했다. 파일을 바꾸면 `WORKER_VERSION`을 올린다(현재 05d-1).
+  - 렌더링 프레임마다 부르지 않는다.
+- **3D:**
+  - 실제 3D 경로는 기존 STEP 04 경로 22개와 05-D 새 중심선(`paths/traced-atlas.json`, Atlas 좌표)이다.
+  - 새 중심선은 `tools/validation/trace-branch-paths.mjs run(e, {chains})`로 만든다.
+  - 외부 표면 메시 기준이므로 LUMEN_VALIDATION_CHECKED를 붙이지 않는다.
+  - 경로 사이 간격을 직선으로 잇지 않는다(Path Composer는 links로 이어진 경로만 합친다).
+  - 복합 경로의 수준은 가장 약한 조각을 따른다.
+- **화면:**
+  - Explorer 정보 패널 "연결 관계"는 선택한 구조와 직접 이어진 관계만 보여 준다. 경로는 찾은 것만 그린다.
+  - 선 모양: 주황 실선 = 3D 경로, 회색 점선 = 논리, 보라 ◆ = 미세 장면 전환.
+  - URL: `?route=시작~목표~대상[&play=1]`. `play=1`은 심혈관 장면에서 조립한 3D 경로를 따라 Actor를 이동시킨다.
+  - 편집기는 `network-editor.html`(개발자용, JSON 내보내기, 원본을 직접 덮어쓰지 않음)이다.
+- **병태:** `pathology/states.json`. 기본값은 꺼짐이다. `test_only` 상태는 의학 콘텐츠가 아니다.
+- **테스트:** `python tests/test_route_finder.py`(42, 부정 테스트 포함), 브라우저 `tests/network-tests.html`(14). Registry·미세 데이터를 바꿨으면 test_micro_library(66)·test_anatomy_registry(27)도 실행한다.

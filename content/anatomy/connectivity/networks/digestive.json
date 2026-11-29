@@ -1,0 +1,2139 @@
+{
+ "network": "digestive",
+ "note": "05-D 연결망. 관계 종류와 이동 매체를 구분한다. Uberon 관계는 SOURCE_FOUND(DB 출처), 교재·강의 관계는 TEXTBOOK/LECTURE_CHECKED.",
+ "nodes": [
+  {
+   "id": "ana.anal_canal",
+   "name_en": "anal canal",
+   "name_ko": "항문",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.anus",
+   "name_en": "anus",
+   "name_ko": "항문",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.ascending_colon",
+   "name_en": "ascending colon",
+   "name_ko": "오름잘록창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.bile_canaliculus",
+   "name_en": "bile canaliculus",
+   "name_ko": "쓸개모세관",
+   "systems": [
+    "digestive",
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.hepatic_lobule"
+   ]
+  },
+  {
+   "id": "ana.caecum",
+   "name_en": "caecum",
+   "name_ko": "막창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.common_bile_duct",
+   "name_en": "common bile duct",
+   "name_ko": "온쓸개관",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.common_hepatic_duct",
+   "name_en": "common hepatic duct",
+   "name_ko": "온간관",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.cystic_duct",
+   "name_en": "cystic duct",
+   "name_ko": "쓸개주머니관",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.descending_colon",
+   "name_en": "descending colon",
+   "name_ko": "내림잘록창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.duct_of_salivary_gland",
+   "name_en": "duct of salivary gland",
+   "name_ko": "duct of salivary gland",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.duodenum",
+   "name_en": "duodenum",
+   "name_ko": "샘창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.gi_wall"
+   ]
+  },
+  {
+   "id": "ana.enterocyte",
+   "name_en": "enterocyte",
+   "name_ko": "창자 흡수상피세포",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": [
+    "fu.villus"
+   ]
+  },
+  {
+   "id": "ana.esophagus",
+   "name_en": "esophagus",
+   "name_ko": "식도",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": [
+    "tis.stratified_squamous",
+    "fu.gi_wall"
+   ]
+  },
+  {
+   "id": "ana.gallbladder",
+   "name_en": "gallbladder",
+   "name_ko": "쓸개",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.hepatic_portal_vein",
+   "name_en": "hepatic portal vein",
+   "name_ko": "간문맥",
+   "systems": [
+    "cardiovascular"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.hepatopancreatic_ampulla",
+   "name_en": "hepatopancreatic ampulla",
+   "name_ko": "hepatopancreatic ampulla",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.ileocecal_valve",
+   "name_en": "ileocecal valve",
+   "name_ko": "돌막창자판막",
+   "systems": [
+    "muscular",
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.ileum",
+   "name_en": "ileum",
+   "name_ko": "돌창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.villus"
+   ]
+  },
+  {
+   "id": "ana.interlobular_bile_duct",
+   "name_en": "interlobular bile duct",
+   "name_ko": "소엽사이쓸개관",
+   "systems": [
+    "digestive",
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.jejunum",
+   "name_en": "jejunum",
+   "name_ko": "빈창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.villus",
+    "fu.gi_wall"
+   ]
+  },
+  {
+   "id": "ana.lacteal",
+   "name_en": "lacteal",
+   "name_ko": "암죽관",
+   "systems": [
+    "cardiovascular",
+    "digestive",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.villus"
+   ]
+  },
+  {
+   "id": "ana.left_subclavian_vein",
+   "name_en": "left subclavian vein",
+   "name_ko": "왼빗장밑정맥",
+   "systems": [
+    "cardiovascular"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.lumen_of_intestine",
+   "name_en": "lumen of intestine",
+   "name_ko": "창자 내강",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.major_duodenal_papilla",
+   "name_en": "major duodenal papilla",
+   "name_ko": "샘창자유두",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.mouth",
+   "name_en": "mouth",
+   "name_ko": "입안",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.oral_cavity",
+   "name_en": "oral cavity",
+   "name_ko": "입안",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.pancreatic_acinus",
+   "name_en": "pancreatic acinus",
+   "name_ko": "이자꽈리",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "FUNCTIONAL_UNIT",
+   "micro": [
+    "fu.pancreas_islet"
+   ]
+  },
+  {
+   "id": "ana.pancreatic_duct",
+   "name_en": "pancreatic duct",
+   "name_ko": "이자관",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.parotid_gland",
+   "name_en": "parotid gland",
+   "name_ko": "귀밑샘",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.parotid_main_excretory_duct",
+   "name_en": "parotid main excretory duct",
+   "name_ko": "parotid main excretory duct",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.pharynx",
+   "name_en": "pharynx",
+   "name_ko": "인두",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.pylorus",
+   "name_en": "pylorus",
+   "name_ko": "날문",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.rectum",
+   "name_en": "rectum",
+   "name_ko": "곧창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.saliva_secreting_gland",
+   "name_en": "saliva-secreting gland",
+   "name_ko": "침샘",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.sigmoid_colon",
+   "name_en": "sigmoid colon",
+   "name_ko": "구불잘록창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.stomach",
+   "name_en": "stomach",
+   "name_ko": "위",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": [
+    "fu.gastric_gland"
+   ]
+  },
+  {
+   "id": "ana.sublingual_duct",
+   "name_en": "sublingual duct",
+   "name_ko": "sublingual duct",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.sublingual_gland",
+   "name_en": "sublingual gland",
+   "name_ko": "sublingual gland",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "BILATERAL",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.submandibular_duct",
+   "name_en": "submandibular duct",
+   "name_ko": "submandibular duct",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.submandibular_gland",
+   "name_en": "submandibular gland",
+   "name_ko": "submandibular gland",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "BILATERAL",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.thoracic_duct",
+   "name_en": "thoracic duct",
+   "name_ko": "가슴림프관",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.transverse_colon",
+   "name_en": "transverse colon",
+   "name_ko": "가로잘록창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.ventral_pancreatic_duct",
+   "name_en": "ventral pancreatic duct",
+   "name_ko": "ventral pancreatic duct",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "cx.hepatopancreatic_sphincter",
+   "name_en": "hepatopancreatic sphincter",
+   "name_ko": "쓸개이자관팽대조임근",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.lower_esophageal_sphincter",
+   "name_en": "lower esophageal sphincter",
+   "name_ko": "아래식도조임근",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.parotid_duct",
+   "name_en": "parotid duct",
+   "name_ko": "귀밑샘관",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.villus_capillary",
+   "name_en": "villus capillary",
+   "name_ko": "창자융모 모세혈관그물",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [
+    "fu.villus"
+   ],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.00077",
+   "source_anatomical_id": "ana.oral_cavity",
+   "target_anatomical_id": "ana.pharynx",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.oral_cavity.out.bolus",
+   "target_port_id": "ana.pharynx.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00078",
+   "source_anatomical_id": "ana.pharynx",
+   "target_anatomical_id": "ana.esophagus",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.pharynx.out.bolus",
+   "target_port_id": "ana.esophagus.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall",
+     "tis.stratified_squamous"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00079",
+   "source_anatomical_id": "ana.esophagus",
+   "target_anatomical_id": "cx.lower_esophageal_sphincter",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.esophagus.out.bolus",
+   "target_port_id": "cx.lower_esophageal_sphincter.in.bolus",
+   "path_id": null,
+   "gate_id": "gate.lower_esophageal_sphincter",
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [
+    "gate_open:gate.lower_esophageal_sphincter"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall",
+     "tis.stratified_squamous"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00080",
+   "source_anatomical_id": "cx.lower_esophageal_sphincter",
+   "target_anatomical_id": "ana.stomach",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.lower_esophageal_sphincter.out.bolus",
+   "target_port_id": "ana.stomach.in.bolus",
+   "path_id": null,
+   "gate_id": "gate.lower_esophageal_sphincter",
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [
+    "gate_open:gate.lower_esophageal_sphincter"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gastric_gland"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00081",
+   "source_anatomical_id": "ana.stomach",
+   "target_anatomical_id": "ana.pylorus",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.stomach.out.bolus",
+   "target_port_id": "ana.pylorus.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gastric_gland"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00082",
+   "source_anatomical_id": "ana.pylorus",
+   "target_anatomical_id": "ana.duodenum",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.pylorus.out.bolus",
+   "target_port_id": "ana.duodenum.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00083",
+   "source_anatomical_id": "ana.duodenum",
+   "target_anatomical_id": "ana.jejunum",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.duodenum.out.bolus",
+   "target_port_id": "ana.jejunum.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall",
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00084",
+   "source_anatomical_id": "ana.jejunum",
+   "target_anatomical_id": "ana.ileum",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.jejunum.out.bolus",
+   "target_port_id": "ana.ileum.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall",
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00085",
+   "source_anatomical_id": "ana.ileum",
+   "target_anatomical_id": "ana.ileocecal_valve",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ileum.out.bolus",
+   "target_port_id": "ana.ileocecal_valve.in.bolus",
+   "path_id": null,
+   "gate_id": "gate.ileocecal_valve",
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [
+    "gate_open:gate.ileocecal_valve"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00086",
+   "source_anatomical_id": "ana.ileocecal_valve",
+   "target_anatomical_id": "ana.caecum",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ileocecal_valve.out.bolus",
+   "target_port_id": "ana.caecum.in.bolus",
+   "path_id": null,
+   "gate_id": "gate.ileocecal_valve",
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [
+    "gate_open:gate.ileocecal_valve"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00087",
+   "source_anatomical_id": "ana.caecum",
+   "target_anatomical_id": "ana.ascending_colon",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.caecum.out.bolus",
+   "target_port_id": "ana.ascending_colon.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "MODEL_AVAILABLE",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00088",
+   "source_anatomical_id": "ana.ascending_colon",
+   "target_anatomical_id": "ana.transverse_colon",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ascending_colon.out.bolus",
+   "target_port_id": "ana.transverse_colon.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "MODEL_AVAILABLE",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00089",
+   "source_anatomical_id": "ana.transverse_colon",
+   "target_anatomical_id": "ana.descending_colon",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.transverse_colon.out.bolus",
+   "target_port_id": "ana.descending_colon.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "MODEL_AVAILABLE",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00090",
+   "source_anatomical_id": "ana.descending_colon",
+   "target_anatomical_id": "ana.sigmoid_colon",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.descending_colon.out.bolus",
+   "target_port_id": "ana.sigmoid_colon.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "MODEL_AVAILABLE",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00091",
+   "source_anatomical_id": "ana.sigmoid_colon",
+   "target_anatomical_id": "ana.rectum",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.sigmoid_colon.out.bolus",
+   "target_port_id": "ana.rectum.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "MODEL_AVAILABLE",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00092",
+   "source_anatomical_id": "ana.rectum",
+   "target_anatomical_id": "ana.anal_canal",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.rectum.out.bolus",
+   "target_port_id": "ana.anal_canal.in.bolus",
+   "path_id": null,
+   "gate_id": "gate.anal_sphincters",
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [
+    "gate_open:gate.anal_sphincters"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00093",
+   "source_anatomical_id": "ana.anal_canal",
+   "target_anatomical_id": "ana.anus",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.anal_canal.out.bolus",
+   "target_port_id": "ana.anus.in.bolus",
+   "path_id": null,
+   "gate_id": "gate.anal_sphincters",
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [
+    "gate_open:gate.anal_sphincters"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.tract",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-7, 16-8, 16-10, 16-17"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00094",
+   "source_anatomical_id": "ana.bile_canaliculus",
+   "target_anatomical_id": "ana.interlobular_bile_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.bile_canaliculus.out.bile",
+   "target_port_id": "ana.interlobular_bile_duct.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.hepatic_lobule"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00095",
+   "source_anatomical_id": "ana.interlobular_bile_duct",
+   "target_anatomical_id": "ana.common_hepatic_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.interlobular_bile_duct.out.bile",
+   "target_port_id": "ana.common_hepatic_duct.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00096",
+   "source_anatomical_id": "ana.common_hepatic_duct",
+   "target_anatomical_id": "ana.common_bile_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.common_hepatic_duct.out.bile",
+   "target_port_id": "ana.common_bile_duct.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00097",
+   "source_anatomical_id": "ana.gallbladder",
+   "target_anatomical_id": "ana.cystic_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.gallbladder.out.bile",
+   "target_port_id": "ana.cystic_duct.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "MODEL_AVAILABLE",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00098",
+   "source_anatomical_id": "ana.cystic_duct",
+   "target_anatomical_id": "ana.common_bile_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.cystic_duct.out.bile",
+   "target_port_id": "ana.common_bile_duct.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00099",
+   "source_anatomical_id": "ana.common_bile_duct",
+   "target_anatomical_id": "cx.hepatopancreatic_sphincter",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.common_bile_duct.out.bile",
+   "target_port_id": "cx.hepatopancreatic_sphincter.in.bile",
+   "path_id": null,
+   "gate_id": "gate.hepatopancreatic_sphincter",
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [
+    "gate_open:gate.hepatopancreatic_sphincter"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00100",
+   "source_anatomical_id": "ana.pancreatic_acinus",
+   "target_anatomical_id": "ana.pancreatic_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.pancreatic_acinus.out.bile",
+   "target_port_id": "ana.pancreatic_duct.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pancreas_islet"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00101",
+   "source_anatomical_id": "ana.pancreatic_duct",
+   "target_anatomical_id": "cx.hepatopancreatic_sphincter",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.pancreatic_duct.out.bile",
+   "target_port_id": "cx.hepatopancreatic_sphincter.in.bile",
+   "path_id": null,
+   "gate_id": "gate.hepatopancreatic_sphincter",
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [
+    "gate_open:gate.hepatopancreatic_sphincter"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00102",
+   "source_anatomical_id": "cx.hepatopancreatic_sphincter",
+   "target_anatomical_id": "ana.major_duodenal_papilla",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.hepatopancreatic_sphincter.out.bile",
+   "target_port_id": "ana.major_duodenal_papilla.in.bile",
+   "path_id": null,
+   "gate_id": "gate.hepatopancreatic_sphincter",
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [
+    "gate_open:gate.hepatopancreatic_sphincter"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00103",
+   "source_anatomical_id": "ana.major_duodenal_papilla",
+   "target_anatomical_id": "ana.duodenum",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.major_duodenal_papilla.out.bile",
+   "target_port_id": "ana.duodenum.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-13, 16-15, 16-16"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00104",
+   "source_anatomical_id": "ana.parotid_gland",
+   "target_anatomical_id": "cx.parotid_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.parotid_gland.out.bile",
+   "target_port_id": "cx.parotid_duct.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00105",
+   "source_anatomical_id": "cx.parotid_duct",
+   "target_anatomical_id": "ana.oral_cavity",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.parotid_duct.out.bile",
+   "target_port_id": "ana.oral_cavity.in.bile",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bile",
+    "pancreatic juice"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.biliary_pancreatic",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00106",
+   "source_anatomical_id": "ana.lumen_of_intestine",
+   "target_anatomical_id": "ana.enterocyte",
+   "relationship_type": "ABSORBS_FROM",
+   "relationship_class": "exchange",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lumen_of_intestine.out.monosaccharide",
+   "target_port_id": "ana.enterocyte.in.monosaccharide",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "monosaccharide",
+    "amino acid",
+    "monoglyceride"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.absorption",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18, 16-11c"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00107",
+   "source_anatomical_id": "ana.enterocyte",
+   "target_anatomical_id": "cx.villus_capillary",
+   "relationship_type": "ABSORBS_FROM",
+   "relationship_class": "exchange",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.enterocyte.out.monosaccharide",
+   "target_port_id": "cx.villus_capillary.in.monosaccharide",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "monosaccharide",
+    "amino acid"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.absorption",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18, 16-11c"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00108",
+   "source_anatomical_id": "ana.enterocyte",
+   "target_anatomical_id": "ana.lacteal",
+   "relationship_type": "ABSORBS_FROM",
+   "relationship_class": "exchange",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.enterocyte.out.chylomicron",
+   "target_port_id": "ana.lacteal.in.chylomicron",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "chylomicron"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.absorption",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18, 16-11c"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00109",
+   "source_anatomical_id": "cx.villus_capillary",
+   "target_anatomical_id": "ana.hepatic_portal_vein",
+   "relationship_type": "BLOOD_FLOW_TO",
+   "relationship_class": "vascular_flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.villus_capillary.out.blood",
+   "target_port_id": "ana.hepatic_portal_vein.in.blood",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "blood"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.absorption",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18, 16-11c"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00110",
+   "source_anatomical_id": "ana.lacteal",
+   "target_anatomical_id": "ana.thoracic_duct",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lacteal.out.lymph",
+   "target_port_id": "ana.thoracic_duct.in.lymph",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "lymph"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.villus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:dig.absorption",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18, 16-11c"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00111",
+   "source_anatomical_id": "ana.thoracic_duct",
+   "target_anatomical_id": "ana.left_subclavian_vein",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.thoracic_duct.out.lymph",
+   "target_port_id": "ana.left_subclavian_vein.in.lymph",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "lymph"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:dig.absorption",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-18, 16-11c"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00284",
+   "source_anatomical_id": "ana.ventral_pancreatic_duct",
+   "target_anatomical_id": "ana.hepatopancreatic_ampulla",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ventral_pancreatic_duct.out.bolus",
+   "target_port_id": "ana.hepatopancreatic_ampulla.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_into",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00286",
+   "source_anatomical_id": "ana.parotid_gland",
+   "target_anatomical_id": "ana.parotid_main_excretory_duct",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.parotid_gland.out.bolus",
+   "target_port_id": "ana.parotid_main_excretory_duct.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_from",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00346",
+   "source_anatomical_id": "ana.cystic_duct",
+   "target_anatomical_id": "ana.common_bile_duct",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.cystic_duct.out.bolus",
+   "target_port_id": "ana.common_bile_duct.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_into",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00358",
+   "source_anatomical_id": "ana.common_bile_duct",
+   "target_anatomical_id": "ana.ventral_pancreatic_duct",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.common_bile_duct.out.bolus",
+   "target_port_id": "ana.ventral_pancreatic_duct.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_into",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00361",
+   "source_anatomical_id": "ana.common_hepatic_duct",
+   "target_anatomical_id": "ana.common_bile_duct",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.common_hepatic_duct.out.bolus",
+   "target_port_id": "ana.common_bile_duct.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_into",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00838",
+   "source_anatomical_id": "ana.saliva_secreting_gland",
+   "target_anatomical_id": "ana.duct_of_salivary_gland",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.saliva_secreting_gland.out.bolus",
+   "target_port_id": "ana.duct_of_salivary_gland.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_from",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00839",
+   "source_anatomical_id": "ana.duct_of_salivary_gland",
+   "target_anatomical_id": "ana.mouth",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.duct_of_salivary_gland.out.bolus",
+   "target_port_id": "ana.mouth.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_into",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00840",
+   "source_anatomical_id": "ana.sublingual_gland",
+   "target_anatomical_id": "ana.sublingual_duct",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.sublingual_gland.out.bolus",
+   "target_port_id": "ana.sublingual_duct.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_from",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00907",
+   "source_anatomical_id": "ana.submandibular_gland",
+   "target_anatomical_id": "ana.submandibular_duct",
+   "relationship_type": "DIGESTIVE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "DIGESTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.submandibular_gland.out.bolus",
+   "target_port_id": "ana.submandibular_duct.in.bolus",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "bolus",
+    "chyme",
+    "feces"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "uberon:channels_from",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  }
+ ]
+}

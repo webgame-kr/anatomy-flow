@@ -1,0 +1,68 @@
+{
+ "note": "정상 그래프를 덮어쓰지 않는 상태별 변경. test_only 상태는 엔진 시험용이다.",
+ "states": [
+  {
+   "state_id": "path.pressure_injury",
+   "name_ko": "욕창(압력손상)",
+   "model": "fu.pressure_injury_stages",
+   "affects": [
+    {
+     "kind": "interface",
+     "id": "if.capillary_tissue_fluid",
+     "effect": "REDUCED",
+     "note": "지속 압력 → 국소 조직 손상(상처간호 p44)"
+    }
+   ],
+   "evidence": [
+    [
+     "R.W",
+     "p44–47"
+    ]
+   ],
+   "default": false
+  },
+  {
+   "state_id": "path.wound_healing",
+   "name_ko": "상처치유 과정",
+   "model": "fu.wound_healing_stages",
+   "affects": [
+    {
+     "kind": "node",
+     "id": "skin",
+     "effect": "STAGED",
+     "note": "응고·염증기 → 조직 형성기 → 조직 성숙기(겹쳐 진행, 기간은 고정하지 않음)"
+    }
+   ],
+   "evidence": [
+    [
+     "R.W",
+     "p5"
+    ]
+   ],
+   "default": false
+  },
+  {
+   "state_id": "path.urethral_obstruction_test",
+   "name_ko": "(엔진 시험용) 요도 폐쇄",
+   "model": null,
+   "affects": [
+    {
+     "kind": "edge",
+     "match": "urinary bladder>internal urethral sphincter",
+     "effect": "BLOCK",
+     "edge_ids": [
+      "e.00127"
+     ]
+    }
+   ],
+   "evidence": [
+    [
+     "-",
+     "엔진 시험용 상태 — 의학 콘텐츠 아님"
+    ]
+   ],
+   "default": false,
+   "test_only": true
+  }
+ ]
+}

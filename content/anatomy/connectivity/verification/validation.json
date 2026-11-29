@@ -1,0 +1,279 @@
+{
+ "checked": "2026-11-30",
+ "nodes": 1911,
+ "edges": 2244,
+ "errors": 0,
+ "reviews": 34,
+ "error_codes": {},
+ "review_codes": {
+  "NODE_NOT_IN_REGISTRY": 23,
+  "SOURCE_MISSING": 11
+ },
+ "physiological_cycle_blood": true,
+ "note": "혈액순환 순환은 정상(오류 아님). 오류는 자동 수정하지 않는다.",
+ "error_list": [],
+ "review_list": [
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.00203",
+   "message": "혈액 → 부신겉질: 근거 자료 미확인(ACE 위치·안지오텐신 변환 단계는 이번 자료에서 미확인 — 04-C RAAS 콘텐츠의 기존 근거)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.02234",
+   "message": "조직액 → 림프모세관: 근거 자료 미확인(교환 인터페이스 if.tissue_fluid_lymph — 장벽 fu.lymph_capillary)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.02244",
+   "message": "intervillous space → fetal capillary: 근거 자료 미확인(교환 인터페이스 if.placenta — 장벽 fu.placental_villus)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.00132",
+   "message": "림프관 → 들림프관: 근거 자료 미확인(들·날림프관·림프절 순서: 05-C 림프절 모델 사양(교과서 일반) — 강의 쪽 미확인)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.00133",
+   "message": "들림프관 → 림프절: 근거 자료 미확인(강의 쪽 미확인)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.00134",
+   "message": "림프절 → 날림프관: 근거 자료 미확인(강의 쪽 미확인)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.00135",
+   "message": "날림프관 → 가슴림프관: 근거 자료 미확인(강의 쪽 미확인)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.00221",
+   "message": "가슴샘 → 림프절: 근거 자료 미확인(성숙 T세포의 이동 경로는 자료에 없음 — 논리 연결)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "e.00075",
+   "message": "폐포관 → 폐포낭: 근거 자료 미확인(강의에 폐포낭 없음 — Uberon 관계로 보완)"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "if.tissue_fluid_lymph",
+   "message": "교환 인터페이스 근거 자료 미확인"
+  },
+  {
+   "code": "SOURCE_MISSING",
+   "ref": "if.placenta",
+   "message": "교환 인터페이스 근거 자료 미확인"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.arcuate_vein",
+   "message": "arcuate vein — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.hepatopancreatic_sphincter",
+   "message": "hepatopancreatic sphincter — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.lower_esophageal_sphincter",
+   "message": "lower esophageal sphincter — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.parotid_duct",
+   "message": "parotid duct — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.villus_capillary",
+   "message": "villus capillary — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.collecting_duct_principal_cell",
+   "message": "collecting duct principal cell — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.juxtaglomerular_cell",
+   "message": "juxtaglomerular cell — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.posterior_lobe_of_pituitary_gland",
+   "message": "posterior lobe of pituitary gland — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.axon_terminal",
+   "message": "axon terminal — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.brain_capillary_lumen",
+   "message": "brain capillary lumen — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.brain_interstitial_space",
+   "message": "brain interstitial space — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.extracellular_fluid",
+   "message": "extracellular fluid — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.fetal_capillary",
+   "message": "fetal capillary — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.contralateral_extensor_muscle",
+   "message": "contralateral extensor muscle — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.muscularis_externa",
+   "message": "muscularis externa — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.otolithic_membrane",
+   "message": "otolithic membrane — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.parasympathetic_efferent",
+   "message": "parasympathetic efferent — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.pelvic_splanchnic_afferent",
+   "message": "pelvic splanchnic afferent — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.sacral_micturition_center",
+   "message": "sacral micturition center — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.stretch_receptor_of_bladder",
+   "message": "stretch receptor of bladder — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.synaptic_vesicle",
+   "message": "synaptic vesicle — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.ampulla_of_ductus_deferens",
+   "message": "ampulla of ductus deferens — Registry 개념 추가 검토"
+  },
+  {
+   "code": "NODE_NOT_IN_REGISTRY",
+   "ref": "cx.isthmus_of_uterine_tube",
+   "message": "isthmus of uterine tube — Registry 개념 추가 검토"
+  }
+ ],
+ "path_links": [
+  {
+   "from": "cv.svc_to_ra",
+   "to": "cv.ra_to_rv",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.ivc_to_ra",
+   "to": "cv.ra_to_rv",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.ra_to_rv",
+   "to": "cv.rv_to_pt",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.rv_to_pt",
+   "to": "cv.pt_to_lung",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.pv_to_la",
+   "to": "cv.la_to_lv",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.la_to_lv",
+   "to": "cv.lv_to_av",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.lv_to_av",
+   "to": "cv.aorta",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.pv_ri_to_la",
+   "to": "cv.la_to_lv",
+   "linked": true,
+   "anchor_match": false
+  },
+  {
+   "from": "cv.pv_ls_to_la",
+   "to": "cv.la_to_lv",
+   "linked": true,
+   "anchor_match": false
+  },
+  {
+   "from": "cv.pv_li_to_la",
+   "to": "cv.la_to_lv",
+   "linked": true,
+   "anchor_match": false
+  },
+  {
+   "from": "cv.r_arm_vein_to_svc",
+   "to": "cv.svc_to_ra",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.r_ij_to_svc",
+   "to": "cv.svc_to_ra",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.l_bcv_to_svc",
+   "to": "cv.svc_to_ra",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.r_leg_vein_to_ivc",
+   "to": "cv.ivc_to_ra",
+   "linked": true,
+   "anchor_match": true
+  },
+  {
+   "from": "cv.l_iliac_vein_to_ivc",
+   "to": "cv.ivc_to_ra",
+   "linked": true,
+   "anchor_match": true
+  }
+ ]
+}

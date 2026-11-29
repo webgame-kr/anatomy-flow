@@ -1,0 +1,1374 @@
+{
+ "network": "endocrine",
+ "note": "05-D 연결망. 관계 종류와 이동 매체를 구분한다. Uberon 관계는 SOURCE_FOUND(DB 출처), 교재·강의 관계는 TEXTBOOK/LECTURE_CHECKED.",
+ "nodes": [
+  {
+   "id": "ana.adenohypophysis",
+   "name_en": "adenohypophysis",
+   "name_ko": "뇌하수체 앞엽",
+   "systems": [
+    "nervous",
+    "endocrine",
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.pituitary"
+   ]
+  },
+  {
+   "id": "ana.adrenal_cortex",
+   "name_en": "adrenal cortex",
+   "name_ko": "부신겉질",
+   "systems": [
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.adrenal_cortex"
+   ]
+  },
+  {
+   "id": "ana.blood",
+   "name_en": "blood",
+   "name_ko": "혈액",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.collecting_duct_of_renal_tubule",
+   "name_en": "collecting duct of renal tubule",
+   "name_ko": "집합관",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.nephron"
+   ]
+  },
+  {
+   "id": "ana.corpus_luteum",
+   "name_en": "corpus luteum",
+   "name_ko": "황체",
+   "systems": [
+    "endocrine",
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.duodenum",
+   "name_en": "duodenum",
+   "name_ko": "샘창자",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.gi_wall"
+   ]
+  },
+  {
+   "id": "ana.endometrium",
+   "name_en": "endometrium",
+   "name_ko": "자궁속막",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.endometrium"
+   ]
+  },
+  {
+   "id": "ana.gallbladder",
+   "name_en": "gallbladder",
+   "name_ko": "쓸개",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.hypothalamus",
+   "name_en": "hypothalamus",
+   "name_ko": "시상하부",
+   "systems": [
+    "nervous"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.pituitary"
+   ]
+  },
+  {
+   "id": "ana.leydig_cell",
+   "name_en": "Leydig cell",
+   "name_ko": "사이질세포",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": []
+  },
+  {
+   "id": "ana.liver",
+   "name_en": "liver",
+   "name_ko": "간",
+   "systems": [
+    "digestive",
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": [
+    "fu.hepatic_lobule"
+   ]
+  },
+  {
+   "id": "ana.macula_densa",
+   "name_en": "macula densa",
+   "name_ko": "치밀반점",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": [
+    "fu.renal_corpuscle"
+   ]
+  },
+  {
+   "id": "ana.myometrium",
+   "name_en": "myometrium",
+   "name_ko": "자궁근육층",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.ovarian_follicle",
+   "name_en": "ovarian follicle",
+   "name_ko": "난포",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.ovarian_follicles"
+   ]
+  },
+  {
+   "id": "ana.pancreatic_a_cell",
+   "name_en": "pancreatic A cell",
+   "name_ko": "알파세포",
+   "systems": [
+    "digestive",
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": []
+  },
+  {
+   "id": "ana.pancreatic_acinus",
+   "name_en": "pancreatic acinus",
+   "name_ko": "이자꽈리",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "FUNCTIONAL_UNIT",
+   "micro": [
+    "fu.pancreas_islet"
+   ]
+  },
+  {
+   "id": "ana.parietal_cell",
+   "name_en": "parietal cell",
+   "name_ko": "벽세포",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": []
+  },
+  {
+   "id": "ana.sertoli_cell",
+   "name_en": "Sertoli cell",
+   "name_ko": "영양세포",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": [
+    "fu.seminiferous_tubule"
+   ]
+  },
+  {
+   "id": "ana.thyroid_gland",
+   "name_en": "thyroid gland",
+   "name_ko": "갑상샘",
+   "systems": [
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": [
+    "fu.thyroid_follicles"
+   ]
+  },
+  {
+   "id": "ana.type_b_pancreatic_cell",
+   "name_en": "type B pancreatic cell",
+   "name_ko": "베타세포",
+   "systems": [
+    "digestive",
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": [
+    "fu.pancreas_islet"
+   ]
+  },
+  {
+   "id": "ana.type_g_enteroendocrine_cell",
+   "name_en": "type G enteroendocrine cell",
+   "name_ko": "G세포",
+   "systems": [
+    "nervous",
+    "endocrine"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": [
+    "fu.gastric_gland"
+   ]
+  },
+  {
+   "id": "cx.collecting_duct_principal_cell",
+   "name_en": "collecting duct principal cell",
+   "name_ko": "집합관 주세포",
+   "systems": [
+    "endocrine"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [
+    "fu.nephron"
+   ],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.juxtaglomerular_cell",
+   "name_en": "juxtaglomerular cell",
+   "name_ko": "토리곁세포",
+   "systems": [
+    "endocrine"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [
+    "fu.renal_corpuscle"
+   ],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.posterior_lobe_of_pituitary_gland",
+   "name_en": "posterior lobe of pituitary gland",
+   "name_ko": "뇌하수체 뒤엽",
+   "systems": [
+    "endocrine"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.00177",
+   "source_anatomical_id": "ana.hypothalamus",
+   "target_anatomical_id": "ana.adenohypophysis",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.hypothalamus.out.hormone",
+   "target_port_id": "ana.adenohypophysis.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ],
+    [
+     "R.E",
+     "p12, p14–15"
+    ]
+   ],
+   "label": "GnRH",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00178",
+   "source_anatomical_id": "ana.adenohypophysis",
+   "target_anatomical_id": "ana.sertoli_cell",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.adenohypophysis.out.hormone",
+   "target_port_id": "ana.sertoli_cell.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary",
+     "fu.seminiferous_tubule"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "FSH",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00179",
+   "source_anatomical_id": "ana.adenohypophysis",
+   "target_anatomical_id": "ana.leydig_cell",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.adenohypophysis.out.hormone",
+   "target_port_id": "ana.leydig_cell.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "LH",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00180",
+   "source_anatomical_id": "ana.leydig_cell",
+   "target_anatomical_id": "ana.sertoli_cell",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.leydig_cell.out.hormone",
+   "target_port_id": "ana.sertoli_cell.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.seminiferous_tubule"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "testosterone",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00181",
+   "source_anatomical_id": "ana.sertoli_cell",
+   "target_anatomical_id": "ana.adenohypophysis",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.sertoli_cell.out.hormone",
+   "target_port_id": "ana.adenohypophysis.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary",
+     "fu.seminiferous_tubule"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "inhibin(억제)",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00182",
+   "source_anatomical_id": "ana.leydig_cell",
+   "target_anatomical_id": "ana.hypothalamus",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.leydig_cell.out.hormone",
+   "target_port_id": "ana.hypothalamus.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "testosterone(억제)",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00183",
+   "source_anatomical_id": "ana.adenohypophysis",
+   "target_anatomical_id": "ana.ovarian_follicle",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.adenohypophysis.out.hormone",
+   "target_port_id": "ana.ovarian_follicle.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.ovarian_follicles",
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "FSH·LH",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00184",
+   "source_anatomical_id": "ana.ovarian_follicle",
+   "target_anatomical_id": "ana.adenohypophysis",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ovarian_follicle.out.hormone",
+   "target_port_id": "ana.adenohypophysis.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.ovarian_follicles",
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "estrogen(저농도 억제·고농도 촉진)",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00185",
+   "source_anatomical_id": "ana.corpus_luteum",
+   "target_anatomical_id": "ana.endometrium",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.corpus_luteum.out.hormone",
+   "target_port_id": "ana.endometrium.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.endometrium"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "progesterone",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00186",
+   "source_anatomical_id": "ana.corpus_luteum",
+   "target_anatomical_id": "ana.hypothalamus",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.corpus_luteum.out.hormone",
+   "target_port_id": "ana.hypothalamus.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_gonadal",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-7, 19-14, 표 19-1"
+    ]
+   ],
+   "label": "progesterone(억제)",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00187",
+   "source_anatomical_id": "ana.adenohypophysis",
+   "target_anatomical_id": "ana.thyroid_gland",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.adenohypophysis.out.hormone",
+   "target_port_id": "ana.thyroid_gland.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary",
+     "fu.thyroid_follicles"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_thyroid_adrenal",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12, p14–15"
+    ]
+   ],
+   "label": "TSH",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00188",
+   "source_anatomical_id": "ana.thyroid_gland",
+   "target_anatomical_id": "ana.adenohypophysis",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.thyroid_gland.out.hormone",
+   "target_port_id": "ana.adenohypophysis.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary",
+     "fu.thyroid_follicles"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_thyroid_adrenal",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12, p14–15"
+    ]
+   ],
+   "label": "갑상샘호르몬(억제)",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00189",
+   "source_anatomical_id": "ana.adenohypophysis",
+   "target_anatomical_id": "ana.adrenal_cortex",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.adenohypophysis.out.hormone",
+   "target_port_id": "ana.adrenal_cortex.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.adrenal_cortex",
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_thyroid_adrenal",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12, p14–15"
+    ]
+   ],
+   "label": "ACTH",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00190",
+   "source_anatomical_id": "ana.adrenal_cortex",
+   "target_anatomical_id": "ana.adenohypophysis",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.adrenal_cortex.out.hormone",
+   "target_port_id": "ana.adenohypophysis.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.adrenal_cortex",
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_thyroid_adrenal",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12, p14–15"
+    ]
+   ],
+   "label": "당류코르티코이드(억제)",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00191",
+   "source_anatomical_id": "ana.hypothalamus",
+   "target_anatomical_id": "cx.posterior_lobe_of_pituitary_gland",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.hypothalamus.out.hormone",
+   "target_port_id": "cx.posterior_lobe_of_pituitary_gland.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pituitary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_thyroid_adrenal",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12"
+    ]
+   ],
+   "label": "ADH·옥시토신(축삭 수송 — 합성: 실방핵, 방출: 뒤엽)",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00192",
+   "source_anatomical_id": "cx.posterior_lobe_of_pituitary_gland",
+   "target_anatomical_id": "ana.collecting_duct_of_renal_tubule",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.posterior_lobe_of_pituitary_gland.out.hormone",
+   "target_port_id": "ana.collecting_duct_of_renal_tubule.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.nephron"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_thyroid_adrenal",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p19"
+    ],
+    [
+     "R.U",
+     "p37(AQP2)"
+    ]
+   ],
+   "label": "ADH",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00193",
+   "source_anatomical_id": "cx.posterior_lobe_of_pituitary_gland",
+   "target_anatomical_id": "ana.myometrium",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.posterior_lobe_of_pituitary_gland.out.hormone",
+   "target_port_id": "ana.myometrium.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:endo.hp_thyroid_adrenal",
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p19"
+    ]
+   ],
+   "label": "옥시토신",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00194",
+   "source_anatomical_id": "ana.type_b_pancreatic_cell",
+   "target_anatomical_id": "ana.blood",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.type_b_pancreatic_cell.out.hormone",
+   "target_port_id": "ana.blood.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.pancreas_islet"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.pancreas_gi",
+   "source_reference_ids": [
+    [
+     "R.ET",
+     "p4 [80:51]"
+    ],
+    [
+     "R.A16",
+     "그림 16-12, 표 16-1"
+    ]
+   ],
+   "label": "insulin",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00195",
+   "source_anatomical_id": "ana.pancreatic_a_cell",
+   "target_anatomical_id": "ana.blood",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.pancreatic_a_cell.out.hormone",
+   "target_port_id": "ana.blood.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:endo.pancreas_gi",
+   "source_reference_ids": [
+    [
+     "R.ET",
+     "p4 [80:51]"
+    ],
+    [
+     "R.A16",
+     "그림 16-12, 표 16-1"
+    ]
+   ],
+   "label": "glucagon",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00196",
+   "source_anatomical_id": "ana.duodenum",
+   "target_anatomical_id": "ana.type_b_pancreatic_cell",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.duodenum.out.hormone",
+   "target_port_id": "ana.type_b_pancreatic_cell.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall",
+     "fu.pancreas_islet"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.pancreas_gi",
+   "source_reference_ids": [
+    [
+     "R.ET",
+     "p4 [80:51]"
+    ],
+    [
+     "R.A16",
+     "그림 16-12, 표 16-1"
+    ]
+   ],
+   "label": "GIP(insulin 분비 촉진)",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00197",
+   "source_anatomical_id": "ana.type_g_enteroendocrine_cell",
+   "target_anatomical_id": "ana.parietal_cell",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.type_g_enteroendocrine_cell.out.hormone",
+   "target_port_id": "ana.parietal_cell.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gastric_gland"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.pancreas_gi",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-12, 표 16-1"
+    ]
+   ],
+   "label": "gastrin(산 분비 촉진)",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00198",
+   "source_anatomical_id": "ana.duodenum",
+   "target_anatomical_id": "ana.pancreatic_acinus",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.duodenum.out.hormone",
+   "target_port_id": "ana.pancreatic_acinus.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall",
+     "fu.pancreas_islet"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.pancreas_gi",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "표 16-1"
+    ]
+   ],
+   "label": "secretin·CCK",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00199",
+   "source_anatomical_id": "ana.duodenum",
+   "target_anatomical_id": "ana.gallbladder",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.duodenum.out.hormone",
+   "target_port_id": "ana.gallbladder.in.hormone",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.gi_wall"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:endo.pancreas_gi",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "표 16-1"
+    ]
+   ],
+   "label": "CCK(수축)",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00200",
+   "source_anatomical_id": "ana.macula_densa",
+   "target_anatomical_id": "cx.juxtaglomerular_cell",
+   "relationship_type": "CONVERTS_TO",
+   "relationship_class": "molecular",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone",
+    "enzyme"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:endo.raas",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p30, p33, p37"
+    ],
+    [
+     "R.A16",
+     "표 16-2"
+    ]
+   ],
+   "label": "Na⁺ 감지 → renin 분비 조절",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00201",
+   "source_anatomical_id": "cx.juxtaglomerular_cell",
+   "target_anatomical_id": "ana.blood",
+   "relationship_type": "CONVERTS_TO",
+   "relationship_class": "molecular",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone",
+    "enzyme"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:endo.raas",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p30, p33, p37"
+    ],
+    [
+     "R.A16",
+     "표 16-2"
+    ]
+   ],
+   "label": "renin",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00202",
+   "source_anatomical_id": "ana.liver",
+   "target_anatomical_id": "ana.blood",
+   "relationship_type": "CONVERTS_TO",
+   "relationship_class": "molecular",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone",
+    "enzyme"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:endo.raas",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "표 16-2(안지오텐시노겐 합성)"
+    ]
+   ],
+   "label": "angiotensinogen",
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00203",
+   "source_anatomical_id": "ana.blood",
+   "target_anatomical_id": "ana.adrenal_cortex",
+   "relationship_type": "CONVERTS_TO",
+   "relationship_class": "molecular",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone",
+    "enzyme"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:endo.raas",
+   "source_reference_ids": [],
+   "label": "angiotensin II → aldosterone 분비(RAAS 학습 콘텐츠 04-C)",
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": "ACE 위치·안지오텐신 변환 단계는 이번 자료에서 미확인 — 04-C RAAS 콘텐츠의 기존 근거"
+  },
+  {
+   "edge_id": "e.00204",
+   "source_anatomical_id": "ana.adrenal_cortex",
+   "target_anatomical_id": "cx.collecting_duct_principal_cell",
+   "relationship_type": "CONVERTS_TO",
+   "relationship_class": "molecular",
+   "network_type": "ENDOCRINE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "hormone",
+    "enzyme"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:endo.raas",
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p37"
+    ]
+   ],
+   "label": "aldosterone → Na⁺ 재흡수·K⁺ 분비",
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  }
+ ]
+}

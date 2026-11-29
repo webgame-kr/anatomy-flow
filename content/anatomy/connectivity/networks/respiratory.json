@@ -1,0 +1,635 @@
+{
+ "network": "respiratory",
+ "note": "05-D 연결망. 관계 종류와 이동 매체를 구분한다. Uberon 관계는 SOURCE_FOUND(DB 출처), 교재·강의 관계는 TEXTBOOK/LECTURE_CHECKED.",
+ "nodes": [
+  {
+   "id": "ana.alveolar_sac",
+   "name_en": "alveolar sac",
+   "name_ko": "폐포낭",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": []
+  },
+  {
+   "id": "ana.alveolus_of_lung",
+   "name_en": "alveolus of lung",
+   "name_ko": "허파꽈리",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "BILATERAL",
+   "level": "FUNCTIONAL_UNIT",
+   "micro": [
+    "fu.respiratory_membrane"
+   ]
+  },
+  {
+   "id": "ana.bronchiole",
+   "name_en": "bronchiole",
+   "name_ko": "세기관지",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "BILATERAL",
+   "level": "FUNCTIONAL_UNIT",
+   "micro": [
+    "fu.bronchiole_wall"
+   ]
+  },
+  {
+   "id": "ana.larynx",
+   "name_en": "larynx",
+   "name_ko": "후두",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_AVAILABLE",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.lobar_bronchus",
+   "name_en": "lobar bronchus",
+   "name_ko": "엽기관지",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.main_bronchus",
+   "name_en": "main bronchus",
+   "name_ko": "주기관지",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.nasal_cavity",
+   "name_en": "nasal cavity",
+   "name_ko": "코안",
+   "systems": [
+    "nervous",
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.pharynx",
+   "name_en": "pharynx",
+   "name_ko": "인두",
+   "systems": [
+    "digestive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.pulmonary_alveolar_duct",
+   "name_en": "pulmonary alveolar duct",
+   "name_ko": "폐포관",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.respiratory_bronchiole",
+   "name_en": "respiratory bronchiole",
+   "name_ko": "호흡세기관지",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "BILATERAL",
+   "level": "FUNCTIONAL_UNIT",
+   "micro": [
+    "fu.alveolar_acinus"
+   ]
+  },
+  {
+   "id": "ana.segmental_bronchus",
+   "name_en": "segmental bronchus",
+   "name_ko": "구역기관지",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.terminal_bronchiole",
+   "name_en": "terminal bronchiole",
+   "name_ko": "종말세기관지",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "BILATERAL",
+   "level": "FUNCTIONAL_UNIT",
+   "micro": []
+  },
+  {
+   "id": "ana.trachea",
+   "name_en": "trachea",
+   "name_ko": "기관",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "tis.pseudostratified",
+    "tis.hyaline_cartilage"
+   ]
+  },
+  {
+   "id": "ana.tracheobronchial_tree",
+   "name_en": "tracheobronchial tree",
+   "name_ko": "tracheobronchial tree",
+   "systems": [
+    "respiratory"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.00065",
+   "source_anatomical_id": "ana.nasal_cavity",
+   "target_anatomical_id": "ana.pharynx",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.nasal_cavity.out.air",
+   "target_port_id": "ana.pharynx.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00066",
+   "source_anatomical_id": "ana.pharynx",
+   "target_anatomical_id": "ana.larynx",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.pharynx.out.air",
+   "target_port_id": "ana.larynx.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00067",
+   "source_anatomical_id": "ana.larynx",
+   "target_anatomical_id": "ana.trachea",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.larynx.out.air",
+   "target_port_id": "ana.trachea.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "tis.hyaline_cartilage",
+     "tis.pseudostratified"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00068",
+   "source_anatomical_id": "ana.trachea",
+   "target_anatomical_id": "ana.main_bronchus",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.trachea.out.air",
+   "target_port_id": "ana.main_bronchus.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "tis.hyaline_cartilage",
+     "tis.pseudostratified"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00069",
+   "source_anatomical_id": "ana.main_bronchus",
+   "target_anatomical_id": "ana.lobar_bronchus",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.main_bronchus.out.air",
+   "target_port_id": "ana.lobar_bronchus.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00070",
+   "source_anatomical_id": "ana.lobar_bronchus",
+   "target_anatomical_id": "ana.segmental_bronchus",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lobar_bronchus.out.air",
+   "target_port_id": "ana.segmental_bronchus.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00071",
+   "source_anatomical_id": "ana.segmental_bronchus",
+   "target_anatomical_id": "ana.bronchiole",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.segmental_bronchus.out.air",
+   "target_port_id": "ana.bronchiole.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.bronchiole_wall"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5(기관지·세기관지)"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00072",
+   "source_anatomical_id": "ana.bronchiole",
+   "target_anatomical_id": "ana.terminal_bronchiole",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.bronchiole.out.air",
+   "target_port_id": "ana.terminal_bronchiole.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.bronchiole_wall"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00073",
+   "source_anatomical_id": "ana.terminal_bronchiole",
+   "target_anatomical_id": "ana.respiratory_bronchiole",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.terminal_bronchiole.out.air",
+   "target_port_id": "ana.respiratory_bronchiole.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.alveolar_acinus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00074",
+   "source_anatomical_id": "ana.respiratory_bronchiole",
+   "target_anatomical_id": "ana.pulmonary_alveolar_duct",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.respiratory_bronchiole.out.air",
+   "target_port_id": "ana.pulmonary_alveolar_duct.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.alveolar_acinus"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00075",
+   "source_anatomical_id": "ana.pulmonary_alveolar_duct",
+   "target_anatomical_id": "ana.alveolar_sac",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.pulmonary_alveolar_duct.out.air",
+   "target_port_id": "ana.alveolar_sac.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": "강의에 폐포낭 없음 — Uberon 관계로 보완"
+  },
+  {
+   "edge_id": "e.00076",
+   "source_anatomical_id": "ana.alveolar_sac",
+   "target_anatomical_id": "ana.alveolus_of_lung",
+   "relationship_type": "AIR_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.alveolar_sac.out.air",
+   "target_port_id": "ana.alveolus_of_lung.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.respiratory_membrane"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:resp.airway",
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00885",
+   "source_anatomical_id": "ana.tracheobronchial_tree",
+   "target_anatomical_id": "ana.bronchiole",
+   "relationship_type": "BRANCHES_INTO",
+   "relationship_class": "vascular_flow",
+   "network_type": "RESPIRATORY",
+   "direction": "FORWARD",
+   "source_port_id": "ana.tracheobronchial_tree.out.air",
+   "target_port_id": "ana.bronchiole.in.air",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "air"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.bronchiole_wall"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "uberon:branching_part_of",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_FOUND",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  }
+ ]
+}

@@ -529,3 +529,78 @@ v0.1 형식은 그대로 쓸 수 있다(`version` 생략 = 1). `"version": 2`이
 - `mechanisms/requirements.json`: 기전별 필요 구조(용어 자동 연결)·상태 변수·쪽 번호
 - `coverage/coverage.json`, `validation.json`, `requirements-report.json`: 현황·검사·Resolver 결과
 - `search-index/meta.json` + `index-<계통>.json`: 필드 `id, ko, ko_alt, en, en_alt, fma, uberon, cl, systems, regions, level, lat, sex, model, parent, parent_en, assets`
+
+
+## 11. 해부 연결망 (STEP 05-D)
+
+해부 연결망은 Registry(개념)와 별개인 **관계 그래프**다. 원본은 두 가지다.
+- **교재·강의 연결망:** `tools/anatomy/connectivity/curated_networks.json`. 직접 작성했고, 쪽·그림 근거가 있다.
+- **Uberon 공식 관계:** 혈관 분지·합류·공급·배액, 신경 지배, 근육 부착, 관 흐름.
+
+`tools/anatomy/make_connectivity.py`가 `content/anatomy/connectivity/`를 만든다. 이 파일들은 직접 고치지 않는다.
+
+### 11.1 관계(Edge)
+
+| 필드 | 뜻 |
+|---|---|
+| `edge_id` | `e.00001` 형식 |
+| `source_anatomical_id`, `target_anatomical_id` | Registry ID. 없으면 `cx.<이름>` 논리 노드 |
+| `relationship_type` | 요구서 10장의 관계 이름(BLOOD_FLOW_TO, BRANCHES_INTO, SUPPLIES, INNERVATES, SIGNAL_TO, DIFFUSES_ACROSS, ORIGIN_ATTACHMENT …)과 SPERM_FLOW_TO·OOCYTE_FLOW_TO(확장) |
+| `relationship_class` | structural · vascular_flow · vascular_function · neural_signal · neural_function · flow · exchange · cellular · molecular · functional · musculoskeletal |
+| `network_type` | CARDIOVASCULAR · RESPIRATORY · DIGESTIVE · URINARY · LYMPHATIC · IMMUNE · NEURAL · ENDOCRINE · MUSCULOSKELETAL · REPRODUCTIVE · EXCHANGE · STRUCTURAL |
+| `direction` | FORWARD · BIDIRECTIONAL(교환 인터페이스) · UNDIRECTED(연속·연결) |
+| `accepted_entity_types` | 이동 대상. 예: blood, air, urine, lymph, action potential, hormone, monosaccharide |
+| `source_port_id`, `target_port_id` | Port |
+| `path_id` | 실제 3D 경로가 있을 때 |
+| `gate_id`, `required_conditions`, `blocking_conditions` | 통과 조건 |
+| `scale_transition` | `{micro_scenes, kind: INDEPENDENT_MICRO_SCENE}` |
+| `source`, `source_reference_ids` | 출처와 근거. 근거는 `[별칭, 쪽·그림]`, 별칭은 `tools/references/evidence_src.json` |
+| `verification_status` | TEXTBOOK_CHECKED · LECTURE_CHECKED · SOURCE_FOUND(Uberon) · SOURCE_INSUFFICIENT |
+| `geometry_status` | GEOMETRY_CHECKED · APPROXIMATE_PATH · MODEL_AVAILABLE · CONCEPTUAL_PATH · LOGICAL_ONLY · NOT_A_PATH |
+| `limitations` | 한계 설명 |
+
+- **구조 관계는 이동 경로가 아니다:** IS_A·PART_OF·LOCATED_IN·ADJACENT_TO와 신경·뼈의 "가지" 관계(structural)는 Route Finder 그래프에 넣지 않는다.
+- **기능 관계도 이동 경로가 아니다:** SUPPLIES·DRAINS·INNERVATES는 기능 관계이며 이동 경로와 따로 둔다.
+- **SUPERSEDED:** 교재 연결망이 같은 구간을 더 자세히 정의하면, Uberon 흐름 관계는 `superseded_by_curated`로 표시하고 탐색에서 뺀다.
+
+### 11.2 Port · Junction · Gate · Interface · 병태
+
+- **Port**(`ports/ports.json`): `port_id = <anatomical_id>.<in|out>.<매체>`
+  - `port_type`: BLOOD · AIRWAY · DIGESTIVE · URINE · LYMPH · DUCT · SECRETION_DUCT · EXCHANGE
+  - `anchor_id`: 기존 경로 Checkpoint. 없으면 `verification_status: LOGICAL_PORT`
+- **Junction**(`junctions/junctions.json`): 들어오거나 나가는 흐름이 둘 이상인 노드. BRANCH · MERGE · BRANCH_AND_MERGE
+- **Gate**(`gates/gates.json`): `open_condition`, `close_condition`, `allowed_direction`, `accepted_entity_types`, `biological_state_dependencies`, `animation_ids`
+  - 개폐 **상태** 모델이다. 실제 판막·조임근의 변형이 아니다.
+- **Interface**(`interfaces/interfaces.json`): 교환 경계
+  - 필드: `source/target_compartment`, `barrier_structure`(미세 모델 ID), `transport_type`, `accepted_entities`, `blocked_entities`, `direction`, `required_conditions`, `transforms`
+  - 같은 정보가 EXCHANGE 관계로도 들어간다.
+- **병태**(`pathology/states.json`): `affects: [{kind: edge|interface|node, edge_ids, effect: BLOCK|REDUCED|STAGED}]`
+  - 기본값은 꺼짐이다. 정상 그래프를 덮어쓰지 않는다.
+
+### 11.3 실행용 그래프와 Route Finder
+
+- **실행용 그래프:** `runtime/graph.json`
+  - 노드: `{id: [이름, 계통, 모델 상태, 좌우, 미세 장면]}`
+  - 간선: `[id, 출발, 도착, 관계, 연결망, 매체, path, gate, 검증, 기하, 장면전환, 양방향]`
+  - 이동·신호·교환·기능 관계만 넣는다.
+- **불러오기:** JS가 `anatomical_graph.load(data)`로 넘긴다.
+- **탐색:** `route_finder.find_route(source, target, options)`
+  - options: `entity`, `networks`, `relationships`, `closed_gates`, `pathology`, `min_verification`(ANY|SOURCE|LECTURE|EXPERT), `allow_reverse`(조건 설명)
+- **규칙:**
+  - 반복문 BFS로 찾는다(상태 = 노드 + 운반 매체에 실렸는지).
+  - 물질은 교환 인터페이스를 지난 뒤에만 혈액·림프·소변 같은 운반 매체를 따라간다.
+  - 역방향은 `allow_reverse`가 있을 때만 쓴다. 양방향 교환 인터페이스는 예외다.
+  - 닫힌 Gate와 켜진 병태 BLOCK은 지나지 않는다.
+  - 실패하면 `reasons`를 돌려주고 연결을 만들지 않는다.
+- **결과:** `nodes`, `names`, `edges`(관계별 검증·기하), `paths_3d`, `edges_without_3d_path`, `gates`, `scale_transitions`, `unverified_edges`, `overall_verification`(가장 약한 구간), `cached`
+- **같은 조건이면 캐시 결과를 돌려준다.** 렌더링 프레임마다 부르지 않는다.
+
+### 11.4 Path Composer · 기전 그래프
+
+- **Path Composer**(`js/anatomy/path-composer.js`): 경로 결과를 3D 경로 조각(path) · 논리 조각(logical) · 장면 전환 조각(scene)으로 나눈다.
+  - 기존 경로의 `links`로 이어진 경우만 한 조각으로 만든다. 간격을 직선으로 잇지 않는다.
+  - 첫 3D 조각은 `actor_set_path` + `actor_move(route, pass_stops)` 명령으로 바꾼다.
+- **기전 지식 그래프**(`docs/development/MECHANISM_KNOWLEDGE_GRAPH.json`):
+  - 원본: `tools/anatomy/connectivity/mechanisms.json`
+  - 검사기: `tools/anatomy/mechanism_resolver.py`. Route Finder로 경로를 실제로 탐색해 판정한다.
+  - 판정 종류: READY · PARTIALLY_READY · MISSING_ASSET · MISSING_CONNECTION · MISSING_PATH · MISSING_ANIMATION · MISSING_RULE · INSUFFICIENT_EVIDENCE · BLOCKED

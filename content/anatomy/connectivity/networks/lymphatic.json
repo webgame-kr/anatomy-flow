@@ -1,0 +1,476 @@
+{
+ "network": "lymphatic",
+ "note": "05-D 연결망. 관계 종류와 이동 매체를 구분한다. Uberon 관계는 SOURCE_FOUND(DB 출처), 교재·강의 관계는 TEXTBOOK/LECTURE_CHECKED.",
+ "nodes": [
+  {
+   "id": "ana.afferent_lymphatic_vessel",
+   "name_en": "afferent lymphatic vessel",
+   "name_ko": "들림프관",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.dendritic_cell",
+   "name_en": "dendritic cell",
+   "name_ko": "가지세포",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "NOT_APPLICABLE",
+   "level": "CELL",
+   "micro": []
+  },
+  {
+   "id": "ana.efferent_lymphatic_vessel",
+   "name_en": "efferent lymphatic vessel",
+   "name_ko": "날림프관",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.interstitial_fluid",
+   "name_en": "interstitial fluid",
+   "name_ko": "조직액",
+   "systems": [],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.left_subclavian_vein",
+   "name_en": "left subclavian vein",
+   "name_ko": "왼빗장밑정맥",
+   "systems": [
+    "cardiovascular"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "LEFT",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.lymph_node",
+   "name_en": "lymph node",
+   "name_ko": "림프절",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": [
+    "fu.lymph_node"
+   ]
+  },
+  {
+   "id": "ana.lymphatic_capillary",
+   "name_en": "lymphatic capillary",
+   "name_ko": "림프모세관",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.lymph_capillary"
+   ]
+  },
+  {
+   "id": "ana.lymphatic_vessel",
+   "name_en": "lymphatic vessel",
+   "name_ko": "림프관",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.red_bone_marrow",
+   "name_en": "red bone marrow",
+   "name_ko": "적색골수(조혈줄기세포)",
+   "systems": [
+    "skeletal",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "TISSUE",
+   "micro": []
+  },
+  {
+   "id": "ana.thoracic_duct",
+   "name_en": "thoracic duct",
+   "name_ko": "가슴림프관",
+   "systems": [
+    "cardiovascular",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.thymus",
+   "name_en": "thymus",
+   "name_ko": "가슴샘",
+   "systems": [
+    "endocrine",
+    "lymphatic_immune"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.00130",
+   "source_anatomical_id": "ana.interstitial_fluid",
+   "target_anatomical_id": "ana.lymphatic_capillary",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "LYMPHATIC",
+   "direction": "FORWARD",
+   "source_port_id": "ana.interstitial_fluid.out.lymph",
+   "target_port_id": "ana.lymphatic_capillary.in.lymph",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "lymph",
+    "tissue fluid"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.lymph_capillary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:lym.lymph_flow",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-11b·c, 16-18"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00131",
+   "source_anatomical_id": "ana.lymphatic_capillary",
+   "target_anatomical_id": "ana.lymphatic_vessel",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "LYMPHATIC",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lymphatic_capillary.out.lymph",
+   "target_port_id": "ana.lymphatic_vessel.in.lymph",
+   "path_id": null,
+   "gate_id": "gate.lymph_valve",
+   "accepted_entity_types": [
+    "lymph",
+    "tissue fluid"
+   ],
+   "required_conditions": [
+    "gate_open:gate.lymph_valve"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.lymph_capillary"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:lym.lymph_flow",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-11b·c, 16-18"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00132",
+   "source_anatomical_id": "ana.lymphatic_vessel",
+   "target_anatomical_id": "ana.afferent_lymphatic_vessel",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "LYMPHATIC",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lymphatic_vessel.out.lymph",
+   "target_port_id": "ana.afferent_lymphatic_vessel.in.lymph",
+   "path_id": null,
+   "gate_id": "gate.lymph_valve",
+   "accepted_entity_types": [
+    "lymph",
+    "tissue fluid"
+   ],
+   "required_conditions": [
+    "gate_open:gate.lymph_valve"
+   ],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:lym.lymph_flow",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": "들·날림프관·림프절 순서: 05-C 림프절 모델 사양(교과서 일반) — 강의 쪽 미확인"
+  },
+  {
+   "edge_id": "e.00133",
+   "source_anatomical_id": "ana.afferent_lymphatic_vessel",
+   "target_anatomical_id": "ana.lymph_node",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "LYMPHATIC",
+   "direction": "FORWARD",
+   "source_port_id": "ana.afferent_lymphatic_vessel.out.lymph",
+   "target_port_id": "ana.lymph_node.in.lymph",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "lymph",
+    "tissue fluid"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.lymph_node"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:lym.lymph_flow",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": "강의 쪽 미확인"
+  },
+  {
+   "edge_id": "e.00134",
+   "source_anatomical_id": "ana.lymph_node",
+   "target_anatomical_id": "ana.efferent_lymphatic_vessel",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "LYMPHATIC",
+   "direction": "FORWARD",
+   "source_port_id": "ana.lymph_node.out.lymph",
+   "target_port_id": "ana.efferent_lymphatic_vessel.in.lymph",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "lymph",
+    "tissue fluid"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.lymph_node"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:lym.lymph_flow",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": "강의 쪽 미확인"
+  },
+  {
+   "edge_id": "e.00135",
+   "source_anatomical_id": "ana.efferent_lymphatic_vessel",
+   "target_anatomical_id": "ana.thoracic_duct",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "LYMPHATIC",
+   "direction": "FORWARD",
+   "source_port_id": "ana.efferent_lymphatic_vessel.out.lymph",
+   "target_port_id": "ana.thoracic_duct.in.lymph",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "lymph",
+    "tissue fluid"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:lym.lymph_flow",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": "강의 쪽 미확인"
+  },
+  {
+   "edge_id": "e.00136",
+   "source_anatomical_id": "ana.thoracic_duct",
+   "target_anatomical_id": "ana.left_subclavian_vein",
+   "relationship_type": "LYMPH_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "LYMPHATIC",
+   "direction": "FORWARD",
+   "source_port_id": "ana.thoracic_duct.out.lymph",
+   "target_port_id": "ana.left_subclavian_vein.in.lymph",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "lymph",
+    "tissue fluid"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:lym.lymph_flow",
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-11b·c, 16-18"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00220",
+   "source_anatomical_id": "ana.red_bone_marrow",
+   "target_anatomical_id": "ana.thymus",
+   "relationship_type": "MIGRATES_TO",
+   "relationship_class": "cellular",
+   "network_type": "IMMUNE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "cell"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:imm.cell_development",
+   "source_reference_ids": [
+    [
+     "R.M",
+     "p22, p14"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00221",
+   "source_anatomical_id": "ana.thymus",
+   "target_anatomical_id": "ana.lymph_node",
+   "relationship_type": "MIGRATES_TO",
+   "relationship_class": "cellular",
+   "network_type": "IMMUNE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "cell"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:imm.cell_development",
+   "source_reference_ids": [],
+   "label": null,
+   "verification_status": "SOURCE_INSUFFICIENT",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": "성숙 T세포의 이동 경로는 자료에 없음 — 논리 연결"
+  },
+  {
+   "edge_id": "e.00222",
+   "source_anatomical_id": "ana.dendritic_cell",
+   "target_anatomical_id": "ana.lymph_node",
+   "relationship_type": "MIGRATES_TO",
+   "relationship_class": "cellular",
+   "network_type": "IMMUNE",
+   "direction": "FORWARD",
+   "source_port_id": null,
+   "target_port_id": null,
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "cell"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:imm.cell_development",
+   "source_reference_ids": [
+    [
+     "R.M",
+     "p22, p14"
+    ]
+   ],
+   "label": null,
+   "verification_status": "LECTURE_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  }
+ ]
+}

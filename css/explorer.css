@@ -146,3 +146,19 @@ body.explorer { background: var(--bg); }
 .micro-badge a { color: #2f6fde; }
 .micro-links { font-size: 12.5px; margin: 6px 0; }
 .micro-links a { color: #2f6fde; }
+
+/* STEP 05-D 연결 관계·Route Finder */
+.net-panel { margin-top: 10px; border-top: 1px solid #e2e6ee; padding-top: 6px; }
+.net-panel summary { cursor: pointer; font-weight: 600; }
+.net-group { margin: 6px 0; }
+.net-group ul, .net-steps { margin: 2px 0 0 0; padding-left: 18px; font-size: 12px; }
+.net-rel { color: #555; }
+.net-st { font-size: 11px; padding: 0 4px; border-radius: 3px; background: #eef1f6; color: #445; }
+.net-st.st-TEXTBOOK_CHECKED, .net-st.st-LECTURE_CHECKED { background: #e3f1e6; color: #1f5f2e; }
+.net-st.st-SOURCE_INSUFFICIENT { background: #fbe9e7; color: #8a2a1a; }
+.net-geo, .net-gate, .net-scene { font-size: 11px; color: #6a5a2a; }
+.net-scene { color: #a5650b; }
+.net-form { display: flex; gap: 4px; flex-wrap: wrap; margin: 4px 0; }
+.net-form input { flex: 1 1 160px; min-width: 0; }
+.net-result { font-size: 12px; }
+.net-fail { color: #8a2a1a; }

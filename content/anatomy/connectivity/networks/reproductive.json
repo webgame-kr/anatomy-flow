@@ -1,0 +1,718 @@
+{
+ "network": "reproductive",
+ "note": "05-D 연결망. 관계 종류와 이동 매체를 구분한다. Uberon 관계는 SOURCE_FOUND(DB 출처), 교재·강의 관계는 TEXTBOOK/LECTURE_CHECKED.",
+ "nodes": [
+  {
+   "id": "ana.ampulla_of_fallopian_tube",
+   "name_en": "ampulla of fallopian tube",
+   "name_ko": "자궁관팽대",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.bulbo_urethral_gland",
+   "name_en": "bulbo-urethral gland",
+   "name_ko": "망울요도샘",
+   "systems": [
+    "urinary",
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.efferent_duct",
+   "name_en": "efferent duct",
+   "name_ko": "고환날세관",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.ejaculatory_duct",
+   "name_en": "ejaculatory duct",
+   "name_ko": "사정관",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.epididymis",
+   "name_en": "epididymis",
+   "name_ko": "부고환",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.fimbria_of_fallopian_tube",
+   "name_en": "fimbria of fallopian tube",
+   "name_ko": "자궁관술",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.ovarian_follicle",
+   "name_en": "ovarian follicle",
+   "name_ko": "난포",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.ovarian_follicles"
+   ]
+  },
+  {
+   "id": "ana.prostate_gland",
+   "name_en": "prostate gland",
+   "name_ko": "전립샘",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.rete_testis",
+   "name_en": "rete testis",
+   "name_ko": "고환그물",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": []
+  },
+  {
+   "id": "ana.seminal_vesicle",
+   "name_en": "seminal vesicle",
+   "name_ko": "정낭",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "BILATERAL",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.seminiferous_tubule_of_testis",
+   "name_en": "seminiferous tubule of testis",
+   "name_ko": "정세관",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "CONCEPTUAL",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": [
+    "fu.seminiferous_tubule"
+   ]
+  },
+  {
+   "id": "ana.urethra",
+   "name_en": "urethra",
+   "name_ko": "요도",
+   "systems": [
+    "urinary"
+   ],
+   "in_registry": true,
+   "model_status": "INTEGRATED",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN",
+   "micro": []
+  },
+  {
+   "id": "ana.uterine_lumen",
+   "name_en": "uterine lumen",
+   "name_ko": "자궁안",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "UNKNOWN",
+   "micro": [
+    "fu.endometrium"
+   ]
+  },
+  {
+   "id": "ana.uterine_tube_infundibulum",
+   "name_en": "uterine tube infundibulum",
+   "name_ko": "자궁관깔때기",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "MISSING",
+   "laterality": "UNKNOWN",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "ana.vas_deferens",
+   "name_en": "vas deferens",
+   "name_ko": "정관",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": true,
+   "model_status": "SOURCE_DOWNLOADED",
+   "laterality": "BILATERAL",
+   "level": "ORGAN_PART",
+   "micro": []
+  },
+  {
+   "id": "cx.ampulla_of_ductus_deferens",
+   "name_en": "ampulla of ductus deferens",
+   "name_ko": "정관팽대",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  },
+  {
+   "id": "cx.isthmus_of_uterine_tube",
+   "name_en": "isthmus of uterine tube",
+   "name_ko": "자궁관잘록",
+   "systems": [
+    "reproductive"
+   ],
+   "in_registry": false,
+   "model_status": "NONE",
+   "laterality": null,
+   "level": "FUNCTIONAL_POINT",
+   "micro": [],
+   "note": "Registry에 같은 이름 개념 없음 — 연결망용 논리 노드(교재·강의 근거 이름)"
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.00205",
+   "source_anatomical_id": "ana.seminiferous_tubule_of_testis",
+   "target_anatomical_id": "ana.rete_testis",
+   "relationship_type": "SPERM_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.seminiferous_tubule_of_testis.out.sperm",
+   "target_port_id": "ana.rete_testis.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.seminiferous_tubule"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-2a, 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00206",
+   "source_anatomical_id": "ana.rete_testis",
+   "target_anatomical_id": "ana.efferent_duct",
+   "relationship_type": "SPERM_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.rete_testis.out.sperm",
+   "target_port_id": "ana.efferent_duct.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-2a, 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00207",
+   "source_anatomical_id": "ana.efferent_duct",
+   "target_anatomical_id": "ana.epididymis",
+   "relationship_type": "SPERM_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.efferent_duct.out.sperm",
+   "target_port_id": "ana.epididymis.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-2a, 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00208",
+   "source_anatomical_id": "ana.epididymis",
+   "target_anatomical_id": "ana.vas_deferens",
+   "relationship_type": "SPERM_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.epididymis.out.sperm",
+   "target_port_id": "ana.vas_deferens.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-2a, 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00209",
+   "source_anatomical_id": "ana.vas_deferens",
+   "target_anatomical_id": "cx.ampulla_of_ductus_deferens",
+   "relationship_type": "SPERM_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.vas_deferens.out.sperm",
+   "target_port_id": "cx.ampulla_of_ductus_deferens.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-2a, 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00210",
+   "source_anatomical_id": "cx.ampulla_of_ductus_deferens",
+   "target_anatomical_id": "ana.ejaculatory_duct",
+   "relationship_type": "SPERM_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.ampulla_of_ductus_deferens.out.sperm",
+   "target_port_id": "ana.ejaculatory_duct.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-2a, 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00211",
+   "source_anatomical_id": "ana.ejaculatory_duct",
+   "target_anatomical_id": "ana.urethra",
+   "relationship_type": "SPERM_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ejaculatory_duct.out.sperm",
+   "target_port_id": "ana.urethra.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-2a, 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00212",
+   "source_anatomical_id": "ana.seminal_vesicle",
+   "target_anatomical_id": "ana.ejaculatory_duct",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.seminal_vesicle.out.sperm",
+   "target_port_id": "ana.ejaculatory_duct.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-5"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00213",
+   "source_anatomical_id": "ana.prostate_gland",
+   "target_anatomical_id": "ana.urethra",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.prostate_gland.out.sperm",
+   "target_port_id": "ana.urethra.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "MODEL_AVAILABLE",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00214",
+   "source_anatomical_id": "ana.bulbo_urethral_gland",
+   "target_anatomical_id": "ana.urethra",
+   "relationship_type": "SECRETES_INTO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.bulbo_urethral_gland.out.sperm",
+   "target_port_id": "ana.urethra.in.sperm",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "sperm"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.male_ducts",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-6b"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00215",
+   "source_anatomical_id": "ana.ovarian_follicle",
+   "target_anatomical_id": "ana.fimbria_of_fallopian_tube",
+   "relationship_type": "OOCYTE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ovarian_follicle.out.oocyte",
+   "target_port_id": "ana.fimbria_of_fallopian_tube.in.oocyte",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "oocyte"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.ovarian_follicles"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:rep.female_tract",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-8b, 19-10, 19-11"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00216",
+   "source_anatomical_id": "ana.fimbria_of_fallopian_tube",
+   "target_anatomical_id": "ana.uterine_tube_infundibulum",
+   "relationship_type": "OOCYTE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.fimbria_of_fallopian_tube.out.oocyte",
+   "target_port_id": "ana.uterine_tube_infundibulum.in.oocyte",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "oocyte"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.female_tract",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-8b, 19-10, 19-11"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00217",
+   "source_anatomical_id": "ana.uterine_tube_infundibulum",
+   "target_anatomical_id": "ana.ampulla_of_fallopian_tube",
+   "relationship_type": "OOCYTE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.uterine_tube_infundibulum.out.oocyte",
+   "target_port_id": "ana.ampulla_of_fallopian_tube.in.oocyte",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "oocyte"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.female_tract",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-8b, 19-10, 19-11"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00218",
+   "source_anatomical_id": "ana.ampulla_of_fallopian_tube",
+   "target_anatomical_id": "cx.isthmus_of_uterine_tube",
+   "relationship_type": "OOCYTE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "ana.ampulla_of_fallopian_tube.out.oocyte",
+   "target_port_id": "cx.isthmus_of_uterine_tube.in.oocyte",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "oocyte"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": null,
+   "biological_state_dependencies": [],
+   "source": "curated:rep.female_tract",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-8b, 19-10, 19-11"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "LOGICAL_ONLY",
+   "limitations": null
+  },
+  {
+   "edge_id": "e.00219",
+   "source_anatomical_id": "cx.isthmus_of_uterine_tube",
+   "target_anatomical_id": "ana.uterine_lumen",
+   "relationship_type": "OOCYTE_FLOW_TO",
+   "relationship_class": "flow",
+   "network_type": "REPRODUCTIVE",
+   "direction": "FORWARD",
+   "source_port_id": "cx.isthmus_of_uterine_tube.out.oocyte",
+   "target_port_id": "ana.uterine_lumen.in.oocyte",
+   "path_id": null,
+   "gate_id": null,
+   "accepted_entity_types": [
+    "oocyte"
+   ],
+   "required_conditions": [],
+   "blocking_conditions": [],
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.endometrium"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
+   "biological_state_dependencies": [],
+   "source": "curated:rep.female_tract",
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-8b, 19-10, 19-11"
+    ]
+   ],
+   "label": null,
+   "verification_status": "TEXTBOOK_CHECKED",
+   "geometry_status": "CONCEPTUAL_PATH",
+   "limitations": null
+  }
+ ]
+}

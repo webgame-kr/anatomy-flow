@@ -1,0 +1,1689 @@
+{
+ "generated": "2026-11-30",
+ "note": "기전 지식 그래프. 해부 연결망과 별개다. readiness는 데이터 검사 결과이며 의학적 검증이 아니다. 자연어만으로 기전을 자동 생성하지 않는다.",
+ "state": {
+  "age_group": "adult"
+ },
+ "mechanisms": [
+  {
+   "mechanism_id": "mx.A_circulation",
+   "test": "A",
+   "name_ko": "혈액순환(심장 → 신장 포함)",
+   "name_en": "blood circulation",
+   "pattern": "CYCLE",
+   "subjects": [
+    "해부학",
+    "건강사정",
+    "성인간호학"
+   ],
+   "trigger": "심실 수축",
+   "interfaces": [
+    "if.alveolus_capillary",
+    "if.capillary_tissue_fluid"
+   ],
+   "micro": [
+    "fu.renal_corpuscle",
+    "fu.capillary_types"
+   ],
+   "molecules": [
+    "mol.hemoglobin_oxy"
+   ],
+   "state_variables": [
+    "cardiac_output",
+    "venous_return"
+   ],
+   "animations": [
+    "cardiac-concept.json"
+   ],
+   "gates": null,
+   "pathology": null,
+   "limitations": "신장 안 동맥 분지는 활꼴동맥만 이름 확인",
+   "registry_mechanism": "cv.circulation",
+   "required_anatomical_ids_from_registry": [
+    "ana.vein",
+    "cv.right_atrium",
+    "cv.right_ventricle",
+    "ana.pulmonary_artery",
+    "ana.pulmonary_vein",
+    "cv.left_atrium",
+    "cv.left_ventricle",
+    "cv.aorta"
+   ],
+   "required_routes": [
+    {
+     "from": "좌심실",
+     "to": "사구체 모세혈관",
+     "entity": "blood",
+     "ok": true,
+     "steps": 9,
+     "paths_3d": [
+      "cv.lv_to_av",
+      "cv.aorta",
+      "cx.aorta_to_right_renal_artery"
+     ],
+     "edges_without_3d_path": 4,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "우심실",
+     "to": "좌심방",
+     "entity": "blood",
+     "ok": true,
+     "steps": 6,
+     "paths_3d": [
+      "cv.rv_to_pt",
+      "cv.pt_to_lung",
+      "cv.pv_to_la"
+     ],
+     "edges_without_3d_path": 2,
+     "scale_transitions": 0,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "사구체 모세혈관",
+     "to": "우심방",
+     "entity": "blood",
+     "ok": true,
+     "steps": 6,
+     "paths_3d": [
+      "cv.ivc_to_ra"
+     ],
+     "edges_without_3d_path": 5,
+     "scale_transitions": 3,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.AT",
+     "p485"
+    ],
+    [
+     "R.HA6",
+     "p5"
+    ],
+    [
+     "R.U",
+     "p52"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.B_gas_exchange",
+   "test": "B",
+   "name_ko": "폐환기와 기체 교환",
+   "name_en": "ventilation and gas exchange",
+   "pattern": "PARALLEL",
+   "subjects": null,
+   "trigger": "들숨",
+   "interfaces": [
+    "if.alveolus_capillary"
+   ],
+   "micro": [
+    "fu.respiratory_membrane",
+    "fu.alveolar_acinus"
+   ],
+   "molecules": [
+    "mol.hemoglobin_oxy",
+    "mol.hemoglobin_deoxy"
+   ],
+   "state_variables": [],
+   "animations": [
+    "test-a.particles.json"
+   ],
+   "gates": null,
+   "pathology": null,
+   "limitations": "호흡 생리 상태 변수(PaO₂ 등)가 생리 엔진에 없음",
+   "registry_mechanism": "resp.gas_exchange",
+   "required_anatomical_ids_from_registry": [
+    "ana.alveolus_of_lung",
+    "ana.capillary",
+    "ana.erythrocyte"
+   ],
+   "required_routes": [
+    {
+     "from": "ana.nasal_cavity",
+     "to": "ana.respiratory_bronchiole",
+     "entity": "air",
+     "ok": true,
+     "steps": 9,
+     "paths_3d": [],
+     "edges_without_3d_path": 9,
+     "scale_transitions": 5,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "폐 모세혈관",
+     "to": "좌심방",
+     "entity": "blood",
+     "ok": true,
+     "steps": 2,
+     "paths_3d": [
+      "cv.pv_to_la"
+     ],
+     "edges_without_3d_path": 1,
+     "scale_transitions": 0,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.HA5",
+     "p5–6"
+    ],
+    [
+     "R.AT",
+     "p485"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.C_glucose_absorption",
+   "test": "C",
+   "name_ko": "포도당 소화·흡수",
+   "name_en": "glucose digestion and absorption",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "탄수화물 섭취",
+   "interfaces": [
+    "if.villus_capillary",
+    "if.villus_lacteal"
+   ],
+   "micro": [
+    "fu.villus",
+    "fu.hepatic_lobule"
+   ],
+   "molecules": [
+    "mol.glucose_alpha",
+    "mol.sglt1",
+    "mol.glut1"
+   ],
+   "state_variables": [],
+   "animations": [
+    "test-e.particles.json"
+   ],
+   "gates": null,
+   "pathology": null,
+   "limitations": "혈당 상태 변수 없음",
+   "registry_mechanism": "endo.glucose",
+   "required_anatomical_ids_from_registry": [
+    "ana.islet_of_langerhans",
+    "reg.pancreas"
+   ],
+   "required_routes": [
+    {
+     "from": "ana.oral_cavity",
+     "to": "ana.jejunum",
+     "entity": "bolus",
+     "ok": true,
+     "steps": 7,
+     "paths_3d": [],
+     "edges_without_3d_path": 7,
+     "scale_transitions": 6,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "창자 내강",
+     "to": "간문맥",
+     "entity": "monosaccharide",
+     "ok": true,
+     "steps": 2,
+     "paths_3d": [],
+     "edges_without_3d_path": 2,
+     "scale_transitions": 1,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "창자 내강",
+     "to": "왼빗장밑정맥",
+     "entity": "chylomicron",
+     "ok": true,
+     "steps": 3,
+     "paths_3d": [],
+     "edges_without_3d_path": 3,
+     "scale_transitions": 1,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-1, 16-18"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.D_insulin",
+   "test": "D",
+   "name_ko": "인슐린 작용",
+   "name_en": "insulin action",
+   "pattern": "FEEDBACK",
+   "subjects": null,
+   "trigger": "혈당 상승",
+   "interfaces": [
+    "if.endocrine_blood"
+   ],
+   "micro": [
+    "fu.pancreas_islet"
+   ],
+   "molecules": [
+    "mol.insulin",
+    "mol.glut1"
+   ],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "표적세포 반응 미확인",
+   "registry_mechanism": "endo.glucose",
+   "required_anatomical_ids_from_registry": [
+    "ana.islet_of_langerhans",
+    "reg.pancreas"
+   ],
+   "required_routes": [
+    {
+     "from": "베타세포",
+     "to": "혈액",
+     "entity": "hormone",
+     "ok": true,
+     "steps": 1,
+     "paths_3d": [],
+     "edges_without_3d_path": 1,
+     "scale_transitions": 1,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.ET",
+     "p4 [80:51]"
+    ],
+    [
+     "R.A16",
+     "그림 16-12"
+    ]
+   ],
+   "readiness": "MISSING_RULE",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH",
+    "MISSING_RULE"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "규칙·데이터 필요: 표적세포·인슐린 수용체·GLUT4 이동 — 자료 미확인, 혈당 변수 없음",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.E_urine_formation",
+   "test": "E",
+   "name_ko": "소변 생성",
+   "name_en": "urine formation",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "사구체 혈류",
+   "interfaces": [
+    "if.glomerular_filtration",
+    "if.tubular_reabsorption"
+   ],
+   "micro": [
+    "fu.renal_corpuscle",
+    "fu.filtration_barrier",
+    "fu.proximal_tubule_section",
+    "fu.nephron"
+   ],
+   "molecules": [
+    "mol.aquaporin1",
+    "mol.sglt1"
+   ],
+   "state_variables": [
+    "renal_perfusion",
+    "water_reabsorption",
+    "sodium_reabsorption"
+   ],
+   "animations": [
+    "test-b.particles.json"
+   ],
+   "gates": null,
+   "pathology": null,
+   "limitations": null,
+   "registry_mechanism": "renal.urine",
+   "required_anatomical_ids_from_registry": [
+    "ana.glomerular_capsule",
+    "ana.proximal_convoluted_tubule",
+    "ana.loop_of_henle",
+    "ana.distal_convoluted_tubule",
+    "ana.collecting_duct_of_renal_tubule"
+   ],
+   "required_routes": [
+    {
+     "from": "사구체 모세혈관",
+     "to": "ana.ureter",
+     "entity": "water",
+     "ok": true,
+     "steps": 14,
+     "paths_3d": [],
+     "edges_without_3d_path": 14,
+     "scale_transitions": 4,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "ana.ureter",
+     "to": "요도",
+     "entity": "urine",
+     "ok": true,
+     "steps": 3,
+     "paths_3d": [],
+     "edges_without_3d_path": 3,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p6, p8–11, p24, p65"
+    ],
+    [
+     "R.FU",
+     "p4, p6"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.F_raas",
+   "test": "F",
+   "name_ko": "RAAS",
+   "name_en": "renin-angiotensin-aldosterone system",
+   "pattern": "FEEDBACK",
+   "subjects": null,
+   "trigger": "신장 관류 감소·Na⁺ 감지",
+   "interfaces": [
+    "if.endocrine_blood"
+   ],
+   "micro": [
+    "fu.renal_corpuscle",
+    "fu.adrenal_cortex",
+    "fu.nephron"
+   ],
+   "molecules": [
+    "mol.renin",
+    "mol.ace"
+   ],
+   "state_variables": [
+    "renin_activity",
+    "angiotensinogen",
+    "angiotensin_i",
+    "ace_activity",
+    "angiotensin_ii",
+    "aldosterone",
+    "sodium_reabsorption"
+   ],
+   "animations": [
+    "physiology-concept.json"
+   ],
+   "gates": null,
+   "pathology": null,
+   "limitations": "ACE 위치·변환 단계 자료 미확인 구간",
+   "registry_mechanism": "cv.raas",
+   "required_anatomical_ids_from_registry": [
+    "ana.kidney",
+    "ana.adrenal_cortex",
+    "ana.hypothalamus",
+    "ana.neurohypophysis",
+    "ana.pituitary_gland"
+   ],
+   "required_routes": [
+    {
+     "from": "치밀반점",
+     "to": "집합관 주세포",
+     "entity": "hormone",
+     "ok": true,
+     "steps": 4,
+     "paths_3d": [],
+     "edges_without_3d_path": 4,
+     "scale_transitions": 0,
+     "overall_verification": "근거 부족",
+     "reason": null
+    },
+    {
+     "from": "간",
+     "to": "혈액",
+     "entity": "hormone",
+     "ok": true,
+     "steps": 1,
+     "paths_3d": [],
+     "edges_without_3d_path": 1,
+     "scale_transitions": 0,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.U",
+     "p30–37"
+    ],
+    [
+     "R.A16",
+     "표 16-2"
+    ]
+   ],
+   "readiness": "INSUFFICIENT_EVIDENCE",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.G_micturition",
+   "test": "G",
+   "name_ko": "배뇨 반사",
+   "name_en": "micturition reflex",
+   "pattern": "BRANCHING",
+   "subjects": null,
+   "trigger": "방광 충만(신전)",
+   "interfaces": [],
+   "micro": [],
+   "molecules": [
+    "mol.acetylcholine"
+   ],
+   "state_variables": [
+    "parasympathetic_activity"
+   ],
+   "animations": [],
+   "gates": [
+    "gate.internal_urethral_sphincter",
+    "gate.external_urethral_sphincter"
+   ],
+   "pathology": null,
+   "limitations": "방광·배뇨근 3D 장면 연출 없음",
+   "registry_mechanism": "renal.micturition",
+   "required_anatomical_ids_from_registry": [
+    "ana.urinary_bladder",
+    "ana.urethra",
+    "ana.telencephalon"
+   ],
+   "required_routes": [
+    {
+     "from": "배뇨근 신전수용체",
+     "to": "배뇨근",
+     "entity": "action potential",
+     "ok": true,
+     "steps": 4,
+     "paths_3d": [],
+     "edges_without_3d_path": 4,
+     "scale_transitions": 0,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "방광",
+     "to": "요도",
+     "entity": "urine",
+     "ok": true,
+     "steps": 2,
+     "paths_3d": [],
+     "edges_without_3d_path": 2,
+     "scale_transitions": 1,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.FU",
+     "p4, p6"
+    ],
+    [
+     "R.N3",
+     "p42"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.H_lymph",
+   "test": "H",
+   "name_ko": "림프순환",
+   "name_en": "lymph circulation",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "조직액 생성",
+   "interfaces": [
+    "if.capillary_tissue_fluid",
+    "if.tissue_fluid_lymph"
+   ],
+   "micro": [
+    "fu.lymph_capillary",
+    "fu.lymph_node"
+   ],
+   "molecules": [],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "림프절 순서·영역별 배액 자료 미확인",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [
+    {
+     "from": "조직액",
+     "to": "왼빗장밑정맥",
+     "entity": "lymph",
+     "ok": true,
+     "steps": 7,
+     "paths_3d": [],
+     "edges_without_3d_path": 7,
+     "scale_transitions": 4,
+     "overall_verification": "근거 부족",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.A16",
+     "그림 16-11, 16-18"
+    ]
+   ],
+   "readiness": "INSUFFICIENT_EVIDENCE",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "교환 인터페이스 근거 미확인: if.tissue_fluid_lymph",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.I_muscle_contraction",
+   "test": "I",
+   "name_ko": "근수축",
+   "name_en": "muscle contraction",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "운동신경 활동전위",
+   "interfaces": [
+    "if.nmj"
+   ],
+   "micro": [
+    "fu.nmj",
+    "fu.sarcomere"
+   ],
+   "molecules": [
+    "mol.acetylcholine",
+    "mol.nachr",
+    "mol.actin",
+    "mol.myosin_s1",
+    "mol.troponin"
+   ],
+   "state_variables": [],
+   "animations": [
+    "test-d.anim.json"
+   ],
+   "gates": null,
+   "pathology": null,
+   "limitations": "관절 운동 연결은 Uberon 부착점만",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [
+    {
+     "from": "ana.motor_neuron",
+     "to": "ana.skeletal_muscle_fiber",
+     "entity": "action potential",
+     "ok": true,
+     "steps": 2,
+     "paths_3d": [],
+     "edges_without_3d_path": 2,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "ana.motor_neuron",
+     "to": "ana.skeletal_muscle_fiber",
+     "entity": "acetylcholine",
+     "ok": true,
+     "steps": 1,
+     "paths_3d": [],
+     "edges_without_3d_path": 1,
+     "scale_transitions": 0,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p24–25"
+    ]
+   ],
+   "readiness": "MISSING_RULE",
+   "issue_categories": [
+    "MISSING_PATH",
+    "MISSING_RULE"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "규칙·데이터 필요: 근형질세망 Ca²⁺·가로다리 순환 — 자료·모델 없음(05-C+ 미확보)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.J_wound_healing",
+   "test": "J",
+   "name_ko": "상처 치유",
+   "name_en": "wound healing",
+   "pattern": "PARALLEL",
+   "subjects": null,
+   "trigger": "조직 손상",
+   "interfaces": [],
+   "micro": [
+    "fu.wound_healing_stages",
+    "fu.skin"
+   ],
+   "molecules": [],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": [
+    "path.wound_healing"
+   ],
+   "limitations": "기간은 고정하지 않음",
+   "registry_mechanism": "wound.healing",
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [],
+   "source_reference_ids": [
+    [
+     "R.W",
+     "p5"
+    ]
+   ],
+   "readiness": "MISSING_RULE",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_RULE"
+   ],
+   "development_tasks": [
+    "규칙·데이터 필요: 단계 전환·병렬 이벤트 타임라인 없음",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.K_atherosclerosis",
+   "test": "K",
+   "name_ko": "죽상경화",
+   "name_en": "atherosclerosis",
+   "pattern": "PATHOLOGY",
+   "subjects": null,
+   "trigger": "-",
+   "interfaces": [],
+   "micro": [
+    "fu.atherosclerotic_plaque"
+   ],
+   "molecules": [],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "모델·자료 없음(05-C+ 미확보)",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [],
+   "source_reference_ids": [],
+   "readiness": "MISSING_ASSET",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_ASSET"
+   ],
+   "development_tasks": [
+    "모델 없음: fu.atherosclerotic_plaque",
+    "애니메이션·입자 연출 없음",
+    "교재·강의 근거 없음 — 자료 확인 필요"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.L_sensory",
+   "test": "L",
+   "name_ko": "감각 전달(시각·평형)",
+   "name_en": "sensory transduction",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "빛·머리 기울임",
+   "interfaces": [],
+   "micro": [
+    "fu.retina",
+    "fu.vestibular_macula"
+   ],
+   "molecules": [],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "청각 털세포 모델 없음",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [
+    {
+     "from": "ana.retinal_rod_cell",
+     "to": "ana.cranial_nerve_ii",
+     "entity": "action potential",
+     "ok": true,
+     "steps": 3,
+     "paths_3d": [],
+     "edges_without_3d_path": 3,
+     "scale_transitions": 3,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "평형모래막",
+     "to": "다리뇌",
+     "entity": "mechanical stimulus",
+     "ok": true,
+     "steps": 4,
+     "paths_3d": [],
+     "edges_without_3d_path": 4,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.N4",
+     "p26–29, p46–49"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.M_bbb",
+   "test": "M",
+   "name_ko": "혈액뇌장벽",
+   "name_en": "blood-brain barrier",
+   "pattern": "EXCHANGE",
+   "subjects": null,
+   "trigger": "-",
+   "interfaces": [
+    "if.blood_brain_barrier"
+   ],
+   "micro": [
+    "fu.blood_brain_barrier"
+   ],
+   "molecules": [
+    "mol.glut1"
+   ],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "물질별 투과성 계산하지 않음, 혈관주위세포 자료 없음",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [
+    {
+     "from": "brain capillary lumen",
+     "to": "brain interstitial space",
+     "entity": "transcellular only",
+     "ok": true,
+     "steps": 1,
+     "paths_3d": [],
+     "edges_without_3d_path": 1,
+     "scale_transitions": 0,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.N2",
+     "p11–12"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.N_endocytosis",
+   "test": "N",
+   "name_ko": "세포내이입",
+   "name_en": "endocytosis",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "-",
+   "interfaces": [],
+   "micro": [
+    "org.vesicle_traffic",
+    "fu.endosome"
+   ],
+   "molecules": [],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "엔도솜 모델·자료 없음",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [],
+   "source_reference_ids": [],
+   "readiness": "MISSING_ASSET",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_ASSET"
+   ],
+   "development_tasks": [
+    "모델 없음: fu.endosome",
+    "애니메이션·입자 연출 없음",
+    "교재·강의 근거 없음 — 자료 확인 필요"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.O_growth_plate",
+   "test": "O",
+   "name_ko": "성장판 골화",
+   "name_en": "growth plate ossification",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "-",
+   "interfaces": [],
+   "micro": [
+    "fu.growth_plate"
+   ],
+   "molecules": [],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "모델·형태 자료 없음",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [],
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "연계학습(뼈끝판 폐쇄 언급)"
+    ]
+   ],
+   "readiness": "BLOCKED",
+   "issue_categories": [
+    "BLOCKED",
+    "MISSING_ANIMATION",
+    "MISSING_ASSET"
+   ],
+   "development_tasks": [
+    "상태 조건 불일치: age_group=adult (필요: growing) — 실행하지 않음",
+    "모델 없음: fu.growth_plate",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.P_pituitary_axis",
+   "test": "P",
+   "name_ko": "뇌하수체 호르몬 조절",
+   "name_en": "hypothalamic-pituitary axes",
+   "pattern": "FEEDBACK",
+   "subjects": null,
+   "trigger": "방출호르몬",
+   "interfaces": [
+    "if.endocrine_blood"
+   ],
+   "micro": [
+    "fu.pituitary",
+    "fu.thyroid_follicles",
+    "fu.adrenal_cortex"
+   ],
+   "molecules": [],
+   "state_variables": [
+    "adh"
+   ],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "갑상샘 호르몬 상태 변수 없음",
+   "registry_mechanism": "endo.thyroid",
+   "required_anatomical_ids_from_registry": [
+    "ana.hypothalamus",
+    "ana.adenohypophysis",
+    "ana.pituitary_gland",
+    "ana.thyroid_gland"
+   ],
+   "required_routes": [
+    {
+     "from": "시상하부",
+     "to": "갑상샘",
+     "entity": "hormone",
+     "ok": true,
+     "steps": 2,
+     "paths_3d": [],
+     "edges_without_3d_path": 2,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "시상하부",
+     "to": "ana.adrenal_cortex",
+     "entity": "hormone",
+     "ok": true,
+     "steps": 2,
+     "paths_3d": [],
+     "edges_without_3d_path": 2,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "시상하부",
+     "to": "집합관",
+     "entity": "hormone",
+     "ok": true,
+     "steps": 2,
+     "paths_3d": [],
+     "edges_without_3d_path": 2,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.E",
+     "p12–15, p19"
+    ],
+    [
+     "R.A19",
+     "그림 19-7, 19-14"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
+   "issue_categories": [
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "mx.Q_reproductive",
+   "test": "Q",
+   "name_ko": "생식세포 이동·태반 교환",
+   "name_en": "gamete transport and placenta",
+   "pattern": "SEQUENTIAL",
+   "subjects": null,
+   "trigger": "-",
+   "interfaces": [
+    "if.placenta"
+   ],
+   "micro": [
+    "fu.seminiferous_tubule",
+    "fu.ovarian_follicles",
+    "fu.placental_villus"
+   ],
+   "molecules": [],
+   "state_variables": [],
+   "animations": [],
+   "gates": null,
+   "pathology": null,
+   "limitations": "태반 교환 구조 자료 미확인, 수정·착상 연결 없음",
+   "registry_mechanism": null,
+   "required_anatomical_ids_from_registry": [],
+   "required_routes": [
+    {
+     "from": "정세관",
+     "to": "요도",
+     "entity": "sperm",
+     "ok": true,
+     "steps": 7,
+     "paths_3d": [],
+     "edges_without_3d_path": 7,
+     "scale_transitions": 1,
+     "overall_verification": "교재·강의",
+     "reason": null
+    },
+    {
+     "from": "ana.ovarian_follicle",
+     "to": "ana.uterine_lumen",
+     "entity": "oocyte",
+     "ok": true,
+     "steps": 5,
+     "paths_3d": [],
+     "edges_without_3d_path": 5,
+     "scale_transitions": 2,
+     "overall_verification": "교재·강의",
+     "reason": null
+    }
+   ],
+   "source_reference_ids": [
+    [
+     "R.A19",
+     "그림 19-1, 19-5, 19-10, 19-11"
+    ]
+   ],
+   "readiness": "INSUFFICIENT_EVIDENCE",
+   "issue_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "MISSING_ANIMATION",
+    "MISSING_PATH"
+   ],
+   "development_tasks": [
+    "3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)",
+    "교환 인터페이스 근거 미확인: if.placenta",
+    "애니메이션·입자 연출 없음"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"
+  },
+  {
+   "mechanism_id": "cv.cardiac_cycle",
+   "name_ko": "심장주기",
+   "pattern": "morph/causal",
+   "registry_mechanism": "cv.cardiac_cycle",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.conduction",
+   "name_ko": "심장 전도계",
+   "pattern": "transport/causal",
+   "registry_mechanism": "cv.conduction",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.cardiac_output",
+   "name_ko": "심박출량 결정 (전부하·수축력·후부하)",
+   "pattern": "causal",
+   "registry_mechanism": "cv.cardiac_output",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.baroreceptor",
+   "name_ko": "압력수용체 반사",
+   "pattern": "feedback",
+   "registry_mechanism": "cv.baroreceptor",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.ans_heart",
+   "name_ko": "자율신경의 심장·혈관 조절",
+   "pattern": "branching/causal",
+   "registry_mechanism": "cv.ans_heart",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.chemoreceptor",
+   "name_ko": "화학수용체 반사",
+   "pattern": "feedback",
+   "registry_mechanism": "cv.chemoreceptor",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.autoregulation",
+   "name_ko": "국소 혈류 자가조절",
+   "pattern": "causal/feedback",
+   "registry_mechanism": "cv.autoregulation",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.hemorrhage",
+   "name_ko": "출혈 시 보상",
+   "pattern": "composite",
+   "registry_mechanism": "cv.hemorrhage",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.hf_cycle",
+   "name_ko": "심부전 보상의 악순환",
+   "pattern": "circulation/causal",
+   "registry_mechanism": "cv.hf_cycle",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "cv.vasodilator",
+   "name_ko": "혈관확장제의 전부하·후부하 효과",
+   "pattern": "causal/branching",
+   "registry_mechanism": "cv.vasodilator",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "resp.ventilation",
+   "name_ko": "폐환기 (흡기·호기)",
+   "pattern": "morph/causal",
+   "registry_mechanism": "resp.ventilation",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "resp.control",
+   "name_ko": "호흡 조절",
+   "pattern": "feedback",
+   "registry_mechanism": "resp.control",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "gi.defecation",
+   "name_ko": "배변 반사",
+   "pattern": "branching/causal",
+   "registry_mechanism": "gi.defecation",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "gi.swallow",
+   "name_ko": "저작·연하·소화관 이동",
+   "pattern": "transport",
+   "registry_mechanism": "gi.swallow",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "endo.cortisol",
+   "name_ko": "코르티솔 분비 축",
+   "pattern": "feedback",
+   "registry_mechanism": "endo.cortisol",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "endo.calcium",
+   "name_ko": "칼슘 조절 (PTH·칼시토닌)",
+   "pattern": "feedback",
+   "registry_mechanism": "endo.calcium",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "thermo.regulation",
+   "name_ko": "체온 조절",
+   "pattern": "feedback/branching",
+   "registry_mechanism": "thermo.regulation",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "neuro.action_potential",
+   "name_ko": "활동전위와 시냅스 전달",
+   "pattern": "transport",
+   "registry_mechanism": "neuro.action_potential",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "neuro.reflex_arc",
+   "name_ko": "반사활",
+   "pattern": "transport",
+   "registry_mechanism": "neuro.reflex_arc",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "immune.inflammation",
+   "name_ko": "염증 반응",
+   "pattern": "composite",
+   "registry_mechanism": "immune.inflammation",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "infection.chain",
+   "name_ko": "감염 회로",
+   "pattern": "circulation",
+   "registry_mechanism": "infection.chain",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "acidbase.compensation",
+   "name_ko": "산-염기 조절",
+   "pattern": "feedback",
+   "registry_mechanism": "acidbase.compensation",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  },
+  {
+   "mechanism_id": "pharm.adme",
+   "name_ko": "약동학 (흡수·분포·대사·배설)",
+   "pattern": "transport",
+   "registry_mechanism": "pharm.adme",
+   "required_routes": [],
+   "readiness": "MISSING_CONNECTION",
+   "issue_categories": [
+    "MISSING_CONNECTION"
+   ],
+   "development_tasks": [
+    "05-D 시범 기전으로 경로를 아직 정의하지 않음(Registry 요구사항만 있음)"
+   ],
+   "expert_review": "NOT_REVIEWED",
+   "source_reference_ids": [
+    [
+     "비공개 기전 DB",
+     "references_pages"
+    ]
+   ],
+   "limitations": null
+  }
+ ]
+}
