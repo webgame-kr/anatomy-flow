@@ -1,0 +1,170 @@
+{
+ "scene_id": "micro:fu.pressure_injury_stages",
+ "scene_name": "욕창(압력손상) 단계 비교 — 손상 피부 — pressure injury stages",
+ "level": "FUNCTIONAL_UNIT",
+ "anatomical_system": "integumentary",
+ "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면; 근거: 상처간호 강의 p44–47. 정상 피부와 별도 모델",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.pressure_injury_stages.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.pressure_injury_stages.anchors.json",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.pressure_injury_stages",
+  "level": "FUNCTIONAL_UNIT",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 500 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-pressure-injury-stages",
+   "url": "assets/anatomy/micro/functional-units/fu.pressure_injury_stages.glb",
+   "load": "lazy",
+   "layers": [
+    "stage1",
+    "stage2",
+    "stage3",
+    "stage4",
+    "unstageable",
+    "dti"
+   ],
+   "bytes": 50780,
+   "triangles": 23084
+  }
+ ],
+ "layers": [
+  {
+   "id": "stage1",
+   "name_ko": "욕창 1단계",
+   "groups": [
+    "stage1"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "stage2",
+   "name_ko": "욕창 2단계",
+   "groups": [
+    "stage2"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "stage3",
+   "name_ko": "욕창 3단계",
+   "groups": [
+    "stage3"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "stage4",
+   "name_ko": "욕창 4단계",
+   "groups": [
+    "stage4"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "unstageable",
+   "name_ko": "욕창 미분류",
+   "groups": [
+    "unstageable"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "dti",
+   "name_ko": "심부조직 손상",
+   "groups": [
+    "dti"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

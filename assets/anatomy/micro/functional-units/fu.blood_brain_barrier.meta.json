@@ -1,0 +1,81 @@
+{
+ "asset_id": "micro-fu-blood-brain-barrier",
+ "micro_id": "fu.blood_brain_barrier",
+ "file": "assets/anatomy/micro/functional-units/fu.blood_brain_barrier.glb",
+ "sha256": "21f2ba008c291965b6ab555c1264ec49e45466c0929d3fc837c38922ca456135",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 6 µm",
+ "generator": {
+  "seed": 905,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "blood_brain_barrier",
+   "um_per_m": 6,
+   "seed": 905
+  }
+ },
+ "components": [
+  {
+   "id": "fu.blood_brain_barrier.lumen",
+   "nodes": [
+    "capillary_lumen_blood"
+   ]
+  },
+  {
+   "id": "fu.blood_brain_barrier.endothelial_cells",
+   "nodes": [
+    "endothelial_cells"
+   ]
+  },
+  {
+   "id": "fu.blood_brain_barrier.tight_junctions",
+   "nodes": [
+    "tight_junctions"
+   ]
+  },
+  {
+   "id": "fu.blood_brain_barrier.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "fu.blood_brain_barrier.perivascular_feet",
+   "nodes": [
+    "perivascular_feet"
+   ]
+  },
+  {
+   "id": "fu.blood_brain_barrier.cells_astro",
+   "nodes": [
+    "arrfublood_brain_barrierastromembrane",
+    "arrfublood_brain_barrierastroendfeet",
+    "arrfublood_brain_barrierastronucleus",
+    "arrfublood_brain_barrierastronucleolus"
+   ]
+  },
+  {
+   "id": "fu.blood_brain_barrier.cells_neuron",
+   "nodes": [
+    "arrfublood_brain_barrierneuronsoma",
+    "arrfublood_brain_barrierneurondendrites",
+    "arrfublood_brain_barrierneurondendritic_spines",
+    "arrfublood_brain_barrierneuronaxon_hillock",
+    "arrfublood_brain_barrierneuronaxon",
+    "arrfublood_brain_barrierneuronmyelin",
+    "arrfublood_brain_barrierneuronnodes",
+    "arrfublood_brain_barrierneuronaxon_terminals",
+    "arrfublood_brain_barrierneuronnucleus",
+    "arrfublood_brain_barrierneuronnucleolus",
+    "arrfublood_brain_barrierneuronmitochondria",
+    "arrfublood_brain_barrierneuronnissl_bodies_rough_er",
+    "arrfublood_brain_barrierneuronrer_ribosomes",
+    "arrfublood_brain_barrierneurongolgi"
+   ]
+  }
+ ]
+}

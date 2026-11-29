@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-pituitary_acidophil",
+ "micro_id": "cell.pituitary_acidophil",
+ "file": "assets/anatomy/micro/cells/cell.pituitary_acidophil.glb",
+ "sha256": "8de87d3a209554100ff6a4235feaf72e623850c27ce6034ff9392ff19701375e",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 14 µm",
+ "generator": {
+  "seed": 1067,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.pituitary_acidophil.membrane",
+   "nodes": [
+    "cellpituitary_acidophilmembrane"
+   ]
+  },
+  {
+   "id": "cell.pituitary_acidophil.nucleus",
+   "nodes": [
+    "cellpituitary_acidophilnucleus"
+   ]
+  },
+  {
+   "id": "cell.pituitary_acidophil.nucleolus",
+   "nodes": [
+    "cellpituitary_acidophilnucleolus"
+   ]
+  },
+  {
+   "id": "cell.pituitary_acidophil.mitochondria",
+   "nodes": [
+    "cellpituitary_acidophilmitochondria"
+   ]
+  },
+  {
+   "id": "cell.pituitary_acidophil.granules",
+   "nodes": [
+    "cellpituitary_acidophilgranules"
+   ]
+  }
+ ]
+}

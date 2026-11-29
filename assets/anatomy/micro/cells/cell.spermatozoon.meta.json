@@ -2,13 +2,13 @@
  "asset_id": "micro-cell-spermatozoon",
  "micro_id": "cell.spermatozoon",
  "file": "assets/anatomy/micro/cells/cell.spermatozoon.glb",
- "sha256": "d850105ca73fa3fee0865d1b3a475a0bf179869d3fc611230bc15d068b390072",
+ "sha256": "f68017948cca440aa74a50db9b1c5dc1abd930e21b36c1ef1f5135509de83461",
  "level": "CELL",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
  "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
  "license": "CC-BY-4.0 (프로젝트 제작)",
- "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 55 µm",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 60 µm",
  "generator": {
   "seed": 1054,
   "factory_version": "05c-1",
@@ -25,6 +25,18 @@
    "id": "cell.spermatozoon.acrosome",
    "nodes": [
     "cellspermatozoonacrosome"
+   ]
+  },
+  {
+   "id": "cell.spermatozoon.neck",
+   "nodes": [
+    "cellspermatozoonneck"
+   ]
+  },
+  {
+   "id": "cell.spermatozoon.centriole",
+   "nodes": [
+    "cellspermatozooncentriole"
    ]
   },
   {

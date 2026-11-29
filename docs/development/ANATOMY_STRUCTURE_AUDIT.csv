@@ -1,0 +1,82 @@
+﻿model_or_gap,checked_item,finding,action,source_alias,reference_id,source_type,page_or_figure,note
+fu.gi_wall,점막·점막밑층·근육층·장막 4층,MATCH,KEPT,R.A16,ref.335239c08e,TEXTBOOK,"그림 16-2, 16-11b",층 이름을 교재 용어로(점막밑층·점막근육판·돌림/세로근육층·장막(내장복막))
+fu.gi_wall,점막밑신경얼기(따로),MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,"그림 16-2, 16-11b",이전에는 점막하층 이름에만 포함
+fu.gi_wall,림프관,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,"그림 16-2, 16-11b",
+fu.gi_wall,동맥·정맥 구분,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-2,이전에는 '점막하 혈관' 하나
+fu.gi_wall,점막샘·점막밑샘,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-2,
+fu.gi_wall,돌림주름,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,"그림 16-2, 16-10, 16-11a",
+fu.gi_wall,고유판·상피(점막 안 구분),MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-2,
+fu.villus,상피세포·술잔세포·솔가장자리,MATCH,KEPT,R.A16,ref.335239c08e,TEXTBOOK,그림 16-11c·d,
+fu.villus,암죽관(중심 유미관),TERM_MISMATCH,FIXED,R.A16,ref.335239c08e,TEXTBOOK,"그림 16-11c, 16-18",교재 용어 '암죽관'으로
+fu.villus,세동맥·세정맥,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-11c,
+fu.villus,신경,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-11c,
+fu.villus,민무늬근육세포(융모 속),MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-11c,
+fu.villus,림프소절,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-11b,
+fu.villus,림프관(점막밑층),MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-11b·c,
+fu.villus,구성 요소 이름 누락(cells_entero1 등),WRONG_IN_MODEL,FIXED,R.A16,ref.335239c08e,TEXTBOOK,-,같은 세포 배열을 하나로 합침 + 빌더가 빈 이름을 채움
+fu.gastric_gland,위오목·목부분·위샘,MATCH,KEPT,R.A16,ref.335239c08e,TEXTBOOK,그림 16-8c·d,
+fu.gastric_gland,G세포(gastrin),MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,"그림 16-8d, 16-9",전용 세포 cell.g_cell 추가
+fu.gastric_gland,민무늬근육세포·고유판,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-8d,
+fu.gastric_gland,으뜸세포(주세포),TERM_MISMATCH,FIXED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-8d,교재 용어 '으뜸세포'
+fu.gi_wall,위벽 빗근육층(3층 근육),MISSING_IN_MODEL,NOT_FIXED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-8c,소화관 벽 모델은 작은창자 예라서 넣지 않음 — 위벽 모델 필요
+fu.hepatic_lobule,간소엽 지름 약 1 mm,MATCH,KEPT,R.A16,ref.335239c08e,TEXTBOOK,그림 16-15a(축척 1 mm),모델 육각형 지름 1000 µm
+fu.hepatic_lobule,소엽사이막,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-15a,
+fu.hepatic_lobule,간세동이(소엽사이정맥·동맥·쓸개관),TERM_MISMATCH,FIXED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-15,문맥역·담관 → 교재 용어
+fu.hepatic_lobule,굴모세혈관·쓸개모세관·별큰포식세포,TERM_MISMATCH,FIXED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-15b,간굴모세혈관·담세관·쿠퍼세포 → 교재 용어
+fu.pancreas_islet,이자섬·이자꽈리·이자관·결합조직,MISSING_IN_MODEL,ADDED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-13b·c,"이자관·결합조직 추가, 췌장 → 이자"
+fu.pancreas_islet,이자꽈리 세포 모양,WRONG_IN_MODEL,FIXED,R.A16,ref.335239c08e,TEXTBOOK,그림 16-13b,위 으뜸세포 템플릿을 빌려 쓰던 것을 이자꽈리세포로 교체
+fu.pancreas_islet,알파(glucagon)·베타(insulin)세포,MATCH,KEPT,R.ET,ref.8204d76f6b,LECTURE_TRANSCRIPT,p4 [80:51],
+fu.pancreas_islet,델타세포·섬 안 배치,SOURCE_INSUFFICIENT,KEPT,-,,,-,"자료에 없음 — 외부 일반 지식, 배치는 교육용"
+fu.seminiferous_tubule,정조세포 → 정모세포 → 정자세포 → 정자,WRONG_IN_MODEL,FIXED,R.A19,ref.f16575b64d,TEXTBOOK,"그림 19-2c, 19-3",T림프구 템플릿으로 대신하던 생식세포를 발달 단계별 세포 3종으로
+fu.seminiferous_tubule,영양세포·사이질세포,TERM_MISMATCH,FIXED,R.A19,ref.f16575b64d,TEXTBOOK,"그림 19-2c, 19-7",세르톨리·레이디히 → 교재 용어(괄호에 병기)
+fu.seminiferous_tubule,관 밖 모세혈관,MISSING_IN_MODEL,ADDED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-2c,
+cell.spermatozoon,전체 길이 약 60 µm,WRONG_IN_MODEL,FIXED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-4,55 → 60 µm
+cell.spermatozoon,목·중심소체,MISSING_IN_MODEL,ADDED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-4,
+fu.ovarian_follicles,난포방이 생기는 단계,WRONG_IN_MODEL,FIXED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-10,이차난포에 난포강 → 삼차난포에 난포방(교재). 생리 강의와 충돌 기록(C1)
+fu.ovarian_follicles,"원시·일차·이차·삼차난포, 투명층, 부챗살관",MISSING_IN_MODEL,ADDED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-10,투명층·부챗살관·삼차난포 추가
+fu.ovarian_follicles,황체·백체,MISSING_IN_MODEL,ADDED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-10,
+fu.ovarian_follicles,난포세포(과립막세포),TERM_MISMATCH,FIXED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-10,교재 용어 '난포세포'
+fu.ovarian_follicles,난포막(속막·바깥막),SOURCE_INSUFFICIENT,REMOVED,-,,,-,교재 그림에 없어 이번 모델에서 뺌
+fu.endometrium,자궁바깥막·자궁근육층·자궁속막,MISSING_IN_MODEL,ADDED,R.A19,ref.f16575b64d,TEXTBOOK,그림 19-11,자궁바깥막 추가
+fu.endometrium,기능층·바닥층·나선동맥,SOURCE_INSUFFICIENT,KEPT,-,,,-,자료에 없음 — '외부 보완' 표시
+fu.renal_corpuscle,보우만주머니 벽층·사구체 모세혈관 고리·발세포,MATCH,KEPT,R.U,ref.7f8192b084,LECTURE,p7,
+fu.renal_corpuscle,혈관사이세포,MISSING_IN_MODEL,ADDED,R.U,ref.7f8192b084,LECTURE,p7,
+fu.renal_corpuscle,사구체곁장치 3종(치밀반점·토리곁세포·토리밖혈관사이세포),MISSING_IN_MODEL,ADDED,R.U,ref.7f8192b084,LECTURE,"p30, p33, p72",토리밖혈관사이세포 추가
+fu.renal_corpuscle,용어(콩팥소체·토리쪽세관·먼쪽세관·치밀반점·발세포·수입/수출소동맥),TERM_MISMATCH,FIXED,R.U,ref.7f8192b084,LECTURE,"p3, p7, p21, p65",
+fu.filtration_barrier,3층(유창내피·토리바닥막·발돌기),MATCH,KEPT,R.U,ref.7f8192b084,LECTURE,p8–11,
+fu.filtration_barrier,토리바닥막 3층(속투명층·치밀층·바깥투명층),MISSING_IN_MODEL,ADDED,R.U,ref.7f8192b084,LECTURE,"p9, p11",이전에는 바닥막 1층
+fu.filtration_barrier,내피 창 70~90 nm,WRONG_IN_MODEL,FIXED,R.U,ref.7f8192b084,LECTURE,p11,'70~100 nm' 표기 → 강의 값
+fu.filtration_barrier,여과틈새 약 40 nm,MATCH,KEPT,R.U,ref.7f8192b084,LECTURE,p11,발돌기 간격 180 nm − 지름 140 nm = 40 nm
+fu.filtration_barrier,바닥막 두께 300 nm·층 비율,SOURCE_INSUFFICIENT,KEPT,-,,,-,강의에 없음 — 외부 일반 수치
+fu.nephron,세관 구간(토리쪽곱슬/곧은세관·가는다리·굵은오름다리·먼쪽곱슬세관·연결세관·집합관),MISSING_IN_MODEL,ADDED,R.U,ref.7f8192b084,LECTURE,"p19–27, p65",이전에는 근위·헨레고리·원위 3구간
+fu.nephron,짧은 고리에는 오름가는다리 없음,WRONG_IN_MODEL,FIXED,R.U,ref.7f8192b084,LECTURE,p26,피질네프론에서 오름가는다리 제거
+fu.nephron,세관주위모세혈관·곧은혈관,MATCH,KEPT,R.U,ref.7f8192b084,LECTURE,"p46, p52",
+cell.collecting_duct_intercalated,집합관 사이세포,MISSING_IN_MODEL,ADDED,R.U,ref.7f8192b084,LECTURE,p36–39,세포 라이브러리에 추가
+cell.proximal_tubule,솔가장자리·바닥쪽 미토콘드리아·리소좀,MATCH,KEPT,R.U,ref.7f8192b084,LECTURE,p24,
+tis.nervous,신경아교세포 종류(별아교·희소돌기·미세아교·뇌실막),MISSING_IN_MODEL,ADDED,R.N2,ref.f7589918aa,LECTURE,"p9 그림 10.6, p11",뇌실막세포·뇌척수액 공간·말이집 축삭 추가
+cell.neuron_multipolar,호색소물질(니슬소체),TERM_MISMATCH,FIXED,R.N2,ref.f7589918aa,LECTURE,p5,거친면소포체 이름을 교재 용어로
+cell.neuron_multipolar,가지돌기가시,MISSING_IN_MODEL,ADDED,R.N2,ref.f7589918aa,LECTURE,p6,
+cell.neuron_multipolar,말이집(수초)·랑비에결절,TERM_MISMATCH,FIXED,R.N2,ref.f7589918aa,LECTURE,"p15, p22",수초 → 말이집(수초)
+fu.blood_brain_barrier,내피 치밀결합 + 별아교세포 혈관주위발,NEW_MODEL,ADDED,R.N2,ref.f7589918aa,LECTURE,"p11–12, 그림 10.6",새 기능 단위
+fu.synapse,연접소포·연접틈새·수용체,MATCH,KEPT,R.N2,ref.f7589918aa,LECTURE,p24–25,
+fu.retina,색소상피·막대/원뿔세포·양극세포·신경절세포·수평/무축삭세포,NEW_MODEL,ADDED,R.N4,ref.01ded4b59b,LECTURE,p46–47,새 기능 단위
+cell.rod,바깥분절 원반(로돕신)·속분절(사립체),NEW_MODEL,ADDED,R.N4,ref.01ded4b59b,LECTURE,p48,
+cell.cone,짧은 원뿔형 바깥분절(포톱신),NEW_MODEL,ADDED,R.N4,ref.01ded4b59b,LECTURE,p48,
+fu.vestibular_macula,털세포·고정섬모·평형모래막·이석·안뜰신경,NEW_MODEL,ADDED,R.N4,ref.01ded4b59b,LECTURE,p26–29,새 기능 단위
+fu.pituitary,앞엽·뒤엽·중간엽·누두,NEW_MODEL,ADDED,R.E,ref.70a97040b7,LECTURE,p11,
+fu.pituitary,1차 모세혈관 → 문맥 → 2차 모세혈관,NEW_MODEL,ADDED,R.E,ref.70a97040b7,LECTURE,p12,
+fu.pituitary,실방핵 신경세포 축삭 → 뒤엽(ADH·옥시토신),NEW_MODEL,ADDED,R.E,ref.70a97040b7,LECTURE,"p12, p19",
+fu.pituitary,"앞엽 세포(호산성·호염기성, α·β·γ·δ·ε)",NEW_MODEL,ADDED,R.E,ref.70a97040b7,LECTURE,p13,세포 모양은 개념
+fu.adrenal_cortex,피막·사구대·속상대·망상대·수질,MATCH,KEPT,R.E,ref.70a97040b7,LECTURE,p44,"다발대=속상대, 그물대=망상대(용어 표에 병기)"
+fu.thyroid_follicles,소포세포·콜로이드,MATCH,KEPT,R.E,ref.70a97040b7,LECTURE,p21,이름 누락 구성 요소 수정
+fu.pressure_injury_stages,욕창 1·2·3·4단계·미분류·심부조직 손상,NEW_MODEL,ADDED,R.W,ref.9676146ca5,LECTURE,p44–47,정상 피부와 별도
+fu.burn_depth,1·2·3도 화상 깊이,NEW_MODEL,ADDED,R.S,ref.e8996c860e,LECTURE,"p18–19, p24",정상 피부와 별도
+fu.wound_healing_stages,응고·염증기 → 조직 형성기 → 조직 성숙기,NEW_MODEL,ADDED,R.W,ref.9676146ca5,LECTURE,p5,정상 피부와 별도
+(gap) 탄력연골·섬유연골,형태,SOURCE_INSUFFICIENT,NOT_MADE,-,,,-,근골격 강의·텍스트 자료에 없음
+(gap) 성장판,형태,SOURCE_INSUFFICIENT,NOT_MADE,R.A19,ref.f16575b64d,TEXTBOOK,연계학습(사춘기 뼈끝판 폐쇄 언급만),형태 근거 없음
+(gap) 가슴샘,형태,SOURCE_INSUFFICIENT,NOT_MADE,R.M,ref.d8d4ca384b,LECTURE,p22(T림프구 성숙 장소 언급만),
+(gap) 조혈줄기세포,형태·분화 계통,SOURCE_INSUFFICIENT,NOT_MADE,R.M,ref.d8d4ca384b,LECTURE,p22(언급만),
+(gap) 침샘 미세 구조,샘꽈리 형태,SOURCE_INSUFFICIENT,NOT_MADE,R.A16,ref.335239c08e,TEXTBOOK,그림 16-5(육안 위치만),"육안 위치는 교재에 있음, 미세 구조 없음"
+(gap) 미오글로빈·스테로이드 호르몬 분자,분자 좌표,DOWNLOAD_APPROVAL_NEEDED,NOT_MADE,R.E,ref.70a97040b7,LECTURE,p45(스테로이드 합성 경로),PDB/CCD 파일을 새로 받아야 함
+(gap) 엔도솜,형태,SOURCE_INSUFFICIENT,NOT_MADE,-,,,-,
+(gap) 판막 조직·죽상경화반,형태,SOURCE_INSUFFICIENT,NOT_MADE,-,,,-,심혈관 해부 강의 자료 없음(기존 MISSING_MATERIALS)

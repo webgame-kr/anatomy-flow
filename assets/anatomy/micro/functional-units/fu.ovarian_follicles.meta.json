@@ -2,7 +2,7 @@
  "asset_id": "micro-fu-ovarian-follicles",
  "micro_id": "fu.ovarian_follicles",
  "file": "assets/anatomy/micro/functional-units/fu.ovarian_follicles.glb",
- "sha256": "6021e08ad6525f556adac06a592917f28a5ba15b2886f7b9f49cab6b6f76cb9b",
+ "sha256": "af2fbd0c320fa160d8141e72c0f6684ef11c6d73bcad8b9ae2a74a120464c055",
  "level": "FUNCTIONAL_UNIT",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -32,6 +32,13 @@
    ]
   },
   {
+   "id": "fu.ovarian_follicles.cells_follicle_cells_primordial",
+   "nodes": [
+    "arrfuovarian_folliclesfollicle_cells_primordialmembrane",
+    "arrfuovarian_folliclesfollicle_cells_primordialnucleus"
+   ]
+  },
+  {
    "id": "fu.ovarian_follicles.cells_oocyte_primary",
    "nodes": [
     "arrfuovarian_folliclesoocyte_primarymembrane",
@@ -44,11 +51,17 @@
    ]
   },
   {
-   "id": "fu.ovarian_follicles.cells_granulosa_primary",
+   "id": "fu.ovarian_follicles.cells_follicle_cells_primary",
    "nodes": [
-    "arrfuovarian_folliclesgranulosa_primarymembrane",
-    "arrfuovarian_folliclesgranulosa_primarynucleus",
-    "arrfuovarian_folliclesgranulosa_primarynucleolus"
+    "arrfuovarian_folliclesfollicle_cells_primarymembrane",
+    "arrfuovarian_folliclesfollicle_cells_primarynucleus",
+    "arrfuovarian_folliclesfollicle_cells_primarynucleolus"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.zona_primary",
+   "nodes": [
+    "zona_pellucida_primary"
    ]
   },
   {
@@ -64,55 +77,69 @@
    ]
   },
   {
-   "id": "fu.ovarian_follicles.cells_granulosa_secondary",
+   "id": "fu.ovarian_follicles.cells_follicle_cells_secondary",
    "nodes": [
-    "arrfuovarian_folliclesgranulosa_secondarymembrane",
-    "arrfuovarian_folliclesgranulosa_secondarynucleus",
-    "arrfuovarian_folliclesgranulosa_secondarynucleolus"
+    "arrfuovarian_folliclesfollicle_cells_secondarymembrane",
+    "arrfuovarian_folliclesfollicle_cells_secondarynucleus",
+    "arrfuovarian_folliclesfollicle_cells_secondarynucleolus"
    ]
   },
   {
-   "id": "fu.ovarian_follicles.antrum_secondary",
+   "id": "fu.ovarian_follicles.zona_secondary",
    "nodes": [
-    "antrum_secondary"
+    "zona_pellucida_secondary"
    ]
   },
   {
-   "id": "fu.ovarian_follicles.theca_secondary",
+   "id": "fu.ovarian_follicles.cells_oocyte_tertiary",
    "nodes": [
-    "theca_secondary"
+    "arrfuovarian_folliclesoocyte_tertiarymembrane",
+    "arrfuovarian_folliclesoocyte_tertiarynucleus",
+    "arrfuovarian_folliclesoocyte_tertiarynucleolus",
+    "arrfuovarian_folliclesoocyte_tertiarymitochondria",
+    "arrfuovarian_folliclesoocyte_tertiaryvesicles",
+    "arrfuovarian_folliclesoocyte_tertiaryzona_pellucida",
+    "arrfuovarian_folliclesoocyte_tertiarycorona"
    ]
   },
   {
-   "id": "fu.ovarian_follicles.cells_oocyte_graafian",
+   "id": "fu.ovarian_follicles.cells_follicle_cells_tertiary",
    "nodes": [
-    "arrfuovarian_folliclesoocyte_graafianmembrane",
-    "arrfuovarian_folliclesoocyte_graafiannucleus",
-    "arrfuovarian_folliclesoocyte_graafiannucleolus",
-    "arrfuovarian_folliclesoocyte_graafianmitochondria",
-    "arrfuovarian_folliclesoocyte_graafianvesicles",
-    "arrfuovarian_folliclesoocyte_graafianzona_pellucida",
-    "arrfuovarian_folliclesoocyte_graafiancorona"
+    "arrfuovarian_folliclesfollicle_cells_tertiarymembrane",
+    "arrfuovarian_folliclesfollicle_cells_tertiarynucleus",
+    "arrfuovarian_folliclesfollicle_cells_tertiarynucleolus"
    ]
   },
   {
-   "id": "fu.ovarian_follicles.cells_granulosa_graafian",
+   "id": "fu.ovarian_follicles.zona_tertiary",
    "nodes": [
-    "arrfuovarian_folliclesgranulosa_graafianmembrane",
-    "arrfuovarian_folliclesgranulosa_graafiannucleus",
-    "arrfuovarian_folliclesgranulosa_graafiannucleolus"
+    "zona_pellucida_tertiary"
    ]
   },
   {
-   "id": "fu.ovarian_follicles.antrum_graafian",
+   "id": "fu.ovarian_follicles.antrum_tertiary",
    "nodes": [
-    "antrum_graafian"
+    "antrum_tertiary"
    ]
   },
   {
-   "id": "fu.ovarian_follicles.theca_graafian",
+   "id": "fu.ovarian_follicles.cells_corona_radiata",
    "nodes": [
-    "theca_graafian"
+    "arrfuovarian_folliclescorona_radiatamembrane",
+    "arrfuovarian_folliclescorona_radiatanucleus",
+    "arrfuovarian_folliclescorona_radiatanucleolus"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.corpus_luteum",
+   "nodes": [
+    "corpus_luteum"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.corpus_albicans",
+   "nodes": [
+    "corpus_albicans"
    ]
   }
  ]

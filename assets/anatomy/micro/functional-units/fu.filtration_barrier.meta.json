@@ -2,7 +2,7 @@
  "asset_id": "micro-fu-filtration-barrier",
  "micro_id": "fu.filtration_barrier",
  "file": "assets/anatomy/micro/functional-units/fu.filtration_barrier.glb",
- "sha256": "240b91beb6859af9805e69866be76a3016ffdfa7e0ee38788e97138367d0c1f4",
+ "sha256": "62672d9eb3c8d0e8f7f86dec0358723130ec6b6215d059ccab1f82a99a652121",
  "level": "FUNCTIONAL_UNIT",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -32,9 +32,21 @@
    ]
   },
   {
-   "id": "fu.filtration_barrier.gbm",
+   "id": "fu.filtration_barrier.gbm_lri",
    "nodes": [
-    "glomerular_basement_membrane"
+    "gbm_lamina_rara_interna"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.gbm_ld",
+   "nodes": [
+    "gbm_lamina_densa"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.gbm_lre",
+   "nodes": [
+    "gbm_lamina_rara_externa"
    ]
   },
   {

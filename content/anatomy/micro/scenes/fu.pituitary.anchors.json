@@ -1,0 +1,71 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.pituitary.releasing_hormone",
+   "scene_id": "micro:fu.pituitary",
+   "anatomical_id": "fu.pituitary",
+   "object": {
+    "asset_id": "micro-fu-pituitary",
+    "node": "primary_capillaries"
+   },
+   "object_id": "micro-fu-pituitary/primary_capillaries",
+   "name_ko": "방출호르몬 → 1차 모세혈관",
+   "name_en": "secretion",
+   "position": [
+    0.36667,
+    1.86667,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "secretion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.pituitary.anterior_release",
+   "scene_id": "micro:fu.pituitary",
+   "anatomical_id": "fu.pituitary",
+   "object": {
+    "asset_id": "micro-fu-pituitary",
+    "node": "secondary_capillaries"
+   },
+   "object_id": "micro-fu-pituitary/secondary_capillaries",
+   "name_ko": "앞엽 호르몬(TSH·ACTH·GH·FSH·LH·PRL) → 혈액",
+   "name_en": "secretion",
+   "position": [
+    -0.56667,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "secretion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.pituitary.posterior_release",
+   "scene_id": "micro:fu.pituitary",
+   "anatomical_id": "fu.pituitary",
+   "object": {
+    "asset_id": "micro-fu-pituitary",
+    "node": "posterior_lobe"
+   },
+   "object_id": "micro-fu-pituitary/posterior_lobe",
+   "name_ko": "ADH·옥시토신 → 뒤엽 모세혈관",
+   "name_en": "secretion",
+   "position": [
+    0.83333,
+    0.03333,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "secretion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

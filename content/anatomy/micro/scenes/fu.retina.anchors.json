@@ -1,0 +1,49 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.retina.light_in",
+   "scene_id": "micro:fu.retina",
+   "anatomical_id": "fu.retina",
+   "object": {
+    "asset_id": "micro-fu-retina",
+    "node": "vitreous_side"
+   },
+   "object_id": "micro-fu-retina/vitreous_side",
+   "name_ko": "빛이 들어옴(유리체 쪽)",
+   "name_en": "flow",
+   "position": [
+    0.0,
+    -0.35,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "flow",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.retina.phototransduction",
+   "scene_id": "micro:fu.retina",
+   "anatomical_id": "fu.retina",
+   "object": {
+    "asset_id": "micro-fu-retina",
+    "node": "pigment_epithelium"
+   },
+   "object_id": "micro-fu-retina/pigment_epithelium",
+   "name_ko": "빛 → 신경 신호 변환(바깥분절 원반)",
+   "name_en": "transduction",
+   "position": [
+    0.0,
+    1.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transduction",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

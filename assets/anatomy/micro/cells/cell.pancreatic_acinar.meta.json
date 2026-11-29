@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-pancreatic_acinar",
+ "micro_id": "cell.pancreatic_acinar",
+ "file": "assets/anatomy/micro/cells/cell.pancreatic_acinar.glb",
+ "sha256": "2de3b6a0272f047e44330ffbf540dd09f2562b927daf3df9d6b7206627591b27",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 14 µm",
+ "generator": {
+  "seed": 1059,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.pancreatic_acinar.membrane",
+   "nodes": [
+    "cellpancreatic_acinarmembrane"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_acinar.nucleus",
+   "nodes": [
+    "cellpancreatic_acinarnucleus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_acinar.nucleolus",
+   "nodes": [
+    "cellpancreatic_acinarnucleolus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_acinar.granules",
+   "nodes": [
+    "cellpancreatic_acinargranules"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_acinar.rough_er",
+   "nodes": [
+    "cellpancreatic_acinarrer"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_acinar.ribosomes",
+   "nodes": [
+    "cellpancreatic_acinarrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_acinar.golgi",
+   "nodes": [
+    "cellpancreatic_acinargolgi"
+   ]
+  }
+ ]
+}

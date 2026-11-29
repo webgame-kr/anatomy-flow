@@ -361,3 +361,39 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
   - 여러 객체 클립은 NLA 트랙(이름 = 클립)으로 내보낸다.
 - **Registry:** 미세 모델에 연결된 개념은 `CONCEPTUAL`이다(`model_sources.micro_model`). 실제 해부 모델(INTEGRATED)로 올리지 않는다.
 - **테스트:** `python tests/test_micro_library.py`(44), Registry를 다시 만들었으면 `test_anatomy_registry.py`(27)·`test_anatomy_library.py`(37). 화면은 `node tools/validation/cdp-shot.mjs`(작업별 콘솔 오류 `errors` 기록).
+
+## 교재·강의 기반 의학 검증 (STEP 05-C+, 2026-11-30, 이후 모든 단계에 적용)
+- **필수 순서:** 교재·강의자료 확인 → 구조·기전 분석 → 기존 모델 대조 → 실제 구현(모델·데이터 수정, GLB 재생성) → 근거 기록 → 화면 검증. 근거를 찾았는데 모델을 고치지 않았다면 개선 완료로 쓰지 않는다.
+- **자료 우선순위:**
+  1. 사용자가 준 전공 교재
+  2. 교수님 강의자료
+  3. 수업 녹음·전사본
+  4. 추가 참고자료
+  5. 공식 DB
+  6. 공개 교재·아틀라스
+  7. 논문
+  - 인터넷·AI 일반 지식만으로 콘텐츠를 만들지 않는다.
+  - 자료끼리 다르면 덮어쓰지 않고 `docs/development/SOURCE_CONFLICT_REPORT.md`에 적는다.
+- **자료 찾기 (개발 도구, 비공개 결과):**
+  - 쪽 단위 색인: `python tools/references/build_reference_index.py` → `references/nursing/analysis/index/`
+  - 검색: `python tools/references/search_refs.py "정규식" [--subject anatomy]`
+  - 스캔 PDF 쪽 이미지: `python tools/references/extract_page_images.py <nursing/...pdf> <쪽 범위>` → `references/nursing/analysis/pageimg/`. 이미지를 직접 열어 그림·라벨을 확인한다. 색인·요약만 보고 원본을 확인했다고 쓰지 않는다.
+- **근거 기록:**
+  - 원본 데이터: `tools/references/evidence_src.json`(직접 작성, 실제로 열어 본 쪽·그림만)
+  - 생성: `python tools/references/make_evidence_registry.py` → `docs/development/`(감사표·근거 레지스트리·용어표·정량표·기전 감사·충돌·누락)과 `content/anatomy/micro/evidence.json`
+  - 그다음 `make_micro_scenes.py` → `make_micro_catalog.py` 순서로 실행한다.
+  - 쪽·그림 번호를 만들어 내지 않는다.
+- **검증 상태:** NOT_REVIEWED · SOURCE_FOUND · TEXTBOOK_CHECKED · LECTURE_CHECKED · LECTURE_TRANSCRIPT_CHECKED · FIGURE_CHECKED · MORPHOLOGY_CHECKED · QUANTITATIVE_REFERENCE_CHECKED · PHYSIOLOGY_CHECKED · GEOMETRY_CHECKED · CONFLICT_FOUND · SOURCE_INSUFFICIENT · EXPERT_REVIEW_PENDING · EXPERT_REVIEWED
+  - 근거가 있는 상태만 붙인다.
+  - 2D 그림 대조는 FIGURE_CHECKED다. 3D 형태 확인(MORPHOLOGY_CHECKED)으로 올리지 않는다.
+  - AI 대조를 전문가 검토로 표시하지 않는다.
+  - 교재와 맞아도 출처 분류(PROCEDURAL_CONCEPTUAL)는 바꾸지 않는다.
+- **세부 구조:** 상위 모델이 있다고 하위 구조가 다 있다고 보지 않는다. 교재 그림의 라벨을 하나씩 모델 구성 요소와 대조해 `ANATOMY_STRUCTURE_AUDIT.csv`에 적는다.
+- **용어:**
+  - 교재·강의 용어를 기본 이름으로 하고, 이전 이름은 괄호나 검색 동의어(`terms_ko.json` `source: TEXTBOOK_TERM`)로 둔다.
+  - 학습 정답 허용은 콘텐츠 `accepted_answers`에서만 정한다. 비슷한 이름을 같은 정답으로 묶지 않는다.
+- **정량:** 단위·조건·쪽을 함께 적는다(`QUANTITATIVE_REFERENCE_REGISTRY.csv`). 교재에 없는 수치는 실제 값처럼 등록하지 않는다. 교육용 배율·배열은 실제 수치와 따로 둔다.
+- **병태 모델:** 손상·병태(욕창·화상·상처치유 등)는 정상 모델과 다른 파일로 만들고 `condition: PATHOLOGY`로 표시한다.
+- **비공개:** 교재·강의 PDF, 추출 텍스트, 쪽 이미지, 상세 근거(`references/nursing/analysis/`)는 Git·Pages에 넣지 않는다. 공개 문서에는 자료 별칭·과목·쪽·그림 번호와 직접 쓴 짧은 항목명만 둔다.
+- **새 콘텐츠 전 자동 검사:** Requirement Resolver(`resolve_requirements.py`) 결과에 더해 `MEDICAL_CONTENT_GAPS.md`와 `PHYSIOLOGY_MECHANISM_AUDIT.csv`를 확인한다. 근거·모델이 없으면 누락 항목을 구체적으로 알리고 임의로 완성하지 않는다.
+- **보고서:** `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`

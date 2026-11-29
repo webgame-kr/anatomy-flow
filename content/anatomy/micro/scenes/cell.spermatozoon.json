@@ -3,7 +3,7 @@
  "scene_name": "정자 — sperm",
  "level": "CELL",
  "anatomical_system": "reproductive",
- "description": "머리(핵·첨체), 중간부(미토콘드리아 나선), 꼬리(편모); 꼬리는 실제(약 50 µm)보다 짧게 그림",
+ "description": "머리(핵·첨체)·목(중심소체)·중간부분(사립체 나선)·꼬리(편모) — 교재 그림 19-4; 전체 길이 약 60 µm(교재)",
  "coordinate_system": {
   "up": "+Y",
   "front": "+Z",
@@ -25,7 +25,7 @@
  "micro": {
   "id": "cell.spermatozoon",
   "level": "CELL",
-  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 55 µm",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 60 µm",
   "model_origin": "PROCEDURAL_CONCEPTUAL",
   "verification": "EXPERT_REVIEW_PENDING",
   "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
@@ -40,8 +40,8 @@
     "organelles",
     "specialized"
    ],
-   "bytes": 14812,
-   "triangles": 3936
+   "bytes": 16884,
+   "triangles": 4132
   }
  ],
  "layers": [
@@ -76,7 +76,7 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 3
+   "structures": 5
   }
  ],
  "default_camera": {

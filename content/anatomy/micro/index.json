@@ -23,6 +23,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.erythrocyte",
    "parents": [
     "tis.blood",
@@ -49,9 +53,14 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.platelet",
    "parents": [
-    "tis.blood"
+    "tis.blood",
+    "fu.wound_healing_stages"
    ],
    "children": [],
    "mechanisms": [],
@@ -71,13 +80,18 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.neutrophil",
    "parents": [
-    "tis.blood"
+    "tis.blood",
+    "fu.wound_healing_stages"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 17648,
+   "bytes": 17704,
    "triangles": 3876
   },
   {
@@ -92,13 +106,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.eosinophil",
    "parents": [
     "tis.blood"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 13796,
+   "bytes": 13872,
    "triangles": 2824
   },
   {
@@ -113,6 +131,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.basophil",
    "parents": [
     "tis.blood"
@@ -134,13 +156,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.monocyte",
    "parents": [
     "tis.blood"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 14532,
+   "bytes": 14508,
    "triangles": 2740
   },
   {
@@ -155,15 +181,20 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.macrophage",
    "parents": [
-    "tis.loose_ct"
+    "tis.loose_ct",
+    "fu.wound_healing_stages"
    ],
    "children": [
     "org.lysosome_peroxisome"
    ],
    "mechanisms": [],
-   "bytes": 23640,
+   "bytes": 23596,
    "triangles": 5468
   },
   {
@@ -178,14 +209,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.t_cell",
    "parents": [
-    "tis.blood",
-    "fu.seminiferous_tubule"
+    "tis.blood"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 14496,
+   "bytes": 14520,
    "triangles": 2664
   },
   {
@@ -200,11 +234,15 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.b_cell",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 18076,
+   "bytes": 17840,
    "triangles": 3236
   },
   {
@@ -219,6 +257,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.natural_killer_cell",
    "parents": [],
    "children": [],
@@ -238,6 +280,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.plasma_cell",
    "parents": [],
    "children": [
@@ -246,7 +292,7 @@
     "org.er_golgi"
    ],
    "mechanisms": [],
-   "bytes": 28588,
+   "bytes": 28596,
    "triangles": 7448
   },
   {
@@ -261,13 +307,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.mast_cell",
    "parents": [
     "tis.loose_ct"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 18832,
+   "bytes": 18636,
    "triangles": 4184
   },
   {
@@ -282,11 +332,15 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.dendritic_cell",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 22028,
+   "bytes": 21592,
    "triangles": 4860
   },
   {
@@ -299,14 +353,19 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.squamous_epithelial_cell",
    "parents": [
     "tis.simple_squamous",
-    "tis.stratified_squamous"
+    "tis.stratified_squamous",
+    "fu.ovarian_follicles"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 9336,
+   "bytes": 9744,
    "triangles": 1992
   },
   {
@@ -319,17 +378,22 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.cuboidal_epithelial_cell",
    "parents": [
     "tis.simple_cuboidal",
     "tis.pseudostratified",
     "tis.stratified_squamous",
     "tis.transitional",
-    "fu.ovarian_follicles"
+    "fu.ovarian_follicles",
+    "fu.vestibular_macula"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 16872,
+   "bytes": 16812,
    "triangles": 3452
   },
   {
@@ -342,6 +406,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.simple_columnar_epithelial_cell",
    "parents": [
     "tis.simple_columnar"
@@ -350,7 +418,7 @@
     "org.cell_overview"
    ],
    "mechanisms": [],
-   "bytes": 24544,
+   "bytes": 24552,
    "triangles": 5888
   },
   {
@@ -365,6 +433,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.ciliated_epithelial_cell",
    "parents": [
     "tis.pseudostratified",
@@ -372,7 +444,7 @@
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 28504,
+   "bytes": 28236,
    "triangles": 8272
   },
   {
@@ -388,6 +460,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.goblet_cell",
    "parents": [
     "tis.simple_columnar",
@@ -398,7 +474,7 @@
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 15256,
+   "bytes": 15236,
    "triangles": 2888
   },
   {
@@ -413,11 +489,15 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.endothelial_cell",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 8352,
+   "bytes": 8400,
    "triangles": 1672
   },
   {
@@ -430,14 +510,19 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.fibroblast",
    "parents": [
     "tis.loose_ct",
-    "tis.dense_regular_ct"
+    "tis.dense_regular_ct",
+    "fu.wound_healing_stages"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 21340,
+   "bytes": 21284,
    "triangles": 4904
   },
   {
@@ -450,6 +535,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.adipocyte",
    "parents": [
     "tis.loose_ct",
@@ -458,7 +547,7 @@
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 10820,
+   "bytes": 10928,
    "triangles": 2464
   },
   {
@@ -473,13 +562,19 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.smooth_muscle_cell",
    "parents": [
-    "tis.smooth_muscle"
+    "tis.smooth_muscle",
+    "fu.villus",
+    "fu.gastric_gland"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 15848,
+   "bytes": 16120,
    "triangles": 3656
   },
   {
@@ -494,6 +589,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.skeletal_muscle_fiber",
    "parents": [
     "tis.skeletal_muscle"
@@ -502,7 +601,7 @@
     "fu.sarcomere"
    ],
    "mechanisms": [],
-   "bytes": 17536,
+   "bytes": 17552,
    "triangles": 6084
   },
   {
@@ -518,6 +617,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.cardiac_muscle_cell",
    "parents": [
     "tis.cardiac_muscle"
@@ -526,7 +629,7 @@
     "org.mitochondrion"
    ],
    "mechanisms": [],
-   "bytes": 28940,
+   "bytes": 28864,
    "triangles": 9264
   },
   {
@@ -541,6 +644,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.osteoblast",
    "parents": [
     "fu.bone_tissue"
@@ -562,13 +669,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.osteoclast",
    "parents": [
     "fu.bone_tissue"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 22904,
+   "bytes": 22984,
    "triangles": 6684
   },
   {
@@ -583,13 +694,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.osteocyte",
    "parents": [
     "fu.bone_tissue"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 18928,
+   "bytes": 18988,
    "triangles": 5032
   },
   {
@@ -604,6 +719,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.chondrocyte",
    "parents": [
     "tis.hyaline_cartilage",
@@ -611,7 +730,7 @@
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 21432,
+   "bytes": 21276,
    "triangles": 4148
   },
   {
@@ -626,16 +745,22 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.neuron",
    "parents": [
-    "tis.nervous"
+    "tis.nervous",
+    "fu.blood_brain_barrier"
    ],
    "children": [
     "fu.synapse"
    ],
    "mechanisms": [],
-   "bytes": 44244,
-   "triangles": 10716
+   "bytes": 53748,
+   "triangles": 15072
   },
   {
    "id": "cell.schwann",
@@ -649,11 +774,15 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.schwann_cell",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 12220,
+   "bytes": 12000,
    "triangles": 2408
   },
   {
@@ -668,13 +797,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.oligodendrocyte",
    "parents": [
     "tis.nervous"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 14348,
+   "bytes": 14424,
    "triangles": 3268
   },
   {
@@ -689,13 +822,18 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.astrocyte",
    "parents": [
-    "tis.nervous"
+    "tis.nervous",
+    "fu.blood_brain_barrier"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 22964,
+   "bytes": 22816,
    "triangles": 6208
   },
   {
@@ -711,13 +849,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.microglial_cell",
    "parents": [
     "tis.nervous"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 15160,
+   "bytes": 14964,
    "triangles": 3388
   },
   {
@@ -732,13 +874,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.alveolar_acinus"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 7776,
+   "bytes": 7828,
    "triangles": 1472
   },
   {
@@ -753,13 +899,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.alveolar_acinus"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 22476,
+   "bytes": 22492,
    "triangles": 4696
   },
   {
@@ -775,13 +925,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.alveolar_macrophage",
    "parents": [
     "fu.alveolar_acinus"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 22372,
+   "bytes": 22200,
    "triangles": 4904
   },
   {
@@ -796,6 +950,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.hepatocyte",
    "parents": [
     "fu.hepatic_lobule"
@@ -804,7 +962,7 @@
     "org.cell_overview"
    ],
    "mechanisms": [],
-   "bytes": 40496,
+   "bytes": 40720,
    "triangles": 10508
   },
   {
@@ -812,13 +970,18 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "근위세뇨관 상피세포",
+   "ko": "토리쪽세관(근위세관) 상피세포",
    "en": "proximal tubule epithelial cell",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.epithelial_cell_of_proximal_tubule",
    "parents": [
     "fu.proximal_tubule_section"
@@ -827,7 +990,7 @@
     "mem.plasma_membrane_transport"
    ],
    "mechanisms": [],
-   "bytes": 34388,
+   "bytes": 34308,
    "triangles": 9512
   },
   {
@@ -835,18 +998,22 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "원위세뇨관 상피세포",
+   "ko": "먼쪽세관(원위세관) 상피세포",
    "en": "distal tubule epithelial cell",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.kidney_distal_convoluted_tubule_epithelial_cell",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 24408,
+   "bytes": 24620,
    "triangles": 6152
   },
   {
@@ -854,18 +1021,22 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "집합관 주세포",
+   "ko": "집합관 주세포(밝은세포)",
    "en": "collecting duct principal cell",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.kidney_collecting_duct_principal_cell",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 15928,
+   "bytes": 15912,
    "triangles": 3172
   },
   {
@@ -873,20 +1044,24 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "족세포",
+   "ko": "발세포(족세포)",
    "en": "podocyte",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.podocyte",
    "parents": [
     "fu.renal_corpuscle"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 20916,
+   "bytes": 20812,
    "triangles": 5964
   },
   {
@@ -894,13 +1069,17 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "췌장 알파세포",
+   "ko": "이자섬 알파세포",
    "en": "pancreatic A cell",
    "systems": [
     "endocrine"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.pancreatic_a_cell",
    "parents": [
     "fu.pancreas_islet"
@@ -909,7 +1088,7 @@
     "mol.glucagon"
    ],
    "mechanisms": [],
-   "bytes": 18344,
+   "bytes": 18528,
    "triangles": 3632
   },
   {
@@ -917,13 +1096,17 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "췌장 베타세포",
+   "ko": "이자섬 베타세포",
    "en": "pancreatic B cell",
    "systems": [
     "endocrine"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.type_b_pancreatic_cell",
    "parents": [
     "fu.pancreas_islet"
@@ -932,7 +1115,7 @@
     "mol.insulin"
    ],
    "mechanisms": [],
-   "bytes": 24876,
+   "bytes": 24924,
    "triangles": 5316
   },
   {
@@ -940,20 +1123,24 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "췌장 델타세포",
+   "ko": "이자섬 델타세포",
    "en": "pancreatic D cell",
    "systems": [
     "endocrine"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.pancreatic_d_cell",
    "parents": [
     "fu.pancreas_islet"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 14652,
+   "bytes": 15164,
    "triangles": 2912
   },
   {
@@ -968,13 +1155,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.parietal_cell",
    "parents": [
     "fu.gastric_gland"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 38188,
+   "bytes": 38944,
    "triangles": 11104
   },
   {
@@ -982,22 +1173,25 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "주세포(위)",
+   "ko": "으뜸세포(위, 주세포)",
    "en": "chief cell of stomach",
    "systems": [
     "digestive"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.peptic_cell",
    "parents": [
     "tis.glandular",
-    "fu.gastric_gland",
-    "fu.pancreas_islet"
+    "fu.gastric_gland"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 22052,
+   "bytes": 22024,
    "triangles": 5472
   },
   {
@@ -1005,20 +1199,24 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "장상피세포(흡수세포)",
+   "ko": "창자 흡수상피세포(장상피세포)",
    "en": "enterocyte",
    "systems": [
     "digestive"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.enterocyte",
    "parents": [
     "fu.villus"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 23648,
+   "bytes": 23480,
    "triangles": 5872
   },
   {
@@ -1026,7 +1224,7 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "쿠퍼세포",
+   "ko": "별큰포식세포(쿠퍼세포)",
    "en": "Kupffer cell",
    "systems": [
     "digestive",
@@ -1034,13 +1232,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.kupffer_cell",
    "parents": [
     "fu.hepatic_lobule"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 17792,
+   "bytes": 17824,
    "triangles": 3800
   },
   {
@@ -1055,6 +1257,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.keratinocyte",
    "parents": [
     "tis.stratified_squamous",
@@ -1062,7 +1268,7 @@
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 14200,
+   "bytes": 13852,
    "triangles": 2632
   },
   {
@@ -1077,13 +1283,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.melanocyte",
    "parents": [
     "fu.skin"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 16476,
+   "bytes": 16628,
    "triangles": 3816
   },
   {
@@ -1098,13 +1308,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.thyroid_follicular_cell",
    "parents": [
     "fu.thyroid_follicles"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 21520,
+   "bytes": 21524,
    "triangles": 3876
   },
   {
@@ -1119,13 +1333,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.parafollicular_cell",
    "parents": [
     "fu.thyroid_follicles"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 16288,
+   "bytes": 16304,
    "triangles": 3304
   },
   {
@@ -1133,20 +1351,24 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "세르톨리세포",
+   "ko": "영양세포(세르톨리세포)",
    "en": "Sertoli cell",
    "systems": [
     "reproductive"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.sertoli_cell",
    "parents": [
     "fu.seminiferous_tubule"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 15860,
+   "bytes": 16036,
    "triangles": 3632
   },
   {
@@ -1154,7 +1376,7 @@
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "레이디히세포",
+   "ko": "사이질세포(레이디히세포)",
    "en": "Leydig cell",
    "systems": [
     "reproductive",
@@ -1162,13 +1384,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.leydig_cell",
    "parents": [
     "fu.seminiferous_tubule"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 17036,
+   "bytes": 16864,
    "triangles": 3624
   },
   {
@@ -1183,35 +1409,398 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.sperm",
    "parents": [
     "fu.seminiferous_tubule"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 14812,
-   "triangles": 3936
+   "bytes": 16884,
+   "triangles": 4132
   },
   {
    "id": "cell.oocyte",
    "level": "CELL",
    "group": "organ",
    "group_ko": "장기 특이 세포",
-   "ko": "난자(이차 난모세포)",
+   "ko": "이차난모세포(난자)",
    "en": "oocyte",
    "systems": [
     "reproductive"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.oocyte",
    "parents": [
     "fu.ovarian_follicles"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 48292,
+   "bytes": 48480,
    "triangles": 14992
+  },
+  {
+   "id": "cell.spermatogonium",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "정조세포",
+   "en": "spermatogonium",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.spermatogonium",
+   "parents": [
+    "fu.seminiferous_tubule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 13196,
+   "triangles": 2624
+  },
+  {
+   "id": "cell.primary_spermatocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "일차정모세포(분열 중인 정모세포)",
+   "en": "primary spermatocyte",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.primary_spermatocyte",
+   "parents": [
+    "fu.seminiferous_tubule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15732,
+   "triangles": 3144
+  },
+  {
+   "id": "cell.spermatid",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "정자세포",
+   "en": "spermatid",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.spermatid",
+   "parents": [
+    "fu.seminiferous_tubule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 12136,
+   "triangles": 2264
+  },
+  {
+   "id": "cell.pancreatic_acinar",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "이자꽈리세포(외분비세포)",
+   "en": "pancreatic acinar cell",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.pancreatic_acinar_cell",
+   "parents": [
+    "fu.pancreas_islet"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22536,
+   "triangles": 5552
+  },
+  {
+   "id": "cell.collecting_duct_intercalated",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "집합관 사이세포(어두운세포)",
+   "en": "collecting duct intercalated cell",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.kidney_collecting_duct_intercalated_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22256,
+   "triangles": 4992
+  },
+  {
+   "id": "cell.ependymal",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "뇌실막세포(상의세포)",
+   "en": "ependymal cell",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.ependymal_cell",
+   "parents": [
+    "tis.nervous"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 17144,
+   "triangles": 3680
+  },
+  {
+   "id": "cell.rod",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "막대세포(간상세포)",
+   "en": "retinal rod cell",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.retinal_rod_cell",
+   "parents": [
+    "fu.retina"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15816,
+   "triangles": 3408
+  },
+  {
+   "id": "cell.cone",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "원뿔세포(원추세포)",
+   "en": "retinal cone cell",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.retinal_cone_cell",
+   "parents": [
+    "fu.retina"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 16008,
+   "triangles": 2784
+  },
+  {
+   "id": "cell.hair_cell",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "털세포(안뜰)",
+   "en": "vestibular hair cell",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": null,
+   "parents": [
+    "fu.vestibular_macula"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 12096,
+   "triangles": 2236
+  },
+  {
+   "id": "cell.bipolar_retinal",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "망막 양극세포",
+   "en": "retinal bipolar neuron",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.retinal_bipolar_neuron",
+   "parents": [
+    "fu.retina"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 67164,
+   "triangles": 8980
+  },
+  {
+   "id": "cell.ganglion_retinal",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "망막 신경절세포",
+   "en": "retinal ganglion cell",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.retinal_ganglion_cell",
+   "parents": [
+    "fu.retina"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 129704,
+   "triangles": 12704
+  },
+  {
+   "id": "cell.pituitary_acidophil",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "뇌하수체 앞엽 호산성세포",
+   "en": "anterior pituitary acidophil",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.acidophil_cell_of_pars_distalis_of_adenohypophysis",
+   "parents": [
+    "fu.pituitary"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 16916,
+   "triangles": 3424
+  },
+  {
+   "id": "cell.pituitary_basophil",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "뇌하수체 앞엽 호염기성세포",
+   "en": "anterior pituitary basophil",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": null,
+   "parents": [
+    "fu.pituitary"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 16824,
+   "triangles": 3424
+  },
+  {
+   "id": "cell.g_cell",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "G세포(위, gastrin)",
+   "en": "G cell",
+   "systems": [
+    "digestive",
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.type_g_enteroendocrine_cell",
+   "parents": [
+    "fu.gastric_gland"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14612,
+   "triangles": 2792
   },
   {
    "id": "org.cell_overview",
@@ -1223,6 +1812,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.cell",
    "parents": [
     "cell.hepatocyte",
@@ -1253,6 +1846,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.nucleus",
    "parents": [
     "org.cell_overview"
@@ -1272,6 +1869,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "org.cell_overview",
@@ -1295,6 +1896,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.golgi_apparatus",
    "parents": [
     "org.cell_overview",
@@ -1317,6 +1922,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.cytoskeleton",
    "parents": [
     "org.cell_overview"
@@ -1338,6 +1947,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "org.cell_overview"
@@ -1357,6 +1970,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.ribosome",
    "parents": [
     "org.er_golgi"
@@ -1376,6 +1993,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.lysosome",
    "parents": [
     "org.cell_overview",
@@ -1396,6 +2017,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.transport_vesicle",
    "parents": [
     "org.cell_overview"
@@ -1415,6 +2040,11 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.plasma_membrane",
    "parents": [
     "org.cell_overview",
@@ -1452,6 +2082,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.simple_squamous_epithelium",
    "parents": [
     "fu.respiratory_membrane",
@@ -1474,6 +2108,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.simple_cuboidal_epithelium",
    "parents": [
     "fu.nephron",
@@ -1483,7 +2121,7 @@
     "cell.cuboidal_epithelial"
    ],
    "mechanisms": [],
-   "bytes": 53540,
+   "bytes": 53220,
    "triangles": 11216
   },
   {
@@ -1496,6 +2134,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.simple_columnar_epithelium",
    "parents": [
     "fu.villus",
@@ -1506,7 +2148,7 @@
     "cell.goblet"
    ],
    "mechanisms": [],
-   "bytes": 45048,
+   "bytes": 44996,
    "triangles": 5944
   },
   {
@@ -1519,6 +2161,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.pseudostratified_ciliated_columnar_epithelium",
    "parents": [
     "atlas:ana.trachea"
@@ -1529,7 +2175,7 @@
     "cell.goblet"
    ],
    "mechanisms": [],
-   "bytes": 88032,
+   "bytes": 88152,
    "triangles": 23268
   },
   {
@@ -1542,6 +2188,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.stratified_squamous_epithelium",
    "parents": [
     "fu.skin",
@@ -1553,7 +2203,7 @@
     "cell.squamous_epithelial"
    ],
    "mechanisms": [],
-   "bytes": 100824,
+   "bytes": 100460,
    "triangles": 17728
   },
   {
@@ -1566,6 +2216,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.urothelium",
    "parents": [
     "atlas:ana.urinary_bladder"
@@ -1574,7 +2228,7 @@
     "cell.cuboidal_epithelial"
    ],
    "mechanisms": [],
-   "bytes": 71332,
+   "bytes": 71120,
    "triangles": 16848
   },
   {
@@ -1587,6 +2241,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.glandular_epithelium",
    "parents": [
     "fu.pancreas_islet"
@@ -1595,7 +2253,7 @@
     "cell.chief"
    ],
    "mechanisms": [],
-   "bytes": 65072,
+   "bytes": 64876,
    "triangles": 7196
   },
   {
@@ -1608,6 +2266,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.loose_connective_tissue",
    "parents": [
     "fu.skin",
@@ -1621,7 +2283,7 @@
     "tis.extracellular_matrix"
    ],
    "mechanisms": [],
-   "bytes": 113184,
+   "bytes": 113152,
    "triangles": 34348
   },
   {
@@ -1634,13 +2296,17 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.dense_regular_connective_tissue",
    "parents": [],
    "children": [
     "cell.fibroblast"
    ],
    "mechanisms": [],
-   "bytes": 39668,
+   "bytes": 39344,
    "triangles": 12776
   },
   {
@@ -1653,6 +2319,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.adipose_tissue",
    "parents": [
     "fu.skin"
@@ -1661,7 +2331,7 @@
     "cell.adipocyte"
    ],
    "mechanisms": [],
-   "bytes": 30436,
+   "bytes": 30444,
    "triangles": 5272
   },
   {
@@ -1674,6 +2344,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.hyaline_cartilage_tissue",
    "parents": [
     "fu.articular_cartilage",
@@ -1683,7 +2357,7 @@
     "cell.chondrocyte"
    ],
    "mechanisms": [],
-   "bytes": 34084,
+   "bytes": 34728,
    "triangles": 13364
   },
   {
@@ -1696,6 +2370,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.blood",
    "parents": [
     "fu.vessel_walls",
@@ -1713,7 +2391,7 @@
    "mechanisms": [
     "cv.circulation"
    ],
-   "bytes": 76428,
+   "bytes": 76736,
    "triangles": 12820
   },
   {
@@ -1726,13 +2404,17 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.extracellular_matrix",
    "parents": [
     "tis.loose_ct"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 40516,
+   "bytes": 40536,
    "triangles": 11928
   },
   {
@@ -1745,6 +2427,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.skeletal_muscle_tissue",
    "parents": [
     "atlas:reg.diaphragm"
@@ -1755,7 +2441,7 @@
     "fu.sarcomere"
    ],
    "mechanisms": [],
-   "bytes": 25940,
+   "bytes": 25924,
    "triangles": 8720
   },
   {
@@ -1768,6 +2454,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.cardiac_muscle_tissue",
    "parents": [
     "atlas:cv.heart"
@@ -1779,7 +2469,7 @@
     "cv.cardiac_cycle",
     "cv.conduction"
    ],
-   "bytes": 39600,
+   "bytes": 39396,
    "triangles": 9348
   },
   {
@@ -1792,6 +2482,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.smooth_muscle_tissue",
    "parents": [
     "fu.gi_wall",
@@ -1801,7 +2495,7 @@
     "cell.smooth_muscle"
    ],
    "mechanisms": [],
-   "bytes": 33352,
+   "bytes": 33456,
    "triangles": 3656
   },
   {
@@ -1809,27 +2503,36 @@
    "level": "TISSUE",
    "group": "tissues",
    "group_ko": "",
-   "ko": "신경조직(뉴런·신경교세포)",
+   "ko": "신경조직(신경세포·신경아교세포·뇌실막)",
    "en": "nervous tissue",
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.neural_tissue",
    "parents": [
     "atlas:ana.brain"
    ],
    "children": [
     "cell.astrocyte",
+    "cell.ependymal",
     "cell.microglia",
     "cell.neuron_multipolar",
     "cell.oligodendrocyte",
+    "fu.blood_brain_barrier",
     "fu.synapse"
    ],
    "mechanisms": [
     "neuro.action_potential"
    ],
-   "bytes": 109736,
-   "triangles": 23728
+   "bytes": 155724,
+   "triangles": 32840
   },
   {
    "id": "tis.peripheral_nerve",
@@ -1841,6 +2544,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.nerve",
    "parents": [
     "atlas:ana.median_nerve"
@@ -1862,6 +2569,10 @@
    "systems": [],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.myelinated_nerve_fiber",
    "parents": [
     "tis.peripheral_nerve"
@@ -1870,7 +2581,7 @@
    "mechanisms": [
     "neuro.action_potential"
    ],
-   "bytes": 10932,
+   "bytes": 10676,
    "triangles": 2636
   },
   {
@@ -1885,6 +2596,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.pulmonary_acinus",
    "parents": [
     "atlas:cv.right_lung",
@@ -1900,7 +2615,7 @@
     "resp.gas_exchange",
     "resp.ventilation"
    ],
-   "bytes": 137252,
+   "bytes": 136776,
    "triangles": 44064
   },
   {
@@ -1915,6 +2630,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.blood_air_barrier",
    "parents": [
     "fu.alveolar_acinus"
@@ -1928,7 +2647,7 @@
    "mechanisms": [
     "resp.gas_exchange"
    ],
-   "bytes": 14976,
+   "bytes": 14896,
    "triangles": 4672
   },
   {
@@ -1936,13 +2655,19 @@
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "네프론(피질·수질옆 비교)",
+   "ko": "콩팥단위(네프론, 피질·수질옆 비교)",
    "en": "nephron",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.nephron",
    "parents": [
     "atlas:reg.right_kidney",
@@ -1958,21 +2683,27 @@
     "renal.urine",
     "cv.raas"
    ],
-   "bytes": 34864,
-   "triangles": 7488
+   "bytes": 43128,
+   "triangles": 7916
   },
   {
    "id": "fu.renal_corpuscle",
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "신소체·사구체옆장치",
+   "ko": "콩팥소체·사구체곁장치",
    "en": "renal corpuscle and juxtaglomerular apparatus",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.renal_corpuscle",
    "parents": [
     "fu.nephron"
@@ -1987,21 +2718,28 @@
     "renal.urine",
     "cv.raas"
    ],
-   "bytes": 58836,
-   "triangles": 13188
+   "bytes": 63752,
+   "triangles": 14468
   },
   {
    "id": "fu.filtration_barrier",
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "사구체 여과장벽",
+   "ko": "콩팥여과장벽(사구체 여과장벽)",
    "en": "glomerular filtration barrier",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.renal_corpuscle"
@@ -2010,8 +2748,8 @@
    "mechanisms": [
     "renal.urine"
    ],
-   "bytes": 10828,
-   "triangles": 1820
+   "bytes": 13144,
+   "triangles": 2460
   },
   {
    "id": "fu.vessel_walls",
@@ -2025,6 +2763,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.wall_of_blood_vessel",
    "parents": [
     "atlas:cv.aorta"
@@ -2038,7 +2780,7 @@
     "cv.autoregulation",
     "cv.vasodilator"
    ],
-   "bytes": 13124,
+   "bytes": 13120,
    "triangles": 1108
   },
   {
@@ -2053,6 +2795,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.capillary",
    "parents": [
     "fu.vessel_walls"
@@ -2080,6 +2826,12 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "cell.neuron_multipolar",
@@ -2095,7 +2847,7 @@
     "neuro.action_potential",
     "neuro.reflex_arc"
    ],
-   "bytes": 28940,
+   "bytes": 28908,
    "triangles": 2740
   },
   {
@@ -2111,6 +2863,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.neuromuscular_junction",
    "parents": [
     "tis.skeletal_muscle"
@@ -2123,7 +2879,7 @@
    "mechanisms": [
     "neuro.reflex_arc"
    ],
-   "bytes": 12468,
+   "bytes": 12376,
    "triangles": 2484
   },
   {
@@ -2138,6 +2894,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.sarcomere",
    "parents": [
     "cell.skeletal_muscle_fiber",
@@ -2159,13 +2919,20 @@
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "장융모·장샘",
+   "ko": "창자융모·창자샘",
    "en": "intestinal villus",
    "systems": [
     "digestive"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.intestinal_villus",
    "parents": [
     "atlas:ana.jejunum",
@@ -2175,13 +2942,14 @@
    "children": [
     "cell.enterocyte",
     "cell.goblet",
+    "cell.smooth_muscle",
     "mol.sglt1",
     "tis.loose_ct",
     "tis.simple_columnar"
    ],
    "mechanisms": [],
-   "bytes": 261280,
-   "triangles": 20936
+   "bytes": 228908,
+   "triangles": 12236
   },
   {
    "id": "fu.gi_wall",
@@ -2195,6 +2963,12 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.wall_of_small_intestine",
    "parents": [
     "atlas:ana.jejunum",
@@ -2209,33 +2983,41 @@
     "gi.swallow",
     "gi.defecation"
    ],
-   "bytes": 15656,
-   "triangles": 5588
+   "bytes": 27656,
+   "triangles": 8192
   },
   {
    "id": "fu.gastric_gland",
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "위샘(벽세포·주세포)",
+   "ko": "위샘(벽세포·으뜸세포·G세포)",
    "en": "gastric gland",
    "systems": [
     "digestive"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.gastric_gland",
    "parents": [
     "atlas:ana.stomach"
    ],
    "children": [
     "cell.chief",
+    "cell.g_cell",
     "cell.goblet",
-    "cell.parietal"
+    "cell.parietal",
+    "cell.smooth_muscle"
    ],
    "mechanisms": [],
-   "bytes": 104212,
-   "triangles": 15608
+   "bytes": 150148,
+   "triangles": 22772
   },
   {
    "id": "fu.hepatic_lobule",
@@ -2249,6 +3031,13 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.liver_lobule",
    "parents": [
     "atlas:ana.liver"
@@ -2260,15 +3049,15 @@
    "mechanisms": [
     "pharm.adme"
    ],
-   "bytes": 107984,
-   "triangles": 6212
+   "bytes": 109184,
+   "triangles": 6284
   },
   {
    "id": "fu.pancreas_islet",
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "췌장섬(랑게르한스섬)·샘꽈리",
+   "ko": "이자섬·이자꽈리",
    "en": "pancreatic islet",
    "systems": [
     "endocrine",
@@ -2276,12 +3065,20 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_TRANSCRIPT_CHECKED",
+    "FIGURE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.islet_of_langerhans",
    "parents": [
     "atlas:reg.pancreas"
    ],
    "children": [
-    "cell.chief",
+    "cell.pancreatic_acinar",
     "cell.pancreatic_alpha",
     "cell.pancreatic_beta",
     "cell.pancreatic_delta",
@@ -2292,8 +3089,8 @@
    "mechanisms": [
     "endo.glucose"
    ],
-   "bytes": 98004,
-   "triangles": 14196
+   "bytes": 103356,
+   "triangles": 14768
   },
   {
    "id": "fu.thyroid_follicles",
@@ -2307,6 +3104,11 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.thyroid_follicle",
    "parents": [
     "atlas:ana.thyroid_gland"
@@ -2320,7 +3122,7 @@
     "endo.thyroid",
     "endo.calcium"
    ],
-   "bytes": 180076,
+   "bytes": 179832,
    "triangles": 20284
   },
   {
@@ -2335,6 +3137,11 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.adrenal_cortex",
    "parents": [
     "atlas:reg.left_adrenal_gland"
@@ -2347,7 +3154,7 @@
     "endo.cortisol",
     "cv.raas"
    ],
-   "bytes": 10216,
+   "bytes": 10244,
    "triangles": 3196
   },
   {
@@ -2362,6 +3169,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.lymph_node",
    "parents": [],
    "children": [
@@ -2371,7 +3182,7 @@
    "mechanisms": [
     "immune.inflammation"
    ],
-   "bytes": 26384,
+   "bytes": 26344,
    "triangles": 6188
   },
   {
@@ -2386,13 +3197,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.lymphatic_capillary",
    "parents": [
     "fu.lymph_node"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 8724,
+   "bytes": 8780,
    "triangles": 1612
   },
   {
@@ -2407,13 +3222,17 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.spleen",
    "parents": [
     "atlas:ana.spleen"
    ],
    "children": [],
    "mechanisms": [],
-   "bytes": 18352,
+   "bytes": 18364,
    "triangles": 3160
   },
   {
@@ -2428,6 +3247,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.osteon",
    "parents": [
     "atlas:ana.femur"
@@ -2440,7 +3263,7 @@
    "mechanisms": [
     "endo.calcium"
    ],
-   "bytes": 101728,
+   "bytes": 101764,
    "triangles": 23996
   },
   {
@@ -2455,6 +3278,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.articular_cartilage_of_joint",
    "parents": [
     "atlas:ana.femur"
@@ -2464,7 +3291,7 @@
     "tis.hyaline_cartilage"
    ],
    "mechanisms": [],
-   "bytes": 25500,
+   "bytes": 25620,
    "triangles": 3600
   },
   {
@@ -2479,6 +3306,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ctx.body_outline",
    "parents": [
     "atlas:ctx.body_outline"
@@ -2487,6 +3318,9 @@
     "cell.adipocyte",
     "cell.keratinocyte",
     "cell.melanocyte",
+    "fu.burn_depth",
+    "fu.pressure_injury_stages",
+    "fu.wound_healing_stages",
     "tis.adipose",
     "tis.loose_ct",
     "tis.stratified_squamous"
@@ -2495,7 +3329,7 @@
     "thermo.regulation",
     "wound.healing"
    ],
-   "bytes": 97376,
+   "bytes": 97836,
    "triangles": 18576
   },
   {
@@ -2503,7 +3337,7 @@
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "정세관·간질",
+   "ko": "정세관·사이질",
    "en": "seminiferous tubule",
    "systems": [
     "reproductive",
@@ -2511,6 +3345,12 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.seminiferous_tubule_of_testis",
    "parents": [
     "atlas:ana.left_testis",
@@ -2518,20 +3358,22 @@
    ],
    "children": [
     "cell.leydig",
+    "cell.primary_spermatocyte",
     "cell.sertoli",
-    "cell.spermatozoon",
-    "cell.t_lymphocyte"
+    "cell.spermatid",
+    "cell.spermatogonium",
+    "cell.spermatozoon"
    ],
    "mechanisms": [],
-   "bytes": 94492,
-   "triangles": 9816
+   "bytes": 153540,
+   "triangles": 13904
   },
   {
    "id": "fu.ovarian_follicles",
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "난포 발달 단계",
+   "ko": "난포 발달(원시~삼차난포·황체·백체)",
    "en": "ovarian follicle stages",
    "systems": [
     "reproductive",
@@ -2539,34 +3381,50 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "CONFLICT_FOUND",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.ovarian_follicle",
    "parents": [],
    "children": [
     "cell.cuboidal_epithelial",
-    "cell.oocyte"
+    "cell.oocyte",
+    "cell.squamous_epithelial"
    ],
    "mechanisms": [],
-   "bytes": 313552,
-   "triangles": 66880
+   "bytes": 321984,
+   "triangles": 70416
   },
   {
    "id": "fu.endometrium",
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "자궁내막·자궁샘",
+   "ko": "자궁벽 층(자궁속막·자궁샘)",
    "en": "endometrium",
    "systems": [
     "reproductive"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.endometrium",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 17220,
-   "triangles": 4980
+   "bytes": 18472,
+   "triangles": 5300
   },
   {
    "id": "fu.placental_villus",
@@ -2580,11 +3438,15 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.chorionic_villus",
    "parents": [],
    "children": [],
    "mechanisms": [],
-   "bytes": 14840,
+   "bytes": 14848,
    "triangles": 3700
   },
   {
@@ -2592,13 +3454,17 @@
    "level": "FUNCTIONAL_UNIT",
    "group": "units",
    "group_ko": "",
-   "ko": "근위세뇨관 단면(재흡수·분비 지점)",
+   "ko": "토리쪽세관(근위세관) 단면(재흡수·분비 지점)",
    "en": "proximal tubule cross-section",
    "systems": [
     "urinary"
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.proximal_convoluted_tubule",
    "parents": [
     "fu.nephron"
@@ -2610,7 +3476,7 @@
     "renal.urine",
     "pharm.adme"
    ],
-   "bytes": 47488,
+   "bytes": 47556,
    "triangles": 9384
   },
   {
@@ -2625,6 +3491,10 @@
    ],
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": "ana.bronchiole",
    "parents": [
     "atlas:cv.right_lung",
@@ -2637,8 +3507,219 @@
    "mechanisms": [
     "resp.ventilation"
    ],
-   "bytes": 95848,
+   "bytes": 96008,
    "triangles": 8888
+  },
+  {
+   "id": "fu.blood_brain_barrier",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "혈액뇌장벽",
+   "en": "blood-brain barrier",
+   "systems": [
+    "nervous",
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.blood_brain_barrier",
+   "parents": [
+    "tis.nervous",
+    "atlas:ana.brain"
+   ],
+   "children": [
+    "cell.astrocyte",
+    "cell.neuron_multipolar"
+   ],
+   "mechanisms": [
+    "pharm.adme"
+   ],
+   "bytes": 94908,
+   "triangles": 23312
+  },
+  {
+   "id": "fu.retina",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "망막 층(빛수용기세포·양극세포·신경절세포)",
+   "en": "retina layers",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.retina",
+   "parents": [
+    "atlas:ana.eye"
+   ],
+   "children": [
+    "cell.bipolar_retinal",
+    "cell.cone",
+    "cell.ganglion_retinal",
+    "cell.rod"
+   ],
+   "mechanisms": [],
+   "bytes": 262396,
+   "triangles": 27568
+  },
+  {
+   "id": "fu.vestibular_macula",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "안뜰 반(털세포·평형모래막·이석)",
+   "en": "vestibular macula",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.macula_of_utricle_of_membranous_labyrinth",
+   "parents": [],
+   "children": [
+    "cell.cuboidal_epithelial",
+    "cell.hair_cell"
+   ],
+   "mechanisms": [],
+   "bytes": 51444,
+   "triangles": 9180
+  },
+  {
+   "id": "fu.pituitary",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "시상하부–뇌하수체(앞엽·뒤엽·문맥)",
+   "en": "hypothalamus–pituitary",
+   "systems": [
+    "endocrine",
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.pituitary_gland",
+   "parents": [
+    "atlas:ana.pituitary_gland",
+    "atlas:ana.hypothalamus"
+   ],
+   "children": [
+    "cell.pituitary_acidophil",
+    "cell.pituitary_basophil"
+   ],
+   "mechanisms": [],
+   "bytes": 96560,
+   "triangles": 17324
+  },
+  {
+   "id": "fu.pressure_injury_stages",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "욕창(압력손상) 단계 비교 — 손상 피부",
+   "en": "pressure injury stages",
+   "systems": [
+    "integumentary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "PATHOLOGY",
+   "registry_id": "ctx.body_outline",
+   "parents": [
+    "fu.skin"
+   ],
+   "children": [],
+   "mechanisms": [
+    "wound.healing"
+   ],
+   "bytes": 50780,
+   "triangles": 23084
+  },
+  {
+   "id": "fu.burn_depth",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "화상 깊이(1·2·3도) — 손상 피부",
+   "en": "burn depth",
+   "systems": [
+    "integumentary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "PATHOLOGY",
+   "registry_id": "ctx.body_outline",
+   "parents": [
+    "fu.skin"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 21348,
+   "triangles": 8776
+  },
+  {
+   "id": "fu.wound_healing_stages",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "상처치유 3단계 — 손상 피부",
+   "en": "wound healing stages",
+   "systems": [
+    "integumentary",
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "PATHOLOGY",
+   "registry_id": "ctx.body_outline",
+   "parents": [
+    "fu.skin"
+   ],
+   "children": [
+    "cell.fibroblast",
+    "cell.macrophage",
+    "cell.neutrophil",
+    "cell.platelet"
+   ],
+   "mechanisms": [
+    "wound.healing"
+   ],
+   "bytes": 79664,
+   "triangles": 16068
   },
   {
    "id": "mol.hemoglobin_deoxy",
@@ -2650,6 +3731,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "cell.erythrocyte"
@@ -2671,6 +3756,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "cell.erythrocyte"
@@ -2692,6 +3781,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -2716,6 +3809,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -2738,6 +3835,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -2759,6 +3860,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport",
@@ -2781,6 +3886,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -2804,6 +3913,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -2828,6 +3941,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport",
@@ -2852,6 +3969,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "cell.pancreatic_beta",
@@ -2874,6 +3995,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "cell.pancreatic_alpha",
@@ -2896,6 +4021,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "cell.plasma_cell",
@@ -2918,6 +4047,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.nmj",
@@ -2942,6 +4075,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -2965,6 +4102,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.renal_corpuscle"
@@ -2986,6 +4127,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.renal_corpuscle"
@@ -3007,6 +4152,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.synapse",
@@ -3029,6 +4178,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.sarcomere",
@@ -3049,6 +4202,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.sarcomere"
@@ -3068,6 +4225,10 @@
    "systems": [],
    "model_origin": "EXPERIMENTAL_STRUCTURE",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.sarcomere"
@@ -3089,6 +4250,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.respiratory_membrane"
@@ -3110,6 +4275,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.respiratory_membrane"
@@ -3131,6 +4300,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mol.aquaporin1"
@@ -3152,6 +4325,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -3173,6 +4350,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -3194,6 +4375,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport",
@@ -3216,6 +4401,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mem.plasma_membrane_transport"
@@ -3235,6 +4424,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mol.glut1",
@@ -3257,6 +4450,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "mol.glut1"
@@ -3278,6 +4475,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "org.mitochondrion",
@@ -3298,6 +4499,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "org.mitochondrion"
@@ -3317,6 +4522,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.adrenal_cortex",
@@ -3339,6 +4548,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.synapse",
@@ -3361,6 +4574,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.synapse",
@@ -3384,6 +4601,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [],
    "children": [],
@@ -3403,6 +4624,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [
     "fu.nephron"
@@ -3425,6 +4650,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [],
    "children": [],
@@ -3444,6 +4673,10 @@
    "systems": [],
    "model_origin": "REFERENCE_COORDINATES",
    "verification": "SOURCE_CONFIRMED",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
    "registry_id": null,
    "parents": [],
    "children": [],

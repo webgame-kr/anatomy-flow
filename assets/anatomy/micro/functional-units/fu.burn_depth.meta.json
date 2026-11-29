@@ -1,0 +1,113 @@
+{
+ "asset_id": "micro-fu-burn-depth",
+ "micro_id": "fu.burn_depth",
+ "file": "assets/anatomy/micro/functional-units/fu.burn_depth.glb",
+ "sha256": "663b55176fc51e50145af584d3d5f4e6200796a16ad8057f14dcd82ada428299",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+ "generator": {
+  "seed": 921,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "burn_depth",
+   "um_per_m": 400,
+   "seed": 921
+  }
+ },
+ "components": [
+  {
+   "id": "fu.burn_depth.first_epidermis",
+   "nodes": [
+    "first_epidermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.first_dermis",
+   "nodes": [
+    "first_dermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.first_hypodermis",
+   "nodes": [
+    "first_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.first_fascia_muscle",
+   "nodes": [
+    "first_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.first_redness",
+   "nodes": [
+    "first_degree_redness"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.second_epidermis",
+   "nodes": [
+    "second_epidermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.second_dermis",
+   "nodes": [
+    "second_dermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.second_hypodermis",
+   "nodes": [
+    "second_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.second_fascia_muscle",
+   "nodes": [
+    "second_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.second_blister",
+   "nodes": [
+    "second_degree_blister"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.third_epidermis",
+   "nodes": [
+    "third_epidermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.third_dermis",
+   "nodes": [
+    "third_dermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.third_hypodermis",
+   "nodes": [
+    "third_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.third_fascia_muscle",
+   "nodes": [
+    "third_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.burn_depth.third_eschar",
+   "nodes": [
+    "third_degree_eschar"
+   ]
+  }
+ ]
+}

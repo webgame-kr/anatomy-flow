@@ -2,7 +2,7 @@
  "asset_id": "micro-tis-nervous",
  "micro_id": "tis.nervous",
  "file": "assets/anatomy/micro/tissues/tis.nervous.glb",
- "sha256": "0c94f6cf117c450b76b845219d7e67dd2bc96918431e35ae84f8ff56364fed88",
+ "sha256": "492f2b0bba23a8d498c1ba7c3bbc48e5f7d910b302247d6f45f905e78e3a3ac5",
  "level": "TISSUE",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -24,6 +24,7 @@
    "nodes": [
     "arrtisnervousneuronsoma",
     "arrtisnervousneurondendrites",
+    "arrtisnervousneurondendritic_spines",
     "arrtisnervousneuronaxon_hillock",
     "arrtisnervousneuronaxon",
     "arrtisnervousneuronmyelin",
@@ -67,6 +68,33 @@
    "id": "tis.nervous.capillary",
    "nodes": [
     "capillary"
+   ]
+  },
+  {
+   "id": "tis.nervous.myelinated_axons",
+   "nodes": [
+    "myelinated_axons"
+   ]
+  },
+  {
+   "id": "tis.nervous.myelin",
+   "nodes": [
+    "myelin_oligodendrocyte"
+   ]
+  },
+  {
+   "id": "tis.nervous.cells_ependymal",
+   "nodes": [
+    "arrtisnervousependymalmembrane",
+    "arrtisnervousependymalnucleus",
+    "arrtisnervousependymalnucleolus",
+    "arrtisnervousependymalcilia"
+   ]
+  },
+  {
+   "id": "tis.nervous.csf_space",
+   "nodes": [
+    "cerebrospinal_fluid_space"
    ]
   }
  ]

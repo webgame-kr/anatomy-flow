@@ -1,0 +1,55 @@
+{
+ "asset_id": "micro-cell-collecting_duct_intercalated",
+ "micro_id": "cell.collecting_duct_intercalated",
+ "file": "assets/anatomy/micro/cells/cell.collecting_duct_intercalated.glb",
+ "sha256": "2de8510db9632aa17443a4bb93ff09d580916a37a7ab6fdfb84161bf256bf5f5",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 10 µm",
+ "generator": {
+  "seed": 1060,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.collecting_duct_intercalated.membrane",
+   "nodes": [
+    "cellcollecting_duct_intercalatedmembrane"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_intercalated.nucleus",
+   "nodes": [
+    "cellcollecting_duct_intercalatednucleus"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_intercalated.nucleolus",
+   "nodes": [
+    "cellcollecting_duct_intercalatednucleolus"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_intercalated.mitochondria",
+   "nodes": [
+    "cellcollecting_duct_intercalatedmitochondria"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_intercalated.vesicles",
+   "nodes": [
+    "cellcollecting_duct_intercalatedvesicles"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_intercalated.microvilli",
+   "nodes": [
+    "cellcollecting_duct_intercalatedmicrovilli"
+   ]
+  }
+ ]
+}

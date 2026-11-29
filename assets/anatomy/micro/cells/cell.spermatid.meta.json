@@ -1,0 +1,43 @@
+{
+ "asset_id": "micro-cell-spermatid",
+ "micro_id": "cell.spermatid",
+ "file": "assets/anatomy/micro/cells/cell.spermatid.glb",
+ "sha256": "031d05f656966766de20ff4b95dee4ed6c8350f6ef9bf296b5c85966142a886e",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 8 µm",
+ "generator": {
+  "seed": 1058,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.spermatid.membrane",
+   "nodes": [
+    "cellspermatidmembrane"
+   ]
+  },
+  {
+   "id": "cell.spermatid.nucleus",
+   "nodes": [
+    "cellspermatidnucleus"
+   ]
+  },
+  {
+   "id": "cell.spermatid.nucleolus",
+   "nodes": [
+    "cellspermatidnucleolus"
+   ]
+  },
+  {
+   "id": "cell.spermatid.mitochondria",
+   "nodes": [
+    "cellspermatidmitochondria"
+   ]
+  }
+ ]
+}

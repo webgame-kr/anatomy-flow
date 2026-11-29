@@ -1,0 +1,1386 @@
+{
+ "note": "STEP 05-C+ 교재·강의 대조 원본(직접 작성). 공개 가능: 자료 별칭·과목·쪽·그림·녹음 시간대와 직접 쓴 짧은 항목명만 적는다. 교재·강의 문장은 옮기지 않는다. 쪽 = PDF 쪽 번호(인쇄 쪽 아님). 실제로 열어 본 쪽만 적는다. 자료 별칭 ↔ 파일 경로 대응은 비공개(references/nursing/analysis/REF_ALIASES.json)에만 있다.",
+ "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님",
+ "date": "2026-11-30",
+ "refs": {
+  "R.A16": {
+   "label": "인체구조와기능 교재 16장 소화계통(그림·표 스캔)",
+   "source_type": "TEXTBOOK",
+   "subject": "해부학",
+   "how": "쪽 이미지 25쪽 전부 열람(18쪽은 검은 이미지로 깨짐)",
+   "reference_id": "ref.335239c08e"
+  },
+  "R.A19": {
+   "label": "인체구조와기능 교재 19장 생식계통(그림·표 스캔)",
+   "source_type": "TEXTBOOK",
+   "subject": "해부학",
+   "how": "쪽 이미지 18쪽 전부 열람",
+   "reference_id": "ref.f16575b64d"
+  },
+  "R.N2": {
+   "label": "신경계 강의: 신경조직",
+   "source_type": "LECTURE",
+   "subject": "해부학",
+   "how": "텍스트 + 9쪽 그림 열람",
+   "reference_id": "ref.f7589918aa"
+  },
+  "R.N4": {
+   "label": "신경계 강의: 감각계통",
+   "source_type": "LECTURE",
+   "subject": "해부학",
+   "how": "텍스트(p17–49) 열람",
+   "reference_id": "ref.01ded4b59b"
+  },
+  "R.U": {
+   "label": "비뇨계통 강의",
+   "source_type": "LECTURE",
+   "subject": "해부학(조직)",
+   "how": "텍스트(p2–72) 열람",
+   "reference_id": "ref.7f8192b084"
+  },
+  "R.E": {
+   "label": "내분비생리 강의",
+   "source_type": "LECTURE",
+   "subject": "간호생리학",
+   "how": "텍스트(p3–65) 열람",
+   "reference_id": "ref.70a97040b7"
+  },
+  "R.ET": {
+   "label": "내분비 강의 정리(녹음 시간 표시)",
+   "source_type": "LECTURE_TRANSCRIPT",
+   "subject": "간호생리학",
+   "how": "텍스트 p4–5 열람(시간대 표시 [mm:ss])",
+   "reference_id": "ref.8204d76f6b"
+  },
+  "R.D": {
+   "label": "소화생리 강의",
+   "source_type": "LECTURE",
+   "subject": "간호생리학",
+   "how": "텍스트 p32–33 열람",
+   "reference_id": "ref.b519612103"
+  },
+  "R.W": {
+   "label": "기본간호학 강의: 상처간호",
+   "source_type": "LECTURE",
+   "subject": "기본간호학",
+   "how": "텍스트 p3–47 열람",
+   "reference_id": "ref.9676146ca5"
+  },
+  "R.S": {
+   "label": "성인간호학 강의: 피부",
+   "source_type": "LECTURE",
+   "subject": "성인간호학",
+   "how": "텍스트 p2–24 열람",
+   "reference_id": "ref.e8996c860e"
+  },
+  "R.M": {
+   "label": "미생물학 강의: 숙주의 방어",
+   "source_type": "LECTURE",
+   "subject": "미생물학",
+   "how": "검색 결과 쪽(p14, p22) 열람",
+   "reference_id": "ref.d8d4ca384b"
+  },
+  "R.K": {
+   "label": "신장생리 강의",
+   "source_type": "LECTURE",
+   "subject": "간호생리학",
+   "how": "검색 결과 쪽(p5–6) 열람",
+   "reference_id": "ref.1de2fdd756"
+  }
+ },
+ "audit": [
+  [
+   "fu.gi_wall",
+   "점막·점막밑층·근육층·장막 4층",
+   "R.A16",
+   "그림 16-2, 16-11b",
+   "MATCH",
+   "KEPT",
+   "층 이름을 교재 용어로(점막밑층·점막근육판·돌림/세로근육층·장막(내장복막))"
+  ],
+  [
+   "fu.gi_wall",
+   "점막밑신경얼기(따로)",
+   "R.A16",
+   "그림 16-2, 16-11b",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "이전에는 점막하층 이름에만 포함"
+  ],
+  [
+   "fu.gi_wall",
+   "림프관",
+   "R.A16",
+   "그림 16-2, 16-11b",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.gi_wall",
+   "동맥·정맥 구분",
+   "R.A16",
+   "그림 16-2",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "이전에는 '점막하 혈관' 하나"
+  ],
+  [
+   "fu.gi_wall",
+   "점막샘·점막밑샘",
+   "R.A16",
+   "그림 16-2",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.gi_wall",
+   "돌림주름",
+   "R.A16",
+   "그림 16-2, 16-10, 16-11a",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.gi_wall",
+   "고유판·상피(점막 안 구분)",
+   "R.A16",
+   "그림 16-2",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.villus",
+   "상피세포·술잔세포·솔가장자리",
+   "R.A16",
+   "그림 16-11c·d",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "fu.villus",
+   "암죽관(중심 유미관)",
+   "R.A16",
+   "그림 16-11c, 16-18",
+   "TERM_MISMATCH",
+   "FIXED",
+   "교재 용어 '암죽관'으로"
+  ],
+  [
+   "fu.villus",
+   "세동맥·세정맥",
+   "R.A16",
+   "그림 16-11c",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.villus",
+   "신경",
+   "R.A16",
+   "그림 16-11c",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.villus",
+   "민무늬근육세포(융모 속)",
+   "R.A16",
+   "그림 16-11c",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.villus",
+   "림프소절",
+   "R.A16",
+   "그림 16-11b",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.villus",
+   "림프관(점막밑층)",
+   "R.A16",
+   "그림 16-11b·c",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.villus",
+   "구성 요소 이름 누락(cells_entero1 등)",
+   "R.A16",
+   "-",
+   "WRONG_IN_MODEL",
+   "FIXED",
+   "같은 세포 배열을 하나로 합침 + 빌더가 빈 이름을 채움"
+  ],
+  [
+   "fu.gastric_gland",
+   "위오목·목부분·위샘",
+   "R.A16",
+   "그림 16-8c·d",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "fu.gastric_gland",
+   "G세포(gastrin)",
+   "R.A16",
+   "그림 16-8d, 16-9",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "전용 세포 cell.g_cell 추가"
+  ],
+  [
+   "fu.gastric_gland",
+   "민무늬근육세포·고유판",
+   "R.A16",
+   "그림 16-8d",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.gastric_gland",
+   "으뜸세포(주세포)",
+   "R.A16",
+   "그림 16-8d",
+   "TERM_MISMATCH",
+   "FIXED",
+   "교재 용어 '으뜸세포'"
+  ],
+  [
+   "fu.gi_wall",
+   "위벽 빗근육층(3층 근육)",
+   "R.A16",
+   "그림 16-8c",
+   "MISSING_IN_MODEL",
+   "NOT_FIXED",
+   "소화관 벽 모델은 작은창자 예라서 넣지 않음 — 위벽 모델 필요"
+  ],
+  [
+   "fu.hepatic_lobule",
+   "간소엽 지름 약 1 mm",
+   "R.A16",
+   "그림 16-15a(축척 1 mm)",
+   "MATCH",
+   "KEPT",
+   "모델 육각형 지름 1000 µm"
+  ],
+  [
+   "fu.hepatic_lobule",
+   "소엽사이막",
+   "R.A16",
+   "그림 16-15a",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.hepatic_lobule",
+   "간세동이(소엽사이정맥·동맥·쓸개관)",
+   "R.A16",
+   "그림 16-15",
+   "TERM_MISMATCH",
+   "FIXED",
+   "문맥역·담관 → 교재 용어"
+  ],
+  [
+   "fu.hepatic_lobule",
+   "굴모세혈관·쓸개모세관·별큰포식세포",
+   "R.A16",
+   "그림 16-15b",
+   "TERM_MISMATCH",
+   "FIXED",
+   "간굴모세혈관·담세관·쿠퍼세포 → 교재 용어"
+  ],
+  [
+   "fu.pancreas_islet",
+   "이자섬·이자꽈리·이자관·결합조직",
+   "R.A16",
+   "그림 16-13b·c",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "이자관·결합조직 추가, 췌장 → 이자"
+  ],
+  [
+   "fu.pancreas_islet",
+   "이자꽈리 세포 모양",
+   "R.A16",
+   "그림 16-13b",
+   "WRONG_IN_MODEL",
+   "FIXED",
+   "위 으뜸세포 템플릿을 빌려 쓰던 것을 이자꽈리세포로 교체"
+  ],
+  [
+   "fu.pancreas_islet",
+   "알파(glucagon)·베타(insulin)세포",
+   "R.ET",
+   "p4 [80:51]",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "fu.pancreas_islet",
+   "델타세포·섬 안 배치",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "KEPT",
+   "자료에 없음 — 외부 일반 지식, 배치는 교육용"
+  ],
+  [
+   "fu.seminiferous_tubule",
+   "정조세포 → 정모세포 → 정자세포 → 정자",
+   "R.A19",
+   "그림 19-2c, 19-3",
+   "WRONG_IN_MODEL",
+   "FIXED",
+   "T림프구 템플릿으로 대신하던 생식세포를 발달 단계별 세포 3종으로"
+  ],
+  [
+   "fu.seminiferous_tubule",
+   "영양세포·사이질세포",
+   "R.A19",
+   "그림 19-2c, 19-7",
+   "TERM_MISMATCH",
+   "FIXED",
+   "세르톨리·레이디히 → 교재 용어(괄호에 병기)"
+  ],
+  [
+   "fu.seminiferous_tubule",
+   "관 밖 모세혈관",
+   "R.A19",
+   "그림 19-2c",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "cell.spermatozoon",
+   "전체 길이 약 60 µm",
+   "R.A19",
+   "그림 19-4",
+   "WRONG_IN_MODEL",
+   "FIXED",
+   "55 → 60 µm"
+  ],
+  [
+   "cell.spermatozoon",
+   "목·중심소체",
+   "R.A19",
+   "그림 19-4",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.ovarian_follicles",
+   "난포방이 생기는 단계",
+   "R.A19",
+   "그림 19-10",
+   "WRONG_IN_MODEL",
+   "FIXED",
+   "이차난포에 난포강 → 삼차난포에 난포방(교재). 생리 강의와 충돌 기록(C1)"
+  ],
+  [
+   "fu.ovarian_follicles",
+   "원시·일차·이차·삼차난포, 투명층, 부챗살관",
+   "R.A19",
+   "그림 19-10",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "투명층·부챗살관·삼차난포 추가"
+  ],
+  [
+   "fu.ovarian_follicles",
+   "황체·백체",
+   "R.A19",
+   "그림 19-10",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.ovarian_follicles",
+   "난포세포(과립막세포)",
+   "R.A19",
+   "그림 19-10",
+   "TERM_MISMATCH",
+   "FIXED",
+   "교재 용어 '난포세포'"
+  ],
+  [
+   "fu.ovarian_follicles",
+   "난포막(속막·바깥막)",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "REMOVED",
+   "교재 그림에 없어 이번 모델에서 뺌"
+  ],
+  [
+   "fu.endometrium",
+   "자궁바깥막·자궁근육층·자궁속막",
+   "R.A19",
+   "그림 19-11",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "자궁바깥막 추가"
+  ],
+  [
+   "fu.endometrium",
+   "기능층·바닥층·나선동맥",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "KEPT",
+   "자료에 없음 — '외부 보완' 표시"
+  ],
+  [
+   "fu.renal_corpuscle",
+   "보우만주머니 벽층·사구체 모세혈관 고리·발세포",
+   "R.U",
+   "p7",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "fu.renal_corpuscle",
+   "혈관사이세포",
+   "R.U",
+   "p7",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.renal_corpuscle",
+   "사구체곁장치 3종(치밀반점·토리곁세포·토리밖혈관사이세포)",
+   "R.U",
+   "p30, p33, p72",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "토리밖혈관사이세포 추가"
+  ],
+  [
+   "fu.renal_corpuscle",
+   "용어(콩팥소체·토리쪽세관·먼쪽세관·치밀반점·발세포·수입/수출소동맥)",
+   "R.U",
+   "p3, p7, p21, p65",
+   "TERM_MISMATCH",
+   "FIXED",
+   ""
+  ],
+  [
+   "fu.filtration_barrier",
+   "3층(유창내피·토리바닥막·발돌기)",
+   "R.U",
+   "p8–11",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "fu.filtration_barrier",
+   "토리바닥막 3층(속투명층·치밀층·바깥투명층)",
+   "R.U",
+   "p9, p11",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "이전에는 바닥막 1층"
+  ],
+  [
+   "fu.filtration_barrier",
+   "내피 창 70~90 nm",
+   "R.U",
+   "p11",
+   "WRONG_IN_MODEL",
+   "FIXED",
+   "'70~100 nm' 표기 → 강의 값"
+  ],
+  [
+   "fu.filtration_barrier",
+   "여과틈새 약 40 nm",
+   "R.U",
+   "p11",
+   "MATCH",
+   "KEPT",
+   "발돌기 간격 180 nm − 지름 140 nm = 40 nm"
+  ],
+  [
+   "fu.filtration_barrier",
+   "바닥막 두께 300 nm·층 비율",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "KEPT",
+   "강의에 없음 — 외부 일반 수치"
+  ],
+  [
+   "fu.nephron",
+   "세관 구간(토리쪽곱슬/곧은세관·가는다리·굵은오름다리·먼쪽곱슬세관·연결세관·집합관)",
+   "R.U",
+   "p19–27, p65",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "이전에는 근위·헨레고리·원위 3구간"
+  ],
+  [
+   "fu.nephron",
+   "짧은 고리에는 오름가는다리 없음",
+   "R.U",
+   "p26",
+   "WRONG_IN_MODEL",
+   "FIXED",
+   "피질네프론에서 오름가는다리 제거"
+  ],
+  [
+   "fu.nephron",
+   "세관주위모세혈관·곧은혈관",
+   "R.U",
+   "p46, p52",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "cell.collecting_duct_intercalated",
+   "집합관 사이세포",
+   "R.U",
+   "p36–39",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "세포 라이브러리에 추가"
+  ],
+  [
+   "cell.proximal_tubule",
+   "솔가장자리·바닥쪽 미토콘드리아·리소좀",
+   "R.U",
+   "p24",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "tis.nervous",
+   "신경아교세포 종류(별아교·희소돌기·미세아교·뇌실막)",
+   "R.N2",
+   "p9 그림 10.6, p11",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   "뇌실막세포·뇌척수액 공간·말이집 축삭 추가"
+  ],
+  [
+   "cell.neuron_multipolar",
+   "호색소물질(니슬소체)",
+   "R.N2",
+   "p5",
+   "TERM_MISMATCH",
+   "FIXED",
+   "거친면소포체 이름을 교재 용어로"
+  ],
+  [
+   "cell.neuron_multipolar",
+   "가지돌기가시",
+   "R.N2",
+   "p6",
+   "MISSING_IN_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "cell.neuron_multipolar",
+   "말이집(수초)·랑비에결절",
+   "R.N2",
+   "p15, p22",
+   "TERM_MISMATCH",
+   "FIXED",
+   "수초 → 말이집(수초)"
+  ],
+  [
+   "fu.blood_brain_barrier",
+   "내피 치밀결합 + 별아교세포 혈관주위발",
+   "R.N2",
+   "p11–12, 그림 10.6",
+   "NEW_MODEL",
+   "ADDED",
+   "새 기능 단위"
+  ],
+  [
+   "fu.synapse",
+   "연접소포·연접틈새·수용체",
+   "R.N2",
+   "p24–25",
+   "MATCH",
+   "KEPT",
+   ""
+  ],
+  [
+   "fu.retina",
+   "색소상피·막대/원뿔세포·양극세포·신경절세포·수평/무축삭세포",
+   "R.N4",
+   "p46–47",
+   "NEW_MODEL",
+   "ADDED",
+   "새 기능 단위"
+  ],
+  [
+   "cell.rod",
+   "바깥분절 원반(로돕신)·속분절(사립체)",
+   "R.N4",
+   "p48",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "cell.cone",
+   "짧은 원뿔형 바깥분절(포톱신)",
+   "R.N4",
+   "p48",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.vestibular_macula",
+   "털세포·고정섬모·평형모래막·이석·안뜰신경",
+   "R.N4",
+   "p26–29",
+   "NEW_MODEL",
+   "ADDED",
+   "새 기능 단위"
+  ],
+  [
+   "fu.pituitary",
+   "앞엽·뒤엽·중간엽·누두",
+   "R.E",
+   "p11",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.pituitary",
+   "1차 모세혈관 → 문맥 → 2차 모세혈관",
+   "R.E",
+   "p12",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.pituitary",
+   "실방핵 신경세포 축삭 → 뒤엽(ADH·옥시토신)",
+   "R.E",
+   "p12, p19",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.pituitary",
+   "앞엽 세포(호산성·호염기성, α·β·γ·δ·ε)",
+   "R.E",
+   "p13",
+   "NEW_MODEL",
+   "ADDED",
+   "세포 모양은 개념"
+  ],
+  [
+   "fu.adrenal_cortex",
+   "피막·사구대·속상대·망상대·수질",
+   "R.E",
+   "p44",
+   "MATCH",
+   "KEPT",
+   "다발대=속상대, 그물대=망상대(용어 표에 병기)"
+  ],
+  [
+   "fu.thyroid_follicles",
+   "소포세포·콜로이드",
+   "R.E",
+   "p21",
+   "MATCH",
+   "KEPT",
+   "이름 누락 구성 요소 수정"
+  ],
+  [
+   "fu.pressure_injury_stages",
+   "욕창 1·2·3·4단계·미분류·심부조직 손상",
+   "R.W",
+   "p44–47",
+   "NEW_MODEL",
+   "ADDED",
+   "정상 피부와 별도"
+  ],
+  [
+   "fu.burn_depth",
+   "1·2·3도 화상 깊이",
+   "R.S",
+   "p18–19, p24",
+   "NEW_MODEL",
+   "ADDED",
+   "정상 피부와 별도"
+  ],
+  [
+   "fu.wound_healing_stages",
+   "응고·염증기 → 조직 형성기 → 조직 성숙기",
+   "R.W",
+   "p5",
+   "NEW_MODEL",
+   "ADDED",
+   "정상 피부와 별도"
+  ],
+  [
+   "(gap) 탄력연골·섬유연골",
+   "형태",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "NOT_MADE",
+   "근골격 강의·텍스트 자료에 없음"
+  ],
+  [
+   "(gap) 성장판",
+   "형태",
+   "R.A19",
+   "연계학습(사춘기 뼈끝판 폐쇄 언급만)",
+   "SOURCE_INSUFFICIENT",
+   "NOT_MADE",
+   "형태 근거 없음"
+  ],
+  [
+   "(gap) 가슴샘",
+   "형태",
+   "R.M",
+   "p22(T림프구 성숙 장소 언급만)",
+   "SOURCE_INSUFFICIENT",
+   "NOT_MADE",
+   ""
+  ],
+  [
+   "(gap) 조혈줄기세포",
+   "형태·분화 계통",
+   "R.M",
+   "p22(언급만)",
+   "SOURCE_INSUFFICIENT",
+   "NOT_MADE",
+   ""
+  ],
+  [
+   "(gap) 침샘 미세 구조",
+   "샘꽈리 형태",
+   "R.A16",
+   "그림 16-5(육안 위치만)",
+   "SOURCE_INSUFFICIENT",
+   "NOT_MADE",
+   "육안 위치는 교재에 있음, 미세 구조 없음"
+  ],
+  [
+   "(gap) 미오글로빈·스테로이드 호르몬 분자",
+   "분자 좌표",
+   "R.E",
+   "p45(스테로이드 합성 경로)",
+   "DOWNLOAD_APPROVAL_NEEDED",
+   "NOT_MADE",
+   "PDB/CCD 파일을 새로 받아야 함"
+  ],
+  [
+   "(gap) 엔도솜",
+   "형태",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "NOT_MADE",
+   ""
+  ],
+  [
+   "(gap) 판막 조직·죽상경화반",
+   "형태",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "NOT_MADE",
+   "심혈관 해부 강의 자료 없음(기존 MISSING_MATERIALS)"
+  ]
+ ],
+ "terms": [
+  [
+   "창자융모",
+   "장융모",
+   "intestinal villus",
+   "R.A16",
+   "그림 16-11"
+  ],
+  [
+   "암죽관",
+   "중심 유미관",
+   "lacteal",
+   "R.A16",
+   "그림 16-11c"
+  ],
+  [
+   "창자샘",
+   "장샘(움)",
+   "intestinal gland",
+   "R.A16",
+   "그림 16-11b"
+  ],
+  [
+   "점막밑층",
+   "점막하층",
+   "submucosa",
+   "R.A16",
+   "그림 16-2"
+  ],
+  [
+   "점막근육판",
+   "점막근층",
+   "muscularis mucosae",
+   "R.A16",
+   "그림 16-2"
+  ],
+  [
+   "근육층신경얼기",
+   "근육층사이 신경얼기",
+   "myenteric plexus",
+   "R.A16",
+   "그림 16-2"
+  ],
+  [
+   "으뜸세포",
+   "주세포(위)",
+   "chief cell",
+   "R.A16",
+   "그림 16-8d"
+  ],
+  [
+   "굴모세혈관",
+   "간굴모세혈관",
+   "sinusoid",
+   "R.A16",
+   "그림 16-15"
+  ],
+  [
+   "쓸개모세관",
+   "담세관",
+   "bile canaliculus",
+   "R.A16",
+   "그림 16-15b"
+  ],
+  [
+   "별큰포식세포",
+   "쿠퍼세포",
+   "stellate macrophage",
+   "R.A16",
+   "그림 16-15b"
+  ],
+  [
+   "간세동이",
+   "문맥역",
+   "portal triad",
+   "R.A16",
+   "그림 16-15"
+  ],
+  [
+   "이자섬",
+   "췌장섬·랑게르한스섬",
+   "pancreatic islet",
+   "R.A16",
+   "그림 16-13"
+  ],
+  [
+   "이자꽈리",
+   "샘꽈리",
+   "pancreatic acinus",
+   "R.A16",
+   "그림 16-13"
+  ],
+  [
+   "영양세포",
+   "세르톨리세포",
+   "nurse (Sertoli) cell",
+   "R.A19",
+   "그림 19-2c, 19-7"
+  ],
+  [
+   "사이질세포",
+   "레이디히세포",
+   "interstitial (Leydig) cell",
+   "R.A19",
+   "그림 19-2c, 19-7"
+  ],
+  [
+   "정조세포",
+   "정원세포",
+   "spermatogonium",
+   "R.A19",
+   "그림 19-2c"
+  ],
+  [
+   "투명층",
+   "투명대",
+   "zona pellucida",
+   "R.A19",
+   "그림 19-10"
+  ],
+  [
+   "난포세포",
+   "과립막세포",
+   "follicle cell",
+   "R.A19",
+   "그림 19-10"
+  ],
+  [
+   "난포방",
+   "난포강",
+   "antrum",
+   "R.A19",
+   "그림 19-10"
+  ],
+  [
+   "삼차난포",
+   "성숙난포(그라프)",
+   "tertiary follicle",
+   "R.A19",
+   "그림 19-10"
+  ],
+  [
+   "자궁속막",
+   "자궁내막",
+   "endometrium",
+   "R.A19",
+   "그림 19-11"
+  ],
+  [
+   "자궁바깥막",
+   "-",
+   "perimetrium",
+   "R.A19",
+   "그림 19-11"
+  ],
+  [
+   "콩팥소체",
+   "신소체",
+   "renal corpuscle",
+   "R.U",
+   "p3, p7"
+  ],
+  [
+   "토리쪽세관",
+   "근위세뇨관",
+   "proximal tubule",
+   "R.U",
+   "p21"
+  ],
+  [
+   "먼쪽세관",
+   "원위세뇨관",
+   "distal tubule",
+   "R.U",
+   "p21"
+  ],
+  [
+   "치밀반점",
+   "치밀반",
+   "macula densa",
+   "R.U",
+   "p30"
+  ],
+  [
+   "토리곁세포(사구체곁세포)",
+   "사구체옆세포",
+   "juxtaglomerular cell",
+   "R.U",
+   "p30, p72"
+  ],
+  [
+   "발세포",
+   "족세포",
+   "podocyte",
+   "R.U",
+   "p7"
+  ],
+  [
+   "수입소동맥",
+   "들세동맥",
+   "afferent arteriole",
+   "R.U",
+   "p52"
+  ],
+  [
+   "수출소동맥",
+   "날세동맥",
+   "efferent arteriole",
+   "R.U",
+   "p52"
+  ],
+  [
+   "말이집(수초)",
+   "수초",
+   "myelin sheath",
+   "R.N2",
+   "p15"
+  ],
+  [
+   "호색소물질",
+   "니슬소체·거친면소포체",
+   "chromatophilic substance",
+   "R.N2",
+   "p5"
+  ],
+  [
+   "가지돌기가시",
+   "-",
+   "dendritic spine",
+   "R.N2",
+   "p6"
+  ],
+  [
+   "뇌실막세포(상의세포)",
+   "-",
+   "ependymal cell",
+   "R.N2",
+   "p9"
+  ],
+  [
+   "별아교세포(성상세포)",
+   "별아교세포",
+   "astrocyte",
+   "R.N2",
+   "p11"
+  ],
+  [
+   "속상대",
+   "다발대",
+   "zona fasciculata",
+   "R.E",
+   "p44"
+  ],
+  [
+   "망상대",
+   "그물대",
+   "zona reticularis",
+   "R.E",
+   "p44"
+  ],
+  [
+   "사구대",
+   "사구대",
+   "zona glomerulosa",
+   "R.E",
+   "p44"
+  ],
+  [
+   "막대세포(간상세포)",
+   "-",
+   "rod",
+   "R.N4",
+   "p46"
+  ],
+  [
+   "원뿔세포(원추세포)",
+   "-",
+   "cone",
+   "R.N4",
+   "p46"
+  ],
+  [
+   "털세포",
+   "-",
+   "hair cell",
+   "R.N4",
+   "p27"
+  ]
+ ],
+ "quant": [
+  [
+   "fu.hepatic_lobule",
+   "간소엽 지름",
+   "1",
+   "mm",
+   "그림 축척",
+   "R.A16",
+   "그림 16-15a",
+   "모델 1000 µm — 일치"
+  ],
+  [
+   "cell.spermatozoon",
+   "정자 전체 길이",
+   "약 60",
+   "µm",
+   "-",
+   "R.A19",
+   "그림 19-4",
+   "모델 60 µm로 수정"
+  ],
+  [
+   "fu.filtration_barrier",
+   "유창내피 창 크기",
+   "70–90",
+   "nm",
+   "pore size",
+   "R.U",
+   "p11",
+   "모델 지름 80 nm"
+  ],
+  [
+   "fu.filtration_barrier",
+   "토리바닥막 구멍 크기",
+   "3.6",
+   "nm",
+   "pore size",
+   "R.U",
+   "p11",
+   "모델에 표시하지 않음"
+  ],
+  [
+   "fu.filtration_barrier",
+   "여과틈새 폭",
+   "40",
+   "nm",
+   "-",
+   "R.U",
+   "p11",
+   "모델 40 nm"
+  ],
+  [
+   "fu.filtration_barrier",
+   "여과 크기 한계",
+   "70,000 이하",
+   "dalton",
+   "-",
+   "R.U",
+   "p11",
+   "MTB 단백질 입자 차단 연출과 일치"
+  ],
+  [
+   "fu.nephron",
+   "하루 여과량",
+   "180",
+   "L/day",
+   "양쪽 콩팥",
+   "R.U",
+   "p6, p22",
+   "모델 수치 아님(설명용)"
+  ],
+  [
+   "fu.nephron",
+   "하루 소변량",
+   "0.5–2",
+   "L/day",
+   "-",
+   "R.U",
+   "p6",
+   "설명용"
+  ],
+  [
+   "fu.nephron",
+   "토리쪽세관 물 재흡수",
+   "70",
+   "%",
+   "-",
+   "R.U",
+   "p24",
+   "Anchor 설명에 반영"
+  ],
+  [
+   "fu.nephron",
+   "헨레고리 비율(긴 고리 / 짧은 고리)",
+   "20–30 / 70–80",
+   "%",
+   "수질옆 / 피질네프론",
+   "R.U",
+   "p26",
+   "모델은 1:1 비교 배치(교육용)"
+  ],
+  [
+   "tis.nervous",
+   "말이집 신경섬유 전도 속도",
+   "최대 120",
+   "m/s",
+   "무수신경 2 m/s 이하",
+   "R.N2",
+   "p22",
+   "모델 수치 아님(설명용)"
+  ],
+  [
+   "-",
+   "맛봉오리 수(참고)",
+   "약 4000",
+   "개",
+   "혀",
+   "R.N4",
+   "p17",
+   "맛봉오리 모델 없음"
+  ],
+  [
+   "mem.plasma_membrane_transport",
+   "Na⁺/K⁺ 펌프 비율",
+   "3 : 2",
+   "Na⁺ : K⁺",
+   "작은창자 상피 바닥쪽",
+   "R.D",
+   "p32",
+   "MTG 입자 발생 비율 3:2와 일치"
+  ]
+ ],
+ "mechanisms": [
+  [
+   "MTA",
+   "가스 교환(호흡막)",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "호흡 해부·생리 강의 자료 없음(기존 MISSING_MATERIALS) — 기존 STEP 04-A 근거(산소화요구)만"
+  ],
+  [
+   "MTB",
+   "사구체 여과",
+   "R.U",
+   "p6, p8–11",
+   "PHYSIOLOGY_CHECKED",
+   "여과 장벽 3층·크기·음전하 선택성 — 단백질 차단 연출 일치"
+  ],
+  [
+   "MTC",
+   "화학적 시냅스 전달",
+   "R.N2",
+   "p24–25",
+   "PHYSIOLOGY_CHECKED",
+   "활동전위 → Ca²⁺ 유입 → 소포 배출 → 확산 → 수용체 결합 순서 일치"
+  ],
+  [
+   "MTD",
+   "근수축(근절 미끄러짐)",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "근육 생리 강의·교재 장 없음 — 가로다리 순환·Ca²⁺ 단계 미검증"
+  ],
+  [
+   "MTE",
+   "융모 흡수 경로",
+   "R.A16",
+   "그림 16-18",
+   "PHYSIOLOGY_CHECKED",
+   "단당류·아미노산 → 모세혈관, 지질 → 암죽미립 → 암죽관 경로 일치"
+  ],
+  [
+   "MTF",
+   "피부 혈류",
+   "-",
+   "-",
+   "SOURCE_INSUFFICIENT",
+   "피부 조직학 그림 자료 없음(강의는 임상 위주)"
+  ],
+  [
+   "MTG",
+   "막 수송(펌프·공동수송·통로)",
+   "R.D",
+   "p32–33",
+   "PHYSIOLOGY_CHECKED",
+   "Na⁺/K⁺ 3:2, Na⁺ 공동수송 — 일치"
+  ],
+  [
+   "lesson.raas",
+   "RAAS",
+   "R.U",
+   "p30–37",
+   "PARTIAL",
+   "토리곁세포 renin, 알도스테론 → 주세포 Na⁺ 재흡수, ADH → AQP2 일치. 안지오텐신 변환 단계는 이번에 대조하지 않음"
+  ],
+  [
+   "mech.tubuloglomerular_feedback",
+   "세관토리되먹임",
+   "R.U",
+   "p30",
+   "ENGINE_GAP",
+   "자료에 있으나 엔진 콘텐츠 없음 — 새 기전 데이터 필요"
+  ],
+  [
+   "mech.gastric_phases",
+   "위액 분비 3단계(뇌·위·창자 조절기)",
+   "R.A16",
+   "그림 16-9",
+   "ENGINE_GAP",
+   "자료에 있으나 콘텐츠 없음"
+  ],
+  [
+   "mech.male_reproductive_axis",
+   "남성생식기능 조절(GnRH–FSH/LH–testosterone·inhibin 음성되먹임)",
+   "R.A19",
+   "그림 19-7, 표 19-1",
+   "ENGINE_GAP",
+   "피드백 엔진으로 표현 가능, 콘텐츠 없음"
+  ],
+  [
+   "mech.female_cycle",
+   "난소주기·자궁주기 조절",
+   "R.A19 / R.E",
+   "그림 19-14 / p59–61",
+   "ENGINE_GAP",
+   "콘텐츠 없음, 난포 단계 용어 충돌(C1) 정리 필요"
+  ],
+  [
+   "mech.pituitary_portal",
+   "시상하부–뇌하수체 문맥 호르몬 이동",
+   "R.E",
+   "p12",
+   "ENGINE_GAP",
+   "새 모델(fu.pituitary)에 Anchor만, 이동 경로 없음"
+  ],
+  [
+   "mech.wound_healing",
+   "상처치유 단계",
+   "R.W",
+   "p5",
+   "PARTIAL",
+   "새 모델(3단계 정지 장면) — 단계 전환 애니메이션 없음"
+  ]
+ ],
+ "conflicts": [
+  [
+   "C1",
+   "난포 단계 이름과 난포방(여포강)이 생기는 단계",
+   "R.A19",
+   "그림 19-10: 원시→일차→이차→삼차난포, 난포방은 삼차난포",
+   "R.E",
+   "p59: 제1차→제2차 여포(여포강)→성숙(그라프) 여포",
+   "모델은 우선순위 1(교재)을 따름. 생리 강의 용어(여포·여포강·그라프)는 별칭으로 둠. 교수님께 확인 필요"
+  ],
+  [
+   "C2",
+   "부신 피질 층 이름",
+   "R.E",
+   "p44: 사구대·속상대·망상대",
+   "-",
+   "기존 모델: 사구대·다발대·그물대",
+   "같은 구조의 다른 이름 — 용어 표에 병기(충돌 아님, 용어 차이)"
+  ],
+  [
+   "C3",
+   "세뇨관 이름",
+   "R.U",
+   "토리쪽세관·먼쪽세관(근위·원위 병기)",
+   "-",
+   "기존 모델: 근위·원위세뇨관",
+   "강의 용어를 기본으로, 기존 이름은 괄호에"
+  ]
+ ]
+}

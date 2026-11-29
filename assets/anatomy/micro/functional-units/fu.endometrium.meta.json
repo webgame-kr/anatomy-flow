@@ -2,7 +2,7 @@
  "asset_id": "micro-fu-endometrium",
  "micro_id": "fu.endometrium",
  "file": "assets/anatomy/micro/functional-units/fu.endometrium.glb",
- "sha256": "6c4a53d0e5af038020b4e2f0dbee0053836b046c3d34040f5d97d4d5410cd957",
+ "sha256": "fbdc7264aba85d42edc689700280b521f8125e1e9c74d14fe1dd101dcf89e04f",
  "level": "FUNCTIONAL_UNIT",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -19,6 +19,12 @@
   }
  },
  "components": [
+  {
+   "id": "fu.endometrium.perimetrium",
+   "nodes": [
+    "perimetrium"
+   ]
+  },
   {
    "id": "fu.endometrium.myometrium",
    "nodes": [

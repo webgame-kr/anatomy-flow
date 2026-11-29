@@ -97,108 +97,6 @@ def respiratory_membrane(S):
 # =====================================================================================
 # 비뇨기
 # =====================================================================================
-def nephron(S):
-    """피질네프론·수질옆네프론 비교(단위 µm, 길이는 교육용 축소): 신소체 → 근위세뇨관 → 헨레고리 → 원위세뇨관 → 집합관 + 혈관."""
-    rng = S.rng
-    for k, (x0, loop_depth, label) in enumerate(((-600, 1400, '피질네프론'), (600, 3200, '수질옆네프론'))):
-        top = 3600 if k == 0 else 2600
-        S.add(f'corpuscle_{k}', lib.sphere(f'renal_corpuscle_{k}', 110, loc=(x0, 0, top), seg=24, rings=12, material='bowman'), f'nephron{k}', f'{label}: 신소체', 'renal corpuscle')
-        pct = lib.smooth_path([(x0 + 100, 0, top), (x0 + 350, 150, top + 150), (x0 + 200, 300, top - 150), (x0 + 450, 150, top - 300), (x0 + 300, 0, top - 500)], 6)
-        S.add(f'pct_{k}', lib.tube(f'proximal_tubule_{k}', pct, 30, material='tubule'), f'nephron{k}', f'{label}: 근위세뇨관', 'proximal convoluted tubule')
-        bottom = top - 500 - loop_depth
-        des = [(x0 + 300, 0, top - 500), (x0 + 300, 0, bottom + 80)]
-        turn = lib.smooth_path([(x0 + 300, 0, bottom + 80), (x0 + 340, 0, bottom), (x0 + 380, 0, bottom + 80)], 5)
-        asc = [(x0 + 380, 0, bottom + 80), (x0 + 380, 0, top - 300)]
-        S.add(f'loop_{k}', lib.join([lib.tube(f'ldes{k}', des, 12), lib.tube(f'lturn{k}', turn, 12), lib.tube(f'lasc{k}', asc, 18)], f'loop_of_henle_{k}', 'urinary'),
-              f'nephron{k}', f'{label}: 헨레고리(내림·오름)', 'loop of Henle')
-        dct = lib.smooth_path([(x0 + 380, 0, top - 300), (x0 + 200, -100, top - 100), (x0 + 120, -60, top - 40), (x0 + 500, -150, top - 200), (x0 + 900, -100, top - 300)], 6)
-        S.add(f'dct_{k}', lib.tube(f'distal_tubule_{k}', dct, 22, material='tubule'), f'nephron{k}', f'{label}: 원위세뇨관(치밀반 지점이 신소체에 닿음)', 'distal convoluted tubule')
-        S.anchor(f'macula_densa_{k}', f'{label}: 치밀반', f'distal_tubule_{k}', (x0 + 120, -60, top - 40), 'sensor')
-        S.anchor(f'filtration_{k}', f'{label}: 여과 지점', f'renal_corpuscle_{k}', (x0, 0, top), 'filtration')
-        S.anchor(f'reabsorption_{k}', f'{label}: 근위세뇨관 재흡수 지점', f'proximal_tubule_{k}', pct[len(pct) // 2], 'reabsorption')
-        S.anchor(f'loop_tip_{k}', f'{label}: 헨레고리 끝', f'loop_of_henle_{k}', (x0 + 340, 0, bottom), 'gradient')
-        if k == 0:
-            ptc = [_tube_net(f'ptc{i}', rng, (x0 + 300, 100, top - 200 - i * 150), 260, 3, 6, 'capillary') for i in range(3)]
-            S.add('peritubular_capillaries', lib.join(ptc, 'peritubular_capillaries', 'capillary'), 'vessels', '세뇨관주위 모세혈관', 'peritubular capillary')
-        else:
-            vr = [lib.tube('vr_d', [(x0 + 250, 120, top), (x0 + 250, 120, bottom + 40)], 10), lib.tube('vr_a', [(x0 + 430, 120, bottom + 40), (x0 + 430, 120, top)], 12),
-                  lib.tube('vr_t', lib.smooth_path([(x0 + 250, 120, bottom + 40), (x0 + 340, 120, bottom - 40), (x0 + 430, 120, bottom + 40)], 4), 10)]
-            S.add('vasa_recta', lib.join(vr, 'vasa_recta', 'capillary'), 'vessels', '곧은혈관(수질옆네프론을 따라 내려감)', 'vasa recta')
-        S.add(f'afferent_{k}', lib.tube(f'afferent_arteriole_{k}', [(x0 - 400, 0, top + 100), (x0 - 90, 0, top + 20)], 16, material='artery_wall'), 'vessels', f'{label}: 들세동맥', 'afferent arteriole')
-        S.add(f'efferent_{k}', lib.tube(f'efferent_arteriole_{k}', [(x0 - 90, 30, top - 20), (x0 - 350, 120, top - 150)], 12, material='artery_wall'), 'vessels', f'{label}: 날세동맥', 'efferent arteriole')
-    cd = lib.tube('collecting_duct', [(1500, -100, 3700), (1500, -100, -900)], 40, material='urinary')
-    S.add('collecting_duct', cd, 'collecting', '집합관(여러 네프론이 모임)', 'collecting duct')
-    S.anchor('cd_adh', '집합관 물 재흡수 지점(ADH·아쿠아포린)', 'collecting_duct', (1500, -100, 600), 'reabsorption')
-    cortex = B.slab('cortex_medulla_boundary', 4200, 1200, 10, 2050, 'capsule', res=4)
-    S.add('corticomedullary_boundary', cortex, 'reference', '겉질·속질 경계(표시면)', 'corticomedullary boundary')
-
-
-def renal_corpuscle(S):
-    """신소체 확대(단위 µm): 사구체 모세혈관 뭉치, 보우만주머니(벽쪽층 잘라냄), 족세포, 들·날세동맥, 치밀반·사구체옆세포."""
-    rng = S.rng
-    loops = []
-    for k in range(14):
-        a = rng.uniform(0, math.tau)
-        b = rng.uniform(-0.8, 0.8)
-        d = Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b)))
-        side = d.cross(Vector((0, 0, 1))).normalized()
-        pts = [(0, 0, 0), tuple(d * 40 + side * 15), tuple(d * 65), tuple(d * 40 - side * 15), (0, 5, 0)]
-        loops.append(lib.tube(f'gl{k}', lib.smooth_path(pts, 5), 5, res=8))
-    S.add('glomerulus', lib.join(loops, 'glomerular_capillaries', 'glomerulus'), 'glomerulus', '사구체(모세혈관 뭉치)', 'glomerulus')
-    caps = lib.sphere('bowman_capsule', 95, seg=36, rings=18)
-    bm = bmesh.new()
-    bm.from_mesh(caps.data)
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().y < -20], context='FACES')
-    bm.to_mesh(caps.data)
-    bm.free()
-    S.add('bowman_capsule', lib.join([caps], 'bowman_capsule_parietal', 'bowman'), 'capsule', '보우만주머니(벽쪽층, 앞쪽 잘라냄)', 'Bowman capsule')
-    S.add('bowman_space', lib.sphere('bowman_space', 88, seg=24, rings=12, material='filtrate'), 'capsule', '보우만주머니 공간(여과액)', 'Bowman space')
-    S.add('afferent', lib.tube('afferent_arteriole', [(0, 0, 0), (-90, 0, 120), (-160, 0, 220)], 12, material='artery_wall'), 'vessels', '들세동맥(굵음)', 'afferent arteriole')
-    S.add('efferent', lib.tube('efferent_arteriole', [(0, 5, 0), (60, 30, 130), (110, 60, 230)], 8, material='artery_wall'), 'vessels', '날세동맥(가늚)', 'efferent arteriole')
-    S.add('pct_start', lib.tube('proximal_tubule_start', lib.smooth_path([(0, 0, -95), (20, 0, -160), (80, 20, -220)], 5), 28, material='tubule'), 'tubules', '근위세뇨관 시작', 'proximal convoluted tubule')
-    dct = lib.tube('distal_tubule_macula', lib.smooth_path([(-200, -80, 160), (-60, 0, 160), (60, 60, 190)], 5), 22, material='tubule')
-    S.add('distal_tubule', dct, 'tubules', '원위세뇨관(치밀반 부분이 사구체 문에 닿음)', 'distal convoluted tubule')
-    md = lib.sphere('macula_densa', 1.0, loc=(-40, 0, 158), seg=16, rings=8, material='nucleus', scale=(26, 18, 8))
-    S.add('macula_densa', md, 'jga', '치밀반(나트륨 농도 감지)', 'macula densa')
-    jg = [lib.sphere(f'jg{i}', 6, loc=(-80 + i * 6, 0, 100 + i * 12), seg=10, rings=6) for i in range(6)]
-    S.add('jg_cells', lib.join(jg, 'juxtaglomerular_cells', 'granule_purple'), 'jga', '사구체옆세포(레닌 분비)', 'juxtaglomerular cell')
-    pods = [lib.trs(Vector(m.translation) * 0.82, m.to_quaternion(), 0.6) for m in B.on_sphere(55, 22, inward=False)]
-    S.cell_array('cell.podocyte', pods, 'podocytes', '족세포(사구체 모세혈관을 감쌈)', key='podocyte')
-    S.anchor('filtration', '여과(혈액 → 보우만주머니 공간)', 'glomerular_capillaries', (40, 0, 0), 'filtration')
-    S.anchor('jga', '사구체옆장치(레닌·RAAS 시작점)', 'juxtaglomerular_cells', (-70, 0, 120), 'signal')
-    S.anchor('urine_out', '여과액이 근위세뇨관으로', 'proximal_tubule_start', (80, 20, -220), 'flow')
-
-
-def filtration_barrier(S):
-    """사구체 여과장벽(단위 nm): 창이 뚫린 내피 – 사구체 바닥막 – 족세포 발돌기·여과틈막. 교과서 일반 수치 단순화."""
-    w, d = 1200, 600
-    endo = B.slab('fenestrated_endothelium', w, d, 50, 0, 'endothelium', res=8)
-    bm = bmesh.new()
-    bm.from_mesh(endo.data)
-    bm.to_mesh(endo.data)
-    bm.free()
-    S.add('endothelium', endo, 'barrier', '창이 뚫린 내피세포(창 약 70~100 nm — 위치 표시)', 'fenestrated endothelial cell')
-    fen = [lib.cylinder(f'fe{i}', 40, 60, loc=(-450 + (i % 7) * 150, -200 + (i // 7) * 200, 25), seg=12) for i in range(21)]
-    S.add('fenestrae', lib.join(fen, 'fenestrae_markers', 'lumen_blood'), 'barrier', '내피 창(표시)', 'endothelial fenestra')
-    S.add('gbm', B.slab('glomerular_basement_membrane', w, d, 300, 50, 'basement', res=8), 'barrier', '사구체 바닥막(약 300 nm)', 'glomerular basement membrane')
-    tpl = lib.cylinder('foot_process', 70, d, seg=12, axis='Y', material='podocyte')
-    lib.bake(tpl)
-    tpl.parent = S.root
-    n = 0
-    for i in range(int(w / 180)):
-        S.inst.add([tpl.name], lib.trs((-w / 2 + 90 + i * 180, 0, 420)))
-        n += 1
-    S.parts.append({'part': 'foot_processes', 'nodes': [tpl.name], 'layer': 'barrier', 'ko': '족세포 발돌기', 'go': 'podocyte foot', 'instances': n})
-    sd = lib.cylinder('slit_diaphragm', 8, d, seg=6, axis='Y', material='receptor')
-    lib.bake(sd)
-    sd.parent = S.root
-    for i in range(int(w / 180) - 1):
-        S.inst.add([sd.name], lib.trs((-w / 2 + 180 + i * 180, 0, 370)))
-    S.parts.append({'part': 'slit_diaphragms', 'nodes': [sd.name], 'layer': 'barrier', 'ko': '여과틈막', 'go': 'slit diaphragm', 'instances': int(w / 180) - 1})
-    S.add('capillary_lumen', B.slab('capillary_lumen', w, d, 400, -400, 'lumen_blood', res=4), 'spaces', '모세혈관 내강(혈액)', 'capillary lumen')
-    S.add('urinary_space', B.slab('urinary_space', w, d, 300, 500, 'filtrate', res=4), 'spaces', '보우만주머니 공간(여과액)', 'Bowman space')
-    S.anchor('blood', '혈액 쪽', 'capillary_lumen', (0, 0, -200), 'compartment')
-    S.anchor('filtrate', '여과액 쪽', 'urinary_space', (0, 0, 650), 'compartment')
 
 
 # =====================================================================================
@@ -428,120 +326,12 @@ def sarcomere(S):
 # =====================================================================================
 # 소화기
 # =====================================================================================
-def villus(S):
-    """작은창자 장융모 1~3개 + 장샘(움, 단위 µm): 장상피(흡수세포·술잔세포), 모세혈관 그물, 중심 유미관."""
-    rng = S.rng
-    for v, x0 in enumerate((-140, 0, 140)):
-        H = 500
-        core = lib.cylinder(f'villus_core_{v}', 45, H, loc=(x0, 0, H / 2), seg=24, r2=38)
-        S.add(f'lamina_{v}', lib.join([core], f'villus_lamina_propria_{v}', 'ecm'), 'core', f'융모 {v + 1}: 고유판(결합조직)', 'lamina propria')
-        lac = lib.cylinder(f'lacteal_{v}', 9, H * 0.85, loc=(x0, 0, H * 0.45), seg=12)
-        S.add(f'lacteal_{v}', lib.join([lac], f'lacteal_{v}', 'lacteal'), 'core', f'융모 {v + 1}: 중심 유미관(지방 흡수 → 림프)', 'lacteal')
-        caps = []
-        for k in range(6):
-            a = k * math.pi / 3
-            pts = [(x0 + 36 * math.cos(a + t * 0.3), 36 * math.sin(a + t * 0.3), t * 50) for t in range(10)]
-            caps.append(lib.tube(f'vc{v}_{k}', pts, 3.5, res=6))
-        S.add(f'capillaries_{v}', lib.join(caps, f'villus_capillaries_{v}', 'capillary'), 'vessels', f'융모 {v + 1}: 모세혈관 그물(당·아미노산 흡수 → 문맥)', 'capillary')
-        epi = B.on_cylinder(48, H * 0.9, 18, 16, inward=False, axis='Z', scale=0.55)
-        epi = [Matrix.Translation((x0, 0, H * 0.48)) @ m for m in epi]
-        S.cell_array('cell.enterocyte', [m for i, m in enumerate(epi) if i % 7], 'epithelium', '흡수세포(솔가장자리)' if v == 0 else '', key=f'entero{v}')
-        S.cell_array('cell.goblet', [m for i, m in enumerate(epi) if i % 7 == 0], 'epithelium', '술잔세포' if v == 0 else '', key=f'goblet{v}', size=0.55)
-        S.anchor(f'absorb_{v}', f'융모 {v + 1} 흡수 지점(장 내강 쪽)', f'villus_lamina_propria_{v}', (x0 + 60, 0, H * 0.6), 'absorption')
-    for c, x0 in enumerate((-70, 70)):
-        crypt = lib.cylinder(f'crypt_{c}', 30, 250, loc=(x0, 0, -125), seg=20)
-        S.add(f'crypt_{c}', lib.join([crypt], f'intestinal_gland_crypt_{c}', 'gland'), 'core', '장샘(움)', 'intestinal crypt')
-    S.add('submucosa', B.slab('muscularis_mucosae_submucosa', 480, 200, 60, -310, 'submucosa', res=6), 'core', '점막근층·점막하층(일부)', 'submucosa')
-    S.add('lumen', B.slab('intestinal_lumen', 480, 200, 120, 520, 'air', res=4), 'core', '장 내강', 'intestinal lumen')
 
 
-def gi_wall(S):
-    """소화관 벽 4층(작은창자 예, 단위 µm 교육용 축소): 점막 – 점막하층 – 근육층(돌림·세로) – 장막."""
-    W, D = 1600, 500
-    z = 0
-    for key, ko, th, mat, go in (('serosa', '장막', 60, 'serosa', 'serosa'), ('longitudinal_muscle', '근육층: 세로근', 220, 'muscularis', 'longitudinal muscle layer'),
-                                 ('circular_muscle', '근육층: 돌림근', 300, 'smooth_muscle', 'circular muscle layer'), ('submucosa', '점막하층(혈관·신경얼기)', 300, 'submucosa', 'submucosa'),
-                                 ('muscularis_mucosae', '점막근층', 40, 'smooth_muscle', 'muscularis mucosae'), ('mucosa', '점막(상피·고유판)', 150, 'mucosa', 'mucosa')):
-        S.add(key, B.slab(key, W, D, th, z, mat, res=12), 'layers', ko, go)
-        z += th
-    vil = [lib.cylinder(f'v{i}', 45, 450, loc=(-W / 2 + 80 + i * 120, 0, z + 225), seg=16, r2=35) for i in range(13)]
-    S.add('villi', lib.join(vil, 'villi', 'villus'), 'layers', '융모', 'intestinal villus')
-    vs = [lib.cylinder(f'sv{i}', 25, D, loc=(-600 + i * 400, 0, 750), seg=12, axis='Y') for i in range(4)]
-    S.add('submucosal_vessels', lib.join(vs, 'submucosal_vessels', 'capillary'), 'vessels', '점막하 혈관', 'blood vessel')
-    pl = [lib.sphere(f'mp{i}', 30, loc=(-650 + i * 260, 0, 280), seg=10, rings=6, scale=(1.5, 1, 0.6)) for i in range(6)]
-    S.add('myenteric_plexus', lib.join(pl, 'myenteric_plexus_ganglia', 'axon'), 'nerves', '근육층사이 신경얼기(신경절)', 'myenteric nerve plexus')
 
 
-def gastric_gland(S):
-    """위샘(단위 µm): 위오목 → 목 → 몸통·바닥. 표면점액세포·목점액세포·벽세포·주세포."""
-    rng = S.rng
-    lumen = lib.tube('gland_lumen', [(0, 0, 400), (0, 0, -300)], 10, material='air')
-    S.add('gland_lumen', lumen, 'structure', '위샘 내강', 'gastric gland lumen')
-    S.add('gastric_pit', lib.cylinder('gastric_pit', 45, 120, loc=(0, 0, 360), seg=20, material='mucus'), 'structure', '위오목(표면점액세포)', 'gastric pit')
-    upper = B.on_cylinder(22, 260, 10, 9, inward=True, axis='Z', scale=0.5)
-    upper = [Matrix.Translation((0, 0, 140)) @ m for m in upper]
-    lower = B.on_cylinder(22, 280, 10, 10, inward=True, axis='Z', scale=0.5)
-    lower = [Matrix.Translation((0, 0, -160)) @ m for m in lower]
-    S.cell_array('cell.parietal', [m for i, m in enumerate(upper) if i % 2 == 0] + [m for i, m in enumerate(lower) if i % 4 == 0], 'cells', '벽세포(위산·내인자)', key='parietal', size=0.6, keep=('mito',))
-    S.cell_array('cell.chief', [m for i, m in enumerate(lower) if i % 4] , 'cells', '주세포(펩시노젠)', key='chief', keep=('granules',))
-    S.cell_array('cell.goblet', [m for i, m in enumerate(upper) if i % 2], 'cells', '목점액세포(점액)', key='mucous_neck', size=0.5)
-    S.anchor('acid', '위산 분비(벽세포)', 'gland_lumen', (0, 0, 140), 'secretion')
-    S.anchor('pepsinogen', '펩시노젠 분비(주세포)', 'gland_lumen', (0, 0, -160), 'secretion')
 
 
-def hepatic_lobule(S):
-    """간소엽(단위 µm): 육각형 소엽, 중심정맥, 모서리 문맥역(문맥·간동맥·담관), 간세포판, 굴모세혈관, 쿠퍼세포, 담세관."""
-    rng = S.rng
-    R, H = 500, 300
-    S.add('central_vein', lib.cylinder('central_vein', 35, H, seg=20, material='central_vein'), 'vessels', '중심정맥', 'central vein of liver')
-    triads = []
-    for k in range(6):
-        a = k * math.pi / 3
-        c = Vector((R * math.cos(a), R * math.sin(a), 0))
-        pv = lib.cylinder(f'pv{k}', 26, H, loc=tuple(c), seg=14)
-        ha = lib.cylinder(f'ha{k}', 10, H, loc=tuple(c + Vector((30, 20, 0))), seg=10)
-        bd = lib.cylinder(f'bd{k}', 9, H, loc=tuple(c + Vector((-25, 28, 0))), seg=10)
-        triads.append((pv, ha, bd))
-        S.anchor(f'portal_triad_{k}', f'문맥역 {k + 1}', 'portal_vein_branches', tuple(c), 'inflow')
-    S.add('portal_vein', lib.join([t[0] for t in triads], 'portal_vein_branches', 'portal_vein'), 'vessels', '간문맥 가지(문맥역)', 'portal vein')
-    S.add('hepatic_artery', lib.join([t[1] for t in triads], 'hepatic_artery_branches', 'hepatic_artery'), 'vessels', '간동맥 가지(문맥역)', 'hepatic artery')
-    S.add('bile_ductules', lib.join([t[2] for t in triads], 'bile_ducts_interlobular', 'bile'), 'bile', '소엽사이 담관(문맥역)', 'bile duct')
-    sin, plates, canal = [], [], []
-    for k in range(24):
-        a = k * math.pi / 12
-        d = Vector((math.cos(a), math.sin(a), 0))
-        sin.append(lib.tube(f'sn{k}', [tuple(d * 45), tuple(d * (R - 30))], 7, res=6))
-        canal.append(lib.tube(f'bc{k}', [tuple(d * (R - 40) + Vector((0, 0, 8))), tuple(d * 50 + Vector((0, 0, 8)))], 1.2, res=4))
-    S.add('sinusoids', lib.join(sin, 'hepatic_sinusoids', 'sinusoid'), 'vessels', '간굴모세혈관(문맥역 → 중심정맥)', 'hepatic sinusoid')
-    S.add('bile_canaliculi', lib.join(canal, 'bile_canaliculi', 'bile'), 'bile', '담세관(중심 → 문맥역, 혈류와 반대)', 'bile canaliculus')
-    mats = []
-    for k in range(24):
-        a = (k + 0.5) * math.pi / 12
-        for j in range(1, 9):
-            r = 45 + j * 52
-            for zz in (-60, 0, 60):
-                mats.append(lib.trs((r * math.cos(a), r * math.sin(a), zz), Quaternion((0, 0, 1), a), 0.75))
-    S.cell_array('cell.hepatocyte', mats, 'cells', '간세포판(간세포)', key='hepatocyte', keep=())
-    S.cell_array('cell.kupffer', [lib.trs((r * math.cos(k * math.pi / 12), r * math.sin(k * math.pi / 12), 20), Quaternion((0, 0, 1), k * math.pi / 12)) for k in range(0, 24, 3) for r in (180, 330)],
-                 'cells', '쿠퍼세포(굴 안 대식세포)', key='kupffer')
-    S.anchor('outflow', '중심정맥으로 나감', 'central_vein', (0, 0, 0), 'outflow')
-
-
-def pancreas_islet(S):
-    rng = S.rng
-    S.add('islet_capsule', lib.sphere('islet_boundary', 110, seg=24, rings=12, material='islet'), 'islet', '췌장섬 경계(반투명)', 'islet of Langerhans')
-    bpy.data.objects['islet_boundary'].data.materials[0] = lib.mat('ecm')
-    pts = lib.sample_in_ellipsoid(rng, 120, (95, 95, 95))
-    beta = [lib.trs(p, lib.rand_quat(rng), 0.9) for p in pts if p.length < 60]
-    alpha = [lib.trs(p, lib.rand_quat(rng), 0.9) for p in pts if 60 <= p.length < 85]
-    delta = [lib.trs(p, lib.rand_quat(rng), 0.9) for p in pts if p.length >= 85]
-    S.cell_array('cell.pancreatic_beta', beta, 'cells', '베타세포(인슐린, 사람 섬에서는 고르게 섞여 있음 — 여기서는 구분 쉽게 가운데에)', key='beta', keep=('granules',))
-    S.cell_array('cell.pancreatic_alpha', alpha, 'cells', '알파세포(글루카곤)', key='alpha', keep=('granules',))
-    S.cell_array('cell.pancreatic_delta', delta, 'cells', '델타세포(소마토스타틴)', key='delta', keep=('granules',))
-    S.add('islet_capillaries', _tube_net('islet_capillaries', rng, (0, 0, 0), 70, 8, 4, 'capillary'), 'vessels', '섬 모세혈관(호르몬 → 혈액)', 'capillary')
-    acini = [lib.trs(Vector(c) + m.translation, m.to_quaternion()) for c in ((220, 0, 0), (-200, 80, 0), (0, -220, 40)) for m in B.on_sphere(30, 16, inward=True)]
-    S.cell_array('cell.chief', acini, 'exocrine', '샘꽈리세포(외분비 — 소화효소)', key='acinar', keep=('granules',))
-    S.anchor('insulin_release', '인슐린 분비 → 모세혈관', 'islet_capillaries', (0, 0, 0), 'secretion')
 
 
 def thyroid_follicles(S):
@@ -736,59 +526,10 @@ def skin(S):
 # =====================================================================================
 # 생식
 # =====================================================================================
-def seminiferous_tubule(S):
-    rng = S.rng
-    L = 300
-    S.add('basement', lib.cylinder('tubule_wall_basement', 110, L, seg=40, axis='X', cap=False, material='basement'), 'tubule', '정세관 벽(바닥막·근양세포)', 'seminiferous tubule')
-    S.cell_array('cell.sertoli', [m for m in B.on_cylinder(100, L, 12, 4, inward=True, scale=0.7)], 'cells', '세르톨리세포(바닥 → 내강)', key='sertoli', keep=())
-    sg = [m for m in B.on_cylinder(95, L, 30, 6, inward=True, scale=0.5, phase=0.5)]
-    S.cell_array('cell.t_lymphocyte', sg, 'cells', '정원세포·정모세포(둥근 세포로 단순화 — 발달 단계별 모양 차이는 표시하지 않음)', key='spermatogonia')
-    spz = []
-    for i in range(30):
-        a = rng.uniform(0, math.tau)
-        p = Vector((rng.uniform(-L / 2, L / 2), 40 * math.cos(a), 40 * math.sin(a)))
-        spz.append(lib.trs(p, Vector((1, 0, 0)).rotation_difference(-Vector((0, math.cos(a), math.sin(a)))), 0.9))
-    S.cell_array('cell.spermatozoon', spz, 'cells', '정자(내강 쪽)', key='sperm')
-    S.cell_array('cell.leydig', [lib.trs((rng.uniform(-120, 120), 130 * math.cos(a), 130 * math.sin(a)), scale=1.0) for a in (0.3, 1.2, 2.6, 3.9, 5.1)], 'interstitium', '레이디히세포(간질, 테스토스테론)', key='leydig')
-    S.anchor('lumen', '정세관 내강', 'tubule_wall_basement', (0, 0, 0), 'lumen')
 
 
-def ovarian_follicles(S):
-    """난포 발달 단계(단위 µm, 크기 교육용 축소 배치): 원시 → 일차 → 이차 → 성숙(그라프) 난포."""
-    rng = S.rng
-    stages = (('primordial', '원시난포', 25, 0, 1), ('primary', '일차난포', 50, 1, 1), ('secondary', '이차난포(난포강 생김)', 120, 3, 2), ('graafian', '성숙난포(그라프)', 260, 6, 3))
-    x = -500
-    for key, ko, R, layers, theca in stages:
-        x += R + 60
-        S.cell_array('cell.oocyte', [lib.trs((x - (R * 0.4 if key == 'graafian' else 0), 0, 0), scale=min(0.6, 0.15 + R / 600))], key, f'{ko}: 난모세포', key=f'oocyte_{key}', keep=())
-        gm = []
-        for l in range(layers):
-            rr = 30 + l * 18 if key != 'graafian' else 90 + l * 25
-            gm += [lib.trs(Vector((x, 0, 0)) + m.translation, m.to_quaternion(), 0.35) for m in B.on_sphere(rr if key != 'graafian' else R * 0.85, 40 + l * 10, inward=True)]
-        if gm:
-            S.cell_array('cell.cuboidal_epithelial', gm, key, f'{ko}: 과립막세포', key=f'granulosa_{key}')
-        if key in ('secondary', 'graafian'):
-            S.add(f'antrum_{key}', lib.sphere(f'antrum_{key}', R * 0.6, loc=(x + R * 0.15, 0, 0), seg=20, rings=10, material='antrum'), key, f'{ko}: 난포강(난포액)', 'antrum')
-        if theca > 1:
-            S.add(f'theca_{key}', lib.sphere(f'theca_{key}', R, loc=(x, 0, 0), seg=24, rings=12, material='theca'), key, f'{ko}: 난포막(속막·바깥막)', 'theca')
-            bpy.data.objects[f'theca_{key}'].data.materials[0] = lib.mat('ecm')
-        x += R
-    S.anchor('ovulation', '배란 지점(성숙난포)', 'theca_graafian', (x - 260, 0, 260), 'event')
 
 
-def endometrium(S):
-    rng = S.rng
-    S.add('myometrium', B.slab('myometrium', 800, 400, 300, 0, 'smooth_muscle', res=8), 'layers', '자궁근육층', 'myometrium')
-    S.add('basal_layer', B.slab('endometrium_basal_layer', 800, 400, 120, 300, 'endometrium', res=8), 'layers', '자궁내막 바닥층(월경 때 남음)', 'stratum basalis of endometrium')
-    S.add('functional_layer', B.slab('endometrium_functional_layer', 800, 400, 400, 420, 'mucosa', res=8), 'layers', '자궁내막 기능층(월경 때 떨어짐)', 'stratum functionalis of endometrium')
-    glands = [lib.tube(f'ug{i}', lib.smooth_path([(-350 + i * 70, 0, 820), (-345 + i * 70 + 15 * math.sin(i), 20, 600), (-350 + i * 70, 0, 360)], 6), 14) for i in range(11)]
-    S.add('uterine_glands', lib.join(glands, 'uterine_glands', 'gland'), 'layers', '자궁샘', 'uterine gland')
-    spir = []
-    for i in range(4):
-        pts = [(-300 + i * 200 + 25 * math.cos(t * 0.8), 25 * math.sin(t * 0.8) + 80, 300 + t * 18) for t in range(28)]
-        spir.append(lib.tube(f'sa{i}', pts, 6))
-    S.add('spiral_arteries', lib.join(spir, 'spiral_arteries', 'artery_wall'), 'vessels', '나선동맥', 'spiral artery')
-    S.anchor('implantation', '착상 지점(기능층 표면)', 'endometrium_functional_layer', (0, 0, 820), 'event')
 
 
 def placental_villus(S):

@@ -1,6 +1,6 @@
 # 미세 해부학 라이브러리 확보 현황 (STEP 05-C)
 
-생성: `tools/anatomy/make_micro_catalog.py` (2026-11-29).
+생성: `tools/anatomy/make_micro_catalog.py` (2026-11-30).
 - 모든 미세 모델은 독립 확대 장면이다.
 - 절차 생성 모델은 교육용 개념 모델이며, 분자는 PDB 실험 구조 또는 CCD 표준 좌표다.
 - 전문가 검토 전이다.
@@ -10,30 +10,30 @@
 
 | 항목 | 값 |
 |---|---|
-| 미세 모델(장면) | 152 |
-| 수준 CELL | 56 |
+| 미세 모델(장면) | 173 |
+| 수준 CELL | 70 |
 | 수준 ORGANELLE | 8 |
 | 수준 MEMBRANE | 2 |
 | 수준 TISSUE | 19 |
-| 수준 FUNCTIONAL_UNIT | 29 |
+| 수준 FUNCTIONAL_UNIT | 36 |
 | 수준 MOLECULAR_COMPLEX | 20 |
 | 수준 MOLECULE | 18 |
-| 관찰·선택 가능한 구성 요소 | 1,039 |
-| Registry 개념에 연결된 모델 | 108 |
-| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 428 |
+| 관찰·선택 가능한 구성 요소 | 1,280 |
+| Registry 개념에 연결된 모델 | 127 |
+| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 576 |
 | 실험 구조(PDB) | 20 |
 | 표준 좌표(CCD) | 18 |
-| 절차 생성 개념 모델 | 114 |
+| 절차 생성 개념 모델 | 135 |
 | 예측 구조(AlphaFold) | 0 |
 | 영상 기반 | 0 |
 | 전문가 검토 완료 | 0 |
 | JSON 조립 사양 장면 | 6 |
-| 상호작용 지점(Anchor) | 98 |
-| GLB 파일 | 152 |
-| 파일 크기(byte) | 15,292,676 |
-| 저장 삼각형 | 2,375,694 |
+| 상호작용 지점(Anchor) | 122 |
+| GLB 파일 | 173 |
+| 파일 크기(byte) | 16,515,620 |
+| 저장 삼각형 | 2,588,682 |
 | 기준 목록 항목 | 139 |
-|   └ 모델 있음 | 124 |
+|   └ 모델 있음 | 129 |
 
 ## 2. 기준 목록(요구서 6~23장)
 
@@ -67,21 +67,21 @@
 | 구조 | 상태 | 모델 |
 |---|---|---|
 | 적혈구 | 있음 | cell.erythrocyte |
-| 혈소판 | 있음 | cell.platelet, tis.blood |
-| 백혈구 5종 | 있음 | cell.neutrophil, tis.blood |
+| 혈소판 | 있음 | cell.platelet, fu.wound_healing_stages, tis.blood |
+| 백혈구 5종 | 있음 | cell.neutrophil, fu.wound_healing_stages, tis.blood |
 | 대식세포 | 있음 | cell.macrophage |
 | 림프구 T·B·NK | 있음 | cell.nk_cell |
 | 형질세포 | 있음 | cell.plasma_cell |
 | 비만세포 | 있음 | cell.mast_cell |
-| 가지세포 | 있음 | cell.dendritic_cell |
+| 가지세포 | 있음 | cell.dendritic_cell, cell.neuron_multipolar |
 | 상피세포 | 있음 | cell.squamous_epithelial |
-| 내피세포 | 있음 | cell.endothelial |
-| 섬유아세포 | 있음 | cell.fibroblast, tis.loose_ct |
+| 내피세포 | 있음 | cell.endothelial, fu.blood_brain_barrier |
+| 섬유아세포 | 있음 | cell.fibroblast, fu.wound_healing_stages, tis.loose_ct |
 | 지방세포 | 있음 | cell.adipocyte, fu.skin, tis.adipose |
 | 근육세포 3종 | 있음 | cell.cardiomyocyte, tis.cardiac_muscle |
 | 뼈세포 3종 | 있음 | cell.osteoclast, fu.bone_tissue |
 | 연골세포 | 있음 | cell.chondrocyte, fu.articular_cartilage, tis.hyaline_cartilage |
-| 뉴런 | 있음 | cell.neuron_multipolar, tis.nervous |
+| 뉴런 | 있음 | cell.bipolar_retinal, cell.neuron_multipolar, fu.blood_brain_barrier |
 | 신경아교세포 | 있음 | cell.astrocyte |
 | 폐포세포 | 있음 | cell.type1_pneumocyte, cell.type2_pneumocyte |
 | 간세포 | 있음 | cell.hepatocyte, fu.hepatic_lobule |
@@ -95,7 +95,7 @@
 | 정자 | 있음 | cell.spermatozoon |
 | 난자 | 있음 | cell.oocyte, fu.ovarian_follicles |
 | 줄기세포(조혈 등) | 없음 |  |
-| 감각수용세포(막대·원뿔·털세포) | 없음 |  |
+| 감각수용세포(막대·원뿔·털세포) | 있음 | cell.hair_cell |
 
 ### 세포소기관
 
@@ -104,17 +104,17 @@
 | 세포막 | 있음 | mem.plasma_membrane_transport, org.cell_overview, org.vesicle_traffic |
 | 핵·핵막·핵공·핵소체 | 있음 | cell.alveolar_macrophage, cell.astrocyte, cell.b_lymphocyte |
 | 미토콘드리아 | 있음 | cell.alveolar_macrophage, cell.b_lymphocyte, cell.basophil |
-| 거친면·매끈면 소포체 | 있음 | cell.b_lymphocyte, cell.chief, cell.chondrocyte |
-| 골지체 | 있음 | cell.chief, cell.chondrocyte, cell.columnar_epithelial |
+| 거친면·매끈면 소포체 | 있음 | cell.b_lymphocyte, cell.bipolar_retinal, cell.chief |
+| 골지체 | 있음 | cell.bipolar_retinal, cell.chief, cell.chondrocyte |
 | 리소좀 | 있음 | cell.alveolar_macrophage, cell.dendritic_cell, cell.hepatocyte |
 | 퍼옥시좀 | 있음 | cell.hepatocyte, org.cell_overview, org.lysosome_peroxisome |
-| 리보솜 | 있음 | cell.b_lymphocyte, cell.chief, cell.chondrocyte |
+| 리보솜 | 있음 | cell.b_lymphocyte, cell.bipolar_retinal, cell.chief |
 | 세포골격 | 있음 | cell.platelet, org.cytoskeleton |
-| 중심체 | 있음 | org.cell_overview, org.centrosome |
-| 섬모·편모 | 있음 | cell.ciliated_epithelial, cell.spermatozoon, fu.bronchiole_wall |
-| 미세융모 | 있음 | cell.distal_tubule, cell.enterocyte, cell.proximal_tubule |
-| 소포·세포내섭취·세포외배출 | 있음 | cell.alveolar_macrophage, cell.collecting_duct_principal, cell.dendritic_cell |
-| 세포연접(밀착·부착·간극) | 있음 | fu.nmj |
+| 중심체 | 있음 | cell.spermatozoon, org.cell_overview, org.centrosome |
+| 섬모·편모 | 있음 | cell.ciliated_epithelial, cell.ependymal, cell.hair_cell |
+| 미세융모 | 있음 | cell.collecting_duct_intercalated, cell.distal_tubule, cell.enterocyte |
+| 소포·세포내섭취·세포외배출 | 있음 | cell.alveolar_macrophage, cell.collecting_duct_intercalated, cell.collecting_duct_principal |
+| 세포연접(밀착·부착·간극) | 있음 | fu.blood_brain_barrier, fu.nmj |
 | 엔도솜 | 없음 |  |
 | 지방 방울 | 있음 | cell.adipocyte, cell.chondrocyte, cell.enterocyte |
 
@@ -137,15 +137,15 @@
 | 헤모글로빈 | 있음 | mol.hemoglobin_deoxy, mol.hemoglobin_oxy |
 | 미오글로빈 | 없음 |  |
 | 액틴·미오신 | 있음 | mol.actin, mol.myosin_s1, org.cell_overview |
-| 콜라겐 | 있음 | tis.dense_regular_ct, tis.extracellular_matrix, tis.loose_ct |
-| 인슐린 | 있음 | mol.insulin |
+| 콜라겐 | 있음 | fu.wound_healing_stages, tis.dense_regular_ct, tis.extracellular_matrix |
+| 인슐린 | 있음 | fu.pancreas_islet, mol.insulin |
 | ATP | 있음 | mol.atp |
 | 포도당 | 있음 | mem.plasma_membrane_transport, mol.glucose_alpha, mol.glucose_beta |
 | DNA | 있음 | org.mitochondrion |
 | 항체 | 있음 | mol.igg_antibody |
 | 효소 | 있음 | mol.ace, org.mitochondrion |
 | 신경전달물질 | 있음 | mol.acetylcholine, mol.acetylcholinesterase, mol.nachr |
-| 호르몬(스테로이드) | 없음 |  |
+| 호르몬(스테로이드) | 있음 | fu.seminiferous_tubule |
 | 예측 구조(AlphaFold) | 없음 |  |
 
 ### 호흡계
@@ -166,9 +166,9 @@
 | 콩팥소체 | 있음 | fu.renal_corpuscle |
 | 여과 장벽 | 있음 | fu.filtration_barrier |
 | 근위세뇨관 단면 | 있음 | fu.proximal_tubule_section |
-| 집합관 | 있음 | cell.collecting_duct_principal, fu.nephron |
+| 집합관 | 있음 | cell.collecting_duct_intercalated, cell.collecting_duct_principal, fu.nephron |
 | 방광 이행상피 | 있음 | tis.transitional |
-| 토리곁장치 | 있음 | fu.renal_corpuscle |
+| 토리곁장치 | 있음 | fu.renal_corpuscle, fu.vestibular_macula |
 
 ### 심혈관계
 
@@ -185,12 +185,12 @@
 
 | 구조 | 상태 | 모델 |
 |---|---|---|
-| 뉴런 | 있음 | cell.neuron_multipolar, tis.nervous |
+| 뉴런 | 있음 | cell.bipolar_retinal, cell.neuron_multipolar, fu.blood_brain_barrier |
 | 시냅스 | 있음 | fu.synapse |
 | 신경근육접합부 | 있음 | fu.nmj |
-| 말이집 신경섬유·랑비에 결절 | 있음 | tis.myelinated_fiber |
+| 말이집 신경섬유·랑비에 결절 | 있음 | tis.myelinated_fiber, tis.nervous |
 | 말초신경 단면 | 있음 | tis.peripheral_nerve |
-| 혈액뇌장벽 | 없음 |  |
+| 혈액뇌장벽 | 있음 | fu.blood_brain_barrier |
 
 ### 근육
 
@@ -219,7 +219,7 @@
 | 갑상샘 소포 | 있음 | fu.thyroid_follicles |
 | 부신 피질 띠 | 있음 | fu.adrenal_cortex |
 | 이자섬 | 있음 | fu.pancreas_islet |
-| 뇌하수체 | 없음 |  |
+| 뇌하수체 | 있음 | cell.pituitary_acidophil, cell.pituitary_basophil, fu.pituitary |
 
 ### 림프·면역계
 
@@ -236,7 +236,7 @@
 |---|---|---|
 | 피부 단면(표피·진피·피하) | 있음 | fu.skin |
 | 털집·땀샘·피지샘 | 있음 | fu.skin |
-| 손상 피부·상처 치유(정상과 분리) | 없음 |  |
+| 손상 피부·상처 치유(정상과 분리) | 있음 | fu.burn_depth, fu.wound_healing_stages |
 
 ### 뼈·관절
 
@@ -264,17 +264,17 @@
 | `cell.erythrocyte` | 적혈구 | CELL | PROCEDURAL_CONCEPTUAL | 1 | 2,560 | 7 |
 | `cell.platelet` | 혈소판 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 1,344 | 9 |
 | `cell.neutrophil` | 호중구 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,876 | 17 |
-| `cell.eosinophil` | 호산구 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 2,824 | 13 |
+| `cell.eosinophil` | 호산구 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 2,824 | 14 |
 | `cell.basophil` | 호염기구 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 2,504 | 13 |
 | `cell.monocyte` | 단핵구 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,740 | 14 |
 | `cell.macrophage` | 대식세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 5,468 | 23 |
 | `cell.t_lymphocyte` | T림프구 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,664 | 14 |
-| `cell.b_lymphocyte` | B림프구 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 3,236 | 18 |
+| `cell.b_lymphocyte` | B림프구 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 3,236 | 17 |
 | `cell.nk_cell` | 자연살해세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 3,064 | 16 |
 | `cell.plasma_cell` | 형질세포 | CELL | PROCEDURAL_CONCEPTUAL | 9 | 7,448 | 28 |
 | `cell.mast_cell` | 비만세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 4,184 | 18 |
-| `cell.dendritic_cell` | 수지상세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 4,860 | 22 |
-| `cell.squamous_epithelial` | 편평상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 3 | 1,992 | 9 |
+| `cell.dendritic_cell` | 수지상세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 4,860 | 21 |
+| `cell.squamous_epithelial` | 편평상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 3 | 1,992 | 10 |
 | `cell.cuboidal_epithelial` | 입방상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,452 | 16 |
 | `cell.columnar_epithelial` | 원주상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 5,888 | 24 |
 | `cell.ciliated_epithelial` | 섬모상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 8,272 | 28 |
@@ -282,14 +282,14 @@
 | `cell.endothelial` | 혈관내피세포 | CELL | PROCEDURAL_CONCEPTUAL | 3 | 1,672 | 8 |
 | `cell.fibroblast` | 섬유아세포 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 4,904 | 21 |
 | `cell.adipocyte` | 지방세포 | CELL | PROCEDURAL_CONCEPTUAL | 3 | 2,464 | 11 |
-| `cell.smooth_muscle` | 평활근세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,656 | 15 |
+| `cell.smooth_muscle` | 평활근세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,656 | 16 |
 | `cell.skeletal_muscle_fiber` | 골격근섬유 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 6,084 | 17 |
 | `cell.cardiomyocyte` | 심근세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 9,264 | 28 |
 | `cell.osteoblast` | 조골세포 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 4,600 | 19 |
 | `cell.osteoclast` | 파골세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 6,684 | 22 |
-| `cell.osteocyte` | 골세포 | CELL | PROCEDURAL_CONCEPTUAL | 3 | 5,032 | 18 |
+| `cell.osteocyte` | 골세포 | CELL | PROCEDURAL_CONCEPTUAL | 3 | 5,032 | 19 |
 | `cell.chondrocyte` | 연골세포 | CELL | PROCEDURAL_CONCEPTUAL | 8 | 4,148 | 21 |
-| `cell.neuron_multipolar` | 뉴런(다극) | CELL | PROCEDURAL_CONCEPTUAL | 13 | 10,716 | 43 |
+| `cell.neuron_multipolar` | 뉴런(다극) | CELL | PROCEDURAL_CONCEPTUAL | 14 | 15,072 | 52 |
 | `cell.schwann` | 슈반세포 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 2,408 | 12 |
 | `cell.oligodendrocyte` | 희소돌기아교세포 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 3,268 | 14 |
 | `cell.astrocyte` | 별아교세포 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 6,208 | 22 |
@@ -298,25 +298,39 @@
 | `cell.type2_pneumocyte` | 제2형 폐포세포 | CELL | PROCEDURAL_CONCEPTUAL | 8 | 4,696 | 22 |
 | `cell.alveolar_macrophage` | 폐포대식세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 4,904 | 22 |
 | `cell.hepatocyte` | 간세포 | CELL | PROCEDURAL_CONCEPTUAL | 10 | 10,508 | 40 |
-| `cell.proximal_tubule` | 근위세뇨관 상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 9,512 | 34 |
-| `cell.distal_tubule` | 원위세뇨관 상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 6,152 | 24 |
-| `cell.collecting_duct_principal` | 집합관 주세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,172 | 16 |
-| `cell.podocyte` | 족세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 5,964 | 20 |
-| `cell.pancreatic_alpha` | 췌장 알파세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 3,632 | 18 |
-| `cell.pancreatic_beta` | 췌장 베타세포 | CELL | PROCEDURAL_CONCEPTUAL | 8 | 5,316 | 24 |
-| `cell.pancreatic_delta` | 췌장 델타세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,912 | 14 |
-| `cell.parietal` | 벽세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 11,104 | 37 |
-| `cell.chief` | 주세포(위) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 5,472 | 22 |
-| `cell.enterocyte` | 장상피세포(흡수세포) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 5,872 | 23 |
-| `cell.kupffer` | 쿠퍼세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,800 | 17 |
+| `cell.proximal_tubule` | 토리쪽세관(근위세관) 상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 9,512 | 34 |
+| `cell.distal_tubule` | 먼쪽세관(원위세관) 상피세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 6,152 | 24 |
+| `cell.collecting_duct_principal` | 집합관 주세포(밝은세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,172 | 16 |
+| `cell.podocyte` | 발세포(족세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 5,964 | 20 |
+| `cell.pancreatic_alpha` | 이자섬 알파세포 | CELL | PROCEDURAL_CONCEPTUAL | 6 | 3,632 | 18 |
+| `cell.pancreatic_beta` | 이자섬 베타세포 | CELL | PROCEDURAL_CONCEPTUAL | 8 | 5,316 | 24 |
+| `cell.pancreatic_delta` | 이자섬 델타세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,912 | 15 |
+| `cell.parietal` | 벽세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 11,104 | 38 |
+| `cell.chief` | 으뜸세포(위, 주세포) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 5,472 | 22 |
+| `cell.enterocyte` | 창자 흡수상피세포(장상피세포) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 5,872 | 23 |
+| `cell.kupffer` | 별큰포식세포(쿠퍼세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,800 | 17 |
 | `cell.keratinocyte` | 각질형성세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,632 | 14 |
 | `cell.melanocyte` | 멜라닌세포 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 3,816 | 16 |
 | `cell.thyroid_follicular` | 갑상샘소포세포 | CELL | PROCEDURAL_CONCEPTUAL | 9 | 3,876 | 21 |
 | `cell.parafollicular` | 소포곁세포(C세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,304 | 16 |
-| `cell.sertoli` | 세르톨리세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,632 | 15 |
-| `cell.leydig` | 레이디히세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,624 | 17 |
-| `cell.spermatozoon` | 정자 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,936 | 14 |
-| `cell.oocyte` | 난자(이차 난모세포) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 14,992 | 47 |
+| `cell.sertoli` | 영양세포(세르톨리세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,632 | 16 |
+| `cell.leydig` | 사이질세포(레이디히세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,624 | 16 |
+| `cell.spermatozoon` | 정자 | CELL | PROCEDURAL_CONCEPTUAL | 7 | 4,132 | 16 |
+| `cell.oocyte` | 이차난모세포(난자) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 14,992 | 47 |
+| `cell.spermatogonium` | 정조세포 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 2,624 | 13 |
+| `cell.primary_spermatocyte` | 일차정모세포(분열 중인 정모세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,144 | 15 |
+| `cell.spermatid` | 정자세포 | CELL | PROCEDURAL_CONCEPTUAL | 4 | 2,264 | 12 |
+| `cell.pancreatic_acinar` | 이자꽈리세포(외분비세포) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 5,552 | 22 |
+| `cell.collecting_duct_intercalated` | 집합관 사이세포(어두운세포) | CELL | PROCEDURAL_CONCEPTUAL | 6 | 4,992 | 22 |
+| `cell.ependymal` | 뇌실막세포(상의세포) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,680 | 17 |
+| `cell.rod` | 막대세포(간상세포) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 3,408 | 15 |
+| `cell.cone` | 원뿔세포(원추세포) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 2,784 | 16 |
+| `cell.hair_cell` | 털세포(안뜰) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,236 | 12 |
+| `cell.bipolar_retinal` | 망막 양극세포 | CELL | PROCEDURAL_CONCEPTUAL | 11 | 8,980 | 66 |
+| `cell.ganglion_retinal` | 망막 신경절세포 | CELL | PROCEDURAL_CONCEPTUAL | 11 | 12,704 | 127 |
+| `cell.pituitary_acidophil` | 뇌하수체 앞엽 호산성세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,424 | 17 |
+| `cell.pituitary_basophil` | 뇌하수체 앞엽 호염기성세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,424 | 16 |
+| `cell.g_cell` | G세포(위, gastrin) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,792 | 14 |
 | `org.cell_overview` | 세포 내부(일반 동물세포, 잘라 본 모습) | ORGANELLE | PROCEDURAL_CONCEPTUAL | 17 | 19,388 | 91 |
 | `org.nucleus` | 핵(핵막·핵공·핵소체·염색질) | ORGANELLE | PROCEDURAL_CONCEPTUAL | 7 | 7,052 | 31 |
 | `org.mitochondrion` | 미토콘드리아(능선·ATP 합성효소) | ORGANELLE | PROCEDURAL_CONCEPTUAL | 6 | 2,420 | 20 |
@@ -332,35 +346,35 @@
 | `tis.simple_columnar` | 단층원주상피 | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 5,944 | 44 |
 | `tis.pseudostratified` | 거짓중층섬모원주상피 | TISSUE | PROCEDURAL_CONCEPTUAL | 6 | 23,268 | 86 |
 | `tis.stratified_squamous` | 중층편평상피 | TISSUE | PROCEDURAL_CONCEPTUAL | 6 | 17,728 | 98 |
-| `tis.transitional` | 이행상피 | TISSUE | PROCEDURAL_CONCEPTUAL | 6 | 16,848 | 70 |
-| `tis.glandular` | 샘상피(샘꽈리) | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 7,196 | 64 |
-| `tis.loose_ct` | 성긴결합조직 | TISSUE | PROCEDURAL_CONCEPTUAL | 9 | 34,348 | 111 |
-| `tis.dense_regular_ct` | 치밀규칙결합조직(힘줄) | TISSUE | PROCEDURAL_CONCEPTUAL | 2 | 12,776 | 39 |
+| `tis.transitional` | 이행상피 | TISSUE | PROCEDURAL_CONCEPTUAL | 6 | 16,848 | 69 |
+| `tis.glandular` | 샘상피(샘꽈리) | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 7,196 | 63 |
+| `tis.loose_ct` | 성긴결합조직 | TISSUE | PROCEDURAL_CONCEPTUAL | 9 | 34,348 | 110 |
+| `tis.dense_regular_ct` | 치밀규칙결합조직(힘줄) | TISSUE | PROCEDURAL_CONCEPTUAL | 2 | 12,776 | 38 |
 | `tis.adipose` | 지방조직 | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 5,272 | 30 |
-| `tis.hyaline_cartilage` | 유리연골 | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 13,364 | 33 |
+| `tis.hyaline_cartilage` | 유리연골 | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 13,364 | 34 |
 | `tis.blood` | 혈액(혈구·혈장) | TISSUE | PROCEDURAL_CONCEPTUAL | 8 | 12,820 | 75 |
 | `tis.extracellular_matrix` | 세포외기질 | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 11,928 | 40 |
 | `tis.skeletal_muscle` | 골격근 조직 | TISSUE | PROCEDURAL_CONCEPTUAL | 3 | 8,720 | 25 |
-| `tis.cardiac_muscle` | 심근 조직 | TISSUE | PROCEDURAL_CONCEPTUAL | 2 | 9,348 | 39 |
+| `tis.cardiac_muscle` | 심근 조직 | TISSUE | PROCEDURAL_CONCEPTUAL | 2 | 9,348 | 38 |
 | `tis.smooth_muscle` | 평활근 조직 | TISSUE | PROCEDURAL_CONCEPTUAL | 1 | 3,656 | 33 |
-| `tis.nervous` | 신경조직(뉴런·신경교세포) | TISSUE | PROCEDURAL_CONCEPTUAL | 5 | 23,728 | 107 |
+| `tis.nervous` | 신경조직(신경세포·신경아교세포·뇌실막) | TISSUE | PROCEDURAL_CONCEPTUAL | 9 | 32,840 | 152 |
 | `tis.peripheral_nerve` | 말초신경 단면 | TISSUE | PROCEDURAL_CONCEPTUAL | 5 | 6,592 | 20 |
-| `tis.myelinated_fiber` | 수초 신경섬유(랑비에결절) | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 2,636 | 11 |
+| `tis.myelinated_fiber` | 수초 신경섬유(랑비에결절) | TISSUE | PROCEDURAL_CONCEPTUAL | 4 | 2,636 | 10 |
 | `fu.alveolar_acinus` | 폐포·폐포관(호흡세기관지 → 폐포) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 11 | 44,064 | 134 |
 | `fu.respiratory_membrane` | 호흡막(기체 교환면) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 7 | 4,672 | 15 |
-| `fu.nephron` | 네프론(피질·수질옆 비교) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 16 | 7,488 | 34 |
-| `fu.renal_corpuscle` | 신소체·사구체옆장치 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 10 | 13,188 | 57 |
-| `fu.filtration_barrier` | 사구체 여과장벽 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 7 | 1,820 | 11 |
+| `fu.nephron` | 콩팥단위(네프론, 피질·수질옆 비교) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 25 | 7,916 | 42 |
+| `fu.renal_corpuscle` | 콩팥소체·사구체곁장치 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 12 | 14,468 | 62 |
+| `fu.filtration_barrier` | 콩팥여과장벽(사구체 여과장벽) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 9 | 2,460 | 13 |
 | `fu.vessel_walls` | 혈관벽(동맥·정맥·세동맥·세정맥) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 12 | 1,108 | 13 |
 | `fu.capillary_types` | 모세혈관 3형(연속·창·굴) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 8 | 5,810 | 22 |
 | `fu.synapse` | 화학적 시냅스 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 10 | 2,740 | 28 |
 | `fu.nmj` | 신경근접합부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 5 | 2,484 | 12 |
 | `fu.sarcomere` | 근절(근원섬유 마디, 수축 애니메이션) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 18 | 23,384 | 64 |
-| `fu.villus` | 장융모·장샘 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 19 | 20,936 | 255 |
-| `fu.gi_wall` | 소화관 벽 4층 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 9 | 5,588 | 15 |
-| `fu.gastric_gland` | 위샘(벽세포·주세포) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 5 | 15,608 | 102 |
-| `fu.hepatic_lobule` | 간소엽 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 8 | 6,212 | 105 |
-| `fu.pancreas_islet` | 췌장섬(랑게르한스섬)·샘꽈리 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 6 | 14,196 | 96 |
+| `fu.villus` | 창자융모·창자샘 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 28 | 12,236 | 224 |
+| `fu.gi_wall` | 소화관 벽 4층 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 16 | 8,192 | 27 |
+| `fu.gastric_gland` | 위샘(벽세포·으뜸세포·G세포) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 9 | 22,772 | 147 |
+| `fu.hepatic_lobule` | 간소엽 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 9 | 6,284 | 107 |
+| `fu.pancreas_islet` | 이자섬·이자꽈리 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 8 | 14,768 | 101 |
 | `fu.thyroid_follicles` | 갑상샘소포 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 12 | 20,284 | 176 |
 | `fu.adrenal_cortex` | 부신 피질·수질 층 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 7 | 3,196 | 10 |
 | `fu.lymph_node` | 림프절 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 8 | 6,188 | 26 |
@@ -368,13 +382,20 @@
 | `fu.spleen` | 비장 백색속질·적색속질 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 10 | 3,160 | 18 |
 | `fu.bone_tissue` | 골조직(골원·해면골·골수) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 9 | 23,996 | 99 |
 | `fu.articular_cartilage` | 관절연골 층 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 7 | 3,600 | 25 |
-| `fu.skin` | 피부 단면(정상) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 21 | 18,576 | 95 |
-| `fu.seminiferous_tubule` | 정세관·간질 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 5 | 9,816 | 92 |
-| `fu.ovarian_follicles` | 난포 발달 단계 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 11 | 66,880 | 306 |
-| `fu.endometrium` | 자궁내막·자궁샘 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 5 | 4,980 | 17 |
+| `fu.skin` | 피부 단면(정상) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 21 | 18,576 | 96 |
+| `fu.seminiferous_tubule` | 정세관·사이질 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 8 | 13,904 | 150 |
+| `fu.ovarian_follicles` | 난포 발달(원시~삼차난포·황체·백체) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 15 | 70,416 | 314 |
+| `fu.endometrium` | 자궁벽 층(자궁속막·자궁샘) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 6 | 5,300 | 18 |
 | `fu.placental_villus` | 태반 융모(임신 상태 모델) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 4 | 3,700 | 14 |
-| `fu.proximal_tubule_section` | 근위세뇨관 단면(재흡수·분비 지점) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 5 | 9,384 | 46 |
+| `fu.proximal_tubule_section` | 토리쪽세관(근위세관) 단면(재흡수·분비 지점) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 5 | 9,384 | 46 |
 | `fu.bronchiole_wall` | 세기관지 벽(섬모상피·평활근) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 4 | 8,888 | 94 |
+| `fu.blood_brain_barrier` | 혈액뇌장벽 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 7 | 23,312 | 93 |
+| `fu.retina` | 망막 층(빛수용기세포·양극세포·신경절세포) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 9 | 27,568 | 256 |
+| `fu.vestibular_macula` | 안뜰 반(털세포·평형모래막·이석) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 5 | 9,180 | 50 |
+| `fu.pituitary` | 시상하부–뇌하수체(앞엽·뒤엽·문맥) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 12 | 17,324 | 94 |
+| `fu.pressure_injury_stages` | 욕창(압력손상) 단계 비교 — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 36 | 23,084 | 50 |
+| `fu.burn_depth` | 화상 깊이(1·2·3도) — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 15 | 8,776 | 21 |
+| `fu.wound_healing_stages` | 상처치유 3단계 — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 19 | 16,068 | 78 |
 | `mol.hemoglobin_deoxy` | 헤모글로빈(탈산소형) | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 11 | 67,532 | 401 |
 | `mol.hemoglobin_oxy` | 헤모글로빈(산소형) | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 9 | 45,996 | 243 |
 | `mol.na_k_atpase` | Na⁺/K⁺-ATPase | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 15 | 120,396 | 1143 |

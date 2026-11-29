@@ -1,0 +1,71 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.blood_brain_barrier.paracellular_block",
+   "scene_id": "micro:fu.blood_brain_barrier",
+   "anatomical_id": "fu.blood_brain_barrier",
+   "object": {
+    "asset_id": "micro-fu-blood-brain-barrier",
+    "node": "tight_junctions"
+   },
+   "object_id": "micro-fu-blood-brain-barrier/tight_junctions",
+   "name_ko": "세포 사이 경로 차단(치밀결합)",
+   "name_en": "barrier",
+   "position": [
+    0.0,
+    0.0,
+    -0.66667
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "barrier",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.blood_brain_barrier.transcellular",
+   "scene_id": "micro:fu.blood_brain_barrier",
+   "anatomical_id": "fu.blood_brain_barrier",
+   "object": {
+    "asset_id": "micro-fu-blood-brain-barrier",
+    "node": "endothelial_cells"
+   },
+   "object_id": "micro-fu-blood-brain-barrier/endothelial_cells",
+   "name_ko": "세포를 통과하는 경로(운반체·확산)",
+   "name_en": "transport",
+   "position": [
+    1.66667,
+    0.71667,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.blood_brain_barrier.astro_signal",
+   "scene_id": "micro:fu.blood_brain_barrier",
+   "anatomical_id": "fu.blood_brain_barrier",
+   "object": {
+    "asset_id": "micro-fu-blood-brain-barrier",
+    "node": "perivascular_feet"
+   },
+   "object_id": "micro-fu-blood-brain-barrier/perivascular_feet",
+   "name_ko": "별아교세포가 치밀결합 형성을 자극",
+   "name_en": "signal",
+   "position": [
+    0.83333,
+    0.0,
+    -0.86667
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "signal",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

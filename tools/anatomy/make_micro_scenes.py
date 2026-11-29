@@ -25,18 +25,19 @@ PART_KO = {
     'rough_er': '거친면소포체', 'ribosomes': '리보솜', 'golgi': '골지체', 'lysosomes': '리소좀', 'peroxisomes': '과산화소체', 'vesicles': '소포',
     'granules': '과립', 'lipid_droplets': '지방 방울', 'lipid_droplet': '지방 방울', 'microvilli': '미세융모', 'cilia': '섬모',
     'mucus_granules': '점액 과립', 'melanin_granules': '멜라닌 과립', 'contractile_filaments': '수축 필라멘트(액틴·미오신 근사)',
-    'soma': '신경세포체', 'dendrites': '가지돌기', 'axon_hillock': '축삭둔덕', 'axon': '축삭', 'myelin_sheath': '수초', 'nodes_of_ranvier': '랑비에결절',
+    'soma': '신경세포체', 'dendrites': '가지돌기', 'axon_hillock': '축삭둔덕', 'axon': '축삭', 'myelin_sheath': '말이집(수초)', 'nodes_of_ranvier': '랑비에결절(유수신경결절)',
     'axon_terminals': '축삭말단', 'endfeet': '돌기 끝(혈관발·수초판)', 'sarcolemma': '근육세포막', 'nuclei_peripheral': '가장자리 핵(다핵)',
     'myofibrils_A_band': 'A대(어두운 띠)', 'myofibrils_I_band': 'I대(밝은 띠)', 'intercalated_discs': '사이원반', 'z_lines': 'Z선', 'nuclei': '핵(여러 개)',
     'cytoskeleton': '세포골격(미세관 고리)', 'primary_processes': '1차 돌기', 'foot_processes_pedicels': '발돌기', 'head_nucleus': '머리(핵)',
-    'acrosome': '첨체', 'midpiece': '중간부', 'mitochondrial_sheath': '미토콘드리아 나선', 'flagellum': '꼬리(편모)', 'zona_pellucida': '투명대',
+    'acrosome': '첨체', 'midpiece': '중간부분', 'mitochondrial_sheath': '미토콘드리아 나선', 'flagellum': '꼬리(편모)', 'zona_pellucida': '투명층(투명대)',
     'corona_radiata_cells': '부챗살관 세포',
+    'neck': '목', 'centriole': '중심소체', 'dendritic_spines': '가지돌기가시',   # 05-C+ 교재 용어(그림 19-4, 신경조직 강의)
 }
 PART_GO = {'membrane': 'plasma membrane', 'nucleus': 'nucleus', 'nucleolus': 'nucleolus', 'chromatin': 'chromatin', 'mitochondria': 'mitochondrion',
            'rough_er': 'rough endoplasmic reticulum', 'ribosomes': 'ribosome', 'golgi': 'Golgi apparatus', 'lysosomes': 'lysosome',
            'peroxisomes': 'peroxisome', 'microvilli': 'microvillus', 'cilia': 'cilium', 'lipid_droplets': 'lipid droplet', 'lipid_droplet': 'lipid droplet',
            'dendrites': 'dendrite', 'axon': 'axon', 'axon_hillock': 'axon hillock', 'myelin_sheath': 'myelin sheath', 'axon_terminals': 'axon terminus',
-           'nodes_of_ranvier': 'node of Ranvier', 'sarcolemma': 'sarcolemma', 'intercalated_discs': 'intercalated disc', 'z_lines': 'Z disc',
+           'nodes_of_ranvier': 'node of Ranvier', 'dendritic_spines': 'dendritic spine', 'centriole': 'centriole', 'sarcolemma': 'sarcolemma', 'intercalated_discs': 'intercalated disc', 'z_lines': 'Z disc',
            'acrosome': 'acrosomal vesicle', 'flagellum': 'sperm flagellum', 'zona_pellucida': 'zona pellucida', 'cytoskeleton': 'cytoskeleton',
            'soma': 'neuronal cell body', 'midpiece': 'sperm midpiece', 'nuclei': 'nucleus', 'nuclei_peripheral': 'nucleus', 'head_nucleus': 'nucleus'}
 LAYER_OF = {
@@ -85,6 +86,8 @@ def cell_scenes(specs, report, idx):
             lay = layer_of(part)
             layer_parts.setdefault(lay, []).append(sid)
             ko = PART_KO.get(part, part)
+            if part == 'rough_er' and aid.startswith('cell.neuron'):
+                ko = '호색소물질(니슬소체 · 거친면소포체)'   # 05-C+ 신경조직 강의 p5
             if part == 'granules':
                 ko = {'cell.neutrophil': '특수과립', 'cell.eosinophil': '호산성 과립', 'cell.basophil': '호염기성 과립', 'cell.mast_cell': '히스타민 과립',
                       'cell.nk_cell': '세포독성 과립', 'cell.pancreatic_alpha': '글루카곤 과립', 'cell.pancreatic_beta': '인슐린 과립',
@@ -183,6 +186,12 @@ def main():
                 by_id[cid]['parents'].append(m['id'])
     for m in models:
         m['children'] = sorted({x['id'] for x in models if m['id'] in x.get('parents', [])})
+    # 05-C+: 교재·강의 대조 결과(tools/references/make_evidence_registry.py가 만든 evidence.json)를 붙인다
+    ev_path = os.path.join(MICRO, 'evidence.json')
+    EV = common.jload(ev_path)['models'] if os.path.exists(ev_path) else {}
+    for m in models:
+        m['checks'] = (EV.get(m['id']) or {}).get('verification_checks', ['EXPERT_REVIEW_PENDING'])
+        m['condition'] = m.get('condition') or 'NORMAL'
     for m in models:
         write_scene(m, m.get('views'))
     index = {'generated_by': 'tools/anatomy/make_micro_scenes.py',
@@ -190,6 +199,7 @@ def main():
              'levels': ['TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MEMBRANE', 'MOLECULAR_COMPLEX', 'MOLECULE'],
              'models': [{'id': m['id'], 'level': m['level'], 'group': m.get('group'), 'group_ko': GROUP_KO.get(m.get('group'), m.get('group_ko', '')),
                          'ko': m['ko'], 'en': m['en'], 'systems': m['systems'], 'model_origin': m['model_origin'], 'verification': m['verification'],
+                         'checks': m['checks'], 'condition': m['condition'],
                          'registry_id': m.get('registry_id'), 'parents': m.get('parents', []), 'children': m.get('children', []),
                          'mechanisms': m.get('mechanisms', []), 'bytes': m['asset'].get('bytes'), 'triangles': m['asset'].get('triangles')}
                         for m in models]}

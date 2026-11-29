@@ -2,7 +2,7 @@
  "asset_id": "micro-fu-gi-wall",
  "micro_id": "fu.gi_wall",
  "file": "assets/anatomy/micro/functional-units/fu.gi_wall.glb",
- "sha256": "1681238e6329c16d26491d60655459346c562ff3da2225e522072abe709e185f",
+ "sha256": "04740f48807bd41f4aedac219014dbf357c6c073d69dc5a7314c7f8558fe58bc",
  "level": "FUNCTIONAL_UNIT",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -50,27 +50,69 @@
    ]
   },
   {
-   "id": "fu.gi_wall.mucosa",
+   "id": "fu.gi_wall.lamina_propria",
    "nodes": [
-    "mucosa"
+    "lamina_propria"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.epithelium",
+   "nodes": [
+    "epithelium"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.circular_fold",
+   "nodes": [
+    "circular_fold"
    ]
   },
   {
    "id": "fu.gi_wall.villi",
    "nodes": [
-    "villi"
+    "intestinal_villi"
    ]
   },
   {
-   "id": "fu.gi_wall.submucosal_vessels",
+   "id": "fu.gi_wall.mucosal_glands",
    "nodes": [
-    "submucosal_vessels"
+    "mucosal_glands_intestinal_glands"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.submucosal_glands",
+   "nodes": [
+    "submucosal_glands"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.submucosal_arteries",
+   "nodes": [
+    "submucosal_arteries"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.submucosal_veins",
+   "nodes": [
+    "submucosal_veins"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.lymphatic_vessels",
+   "nodes": [
+    "lymphatic_vessels"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.submucosal_plexus",
+   "nodes": [
+    "submucosal_plexus"
    ]
   },
   {
    "id": "fu.gi_wall.myenteric_plexus",
    "nodes": [
-    "myenteric_plexus_ganglia"
+    "myenteric_plexus"
    ]
   }
  ]

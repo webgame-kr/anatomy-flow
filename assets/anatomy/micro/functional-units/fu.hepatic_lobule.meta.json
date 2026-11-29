@@ -2,7 +2,7 @@
  "asset_id": "micro-fu-hepatic-lobule",
  "micro_id": "fu.hepatic_lobule",
  "file": "assets/anatomy/micro/functional-units/fu.hepatic_lobule.glb",
- "sha256": "badfe85f7719758038c8b9cce605753aeb8e4bbb587f13a1a9f770256aff3775",
+ "sha256": "91b1df82c5b0ab30d3c7120347cf1d775fb4f4955063b1ef44402171252462b8",
  "level": "FUNCTIONAL_UNIT",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -28,19 +28,25 @@
   {
    "id": "fu.hepatic_lobule.portal_vein",
    "nodes": [
-    "portal_vein_branches"
+    "interlobular_veins"
    ]
   },
   {
    "id": "fu.hepatic_lobule.hepatic_artery",
    "nodes": [
-    "hepatic_artery_branches"
+    "interlobular_arteries"
    ]
   },
   {
    "id": "fu.hepatic_lobule.bile_ductules",
    "nodes": [
-    "bile_ducts_interlobular"
+    "interlobular_bile_ducts"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.interlobular_septum",
+   "nodes": [
+    "interlobular_septum"
    ]
   },
   {

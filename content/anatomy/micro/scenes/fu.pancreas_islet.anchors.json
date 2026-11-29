@@ -10,12 +10,34 @@
     "node": "islet_capillaries"
    },
    "object_id": "micro-fu-pancreas-islet/islet_capillaries",
-   "name_ko": "인슐린 분비 → 모세혈관",
+   "name_ko": "insulin 분비 → 모세혈관",
    "name_en": "secretion",
    "position": [
     0.0,
     0.0,
     -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "secretion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.pancreas_islet.enzyme_release",
+   "scene_id": "micro:fu.pancreas_islet",
+   "anatomical_id": "fu.pancreas_islet",
+   "object": {
+    "asset_id": "micro-fu-pancreas-islet",
+    "node": "pancreatic_duct"
+   },
+   "object_id": "micro-fu-pancreas-islet/pancreatic_duct",
+   "name_ko": "소화효소 → 이자관 → 샘창자",
+   "name_en": "secretion",
+   "position": [
+    2.875,
+    0.0,
+    0.75
    ],
    "coordinate_space": "object_local",
    "optional_direction": null,

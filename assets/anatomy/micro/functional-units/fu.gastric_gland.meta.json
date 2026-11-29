@@ -2,7 +2,7 @@
  "asset_id": "micro-fu-gastric-gland",
  "micro_id": "fu.gastric_gland",
  "file": "assets/anatomy/micro/functional-units/fu.gastric_gland.glb",
- "sha256": "8080ca009ed1af87cf933828901cbca1b33befb9842799567fb1701b810f2c70",
+ "sha256": "66a1e944c04ccf99e0aabd370edbb772f11f7bb7fc26b7445caa09838238356e",
  "level": "FUNCTIONAL_UNIT",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -20,6 +20,12 @@
  },
  "components": [
   {
+   "id": "fu.gastric_gland.lamina_propria",
+   "nodes": [
+    "lamina_propria"
+   ]
+  },
+  {
    "id": "fu.gastric_gland.gland_lumen",
    "nodes": [
     "gland_lumen"
@@ -29,6 +35,28 @@
    "id": "fu.gastric_gland.gastric_pit",
    "nodes": [
     "gastric_pit"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland.cells_surface_mucous",
+   "nodes": [
+    "arrfugastric_glandsurface_mucousmembrane",
+    "arrfugastric_glandsurface_mucousnucleus",
+    "arrfugastric_glandsurface_mucousmucus",
+    "arrfugastric_glandsurface_mucousrer",
+    "arrfugastric_glandsurface_mucousrer_ribosomes",
+    "arrfugastric_glandsurface_mucousgolgi"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland.cells_mucous_neck",
+   "nodes": [
+    "arrfugastric_glandmucous_neckmembrane",
+    "arrfugastric_glandmucous_necknucleus",
+    "arrfugastric_glandmucous_neckmucus",
+    "arrfugastric_glandmucous_neckrer",
+    "arrfugastric_glandmucous_neckrer_ribosomes",
+    "arrfugastric_glandmucous_neckgolgi"
    ]
   },
   {
@@ -50,14 +78,21 @@
    ]
   },
   {
-   "id": "fu.gastric_gland.cells_mucous_neck",
+   "id": "fu.gastric_gland.cells_g_cell",
    "nodes": [
-    "arrfugastric_glandmucous_neckmembrane",
-    "arrfugastric_glandmucous_necknucleus",
-    "arrfugastric_glandmucous_neckmucus",
-    "arrfugastric_glandmucous_neckrer",
-    "arrfugastric_glandmucous_neckrer_ribosomes",
-    "arrfugastric_glandmucous_neckgolgi"
+    "arrfugastric_glandg_cellmembrane",
+    "arrfugastric_glandg_cellnucleus",
+    "arrfugastric_glandg_cellnucleolus",
+    "arrfugastric_glandg_cellgranules"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland.cells_smc",
+   "nodes": [
+    "arrfugastric_glandsmcmembrane",
+    "arrfugastric_glandsmcnucleus",
+    "arrfugastric_glandsmcnucleolus",
+    "arrfugastric_glandsmcfilaments"
    ]
   }
  ]

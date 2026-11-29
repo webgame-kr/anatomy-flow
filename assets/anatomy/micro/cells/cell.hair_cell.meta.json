@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-hair_cell",
+ "micro_id": "cell.hair_cell",
+ "file": "assets/anatomy/micro/cells/cell.hair_cell.glb",
+ "sha256": "5e7cbaac47c3ec8f963cba6c06f1fd34b74eb760858cdcbe9e612ae9d15837e9",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 20 µm",
+ "generator": {
+  "seed": 1064,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.hair_cell.cell_body",
+   "nodes": [
+    "cellhair_cellcell_body"
+   ]
+  },
+  {
+   "id": "cell.hair_cell.stereocilia",
+   "nodes": [
+    "cellhair_cellstereocilia"
+   ]
+  },
+  {
+   "id": "cell.hair_cell.synaptic_vesicles",
+   "nodes": [
+    "cellhair_cellsynaptic_vesicles"
+   ]
+  },
+  {
+   "id": "cell.hair_cell.nucleus",
+   "nodes": [
+    "cellhair_cellnucleus"
+   ]
+  },
+  {
+   "id": "cell.hair_cell.nucleolus",
+   "nodes": [
+    "cellhair_cellnucleolus"
+   ]
+  }
+ ]
+}

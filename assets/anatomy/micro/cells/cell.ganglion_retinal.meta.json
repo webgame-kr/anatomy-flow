@@ -1,0 +1,85 @@
+{
+ "asset_id": "micro-cell-ganglion_retinal",
+ "micro_id": "cell.ganglion_retinal",
+ "file": "assets/anatomy/micro/cells/cell.ganglion_retinal.glb",
+ "sha256": "51735c5630d2f904ea528a652b4082b1abe24e5ca7519704a7fa21a2ec7985ee",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 40 µm",
+ "generator": {
+  "seed": 1066,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.ganglion_retinal.soma",
+   "nodes": [
+    "cellganglion_retinalsoma"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.dendrites",
+   "nodes": [
+    "cellganglion_retinaldendrites"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.axon_hillock",
+   "nodes": [
+    "cellganglion_retinalaxon_hillock"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.axon",
+   "nodes": [
+    "cellganglion_retinalaxon"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.axon_terminals",
+   "nodes": [
+    "cellganglion_retinalaxon_terminals"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.nucleus",
+   "nodes": [
+    "cellganglion_retinalnucleus"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.nucleolus",
+   "nodes": [
+    "cellganglion_retinalnucleolus"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.mitochondria",
+   "nodes": [
+    "cellganglion_retinalmitochondria"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.rough_er",
+   "nodes": [
+    "cellganglion_retinalnissl_bodies_rough_er"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.ribosomes",
+   "nodes": [
+    "cellganglion_retinalrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.ganglion_retinal.golgi",
+   "nodes": [
+    "cellganglion_retinalgolgi"
+   ]
+  }
+ ]
+}

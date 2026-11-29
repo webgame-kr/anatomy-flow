@@ -1,0 +1,145 @@
+{
+ "asset_id": "micro-fu-wound-healing-stages",
+ "micro_id": "fu.wound_healing_stages",
+ "file": "assets/anatomy/micro/functional-units/fu.wound_healing_stages.glb",
+ "sha256": "ce8babb0a20d61afe22ee705afc1083e2217e0c8a4623a51c02c82f04b452e43",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+ "generator": {
+  "seed": 923,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "wound_healing_stages",
+   "um_per_m": 400,
+   "seed": 923
+  }
+ },
+ "components": [
+  {
+   "id": "fu.wound_healing_stages.inflammation_epidermis",
+   "nodes": [
+    "inflammation_epidermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.inflammation_dermis",
+   "nodes": [
+    "inflammation_dermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.inflammation_hypodermis",
+   "nodes": [
+    "inflammation_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.clot",
+   "nodes": [
+    "fibrin_clot"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.cells_platelets",
+   "nodes": [
+    "arrfuwound_healing_stagesplateletsmembrane",
+    "arrfuwound_healing_stagesplateletsgranules",
+    "arrfuwound_healing_stagesplateletsmitochondria",
+    "arrfuwound_healing_stagesplateletsmicrotubule_ring"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.cells_neutrophils",
+   "nodes": [
+    "arrfuwound_healing_stagesneutrophilsmembrane",
+    "arrfuwound_healing_stagesneutrophilsnucleus"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.cells_macrophages",
+   "nodes": [
+    "arrfuwound_healing_stagesmacrophagesmembrane",
+    "arrfuwound_healing_stagesmacrophagesnucleus",
+    "arrfuwound_healing_stagesmacrophagesnucleolus"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.formation_epidermis",
+   "nodes": [
+    "formation_epidermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.formation_dermis",
+   "nodes": [
+    "formation_dermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.formation_hypodermis",
+   "nodes": [
+    "formation_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.granulation",
+   "nodes": [
+    "granulation_tissue"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.cells_fibroblasts",
+   "nodes": [
+    "arrfuwound_healing_stagesfibroblastsmembrane",
+    "arrfuwound_healing_stagesfibroblastsnucleus",
+    "arrfuwound_healing_stagesfibroblastsnucleolus"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.new_capillaries",
+   "nodes": [
+    "new_capillaries"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.epithelial_migration",
+   "nodes": [
+    "migrating_epithelium"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.remodeling_epidermis",
+   "nodes": [
+    "remodeling_epidermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.remodeling_dermis",
+   "nodes": [
+    "remodeling_dermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.remodeling_hypodermis",
+   "nodes": [
+    "remodeling_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.collagen_realigned",
+   "nodes": [
+    "collagen_realigned"
+   ]
+  },
+  {
+   "id": "fu.wound_healing_stages.scar_contracted",
+   "nodes": [
+    "contracted_scar"
+   ]
+  }
+ ]
+}

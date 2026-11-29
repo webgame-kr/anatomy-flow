@@ -40,8 +40,22 @@
    "kind": "zoom_in"
   },
   {
+   "from": "fu.wound_healing_stages",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.platelet",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
    "from": "tis.blood",
    "from_level": "TISSUE",
+   "to": "cell.neutrophil",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.wound_healing_stages",
+   "from_level": "FUNCTIONAL_UNIT",
    "to": "cell.neutrophil",
    "to_level": "CELL",
    "kind": "zoom_in"
@@ -75,15 +89,15 @@
    "kind": "zoom_in"
   },
   {
-   "from": "tis.blood",
-   "from_level": "TISSUE",
-   "to": "cell.t_lymphocyte",
+   "from": "fu.wound_healing_stages",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.macrophage",
    "to_level": "CELL",
    "kind": "zoom_in"
   },
   {
-   "from": "fu.seminiferous_tubule",
-   "from_level": "FUNCTIONAL_UNIT",
+   "from": "tis.blood",
+   "from_level": "TISSUE",
    "to": "cell.t_lymphocyte",
    "to_level": "CELL",
    "kind": "zoom_in"
@@ -105,6 +119,13 @@
   {
    "from": "tis.stratified_squamous",
    "from_level": "TISSUE",
+   "to": "cell.squamous_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.ovarian_follicles",
+   "from_level": "FUNCTIONAL_UNIT",
    "to": "cell.squamous_epithelial",
    "to_level": "CELL",
    "kind": "zoom_in"
@@ -139,6 +160,13 @@
   },
   {
    "from": "fu.ovarian_follicles",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.cuboidal_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.vestibular_macula",
    "from_level": "FUNCTIONAL_UNIT",
    "to": "cell.cuboidal_epithelial",
    "to_level": "CELL",
@@ -215,6 +243,13 @@
    "kind": "zoom_in"
   },
   {
+   "from": "fu.wound_healing_stages",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.fibroblast",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
    "from": "tis.loose_ct",
    "from_level": "TISSUE",
    "to": "cell.adipocyte",
@@ -238,6 +273,20 @@
   {
    "from": "tis.smooth_muscle",
    "from_level": "TISSUE",
+   "to": "cell.smooth_muscle",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.villus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.smooth_muscle",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gastric_gland",
+   "from_level": "FUNCTIONAL_UNIT",
    "to": "cell.smooth_muscle",
    "to_level": "CELL",
    "kind": "zoom_in"
@@ -299,6 +348,13 @@
    "kind": "zoom_in"
   },
   {
+   "from": "fu.blood_brain_barrier",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.neuron_multipolar",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
    "from": "tis.nervous",
    "from_level": "TISSUE",
    "to": "cell.oligodendrocyte",
@@ -308,6 +364,13 @@
   {
    "from": "tis.nervous",
    "from_level": "TISSUE",
+   "to": "cell.astrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.blood_brain_barrier",
+   "from_level": "FUNCTIONAL_UNIT",
    "to": "cell.astrocyte",
    "to_level": "CELL",
    "kind": "zoom_in"
@@ -404,13 +467,6 @@
    "kind": "zoom_in"
   },
   {
-   "from": "fu.pancreas_islet",
-   "from_level": "FUNCTIONAL_UNIT",
-   "to": "cell.chief",
-   "to_level": "CELL",
-   "kind": "zoom_in"
-  },
-  {
    "from": "fu.villus",
    "from_level": "FUNCTIONAL_UNIT",
    "to": "cell.enterocyte",
@@ -484,6 +540,97 @@
    "from": "fu.ovarian_follicles",
    "from_level": "FUNCTIONAL_UNIT",
    "to": "cell.oocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.seminiferous_tubule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.spermatogonium",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.seminiferous_tubule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.primary_spermatocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.seminiferous_tubule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.spermatid",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.pancreatic_acinar",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.nervous",
+   "from_level": "TISSUE",
+   "to": "cell.ependymal",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.retina",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.rod",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.retina",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.cone",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.vestibular_macula",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.hair_cell",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.retina",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.bipolar_retinal",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.retina",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.ganglion_retinal",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pituitary",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.pituitary_acidophil",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pituitary",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.pituitary_basophil",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gastric_gland",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.g_cell",
    "to_level": "CELL",
    "kind": "zoom_in"
   },
@@ -1016,6 +1163,62 @@
    "from": "atlas:cv.left_lung",
    "from_level": "ORGAN",
    "to": "fu.bronchiole_wall",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.nervous",
+   "from_level": "TISSUE",
+   "to": "fu.blood_brain_barrier",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.brain",
+   "from_level": "ORGAN",
+   "to": "fu.blood_brain_barrier",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.eye",
+   "from_level": "ORGAN",
+   "to": "fu.retina",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.pituitary_gland",
+   "from_level": "ORGAN",
+   "to": "fu.pituitary",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.hypothalamus",
+   "from_level": "ORGAN",
+   "to": "fu.pituitary",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.pressure_injury_stages",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.burn_depth",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.wound_healing_stages",
    "to_level": "FUNCTIONAL_UNIT",
    "kind": "zoom_in"
   },

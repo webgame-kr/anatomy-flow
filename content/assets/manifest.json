@@ -73,12 +73,22 @@
     "bp3d-reg-brainstem-spinal",
     "bp3d-rep-brain",
     "micro-cell-astrocyte",
+    "micro-cell-bipolar_retinal",
+    "micro-cell-cone",
+    "micro-cell-ependymal",
+    "micro-cell-ganglion_retinal",
+    "micro-cell-hair_cell",
     "micro-cell-microglia",
     "micro-cell-neuron_multipolar",
     "micro-cell-oligodendrocyte",
+    "micro-cell-rod",
     "micro-cell-schwann",
+    "micro-fu-blood-brain-barrier",
     "micro-fu-nmj",
+    "micro-fu-pituitary",
+    "micro-fu-retina",
     "micro-fu-synapse",
+    "micro-fu-vestibular-macula",
     "za-meninges",
     "za-nervous-peripheral",
     "za-reg-nerves-thyroid",
@@ -123,6 +133,7 @@
     "micro-cell-erythrocyte",
     "micro-cell-neutrophil",
     "micro-cell-platelet",
+    "micro-fu-blood-brain-barrier",
     "micro-fu-capillary-types",
     "micro-fu-vessel-walls",
     "nf-micro-alveolus",
@@ -164,9 +175,11 @@
     "bp3d-rep-digestive",
     "micro-cell-chief",
     "micro-cell-enterocyte",
+    "micro-cell-g_cell",
     "micro-cell-goblet",
     "micro-cell-hepatocyte",
     "micro-cell-kupffer",
+    "micro-cell-pancreatic_acinar",
     "micro-cell-parietal",
     "micro-fu-gastric-gland",
     "micro-fu-gi-wall",
@@ -182,6 +195,7 @@
    "assets": [
     "bp3d-reg-kidneys-adrenals",
     "bp3d-urinary-whole",
+    "micro-cell-collecting_duct_intercalated",
     "micro-cell-collecting_duct_principal",
     "micro-cell-distal_tubule",
     "micro-cell-podocyte",
@@ -199,15 +213,19 @@
     "bp3d-endocrine-whole",
     "bp3d-reg-kidneys-adrenals",
     "bp3d-reg-pancreas",
+    "micro-cell-g_cell",
     "micro-cell-leydig",
     "micro-cell-pancreatic_alpha",
     "micro-cell-pancreatic_beta",
     "micro-cell-pancreatic_delta",
     "micro-cell-parafollicular",
+    "micro-cell-pituitary_acidophil",
+    "micro-cell-pituitary_basophil",
     "micro-cell-thyroid_follicular",
     "micro-fu-adrenal-cortex",
     "micro-fu-ovarian-follicles",
     "micro-fu-pancreas-islet",
+    "micro-fu-pituitary",
     "micro-fu-seminiferous-tubule",
     "micro-fu-thyroid-follicles",
     "za-reg-nerves-thyroid",
@@ -237,6 +255,7 @@
     "micro-fu-lymph-capillary",
     "micro-fu-lymph-node",
     "micro-fu-spleen",
+    "micro-fu-wound-healing-stages",
     "za-lymphoid"
    ]
   },
@@ -251,7 +270,10 @@
     "bp3d-integumentary-whole",
     "micro-cell-keratinocyte",
     "micro-cell-melanocyte",
-    "micro-fu-skin"
+    "micro-fu-burn-depth",
+    "micro-fu-pressure-injury-stages",
+    "micro-fu-skin",
+    "micro-fu-wound-healing-stages"
    ]
   },
   {
@@ -261,7 +283,10 @@
     "bp3d-reproductive-whole",
     "micro-cell-leydig",
     "micro-cell-oocyte",
+    "micro-cell-primary_spermatocyte",
     "micro-cell-sertoli",
+    "micro-cell-spermatid",
+    "micro-cell-spermatogonium",
     "micro-cell-spermatozoon",
     "micro-fu-endometrium",
     "micro-fu-ovarian-follicles",
@@ -5577,7 +5602,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "c90d1ab97919e45470bc638a7ae7aea47a1067accc789702a317878220a6e8b1"
+   "sha256": "f2a8e22c917b7c3f27506a8a64ee51fe39ac5b6a87eb6e831597ba1c009bac97"
   },
   {
    "asset_id": "micro-cell-neutrophil",
@@ -5598,7 +5623,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-neutrophil",
    "lod_level": 0,
-   "file_size": 17648,
+   "file_size": 17704,
    "triangles": 3876,
    "mesh_count": 5,
    "dependencies": [],
@@ -5611,7 +5636,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "44a4bfae2a594250c934a86d3f748fa883844ba5d88d964a7c8953af55fb2c34"
+   "sha256": "4db7685c50543ef53f59114bf8887cbafd3d8797ea1ab91c60086f7ac7302f5f"
   },
   {
    "asset_id": "micro-cell-eosinophil",
@@ -5630,7 +5655,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-eosinophil",
    "lod_level": 0,
-   "file_size": 13796,
+   "file_size": 13872,
    "triangles": 2824,
    "mesh_count": 4,
    "dependencies": [],
@@ -5643,7 +5668,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "0d967763c5304603fd58c66addac91c21eb12faa43c8ab9b75a7e3bfbac66755"
+   "sha256": "c6717a67dcac9f467bfe356f89f09fbc164774355e3258240fa4e468653155a2"
   },
   {
    "asset_id": "micro-cell-basophil",
@@ -5675,7 +5700,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "3797a0ee29bc0e7e35b563c86d3f938077c5b46ce54eb56e126c47d72949a06b"
+   "sha256": "99c7ed0cff06bf339ddfa060ab73bcd3416ff6cbf2f738709f69032fd296440a"
   },
   {
    "asset_id": "micro-cell-monocyte",
@@ -5696,7 +5721,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-monocyte",
    "lod_level": 0,
-   "file_size": 14532,
+   "file_size": 14508,
    "triangles": 2740,
    "mesh_count": 5,
    "dependencies": [],
@@ -5709,7 +5734,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "65b81dd256e74411735e2f40720afae28ce7a29417cb72609c8be0223c42c975"
+   "sha256": "38a3f8772fd66932101304b790d36d494e6010bc02f1d7db7e068b6aee8eefc1"
   },
   {
    "asset_id": "micro-cell-macrophage",
@@ -5730,7 +5755,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-macrophage",
    "lod_level": 0,
-   "file_size": 23640,
+   "file_size": 23596,
    "triangles": 5468,
    "mesh_count": 6,
    "dependencies": [],
@@ -5743,7 +5768,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "ad64f5bb5a21fcb092cf3c5c33087b0a7ab4b20100647c2d5aa2708064539992"
+   "sha256": "771c4627ce939dd9b9ebf5dfaed90bc30b6cb50c242585eb22e40383cf51f2d4"
   },
   {
    "asset_id": "micro-cell-t_lymphocyte",
@@ -5764,7 +5789,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-t_lymphocyte",
    "lod_level": 0,
-   "file_size": 14496,
+   "file_size": 14520,
    "triangles": 2664,
    "mesh_count": 5,
    "dependencies": [],
@@ -5777,7 +5802,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "a2e9e54048e052a37afc0692b5fae95293dac6eaf1b3d29224168734fe59ad02"
+   "sha256": "4ebe179733ab54f2e14405b3cc6a535fb8a81b6f3125f7334b9b527fa2cccd88"
   },
   {
    "asset_id": "micro-cell-b_lymphocyte",
@@ -5799,7 +5824,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-b_lymphocyte",
    "lod_level": 0,
-   "file_size": 18076,
+   "file_size": 17840,
    "triangles": 3236,
    "mesh_count": 7,
    "dependencies": [],
@@ -5812,7 +5837,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "e75cb79ca9463eaba79e180de465e328921a5a3ec4b01fcbe7cd1b71db7f6bfa"
+   "sha256": "bb3cd572c4b992f3b1a17614b42be701be9aad5500f96582df85e4619fa74b17"
   },
   {
    "asset_id": "micro-cell-nk_cell",
@@ -5846,7 +5871,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "a58de8c5d9604ec1aebbe01d6bc98ca35284b74c8135998421875d3c88a20c1c"
+   "sha256": "9794f1c97b1b6a4844423b8583eb14335d33552daf8a2d90076ef851c9383d19"
   },
   {
    "asset_id": "micro-cell-plasma_cell",
@@ -5869,7 +5894,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-plasma_cell",
    "lod_level": 0,
-   "file_size": 28588,
+   "file_size": 28596,
    "triangles": 7448,
    "mesh_count": 9,
    "dependencies": [],
@@ -5882,7 +5907,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "63ca4374f40540a08f5f64c223ea59fa55999ef7b22cc0bd9205d8c550947ca1"
+   "sha256": "b2483e32180546a7414cea22198d728e896519e09b385ad9b68a3c805ee7dce8"
   },
   {
    "asset_id": "micro-cell-mast_cell",
@@ -5902,7 +5927,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-mast_cell",
    "lod_level": 0,
-   "file_size": 18832,
+   "file_size": 18636,
    "triangles": 4184,
    "mesh_count": 5,
    "dependencies": [],
@@ -5915,7 +5940,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "79b52925e7771508470716276d27b2c40bebfccacb60fba93802f291018d54ae"
+   "sha256": "1a2b83ff4c9d58a7b9ffc4e88ef41457a093fa9eb3756b8a0e364d02c2ba3685"
   },
   {
    "asset_id": "micro-cell-dendritic_cell",
@@ -5936,7 +5961,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-dendritic_cell",
    "lod_level": 0,
-   "file_size": 22028,
+   "file_size": 21592,
    "triangles": 4860,
    "mesh_count": 6,
    "dependencies": [],
@@ -5949,7 +5974,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "042d98dfae70905bd680ba319f72c09de1017c5f3f5c32e0fa642eb537382e25"
+   "sha256": "3b4a76ccf762d5112d79e8f98f3ce95ce4513339a741e3365047ca4a8120ff05"
   },
   {
    "asset_id": "micro-cell-squamous_epithelial",
@@ -5966,7 +5991,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-squamous_epithelial",
    "lod_level": 0,
-   "file_size": 9336,
+   "file_size": 9744,
    "triangles": 1992,
    "mesh_count": 3,
    "dependencies": [],
@@ -5979,7 +6004,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "674dff8f94c7f26b203bd21bff1ecc75c30004e54da26edbd0f37a3031430984"
+   "sha256": "f16573454b30cdedbccaac7c23021241e381bd4b93c938a3300e1a94efa408ef"
   },
   {
    "asset_id": "micro-cell-cuboidal_epithelial",
@@ -5998,7 +6023,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-cuboidal_epithelial",
    "lod_level": 0,
-   "file_size": 16872,
+   "file_size": 16812,
    "triangles": 3452,
    "mesh_count": 5,
    "dependencies": [],
@@ -6011,7 +6036,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "435bc4f9311f38d283531a845e2b862f802b2913d05429f47cdd87cb236a8b5e"
+   "sha256": "51e37a1037bafe54c24cec6965ee6898c3b0515e38c3f434be0a818753f0b149"
   },
   {
    "asset_id": "micro-cell-columnar_epithelial",
@@ -6031,7 +6056,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-columnar_epithelial",
    "lod_level": 0,
-   "file_size": 24544,
+   "file_size": 24552,
    "triangles": 5888,
    "mesh_count": 7,
    "dependencies": [],
@@ -6044,7 +6069,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "af3f93e4256d1d14f416b8d39bcc86cb7f57183d872e324587c3c68660e2302a"
+   "sha256": "5752b91ab040cc82e502ca83e20fba4a7a29ea8c536630cd65f106fb53351319"
   },
   {
    "asset_id": "micro-cell-ciliated_epithelial",
@@ -6065,7 +6090,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-ciliated_epithelial",
    "lod_level": 0,
-   "file_size": 28504,
+   "file_size": 28236,
    "triangles": 8272,
    "mesh_count": 5,
    "dependencies": [],
@@ -6078,7 +6103,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "7d4e741437444ff58c65f9245e0a2af0d9c0b4303b406c9462297b9cc3514ad0"
+   "sha256": "d1094ae50bcf46009bc91c820908aaf2b8d0876242e532996d744369918418ec"
   },
   {
    "asset_id": "micro-cell-goblet",
@@ -6100,7 +6125,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-goblet",
    "lod_level": 0,
-   "file_size": 15256,
+   "file_size": 15236,
    "triangles": 2888,
    "mesh_count": 6,
    "dependencies": [],
@@ -6113,7 +6138,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "eed144c67749ab01e3e9a478ec70e455ba9bbc49f7464e9cf9a30973023b6124"
+   "sha256": "e3f6b64a35c2913005e19148df993908d3e6e05c933b8c55284553299e9a6b85"
   },
   {
    "asset_id": "micro-cell-endothelial",
@@ -6132,7 +6157,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-endothelial",
    "lod_level": 0,
-   "file_size": 8352,
+   "file_size": 8400,
    "triangles": 1672,
    "mesh_count": 3,
    "dependencies": [],
@@ -6145,7 +6170,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "b2d24acea855680fde76925bb0260ff1059f823f54b99c6143c6bf043ac53c53"
+   "sha256": "e3118db48a522bdeedf2f80c314ebcfdfa2d3cf0857e23a7b45bceb692bb8b85"
   },
   {
    "asset_id": "micro-cell-fibroblast",
@@ -6165,7 +6190,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-fibroblast",
    "lod_level": 0,
-   "file_size": 21340,
+   "file_size": 21284,
    "triangles": 4904,
    "mesh_count": 7,
    "dependencies": [],
@@ -6178,7 +6203,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "5b85ffbb5e53dd81a3b051a8b9ce5316c1ba7d17e7fbd02be3697f1588d15680"
+   "sha256": "19f344e6ceb82687931b5241825b7d28930a7998e629bcd69a92a882029fbf7b"
   },
   {
    "asset_id": "micro-cell-adipocyte",
@@ -6196,7 +6221,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-adipocyte",
    "lod_level": 0,
-   "file_size": 10820,
+   "file_size": 10928,
    "triangles": 2464,
    "mesh_count": 3,
    "dependencies": [],
@@ -6209,7 +6234,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "584975fa3d80226cc46627e7a5693e1e693ea4afe5ea2662c4b39aa70c3850df"
+   "sha256": "72e1eec0c9ae40cf2c646d0903214ea541584ecde6926abbb8986f9e0fcf6297"
   },
   {
    "asset_id": "micro-cell-smooth_muscle",
@@ -6229,7 +6254,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-smooth_muscle",
    "lod_level": 0,
-   "file_size": 15848,
+   "file_size": 16120,
    "triangles": 3656,
    "mesh_count": 5,
    "dependencies": [],
@@ -6242,7 +6267,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "0f29497f57299d00cc19198eea49091c69b661f3d9c2c7d6995db118a89efd50"
+   "sha256": "cccec7eb6de35e722fdb998b12963a99555b6d4a8d6627d93cf58c41129636f2"
   },
   {
    "asset_id": "micro-cell-skeletal_muscle_fiber",
@@ -6260,7 +6285,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-skeletal_muscle_fiber",
    "lod_level": 0,
-   "file_size": 17536,
+   "file_size": 17552,
    "triangles": 6084,
    "mesh_count": 4,
    "dependencies": [],
@@ -6273,7 +6298,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "12178789cf1e64b471c673d358bfadd611458240d19da006754a59f2c4eb72ed"
+   "sha256": "3d70cfa996cd077142a976fd95f7a11b22605e5b7242b572f35c42c13e0bbc23"
   },
   {
    "asset_id": "micro-cell-cardiomyocyte",
@@ -6294,7 +6319,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-cardiomyocyte",
    "lod_level": 0,
-   "file_size": 28940,
+   "file_size": 28864,
    "triangles": 9264,
    "mesh_count": 6,
    "dependencies": [],
@@ -6307,7 +6332,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "82f326f20dd526892d6b17c8c2866136e9fcaac970c737a957bafe2fe57800d4"
+   "sha256": "0875895cc83fad7ffadde3c3d95042cac0006f8eacea378214f7622151e2e2e8"
   },
   {
    "asset_id": "micro-cell-osteoblast",
@@ -6342,7 +6367,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "818e119eb182c502a65b57abd8ea80e833cd8ae3330a8f73aca27fab18c7b9e8"
+   "sha256": "6136b49f7427e2e40980de73508bba66892fa45552593fd87cb396de8b19fbdb"
   },
   {
    "asset_id": "micro-cell-osteoclast",
@@ -6362,7 +6387,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-osteoclast",
    "lod_level": 0,
-   "file_size": 22904,
+   "file_size": 22984,
    "triangles": 6684,
    "mesh_count": 5,
    "dependencies": [],
@@ -6375,7 +6400,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "8d0ce00abf587eb36467a49748c1aaf5d62937db1e1427eebaecd0a03fd1d427"
+   "sha256": "720b08753142105d9ce16abb0e06dd725e748897c4f18e4967d2237a5ea14f7b"
   },
   {
    "asset_id": "micro-cell-osteocyte",
@@ -6395,7 +6420,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-osteocyte",
    "lod_level": 0,
-   "file_size": 18928,
+   "file_size": 18988,
    "triangles": 5032,
    "mesh_count": 3,
    "dependencies": [],
@@ -6408,7 +6433,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "0d743d8a55de601e09206a8003733c4110a78b9eaf396bf600c2f8fca509ec73"
+   "sha256": "40a5e50460327bb6ab25cc0dd557e711df58e8d096cbe08165481611a3f9a890"
   },
   {
    "asset_id": "micro-cell-chondrocyte",
@@ -6431,7 +6456,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-chondrocyte",
    "lod_level": 0,
-   "file_size": 21432,
+   "file_size": 21276,
    "triangles": 4148,
    "mesh_count": 8,
    "dependencies": [],
@@ -6444,7 +6469,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "b042336feccac70b2b8e78d21ea146ff82472c93e4548b6da46c0e7ed079d76d"
+   "sha256": "a1671d2ae317cb44c6f5cdad8927a152e1f1ce1826e08b93ca5ece807afc2a03"
   },
   {
    "asset_id": "micro-cell-neuron_multipolar",
@@ -6470,9 +6495,9 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-neuron_multipolar",
    "lod_level": 0,
-   "file_size": 44244,
-   "triangles": 10716,
-   "mesh_count": 13,
+   "file_size": 53748,
+   "triangles": 15072,
+   "mesh_count": 14,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
@@ -6483,7 +6508,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "404d2442c21300b37821bc907b70855a24bc5b37d9b2cae535a2d0449bb042aa"
+   "sha256": "389807792f19738a0c2cefba631bc84a44e6cb2006ecbc089b046916a9198bae"
   },
   {
    "asset_id": "micro-cell-schwann",
@@ -6503,7 +6528,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-schwann",
    "lod_level": 0,
-   "file_size": 12220,
+   "file_size": 12000,
    "triangles": 2408,
    "mesh_count": 4,
    "dependencies": [],
@@ -6516,7 +6541,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "bd077aa2db1e80d98d55aa1de4e57f406077586018bbd79f9fe48e6912b7d83b"
+   "sha256": "57526cb7a7df8f0f175a454755f840da65a41796b22fc5b440199756bb66bdb1"
   },
   {
    "asset_id": "micro-cell-oligodendrocyte",
@@ -6536,7 +6561,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-oligodendrocyte",
    "lod_level": 0,
-   "file_size": 14348,
+   "file_size": 14424,
    "triangles": 3268,
    "mesh_count": 4,
    "dependencies": [],
@@ -6549,7 +6574,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "ae0863f38cb05edeab3541067578481b5870aad3f44bb4bc3bf8efe8984146af"
+   "sha256": "5702340649f8a9ed15954d1b6a928460c31e0236cf65ee74a3167f0b897978e4"
   },
   {
    "asset_id": "micro-cell-astrocyte",
@@ -6569,7 +6594,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-astrocyte",
    "lod_level": 0,
-   "file_size": 22964,
+   "file_size": 22816,
    "triangles": 6208,
    "mesh_count": 4,
    "dependencies": [],
@@ -6582,7 +6607,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "c57888fe17e830ef4d20baa7429bffd1c49431324dadcddc3843d9ea966a1fa2"
+   "sha256": "3095bc9f21a7fa3ada769b31945861a054894471af7b9fbcb86f6a4db6e63cb1"
   },
   {
    "asset_id": "micro-cell-microglia",
@@ -6604,7 +6629,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-microglia",
    "lod_level": 0,
-   "file_size": 15160,
+   "file_size": 14964,
    "triangles": 3388,
    "mesh_count": 4,
    "dependencies": [],
@@ -6617,7 +6642,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "32eea38885ee37a986a1b6f7e16ec3ae4c53100ad3841c80704fcc563a30c164"
+   "sha256": "d3fb8da7872b42c0add7f59c6611456735f68ca851446a87a42d3a384a9b6c9e"
   },
   {
    "asset_id": "micro-cell-type1_pneumocyte",
@@ -6635,7 +6660,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-type1_pneumocyte",
    "lod_level": 0,
-   "file_size": 7776,
+   "file_size": 7828,
    "triangles": 1472,
    "mesh_count": 3,
    "dependencies": [],
@@ -6648,7 +6673,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "4cf0a72b36e8201466e68bb322c84767be2e0a666c1c40455ee9461ab2ee2b16"
+   "sha256": "359bff4627edb27045ccb4bc33c13967b711e3f2b7696e23bdf0001715b9d233"
   },
   {
    "asset_id": "micro-cell-type2_pneumocyte",
@@ -6669,7 +6694,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-type2_pneumocyte",
    "lod_level": 0,
-   "file_size": 22476,
+   "file_size": 22492,
    "triangles": 4696,
    "mesh_count": 8,
    "dependencies": [],
@@ -6682,7 +6707,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "14437819856f334a3bf31e710884becddaa982d0ff976410a51f011fc30a0850"
+   "sha256": "1005457e5e4f2e673c8c5edb3ec65cb12449a1b63fa92642e178590f353128f2"
   },
   {
    "asset_id": "micro-cell-alveolar_macrophage",
@@ -6704,7 +6729,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-alveolar_macrophage",
    "lod_level": 0,
-   "file_size": 22372,
+   "file_size": 22200,
    "triangles": 4904,
    "mesh_count": 6,
    "dependencies": [],
@@ -6717,7 +6742,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "b3157ac85a2af256f873061a977e40862c51b1e948346e4e37be7ed710c2d9e7"
+   "sha256": "c88bcd6a1ee0875b4382ce1657c59764525dacdab63a046c552de8e00a31b928"
   },
   {
    "asset_id": "micro-cell-hepatocyte",
@@ -6741,7 +6766,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-hepatocyte",
    "lod_level": 0,
-   "file_size": 40496,
+   "file_size": 40720,
    "triangles": 10508,
    "mesh_count": 10,
    "dependencies": [],
@@ -6754,12 +6779,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "46144719070e5cc28a8c63fe82535a90b685c3a3dd41ea735555a2f3673d3926"
+   "sha256": "122d63724f5dc33296c3d49b05c7919c9ad1c752ea14ca390312bf11b1501bb2"
   },
   {
    "asset_id": "micro-cell-proximal_tubule",
    "url": "assets/anatomy/micro/cells/cell.proximal_tubule.glb",
-   "display_name": "근위세뇨관 상피세포",
+   "display_name": "토리쪽세관(근위세관) 상피세포",
    "anatomical_system": [
     "urinary"
    ],
@@ -6776,7 +6801,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-proximal_tubule",
    "lod_level": 0,
-   "file_size": 34388,
+   "file_size": 34308,
    "triangles": 9512,
    "mesh_count": 7,
    "dependencies": [],
@@ -6789,12 +6814,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "ba63feadf23e35e1381a00875d384c81b8cea80ed7e465456b65f4d9d1d6b4c2"
+   "sha256": "16e329cb4f2566809f2092fa2fd9974248afe094b8c36bca0ce9bb1e23b1bbd5"
   },
   {
    "asset_id": "micro-cell-distal_tubule",
    "url": "assets/anatomy/micro/cells/cell.distal_tubule.glb",
-   "display_name": "원위세뇨관 상피세포",
+   "display_name": "먼쪽세관(원위세관) 상피세포",
    "anatomical_system": [
     "urinary"
    ],
@@ -6810,7 +6835,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-distal_tubule",
    "lod_level": 0,
-   "file_size": 24408,
+   "file_size": 24620,
    "triangles": 6152,
    "mesh_count": 5,
    "dependencies": [],
@@ -6823,12 +6848,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "a57952ac6ff3f2b51d57ead72155c58ce9d2f3785fae535aed0493a06b089545"
+   "sha256": "fe065c5393ee40226e3b1d39dd5dac213a18d9a83ccc60bf382fa6ded4c3e33b"
   },
   {
    "asset_id": "micro-cell-collecting_duct_principal",
    "url": "assets/anatomy/micro/cells/cell.collecting_duct_principal.glb",
-   "display_name": "집합관 주세포",
+   "display_name": "집합관 주세포(밝은세포)",
    "anatomical_system": [
     "urinary"
    ],
@@ -6843,7 +6868,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-collecting_duct_principal",
    "lod_level": 0,
-   "file_size": 15928,
+   "file_size": 15912,
    "triangles": 3172,
    "mesh_count": 5,
    "dependencies": [],
@@ -6856,12 +6881,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "ca371f7f11404c73b2a6816337a78a5f3be27f350cf2cc418b202e2843797b5d"
+   "sha256": "d7df8247e1a6029319ef4b3a80cd6c2ac8f20865beb1470340fe568ede1964d0"
   },
   {
    "asset_id": "micro-cell-podocyte",
    "url": "assets/anatomy/micro/cells/cell.podocyte.glb",
-   "display_name": "족세포",
+   "display_name": "발세포(족세포)",
    "anatomical_system": [
     "urinary"
    ],
@@ -6875,7 +6900,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-podocyte",
    "lod_level": 0,
-   "file_size": 20916,
+   "file_size": 20812,
    "triangles": 5964,
    "mesh_count": 5,
    "dependencies": [],
@@ -6888,12 +6913,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "33c54b5d09f8449c5a41590f9ef4ea6cb310effbaf9b9d55f727d0f389b894f4"
+   "sha256": "d2203499259c9ff1f3b5f770068c8f08694f7486253a419b2fe261bb53249652"
   },
   {
    "asset_id": "micro-cell-pancreatic_alpha",
    "url": "assets/anatomy/micro/cells/cell.pancreatic_alpha.glb",
-   "display_name": "췌장 알파세포",
+   "display_name": "이자섬 알파세포",
    "anatomical_system": [
     "endocrine"
    ],
@@ -6909,7 +6934,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-pancreatic_alpha",
    "lod_level": 0,
-   "file_size": 18344,
+   "file_size": 18528,
    "triangles": 3632,
    "mesh_count": 6,
    "dependencies": [],
@@ -6922,12 +6947,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "fa39a9b1d089a4367bb6cb90798ff4ba474fb0f7896aaec316af2b0842f50f02"
+   "sha256": "b23449c7c7ab21c7ea1af8154b13c932805e47fee2c459290dc08e4e2acdc5e3"
   },
   {
    "asset_id": "micro-cell-pancreatic_beta",
    "url": "assets/anatomy/micro/cells/cell.pancreatic_beta.glb",
-   "display_name": "췌장 베타세포",
+   "display_name": "이자섬 베타세포",
    "anatomical_system": [
     "endocrine"
    ],
@@ -6944,7 +6969,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-pancreatic_beta",
    "lod_level": 0,
-   "file_size": 24876,
+   "file_size": 24924,
    "triangles": 5316,
    "mesh_count": 8,
    "dependencies": [],
@@ -6957,12 +6982,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "8fa9fad92826df4deaa95aecd363f9b084d1d30a3e75ef37be4cd95164c69ab6"
+   "sha256": "00d8630c547585d2193107ba89d696ee87d42a998caed1dec44881dbed9f8434"
   },
   {
    "asset_id": "micro-cell-pancreatic_delta",
    "url": "assets/anatomy/micro/cells/cell.pancreatic_delta.glb",
-   "display_name": "췌장 델타세포",
+   "display_name": "이자섬 델타세포",
    "anatomical_system": [
     "endocrine"
    ],
@@ -6977,7 +7002,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-pancreatic_delta",
    "lod_level": 0,
-   "file_size": 14652,
+   "file_size": 15164,
    "triangles": 2912,
    "mesh_count": 5,
    "dependencies": [],
@@ -6990,7 +7015,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "2ce21dec99dbb76ec6ea13e2b4a099ba36095a50639a7c642dea9237fb0e704c"
+   "sha256": "f2cce15a5b1f99a7c606d36d03d91557f3fe5b076d61aa05153612f32f123d9c"
   },
   {
    "asset_id": "micro-cell-parietal",
@@ -7010,7 +7035,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-parietal",
    "lod_level": 0,
-   "file_size": 38188,
+   "file_size": 38944,
    "triangles": 11104,
    "mesh_count": 5,
    "dependencies": [],
@@ -7023,12 +7048,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "63a980f53c6bcec827ce3c7f18a1608964bd17bcc66f70a363e8f10175ae4a4c"
+   "sha256": "2f887aa6fffe05b67a24e3a50716b24def84999a76d3c8105eebec2016d5c1ce"
   },
   {
    "asset_id": "micro-cell-chief",
    "url": "assets/anatomy/micro/cells/cell.chief.glb",
-   "display_name": "주세포(위)",
+   "display_name": "으뜸세포(위, 주세포)",
    "anatomical_system": [
     "digestive"
    ],
@@ -7045,7 +7070,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-chief",
    "lod_level": 0,
-   "file_size": 22052,
+   "file_size": 22024,
    "triangles": 5472,
    "mesh_count": 7,
    "dependencies": [],
@@ -7058,12 +7083,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "3d974dfe440218d2e1d02fbe5006adfdb6317f70bef283ca65acb0ea44249b37"
+   "sha256": "e0b55dc5fc7e4355a8dd8a20e5295fedd0f85e86efd6adb316a7909b40bbeca5"
   },
   {
    "asset_id": "micro-cell-enterocyte",
    "url": "assets/anatomy/micro/cells/cell.enterocyte.glb",
-   "display_name": "장상피세포(흡수세포)",
+   "display_name": "창자 흡수상피세포(장상피세포)",
    "anatomical_system": [
     "digestive"
    ],
@@ -7081,7 +7106,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-enterocyte",
    "lod_level": 0,
-   "file_size": 23648,
+   "file_size": 23480,
    "triangles": 5872,
    "mesh_count": 7,
    "dependencies": [],
@@ -7094,12 +7119,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "d631cb06260b3ad9372ecab9adf06e653128b3bdc6d0b9d923ba32bb4dab2bed"
+   "sha256": "4290c5b1b62c7223e6592b3d5c3c48dd50bac71086ccd8e6a6f8329c39d2727d"
   },
   {
    "asset_id": "micro-cell-kupffer",
    "url": "assets/anatomy/micro/cells/cell.kupffer.glb",
-   "display_name": "쿠퍼세포",
+   "display_name": "별큰포식세포(쿠퍼세포)",
    "anatomical_system": [
     "digestive",
     "lymphatic_immune"
@@ -7116,7 +7141,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-kupffer",
    "lod_level": 0,
-   "file_size": 17792,
+   "file_size": 17824,
    "triangles": 3800,
    "mesh_count": 5,
    "dependencies": [],
@@ -7129,7 +7154,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "a280480a146ab64856ebfb2c660fb48a29cb50359cecfabf338d269b7f08aa2a"
+   "sha256": "8127628b51c2bf2cdd1f1835a153a651f985b54ac9ccbc705df554767f13e7d2"
   },
   {
    "asset_id": "micro-cell-keratinocyte",
@@ -7149,7 +7174,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-keratinocyte",
    "lod_level": 0,
-   "file_size": 14200,
+   "file_size": 13852,
    "triangles": 2632,
    "mesh_count": 5,
    "dependencies": [],
@@ -7162,7 +7187,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "2cd1a16daae88ba596ed566490d65330b7839590cca8becf4149f5ece780d09b"
+   "sha256": "3c342716359c5b53e81dc07e8734041ebf5dfa0b673361d8bdc182fd2430b177"
   },
   {
    "asset_id": "micro-cell-melanocyte",
@@ -7182,7 +7207,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-melanocyte",
    "lod_level": 0,
-   "file_size": 16476,
+   "file_size": 16628,
    "triangles": 3816,
    "mesh_count": 4,
    "dependencies": [],
@@ -7195,7 +7220,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "2e830e3b2f733a705c0e925f3972b543a4d12078709d931d0aa82dc1a6649435"
+   "sha256": "0898b76ecadb7d392bf9b9a9b766c3997494ae93584e6a98d8402161105e4ee2"
   },
   {
    "asset_id": "micro-cell-thyroid_follicular",
@@ -7219,7 +7244,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-thyroid_follicular",
    "lod_level": 0,
-   "file_size": 21520,
+   "file_size": 21524,
    "triangles": 3876,
    "mesh_count": 9,
    "dependencies": [],
@@ -7232,7 +7257,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "474d0dfbcd5a7a86fa8b3299e8a429e7b71eae5c20ba1f2bbee930803d551dd7"
+   "sha256": "c045d9b6eab48a83c20911d86d0862f853cfc3dfb3bcbfe3843c9d6e9978b648"
   },
   {
    "asset_id": "micro-cell-parafollicular",
@@ -7252,7 +7277,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-parafollicular",
    "lod_level": 0,
-   "file_size": 16288,
+   "file_size": 16304,
    "triangles": 3304,
    "mesh_count": 5,
    "dependencies": [],
@@ -7265,12 +7290,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "a2591a4d3c849b53782c51f3c9adceb6d2e24968aedc972613304cffc033574a"
+   "sha256": "9958284cfa5d7590cae66bdcec0e514de458085ba36b04b463651b694dd38df0"
   },
   {
    "asset_id": "micro-cell-sertoli",
    "url": "assets/anatomy/micro/cells/cell.sertoli.glb",
-   "display_name": "세르톨리세포",
+   "display_name": "영양세포(세르톨리세포)",
    "anatomical_system": [
     "reproductive"
    ],
@@ -7286,7 +7311,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-sertoli",
    "lod_level": 0,
-   "file_size": 15860,
+   "file_size": 16036,
    "triangles": 3632,
    "mesh_count": 5,
    "dependencies": [],
@@ -7299,12 +7324,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "2fa1abb63df050bb68a6a4e7f87e9ba2f54a34f2928b7cd0006047008a4c3814"
+   "sha256": "6dc26df32b8fc841edd7c192d77952056b43e4b55591dfd3e4c9e7e74e358a23"
   },
   {
    "asset_id": "micro-cell-leydig",
    "url": "assets/anatomy/micro/cells/cell.leydig.glb",
-   "display_name": "레이디히세포",
+   "display_name": "사이질세포(레이디히세포)",
    "anatomical_system": [
     "reproductive",
     "endocrine"
@@ -7321,7 +7346,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-leydig",
    "lod_level": 0,
-   "file_size": 17036,
+   "file_size": 16864,
    "triangles": 3624,
    "mesh_count": 5,
    "dependencies": [],
@@ -7334,7 +7359,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "0105e1f52dd4eb135678e26b68bb5710a4d6efc7452139bbd621d316c2f03ce8"
+   "sha256": "2d3fe596aede3756d97f06d5be8dd9900195d044fce6e48870fb7be8ef694365"
   },
   {
    "asset_id": "micro-cell-spermatozoon",
@@ -7346,6 +7371,7 @@
    "registry_system": "reproductive",
    "anatomical_ids": [
     "ana.acrosomal_vesicle",
+    "ana.centriole",
     "ana.nucleus",
     "ana.sperm"
    ],
@@ -7353,9 +7379,9 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-spermatozoon",
    "lod_level": 0,
-   "file_size": 14812,
-   "triangles": 3936,
-   "mesh_count": 5,
+   "file_size": 16884,
+   "triangles": 4132,
+   "mesh_count": 7,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
@@ -7366,12 +7392,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "d850105ca73fa3fee0865d1b3a475a0bf179869d3fc611230bc15d068b390072"
+   "sha256": "f68017948cca440aa74a50db9b1c5dc1abd930e21b36c1ef1f5135509de83461"
   },
   {
    "asset_id": "micro-cell-oocyte",
    "url": "assets/anatomy/micro/cells/cell.oocyte.glb",
-   "display_name": "난자(이차 난모세포)",
+   "display_name": "이차난모세포(난자)",
    "anatomical_system": [
     "reproductive"
    ],
@@ -7387,7 +7413,7 @@
    "micro_level": "CELL",
    "lod_group": "micro-cell-oocyte",
    "lod_level": 0,
-   "file_size": 48292,
+   "file_size": 48480,
    "triangles": 14992,
    "mesh_count": 7,
    "dependencies": [],
@@ -7400,7 +7426,476 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "834860d39c998b8f8c4425225976a7804ec7cf2f6d0ee6b456589013e1042465"
+   "sha256": "cc36d00f5886470e2755b607d8cb2f086a784b16ab57df6801855260d80a4863"
+  },
+  {
+   "asset_id": "micro-cell-spermatogonium",
+   "url": "assets/anatomy/micro/cells/cell.spermatogonium.glb",
+   "display_name": "정조세포",
+   "anatomical_system": [
+    "reproductive"
+   ],
+   "registry_system": "reproductive",
+   "anatomical_ids": [
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane",
+    "ana.spermatogonium"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-spermatogonium",
+   "lod_level": 0,
+   "file_size": 13196,
+   "triangles": 2624,
+   "mesh_count": 4,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "e30a9893f6b54532cb22ebb742ec52f9458b80a8cfdaf6b09a96a90de6d1e734"
+  },
+  {
+   "asset_id": "micro-cell-primary_spermatocyte",
+   "url": "assets/anatomy/micro/cells/cell.primary_spermatocyte.glb",
+   "display_name": "일차정모세포(분열 중인 정모세포)",
+   "anatomical_system": [
+    "reproductive"
+   ],
+   "registry_system": "reproductive",
+   "anatomical_ids": [
+    "ana.chromatin",
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane",
+    "ana.primary_spermatocyte"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-primary_spermatocyte",
+   "lod_level": 0,
+   "file_size": 15732,
+   "triangles": 3144,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "22d73b5d7ca8d2f80d07ff0a171ff681b77772fe8b75c8b48a7a20d705314f72"
+  },
+  {
+   "asset_id": "micro-cell-spermatid",
+   "url": "assets/anatomy/micro/cells/cell.spermatid.glb",
+   "display_name": "정자세포",
+   "anatomical_system": [
+    "reproductive"
+   ],
+   "registry_system": "reproductive",
+   "anatomical_ids": [
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane",
+    "ana.spermatid"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-spermatid",
+   "lod_level": 0,
+   "file_size": 12136,
+   "triangles": 2264,
+   "mesh_count": 4,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "031d05f656966766de20ff4b95dee4ed6c8350f6ef9bf296b5c85966142a886e"
+  },
+  {
+   "asset_id": "micro-cell-pancreatic_acinar",
+   "url": "assets/anatomy/micro/cells/cell.pancreatic_acinar.glb",
+   "display_name": "이자꽈리세포(외분비세포)",
+   "anatomical_system": [
+    "digestive"
+   ],
+   "registry_system": "digestive",
+   "anatomical_ids": [
+    "ana.golgi_apparatus",
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.pancreatic_acinar_cell",
+    "ana.plasma_membrane",
+    "ana.ribosome"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-pancreatic_acinar",
+   "lod_level": 0,
+   "file_size": 22536,
+   "triangles": 5552,
+   "mesh_count": 7,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "2de3b6a0272f047e44330ffbf540dd09f2562b927daf3df9d6b7206627591b27"
+  },
+  {
+   "asset_id": "micro-cell-collecting_duct_intercalated",
+   "url": "assets/anatomy/micro/cells/cell.collecting_duct_intercalated.glb",
+   "display_name": "집합관 사이세포(어두운세포)",
+   "anatomical_system": [
+    "urinary"
+   ],
+   "registry_system": "urinary",
+   "anatomical_ids": [
+    "ana.kidney_collecting_duct_intercalated_cell",
+    "ana.microvillus",
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-collecting_duct_intercalated",
+   "lod_level": 0,
+   "file_size": 22256,
+   "triangles": 4992,
+   "mesh_count": 6,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "2de8510db9632aa17443a4bb93ff09d580916a37a7ab6fdfb84161bf256bf5f5"
+  },
+  {
+   "asset_id": "micro-cell-ependymal",
+   "url": "assets/anatomy/micro/cells/cell.ependymal.glb",
+   "display_name": "뇌실막세포(상의세포)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.cilium",
+    "ana.ependymal_cell",
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-ependymal",
+   "lod_level": 0,
+   "file_size": 17144,
+   "triangles": 3680,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "f129649998c050207fb8a658e0f170cd22097c86ce3b97117e5824e5165f1347"
+  },
+  {
+   "asset_id": "micro-cell-rod",
+   "url": "assets/anatomy/micro/cells/cell.rod.glb",
+   "display_name": "막대세포(간상세포)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.nucleus",
+    "ana.retinal_rod_cell"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-rod",
+   "lod_level": 0,
+   "file_size": 15816,
+   "triangles": 3408,
+   "mesh_count": 7,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "f1f390e81169c601b0f7df258c6813ae3b7eb3e60793bcc2a357b1ba32687629"
+  },
+  {
+   "asset_id": "micro-cell-cone",
+   "url": "assets/anatomy/micro/cells/cell.cone.glb",
+   "display_name": "원뿔세포(원추세포)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.nucleus",
+    "ana.retinal_cone_cell"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-cone",
+   "lod_level": 0,
+   "file_size": 16008,
+   "triangles": 2784,
+   "mesh_count": 7,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "9156d160aa46a56564d5430c1981e9f34b87c2cdb1eae5932e1c93d1472a4cf7"
+  },
+  {
+   "asset_id": "micro-cell-hair_cell",
+   "url": "assets/anatomy/micro/cells/cell.hair_cell.glb",
+   "display_name": "털세포(안뜰)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.nucleolus",
+    "ana.nucleus"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-hair_cell",
+   "lod_level": 0,
+   "file_size": 12096,
+   "triangles": 2236,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "5e7cbaac47c3ec8f963cba6c06f1fd34b74eb760858cdcbe9e612ae9d15837e9"
+  },
+  {
+   "asset_id": "micro-cell-bipolar_retinal",
+   "url": "assets/anatomy/micro/cells/cell.bipolar_retinal.glb",
+   "display_name": "망막 양극세포",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.axon",
+    "ana.dendrite",
+    "ana.golgi_apparatus",
+    "ana.neuronal_cell_body",
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.retinal_bipolar_neuron",
+    "ana.ribosome"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-bipolar_retinal",
+   "lod_level": 0,
+   "file_size": 67164,
+   "triangles": 8980,
+   "mesh_count": 11,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "d9b5ebc14b93daadd8bf4b8f2943f83495a119906b7931725700549c5ab5b6b6"
+  },
+  {
+   "asset_id": "micro-cell-ganglion_retinal",
+   "url": "assets/anatomy/micro/cells/cell.ganglion_retinal.glb",
+   "display_name": "망막 신경절세포",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.axon",
+    "ana.dendrite",
+    "ana.golgi_apparatus",
+    "ana.neuronal_cell_body",
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.retinal_ganglion_cell",
+    "ana.ribosome"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-ganglion_retinal",
+   "lod_level": 0,
+   "file_size": 129704,
+   "triangles": 12704,
+   "mesh_count": 11,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "51735c5630d2f904ea528a652b4082b1abe24e5ca7519704a7fa21a2ec7985ee"
+  },
+  {
+   "asset_id": "micro-cell-pituitary_acidophil",
+   "url": "assets/anatomy/micro/cells/cell.pituitary_acidophil.glb",
+   "display_name": "뇌하수체 앞엽 호산성세포",
+   "anatomical_system": [
+    "endocrine"
+   ],
+   "registry_system": "endocrine",
+   "anatomical_ids": [
+    "ana.acidophil_cell_of_pars_distalis_of_adenohypophysis",
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-pituitary_acidophil",
+   "lod_level": 0,
+   "file_size": 16916,
+   "triangles": 3424,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "8de87d3a209554100ff6a4235feaf72e623850c27ce6034ff9392ff19701375e"
+  },
+  {
+   "asset_id": "micro-cell-pituitary_basophil",
+   "url": "assets/anatomy/micro/cells/cell.pituitary_basophil.glb",
+   "display_name": "뇌하수체 앞엽 호염기성세포",
+   "anatomical_system": [
+    "endocrine"
+   ],
+   "registry_system": "endocrine",
+   "anatomical_ids": [
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-pituitary_basophil",
+   "lod_level": 0,
+   "file_size": 16824,
+   "triangles": 3424,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "86f11caa7baa0343be05f555b44bd8a55277c2010c0eb246aa7eb216041ed710"
+  },
+  {
+   "asset_id": "micro-cell-g_cell",
+   "url": "assets/anatomy/micro/cells/cell.g_cell.glb",
+   "display_name": "G세포(위, gastrin)",
+   "anatomical_system": [
+    "digestive",
+    "endocrine"
+   ],
+   "registry_system": "digestive,endocrine",
+   "anatomical_ids": [
+    "ana.nucleolus",
+    "ana.nucleus",
+    "ana.plasma_membrane",
+    "ana.type_g_enteroendocrine_cell"
+   ],
+   "scale_level": "cell",
+   "micro_level": "CELL",
+   "lod_group": "micro-cell-g_cell",
+   "lod_level": 0,
+   "file_size": 14612,
+   "triangles": 2792,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "63537e3c898321a187e7e69b865d69ea8a4bd3bdeffae0287e3e44df05e4ab57"
   },
   {
    "asset_id": "micro-org-cell-overview",
@@ -7731,7 +8226,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "b0a3857ebf81802571dd4ad134d58bcceff1f838c63c61666f51aa9a5f88766a"
+   "sha256": "b23e7d1a087e585f3ea845eba75e00a3ee0df269131770c74e5e0294a3e39597"
   },
   {
    "asset_id": "micro-tis-simple-cuboidal",
@@ -7748,7 +8243,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-simple-cuboidal",
    "lod_level": 0,
-   "file_size": 53540,
+   "file_size": 53220,
    "triangles": 11216,
    "mesh_count": 4,
    "dependencies": [],
@@ -7761,7 +8256,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "4faf4e281b954fdd10b923e5d550c711aa99054eaa40b73d24272a289326bc1c"
+   "sha256": "33316fe4b71d40e9e129501f291d352b86aefd414cccd0f35b30a8a34f6f7a45"
   },
   {
    "asset_id": "micro-tis-simple-columnar",
@@ -7778,7 +8273,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-simple-columnar",
    "lod_level": 0,
-   "file_size": 45048,
+   "file_size": 44996,
    "triangles": 5944,
    "mesh_count": 4,
    "dependencies": [],
@@ -7791,7 +8286,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "a71a2d7bd1740baba33cbebd38ddfb4f067c7ae975ee32da21f4acb5a06f6a52"
+   "sha256": "60e154bd498415b86c56e614601a6106f2749ad483e4857750cf219f8818309a"
   },
   {
    "asset_id": "micro-tis-pseudostratified",
@@ -7808,7 +8303,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-pseudostratified",
    "lod_level": 0,
-   "file_size": 88032,
+   "file_size": 88152,
    "triangles": 23268,
    "mesh_count": 6,
    "dependencies": [],
@@ -7821,7 +8316,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "e79a12706cb45cfd17c6fa1ec978e8ca348d11dfc4c123c1f307d5c61edf29a3"
+   "sha256": "c09f33ceb0b208f17c93af0b6f5ee4bf7ac223b8698132439f7e8cc18df860b6"
   },
   {
    "asset_id": "micro-tis-stratified-squamous",
@@ -7838,7 +8333,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-stratified-squamous",
    "lod_level": 0,
-   "file_size": 100824,
+   "file_size": 100460,
    "triangles": 17728,
    "mesh_count": 6,
    "dependencies": [],
@@ -7851,7 +8346,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "d504441b7ee19c5897ed70d9cb95d40431a4ee18dfbcd81cab96de4f75841c28"
+   "sha256": "8f3e248d0e289b6fb7e2e5138fb26606f96087e435dc78c1ac76ea5efe190ca1"
   },
   {
    "asset_id": "micro-tis-transitional",
@@ -7868,7 +8363,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-transitional",
    "lod_level": 0,
-   "file_size": 71332,
+   "file_size": 71120,
    "triangles": 16848,
    "mesh_count": 6,
    "dependencies": [],
@@ -7881,7 +8376,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "833acfed0216e62ac8bacf8e866f2110f4f24815d87b163e6b22b9aa768fa49b"
+   "sha256": "bec1a95708151737396878098585a8122a86891c8b376d42b20421bd3e10c924"
   },
   {
    "asset_id": "micro-tis-glandular",
@@ -7897,7 +8392,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-glandular",
    "lod_level": 0,
-   "file_size": 65072,
+   "file_size": 64876,
    "triangles": 7196,
    "mesh_count": 4,
    "dependencies": [],
@@ -7910,7 +8405,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "32d8d8a065c4cf3021fdca9af903222e3a46ab90ae757f0fe4b0e58fa43919c5"
+   "sha256": "8bc28b8a2822e6229ff7f25752bad99fdcba0097c9c88e0616356727f9b8657d"
   },
   {
    "asset_id": "micro-tis-loose-ct",
@@ -7928,7 +8423,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-loose-ct",
    "lod_level": 0,
-   "file_size": 113184,
+   "file_size": 113152,
    "triangles": 34348,
    "mesh_count": 9,
    "dependencies": [],
@@ -7941,7 +8436,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "b1640a930045517a11bc5ae6bbef524a3b0cc04f540dcb19820d64129c2bcc5f"
+   "sha256": "c048b42ae2f6adf8dfa251a3d26f56d95b2a9926f33f2faf901ba048d8cec9fa"
   },
   {
    "asset_id": "micro-tis-dense-regular-ct",
@@ -7956,7 +8451,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-dense-regular-ct",
    "lod_level": 0,
-   "file_size": 39668,
+   "file_size": 39344,
    "triangles": 12776,
    "mesh_count": 2,
    "dependencies": [],
@@ -7969,7 +8464,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "79276b7bf2f658dd694cff912a73212cbfd6511ea413025309db936f8b3c6b6a"
+   "sha256": "78c5cea96cf00010ed4f1bd50ce4d3d19f1f66f681fefd2aab7261ac0052a660"
   },
   {
    "asset_id": "micro-tis-adipose",
@@ -7985,7 +8480,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-adipose",
    "lod_level": 0,
-   "file_size": 30436,
+   "file_size": 30444,
    "triangles": 5272,
    "mesh_count": 4,
    "dependencies": [],
@@ -7998,7 +8493,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "e5a3c2cab7b2be6a369330d34bfa960c46573ea21cfc61454256d7d9f2580a6c"
+   "sha256": "73a33de9446ac795986ab17771fdfd3adb868a4e2521a4d9f25f0bff90c59f14"
   },
   {
    "asset_id": "micro-tis-hyaline-cartilage",
@@ -8015,7 +8510,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-hyaline-cartilage",
    "lod_level": 0,
-   "file_size": 34084,
+   "file_size": 34728,
    "triangles": 13364,
    "mesh_count": 4,
    "dependencies": [],
@@ -8028,7 +8523,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "478cf7b0140ca22422f16c3098d35f5ef741d9ac8af375ec0e2d383e5f849823"
+   "sha256": "d81bffc8dad6c4c03d2218667ab165733cfa1c6897014f27e8afab4eb23801eb"
   },
   {
    "asset_id": "micro-tis-blood",
@@ -8044,7 +8539,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-blood",
    "lod_level": 0,
-   "file_size": 76428,
+   "file_size": 76736,
    "triangles": 12820,
    "mesh_count": 8,
    "dependencies": [],
@@ -8057,7 +8552,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "05f78f02c79939feea9cdb8439512cddb38f7d2fd39eafa6c2bbbe95807dce29"
+   "sha256": "27b512df9c0f8aeccf6bcd606d386a8de28ab5731c0c3edd74df314042744436"
   },
   {
    "asset_id": "micro-tis-extracellular-matrix",
@@ -8073,7 +8568,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-extracellular-matrix",
    "lod_level": 0,
-   "file_size": 40516,
+   "file_size": 40536,
    "triangles": 11928,
    "mesh_count": 4,
    "dependencies": [],
@@ -8086,7 +8581,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "5a3a6ab3e09950a1de4bb71f1d24dba68ab9490a3287458469ccfb39fe6182d2"
+   "sha256": "9d74fd5232fc412f6887659d915bdaeb53161675f95813bd67b436cb1989e1ed"
   },
   {
    "asset_id": "micro-tis-skeletal-muscle",
@@ -8103,7 +8598,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-skeletal-muscle",
    "lod_level": 0,
-   "file_size": 25940,
+   "file_size": 25924,
    "triangles": 8720,
    "mesh_count": 3,
    "dependencies": [],
@@ -8116,7 +8611,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "6cc8ca9c8f598e36392a73094d68db6d7a022bfb5cd4d5dc4e9824ff08665cad"
+   "sha256": "ac7b67d07fb9ce162a04ef7f3e10ffab61634ffc82e9a24d2cf9d4f3b4d63f9d"
   },
   {
    "asset_id": "micro-tis-cardiac-muscle",
@@ -8132,7 +8627,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-cardiac-muscle",
    "lod_level": 0,
-   "file_size": 39600,
+   "file_size": 39396,
    "triangles": 9348,
    "mesh_count": 2,
    "dependencies": [],
@@ -8145,7 +8640,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "9cdda003c8ccb199ba247ba4ef7da3cc4f9ed6eeeb3f328d6dfddd36d0a90939"
+   "sha256": "c2a01dbdfe1d12a76ef6db07e72184dbb6abfabf61645a9a5658e3ca1166178b"
   },
   {
    "asset_id": "micro-tis-smooth-muscle",
@@ -8160,7 +8655,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-smooth-muscle",
    "lod_level": 0,
-   "file_size": 33352,
+   "file_size": 33456,
    "triangles": 3656,
    "mesh_count": 1,
    "dependencies": [],
@@ -8173,25 +8668,28 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "c0e9b06c383ee213d53a3da3c42fa1fde0de05768301883c447571f83c2c31fe"
+   "sha256": "8275ce48d70fad5c8bf6cacc0e1541200721eb9ea0b361c7138454de8b480889"
   },
   {
    "asset_id": "micro-tis-nervous",
    "url": "assets/anatomy/micro/tissues/tis.nervous.glb",
-   "display_name": "신경조직(뉴런·신경교세포)",
+   "display_name": "신경조직(신경세포·신경아교세포·뇌실막)",
    "anatomical_system": [],
    "registry_system": "micro",
    "anatomical_ids": [
+    "ana.axon",
     "ana.capillary",
+    "ana.cerebrospinal_fluid",
+    "ana.myelin_sheath",
     "ana.neural_tissue"
    ],
    "scale_level": "tissue",
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-nervous",
    "lod_level": 0,
-   "file_size": 109736,
-   "triangles": 23728,
-   "mesh_count": 5,
+   "file_size": 155724,
+   "triangles": 32840,
+   "mesh_count": 9,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -8202,7 +8700,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "0c94f6cf117c450b76b845219d7e67dd2bc96918431e35ae84f8ff56364fed88"
+   "sha256": "492f2b0bba23a8d498c1ba7c3bbc48e5f7d910b302247d6f45f905e78e3a3ac5"
   },
   {
    "asset_id": "micro-tis-peripheral-nerve",
@@ -8253,7 +8751,7 @@
    "micro_level": "TISSUE",
    "lod_group": "micro-tis-myelinated-fiber",
    "lod_level": 0,
-   "file_size": 10932,
+   "file_size": 10676,
    "triangles": 2636,
    "mesh_count": 4,
    "dependencies": [],
@@ -8266,7 +8764,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "cf17b1774aa356d756a2d3cb77c100e220d23d4243d6790b30f4bf7fdde2517c"
+   "sha256": "917b8965afe4932d6ec38dabe683784bd0afb823ef9ef50bf30ff880b58ab795"
   },
   {
    "asset_id": "micro-fu-alveolar-acinus",
@@ -8291,7 +8789,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-alveolar-acinus",
    "lod_level": 0,
-   "file_size": 137252,
+   "file_size": 136776,
    "triangles": 44064,
    "mesh_count": 11,
    "dependencies": [],
@@ -8304,7 +8802,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "1e9dccf9bc206ebd52635ecbb95cb7c8cc190ad94c92839f3d5354bb8c69a1b7"
+   "sha256": "38ce3d7c7deb940223894d6c0934d581928449cc3215abc9f7fc1672bfd9f825"
   },
   {
    "asset_id": "micro-fu-respiratory-membrane",
@@ -8324,7 +8822,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-respiratory-membrane",
    "lod_level": 0,
-   "file_size": 14976,
+   "file_size": 14896,
    "triangles": 4672,
    "mesh_count": 7,
    "dependencies": [],
@@ -8337,35 +8835,40 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "336b80314479adf1417bd0c8952e7b61e2d208a5332affd5258a30427fa2007d"
+   "sha256": "3b3995b659353296c1f056a8714550aec736a9d03a63d30c503bdff86c3f9ad5"
   },
   {
    "asset_id": "micro-fu-nephron",
    "url": "assets/anatomy/micro/functional-units/fu.nephron.glb",
-   "display_name": "네프론(피질·수질옆 비교)",
+   "display_name": "콩팥단위(네프론, 피질·수질옆 비교)",
    "anatomical_system": [
     "urinary"
    ],
    "registry_system": "urinary",
    "anatomical_ids": [
     "ana.collecting_duct_of_renal_tubule",
+    "ana.descending_thin_limb",
     "ana.distal_convoluted_tubule",
     "ana.loop_of_henle",
+    "ana.loop_of_henle_ascending_limb_thin_segment",
     "ana.nephron",
     "ana.peritubular_capillary",
     "ana.proximal_convoluted_tubule",
+    "ana.proximal_straight_tubule",
     "ana.renal_afferent_arteriole",
+    "ana.renal_connecting_tubule",
     "ana.renal_corpuscle",
     "ana.renal_efferent_arteriole",
+    "ana.thick_ascending_limb_of_loop_of_henle",
     "ana.vasa_recta"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-nephron",
    "lod_level": 0,
-   "file_size": 34864,
-   "triangles": 7488,
-   "mesh_count": 16,
+   "file_size": 43128,
+   "triangles": 7916,
+   "mesh_count": 25,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -8376,19 +8879,21 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "2cc2449f97468f58053b07669d695164d735ad2654bcb73bc7efac3a98ef1b79"
+   "sha256": "41d041081e698957dff2f91a9d4692658184adb0a62eae160a4a0d6831dbeb5d"
   },
   {
    "asset_id": "micro-fu-renal-corpuscle",
    "url": "assets/anatomy/micro/functional-units/fu.renal_corpuscle.glb",
-   "display_name": "신소체·사구체옆장치",
+   "display_name": "콩팥소체·사구체곁장치",
    "anatomical_system": [
     "urinary"
    ],
    "registry_system": "urinary",
    "anatomical_ids": [
     "ana.distal_convoluted_tubule",
+    "ana.extraglomerular_mesangial_cell",
     "ana.macula_densa",
+    "ana.mesangial_cell",
     "ana.proximal_convoluted_tubule",
     "ana.renal_afferent_arteriole",
     "ana.renal_corpuscle",
@@ -8398,9 +8903,9 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-renal-corpuscle",
    "lod_level": 0,
-   "file_size": 58836,
-   "triangles": 13188,
-   "mesh_count": 10,
+   "file_size": 63752,
+   "triangles": 14468,
+   "mesh_count": 12,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -8411,28 +8916,29 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "fbcc3c7f4429f2ec3e4d32d33a0f2b17a0ce4f8eb7519328fea313fd35168030"
+   "sha256": "0c3ddcce2d940245550e8478583cf4f081f7bf6779c31ea8446958f9f369979d"
   },
   {
    "asset_id": "micro-fu-filtration-barrier",
    "url": "assets/anatomy/micro/functional-units/fu.filtration_barrier.glb",
-   "display_name": "사구체 여과장벽",
+   "display_name": "콩팥여과장벽(사구체 여과장벽)",
    "anatomical_system": [
     "urinary"
    ],
    "registry_system": "urinary",
    "anatomical_ids": [
     "ana.fenestrated_endothelial_cell",
-    "ana.glomerular_basement_membrane",
+    "ana.lamina_rara_externa",
+    "ana.lamina_rara_interna",
     "ana.podocyte_foot"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-filtration-barrier",
    "lod_level": 0,
-   "file_size": 10828,
-   "triangles": 1820,
-   "mesh_count": 7,
+   "file_size": 13144,
+   "triangles": 2460,
+   "mesh_count": 9,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -8443,7 +8949,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "240b91beb6859af9805e69866be76a3016ffdfa7e0ee38788e97138367d0c1f4"
+   "sha256": "62672d9eb3c8d0e8f7f86dec0358723130ec6b6215d059ccab1f82a99a652121"
   },
   {
    "asset_id": "micro-fu-vessel-walls",
@@ -8464,7 +8970,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-vessel-walls",
    "lod_level": 0,
-   "file_size": 13124,
+   "file_size": 13120,
    "triangles": 1108,
    "mesh_count": 12,
    "dependencies": [],
@@ -8477,7 +8983,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "c7d70abfb853c6d76af31fbdc17548819f6cff55964083dc21342742a961c6c7"
+   "sha256": "3326c909bd3817735280bc12be1f7989618d8ef94fec8af77d607eda558c3cf3"
   },
   {
    "asset_id": "micro-fu-capillary-types",
@@ -8528,7 +9034,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-synapse",
    "lod_level": 0,
-   "file_size": 28940,
+   "file_size": 28908,
    "triangles": 2740,
    "mesh_count": 10,
    "dependencies": [],
@@ -8541,7 +9047,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "13ee29c7ef8281af1d18d434cced74e449d98c06eb4593d2141c1214bd595dec"
+   "sha256": "5fbd404eb6624891c96fe776069b62b660ccb49f65d241537aa615cf4e3ed6be"
   },
   {
    "asset_id": "micro-fu-nmj",
@@ -8562,7 +9068,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-nmj",
    "lod_level": 0,
-   "file_size": 12468,
+   "file_size": 12376,
    "triangles": 2484,
    "mesh_count": 5,
    "dependencies": [],
@@ -8575,7 +9081,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "b05008e35b769befe2c0d062ff76a8dfad37f74752ff86ed6f86449af1b815de"
+   "sha256": "d98a920985d4b469274aab1ff9031acfd27dc40a6ddd67d9d1de9609f71d2909"
   },
   {
    "asset_id": "micro-fu-sarcomere",
@@ -8611,27 +9117,32 @@
   {
    "asset_id": "micro-fu-villus",
    "url": "assets/anatomy/micro/functional-units/fu.villus.glb",
-   "display_name": "장융모·장샘",
+   "display_name": "창자융모·창자샘",
    "anatomical_system": [
     "digestive"
    ],
    "registry_system": "digestive",
    "anatomical_ids": [
+    "ana.arteriole",
     "ana.capillary",
-    "ana.crypt_of_lieberkuhn",
+    "ana.intestinal_gland",
     "ana.intestinal_villus",
     "ana.lacteal",
     "ana.lamina_propria",
     "ana.lumen_of_intestine",
-    "ana.submucosa"
+    "ana.lymphatic_vessel",
+    "ana.muscularis_mucosa",
+    "ana.nerve_fiber",
+    "ana.submucosa",
+    "ana.venule"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-villus",
    "lod_level": 0,
-   "file_size": 261280,
-   "triangles": 20936,
-   "mesh_count": 19,
+   "file_size": 228908,
+   "triangles": 12236,
+   "mesh_count": 28,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -8642,7 +9153,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "72a5b83c2dc317da422655626806644f75f0c7a4498098321654810eed09623d"
+   "sha256": "af5c6a8cdd7dfd77fe2209a70dfb5890d760b1bd991171dea2b680e48a07d341"
   },
   {
    "asset_id": "micro-fu-gi-wall",
@@ -8653,20 +9164,58 @@
    ],
    "registry_system": "digestive",
    "anatomical_ids": [
-    "ana.blood_vessel",
+    "ana.artery",
+    "ana.epithelium",
+    "ana.intestinal_gland",
     "ana.intestinal_villus",
-    "ana.mucosa",
+    "ana.lamina_propria",
+    "ana.lymphatic_vessel",
     "ana.muscularis_mucosa",
     "ana.myenteric_nerve_plexus",
     "ana.submucosa",
+    "ana.submucosal_gland",
+    "ana.submucous_nerve_plexus",
+    "ana.vein",
     "ana.wall_of_small_intestine"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-gi-wall",
    "lod_level": 0,
-   "file_size": 15656,
-   "triangles": 5588,
+   "file_size": 27656,
+   "triangles": 8192,
+   "mesh_count": 16,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "04740f48807bd41f4aedac219014dbf357c6c073d69dc5a7314c7f8558fe58bc"
+  },
+  {
+   "asset_id": "micro-fu-gastric-gland",
+   "url": "assets/anatomy/micro/functional-units/fu.gastric_gland.glb",
+   "display_name": "위샘(벽세포·으뜸세포·G세포)",
+   "anatomical_system": [
+    "digestive"
+   ],
+   "registry_system": "digestive",
+   "anatomical_ids": [
+    "ana.gastric_gland",
+    "ana.gastric_pit",
+    "ana.lamina_propria"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-gastric-gland",
+   "lod_level": 0,
+   "file_size": 150148,
+   "triangles": 22772,
    "mesh_count": 9,
    "dependencies": [],
    "load_priority": 2,
@@ -8678,38 +9227,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "1681238e6329c16d26491d60655459346c562ff3da2225e522072abe709e185f"
-  },
-  {
-   "asset_id": "micro-fu-gastric-gland",
-   "url": "assets/anatomy/micro/functional-units/fu.gastric_gland.glb",
-   "display_name": "위샘(벽세포·주세포)",
-   "anatomical_system": [
-    "digestive"
-   ],
-   "registry_system": "digestive",
-   "anatomical_ids": [
-    "ana.gastric_gland",
-    "ana.gastric_pit"
-   ],
-   "scale_level": "tissue",
-   "micro_level": "FUNCTIONAL_UNIT",
-   "lod_group": "micro-fu-gastric-gland",
-   "lod_level": 0,
-   "file_size": 104212,
-   "triangles": 15608,
-   "mesh_count": 5,
-   "dependencies": [],
-   "load_priority": 2,
-   "source": "NURSE FLOW 절차 모델(직접 제작)",
-   "source_category": "Self-made",
-   "license": "CC-BY-4.0 (project-made)",
-   "license_file": "assets/licenses/micro-models.md",
-   "attribution": "NURSE FLOW 3D procedural model",
-   "coordinate_system": "micro-independent",
-   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
-   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "8080ca009ed1af87cf933828901cbca1b33befb9842799567fb1701b810f2c70"
+   "sha256": "66a1e944c04ccf99e0aabd370edbb772f11f7bb7fc26b7445caa09838238356e"
   },
   {
    "asset_id": "micro-fu-hepatic-lobule",
@@ -8721,19 +9239,53 @@
    "registry_system": "digestive",
    "anatomical_ids": [
     "ana.bile_canaliculus",
-    "ana.bile_duct",
     "ana.central_vein_of_liver",
-    "ana.hepatic_artery",
     "ana.hepatic_sinusoid",
+    "ana.interlobular_artery",
+    "ana.interlobular_bile_duct",
     "ana.liver_lobule",
-    "ana.portal_vein"
+    "ana.renal_interlobular_vein"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-hepatic-lobule",
    "lod_level": 0,
-   "file_size": 107984,
-   "triangles": 6212,
+   "file_size": 109184,
+   "triangles": 6284,
+   "mesh_count": 9,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "91b1df82c5b0ab30d3c7120347cf1d775fb4f4955063b1ef44402171252462b8"
+  },
+  {
+   "asset_id": "micro-fu-pancreas-islet",
+   "url": "assets/anatomy/micro/functional-units/fu.pancreas_islet.glb",
+   "display_name": "이자섬·이자꽈리",
+   "anatomical_system": [
+    "endocrine",
+    "digestive"
+   ],
+   "registry_system": "endocrine,digestive",
+   "anatomical_ids": [
+    "ana.capillary",
+    "ana.connective_tissue",
+    "ana.islet_of_langerhans",
+    "ana.pancreatic_duct"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-pancreas-islet",
+   "lod_level": 0,
+   "file_size": 103356,
+   "triangles": 14768,
    "mesh_count": 8,
    "dependencies": [],
    "load_priority": 2,
@@ -8745,39 +9297,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "badfe85f7719758038c8b9cce605753aeb8e4bbb587f13a1a9f770256aff3775"
-  },
-  {
-   "asset_id": "micro-fu-pancreas-islet",
-   "url": "assets/anatomy/micro/functional-units/fu.pancreas_islet.glb",
-   "display_name": "췌장섬(랑게르한스섬)·샘꽈리",
-   "anatomical_system": [
-    "endocrine",
-    "digestive"
-   ],
-   "registry_system": "endocrine,digestive",
-   "anatomical_ids": [
-    "ana.capillary",
-    "ana.islet_of_langerhans"
-   ],
-   "scale_level": "tissue",
-   "micro_level": "FUNCTIONAL_UNIT",
-   "lod_group": "micro-fu-pancreas-islet",
-   "lod_level": 0,
-   "file_size": 98004,
-   "triangles": 14196,
-   "mesh_count": 6,
-   "dependencies": [],
-   "load_priority": 2,
-   "source": "NURSE FLOW 절차 모델(직접 제작)",
-   "source_category": "Self-made",
-   "license": "CC-BY-4.0 (project-made)",
-   "license_file": "assets/licenses/micro-models.md",
-   "attribution": "NURSE FLOW 3D procedural model",
-   "coordinate_system": "micro-independent",
-   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
-   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "d3c7e1790deb3d4961c22a9cfe863de75df003adf3d427f7df3a1985a43dab21"
+   "sha256": "e8b6c9db8773f77b0729768cde2c3b1a348308e06277ee13a9efe93012566e48"
   },
   {
    "asset_id": "micro-fu-thyroid-follicles",
@@ -8796,7 +9316,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-thyroid-follicles",
    "lod_level": 0,
-   "file_size": 180076,
+   "file_size": 179832,
    "triangles": 20284,
    "mesh_count": 12,
    "dependencies": [],
@@ -8809,7 +9329,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "62d4c6cf62dbcc8a6cfce55a9f9b5339e8e4ba4bdb33b73841f24e79d10e7222"
+   "sha256": "c4f45907d80b4a5829dadbda373c21ccae7fd02cd488b5c5d18a73c485d6b634"
   },
   {
    "asset_id": "micro-fu-adrenal-cortex",
@@ -8832,7 +9352,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-adrenal-cortex",
    "lod_level": 0,
-   "file_size": 10216,
+   "file_size": 10244,
    "triangles": 3196,
    "mesh_count": 7,
    "dependencies": [],
@@ -8845,7 +9365,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "e7fa6d7882d461e1ca35c595a610de85244d545b2296453602e3e07203706a80"
+   "sha256": "f627a1e45fcc5d9743c8da77faeab87e0b53eebac924074773ce80708f817f2d"
   },
   {
    "asset_id": "micro-fu-lymph-node",
@@ -8869,7 +9389,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-lymph-node",
    "lod_level": 0,
-   "file_size": 26384,
+   "file_size": 26344,
    "triangles": 6188,
    "mesh_count": 8,
    "dependencies": [],
@@ -8882,7 +9402,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "39b30018608f3cb026564ad986953d175134dfa07792d931c6b83d9f5e850bdb"
+   "sha256": "a2dff2883c977e1583c5c152369a0917991b0e5d217a6fc4ec394e02e793cb60"
   },
   {
    "asset_id": "micro-fu-lymph-capillary",
@@ -8900,7 +9420,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-lymph-capillary",
    "lod_level": 0,
-   "file_size": 8724,
+   "file_size": 8780,
    "triangles": 1612,
    "mesh_count": 4,
    "dependencies": [],
@@ -8913,7 +9433,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "13387ad393497b970b549c93ca78b082d2be6a239101d7f770c664b4be46f88a"
+   "sha256": "e443bda5092d1ea62c1b24b06395a2f4c9e8288ca13dcd9a658e4f53ed295a0f"
   },
   {
    "asset_id": "micro-fu-spleen",
@@ -8933,7 +9453,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-spleen",
    "lod_level": 0,
-   "file_size": 18352,
+   "file_size": 18364,
    "triangles": 3160,
    "mesh_count": 10,
    "dependencies": [],
@@ -8946,7 +9466,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "864280d1e5f23d57ffa77f6212d55683f3c10c4aca5300cc1aa5591c2436f961"
+   "sha256": "d347e935623ef3c09dc1342daf73a0a4467649401beeb392b6f8ab844e5b0c55"
   },
   {
    "asset_id": "micro-fu-bone-tissue",
@@ -8966,7 +9486,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-bone-tissue",
    "lod_level": 0,
-   "file_size": 101728,
+   "file_size": 101764,
    "triangles": 23996,
    "mesh_count": 9,
    "dependencies": [],
@@ -8979,7 +9499,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "301368f37685728235b1030e15f20515210f18aaf3d8bfdbb61f6b9e4092dd8c"
+   "sha256": "8abcbabc1e24dca8a5e7004f9a4aa74036d2e00f469ea9758190abbee6402b85"
   },
   {
    "asset_id": "micro-fu-articular-cartilage",
@@ -8998,7 +9518,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-articular-cartilage",
    "lod_level": 0,
-   "file_size": 25500,
+   "file_size": 25620,
    "triangles": 3600,
    "mesh_count": 7,
    "dependencies": [],
@@ -9011,7 +9531,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "8a4ffc873ff1ea453e413b432af38468e71960ca4805737eaba2db7dd202de87"
+   "sha256": "973d331fbbe51e36f8090c2d042508e81f7a610038199ee20f7a35405b5a54b0"
   },
   {
    "asset_id": "micro-fu-skin",
@@ -9042,7 +9562,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-skin",
    "lod_level": 0,
-   "file_size": 97376,
+   "file_size": 97836,
    "triangles": 18576,
    "mesh_count": 21,
    "dependencies": [],
@@ -9055,27 +9575,28 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "f6a0652858c1eb571b9a3e795fadd8736ca3815e16005487a35318c34dc43c4a"
+   "sha256": "4626529558ddbeb88d8c0ec5f6106114fd02967984433709372eeee4b4b63f34"
   },
   {
    "asset_id": "micro-fu-seminiferous-tubule",
    "url": "assets/anatomy/micro/functional-units/fu.seminiferous_tubule.glb",
-   "display_name": "정세관·간질",
+   "display_name": "정세관·사이질",
    "anatomical_system": [
     "reproductive",
     "endocrine"
    ],
    "registry_system": "reproductive,endocrine",
    "anatomical_ids": [
+    "ana.capillary",
     "ana.seminiferous_tubule_of_testis"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-seminiferous-tubule",
    "lod_level": 0,
-   "file_size": 94492,
-   "triangles": 9816,
-   "mesh_count": 5,
+   "file_size": 153540,
+   "triangles": 13904,
+   "mesh_count": 8,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -9086,27 +9607,30 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "b9b896c7157b9aa5ca6df161fd7d37785569410b23546701f30f3b53fc108803"
+   "sha256": "1826e63d5b189b47476446e32676afcb4e47660e64c5eb9e0a12e2687c038069"
   },
   {
    "asset_id": "micro-fu-ovarian-follicles",
    "url": "assets/anatomy/micro/functional-units/fu.ovarian_follicles.glb",
-   "display_name": "난포 발달 단계",
+   "display_name": "난포 발달(원시~삼차난포·황체·백체)",
    "anatomical_system": [
     "reproductive",
     "endocrine"
    ],
    "registry_system": "reproductive,endocrine",
    "anatomical_ids": [
-    "ana.ovarian_follicle"
+    "ana.corpus_albicans",
+    "ana.corpus_luteum",
+    "ana.ovarian_follicle",
+    "ana.zona_pellucida"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-ovarian-follicles",
    "lod_level": 0,
-   "file_size": 313552,
-   "triangles": 66880,
-   "mesh_count": 11,
+   "file_size": 321984,
+   "triangles": 70416,
+   "mesh_count": 15,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -9117,12 +9641,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "6021e08ad6525f556adac06a592917f28a5ba15b2886f7b9f49cab6b6f76cb9b"
+   "sha256": "af2fbd0c320fa160d8141e72c0f6684ef11c6d73bcad8b9ae2a74a120464c055"
   },
   {
    "asset_id": "micro-fu-endometrium",
    "url": "assets/anatomy/micro/functional-units/fu.endometrium.glb",
-   "display_name": "자궁내막·자궁샘",
+   "display_name": "자궁벽 층(자궁속막·자궁샘)",
    "anatomical_system": [
     "reproductive"
    ],
@@ -9132,15 +9656,16 @@
     "ana.endometrial_gland",
     "ana.endometrium",
     "ana.functional_layer_of_endometrium",
-    "ana.myometrium"
+    "ana.myometrium",
+    "ana.serosa_of_uterus"
    ],
    "scale_level": "tissue",
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-endometrium",
    "lod_level": 0,
-   "file_size": 17220,
-   "triangles": 4980,
-   "mesh_count": 5,
+   "file_size": 18472,
+   "triangles": 5300,
+   "mesh_count": 6,
    "dependencies": [],
    "load_priority": 2,
    "source": "NURSE FLOW 절차 모델(직접 제작)",
@@ -9151,7 +9676,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "6c4a53d0e5af038020b4e2f0dbee0053836b046c3d34040f5d97d4d5410cd957"
+   "sha256": "fbdc7264aba85d42edc689700280b521f8125e1e9c74d14fe1dd101dcf89e04f"
   },
   {
    "asset_id": "micro-fu-placental-villus",
@@ -9170,7 +9695,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-placental-villus",
    "lod_level": 0,
-   "file_size": 14840,
+   "file_size": 14848,
    "triangles": 3700,
    "mesh_count": 4,
    "dependencies": [],
@@ -9183,12 +9708,12 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "bbcfe4a4c08202066ff1ecb2cecfc10a39e0857e1bc451a35e625fb5c9881dd9"
+   "sha256": "9d9a946687d60f9c696583d9747ee20c318021fa05a0123807beda481ee59914"
   },
   {
    "asset_id": "micro-fu-proximal-tubule-section",
    "url": "assets/anatomy/micro/functional-units/fu.proximal_tubule_section.glb",
-   "display_name": "근위세뇨관 단면(재흡수·분비 지점)",
+   "display_name": "토리쪽세관(근위세관) 단면(재흡수·분비 지점)",
    "anatomical_system": [
     "urinary"
    ],
@@ -9203,7 +9728,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-proximal-tubule-section",
    "lod_level": 0,
-   "file_size": 47488,
+   "file_size": 47556,
    "triangles": 9384,
    "mesh_count": 5,
    "dependencies": [],
@@ -9216,7 +9741,7 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "64dd5c839187962809c309cc473779ec8f8125e241522d215f0e36f18c29a746"
+   "sha256": "b906367a9a10a4ce3a30cb1a9425f04547913bbe3938fca90bd01a568ea38513"
   },
   {
    "asset_id": "micro-fu-bronchiole-wall",
@@ -9235,7 +9760,7 @@
    "micro_level": "FUNCTIONAL_UNIT",
    "lod_group": "micro-fu-bronchiole-wall",
    "lod_level": 0,
-   "file_size": 95848,
+   "file_size": 96008,
    "triangles": 8888,
    "mesh_count": 4,
    "dependencies": [],
@@ -9248,7 +9773,248 @@
    "coordinate_system": "micro-independent",
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
-   "sha256": "16ea2e3bf2854283283c605f2ebfff73970c40550a774bb80701dfef4be6d824"
+   "sha256": "33755eebfdd6e0abcbe51622c6f46b6d9e6884b2cb5156c706cb89c38d020be2"
+  },
+  {
+   "asset_id": "micro-fu-blood-brain-barrier",
+   "url": "assets/anatomy/micro/functional-units/fu.blood_brain_barrier.glb",
+   "display_name": "혈액뇌장벽",
+   "anatomical_system": [
+    "nervous",
+    "cardiovascular"
+   ],
+   "registry_system": "nervous,cardiovascular",
+   "anatomical_ids": [
+    "ana.basement_membrane",
+    "ana.blood_brain_barrier",
+    "ana.endothelial_cell",
+    "ana.tight_junction"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-blood-brain-barrier",
+   "lod_level": 0,
+   "file_size": 94908,
+   "triangles": 23312,
+   "mesh_count": 7,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "21f2ba008c291965b6ab555c1264ec49e45466c0929d3fc837c38922ca456135"
+  },
+  {
+   "asset_id": "micro-fu-retina",
+   "url": "assets/anatomy/micro/functional-units/fu.retina.glb",
+   "display_name": "망막 층(빛수용기세포·양극세포·신경절세포)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.amacrine_cell",
+    "ana.pigmented_layer_of_retina",
+    "ana.retina",
+    "ana.retina_horizontal_cell",
+    "ana.vitreous_body"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-retina",
+   "lod_level": 0,
+   "file_size": 262396,
+   "triangles": 27568,
+   "mesh_count": 9,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "842cc0539c8cee4d708491e7a34917f9d3e94ae24107090b7ff92b50614b3974"
+  },
+  {
+   "asset_id": "micro-fu-vestibular-macula",
+   "url": "assets/anatomy/micro/functional-units/fu.vestibular_macula.glb",
+   "display_name": "안뜰 반(털세포·평형모래막·이석)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.macula_of_utricle_of_membranous_labyrinth",
+    "ana.otolith",
+    "ana.vestibular_nerve"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-vestibular-macula",
+   "lod_level": 0,
+   "file_size": 51444,
+   "triangles": 9180,
+   "mesh_count": 5,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "678cf920d60eba8403379fbe678aae355c22c3acfe56d85aca7158a8ed5c8c3a"
+  },
+  {
+   "asset_id": "micro-fu-pituitary",
+   "url": "assets/anatomy/micro/functional-units/fu.pituitary.glb",
+   "display_name": "시상하부–뇌하수체(앞엽·뒤엽·문맥)",
+   "anatomical_system": [
+    "endocrine",
+    "nervous"
+   ],
+   "registry_system": "endocrine,nervous",
+   "anatomical_ids": [
+    "ana.adenohypophysis",
+    "ana.hypothalamus",
+    "ana.neurohypophysis",
+    "ana.pars_intermedia_of_adenohypophysis",
+    "ana.pituitary_gland",
+    "ana.pituitary_stalk"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-pituitary",
+   "lod_level": 0,
+   "file_size": 96560,
+   "triangles": 17324,
+   "mesh_count": 12,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "8bfa0b0eb658a4753a33a1a5f267762e8314a7fa2285b4e574b97fa3a90711f0"
+  },
+  {
+   "asset_id": "micro-fu-pressure-injury-stages",
+   "url": "assets/anatomy/micro/functional-units/fu.pressure_injury_stages.glb",
+   "display_name": "욕창(압력손상) 단계 비교 — 손상 피부",
+   "anatomical_system": [
+    "integumentary"
+   ],
+   "registry_system": "integumentary",
+   "anatomical_ids": [
+    "ana.dermis",
+    "ana.granulation_tissue",
+    "ana.hypodermis",
+    "ana.outer_epithelium",
+    "ctx.body_outline"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-pressure-injury-stages",
+   "lod_level": 0,
+   "file_size": 50780,
+   "triangles": 23084,
+   "mesh_count": 36,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "a664cd223b2a02e2a0d0ad98b922c9a7aa95f31a32221b8c03a1442fa9adc57a"
+  },
+  {
+   "asset_id": "micro-fu-burn-depth",
+   "url": "assets/anatomy/micro/functional-units/fu.burn_depth.glb",
+   "display_name": "화상 깊이(1·2·3도) — 손상 피부",
+   "anatomical_system": [
+    "integumentary"
+   ],
+   "registry_system": "integumentary",
+   "anatomical_ids": [
+    "ana.dermis",
+    "ana.hypodermis",
+    "ana.outer_epithelium",
+    "ctx.body_outline"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-burn-depth",
+   "lod_level": 0,
+   "file_size": 21348,
+   "triangles": 8776,
+   "mesh_count": 15,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "663b55176fc51e50145af584d3d5f4e6200796a16ad8057f14dcd82ada428299"
+  },
+  {
+   "asset_id": "micro-fu-wound-healing-stages",
+   "url": "assets/anatomy/micro/functional-units/fu.wound_healing_stages.glb",
+   "display_name": "상처치유 3단계 — 손상 피부",
+   "anatomical_system": [
+    "integumentary",
+    "lymphatic_immune"
+   ],
+   "registry_system": "integumentary,lymphatic_immune",
+   "anatomical_ids": [
+    "ana.blood_clot",
+    "ana.capillary",
+    "ana.dermis",
+    "ana.epithelium",
+    "ana.granulation_tissue",
+    "ana.hypodermis",
+    "ana.outer_epithelium",
+    "ctx.body_outline"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-wound-healing-stages",
+   "lod_level": 0,
+   "file_size": 79664,
+   "triangles": 16068,
+   "mesh_count": 19,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "ce8babb0a20d61afe22ee705afc1083e2217e0c8a4623a51c02c82f04b452e43"
   },
   {
    "asset_id": "micro-mol-hemoglobin-deoxy",

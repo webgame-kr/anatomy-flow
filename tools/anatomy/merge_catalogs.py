@@ -370,7 +370,8 @@ def main():
     ko = {}
     # 1차: 대표 라벨(name_en)이 정확히 같은 개념. 2차: 1차가 없을 때만 동의어·BodyParts3D 이름이 같은 개념 하나
     for t in terms:
-        rec = lambda: {'ko': t['ko'], 'ko_alt': list(t.get('ko_alt', [])), 'latin': t.get('latin'), 'status': 'AI_DRAFT', 'evidence': []}
+        rec = lambda: {'ko': t['ko'], 'ko_alt': list(t.get('ko_alt', [])), 'latin': t.get('latin'),
+                       'status': 'TEXTBOOK_TERM' if str(t.get('source', '')).startswith('TEXTBOOK_TERM') else 'AI_DRAFT', 'evidence': [t['source']] if t.get('source') else []}   # 05-C+ 교재·강의 그림에서 확인한 용어
         exact = [k for en in t['en'] for k in sorted(label_key_all.get(en.lower(), []))]
         if exact:
             for k in exact:

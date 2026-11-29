@@ -1,6 +1,6 @@
 {
  "scene_id": "micro:tis.nervous",
- "scene_name": "신경조직(뉴런·신경교세포) — nervous tissue",
+ "scene_name": "신경조직(신경세포·신경아교세포·뇌실막) — nervous tissue",
  "level": "TISSUE",
  "anatomical_system": "multiple",
  "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
@@ -38,10 +38,12 @@
    "layers": [
     "neurons",
     "glia",
-    "vessels"
+    "vessels",
+    "axons",
+    "spaces"
    ],
-   "bytes": 109736,
-   "triangles": 23728
+   "bytes": 155724,
+   "triangles": 32840
   }
  ],
  "layers": [
@@ -58,20 +60,42 @@
   },
   {
    "id": "glia",
-   "name_ko": "신경교세포",
+   "name_ko": "신경아교세포",
    "groups": [
     "glia"
    ],
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 3
+   "structures": 4
   },
   {
    "id": "vessels",
    "name_ko": "혈관·림프관",
    "groups": [
     "vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "axons",
+   "name_ko": "축삭·말이집",
+   "groups": [
+    "axons"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "spaces",
+   "name_ko": "공간(공기·혈액)",
+   "groups": [
+    "spaces"
    ],
    "visible": true,
    "opacity": 1.0,

@@ -155,6 +155,7 @@ def main():
                             'go_id': s.get('go_id'), 'cell_id': s.get('cell_id'), 'nodes': [o['node'] for o in s['objects']], 'triangles': s.get('triangle_count')}
                            for s in st[1:]],
             'source': sc['source'], 'license': sc['license'], 'model_origin': m['model_origin'], 'verification_status': m['verification'],
+            'verification_checks': m.get('checks', []), 'condition': m.get('condition', 'NORMAL'),
             'expert_reviewed': False, 'file_size': m.get('bytes'), 'triangles_stored': m.get('triangles'), 'triangles_drawn': r.get('triangles_drawn', m.get('triangles')),
             'generator': {'seed': r.get('seed'), 'factory_version': r.get('factory_version'), 'params': {k: v for k, v in (r.get('params') or {}).items() if k in ('um_per_m', 'builder', 'seed')}},
         }

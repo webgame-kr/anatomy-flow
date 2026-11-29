@@ -37,11 +37,12 @@
    "load": "lazy",
    "layers": [
     "layers",
+    "glands",
     "vessels",
     "nerves"
    ],
-   "bytes": 15656,
-   "triangles": 5588
+   "bytes": 27656,
+   "triangles": 8192
   }
  ],
  "layers": [
@@ -54,7 +55,18 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 7
+   "structures": 9
+  },
+  {
+   "id": "glands",
+   "name_ko": "샘(점막샘·점막밑샘)",
+   "groups": [
+    "glands"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
   },
   {
    "id": "vessels",
@@ -65,7 +77,7 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 1
+   "structures": 3
   },
   {
    "id": "nerves",
@@ -76,7 +88,7 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 1
+   "structures": 2
   }
  ],
  "default_camera": {

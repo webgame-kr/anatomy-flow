@@ -39,6 +39,31 @@ async function main() {
     $('lib-check').innerHTML = '<tr><th>계통 기준 목록</th><th>항목</th><th>있음</th><th>일부</th><th>없음</th><th>있음 비율</th><th></th><th>없는 구조</th></tr>'
       + Object.entries(lib.checklist_rate).map(([k, r]) => `<tr><td>${esc(k)}</td><td>${r.items}</td><td>${r.present}</td><td>${r.partial}</td><td>${r.missing}</td><td>${r.present_pct}%</td><td>${bar(r.present_pct)}</td><td class="muted">${esc(lib.checklist[k].filter((x) => x.status !== 'PRESENT').map((x) => `${x.item}(${ST[x.status]})`).join(', '))}</td></tr>`).join('');
   } catch (err) { $('lib-cards').innerHTML = `<p class="muted">모델 라이브러리 현황 없음: ${esc(err.message)}</p>`; }
+  // STEP 05-C+: 교재·강의 기준 검증 (textbook-validation.json, tools/references/make_evidence_registry.py)
+  try {
+    const tv = await j(BASE + 'coverage/textbook-validation.json');
+    const m = tv.metrics;
+    const v = (k) => m[k].value;
+    const pct = (k) => (m[k].denominator ? `${v(k)} / ${m[k].denominator}` : String(v(k) ?? '-'));
+    const rows = [
+      ['자료 파일(교재·강의, 비공개 저장소)', `${m.reference_files.files}개 · ${fmt(m.reference_files.pages)}쪽 (텍스트 있는 쪽 ${fmt(m.reference_files.text_pages)})`, '스캔 전용 ' + m.reference_files.scanned_image_only_files + ', 읽기 실패 ' + m.reference_files.unreadable_files],
+      ['이번에 쪽·그림까지 열람한 자료', String(m.reference_files.read_in_detail), '나머지는 색인만(쪽 단위 검색 가능)'],
+      ['교재에서 모델과 비교한 구조 항목', String(v('textbook_structures_identified')), m.textbook_structures_identified.denominator_note],
+      ['강의에서 모델과 비교한 구조 항목', String(v('lecture_structures_identified')), m.lecture_structures_identified.denominator_note],
+      ['교재·강의 용어 대응', String(v('textbook_terms_mapped')), m.textbook_terms_mapped.denominator_note],
+      ['자료와 대조한 미세 모델', pct('models_compared_with_sources'), '분모 = 미세 모델 전체'],
+      ['그림과 대조한 모델', pct('models_figure_checked'), '2D 그림 대조 — 3D 형태 검증 아님'],
+      ['정량 근거를 확보한 모델', pct('models_quantitative_checked'), ''],
+      ['자료 근거로 세부 구조를 추가·수정한 모델', pct('models_with_detail_structures_from_sources'), 'GLB 재생성 후 화면 확인'],
+      ['자료와 대조한 생리 기전', pct('mechanisms_checked'), ''],
+      ['자료에 있으나 엔진 콘텐츠가 없는 기전', pct('mechanisms_engine_gap'), ''],
+      ['자료가 없어 검증 못한 기전', pct('mechanisms_source_insufficient'), ''],
+      ['자료 근거가 부족한 구조 항목', pct('structures_source_insufficient'), ''],
+      ['자료 간 충돌', String(v('conflicts_found')), m.conflicts_found.denominator_note],
+      ['전문가 검토 완료', pct('expert_reviewed'), 'AI 대조는 전문가 검토가 아님'],
+    ];
+    $('tv-table').innerHTML = '<tr><th>지표</th><th>값(분모)</th><th>비고</th></tr>' + rows.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="muted">${esc(c)}</td></tr>`).join('');
+  } catch (err) { $('tv-table').innerHTML = `<tr><td class="muted">교재 검증 현황 없음: ${esc(err.message)}</td></tr>`; }
   // STEP 05-C: 미세 구조 라이브러리 (micro-library.json, tools/anatomy/make_micro_catalog.py)
   try {
     const mi = await j(BASE + 'coverage/micro-library.json');

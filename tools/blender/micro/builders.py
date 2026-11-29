@@ -66,6 +66,9 @@ class Scene:
         for m in mats:
             self.inst.add(nodes, m)
         self.templates[tag] = nodes
+        if not ko:   # 05-C+: 이름 없는 배열(같은 세포를 여러 곳에 둔 경우)은 앞서 쓴 이름 또는 세포 이름을 쓴다
+            prev = [p['ko'] for p in self.parts if p.get('cell_id') == cid and p.get('ko')]
+            ko = (prev[0] if prev else spec['ko']) + f' ({len(prev) + 1})'
         self.parts.append({'part': 'cells_' + tag, 'nodes': nodes, 'layer': layer, 'ko': ko, 'go': go, 'cell_id': cid, 'instances': len(mats),
                            'en': spec['en'] + ' (array)'})
         return nodes
@@ -261,7 +264,9 @@ def build(kind, item, out_root):
     if kind == 'molecules':
         return builders_tissue.molecule_scene(item, out_root)
     import builders_units
-    fn = getattr(builders_tissue, item['builder'], None) or getattr(builders_units, item['builder'])
+    import builders_cplus   # 05-C+ 교재 대조 후 다시 만든 빌더가 먼저
+    import builders_cplus_b
+    fn = getattr(builders_cplus, item['builder'], None) or getattr(builders_cplus_b, item['builder'], None) or getattr(builders_tissue, item['builder'], None) or getattr(builders_units, item['builder'])
     S = Scene(item)
     fn(S)
     r = S.finish(out_root, item.get('category', kind))

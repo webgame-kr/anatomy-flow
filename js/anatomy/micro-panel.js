@@ -8,7 +8,12 @@ const ORIGIN_KO = { PROCEDURAL_CONCEPTUAL: '절차 생성 개념 모델', MANUAL
   PREDICTED_STRUCTURE: '예측 구조', IMAGING_DERIVED: '영상 기반', REFERENCE_COORDINATES: '표준 좌표(PDB CCD, 실험 구조 아님)' };
 const VERIF_KO = { SOURCE_CONFIRMED: '출처 확인', GEOMETRY_CHECKED: '기하 검사', COURSE_MATERIAL_CHECKED: '강의자료 대조', EXPERT_REVIEW_PENDING: '전문가 검토 전', EXPERT_REVIEWED: '전문가 검토 완료' };
 
-export { LEVEL_KO, ORIGIN_KO, VERIF_KO };
+// 05-C+ 교재·강의 대조 상태(content/anatomy/micro/evidence.json → index.checks). AI 대조이며 전문가 검토가 아니다.
+const CHECK_KO = { TEXTBOOK_CHECKED: '교재 대조', LECTURE_CHECKED: '강의자료 대조', LECTURE_TRANSCRIPT_CHECKED: '녹음 정리본 대조', FIGURE_CHECKED: '그림 대조',
+  MORPHOLOGY_CHECKED: '형태 대조', QUANTITATIVE_REFERENCE_CHECKED: '수치 근거', PHYSIOLOGY_CHECKED: '기전 대조', GEOMETRY_CHECKED: '기하 검사',
+  CONFLICT_FOUND: '자료 간 불일치 있음', SOURCE_INSUFFICIENT: '일부 근거 부족', EXPERT_REVIEW_PENDING: '전문가 검토 전', EXPERT_REVIEWED: '전문가 검토 완료' };
+
+export { LEVEL_KO, ORIGIN_KO, VERIF_KO, CHECK_KO };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -81,6 +86,8 @@ export function renderMicroBadge({ container, def, index, from }) {
   }).filter(Boolean);
   container.innerHTML = `<div class="mb-row"><b>${esc(LEVEL_KO[m.level] || m.level)}</b> · ${esc(m.scale_note)}</div>`
     + `<div class="mb-row muted">${esc(ORIGIN_KO[m.model_origin] || m.model_origin)} · ${esc(VERIF_KO[m.verification] || m.verification)} · ${esc(m.magnification_note || '')}</div>`
+    + (me.condition && me.condition !== 'NORMAL' ? '<div class="mb-row"><b>병태(손상) 상태 모델</b> — 정상 구조 모델과 따로 만든 장면</div>' : '')
+    + ((me.checks || []).length ? `<div class="mb-row muted">자료 대조(AI, 전문가 검토 아님): ${(me.checks || []).map((c) => esc(CHECK_KO[c] || c)).join(' · ')}</div>` : '')
     + (ups.length ? `<div class="mb-row">▲ 상위 규모: ${ups.join(' · ')}</div>` : '')
     + (downs.length ? `<div class="mb-row">▼ 하위 규모: ${downs.join(' · ')}</div>` : '');
   container.hidden = false;

@@ -1,0 +1,239 @@
+{
+ "asset_id": "micro-fu-pressure-injury-stages",
+ "micro_id": "fu.pressure_injury_stages",
+ "file": "assets/anatomy/micro/functional-units/fu.pressure_injury_stages.glb",
+ "sha256": "a664cd223b2a02e2a0d0ad98b922c9a7aa95f31a32221b8c03a1442fa9adc57a",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 500 µm",
+ "generator": {
+  "seed": 919,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "pressure_injury_stages",
+   "um_per_m": 500,
+   "seed": 919
+  }
+ },
+ "components": [
+  {
+   "id": "fu.pressure_injury_stages.stage1_epidermis",
+   "nodes": [
+    "stage1_epidermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage1_dermis",
+   "nodes": [
+    "stage1_dermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage1_hypodermis",
+   "nodes": [
+    "stage1_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage1_fascia_muscle",
+   "nodes": [
+    "stage1_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage1_bone",
+   "nodes": [
+    "stage1_bone"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage1_erythema",
+   "nodes": [
+    "stage1_nonblanchable_erythema"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage2_epidermis",
+   "nodes": [
+    "stage2_epidermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage2_dermis",
+   "nodes": [
+    "stage2_dermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage2_hypodermis",
+   "nodes": [
+    "stage2_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage2_fascia_muscle",
+   "nodes": [
+    "stage2_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage2_bone",
+   "nodes": [
+    "stage2_bone"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage2_blister",
+   "nodes": [
+    "stage2_serous_blister"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage3_epidermis",
+   "nodes": [
+    "stage3_epidermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage3_dermis",
+   "nodes": [
+    "stage3_dermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage3_hypodermis",
+   "nodes": [
+    "stage3_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage3_fascia_muscle",
+   "nodes": [
+    "stage3_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage3_bone",
+   "nodes": [
+    "stage3_bone"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage3_granulation",
+   "nodes": [
+    "stage3_granulation_tissue"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage4_epidermis",
+   "nodes": [
+    "stage4_epidermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage4_dermis",
+   "nodes": [
+    "stage4_dermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage4_hypodermis",
+   "nodes": [
+    "stage4_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage4_fascia_muscle",
+   "nodes": [
+    "stage4_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage4_bone",
+   "nodes": [
+    "stage4_bone"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.stage4_exposed",
+   "nodes": [
+    "stage4_exposed_bone_muscle"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.unstageable_epidermis",
+   "nodes": [
+    "unstageable_epidermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.unstageable_dermis",
+   "nodes": [
+    "unstageable_dermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.unstageable_hypodermis",
+   "nodes": [
+    "unstageable_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.unstageable_fascia_muscle",
+   "nodes": [
+    "unstageable_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.unstageable_bone",
+   "nodes": [
+    "unstageable_bone"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.unstageable_eschar",
+   "nodes": [
+    "unstageable_slough_eschar"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.dti_epidermis",
+   "nodes": [
+    "dti_epidermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.dti_dermis",
+   "nodes": [
+    "dti_dermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.dti_hypodermis",
+   "nodes": [
+    "dti_hypodermis"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.dti_fascia_muscle",
+   "nodes": [
+    "dti_fascia_muscle"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.dti_bone",
+   "nodes": [
+    "dti_bone"
+   ]
+  },
+  {
+   "id": "fu.pressure_injury_stages.dti_discoloration",
+   "nodes": [
+    "dti_deep_purple_area"
+   ]
+  }
+ ]
+}

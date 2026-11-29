@@ -7,10 +7,10 @@
    "anatomical_id": "fu.nephron",
    "object": {
     "asset_id": "micro-fu-nephron",
-    "node": "distal_tubule_0"
+    "node": "distal_convoluted_tubule_0"
    },
-   "object_id": "micro-fu-nephron/distal_tubule_0",
-   "name_ko": "피질네프론: 치밀반",
+   "object_id": "micro-fu-nephron/distal_convoluted_tubule_0",
+   "name_ko": "피질네프론: 치밀반점",
    "name_en": "sensor",
    "position": [
     -0.4,
@@ -51,10 +51,10 @@
    "anatomical_id": "fu.nephron",
    "object": {
     "asset_id": "micro-fu-nephron",
-    "node": "proximal_tubule_0"
+    "node": "proximal_convoluted_tubule_0"
    },
-   "object_id": "micro-fu-nephron/proximal_tubule_0",
-   "name_ko": "피질네프론: 근위세뇨관 재흡수 지점",
+   "object_id": "micro-fu-nephron/proximal_convoluted_tubule_0",
+   "name_ko": "피질네프론: 토리쪽세관 재흡수(물 약 70%, 포도당 거의 전부)",
    "name_en": "reabsorption",
    "position": [
     -0.33333,
@@ -73,14 +73,14 @@
    "anatomical_id": "fu.nephron",
    "object": {
     "asset_id": "micro-fu-nephron",
-    "node": "loop_of_henle_0"
+    "node": "loop_turn_0"
    },
-   "object_id": "micro-fu-nephron/loop_of_henle_0",
-   "name_ko": "피질네프론: 헨레고리 끝",
+   "object_id": "micro-fu-nephron/loop_turn_0",
+   "name_ko": "피질네프론: 헨레고리 굽이(대항류증폭)",
    "name_en": "gradient",
    "position": [
     -0.21667,
-    1.41667,
+    1.3,
     -0.0
    ],
    "coordinate_space": "object_local",
@@ -95,10 +95,10 @@
    "anatomical_id": "fu.nephron",
    "object": {
     "asset_id": "micro-fu-nephron",
-    "node": "distal_tubule_1"
+    "node": "distal_convoluted_tubule_1"
    },
-   "object_id": "micro-fu-nephron/distal_tubule_1",
-   "name_ko": "수질옆네프론: 치밀반",
+   "object_id": "micro-fu-nephron/distal_convoluted_tubule_1",
+   "name_ko": "수질옆네프론: 치밀반점",
    "name_en": "sensor",
    "position": [
     0.6,
@@ -139,10 +139,10 @@
    "anatomical_id": "fu.nephron",
    "object": {
     "asset_id": "micro-fu-nephron",
-    "node": "proximal_tubule_1"
+    "node": "proximal_convoluted_tubule_1"
    },
-   "object_id": "micro-fu-nephron/proximal_tubule_1",
-   "name_ko": "수질옆네프론: 근위세뇨관 재흡수 지점",
+   "object_id": "micro-fu-nephron/proximal_convoluted_tubule_1",
+   "name_ko": "수질옆네프론: 토리쪽세관 재흡수(물 약 70%, 포도당 거의 전부)",
    "name_en": "reabsorption",
    "position": [
     0.66667,
@@ -161,14 +161,14 @@
    "anatomical_id": "fu.nephron",
    "object": {
     "asset_id": "micro-fu-nephron",
-    "node": "loop_of_henle_1"
+    "node": "loop_turn_1"
    },
-   "object_id": "micro-fu-nephron/loop_of_henle_1",
-   "name_ko": "수질옆네프론: 헨레고리 끝",
+   "object_id": "micro-fu-nephron/loop_turn_1",
+   "name_ko": "수질옆네프론: 헨레고리 굽이(대항류증폭)",
    "name_en": "gradient",
    "position": [
     0.78333,
-    -0.91667,
+    -1.03333,
     -0.0
    ],
    "coordinate_space": "object_local",
@@ -186,7 +186,7 @@
     "node": "collecting_duct"
    },
    "object_id": "micro-fu-nephron/collecting_duct",
-   "name_ko": "집합관 물 재흡수 지점(ADH·아쿠아포린)",
+   "name_ko": "집합관 물 재흡수(ADH → AQP2), Na⁺ 재흡수(aldosterone)",
    "name_en": "reabsorption",
    "position": [
     1.25,

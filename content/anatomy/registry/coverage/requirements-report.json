@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "note": "등록·모델·관계·상태 변수 조회 결과. 자동으로 콘텐츠를 만들지 않는다. 의학적 검토 전.",
  "path_count": 44,
  "animation_count": 77,
@@ -62,19 +62,12 @@
      "name_ko": "정맥",
      "name_en": "vein",
      "level": "ORGAN_PART",
-     "model_status": "SOURCE_DOWNLOADED",
-     "assets": [],
-     "parts_with_models": 0,
-     "subtypes_with_models": [
-      "ana.azygos_vein",
-      "ana.pulmonary_vein",
-      "ana.brachiocephalic_vein",
-      "ana.splenic_vein",
-      "ana.hemiazygos_vein",
-      "ana.accessory_hemiazygos_vein",
-      "ana.median_sacral_vein",
-      "ana.sigmoid_vein"
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-gi-wall"
      ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
      "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
@@ -188,7 +181,8 @@
     "bp3d-cv-heart",
     "bp3d-cv-preview",
     "bp3d-cv-pulmonary-vessels",
-    "micro-fu-alveolar-acinus"
+    "micro-fu-alveolar-acinus",
+    "micro-fu-gi-wall"
    ],
    "models_needed": [],
    "relations_among_structures": 4,
@@ -532,11 +526,13 @@
      "name_ko": "세동맥",
      "name_en": "arteriole",
      "level": "ORGAN_PART",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-villus"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -632,10 +628,10 @@
     "bp3d-cv-preview",
     "bp3d-nervous-head-neck-brain-left",
     "bp3d-nervous-head-neck-brain-right1",
-    "bp3d-reg-brainstem-spinal"
+    "bp3d-reg-brainstem-spinal",
+    "micro-fu-villus"
    ],
    "models_needed": [
-    "ana.arteriole",
     "ana.carotid_sinus"
    ],
    "relations_among_structures": 1,
@@ -710,7 +706,8 @@
      "model_status": "INTEGRATED",
      "assets": [
       "bp3d-nervous-head-neck-brain-left",
-      "bp3d-nervous-head-neck-brain-right1"
+      "bp3d-nervous-head-neck-brain-right1",
+      "micro-fu-pituitary"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -750,6 +747,7 @@
      "level": "ORGAN",
      "model_status": "INTEGRATED",
      "assets": [
+      "micro-fu-pituitary",
       "za-viscera-extra"
      ],
      "parts_with_models": 0,
@@ -769,7 +767,8 @@
      "level": "ORGAN",
      "model_status": "INTEGRATED",
      "assets": [
-      "bp3d-nervous-head-neck-brain-mid"
+      "bp3d-nervous-head-neck-brain-mid",
+      "micro-fu-pituitary"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -791,6 +790,7 @@
     "bp3d-nervous-head-neck-brain-mid",
     "bp3d-nervous-head-neck-brain-right1",
     "micro-fu-adrenal-cortex",
+    "micro-fu-pituitary",
     "za-viscera-extra"
    ],
    "models_needed": [],
@@ -979,19 +979,12 @@
      "name_ko": "동맥",
      "name_en": "artery",
      "level": "ORGAN_PART",
-     "model_status": "SOURCE_DOWNLOADED",
-     "assets": [],
-     "parts_with_models": 0,
-     "subtypes_with_models": [
-      "ana.left_gastric_artery",
-      "ana.splenic_artery",
-      "ana.middle_colic_artery",
-      "ana.ileocolic_artery",
-      "cv.right_pulmonary_artery",
-      "cv.left_pulmonary_artery",
-      "ana.pulmonary_artery",
-      "cv.pulmonary_trunk"
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-gi-wall"
      ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
      "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
@@ -1047,7 +1040,8 @@
     "bp3d-cv-preview",
     "bp3d-nervous-head-neck-brain-left",
     "bp3d-nervous-head-neck-brain-right1",
-    "bp3d-reg-brainstem-spinal"
+    "bp3d-reg-brainstem-spinal",
+    "micro-fu-gi-wall"
    ],
    "models_needed": [],
    "relations_among_structures": 0,
@@ -1097,11 +1091,13 @@
      "name_ko": "세동맥",
      "name_en": "arteriole",
      "level": "ORGAN_PART",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-villus"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -1119,8 +1115,10 @@
       "micro-fu-alveolar-acinus",
       "micro-fu-capillary-types",
       "micro-fu-pancreas-islet",
+      "micro-fu-seminiferous-tubule",
       "micro-fu-thyroid-follicles",
       "micro-fu-villus",
+      "micro-fu-wound-healing-stages",
       "micro-tis-adipose",
       "micro-tis-cardiac-muscle",
       "micro-tis-loose-ct",
@@ -1143,8 +1141,10 @@
     "micro-fu-alveolar-acinus",
     "micro-fu-capillary-types",
     "micro-fu-pancreas-islet",
+    "micro-fu-seminiferous-tubule",
     "micro-fu-thyroid-follicles",
     "micro-fu-villus",
+    "micro-fu-wound-healing-stages",
     "micro-tis-adipose",
     "micro-tis-cardiac-muscle",
     "micro-tis-loose-ct",
@@ -1152,9 +1152,7 @@
     "micro-tis-skeletal-muscle",
     "nf-micro-tissue-capillary"
    ],
-   "models_needed": [
-    "ana.arteriole"
-   ],
+   "models_needed": [],
    "relations_among_structures": 2,
    "relations_needed_note": "",
    "state_variables": {
@@ -1420,11 +1418,13 @@
      "name_ko": "세동맥",
      "name_en": "arteriole",
      "level": "ORGAN_PART",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-villus"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -1437,19 +1437,12 @@
      "name_ko": "정맥",
      "name_en": "vein",
      "level": "ORGAN_PART",
-     "model_status": "SOURCE_DOWNLOADED",
-     "assets": [],
-     "parts_with_models": 0,
-     "subtypes_with_models": [
-      "ana.azygos_vein",
-      "ana.pulmonary_vein",
-      "ana.brachiocephalic_vein",
-      "ana.splenic_vein",
-      "ana.hemiazygos_vein",
-      "ana.accessory_hemiazygos_vein",
-      "ana.median_sacral_vein",
-      "ana.sigmoid_vein"
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-gi-wall"
      ],
+     "parts_with_models": 0,
+     "subtypes_with_models": [],
      "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
@@ -1483,11 +1476,11 @@
    "models_available": [
     "bp3d-cv-heart",
     "bp3d-cv-heart-v2",
-    "bp3d-cv-preview"
+    "bp3d-cv-preview",
+    "micro-fu-gi-wall",
+    "micro-fu-villus"
    ],
-   "models_needed": [
-    "ana.arteriole"
-   ],
+   "models_needed": [],
    "relations_among_structures": 0,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {
@@ -1556,8 +1549,10 @@
       "micro-fu-alveolar-acinus",
       "micro-fu-capillary-types",
       "micro-fu-pancreas-islet",
+      "micro-fu-seminiferous-tubule",
       "micro-fu-thyroid-follicles",
       "micro-fu-villus",
+      "micro-fu-wound-healing-stages",
       "micro-tis-adipose",
       "micro-tis-cardiac-muscle",
       "micro-tis-loose-ct",
@@ -1600,8 +1595,10 @@
     "micro-fu-alveolar-acinus",
     "micro-fu-capillary-types",
     "micro-fu-pancreas-islet",
+    "micro-fu-seminiferous-tubule",
     "micro-fu-thyroid-follicles",
     "micro-fu-villus",
+    "micro-fu-wound-healing-stages",
     "micro-tis-adipose",
     "micro-tis-cardiac-muscle",
     "micro-tis-loose-ct",
@@ -2302,6 +2299,7 @@
      "level": "ORGAN_PART",
      "model_status": "INTEGRATED",
      "assets": [
+      "micro-fu-pituitary",
       "za-viscera-extra"
      ],
      "parts_with_models": 0,
@@ -2322,7 +2320,8 @@
      "model_status": "INTEGRATED",
      "assets": [
       "bp3d-nervous-head-neck-brain-left",
-      "bp3d-nervous-head-neck-brain-right1"
+      "bp3d-nervous-head-neck-brain-right1",
+      "micro-fu-pituitary"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -2341,7 +2340,8 @@
      "level": "ORGAN",
      "model_status": "INTEGRATED",
      "assets": [
-      "bp3d-nervous-head-neck-brain-mid"
+      "bp3d-nervous-head-neck-brain-mid",
+      "micro-fu-pituitary"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -2378,6 +2378,7 @@
     "bp3d-nervous-head-neck-brain-left",
     "bp3d-nervous-head-neck-brain-mid",
     "bp3d-nervous-head-neck-brain-right1",
+    "micro-fu-pituitary",
     "za-reg-nerves-thyroid",
     "za-viscera-extra"
    ],
@@ -2449,7 +2450,8 @@
      "model_status": "INTEGRATED",
      "assets": [
       "bp3d-nervous-head-neck-brain-left",
-      "bp3d-nervous-head-neck-brain-right1"
+      "bp3d-nervous-head-neck-brain-right1",
+      "micro-fu-pituitary"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -2468,7 +2470,8 @@
      "level": "ORGAN",
      "model_status": "INTEGRATED",
      "assets": [
-      "bp3d-nervous-head-neck-brain-mid"
+      "bp3d-nervous-head-neck-brain-mid",
+      "micro-fu-pituitary"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -2485,7 +2488,8 @@
     "bp3d-nervous-head-neck-brain-left",
     "bp3d-nervous-head-neck-brain-mid",
     "bp3d-nervous-head-neck-brain-right1",
-    "micro-fu-adrenal-cortex"
+    "micro-fu-adrenal-cortex",
+    "micro-fu-pituitary"
    ],
    "models_needed": [],
    "relations_among_structures": 0,
@@ -2724,7 +2728,8 @@
      "model_status": "INTEGRATED",
      "assets": [
       "bp3d-nervous-head-neck-brain-left",
-      "bp3d-nervous-head-neck-brain-right1"
+      "bp3d-nervous-head-neck-brain-right1",
+      "micro-fu-pituitary"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -2762,7 +2767,10 @@
      "assets": [
       "bp3d-body-skin",
       "bp3d-integumentary-whole",
-      "micro-fu-skin"
+      "micro-fu-burn-depth",
+      "micro-fu-pressure-injury-stages",
+      "micro-fu-skin",
+      "micro-fu-wound-healing-stages"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -2782,7 +2790,11 @@
     "bp3d-integumentary-whole",
     "bp3d-nervous-head-neck-brain-left",
     "bp3d-nervous-head-neck-brain-right1",
-    "micro-fu-skin"
+    "micro-fu-burn-depth",
+    "micro-fu-pituitary",
+    "micro-fu-pressure-injury-stages",
+    "micro-fu-skin",
+    "micro-fu-wound-healing-stages"
    ],
    "models_needed": [
     "ana.sweat_gland"
@@ -2933,8 +2945,10 @@
       "micro-fu-alveolar-acinus",
       "micro-fu-capillary-types",
       "micro-fu-pancreas-islet",
+      "micro-fu-seminiferous-tubule",
       "micro-fu-thyroid-follicles",
       "micro-fu-villus",
+      "micro-fu-wound-healing-stages",
       "micro-tis-adipose",
       "micro-tis-cardiac-muscle",
       "micro-tis-loose-ct",
@@ -2976,8 +2990,10 @@
     "micro-fu-alveolar-acinus",
     "micro-fu-capillary-types",
     "micro-fu-pancreas-islet",
+    "micro-fu-seminiferous-tubule",
     "micro-fu-thyroid-follicles",
     "micro-fu-villus",
+    "micro-fu-wound-healing-stages",
     "micro-tis-adipose",
     "micro-tis-cardiac-muscle",
     "micro-tis-loose-ct",

@@ -25,6 +25,7 @@
 - **STEP 05-A:** 전신 해부학 DB(17,419 개념·관계 38,414, BodyParts3D·Uberon·HRA·Z-Anatomy), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·폐엽 연결 (`docs/development/STEP_05A_REPORT.md`)
 - **STEP 05-B:** 전신 모델 라이브러리(BodyParts3D element 2,229개·Z-Anatomy 보완, GLB 74개 31 MB), Explorer 전신 Atlas — 11개 계통 레이어·계층 트리·영역 보기·주변 구조 보기 (`docs/development/STEP_05B_REPORT.md`)
 - **STEP 05-C:** 미세 구조 라이브러리 — 조직 19·기능 단위 29·세포 56·세포소기관 9·막 1·분자 38(PDB 실험 구조 20, CCD 18), GLB 152개 15 MB, Tissue Assembly System, Explorer `?scene=micro`, Sandbox 시험 장면 MTA~MTG (`docs/development/STEP_05C_REPORT.md`)
+- **STEP 05-C+:** 교재·강의자료 기반 의학 검증 — 자료 92개 쪽 단위 색인, 교재·강의 대조로 미세 모델 수정·추가(173개), 근거 레지스트리·감사표·충돌 보고, `coverage.html` 교재 검증 지표 (`docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`)
 - **다음 단계:** STEP 05-D~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
 
 3D 해부학 모델 출처: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형 내역은 `assets/licenses/bodyparts3d.md`)

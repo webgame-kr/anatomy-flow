@@ -324,7 +324,17 @@ def neuron(prefix, p, rng):
             dend.append(lib.tube(f'{prefix}db{i}', bp, S * 0.1, radii=[S * 0.1 * (1 - k / len(bp)) + 0.1 for k in range(len(bp))]))
     parts['soma'] = soma
     soma.data.materials.append(lib.mat('neuron'))
+    # 05-C+: 가지돌기가시(dendritic spine) — 강의(신경조직 p6) 근거. 가지돌기 표면의 작은 돌기
+    spines = []
+    for i, dt in enumerate(dend):
+        vs = [dt.matrix_world @ v.co for v in dt.data.vertices]
+        for j in range(0, len(vs), max(1, len(vs) // 10)):
+            v = vs[j]
+            if v.length > S * 1.2:
+                spines.append(lib.sphere(f'{prefix}sp{i}_{j}', S * 0.05, loc=tuple(v * 1.02), seg=6, rings=4))
     parts['dendrites'] = lib.join(dend, prefix + 'dendrites', 'neuron')
+    if spines and p.get('spines', True):
+        parts['dendritic_spines'] = lib.join(spines, prefix + 'dendritic_spines', 'neuron')
     hill = lib.cylinder(prefix + 'axon_hillock', S * 0.35, S * 0.9, loc=(0, 0, -S * 1.15), r2=S * 0.12, seg=16, material='neuron')
     parts['axon_hillock'] = hill
     L = p.get('axon_len', 120.0)
@@ -480,14 +490,18 @@ def sperm(prefix, p, rng):
     head = lib.sphere(prefix + 'head', 1.0, seg=20, rings=12, scale=(2.5, 1.5, 0.6))
     acro = lib.sphere(prefix + 'acrosome', 1.0, seg=20, rings=12, scale=(1.6, 1.55, 0.65))
     acro.data.transform(Matrix.Translation((1.1, 0, 0)))
-    mid = lib.cylinder(prefix + 'midpiece', 0.45, 5.0, loc=(-5.0, 0, 0), seg=10, axis='X')
-    tail_pts = [(-7.5 - i * 2.5, 0.8 * math.sin(i * 0.9), 0) for i in range(18)]
-    tail = lib.tube(prefix + 'tail_flagellum', lib.smooth_path(tail_pts, 4), 0.25, radii=[0.25 * (1 - k / 69 * 0.6) for k in range(69)])
+    mid = lib.cylinder(prefix + 'midpiece', 0.45, 5.0, loc=(-5.3, 0, 0), seg=10, axis='X')
+    # 05-C+: 목(neck)과 중심소체 — 교재 그림 19-4 근거. 전체 길이 약 60 µm(교재)에 맞춤: 머리 5 + 목 0.6 + 중간부 5 + 꼬리 약 49
+    neck = lib.cylinder(prefix + 'neck', 0.35, 0.6, loc=(-2.5, 0, 0), seg=10, axis='X')
+    cen = lib.cylinder(prefix + 'centriole', 0.22, 0.4, loc=(-2.5, 0, 0.0), seg=9, axis='Y')
+    tail_pts = [(-7.8 - i * 2.5, 0.8 * math.sin(i * 0.9), 0) for i in range(20)]
+    tail = lib.tube(prefix + 'tail_flagellum', lib.smooth_path(tail_pts, 4), 0.25, radii=[0.25 * (1 - k / 77 * 0.6) for k in range(77)])
     spiral = []
     for i in range(24):
         a = i * 0.9
-        spiral.append(lib.sphere(f'{prefix}mt{i}', 0.22, loc=(-2.6 - i * 0.2, 0.45 * math.cos(a), 0.45 * math.sin(a)), seg=8, rings=6))
+        spiral.append(lib.sphere(f'{prefix}mt{i}', 0.22, loc=(-2.9 - i * 0.2, 0.45 * math.cos(a), 0.45 * math.sin(a)), seg=8, rings=6))
     return {'head_nucleus': lib.join([head], prefix + 'head', 'nucleus'), 'acrosome': lib.join([acro], prefix + 'acrosome', 'vesicle'),
+            'neck': lib.join([neck], prefix + 'neck', 'sperm'), 'centriole': lib.join([cen], prefix + 'centriole', 'centriole'),
             'midpiece': lib.join([mid], prefix + 'midpiece', 'sperm'), 'mitochondrial_sheath': lib.join(spiral, prefix + 'mito_sheath', 'mito'),
             'flagellum': lib.join([tail], prefix + 'flagellum', 'sperm')}
 
@@ -506,7 +520,58 @@ def oocyte(prefix, p, rng):
     return parts
 
 
-ARCH = {'rbc': rbc, 'platelet': platelet, 'round': round_cell, 'prism': prism_cell, 'goblet': goblet, 'spindle': spindle, 'adipocyte': adipocyte,
+def photoreceptor(prefix, p, rng):
+    """05-C+ 빛수용기세포(막대·원뿔). 근거: 감각계통 강의 p46–49.
+    바깥분절(막 원반 — 막대: 원통형·김, 원뿔: 짧은 원뿔형) · 속분절(사립체) · 핵 · 시냅스 말단(양극세포 쪽). +Z = 바깥분절(색소상피 쪽)."""
+    cone = p.get('cone', False)
+    r = p.get('r', 1.0)
+    os_len = p.get('os_len', 12.0 if not cone else 6.0)
+    is_len = p.get('is_len', 8.0)
+    z0 = 0.0
+    term = lib.sphere(prefix + 'synaptic_terminal', r * 1.1, loc=(0, 0, z0), seg=12, rings=8)
+    fiber = lib.cylinder(prefix + 'inner_fiber', r * 0.35, 6.0, loc=(0, 0, z0 + 3.5), seg=8)
+    nuc_z = z0 + 8.0
+    body = lib.sphere(prefix + 'cell_body', r * 1.5, loc=(0, 0, nuc_z), seg=14, rings=10, scale=(1, 1, 1.4))
+    is_z = nuc_z + 2.5 + is_len / 2
+    inner = lib.cylinder(prefix + 'inner_segment', r * (1.4 if cone else 1.0), is_len, loc=(0, 0, is_z), seg=14, r2=r * (1.1 if cone else 1.0))
+    mito = [lib.capsule(f'{prefix}m{i}', r * 0.25, is_len * 0.35, loc=(r * 0.45 * math.cos(i * 1.3), r * 0.45 * math.sin(i * 1.3), is_z + is_len * 0.15)) for i in range(6)]
+    os_z = is_z + is_len / 2
+    discs = []
+    n = int(os_len / 0.5)
+    for k in range(n):
+        t = k / max(1, n - 1)
+        rr = r * (1.0 if not cone else (1.15 - 0.85 * t))
+        discs.append(lib.cylinder(f'{prefix}d{k}', rr * 0.92, 0.22, loc=(0, 0, os_z + 0.3 + k * 0.5), seg=14))
+    sheath = lib.cylinder(prefix + 'os_membrane', r, os_len, loc=(0, 0, os_z + os_len / 2), seg=14, r2=(r if not cone else r * 0.3), cap=False)
+    pigment = 'photopsin' if cone else 'rhodopsin'
+    out = {'synaptic_terminal': lib.join([term, fiber], prefix + 'synaptic_terminal', 'axon'), 'cell_body': lib.join([body], prefix + 'cell_body', 'neuron'),
+           'inner_segment': lib.join([inner], prefix + 'inner_segment', 'neuron'), 'mitochondria': lib.join(mito, prefix + 'mitochondria', 'mito'),
+           'outer_segment_discs': lib.join(discs, prefix + 'outer_segment_discs_' + pigment, 'granule_purple' if not cone else 'granule_blue'),
+           'outer_segment_membrane': lib.join([sheath], prefix + 'outer_segment_membrane', 'membrane')}
+    out.update(_nucleus(prefix, (0, 0, nuc_z), (r * 1.1, r * 1.1, r * 1.5), rng, nucleolus=False))
+    return out
+
+
+def hair_cell(prefix, p, rng):
+    """05-C+ 털세포(안뜰 반·팽대능선). 근거: 감각계통 강의 p27–29.
+    세포 몸통 위 고정섬모 다발(키 순서 배열), 바닥 연접소포 → 감각신경섬유. +Z = 꼭대기(속림프 쪽)."""
+    r, h = p.get('r', 4.0), p.get('h', 12.0)
+    body = lib.capsule(prefix + 'cell_body', r, h - 2 * r, loc=(0, 0, h / 2))
+    st = []
+    for row in range(5):
+        for col in range(5):
+            x = (col - 2) * 0.7
+            y = (row - 2) * 0.5 + 0.3 * (col % 2)
+            L = 2.0 + row * 1.0
+            st.append(lib.cylinder(f'{prefix}s{row}_{col}', 0.16, L, loc=(x, y, h + L / 2), seg=6))
+    ves = [lib.sphere(f'{prefix}v{i}', 0.25, loc=(rng.uniform(-r * 0.5, r * 0.5), rng.uniform(-r * 0.5, r * 0.5), 0.6), seg=6, rings=4) for i in range(14)]
+    out = {'cell_body': lib.join([body], prefix + 'cell_body', 'neuron'), 'stereocilia': lib.join(st, prefix + 'stereocilia', 'cilia'),
+           'synaptic_vesicles': lib.join(ves, prefix + 'synaptic_vesicles', 'synaptic_vesicle')}
+    out.update(_nucleus(prefix, (0, 0, h * 0.4), (r * 0.5,) * 3, rng))
+    return out
+
+
+ARCH = {'photoreceptor': photoreceptor, 'hair_cell': hair_cell, 'rbc': rbc, 'platelet': platelet, 'round': round_cell, 'prism': prism_cell, 'goblet': goblet, 'spindle': spindle, 'adipocyte': adipocyte,
         'neuron': neuron, 'branched': branched, 'muscle_fiber': muscle_fiber, 'cardiomyocyte': cardiomyocyte, 'osteoclast': osteoclast,
         'podocyte': podocyte, 'sperm': sperm, 'oocyte': oocyte}
 

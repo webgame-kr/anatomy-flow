@@ -1,0 +1,996 @@
+{
+ "note": "STEP 05-C+ 교재·강의 대조 결과(모델별). AI 자료 대조이며 전문가 검토가 아니다. 교재와 맞춰도 출처 분류(PROCEDURAL_CONCEPTUAL)는 바꾸지 않는다. MORPHOLOGY_CHECKED는 쓰지 않았다(2D 그림만으로 3D 형태를 확인하지 않음).",
+ "states": [
+  "NOT_REVIEWED",
+  "SOURCE_FOUND",
+  "TEXTBOOK_CHECKED",
+  "LECTURE_CHECKED",
+  "LECTURE_TRANSCRIPT_CHECKED",
+  "FIGURE_CHECKED",
+  "MORPHOLOGY_CHECKED",
+  "QUANTITATIVE_REFERENCE_CHECKED",
+  "PHYSIOLOGY_CHECKED",
+  "GEOMETRY_CHECKED",
+  "CONFLICT_FOUND",
+  "SOURCE_INSUFFICIENT",
+  "EXPERT_REVIEW_PENDING",
+  "EXPERT_REVIEWED"
+ ],
+ "models": {
+  "fu.gi_wall": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-2, 16-11b",
+     "checked_claim": "점막·점막밑층·근육층·장막 4층",
+     "finding": "MATCH",
+     "action": "KEPT"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-2, 16-11b",
+     "checked_claim": "점막밑신경얼기(따로)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-2, 16-11b",
+     "checked_claim": "림프관",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-2",
+     "checked_claim": "동맥·정맥 구분",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-2",
+     "checked_claim": "점막샘·점막밑샘",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-2, 16-10, 16-11a",
+     "checked_claim": "돌림주름",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-2",
+     "checked_claim": "고유판·상피(점막 안 구분)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-8c",
+     "checked_claim": "위벽 빗근육층(3층 근육)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "NOT_FIXED"
+    }
+   ],
+   "unresolved_issues": [
+    "위벽 빗근육층(3층 근육) — 고치지 않음: 소화관 벽 모델은 작은창자 예라서 넣지 않음 — 위벽 모델 필요"
+   ],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.villus": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-11c·d",
+     "checked_claim": "상피세포·술잔세포·솔가장자리",
+     "finding": "MATCH",
+     "action": "KEPT"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-11c, 16-18",
+     "checked_claim": "암죽관(중심 유미관)",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-11c",
+     "checked_claim": "세동맥·세정맥",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-11c",
+     "checked_claim": "신경",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-11c",
+     "checked_claim": "민무늬근육세포(융모 속)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-11b",
+     "checked_claim": "림프소절",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-11b·c",
+     "checked_claim": "림프관(점막밑층)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "-",
+     "checked_claim": "구성 요소 이름 누락(cells_entero1 등)",
+     "finding": "WRONG_IN_MODEL",
+     "action": "FIXED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.gastric_gland": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-8c·d",
+     "checked_claim": "위오목·목부분·위샘",
+     "finding": "MATCH",
+     "action": "KEPT"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-8d, 16-9",
+     "checked_claim": "G세포(gastrin)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-8d",
+     "checked_claim": "민무늬근육세포·고유판",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-8d",
+     "checked_claim": "으뜸세포(주세포)",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.hepatic_lobule": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-15a(축척 1 mm)",
+     "checked_claim": "간소엽 지름 약 1 mm",
+     "finding": "MATCH",
+     "action": "KEPT"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-15a",
+     "checked_claim": "소엽사이막",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-15",
+     "checked_claim": "간세동이(소엽사이정맥·동맥·쓸개관)",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-15b",
+     "checked_claim": "굴모세혈관·쓸개모세관·별큰포식세포",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.pancreas_islet": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_TRANSCRIPT_CHECKED",
+    "FIGURE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-13b·c",
+     "checked_claim": "이자섬·이자꽈리·이자관·결합조직",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.335239c08e",
+     "alias": "R.A16",
+     "source_type": "TEXTBOOK",
+     "location": "그림 16-13b",
+     "checked_claim": "이자꽈리 세포 모양",
+     "finding": "WRONG_IN_MODEL",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.8204d76f6b",
+     "alias": "R.ET",
+     "source_type": "LECTURE_TRANSCRIPT",
+     "location": "p4 [80:51]",
+     "checked_claim": "알파(glucagon)·베타(insulin)세포",
+     "finding": "MATCH",
+     "action": "KEPT"
+    }
+   ],
+   "unresolved_issues": [
+    "델타세포·섬 안 배치 — 자료에 근거 없음"
+   ],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.seminiferous_tubule": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-2c, 19-3",
+     "checked_claim": "정조세포 → 정모세포 → 정자세포 → 정자",
+     "finding": "WRONG_IN_MODEL",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-2c, 19-7",
+     "checked_claim": "영양세포·사이질세포",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-2c",
+     "checked_claim": "관 밖 모세혈관",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "cell.spermatozoon": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-4",
+     "checked_claim": "전체 길이 약 60 µm",
+     "finding": "WRONG_IN_MODEL",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-4",
+     "checked_claim": "목·중심소체",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.ovarian_follicles": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "CONFLICT_FOUND",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-10",
+     "checked_claim": "난포방이 생기는 단계",
+     "finding": "WRONG_IN_MODEL",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-10",
+     "checked_claim": "원시·일차·이차·삼차난포, 투명층, 부챗살관",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-10",
+     "checked_claim": "황체·백체",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-10",
+     "checked_claim": "난포세포(과립막세포)",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    }
+   ],
+   "unresolved_issues": [
+    "난포막(속막·바깥막) — 자료에 근거 없음",
+    "C1 난포 단계 용어 충돌 — 교수님 확인 필요"
+   ],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.endometrium": {
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f16575b64d",
+     "alias": "R.A19",
+     "source_type": "TEXTBOOK",
+     "location": "그림 19-11",
+     "checked_claim": "자궁바깥막·자궁근육층·자궁속막",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [
+    "기능층·바닥층·나선동맥 — 자료에 근거 없음"
+   ],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.renal_corpuscle": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p7",
+     "checked_claim": "보우만주머니 벽층·사구체 모세혈관 고리·발세포",
+     "finding": "MATCH",
+     "action": "KEPT"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p7",
+     "checked_claim": "혈관사이세포",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p30, p33, p72",
+     "checked_claim": "사구체곁장치 3종(치밀반점·토리곁세포·토리밖혈관사이세포)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p3, p7, p21, p65",
+     "checked_claim": "용어(콩팥소체·토리쪽세관·먼쪽세관·치밀반점·발세포·수입/수출소동맥)",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.filtration_barrier": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p8–11",
+     "checked_claim": "3층(유창내피·토리바닥막·발돌기)",
+     "finding": "MATCH",
+     "action": "KEPT"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p9, p11",
+     "checked_claim": "토리바닥막 3층(속투명층·치밀층·바깥투명층)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p11",
+     "checked_claim": "내피 창 70~90 nm",
+     "finding": "WRONG_IN_MODEL",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p11",
+     "checked_claim": "여과틈새 약 40 nm",
+     "finding": "MATCH",
+     "action": "KEPT"
+    }
+   ],
+   "unresolved_issues": [
+    "바닥막 두께 300 nm·층 비율 — 자료에 근거 없음"
+   ],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.nephron": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p19–27, p65",
+     "checked_claim": "세관 구간(토리쪽곱슬/곧은세관·가는다리·굵은오름다리·먼쪽곱슬세관·연결세관·집합관)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p26",
+     "checked_claim": "짧은 고리에는 오름가는다리 없음",
+     "finding": "WRONG_IN_MODEL",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p46, p52",
+     "checked_claim": "세관주위모세혈관·곧은혈관",
+     "finding": "MATCH",
+     "action": "KEPT"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "cell.collecting_duct_intercalated": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p36–39",
+     "checked_claim": "집합관 사이세포",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "cell.proximal_tubule": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.7f8192b084",
+     "alias": "R.U",
+     "source_type": "LECTURE",
+     "location": "p24",
+     "checked_claim": "솔가장자리·바닥쪽 미토콘드리아·리소좀",
+     "finding": "MATCH",
+     "action": "KEPT"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "tis.nervous": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "QUANTITATIVE_REFERENCE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f7589918aa",
+     "alias": "R.N2",
+     "source_type": "LECTURE",
+     "location": "p9 그림 10.6, p11",
+     "checked_claim": "신경아교세포 종류(별아교·희소돌기·미세아교·뇌실막)",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "cell.neuron_multipolar": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f7589918aa",
+     "alias": "R.N2",
+     "source_type": "LECTURE",
+     "location": "p5",
+     "checked_claim": "호색소물질(니슬소체)",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    },
+    {
+     "reference_id": "ref.f7589918aa",
+     "alias": "R.N2",
+     "source_type": "LECTURE",
+     "location": "p6",
+     "checked_claim": "가지돌기가시",
+     "finding": "MISSING_IN_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.f7589918aa",
+     "alias": "R.N2",
+     "source_type": "LECTURE",
+     "location": "p15, p22",
+     "checked_claim": "말이집(수초)·랑비에결절",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.blood_brain_barrier": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f7589918aa",
+     "alias": "R.N2",
+     "source_type": "LECTURE",
+     "location": "p11–12, 그림 10.6",
+     "checked_claim": "내피 치밀결합 + 별아교세포 혈관주위발",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.synapse": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f7589918aa",
+     "alias": "R.N2",
+     "source_type": "LECTURE",
+     "location": "p24–25",
+     "checked_claim": "연접소포·연접틈새·수용체",
+     "finding": "MATCH",
+     "action": "KEPT"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.retina": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.01ded4b59b",
+     "alias": "R.N4",
+     "source_type": "LECTURE",
+     "location": "p46–47",
+     "checked_claim": "색소상피·막대/원뿔세포·양극세포·신경절세포·수평/무축삭세포",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "cell.rod": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.01ded4b59b",
+     "alias": "R.N4",
+     "source_type": "LECTURE",
+     "location": "p48",
+     "checked_claim": "바깥분절 원반(로돕신)·속분절(사립체)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "cell.cone": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.01ded4b59b",
+     "alias": "R.N4",
+     "source_type": "LECTURE",
+     "location": "p48",
+     "checked_claim": "짧은 원뿔형 바깥분절(포톱신)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.vestibular_macula": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.01ded4b59b",
+     "alias": "R.N4",
+     "source_type": "LECTURE",
+     "location": "p26–29",
+     "checked_claim": "털세포·고정섬모·평형모래막·이석·안뜰신경",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.pituitary": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.70a97040b7",
+     "alias": "R.E",
+     "source_type": "LECTURE",
+     "location": "p11",
+     "checked_claim": "앞엽·뒤엽·중간엽·누두",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.70a97040b7",
+     "alias": "R.E",
+     "source_type": "LECTURE",
+     "location": "p12",
+     "checked_claim": "1차 모세혈관 → 문맥 → 2차 모세혈관",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.70a97040b7",
+     "alias": "R.E",
+     "source_type": "LECTURE",
+     "location": "p12, p19",
+     "checked_claim": "실방핵 신경세포 축삭 → 뒤엽(ADH·옥시토신)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.70a97040b7",
+     "alias": "R.E",
+     "source_type": "LECTURE",
+     "location": "p13",
+     "checked_claim": "앞엽 세포(호산성·호염기성, α·β·γ·δ·ε)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.adrenal_cortex": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.70a97040b7",
+     "alias": "R.E",
+     "source_type": "LECTURE",
+     "location": "p44",
+     "checked_claim": "피막·사구대·속상대·망상대·수질",
+     "finding": "MATCH",
+     "action": "KEPT"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.thyroid_follicles": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.70a97040b7",
+     "alias": "R.E",
+     "source_type": "LECTURE",
+     "location": "p21",
+     "checked_claim": "소포세포·콜로이드",
+     "finding": "MATCH",
+     "action": "KEPT"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.pressure_injury_stages": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.9676146ca5",
+     "alias": "R.W",
+     "source_type": "LECTURE",
+     "location": "p44–47",
+     "checked_claim": "욕창 1·2·3·4단계·미분류·심부조직 손상",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.burn_depth": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.e8996c860e",
+     "alias": "R.S",
+     "source_type": "LECTURE",
+     "location": "p18–19, p24",
+     "checked_claim": "1·2·3도 화상 깊이",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "fu.wound_healing_stages": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.9676146ca5",
+     "alias": "R.W",
+     "source_type": "LECTURE",
+     "location": "p5",
+     "checked_claim": "응고·염증기 → 조직 형성기 → 조직 성숙기",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
+  "mem.plasma_membrane_transport": {
+   "verification_checks": [
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  }
+ }
+}

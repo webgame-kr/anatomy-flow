@@ -1028,7 +1028,7 @@
   {
    "id": "tis.nervous",
    "builder": "nervous_tissue",
-   "ko": "신경조직(뉴런·신경교세포)",
+   "ko": "신경조직(신경세포·신경아교세포·뇌실막)",
    "en": "nervous tissue",
    "um_per_m": 40,
    "seed": 731,
@@ -1112,7 +1112,7 @@
   {
    "id": "fu.nephron",
    "builder": "nephron",
-   "ko": "네프론(피질·수질옆 비교)",
+   "ko": "콩팥단위(네프론, 피질·수질옆 비교)",
    "en": "nephron",
    "um_per_m": 1200,
    "seed": 811,
@@ -1133,7 +1133,7 @@
   {
    "id": "fu.renal_corpuscle",
    "builder": "renal_corpuscle",
-   "ko": "신소체·사구체옆장치",
+   "ko": "콩팥소체·사구체곁장치",
    "en": "renal corpuscle and juxtaglomerular apparatus",
    "um_per_m": 80,
    "seed": 812,
@@ -1153,7 +1153,7 @@
   {
    "id": "fu.filtration_barrier",
    "builder": "filtration_barrier",
-   "ko": "사구체 여과장벽",
+   "ko": "콩팥여과장벽(사구체 여과장벽)",
    "en": "glomerular filtration barrier",
    "um_per_m": 400,
    "unit": "nm",
@@ -1276,7 +1276,7 @@
   {
    "id": "fu.villus",
    "builder": "villus",
-   "ko": "장융모·장샘",
+   "ko": "창자융모·창자샘",
    "en": "intestinal villus",
    "um_per_m": 150,
    "seed": 851,
@@ -1316,7 +1316,7 @@
   {
    "id": "fu.gastric_gland",
    "builder": "gastric_gland",
-   "ko": "위샘(벽세포·주세포)",
+   "ko": "위샘(벽세포·으뜸세포·G세포)",
    "en": "gastric gland",
    "um_per_m": 120,
    "seed": 853,
@@ -1352,7 +1352,7 @@
   {
    "id": "fu.pancreas_islet",
    "builder": "pancreas_islet",
-   "ko": "췌장섬(랑게르한스섬)·샘꽈리",
+   "ko": "이자섬·이자꽈리",
    "en": "pancreatic islet",
    "um_per_m": 80,
    "seed": 861,
@@ -1523,7 +1523,7 @@
   {
    "id": "fu.seminiferous_tubule",
    "builder": "seminiferous_tubule",
-   "ko": "정세관·간질",
+   "ko": "정세관·사이질",
    "en": "seminiferous tubule",
    "um_per_m": 120,
    "seed": 901,
@@ -1542,7 +1542,7 @@
   {
    "id": "fu.ovarian_follicles",
    "builder": "ovarian_follicles",
-   "ko": "난포 발달 단계",
+   "ko": "난포 발달(원시~삼차난포·황체·백체)",
    "en": "ovarian follicle stages",
    "um_per_m": 250,
    "seed": 902,
@@ -1559,7 +1559,7 @@
   {
    "id": "fu.endometrium",
    "builder": "endometrium",
-   "ko": "자궁내막·자궁샘",
+   "ko": "자궁벽 층(자궁속막·자궁샘)",
    "en": "endometrium",
    "um_per_m": 400,
    "seed": 903,
@@ -1590,7 +1590,7 @@
   {
    "id": "fu.proximal_tubule_section",
    "builder": "assembly",
-   "ko": "근위세뇨관 단면(재흡수·분비 지점)",
+   "ko": "토리쪽세관(근위세관) 단면(재흡수·분비 지점)",
    "en": "proximal tubule cross-section",
    "um_per_m": 25,
    "seed": 814,
@@ -1626,6 +1626,157 @@
    "mechanisms": [
     "resp.ventilation"
    ]
+  },
+  {
+   "id": "fu.blood_brain_barrier",
+   "builder": "blood_brain_barrier",
+   "ko": "혈액뇌장벽",
+   "en": "blood-brain barrier",
+   "um_per_m": 6,
+   "unit": "µm",
+   "seed": 905,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "nervous",
+    "cardiovascular"
+   ],
+   "uberon": "blood-brain barrier",
+   "parents": [
+    "tis.nervous",
+    "atlas:ana.brain"
+   ],
+   "mechanisms": [
+    "pharm.adme"
+   ],
+   "note": "근거: 신경조직 강의 p11–12, 그림 10.6. 혈관주위세포는 강의에 없어 넣지 않음."
+  },
+  {
+   "id": "fu.retina",
+   "builder": "retina",
+   "ko": "망막 층(빛수용기세포·양극세포·신경절세포)",
+   "en": "retina layers",
+   "um_per_m": 40,
+   "unit": "µm",
+   "seed": 911,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "nervous"
+   ],
+   "uberon": "retina",
+   "parents": [
+    "atlas:ana.eye"
+   ],
+   "mechanisms": [],
+   "note": "근거: 감각계통 강의 p46–49"
+  },
+  {
+   "id": "fu.vestibular_macula",
+   "builder": "vestibular_macula",
+   "ko": "안뜰 반(털세포·평형모래막·이석)",
+   "en": "vestibular macula",
+   "um_per_m": 20,
+   "unit": "µm",
+   "seed": 913,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "nervous"
+   ],
+   "uberon": "macula of utricle of membranous labyrinth",
+   "parents": [
+    "atlas:ana.internal_ear"
+   ],
+   "mechanisms": [],
+   "note": "근거: 감각계통 강의 p26–29"
+  },
+  {
+   "id": "fu.pituitary",
+   "builder": "pituitary",
+   "ko": "시상하부–뇌하수체(앞엽·뒤엽·문맥)",
+   "en": "hypothalamus–pituitary",
+   "um_per_m": 300,
+   "unit": "µm",
+   "seed": 917,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "endocrine",
+    "nervous"
+   ],
+   "uberon": "pituitary gland",
+   "parents": [
+    "atlas:ana.pituitary_gland",
+    "atlas:ana.hypothalamus"
+   ],
+   "mechanisms": [],
+   "note": "근거: 내분비생리 강의 p10–13, p19. 크기는 교육용 축소",
+   "layer_opacity": {
+    "lobes": 0.3,
+    "hypothalamus": 0.45
+   }
+  },
+  {
+   "id": "fu.pressure_injury_stages",
+   "builder": "pressure_injury_stages",
+   "ko": "욕창(압력손상) 단계 비교 — 손상 피부",
+   "en": "pressure injury stages",
+   "um_per_m": 500,
+   "unit": "µm",
+   "seed": 919,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "integumentary"
+   ],
+   "uberon": "skin of body",
+   "parents": [
+    "fu.skin"
+   ],
+   "mechanisms": [
+    "wound.healing"
+   ],
+   "condition": "PATHOLOGY",
+   "note": "근거: 상처간호 강의 p44–47. 정상 피부와 별도 모델"
+  },
+  {
+   "id": "fu.burn_depth",
+   "builder": "burn_depth",
+   "ko": "화상 깊이(1·2·3도) — 손상 피부",
+   "en": "burn depth",
+   "um_per_m": 400,
+   "unit": "µm",
+   "seed": 921,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "integumentary"
+   ],
+   "uberon": "skin of body",
+   "parents": [
+    "fu.skin"
+   ],
+   "mechanisms": [],
+   "condition": "PATHOLOGY",
+   "note": "근거: 성인간호 피부 강의 p18–19, p24. 정상 피부와 별도 모델"
+  },
+  {
+   "id": "fu.wound_healing_stages",
+   "builder": "wound_healing_stages",
+   "ko": "상처치유 3단계 — 손상 피부",
+   "en": "wound healing stages",
+   "um_per_m": 400,
+   "unit": "µm",
+   "seed": 923,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "integumentary",
+    "lymphatic_immune"
+   ],
+   "uberon": "skin of body",
+   "parents": [
+    "fu.skin"
+   ],
+   "mechanisms": [
+    "wound.healing"
+   ],
+   "condition": "PATHOLOGY",
+   "note": "근거: 상처간호 강의 p5. 정상 피부와 별도 모델"
   }
  ]
 }

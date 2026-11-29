@@ -10,7 +10,7 @@
     "node": "gland_lumen"
    },
    "object_id": "micro-fu-gastric-gland/gland_lumen",
-   "name_ko": "위산 분비(벽세포)",
+   "name_ko": "HCl 분비(벽세포)",
    "name_en": "secretion",
    "position": [
     0.0,
@@ -32,11 +32,33 @@
     "node": "gland_lumen"
    },
    "object_id": "micro-fu-gastric-gland/gland_lumen",
-   "name_ko": "펩시노젠 분비(주세포)",
+   "name_ko": "pepsinogen 분비(으뜸세포)",
    "name_en": "secretion",
    "position": [
     0.0,
     -1.33333,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "secretion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.gastric_gland.gastrin",
+   "scene_id": "micro:fu.gastric_gland",
+   "anatomical_id": "fu.gastric_gland",
+   "object": {
+    "asset_id": "micro-fu-gastric-gland",
+    "node": "lamina_propria"
+   },
+   "object_id": "micro-fu-gastric-gland/lamina_propria",
+   "name_ko": "gastrin 분비(G세포 → 혈액)",
+   "name_en": "secretion",
+   "position": [
+    0.5,
+    -1.66667,
     -0.0
    ],
    "coordinate_space": "object_local",

@@ -1,0 +1,109 @@
+{
+ "asset_id": "micro-fu-retina",
+ "micro_id": "fu.retina",
+ "file": "assets/anatomy/micro/functional-units/fu.retina.glb",
+ "sha256": "842cc0539c8cee4d708491e7a34917f9d3e94ae24107090b7ff92b50614b3974",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+ "generator": {
+  "seed": 911,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "retina",
+   "um_per_m": 40,
+   "seed": 911
+  }
+ },
+ "components": [
+  {
+   "id": "fu.retina.pigment_epithelium",
+   "nodes": [
+    "pigment_epithelium"
+   ]
+  },
+  {
+   "id": "fu.retina.cells_rods",
+   "nodes": [
+    "arrfuretinarodssynaptic_terminal",
+    "arrfuretinarodscell_body",
+    "arrfuretinarodsinner_segment",
+    "arrfuretinarodsmitochondria",
+    "arrfuretinarodsouter_segment_discs_rhodopsin",
+    "arrfuretinarodsouter_segment_membrane",
+    "arrfuretinarodsnucleus"
+   ]
+  },
+  {
+   "id": "fu.retina.cells_cones",
+   "nodes": [
+    "arrfuretinaconessynaptic_terminal",
+    "arrfuretinaconescell_body",
+    "arrfuretinaconesinner_segment",
+    "arrfuretinaconesmitochondria",
+    "arrfuretinaconesouter_segment_discs_photopsin",
+    "arrfuretinaconesouter_segment_membrane",
+    "arrfuretinaconesnucleus"
+   ]
+  },
+  {
+   "id": "fu.retina.cells_bipolar",
+   "nodes": [
+    "arrfuretinabipolarsoma",
+    "arrfuretinabipolardendrites",
+    "arrfuretinabipolaraxon_hillock",
+    "arrfuretinabipolaraxon",
+    "arrfuretinabipolaraxon_terminals",
+    "arrfuretinabipolarnucleus",
+    "arrfuretinabipolarnucleolus",
+    "arrfuretinabipolarmitochondria",
+    "arrfuretinabipolarnissl_bodies_rough_er",
+    "arrfuretinabipolarrer_ribosomes",
+    "arrfuretinabipolargolgi"
+   ]
+  },
+  {
+   "id": "fu.retina.cells_ganglion",
+   "nodes": [
+    "arrfuretinaganglionsoma",
+    "arrfuretinagangliondendrites",
+    "arrfuretinaganglionaxon_hillock",
+    "arrfuretinaganglionaxon",
+    "arrfuretinaganglionaxon_terminals",
+    "arrfuretinaganglionnucleus",
+    "arrfuretinaganglionnucleolus",
+    "arrfuretinaganglionmitochondria",
+    "arrfuretinaganglionnissl_bodies_rough_er",
+    "arrfuretinaganglionrer_ribosomes",
+    "arrfuretinagangliongolgi"
+   ]
+  },
+  {
+   "id": "fu.retina.horizontal_cells",
+   "nodes": [
+    "horizontal_cells"
+   ]
+  },
+  {
+   "id": "fu.retina.amacrine_cells",
+   "nodes": [
+    "amacrine_cells"
+   ]
+  },
+  {
+   "id": "fu.retina.optic_nerve_fibers",
+   "nodes": [
+    "ganglion_axons_optic_nerve"
+   ]
+  },
+  {
+   "id": "fu.retina.vitreous",
+   "nodes": [
+    "vitreous_side"
+   ]
+  }
+ ]
+}

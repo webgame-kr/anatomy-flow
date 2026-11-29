@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-cone",
+ "micro_id": "cell.cone",
+ "file": "assets/anatomy/micro/cells/cell.cone.glb",
+ "sha256": "9156d160aa46a56564d5430c1981e9f34b87c2cdb1eae5932e1c93d1472a4cf7",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 35 µm",
+ "generator": {
+  "seed": 1063,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.cone.synaptic_terminal",
+   "nodes": [
+    "cellconesynaptic_terminal"
+   ]
+  },
+  {
+   "id": "cell.cone.cell_body",
+   "nodes": [
+    "cellconecell_body"
+   ]
+  },
+  {
+   "id": "cell.cone.inner_segment",
+   "nodes": [
+    "cellconeinner_segment"
+   ]
+  },
+  {
+   "id": "cell.cone.mitochondria",
+   "nodes": [
+    "cellconemitochondria"
+   ]
+  },
+  {
+   "id": "cell.cone.outer_segment_discs",
+   "nodes": [
+    "cellconeouter_segment_discs_photopsin"
+   ]
+  },
+  {
+   "id": "cell.cone.outer_segment_membrane",
+   "nodes": [
+    "cellconeouter_segment_membrane"
+   ]
+  },
+  {
+   "id": "cell.cone.nucleus",
+   "nodes": [
+    "cellconenucleus"
+   ]
+  }
+ ]
+}

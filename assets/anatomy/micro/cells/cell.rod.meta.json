@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-rod",
+ "micro_id": "cell.rod",
+ "file": "assets/anatomy/micro/cells/cell.rod.glb",
+ "sha256": "f1f390e81169c601b0f7df258c6813ae3b7eb3e60793bcc2a357b1ba32687629",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 40 µm",
+ "generator": {
+  "seed": 1062,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.rod.synaptic_terminal",
+   "nodes": [
+    "cellrodsynaptic_terminal"
+   ]
+  },
+  {
+   "id": "cell.rod.cell_body",
+   "nodes": [
+    "cellrodcell_body"
+   ]
+  },
+  {
+   "id": "cell.rod.inner_segment",
+   "nodes": [
+    "cellrodinner_segment"
+   ]
+  },
+  {
+   "id": "cell.rod.mitochondria",
+   "nodes": [
+    "cellrodmitochondria"
+   ]
+  },
+  {
+   "id": "cell.rod.outer_segment_discs",
+   "nodes": [
+    "cellrodouter_segment_discs_rhodopsin"
+   ]
+  },
+  {
+   "id": "cell.rod.outer_segment_membrane",
+   "nodes": [
+    "cellrodouter_segment_membrane"
+   ]
+  },
+  {
+   "id": "cell.rod.nucleus",
+   "nodes": [
+    "cellrodnucleus"
+   ]
+  }
+ ]
+}

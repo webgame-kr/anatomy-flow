@@ -1,6 +1,6 @@
 {
  "scene_id": "micro:fu.seminiferous_tubule",
- "scene_name": "정세관·간질 — seminiferous tubule",
+ "scene_name": "정세관·사이질 — seminiferous tubule",
  "level": "FUNCTIONAL_UNIT",
  "anatomical_system": "reproductive",
  "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
@@ -38,10 +38,11 @@
    "layers": [
     "tubule",
     "cells",
+    "germ",
     "interstitium"
    ],
-   "bytes": 94492,
-   "triangles": 9816
+   "bytes": 153540,
+   "triangles": 13904
   }
  ],
  "layers": [
@@ -65,7 +66,18 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 3
+   "structures": 1
+  },
+  {
+   "id": "germ",
+   "name_ko": "생식세포(정조세포 → 정자)",
+   "groups": [
+    "germ"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 4
   },
   {
    "id": "interstitium",
@@ -76,7 +88,7 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 1
+   "structures": 2
   }
  ],
  "default_camera": {

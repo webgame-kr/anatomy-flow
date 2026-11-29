@@ -1,0 +1,101 @@
+{
+ "asset_id": "micro-fu-pituitary",
+ "micro_id": "fu.pituitary",
+ "file": "assets/anatomy/micro/functional-units/fu.pituitary.glb",
+ "sha256": "8bfa0b0eb658a4753a33a1a5f267762e8314a7fa2285b4e574b97fa3a90711f0",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+ "generator": {
+  "seed": 917,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "pituitary",
+   "um_per_m": 300,
+   "seed": 917
+  }
+ },
+ "components": [
+  {
+   "id": "fu.pituitary.anterior_lobe",
+   "nodes": [
+    "anterior_lobe"
+   ]
+  },
+  {
+   "id": "fu.pituitary.posterior_lobe",
+   "nodes": [
+    "posterior_lobe"
+   ]
+  },
+  {
+   "id": "fu.pituitary.intermediate_lobe",
+   "nodes": [
+    "intermediate_lobe"
+   ]
+  },
+  {
+   "id": "fu.pituitary.infundibulum",
+   "nodes": [
+    "infundibulum"
+   ]
+  },
+  {
+   "id": "fu.pituitary.hypothalamus",
+   "nodes": [
+    "hypothalamus_floor"
+   ]
+  },
+  {
+   "id": "fu.pituitary.neurosecretory_cells",
+   "nodes": [
+    "neurosecretory_cell_bodies"
+   ]
+  },
+  {
+   "id": "fu.pituitary.hypothalamo_hypophyseal_tract",
+   "nodes": [
+    "hypothalamo_hypophyseal_tract"
+   ]
+  },
+  {
+   "id": "fu.pituitary.primary_capillaries",
+   "nodes": [
+    "primary_capillaries"
+   ]
+  },
+  {
+   "id": "fu.pituitary.portal_veins",
+   "nodes": [
+    "hypophyseal_portal_veins"
+   ]
+  },
+  {
+   "id": "fu.pituitary.secondary_capillaries",
+   "nodes": [
+    "secondary_capillaries"
+   ]
+  },
+  {
+   "id": "fu.pituitary.cells_acidophil",
+   "nodes": [
+    "arrfupituitaryacidophilmembrane",
+    "arrfupituitaryacidophilnucleus",
+    "arrfupituitaryacidophilnucleolus",
+    "arrfupituitaryacidophilgranules"
+   ]
+  },
+  {
+   "id": "fu.pituitary.cells_basophil",
+   "nodes": [
+    "arrfupituitarybasophilmembrane",
+    "arrfupituitarybasophilnucleus",
+    "arrfupituitarybasophilnucleolus",
+    "arrfupituitarybasophilgranules"
+   ]
+  }
+ ]
+}

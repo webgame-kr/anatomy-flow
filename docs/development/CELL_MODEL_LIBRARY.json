@@ -55,6 +55,7 @@
    "registry_concept_id": "ana.platelet",
    "cl_id": "CL:0000233",
    "used_in": [
+    "fu.wound_healing_stages",
     "tis.blood"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.platelet.glb",
@@ -100,6 +101,7 @@
    "registry_concept_id": "ana.neutrophil",
    "cl_id": "CL:0000775",
    "used_in": [
+    "fu.wound_healing_stages",
     "tis.blood"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.neutrophil.glb",
@@ -282,6 +284,7 @@
    "registry_concept_id": "ana.macrophage",
    "cl_id": "CL:0000235",
    "used_in": [
+    "fu.wound_healing_stages",
     "tis.loose_ct"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.macrophage.glb",
@@ -327,7 +330,6 @@
    "registry_concept_id": "ana.t_cell",
    "cl_id": "CL:0000084",
    "used_in": [
-    "fu.seminiferous_tubule",
     "tis.blood"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.t_lymphocyte.glb",
@@ -617,6 +619,7 @@
    "registry_concept_id": "ana.squamous_epithelial_cell",
    "cl_id": "CL:0000076",
    "used_in": [
+    "fu.ovarian_follicles",
     "tis.simple_squamous",
     "tis.stratified_squamous"
    ],
@@ -666,6 +669,7 @@
    "cl_id": "CL:0020029",
    "used_in": [
     "fu.ovarian_follicles",
+    "fu.vestibular_macula",
     "tis.pseudostratified",
     "tis.simple_cuboidal",
     "tis.stratified_squamous",
@@ -904,6 +908,7 @@
    "registry_concept_id": "ana.fibroblast",
    "cl_id": "CL:0000057",
    "used_in": [
+    "fu.wound_healing_stages",
     "tis.dense_regular_ct",
     "tis.loose_ct"
    ],
@@ -979,6 +984,8 @@
    "registry_concept_id": "ana.smooth_muscle_cell",
    "cl_id": "CL:0000192",
    "used_in": [
+    "fu.gastric_gland",
+    "fu.villus",
     "tis.smooth_muscle"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.smooth_muscle.glb",
@@ -1253,6 +1260,7 @@
    "parts": [
     "soma",
     "dendrites",
+    "dendritic_spines",
     "axon_hillock",
     "axon",
     "myelin_sheath",
@@ -1270,6 +1278,7 @@
    "registry_concept_id": "ana.neuron",
    "cl_id": "CL:0000540",
    "used_in": [
+    "fu.blood_brain_barrier",
     "tis.nervous"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.neuron_multipolar.glb",
@@ -1376,6 +1385,7 @@
    "registry_concept_id": "ana.astrocyte",
    "cl_id": "CL:0000127",
    "used_in": [
+    "fu.blood_brain_barrier",
     "tis.nervous"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.astrocyte.glb",
@@ -1638,7 +1648,7 @@
   },
   {
    "id": "cell.proximal_tubule",
-   "name_ko": "근위세뇨관 상피세포",
+   "name_ko": "토리쪽세관(근위세관) 상피세포",
    "name_en": "proximal tubule epithelial cell",
    "group": "organ",
    "archetype": "prism",
@@ -1686,7 +1696,7 @@
   },
   {
    "id": "cell.distal_tubule",
-   "name_ko": "원위세뇨관 상피세포",
+   "name_ko": "먼쪽세관(원위세관) 상피세포",
    "name_en": "distal tubule epithelial cell",
    "group": "organ",
    "archetype": "prism",
@@ -1726,7 +1736,7 @@
   },
   {
    "id": "cell.collecting_duct_principal",
-   "name_ko": "집합관 주세포",
+   "name_ko": "집합관 주세포(밝은세포)",
    "name_en": "collecting duct principal cell",
    "group": "organ",
    "archetype": "prism",
@@ -1766,7 +1776,7 @@
   },
   {
    "id": "cell.podocyte",
-   "name_ko": "족세포",
+   "name_ko": "발세포(족세포)",
    "name_en": "podocyte",
    "group": "organ",
    "archetype": "podocyte",
@@ -1797,7 +1807,7 @@
   },
   {
    "id": "cell.pancreatic_alpha",
-   "name_ko": "췌장 알파세포",
+   "name_ko": "이자섬 알파세포",
    "name_en": "pancreatic A cell",
    "group": "organ",
    "archetype": "prism",
@@ -1844,7 +1854,7 @@
   },
   {
    "id": "cell.pancreatic_beta",
-   "name_ko": "췌장 베타세포",
+   "name_ko": "이자섬 베타세포",
    "name_en": "pancreatic B cell",
    "group": "organ",
    "archetype": "prism",
@@ -1896,7 +1906,7 @@
   },
   {
    "id": "cell.pancreatic_delta",
-   "name_ko": "췌장 델타세포",
+   "name_ko": "이자섬 델타세포",
    "name_en": "pancreatic D cell",
    "group": "organ",
    "archetype": "prism",
@@ -1987,7 +1997,7 @@
   },
   {
    "id": "cell.chief",
-   "name_ko": "주세포(위)",
+   "name_ko": "으뜸세포(위, 주세포)",
    "name_en": "chief cell of stomach",
    "group": "organ",
    "archetype": "prism",
@@ -2041,7 +2051,6 @@
    "cl_id": "CL:0000155",
    "used_in": [
     "fu.gastric_gland",
-    "fu.pancreas_islet",
     "tis.glandular"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.chief.glb",
@@ -2050,7 +2059,7 @@
   },
   {
    "id": "cell.enterocyte",
-   "name_ko": "장상피세포(흡수세포)",
+   "name_ko": "창자 흡수상피세포(장상피세포)",
    "name_en": "enterocyte",
    "group": "organ",
    "archetype": "prism",
@@ -2101,7 +2110,7 @@
   },
   {
    "id": "cell.kupffer",
-   "name_ko": "쿠퍼세포",
+   "name_ko": "별큰포식세포(쿠퍼세포)",
    "name_en": "Kupffer cell",
    "group": "organ",
    "archetype": "round",
@@ -2326,7 +2335,7 @@
   },
   {
    "id": "cell.sertoli",
-   "name_ko": "세르톨리세포",
+   "name_ko": "영양세포(세르톨리세포)",
    "name_en": "Sertoli cell",
    "group": "organ",
    "archetype": "prism",
@@ -2368,7 +2377,7 @@
   },
   {
    "id": "cell.leydig",
-   "name_ko": "레이디히세포",
+   "name_ko": "사이질세포(레이디히세포)",
    "name_en": "Leydig cell",
    "group": "organ",
    "archetype": "round",
@@ -2415,15 +2424,17 @@
    "name_en": "sperm",
    "group": "organ",
    "archetype": "sperm",
-   "size_um": 55,
+   "size_um": 60,
    "params": {},
    "features": [
-    "머리(핵·첨체), 중간부(미토콘드리아 나선), 꼬리(편모)",
-    "꼬리는 실제(약 50 µm)보다 짧게 그림"
+    "머리(핵·첨체)·목(중심소체)·중간부분(사립체 나선)·꼬리(편모) — 교재 그림 19-4",
+    "전체 길이 약 60 µm(교재)"
    ],
    "parts": [
     "head_nucleus",
     "acrosome",
+    "neck",
+    "centriole",
     "midpiece",
     "mitochondrial_sheath",
     "flagellum"
@@ -2441,7 +2452,7 @@
   },
   {
    "id": "cell.oocyte",
-   "name_ko": "난자(이차 난모세포)",
+   "name_ko": "이차난모세포(난자)",
    "name_en": "oocyte",
    "group": "organ",
    "archetype": "oocyte",
@@ -2469,6 +2480,585 @@
     "fu.ovarian_follicles"
    ],
    "asset_url": "assets/anatomy/micro/cells/cell.oocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.spermatogonium",
+   "name_ko": "정조세포",
+   "name_en": "spermatogonium",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 12,
+   "params": {
+    "d": 12,
+    "scale": [
+     1.0,
+     1.0,
+     0.85
+    ],
+    "nucleus": {
+     "r": 0.38
+    },
+    "organelles": {
+     "mito": 6
+    }
+   },
+   "features": [
+    "정세관 바닥막 쪽(두배수체, 유사분열) — 교재 그림 19-2c·19-3"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.spermatogonium",
+   "cl_id": "CL:0000020",
+   "used_in": [
+    "fu.seminiferous_tubule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.spermatogonium.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.primary_spermatocyte",
+   "name_ko": "일차정모세포(분열 중인 정모세포)",
+   "name_en": "primary spermatocyte",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 18,
+   "params": {
+    "d": 18,
+    "nucleus": {
+     "r": 0.4,
+     "chromatin": true
+    },
+    "organelles": {
+     "mito": 8
+    }
+   },
+   "features": [
+    "감수분열 — 정세관 중간층(교재 그림 19-2c·19-3)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "chromatin",
+    "mitochondria"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.primary_spermatocyte",
+   "cl_id": "CL:0000656",
+   "used_in": [
+    "fu.seminiferous_tubule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.primary_spermatocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.spermatid",
+   "name_ko": "정자세포",
+   "name_en": "spermatid",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 8,
+   "params": {
+    "d": 8,
+    "nucleus": {
+     "r": 0.33
+    },
+    "organelles": {
+     "mito": 3
+    }
+   },
+   "features": [
+    "홑배수체, 내강 쪽 — 정자완성으로 정자가 됨(교재 그림 19-3)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.spermatid",
+   "cl_id": "CL:0000018",
+   "used_in": [
+    "fu.seminiferous_tubule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.spermatid.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.pancreatic_acinar",
+   "name_ko": "이자꽈리세포(외분비세포)",
+   "name_en": "pancreatic acinar cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 14,
+   "params": {
+    "r": 5,
+    "h": 12,
+    "nucleus": {
+     "rx": 0.42,
+     "rz": 0.16,
+     "z": 0.25
+    },
+    "organelles": {
+     "rer": 5,
+     "rer_w": 6,
+     "rer_h": 3,
+     "rer_offset": [
+      0,
+      0,
+      -3
+     ],
+     "granules": {
+      "n": 34,
+      "r": 0.45,
+      "mat": "granule_pale"
+     },
+     "golgi": true,
+     "golgi_offset": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "features": [
+    "이자꽈리(샘꽈리)를 이루는 외분비세포 — 소화효소 과립(교재 그림 16-13b)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "granules",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.pancreatic_acinar_cell",
+   "cl_id": "CL:0002064",
+   "used_in": [
+    "fu.pancreas_islet"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.pancreatic_acinar.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.collecting_duct_intercalated",
+   "name_ko": "집합관 사이세포(어두운세포)",
+   "name_en": "collecting duct intercalated cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 10,
+   "params": {
+    "r": 5,
+    "h": 9,
+    "nucleus": {
+     "rx": 0.4,
+     "rz": 0.22,
+     "z": 0.55
+    },
+    "organelles": {
+     "mito": 22,
+     "vesicle": 18,
+     "vesicle_scale": 0.7
+    },
+    "microvilli": 14,
+    "mv_len": 0.8
+   },
+   "features": [
+    "미토콘드리아가 많아 어둡게 보임, A형·B형(산·염기 분비) — 비뇨계통 강의 p39"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "vesicles",
+    "microvilli"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.kidney_collecting_duct_intercalated_cell",
+   "cl_id": "CL:1001432",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.collecting_duct_intercalated.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.ependymal",
+   "name_ko": "뇌실막세포(상의세포)",
+   "name_en": "ependymal cell",
+   "group": "nervous",
+   "archetype": "prism",
+   "size_um": 12,
+   "params": {
+    "r": 4,
+    "h": 10,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.2,
+     "z": 0.4
+    },
+    "organelles": {
+     "mito": 6
+    },
+    "cilia": 12,
+    "cilia_len": 5
+   },
+   "features": [
+    "뇌실·중심관을 덮는 섬모 상피, 뇌척수액 쪽 — 신경조직 강의 그림 10.6"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "cilia"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.ependymal_cell",
+   "cl_id": "CL:0000065",
+   "used_in": [
+    "tis.nervous"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.ependymal.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.rod",
+   "name_ko": "막대세포(간상세포)",
+   "name_en": "retinal rod cell",
+   "group": "nervous",
+   "archetype": "photoreceptor",
+   "size_um": 40,
+   "params": {
+    "r": 1.0,
+    "os_len": 12,
+    "is_len": 8
+   },
+   "features": [
+    "바깥분절(막 원반·로돕신), 속분절(사립체) — 감각계통 강의 p48"
+   ],
+   "parts": [
+    "synaptic_terminal",
+    "cell_body",
+    "inner_segment",
+    "mitochondria",
+    "outer_segment_discs",
+    "outer_segment_membrane",
+    "nucleus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.retinal_rod_cell",
+   "cl_id": "CL:0000604",
+   "used_in": [
+    "fu.retina"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.rod.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.cone",
+   "name_ko": "원뿔세포(원추세포)",
+   "name_en": "retinal cone cell",
+   "group": "nervous",
+   "archetype": "photoreceptor",
+   "size_um": 35,
+   "params": {
+    "r": 1.3,
+    "cone": true,
+    "os_len": 6,
+    "is_len": 8
+   },
+   "features": [
+    "막대세포보다 짧은 원뿔형 바깥분절(포톱신) — 감각계통 강의 p48"
+   ],
+   "parts": [
+    "synaptic_terminal",
+    "cell_body",
+    "inner_segment",
+    "mitochondria",
+    "outer_segment_discs",
+    "outer_segment_membrane",
+    "nucleus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.retinal_cone_cell",
+   "cl_id": "CL:0000573",
+   "used_in": [
+    "fu.retina"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.cone.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.hair_cell",
+   "name_ko": "털세포(안뜰)",
+   "name_en": "vestibular hair cell",
+   "group": "nervous",
+   "archetype": "hair_cell",
+   "size_um": 20,
+   "params": {
+    "r": 4.0,
+    "h": 12
+   },
+   "features": [
+    "고정섬모 다발, 바닥 연접소포 — 감각계통 강의 p27–29"
+   ],
+   "parts": [
+    "cell_body",
+    "stereocilia",
+    "synaptic_vesicles",
+    "nucleus",
+    "nucleolus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [
+    "fu.vestibular_macula"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.hair_cell.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.bipolar_retinal",
+   "name_ko": "망막 양극세포",
+   "name_en": "retinal bipolar neuron",
+   "group": "nervous",
+   "archetype": "neuron",
+   "size_um": 30,
+   "params": {
+    "soma": 8,
+    "dendrites": 2,
+    "axon_len": 18,
+    "axon_r": 0.5,
+    "myelin": false,
+    "terminals": 3,
+    "spines": false
+   },
+   "features": [
+    "빛수용기 → 신경절세포를 잇는 1차 신경세포 — 감각계통 강의 p46"
+   ],
+   "parts": [
+    "soma",
+    "dendrites",
+    "axon_hillock",
+    "axon",
+    "axon_terminals",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.retinal_bipolar_neuron",
+   "cl_id": "CL:0000748",
+   "used_in": [
+    "fu.retina"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.bipolar_retinal.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.ganglion_retinal",
+   "name_ko": "망막 신경절세포",
+   "name_en": "retinal ganglion cell",
+   "group": "nervous",
+   "archetype": "neuron",
+   "size_um": 40,
+   "params": {
+    "soma": 16,
+    "dendrites": 6,
+    "axon_len": 30,
+    "axon_r": 0.8,
+    "myelin": false,
+    "terminals": 1,
+    "spines": false
+   },
+   "features": [
+    "망막에서 가장 큰 신경세포, 축삭이 시신경을 이룸 — 감각계통 강의 p46"
+   ],
+   "parts": [
+    "soma",
+    "dendrites",
+    "axon_hillock",
+    "axon",
+    "axon_terminals",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.retinal_ganglion_cell",
+   "cl_id": "CL:0000740",
+   "used_in": [
+    "fu.retina"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.ganglion_retinal.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.pituitary_acidophil",
+   "name_ko": "뇌하수체 앞엽 호산성세포",
+   "name_en": "anterior pituitary acidophil",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 14,
+   "params": {
+    "d": 14,
+    "nucleus": {
+     "r": 0.3
+    },
+    "organelles": {
+     "granules": {
+      "n": 40,
+      "r": 0.35,
+      "mat": "granule_pale"
+     },
+     "mito": 6
+    }
+   },
+   "features": [
+    "알파·엡실론세포(GH·PRL) — 내분비생리 강의 p13"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.acidophil_cell_of_pars_distalis_of_adenohypophysis",
+   "cl_id": "CL:0000638",
+   "used_in": [
+    "fu.pituitary"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.pituitary_acidophil.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.pituitary_basophil",
+   "name_ko": "뇌하수체 앞엽 호염기성세포",
+   "name_en": "anterior pituitary basophil",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 14,
+   "params": {
+    "d": 14,
+    "nucleus": {
+     "r": 0.3
+    },
+    "organelles": {
+     "granules": {
+      "n": 40,
+      "r": 0.35,
+      "mat": "granule_blue"
+     },
+     "mito": 6
+    }
+   },
+   "features": [
+    "베타·감마·델타세포(TSH·ACTH·FSH·LH) — 내분비생리 강의 p13"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [
+    "fu.pituitary"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.pituitary_basophil.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.g_cell",
+   "name_ko": "G세포(위, gastrin)",
+   "name_en": "G cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 12,
+   "params": {
+    "r": 4,
+    "h": 11,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.18,
+     "z": 0.55
+    },
+    "organelles": {
+     "granules": {
+      "n": 24,
+      "r": 0.3,
+      "mat": "granule_purple",
+      "z": -3
+     },
+     "mito": 5
+    }
+   },
+   "features": [
+    "위샘 아래쪽, 바닥 쪽 분비 과립(gastrin → 혈액) — 교재 그림 16-8d, 16-9"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.type_g_enteroendocrine_cell",
+   "cl_id": "CL:0000508",
+   "used_in": [
+    "fu.gastric_gland"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.g_cell.glb",
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification_status": "EXPERT_REVIEW_PENDING"
   }

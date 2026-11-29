@@ -751,14 +751,6 @@ def smooth_muscle_tissue(S):
     S.cell_array('cell.smooth_muscle', ms, 'cells', '평활근세포(서로 엇갈린 방추형)', key='smc', keep=('mito',))
 
 
-def nervous_tissue(S):
-    rng = S.rng
-    S.cell_array('cell.neuron_multipolar', [lib.trs((0, 0, 60), scale=0.45), lib.trs((60, 30, 40), Quaternion((0, 0, 1), 1.2), 0.4)], 'neurons', '뉴런', key='neuron')
-    S.cell_array('cell.astrocyte', B.scatter_box(rng, 6, (70, 50, 30)), 'glia', '별아교세포', key='astro')
-    S.cell_array('cell.oligodendrocyte', B.scatter_box(rng, 4, (70, 50, 30)), 'glia', '희소돌기아교세포', key='oligo')
-    S.cell_array('cell.microglia', B.scatter_box(rng, 3, (70, 50, 30)), 'glia', '미세아교세포', key='microglia')
-    cap = lib.tube('capillary', lib.smooth_path([(-80, -40, -10), (0, -10, 10), (80, 30, -10)], 8), 4)
-    S.add('capillary', lib.join([cap], 'capillary', 'capillary'), 'vessels', '모세혈관(별아교세포 혈관발과 맞닿음)', 'capillary')
 
 
 def peripheral_nerve(S):

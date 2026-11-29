@@ -1,6 +1,6 @@
 # 전신 해부학 구축 현황 (ANATOMY_COVERAGE_REPORT)
 
-- 생성: 2026-11-29 · `tools/anatomy/generate_coverage.py` (원자료 `content/anatomy/registry/coverage/coverage.json`)
+- 생성: 2026-11-30 · `tools/anatomy/generate_coverage.py` (원자료 `content/anatomy/registry/coverage/coverage.json`)
 - **구조(개념) 수와 모델 파일 수는 다르다.** 확보율의 분모는 항목마다 적었다. 100%는 그 목록 안에서의 비율이며 인체 전체를 다 만들었다는 뜻이 아니다.
 - 모든 수치는 구조 데이터 검증(형식·참조)까지다. 전문가 의학 검토는 0건이다.
 
@@ -11,46 +11,46 @@
 | 등록 해부학 개념 | 17,419 |
 | 성인·일반 개념 | 15,670 |
 | 발생학적 개념(별도 표시) | 1,749 |
-| 한글 이름 있음 | 355 |
-| 한글 이름 확인(강의 텍스트·기존 콘텐츠) | 307 |
-| 한글 이름 초안(AI, 검토 전) | 48 |
-| 번역 필요 | 17,064 |
-| 원본 모델 확인(SOURCE_AVAILABLE 이상) | 3,738 |
-| 원본 다운로드됨(SOURCE_DOWNLOADED 이상) | 3,724 |
+| 한글 이름 있음 | 386 |
+| 한글 이름 확인(강의 텍스트·기존 콘텐츠) | 303 |
+| 한글 이름 초안(AI, 검토 전) | 47 |
+| 번역 필요 | 17,033 |
+| 원본 모델 확인(SOURCE_AVAILABLE 이상) | 3,737 |
+| 원본 다운로드됨(SOURCE_DOWNLOADED 이상) | 3,723 |
 | GLB 변환됨(CONVERTED+INTEGRATED) | 2,199 |
 | 엔진 연결(INTEGRATED) | 2,199 |
 |   └ 그중 구성 element 변환으로 센 것(검토 필요) | 394 |
-| 교육용 개념 모델 | 220 |
-| 조사 후 모델 없음(MISSING) | 11,681 |
-| 모델 조사 안 함(UNKNOWN: 세포·세포 소기관) | 1,780 |
-| Z-Anatomy 이름 후보만 있는 구조(객체별 출처 확인 필요) | 186 |
+| 교육용 개념 모델 | 267 |
+| 조사 후 모델 없음(MISSING) | 11,652 |
+| 모델 조사 안 함(UNKNOWN: 세포·세포 소기관) | 1,763 |
+| Z-Anatomy 이름 후보만 있는 구조(객체별 출처 확인 필요) | 185 |
 | 관계 데이터 | 38,414 |
 | 전문가 검토 완료 | 0 |
-| 배포 중인 모델 파일(GLB) | 254 |
+| 배포 중인 모델 파일(GLB) | 275 |
 
 ## 확보율 (분모 명시)
 
 | 기준 | 분모 | 엔진 연결 | 확보율 | 원본 확인 | 원본 확인율 |
 |---|---|---|---|---|---|
-| tools/anatomy/terms_ko.json 핵심 목록(Claude 작성, 계통별 대표 구조)에 이름이 연결된 개념 | 280 | 95 | 33.9% | 163 | 58.2% |
-| 한글 용어가 강의 텍스트에 나오거나(LECTURE_SEEN) 강의 기전 요구 구조로 연결된 개념(자동 연결, 검토 필요) | 237 | 69 | 29.1% | 137 | 57.8% |
-| 성인·일반 개념 중 규모가 TISSUE·FUNCTIONAL_UNIT·CELL·ORGANELLE·MOLECULAR | 3,233 | 28 | 0.9% | 46 | 1.4% |
+| tools/anatomy/terms_ko.json 핵심 목록(Claude 작성, 계통별 대표 구조)에 이름이 연결된 개념 | 311 | 95 | 30.5% | 161 | 51.8% |
+| 한글 용어가 강의 텍스트에 나오거나(LECTURE_SEEN) 강의 기전 요구 구조로 연결된 개념(자동 연결, 검토 필요) | 234 | 69 | 29.5% | 135 | 57.7% |
+| 성인·일반 개념 중 규모가 TISSUE·FUNCTIONAL_UNIT·CELL·ORGANELLE·MOLECULAR | 3,233 | 28 | 0.9% | 45 | 1.4% |
 
 ## 계통별 (계통 소속은 여러 개일 수 있다 → 합이 전체보다 크다)
 
 | 계통 | 소속 개념 | 한글 이름 | 장기·장기 부분 분모 | 엔진 연결 | 확보율 | 원본 확인율 |
 |---|---|---|---|---|---|---|
 | 골격계 | 3,772 | 44 | 2,608 | 319 | 12.2% | 18.1% |
-| 근육계 | 1,526 | 22 | 1,070 | 386 | 36.1% | 61.1% |
-| 신경계·감각기관 | 4,037 | 58 | 1,242 | 167 | 13.4% | 20.4% |
-| 심혈관계 | 2,549 | 82 | 1,898 | 753 | 39.7% | 61.0% |
+| 근육계 | 1,526 | 23 | 1,070 | 386 | 36.1% | 61.1% |
+| 신경계·감각기관 | 4,037 | 64 | 1,242 | 167 | 13.4% | 20.3% |
+| 심혈관계 | 2,549 | 86 | 1,898 | 753 | 39.7% | 61.0% |
 | 호흡기계 | 811 | 29 | 385 | 174 | 45.2% | 52.2% |
-| 소화기계 | 1,790 | 38 | 904 | 154 | 17.0% | 24.0% |
-| 비뇨기계 | 618 | 24 | 177 | 13 | 7.3% | 11.3% |
-| 내분비계 | 357 | 16 | 167 | 65 | 38.9% | 41.9% |
-| 림프·면역계 | 708 | 16 | 295 | 12 | 4.1% | 5.1% |
+| 소화기계 | 1,790 | 48 | 904 | 154 | 17.0% | 24.1% |
+| 비뇨기계 | 618 | 29 | 177 | 13 | 7.3% | 11.3% |
+| 내분비계 | 357 | 22 | 167 | 65 | 38.9% | 41.9% |
+| 림프·면역계 | 708 | 17 | 295 | 12 | 4.1% | 5.1% |
 | 외피계 | 517 | 10 | 255 | 6 | 2.4% | 3.9% |
-| 생식계 | 598 | 19 | 309 | 20 | 6.5% | 10.7% |
+| 생식계 | 598 | 25 | 309 | 20 | 6.5% | 10.7% |
 
 ## 규모별
 
@@ -91,41 +91,41 @@
 |---|---|---|---|---|---|---|
 | 1 | 큰창자 | large intestine | 소화기계 | BodyParts3D | 8 | 강의 기전 필요 구조, 강의 용어, 핵심 목록, 장기 수준 |
 | 2 | 작은창자 | small intestine | 소화기계 | BodyParts3D | 8 | 강의 기전 필요 구조, 강의 용어, 핵심 목록, 장기 수준 |
-| 3 | 동맥 | artery | 심혈관계 | BodyParts3D | 7 | 강의 기전 필요 구조, 강의 용어, 핵심 목록 |
-| 4 | 입안 | mouth | 소화기계 | BodyParts3D | 7 | 강의 기전 필요 구조, 강의 용어, 핵심 목록 |
-| 5 | 정맥 | vein | 심혈관계 | BodyParts3D | 7 | 강의 기전 필요 구조, 강의 용어, 핵심 목록 |
-| 6 | 태반 | placenta | 생식계 | HRA 3D 참조 장기 (미다운로드) | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
-| 7 | 정낭 | seminal vesicle | 생식계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
-| 8 | 고환 | testis | 생식계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
-| 9 | 가슴샘 | thymus | 내분비계, 림프·면역계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
-| 10 | 요관 | ureter | 비뇨기계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
-| 11 | 손목뼈 | carpal bone | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 12 | 목뼈 | cervical vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 13 | 빗장뼈 | clavicle bone | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 14 | 뇌신경 | cranial nerve | 신경계·감각기관 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 15 | 부고환 | epididymis | 생식계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
-| 16 | 종아리뼈 | fibula | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 17 | 큰볼기근 | gluteus maximus | 근육계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 18 | 위팔뼈 | humerus | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 19 | 인대 | ligament |  | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 20 | 허리뼈 | lumbar vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 21 | 남성생식계통 | male reproductive system | 생식계 | HRA 3D 참조 장기 (미다운로드) | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
-| 22 | 무릎뼈 | patella | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 23 | 노뼈 | radius bone | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 24 | 비뇨계통 | renal system | 비뇨기계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
-| 25 | 생식계통 | reproductive system | 생식계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
-| 26 | 어깨뼈 | scapula | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 27 | 목빗근 | sternocleidomastoid | 근육계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 28 | 등뼈 | thoracic vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 29 | 정강뼈 | tibia | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 30 | 도르래신경 | trochlear nerve | 신경계·감각기관 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 31 | 자뼈 | ulna | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 32 | 자궁 | uterus | 생식계 | HRA 3D 참조 장기 (미다운로드) | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
-| 33 | 정관 | vas deferens | 생식계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
-| 34 | 척추뼈 | vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
-| 35 | 배 | abdomen |  | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
-| 36 | 골반 | bony pelvis | 골격계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
-| 37 | 유방 | breast |  | Z-Anatomy (이름 후보, CC BY-SA) | 4 | 강의 용어, 핵심 목록 |
-| 38 | 기관지 | bronchus | 호흡기계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
-| 39 | 심장혈관계통 | cardiovascular system | 심혈관계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
-| 40 | 가슴 | chest |  | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
+| 3 | 입안 | mouth | 소화기계 | BodyParts3D | 7 | 강의 기전 필요 구조, 강의 용어, 핵심 목록 |
+| 4 | 태반 | placenta | 생식계 | HRA 3D 참조 장기 (미다운로드) | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
+| 5 | 정낭 | seminal vesicle | 생식계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
+| 6 | 고환 | testis | 생식계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
+| 7 | 가슴샘 | thymus | 내분비계, 림프·면역계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
+| 8 | 요관 | ureter | 비뇨기계 | BodyParts3D | 6 | 강의 용어, 핵심 목록, 장기 수준, 확보율 낮은 계통 |
+| 9 | 손목뼈 | carpal bone | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 10 | 목뼈 | cervical vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 11 | 빗장뼈 | clavicle bone | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 12 | 뇌신경 | cranial nerve | 신경계·감각기관 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 13 | 부고환 | epididymis | 생식계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
+| 14 | 종아리뼈 | fibula | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 15 | 큰볼기근 | gluteus maximus | 근육계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 16 | 위팔뼈 | humerus | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 17 | 인대 | ligament |  | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 18 | 허리뼈 | lumbar vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 19 | 남성생식계통 | male reproductive system | 생식계 | HRA 3D 참조 장기 (미다운로드) | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
+| 20 | 무릎뼈 | patella | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 21 | 노뼈 | radius bone | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 22 | 비뇨계통 | renal system | 비뇨기계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
+| 23 | 생식계통 | reproductive system | 생식계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
+| 24 | 어깨뼈 | scapula | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 25 | 목빗근 | sternocleidomastoid | 근육계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 26 | 등뼈 | thoracic vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 27 | 정강뼈 | tibia | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 28 | 도르래신경 | trochlear nerve | 신경계·감각기관 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 29 | 자뼈 | ulna | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 30 | 자궁 | uterus | 생식계 | HRA 3D 참조 장기 (미다운로드) | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
+| 31 | 정관 | vas deferens | 생식계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 확보율 낮은 계통 |
+| 32 | 척추뼈 | vertebra | 골격계 | BodyParts3D | 5 | 강의 용어, 핵심 목록, 장기 수준 |
+| 33 | 배 | abdomen |  | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
+| 34 | 쓸개관 | bile duct | 소화기계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
+| 35 | 골반 | bony pelvis | 골격계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
+| 36 | 유방 | breast |  | Z-Anatomy (이름 후보, CC BY-SA) | 4 | 강의 용어, 핵심 목록 |
+| 37 | 기관지 | bronchus | 호흡기계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
+| 38 | 심장혈관계통 | cardiovascular system | 심혈관계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
+| 39 | 가슴 | chest |  | BodyParts3D | 4 | 강의 용어, 핵심 목록 |
+| 40 | 심장동맥 | coronary artery | 심혈관계 | BodyParts3D | 4 | 강의 용어, 핵심 목록 |

@@ -1,39 +1,40 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "note": "구조(개념) 수와 모델 파일 수는 다르다. 확보율 = model_status가 INTEGRATED/CONVERTED인 개념 ÷ 분모. 분모는 항목마다 적었다. 100%는 그 목록 안에서의 비율이며 인체 전체 완성을 뜻하지 않는다.",
  "totals": {
   "concepts": 17419,
   "adult_or_unspecified": 15670,
   "developmental": 1749,
-  "ko_named": 355,
-  "ko_confirmed": 307,
-  "ko_draft": 48,
-  "translation_needed": 17064,
-  "source_confirmed": 3738,
-  "downloaded": 3724,
+  "ko_named": 386,
+  "ko_confirmed": 303,
+  "ko_draft": 47,
+  "translation_needed": 17033,
+  "source_confirmed": 3737,
+  "downloaded": 3723,
   "glb_converted": 2199,
   "integrated": 2199,
   "integrated_by_element_coverage": 394,
-  "conceptual": 220,
-  "missing": 11681,
-  "unknown": 1780,
-  "source_license_needs_object_check": 186,
+  "conceptual": 267,
+  "missing": 11652,
+  "unknown": 1763,
+  "source_license_needs_object_check": 185,
   "relationships": 38414,
   "expert_reviewed": 0,
-  "model_files_deployed": 254
+  "model_files_deployed": 275
  },
  "model_status": {
-  "MISSING": 11681,
+  "MISSING": 11652,
   "INTEGRATED": 2199,
-  "SOURCE_DOWNLOADED": 1525,
-  "CONCEPTUAL": 220,
-  "UNKNOWN": 1780,
+  "SOURCE_DOWNLOADED": 1524,
+  "CONCEPTUAL": 267,
+  "UNKNOWN": 1763,
   "SOURCE_AVAILABLE": 14
  },
  "terminology_status": {
-  "TRANSLATION_NEEDED": 17064,
-  "AI_DRAFT": 48,
-  "LECTURE_SEEN": 225,
+  "TRANSLATION_NEEDED": 17033,
+  "AI_DRAFT": 47,
+  "LECTURE_SEEN": 221,
+  "TEXTBOOK_TERM": 36,
   "PROJECT_CONTENT": 82
  },
  "levels": {
@@ -101,7 +102,7 @@
    "name_ko": "근육계",
    "members": 1526,
    "primary": 1522,
-   "ko_named": 22,
+   "ko_named": 23,
    "model_status": {
     "SOURCE_DOWNLOADED": 281,
     "MISSING": 733,
@@ -122,40 +123,40 @@
    "name_ko": "신경계·감각기관",
    "members": 4037,
    "primary": 3792,
-   "ko_named": 58,
+   "ko_named": 64,
    "model_status": {
-    "MISSING": 3142,
-    "UNKNOWN": 354,
+    "MISSING": 3134,
+    "UNKNOWN": 345,
     "INTEGRATED": 307,
-    "SOURCE_DOWNLOADED": 212,
-    "CONCEPTUAL": 22
+    "SOURCE_DOWNLOADED": 210,
+    "CONCEPTUAL": 41
    },
    "organ_level_rate": {
     "denominator": 1242,
     "model_integrated": 167,
-    "conceptual": 1,
-    "source_confirmed": 253,
+    "conceptual": 4,
+    "source_confirmed": 252,
     "integrated_pct": 13.4,
-    "source_pct": 20.4
+    "source_pct": 20.3
    }
   },
   "cardiovascular": {
    "name_ko": "심혈관계",
    "members": 2549,
    "primary": 2291,
-   "ko_named": 82,
+   "ko_named": 86,
    "model_status": {
-    "MISSING": 1113,
+    "MISSING": 1108,
     "INTEGRATED": 810,
     "SOURCE_DOWNLOADED": 429,
-    "CONCEPTUAL": 27,
+    "CONCEPTUAL": 32,
     "UNKNOWN": 169,
     "SOURCE_AVAILABLE": 1
    },
    "organ_level_rate": {
     "denominator": 1898,
     "model_integrated": 753,
-    "conceptual": 13,
+    "conceptual": 17,
     "source_confirmed": 1157,
     "integrated_pct": 39.7,
     "source_pct": 61.0
@@ -187,41 +188,41 @@
    "name_ko": "소화기계",
    "members": 1790,
    "primary": 1028,
-   "ko_named": 38,
+   "ko_named": 48,
    "model_status": {
-    "MISSING": 1275,
-    "CONCEPTUAL": 30,
+    "MISSING": 1274,
+    "CONCEPTUAL": 31,
     "INTEGRATED": 185,
-    "UNKNOWN": 222,
-    "SOURCE_DOWNLOADED": 77,
+    "UNKNOWN": 221,
+    "SOURCE_DOWNLOADED": 78,
     "SOURCE_AVAILABLE": 1
    },
    "organ_level_rate": {
     "denominator": 904,
     "model_integrated": 154,
     "conceptual": 4,
-    "source_confirmed": 217,
+    "source_confirmed": 218,
     "integrated_pct": 17.0,
-    "source_pct": 24.0
+    "source_pct": 24.1
    }
   },
   "urinary": {
    "name_ko": "비뇨기계",
    "members": 618,
    "primary": 474,
-   "ko_named": 24,
+   "ko_named": 29,
    "model_status": {
-    "MISSING": 413,
-    "UNKNOWN": 159,
+    "MISSING": 405,
+    "UNKNOWN": 156,
     "INTEGRATED": 14,
     "SOURCE_DOWNLOADED": 9,
-    "CONCEPTUAL": 21,
+    "CONCEPTUAL": 32,
     "SOURCE_AVAILABLE": 2
    },
    "organ_level_rate": {
     "denominator": 177,
     "model_integrated": 13,
-    "conceptual": 4,
+    "conceptual": 7,
     "source_confirmed": 20,
     "integrated_pct": 7.3,
     "source_pct": 11.3
@@ -231,18 +232,18 @@
    "name_ko": "내분비계",
    "members": 357,
    "primary": 102,
-   "ko_named": 16,
+   "ko_named": 22,
    "model_status": {
-    "MISSING": 147,
-    "CONCEPTUAL": 22,
+    "MISSING": 143,
+    "CONCEPTUAL": 28,
     "INTEGRATED": 86,
-    "UNKNOWN": 96,
+    "UNKNOWN": 94,
     "SOURCE_DOWNLOADED": 6
    },
    "organ_level_rate": {
     "denominator": 167,
     "model_integrated": 65,
-    "conceptual": 7,
+    "conceptual": 11,
     "source_confirmed": 70,
     "integrated_pct": 38.9,
     "source_pct": 41.9
@@ -252,10 +253,10 @@
    "name_ko": "림프·면역계",
    "members": 708,
    "primary": 443,
-   "ko_named": 16,
+   "ko_named": 17,
    "model_status": {
-    "CONCEPTUAL": 35,
-    "MISSING": 410,
+    "CONCEPTUAL": 36,
+    "MISSING": 409,
     "UNKNOWN": 247,
     "INTEGRATED": 13,
     "SOURCE_DOWNLOADED": 2,
@@ -276,9 +277,9 @@
    "primary": 443,
    "ko_named": 10,
    "model_status": {
-    "MISSING": 414,
+    "MISSING": 413,
     "UNKNOWN": 73,
-    "CONCEPTUAL": 17,
+    "CONCEPTUAL": 18,
     "SOURCE_DOWNLOADED": 4,
     "INTEGRATED": 8,
     "SOURCE_AVAILABLE": 1
@@ -286,7 +287,7 @@
    "organ_level_rate": {
     "denominator": 255,
     "model_integrated": 6,
-    "conceptual": 9,
+    "conceptual": 10,
     "source_confirmed": 10,
     "integrated_pct": 2.4,
     "source_pct": 3.9
@@ -296,19 +297,19 @@
    "name_ko": "생식계",
    "members": 598,
    "primary": 454,
-   "ko_named": 19,
+   "ko_named": 25,
    "model_status": {
-    "MISSING": 471,
+    "MISSING": 466,
     "SOURCE_DOWNLOADED": 9,
     "INTEGRATED": 22,
-    "UNKNOWN": 77,
-    "CONCEPTUAL": 12,
+    "UNKNOWN": 76,
+    "CONCEPTUAL": 18,
     "SOURCE_AVAILABLE": 7
    },
    "organ_level_rate": {
     "denominator": 309,
     "model_integrated": 20,
-    "conceptual": 7,
+    "conceptual": 11,
     "source_confirmed": 33,
     "integrated_pct": 6.5,
     "source_pct": 10.7
@@ -318,28 +319,28 @@
  "rates": {
   "core": {
    "definition": "tools/anatomy/terms_ko.json 핵심 목록(Claude 작성, 계통별 대표 구조)에 이름이 연결된 개념",
-   "denominator": 280,
+   "denominator": 311,
    "model_integrated": 95,
-   "conceptual": 28,
-   "source_confirmed": 163,
-   "integrated_pct": 33.9,
-   "source_pct": 58.2
+   "conceptual": 59,
+   "source_confirmed": 161,
+   "integrated_pct": 30.5,
+   "source_pct": 51.8
   },
   "lecture": {
    "definition": "한글 용어가 강의 텍스트에 나오거나(LECTURE_SEEN) 강의 기전 요구 구조로 연결된 개념(자동 연결, 검토 필요)",
-   "denominator": 237,
+   "denominator": 234,
    "model_integrated": 69,
-   "conceptual": 23,
-   "source_confirmed": 137,
-   "integrated_pct": 29.1,
-   "source_pct": 57.8
+   "conceptual": 27,
+   "source_confirmed": 135,
+   "integrated_pct": 29.5,
+   "source_pct": 57.7
   },
   "micro": {
    "definition": "성인·일반 개념 중 규모가 TISSUE·FUNCTIONAL_UNIT·CELL·ORGANELLE·MOLECULAR",
    "denominator": 3233,
    "model_integrated": 28,
-   "conceptual": 141,
-   "source_confirmed": 46,
+   "conceptual": 169,
+   "source_confirmed": 45,
    "integrated_pct": 0.9,
    "source_pct": 1.4
   },
@@ -363,15 +364,15 @@
    "nervous": {
     "denominator": 1242,
     "model_integrated": 167,
-    "conceptual": 1,
-    "source_confirmed": 253,
+    "conceptual": 4,
+    "source_confirmed": 252,
     "integrated_pct": 13.4,
-    "source_pct": 20.4
+    "source_pct": 20.3
    },
    "cardiovascular": {
     "denominator": 1898,
     "model_integrated": 753,
-    "conceptual": 13,
+    "conceptual": 17,
     "source_confirmed": 1157,
     "integrated_pct": 39.7,
     "source_pct": 61.0
@@ -388,14 +389,14 @@
     "denominator": 904,
     "model_integrated": 154,
     "conceptual": 4,
-    "source_confirmed": 217,
+    "source_confirmed": 218,
     "integrated_pct": 17.0,
-    "source_pct": 24.0
+    "source_pct": 24.1
    },
    "urinary": {
     "denominator": 177,
     "model_integrated": 13,
-    "conceptual": 4,
+    "conceptual": 7,
     "source_confirmed": 20,
     "integrated_pct": 7.3,
     "source_pct": 11.3
@@ -403,7 +404,7 @@
    "endocrine": {
     "denominator": 167,
     "model_integrated": 65,
-    "conceptual": 7,
+    "conceptual": 11,
     "source_confirmed": 70,
     "integrated_pct": 38.9,
     "source_pct": 41.9
@@ -419,7 +420,7 @@
    "integumentary": {
     "denominator": 255,
     "model_integrated": 6,
-    "conceptual": 9,
+    "conceptual": 10,
     "source_confirmed": 10,
     "integrated_pct": 2.4,
     "source_pct": 3.9
@@ -427,7 +428,7 @@
    "reproductive": {
     "denominator": 309,
     "model_integrated": 20,
-    "conceptual": 7,
+    "conceptual": 11,
     "source_confirmed": 33,
     "integrated_pct": 6.5,
     "source_pct": 10.7
@@ -474,24 +475,6 @@
    "bp3d_elements": 56
   },
   {
-   "anatomical_id": "ana.artery",
-   "name_ko": "동맥",
-   "name_en": "artery",
-   "systems": [
-    "cardiovascular"
-   ],
-   "level": "ORGAN_PART",
-   "source": "BodyParts3D",
-   "fma_id": "FMA:50720",
-   "score": 7,
-   "why": [
-    "강의 기전 필요 구조",
-    "강의 용어",
-    "핵심 목록"
-   ],
-   "bp3d_elements": 562
-  },
-  {
    "anatomical_id": "ana.mouth",
    "name_ko": "입안",
    "name_en": "mouth",
@@ -508,24 +491,6 @@
     "핵심 목록"
    ],
    "bp3d_elements": 11
-  },
-  {
-   "anatomical_id": "ana.vein",
-   "name_ko": "정맥",
-   "name_en": "vein",
-   "systems": [
-    "cardiovascular"
-   ],
-   "level": "ORGAN_PART",
-   "source": "BodyParts3D",
-   "fma_id": "FMA:50723",
-   "score": 7,
-   "why": [
-    "강의 기전 필요 구조",
-    "강의 용어",
-    "핵심 목록"
-   ],
-   "bp3d_elements": 342
   },
   {
    "anatomical_id": "ana.placenta",
@@ -1069,6 +1034,23 @@
    "bp3d_elements": 24
   },
   {
+   "anatomical_id": "ana.bile_duct",
+   "name_ko": "쓸개관",
+   "name_en": "bile duct",
+   "systems": [
+    "digestive"
+   ],
+   "level": "ORGAN_PART",
+   "source": "BodyParts3D",
+   "fma_id": "FMA:9706",
+   "score": 4,
+   "why": [
+    "강의 용어",
+    "핵심 목록"
+   ],
+   "bp3d_elements": 4
+  },
+  {
    "anatomical_id": "ana.bony_pelvis",
    "name_ko": "골반",
    "name_en": "bony pelvis",
@@ -1412,23 +1394,6 @@
     "핵심 목록"
    ],
    "bp3d_elements": 4
-  },
-  {
-   "anatomical_id": "ana.retina",
-   "name_ko": "망막",
-   "name_en": "retina",
-   "systems": [
-    "nervous"
-   ],
-   "level": "ORGAN_PART",
-   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
-   "fma_id": "FMA:58301",
-   "score": 4,
-   "why": [
-    "강의 용어",
-    "핵심 목록"
-   ],
-   "bp3d_elements": null
   },
   {
    "anatomical_id": "ana.skeletal_system",

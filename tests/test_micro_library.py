@@ -264,6 +264,39 @@ sm = open('js/scale/scale-manager.js', encoding='utf-8').read()
 check('JS 스케일 수준과 Python이 같음', all((lv + ':') in sm for lv in scene_commands.LEVELS))
 check('강의자료 원문 경로를 공개 데이터에 적지 않음', 'references/nursing' not in txt and '_text/' not in txt)
 
+# 12. STEP 05-C+ 교재·강의 대조 반영
+def comp_names(mid):
+    return [c['name_ko'] for c in entry[mid]['components']]
+check('난포: 난포방은 삼차난포에만(교재 그림 19-10)', any('삼차난포: 난포방' in n for n in comp_names('fu.ovarian_follicles')) and not any('이차난포' in n and '난포방' in n for n in comp_names('fu.ovarian_follicles')))
+check('난포: 투명층·부챗살관·황체·백체', all(any(k in n for n in comp_names('fu.ovarian_follicles')) for k in ('투명층', '부챗살관', '황체', '백체')))
+check('정자 길이 60 µm(교재 그림 19-4)', cells['cell.spermatozoon']['size_um'] == 60 and 'neck' in cells['cell.spermatozoon']['parts'])
+check('정세관: 정조세포·정모세포·정자세포가 각자 세포(림프구 템플릿 안 씀)', {'cell.spermatogonium', 'cell.primary_spermatocyte', 'cell.spermatid'} <= set(entry['fu.seminiferous_tubule']['cell_type_ids']) and 'cell.t_lymphocyte' not in entry['fu.seminiferous_tubule']['cell_type_ids'])
+check('이자꽈리: 이자꽈리세포 템플릿(위 으뜸세포 아님)', 'cell.pancreatic_acinar' in entry['fu.pancreas_islet']['cell_type_ids'] and 'cell.chief' not in entry['fu.pancreas_islet']['cell_type_ids'])
+check('위샘: G세포 전용 세포', 'cell.g_cell' in entry['fu.gastric_gland']['cell_type_ids'] and 'cell.parafollicular' not in entry['fu.gastric_gland']['cell_type_ids'])
+check('여과장벽: 토리바닥막 3층 + 창 70~90 nm 표기', sum(1 for n in comp_names('fu.filtration_barrier') if '토리바닥막' in n) == 3 and any('70~90' in n for n in comp_names('fu.filtration_barrier')))
+check('콩팥소체: 혈관사이세포·토리밖혈관사이세포', any('혈관사이세포' in n and '토리밖' not in n for n in comp_names('fu.renal_corpuscle')) and any('토리밖혈관사이세포' in n for n in comp_names('fu.renal_corpuscle')))
+neph = comp_names('fu.nephron')
+check('네프론: 오름가는다리는 수질옆네프론에만(강의 p26)', any('수질옆네프론: 오름가는다리' in n for n in neph) and not any('피질네프론: 오름가는다리' in n for n in neph) and any('연결세관' in n for n in neph))
+check('창자융모: 신경·세동맥·세정맥·민무늬근육세포·림프소절', all(any(k in n for n in comp_names('fu.villus')) for k in ('신경', '세동맥', '세정맥', '민무늬근육세포', '림프소절')))
+check('이름 없는 구성 요소 없음(cells_xxx)', not any(c['name_ko'].startswith('cells_') for e in cat['entries'] for c in e['components']))
+check('신경조직: 뇌실막세포·말이집 축삭', all(any(k in n for n in comp_names('tis.nervous')) for k in ('뇌실막세포', '말이집')))
+check('혈액뇌장벽 모델: 치밀결합 + 혈관주위발', 'fu.blood_brain_barrier' in by_id and all(any(k in n for n in comp_names('fu.blood_brain_barrier')) for k in ('치밀결합', '혈관주위발')))
+check('망막·안뜰 반·뇌하수체 모델', all(k in by_id for k in ('fu.retina', 'fu.vestibular_macula', 'fu.pituitary')))
+dmg = [m for m in models if m.get('condition') == 'PATHOLOGY']
+check('손상 피부 3종은 정상 피부와 별도(PATHOLOGY)', {m['id'] for m in dmg} >= {'fu.pressure_injury_stages', 'fu.burn_depth', 'fu.wound_healing_stages'} and by_id['fu.skin'].get('condition') == 'NORMAL')
+check('욕창 단계 6종(1~4·미분류·심부조직)', all(any(k in n for n in comp_names('fu.pressure_injury_stages')) for k in ('1단계', '2단계', '3단계', '4단계', '미분류', '심부조직')))
+ev = load(MICRO + '/evidence.json')
+check('검증 상태: 형태 검증(MORPHOLOGY_CHECKED)·전문가 검토 완료를 붙이지 않음', not any(s in ('MORPHOLOGY_CHECKED', 'EXPERT_REVIEWED') for e in ev['models'].values() for s in e['verification_checks']))
+check('검증 상태가 있는 모델은 근거가 있음', all(e['evidence'] or e['verification_checks'] == ['EXPERT_REVIEW_PENDING'] or 'PHYSIOLOGY_CHECKED' in e['verification_checks'] for e in ev['models'].values()))
+reg = load('docs/development/MEDICAL_EVIDENCE_REGISTRY.json')
+refcat = load('docs/development/NURSING_REFERENCE_CATALOG.json')
+known = {r['reference_id'] for r in refcat['aliases'].values()}
+check('근거 레지스트리의 reference_id가 자료 목록에 있음', all(e['reference_id'] in known for e in reg['entries'] if e['reference_id']))
+check('근거 레지스트리에 필수 필드', all(all(k in e for k in ('reference_id', 'anatomical_id', 'asset_id', 'mechanism_id', 'source_type', 'page', 'figure_number', 'lecture_timestamp', 'checked_claim', 'quantitative_value', 'unit', 'verification_status', 'unresolved_issue', 'last_reviewed')) for e in reg['entries']))
+pub = json.dumps(refcat, ensure_ascii=False) + open('docs/development/ANATOMY_STRUCTURE_AUDIT.csv', encoding='utf-8-sig').read()
+check('공개 자료 목록에 원본 파일 이름·경로를 넣지 않음', '.pdf' not in pub and 'references/nursing' not in pub)
+check('자료 간 충돌 보고서(C1 난포 단계)', 'C1' in open('docs/development/SOURCE_CONFLICT_REPORT.md', encoding='utf-8').read())
+
 print()
 print('통과 {} / 실패 {}'.format(passed, failed))
 if failed > 0:

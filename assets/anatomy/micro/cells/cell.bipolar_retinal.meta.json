@@ -1,0 +1,85 @@
+{
+ "asset_id": "micro-cell-bipolar_retinal",
+ "micro_id": "cell.bipolar_retinal",
+ "file": "assets/anatomy/micro/cells/cell.bipolar_retinal.glb",
+ "sha256": "d9b5ebc14b93daadd8bf4b8f2943f83495a119906b7931725700549c5ab5b6b6",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 30 µm",
+ "generator": {
+  "seed": 1065,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.bipolar_retinal.soma",
+   "nodes": [
+    "cellbipolar_retinalsoma"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.dendrites",
+   "nodes": [
+    "cellbipolar_retinaldendrites"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.axon_hillock",
+   "nodes": [
+    "cellbipolar_retinalaxon_hillock"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.axon",
+   "nodes": [
+    "cellbipolar_retinalaxon"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.axon_terminals",
+   "nodes": [
+    "cellbipolar_retinalaxon_terminals"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.nucleus",
+   "nodes": [
+    "cellbipolar_retinalnucleus"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.nucleolus",
+   "nodes": [
+    "cellbipolar_retinalnucleolus"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.mitochondria",
+   "nodes": [
+    "cellbipolar_retinalmitochondria"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.rough_er",
+   "nodes": [
+    "cellbipolar_retinalnissl_bodies_rough_er"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.ribosomes",
+   "nodes": [
+    "cellbipolar_retinalrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.bipolar_retinal.golgi",
+   "nodes": [
+    "cellbipolar_retinalgolgi"
+   ]
+  }
+ ]
+}

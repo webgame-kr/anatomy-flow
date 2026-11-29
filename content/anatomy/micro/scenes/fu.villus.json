@@ -1,6 +1,6 @@
 {
  "scene_id": "micro:fu.villus",
- "scene_name": "장융모·장샘 — intestinal villus",
+ "scene_name": "창자융모·창자샘 — intestinal villus",
  "level": "FUNCTIONAL_UNIT",
  "anatomical_system": "digestive",
  "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
@@ -38,18 +38,30 @@
    "layers": [
     "core",
     "vessels",
+    "nerves",
     "epithelium"
    ],
-   "bytes": 261280,
-   "triangles": 20936
+   "bytes": 228908,
+   "triangles": 12236
   }
  ],
  "layers": [
   {
    "id": "core",
-   "name_ko": "융모 속·장샘",
+   "name_ko": "창자융모 속·창자샘",
    "groups": [
     "core"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 13
+  },
+  {
+   "id": "vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "vessels"
    ],
    "visible": true,
    "opacity": 1.0,
@@ -57,10 +69,10 @@
    "structures": 10
   },
   {
-   "id": "vessels",
-   "name_ko": "혈관·림프관",
+   "id": "nerves",
+   "name_ko": "신경얼기",
    "groups": [
-    "vessels"
+    "nerves"
    ],
    "visible": true,
    "opacity": 1.0,
@@ -76,7 +88,7 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 6
+   "structures": 2
   }
  ],
  "default_camera": {

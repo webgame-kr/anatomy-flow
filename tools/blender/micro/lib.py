@@ -51,6 +51,9 @@ PALETTE = {
     'water': ('#70b0f0', 1.0), 'glucose': ('#f0e070', 1.0), 'o2': ('#2f8cff', 1.0), 'co2': ('#b0b4ba', 1.0),
     'airway': ('#d9aaa6', 0.55), 'pulm_artery': ('#5872c2', 1.0), 'pulm_vein': ('#d0545a', 1.0), 'urinary': ('#d8b25c', 1.0),
     'plain': ('#c8c0b8', 1.0),
+    # 05-C+ 손상 피부·감각 (의사색)
+    'epidermis': ('#e6bfa6', 1.0), 'adipose': ('#f3dfa0', 1.0), 'bone': ('#e6dcc3', 1.0), 'erythema': ('#c8555a', 1.0), 'eschar': ('#4a3a32', 1.0),
+    'bruise': ('#6b3f6e', 0.8), 'fibrin': ('#d8c070', 0.85), 'scar': ('#e9cfc4', 1.0),
 }
 _MATS = {}
 

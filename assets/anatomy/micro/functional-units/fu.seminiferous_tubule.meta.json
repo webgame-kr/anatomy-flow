@@ -2,7 +2,7 @@
  "asset_id": "micro-fu-seminiferous-tubule",
  "micro_id": "fu.seminiferous_tubule",
  "file": "assets/anatomy/micro/functional-units/fu.seminiferous_tubule.glb",
- "sha256": "b9b896c7157b9aa5ca6df161fd7d37785569410b23546701f30f3b53fc108803",
+ "sha256": "1826e63d5b189b47476446e32676afcb4e47660e64c5eb9e0a12e2687c038069",
  "level": "FUNCTIONAL_UNIT",
  "model_origin": "PROCEDURAL_CONCEPTUAL",
  "verification_status": "EXPERT_REVIEW_PENDING",
@@ -38,8 +38,24 @@
    "nodes": [
     "arrfuseminiferous_tubulespermatogoniamembrane",
     "arrfuseminiferous_tubulespermatogonianucleus",
-    "arrfuseminiferous_tubulespermatogonianucleolus",
-    "arrfuseminiferous_tubulespermatogoniachromatin"
+    "arrfuseminiferous_tubulespermatogonianucleolus"
+   ]
+  },
+  {
+   "id": "fu.seminiferous_tubule.cells_spermatocytes",
+   "nodes": [
+    "arrfuseminiferous_tubulespermatocytesmembrane",
+    "arrfuseminiferous_tubulespermatocytesnucleus",
+    "arrfuseminiferous_tubulespermatocytesnucleolus",
+    "arrfuseminiferous_tubulespermatocyteschromatin"
+   ]
+  },
+  {
+   "id": "fu.seminiferous_tubule.cells_spermatids",
+   "nodes": [
+    "arrfuseminiferous_tubulespermatidsmembrane",
+    "arrfuseminiferous_tubulespermatidsnucleus",
+    "arrfuseminiferous_tubulespermatidsnucleolus"
    ]
   },
   {
@@ -47,6 +63,8 @@
    "nodes": [
     "arrfuseminiferous_tubulespermhead",
     "arrfuseminiferous_tubulespermacrosome",
+    "arrfuseminiferous_tubulespermneck",
+    "arrfuseminiferous_tubulespermcentriole",
     "arrfuseminiferous_tubulespermmidpiece",
     "arrfuseminiferous_tubulespermmito_sheath",
     "arrfuseminiferous_tubulespermflagellum"
@@ -58,6 +76,12 @@
     "arrfuseminiferous_tubuleleydigmembrane",
     "arrfuseminiferous_tubuleleydignucleus",
     "arrfuseminiferous_tubuleleydignucleolus"
+   ]
+  },
+  {
+   "id": "fu.seminiferous_tubule.capillaries",
+   "nodes": [
+    "interstitial_capillaries"
    ]
   }
  ]

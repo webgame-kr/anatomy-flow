@@ -1,6 +1,6 @@
 {
  "scene_id": "micro:fu.ovarian_follicles",
- "scene_name": "난포 발달 단계 — ovarian follicle stages",
+ "scene_name": "난포 발달(원시~삼차난포·황체·백체) — ovarian follicle stages",
  "level": "FUNCTIONAL_UNIT",
  "anatomical_system": "reproductive",
  "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면; 전신 Atlas에 난소가 없어(남성 표본) 상위 연결이 없다.",
@@ -39,10 +39,11 @@
     "primordial",
     "primary",
     "secondary",
-    "graafian"
+    "tertiary",
+    "after_ovulation"
    ],
-   "bytes": 313552,
-   "triangles": 66880
+   "bytes": 321984,
+   "triangles": 70416
   }
  ],
  "layers": [
@@ -55,7 +56,7 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 1
+   "structures": 2
   },
   {
    "id": "primary",
@@ -66,7 +67,7 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 2
+   "structures": 3
   },
   {
    "id": "secondary",
@@ -77,18 +78,29 @@
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 4
+   "structures": 3
   },
   {
-   "id": "graafian",
-   "name_ko": "성숙난포",
+   "id": "tertiary",
+   "name_ko": "삼차난포",
    "groups": [
-    "graafian"
+    "tertiary"
    ],
    "visible": true,
    "opacity": 1.0,
    "system": null,
-   "structures": 4
+   "structures": 5
+  },
+  {
+   "id": "after_ovulation",
+   "name_ko": "배란 뒤(황체·백체)",
+   "groups": [
+    "after_ovulation"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
   }
  ],
  "default_camera": {

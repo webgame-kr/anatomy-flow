@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-primary_spermatocyte",
+ "micro_id": "cell.primary_spermatocyte",
+ "file": "assets/anatomy/micro/cells/cell.primary_spermatocyte.glb",
+ "sha256": "22d73b5d7ca8d2f80d07ff0a171ff681b77772fe8b75c8b48a7a20d705314f72",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 18 µm",
+ "generator": {
+  "seed": 1057,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.primary_spermatocyte.membrane",
+   "nodes": [
+    "cellprimary_spermatocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.primary_spermatocyte.nucleus",
+   "nodes": [
+    "cellprimary_spermatocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.primary_spermatocyte.nucleolus",
+   "nodes": [
+    "cellprimary_spermatocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.primary_spermatocyte.chromatin",
+   "nodes": [
+    "cellprimary_spermatocytechromatin"
+   ]
+  },
+  {
+   "id": "cell.primary_spermatocyte.mitochondria",
+   "nodes": [
+    "cellprimary_spermatocytemitochondria"
+   ]
+  }
+ ]
+}
