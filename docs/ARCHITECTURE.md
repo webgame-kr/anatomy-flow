@@ -213,3 +213,28 @@ explorer.html (?scene=atlas) ◀─────┘
   - 모델 구조(`kind: model`): Registry 개념 하나 = 노드 여러 개
   - 상위 구조(`kind: group`): Registry PART_OF·좌우 IS_A. objects는 하위 노드의 합집합
 - **기존 장면과의 관계:** 기존 장면은 그대로다. Atlas만 라이브러리를 쓴다(같은 BodyParts3D 좌표, 모델 파일은 따로).
+
+## 미세 구조 라이브러리 (STEP 05-C)
+
+```
+tools/anatomy/micro/{cell_specs,model_specs,assembly_specs}.json   (사양: 세포 56·세포소기관·막·분자·조직·기능 단위, JSON 조립)
+raw-data/pdb/{entries,ccd} (Git 제외, FILE_MAP.csv sha256)
+        │ micro_build.py (Blender 4 병렬, seed·매개변수·공장 버전 05c-1 기록)
+        ▼
+tools/blender/micro/  lib(도형·재질·Instancer) · cells(형태 원형) · builders(Scene·배치 규칙) · builders_tissue · builders_units · builders_mol(mmCIF 파서)
+        │ GLB(Draco) + 인스턴스 사이드카 ──micro_instancer──▶ EXT_mesh_gpu_instancing(Three.js InstancedMesh)
+        ▼
+assets/anatomy/micro/<종류>/*.glb ──make_micro_scenes·micro_scenes_extra──▶ content/anatomy/micro/{index.json, scenes/<id>.{json,structures,anchors}}
+        │ make_micro_catalog ──▶ catalog.json·scale-transitions.json·meta.json·대장 행·docs/MICRO_*·coverage/micro-library.json
+        │ make_asset_manifest ──▶ manifest(micro_level, coordinate_system: micro-independent)
+        │ merge_catalogs ──▶ Registry: MICRO_MODEL 연결 개념 = CONCEPTUAL (INTEGRATED로 올리지 않음)
+        ▼
+explorer.html?scene=micro&id=…  (micro-panel: 수준별 목록·배지·상위/하위 링크, fit_on_start)
+index.html?scene=mt_a…mt_g     (motion·particles·animation 데이터, make_micro_test_scenes.py)
+```
+
+- **좌표:** 미세 장면은 독립 확대 장면이다. 단위는 m이고, `scale_note`에 실제 크기 × 배율을 적는다(예: 1 장면 m = 10 µm). Blender Z-up을 glTF Y-up으로 바꾸는 것은 내보내기와 인스턴스 행렬(G = C·M·C⁻¹)에서 한 번만 한다.
+- **노드 이름:** 구조 ↔ 노드 연결에는 Three.js `sanitizeNodeName` 규칙(`[ ] . : /` 제거, 공백 → `_`)을 적용한 이름을 쓴다.
+- **스케일 수준:** BODY · ORGAN · TISSUE · FUNCTIONAL_UNIT · CELL · ORGANELLE · MOLECULAR(JS `scale-manager.LEVELS` = Python `scene_commands.LEVELS`).
+  - Explorer에서는 URL로 수준을 옮긴다(`from` = 돌아가기).
+  - Play `scale_change`에 미세 라이브러리 장면을 쓰려면 장면을 `register`해야 한다(아직 연결하지 않음).

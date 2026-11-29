@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-mol-carbon-dioxide",
+ "micro_id": "mol.carbon_dioxide",
+ "file": "assets/anatomy/micro/molecules/mol.carbon_dioxide.glb",
+ "sha256": "42899fa08e87feedcb3fb0acbd132c3293f64a9f8bef07e884041f2dee8610f1",
+ "level": "MOLECULE",
+ "model_origin": "REFERENCE_COORDINATES",
+ "verification_status": "SOURCE_CONFIRMED",
+ "source": "PDB Chemical Component Dictionary CO2 (이상 좌표, CC0)",
+ "license": "CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.1 nm",
+ "generator": {
+  "seed": 1,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "mol.carbon_dioxide.ball_C",
+   "nodes": [
+    "molcarbon_dioxideballC"
+   ]
+  },
+  {
+   "id": "mol.carbon_dioxide.ball_O",
+   "nodes": [
+    "molcarbon_dioxideballO"
+   ]
+  },
+  {
+   "id": "mol.carbon_dioxide.bonds",
+   "nodes": [
+    "molcarbon_dioxidebonds"
+   ]
+  },
+  {
+   "id": "mol.carbon_dioxide.spacefill_C",
+   "nodes": [
+    "molcarbon_dioxidespacefillC"
+   ]
+  },
+  {
+   "id": "mol.carbon_dioxide.spacefill_O",
+   "nodes": [
+    "molcarbon_dioxidespacefillO"
+   ]
+  }
+ ]
+}

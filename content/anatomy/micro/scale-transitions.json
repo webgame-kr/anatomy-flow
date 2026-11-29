@@ -1,0 +1,1409 @@
+{
+ "generated_by": "tools/anatomy/make_micro_catalog.py",
+ "levels": [
+  "BODY",
+  "ORGAN",
+  "TISSUE",
+  "FUNCTIONAL_UNIT",
+  "CELL",
+  "ORGANELLE",
+  "MOLECULAR"
+ ],
+ "note": "미세 장면은 모두 독립 확대 장면(INDEPENDENT_MICRO_SCENE)이다. 장기 안 실제 위치에 정합하지 않는다. Explorer는 URL(?scene=micro&id=…&from=…)로 옮기고 돌아가기 링크를 남긴다. Play 학습 전환(scale_change)은 scale-manager가 같은 Actor와 Python 학습·생리 상태를 유지한다.",
+ "edges": [
+  {
+   "from": "tis.blood",
+   "from_level": "TISSUE",
+   "to": "cell.erythrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.respiratory_membrane",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.erythrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.capillary_types",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.erythrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.blood",
+   "from_level": "TISSUE",
+   "to": "cell.platelet",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.blood",
+   "from_level": "TISSUE",
+   "to": "cell.neutrophil",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.blood",
+   "from_level": "TISSUE",
+   "to": "cell.eosinophil",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.blood",
+   "from_level": "TISSUE",
+   "to": "cell.basophil",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.blood",
+   "from_level": "TISSUE",
+   "to": "cell.monocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.loose_ct",
+   "from_level": "TISSUE",
+   "to": "cell.macrophage",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.blood",
+   "from_level": "TISSUE",
+   "to": "cell.t_lymphocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.seminiferous_tubule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.t_lymphocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.loose_ct",
+   "from_level": "TISSUE",
+   "to": "cell.mast_cell",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.simple_squamous",
+   "from_level": "TISSUE",
+   "to": "cell.squamous_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.stratified_squamous",
+   "from_level": "TISSUE",
+   "to": "cell.squamous_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.simple_cuboidal",
+   "from_level": "TISSUE",
+   "to": "cell.cuboidal_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.pseudostratified",
+   "from_level": "TISSUE",
+   "to": "cell.cuboidal_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.stratified_squamous",
+   "from_level": "TISSUE",
+   "to": "cell.cuboidal_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.transitional",
+   "from_level": "TISSUE",
+   "to": "cell.cuboidal_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.ovarian_follicles",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.cuboidal_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.simple_columnar",
+   "from_level": "TISSUE",
+   "to": "cell.columnar_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.pseudostratified",
+   "from_level": "TISSUE",
+   "to": "cell.ciliated_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.bronchiole_wall",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.ciliated_epithelial",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.simple_columnar",
+   "from_level": "TISSUE",
+   "to": "cell.goblet",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.pseudostratified",
+   "from_level": "TISSUE",
+   "to": "cell.goblet",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.villus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.goblet",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gastric_gland",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.goblet",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.bronchiole_wall",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.goblet",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.loose_ct",
+   "from_level": "TISSUE",
+   "to": "cell.fibroblast",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.dense_regular_ct",
+   "from_level": "TISSUE",
+   "to": "cell.fibroblast",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.loose_ct",
+   "from_level": "TISSUE",
+   "to": "cell.adipocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.adipose",
+   "from_level": "TISSUE",
+   "to": "cell.adipocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.adipocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.smooth_muscle",
+   "from_level": "TISSUE",
+   "to": "cell.smooth_muscle",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.skeletal_muscle",
+   "from_level": "TISSUE",
+   "to": "cell.skeletal_muscle_fiber",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.cardiac_muscle",
+   "from_level": "TISSUE",
+   "to": "cell.cardiomyocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.bone_tissue",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.osteoblast",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.bone_tissue",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.osteoclast",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.bone_tissue",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.osteocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.hyaline_cartilage",
+   "from_level": "TISSUE",
+   "to": "cell.chondrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.articular_cartilage",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.chondrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.nervous",
+   "from_level": "TISSUE",
+   "to": "cell.neuron_multipolar",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.nervous",
+   "from_level": "TISSUE",
+   "to": "cell.oligodendrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.nervous",
+   "from_level": "TISSUE",
+   "to": "cell.astrocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.nervous",
+   "from_level": "TISSUE",
+   "to": "cell.microglia",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.alveolar_acinus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.type1_pneumocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.alveolar_acinus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.type2_pneumocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.alveolar_acinus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.alveolar_macrophage",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.hepatic_lobule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.hepatocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.proximal_tubule_section",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.proximal_tubule",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.renal_corpuscle",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.podocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.pancreatic_alpha",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.pancreatic_beta",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.pancreatic_delta",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gastric_gland",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.parietal",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.glandular",
+   "from_level": "TISSUE",
+   "to": "cell.chief",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gastric_gland",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.chief",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.chief",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.villus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.enterocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.hepatic_lobule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.kupffer",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.stratified_squamous",
+   "from_level": "TISSUE",
+   "to": "cell.keratinocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.keratinocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.melanocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.thyroid_follicles",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.thyroid_follicular",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.thyroid_follicles",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.parafollicular",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.seminiferous_tubule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.sertoli",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.seminiferous_tubule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.leydig",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.seminiferous_tubule",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.spermatozoon",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.ovarian_follicles",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "cell.oocyte",
+   "to_level": "CELL",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.hepatocyte",
+   "from_level": "CELL",
+   "to": "org.cell_overview",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.columnar_epithelial",
+   "from_level": "CELL",
+   "to": "org.cell_overview",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.plasma_cell",
+   "from_level": "CELL",
+   "to": "org.cell_overview",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "org.nucleus",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "org.mitochondrion",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.cardiomyocyte",
+   "from_level": "CELL",
+   "to": "org.mitochondrion",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "org.er_golgi",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.plasma_cell",
+   "from_level": "CELL",
+   "to": "org.er_golgi",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "org.cytoskeleton",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "org.centrosome",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.er_golgi",
+   "from_level": "ORGANELLE",
+   "to": "org.ribosome",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "org.lysosome_peroxisome",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.macrophage",
+   "from_level": "CELL",
+   "to": "org.lysosome_peroxisome",
+   "to_level": "ORGANELLE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "org.vesicle_traffic",
+   "to_level": "MEMBRANE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cell_overview",
+   "from_level": "ORGANELLE",
+   "to": "mem.plasma_membrane_transport",
+   "to_level": "MEMBRANE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.proximal_tubule",
+   "from_level": "CELL",
+   "to": "mem.plasma_membrane_transport",
+   "to_level": "MEMBRANE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.respiratory_membrane",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.simple_squamous",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.capillary_types",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.simple_squamous",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.nephron",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.simple_cuboidal",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.thyroid_follicles",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.simple_cuboidal",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.villus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.simple_columnar",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gi_wall",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.simple_columnar",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.trachea",
+   "from_level": "ORGAN",
+   "to": "tis.pseudostratified",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.stratified_squamous",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.esophagus",
+   "from_level": "ORGAN",
+   "to": "tis.stratified_squamous",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.urinary_bladder",
+   "from_level": "ORGAN",
+   "to": "tis.transitional",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.glandular",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.loose_ct",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.villus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.loose_ct",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.skin",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.adipose",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.articular_cartilage",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.hyaline_cartilage",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.trachea",
+   "from_level": "ORGAN",
+   "to": "tis.hyaline_cartilage",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.vessel_walls",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.blood",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.capillary_types",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.blood",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.loose_ct",
+   "from_level": "TISSUE",
+   "to": "tis.extracellular_matrix",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:reg.diaphragm",
+   "from_level": "ORGAN",
+   "to": "tis.skeletal_muscle",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:cv.heart",
+   "from_level": "ORGAN",
+   "to": "tis.cardiac_muscle",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gi_wall",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.smooth_muscle",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.vessel_walls",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "tis.smooth_muscle",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.brain",
+   "from_level": "ORGAN",
+   "to": "tis.nervous",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.median_nerve",
+   "from_level": "ORGAN",
+   "to": "tis.peripheral_nerve",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.peripheral_nerve",
+   "from_level": "TISSUE",
+   "to": "tis.myelinated_fiber",
+   "to_level": "TISSUE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:cv.right_lung",
+   "from_level": "ORGAN",
+   "to": "fu.alveolar_acinus",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:cv.left_lung",
+   "from_level": "ORGAN",
+   "to": "fu.alveolar_acinus",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.alveolar_acinus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.respiratory_membrane",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:reg.right_kidney",
+   "from_level": "ORGAN",
+   "to": "fu.nephron",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:reg.left_kidney",
+   "from_level": "ORGAN",
+   "to": "fu.nephron",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.nephron",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.renal_corpuscle",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.renal_corpuscle",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.filtration_barrier",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:cv.aorta",
+   "from_level": "ORGAN",
+   "to": "fu.vessel_walls",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.vessel_walls",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.capillary_types",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.neuron_multipolar",
+   "from_level": "CELL",
+   "to": "fu.synapse",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.nervous",
+   "from_level": "TISSUE",
+   "to": "fu.synapse",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.skeletal_muscle",
+   "from_level": "TISSUE",
+   "to": "fu.nmj",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.skeletal_muscle_fiber",
+   "from_level": "CELL",
+   "to": "fu.sarcomere",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "tis.skeletal_muscle",
+   "from_level": "TISSUE",
+   "to": "fu.sarcomere",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.jejunum",
+   "from_level": "ORGAN",
+   "to": "fu.villus",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.ileum",
+   "from_level": "ORGAN",
+   "to": "fu.villus",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.gi_wall",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.villus",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.jejunum",
+   "from_level": "ORGAN",
+   "to": "fu.gi_wall",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.esophagus",
+   "from_level": "ORGAN",
+   "to": "fu.gi_wall",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.stomach",
+   "from_level": "ORGAN",
+   "to": "fu.gastric_gland",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.liver",
+   "from_level": "ORGAN",
+   "to": "fu.hepatic_lobule",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:reg.pancreas",
+   "from_level": "ORGAN",
+   "to": "fu.pancreas_islet",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.thyroid_gland",
+   "from_level": "ORGAN",
+   "to": "fu.thyroid_follicles",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:reg.left_adrenal_gland",
+   "from_level": "ORGAN",
+   "to": "fu.adrenal_cortex",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.lymph_node",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.lymph_capillary",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.spleen",
+   "from_level": "ORGAN",
+   "to": "fu.spleen",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.femur",
+   "from_level": "ORGAN",
+   "to": "fu.bone_tissue",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.femur",
+   "from_level": "ORGAN",
+   "to": "fu.articular_cartilage",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ctx.body_outline",
+   "from_level": "ORGAN",
+   "to": "fu.skin",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.left_testis",
+   "from_level": "ORGAN",
+   "to": "fu.seminiferous_tubule",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.right_testis",
+   "from_level": "ORGAN",
+   "to": "fu.seminiferous_tubule",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.nephron",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "fu.proximal_tubule_section",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:cv.right_lung",
+   "from_level": "ORGAN",
+   "to": "fu.bronchiole_wall",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:cv.left_lung",
+   "from_level": "ORGAN",
+   "to": "fu.bronchiole_wall",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.erythrocyte",
+   "from_level": "CELL",
+   "to": "mol.hemoglobin_deoxy",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.erythrocyte",
+   "from_level": "CELL",
+   "to": "mol.hemoglobin_oxy",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.na_k_atpase",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.nav15",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.kv_chimera",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.cav11",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.sarcomere",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.cav11",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.aquaporin1",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.glut1",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.sglt1",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.villus",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.sglt1",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.pancreatic_beta",
+   "from_level": "CELL",
+   "to": "mol.insulin",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.insulin",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.pancreatic_alpha",
+   "from_level": "CELL",
+   "to": "mol.glucagon",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.pancreas_islet",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.glucagon",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "cell.plasma_cell",
+   "from_level": "CELL",
+   "to": "mol.igg_antibody",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.lymph_node",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.igg_antibody",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.nmj",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.nachr",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.synapse",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.nachr",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.beta2_adrenergic",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.renal_corpuscle",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.ace",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.renal_corpuscle",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.renin",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.synapse",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.acetylcholinesterase",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.nmj",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.acetylcholinesterase",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.sarcomere",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.actin",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.cytoskeleton",
+   "from_level": "ORGANELLE",
+   "to": "mol.actin",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.sarcomere",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.myosin_s1",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.sarcomere",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.troponin",
+   "to_level": "MOLECULAR_COMPLEX",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.respiratory_membrane",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.oxygen",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.respiratory_membrane",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.carbon_dioxide",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mol.aquaporin1",
+   "from_level": "MOLECULAR_COMPLEX",
+   "to": "mol.water",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.sodium_ion",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.potassium_ion",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.calcium_ion",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.sarcomere",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.calcium_ion",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mem.plasma_membrane_transport",
+   "from_level": "MEMBRANE",
+   "to": "mol.chloride_ion",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mol.glut1",
+   "from_level": "MOLECULAR_COMPLEX",
+   "to": "mol.glucose_alpha",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mol.sglt1",
+   "from_level": "MOLECULAR_COMPLEX",
+   "to": "mol.glucose_alpha",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mol.glut1",
+   "from_level": "MOLECULAR_COMPLEX",
+   "to": "mol.glucose_beta",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.mitochondrion",
+   "from_level": "ORGANELLE",
+   "to": "mol.atp",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mol.na_k_atpase",
+   "from_level": "MOLECULAR_COMPLEX",
+   "to": "mol.atp",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "org.mitochondrion",
+   "from_level": "ORGANELLE",
+   "to": "mol.adp",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.adrenal_cortex",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.epinephrine",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mol.beta2_adrenergic",
+   "from_level": "MOLECULAR_COMPLEX",
+   "to": "mol.epinephrine",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.synapse",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.norepinephrine",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.adrenal_cortex",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.norepinephrine",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.synapse",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.acetylcholine",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.nmj",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.acetylcholine",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "mol.nachr",
+   "from_level": "MOLECULAR_COMPLEX",
+   "to": "mol.acetylcholine",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.nephron",
+   "from_level": "FUNCTIONAL_UNIT",
+   "to": "mol.furosemide",
+   "to_level": "MOLECULE",
+   "kind": "zoom_in"
+  }
+ ],
+ "example_chains": {
+  "fu.alveolar_acinus": [
+   "fu.alveolar_acinus",
+   "cell.alveolar_macrophage"
+  ],
+  "fu.nephron": [
+   "fu.nephron",
+   "fu.proximal_tubule_section",
+   "cell.proximal_tubule",
+   "mem.plasma_membrane_transport",
+   "mol.aquaporin1",
+   "mol.water"
+  ],
+  "fu.villus": [
+   "fu.villus",
+   "cell.enterocyte"
+  ],
+  "fu.sarcomere": [
+   "fu.sarcomere",
+   "mol.actin"
+  ],
+  "fu.synapse": [
+   "fu.synapse",
+   "mol.acetylcholine"
+  ],
+  "fu.skin": [
+   "fu.skin",
+   "cell.adipocyte"
+  ],
+  "org.cell_overview": [
+   "org.cell_overview",
+   "mem.plasma_membrane_transport",
+   "mol.aquaporin1",
+   "mol.water"
+  ]
+ }
+}

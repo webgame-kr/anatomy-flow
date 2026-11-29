@@ -1,0 +1,48 @@
+{
+ "asset_id": "micro-tis-simple-squamous",
+ "micro_id": "tis.simple_squamous",
+ "file": "assets/anatomy/micro/tissues/tis.simple_squamous.glb",
+ "sha256": "b0a3857ebf81802571dd4ad134d58bcceff1f838c63c61666f51aa9a5f88766a",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+ "generator": {
+  "seed": 701,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "simple_squamous",
+   "um_per_m": 25,
+   "seed": 701
+  }
+ },
+ "components": [
+  {
+   "id": "tis.simple_squamous.cells_squamous",
+   "nodes": [
+    "arrtissimple_squamoussquamousmembrane",
+    "arrtissimple_squamoussquamousnucleus"
+   ]
+  },
+  {
+   "id": "tis.simple_squamous.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "tis.simple_squamous.lamina_propria",
+   "nodes": [
+    "connective_tissue"
+   ]
+  },
+  {
+   "id": "tis.simple_squamous.collagen",
+   "nodes": [
+    "collagen_fibers"
+   ]
+  }
+ ]
+}

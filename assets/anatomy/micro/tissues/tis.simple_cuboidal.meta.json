@@ -1,0 +1,50 @@
+{
+ "asset_id": "micro-tis-simple-cuboidal",
+ "micro_id": "tis.simple_cuboidal",
+ "file": "assets/anatomy/micro/tissues/tis.simple_cuboidal.glb",
+ "sha256": "4faf4e281b954fdd10b923e5d550c711aa99054eaa40b73d24272a289326bc1c",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+ "generator": {
+  "seed": 702,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "assembly",
+   "um_per_m": 20,
+   "seed": 702
+  }
+ },
+ "components": [
+  {
+   "id": "tis.simple_cuboidal.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "tis.simple_cuboidal.lamina_propria",
+   "nodes": [
+    "lamina_propria"
+   ]
+  },
+  {
+   "id": "tis.simple_cuboidal.collagen_fibers",
+   "nodes": [
+    "collagen_fibers"
+   ]
+  },
+  {
+   "id": "tis.simple_cuboidal.cells_cuboidal",
+   "nodes": [
+    "arrtissimple_cuboidalcuboidalmembrane",
+    "arrtissimple_cuboidalcuboidalnucleus",
+    "arrtissimple_cuboidalcuboidalnucleolus",
+    "arrtissimple_cuboidalcuboidalmitochondria"
+   ]
+  }
+ ]
+}

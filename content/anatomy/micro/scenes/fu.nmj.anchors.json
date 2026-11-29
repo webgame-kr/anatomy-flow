@@ -1,0 +1,49 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.nmj.ach_release",
+   "scene_id": "micro:fu.nmj",
+   "anatomical_id": "fu.nmj",
+   "object": {
+    "asset_id": "micro-fu-nmj",
+    "node": "axon_terminal_boutons"
+   },
+   "object_id": "micro-fu-nmj/axon_terminal_boutons",
+   "name_ko": "ACh 분비",
+   "name_en": "release",
+   "position": [
+    0.0,
+    0.675,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "release",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.nmj.endplate",
+   "scene_id": "micro:fu.nmj",
+   "anatomical_id": "fu.nmj",
+   "object": {
+    "asset_id": "micro-fu-nmj",
+    "node": "junctional_folds"
+   },
+   "object_id": "micro-fu-nmj/junctional_folds",
+   "name_ko": "운동종판(종판 전위)",
+   "name_en": "binding",
+   "position": [
+    0.0,
+    0.625,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "binding",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

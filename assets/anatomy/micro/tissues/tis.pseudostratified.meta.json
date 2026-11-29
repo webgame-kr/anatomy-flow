@@ -1,0 +1,69 @@
+{
+ "asset_id": "micro-tis-pseudostratified",
+ "micro_id": "tis.pseudostratified",
+ "file": "assets/anatomy/micro/tissues/tis.pseudostratified.glb",
+ "sha256": "e79a12706cb45cfd17c6fa1ec978e8ca348d11dfc4c123c1f307d5c61edf29a3",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+ "generator": {
+  "seed": 704,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "pseudostratified",
+   "um_per_m": 20,
+   "seed": 704
+  }
+ },
+ "components": [
+  {
+   "id": "tis.pseudostratified.cells_ciliated",
+   "nodes": [
+    "arrtispseudostratifiedciliatedmembrane",
+    "arrtispseudostratifiedciliatednucleus",
+    "arrtispseudostratifiedciliatednucleolus",
+    "arrtispseudostratifiedciliatedcilia"
+   ]
+  },
+  {
+   "id": "tis.pseudostratified.cells_goblet",
+   "nodes": [
+    "arrtispseudostratifiedgobletmembrane",
+    "arrtispseudostratifiedgobletnucleus",
+    "arrtispseudostratifiedgobletmucus",
+    "arrtispseudostratifiedgobletrer",
+    "arrtispseudostratifiedgobletrer_ribosomes",
+    "arrtispseudostratifiedgobletgolgi"
+   ]
+  },
+  {
+   "id": "tis.pseudostratified.cells_basal",
+   "nodes": [
+    "arrtispseudostratifiedbasalmembrane",
+    "arrtispseudostratifiedbasalnucleus",
+    "arrtispseudostratifiedbasalnucleolus"
+   ]
+  },
+  {
+   "id": "tis.pseudostratified.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "tis.pseudostratified.lamina_propria",
+   "nodes": [
+    "connective_tissue"
+   ]
+  },
+  {
+   "id": "tis.pseudostratified.collagen",
+   "nodes": [
+    "collagen_fibers"
+   ]
+  }
+ ]
+}

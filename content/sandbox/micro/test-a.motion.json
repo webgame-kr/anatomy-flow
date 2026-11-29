@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "scene_id": "mt_a",
+ "description": "호흡막 아래 모세혈관 속 적혈구 경로",
+ "marker_size": 0.05,
+ "paths": [
+  {
+   "path_id": "ma.cap",
+   "name_ko": "모세혈관 속 적혈구 경로",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -1.5,
+      -0.45,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.5,
+      -0.5,
+      -0.1
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.5,
+      -0.475,
+      0.075
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.5,
+      -0.45,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  }
+ ],
+ "actors": [
+  {
+   "actor_id": "hero_rbc_a",
+   "actor_type": "red_blood_cell",
+   "model_id": "rbc",
+   "display_size": 0.45,
+   "path_id": "ma.cap",
+   "speed": 0.25,
+   "rotation_mode": "tangent",
+   "biological_state": {
+    "oxygenation": "deoxygenated"
+   }
+  }
+ ]
+}

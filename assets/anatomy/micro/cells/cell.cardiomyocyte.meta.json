@@ -1,0 +1,55 @@
+{
+ "asset_id": "micro-cell-cardiomyocyte",
+ "micro_id": "cell.cardiomyocyte",
+ "file": "assets/anatomy/micro/cells/cell.cardiomyocyte.glb",
+ "sha256": "82f326f20dd526892d6b17c8c2866136e9fcaac970c737a957bafe2fe57800d4",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 100 µm",
+ "generator": {
+  "seed": 1023,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.cardiomyocyte.membrane",
+   "nodes": [
+    "cellcardiomyocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.cardiomyocyte.nucleus",
+   "nodes": [
+    "cellcardiomyocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.cardiomyocyte.nucleolus",
+   "nodes": [
+    "cellcardiomyocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.cardiomyocyte.intercalated_discs",
+   "nodes": [
+    "cellcardiomyocyteintercalated_discs"
+   ]
+  },
+  {
+   "id": "cell.cardiomyocyte.mitochondria",
+   "nodes": [
+    "cellcardiomyocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.cardiomyocyte.z_lines",
+   "nodes": [
+    "cellcardiomyocytez_lines"
+   ]
+  }
+ ]
+}

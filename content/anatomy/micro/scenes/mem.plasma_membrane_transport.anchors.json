@@ -1,0 +1,379 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "mem.plasma_membrane_transport.na_k_atpase.out",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "na_k_atpase"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/na_k_atpase",
+   "name_ko": "Na⁺/K⁺-ATPase (능동수송·역수송: Na⁺ 3개 밖, K⁺ 2개 안) 세포 밖 입구",
+   "name_en": "transport_port",
+   "position": [
+    -7.0,
+    0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.na_k_atpase.in",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "na_k_atpase"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/na_k_atpase",
+   "name_ko": "Na⁺/K⁺-ATPase (능동수송·역수송: Na⁺ 3개 밖, K⁺ 2개 안) 세포 안 출구",
+   "name_en": "transport_port",
+   "position": [
+    -7.0,
+    -0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.sglt1.out",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "sglt1"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/sglt1",
+   "name_ko": "Na⁺-포도당 공동수송체 SGLT1 (이차 능동수송·공동수송) 세포 밖 입구",
+   "name_en": "transport_port",
+   "position": [
+    -4.5,
+    0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.sglt1.in",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "sglt1"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/sglt1",
+   "name_ko": "Na⁺-포도당 공동수송체 SGLT1 (이차 능동수송·공동수송) 세포 안 출구",
+   "name_en": "transport_port",
+   "position": [
+    -4.5,
+    -0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.glut1.out",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "glut1"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/glut1",
+   "name_ko": "포도당 운반체 GLUT1 (촉진 확산) 세포 밖 입구",
+   "name_en": "transport_port",
+   "position": [
+    -2.33333,
+    0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.glut1.in",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "glut1"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/glut1",
+   "name_ko": "포도당 운반체 GLUT1 (촉진 확산) 세포 안 출구",
+   "name_en": "transport_port",
+   "position": [
+    -2.33333,
+    -0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.aquaporin1.out",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "aquaporin1"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/aquaporin1",
+   "name_ko": "아쿠아포린-1 (물 통로·삼투) 세포 밖 입구",
+   "name_en": "transport_port",
+   "position": [
+    -0.5,
+    0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.aquaporin1.in",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "aquaporin1"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/aquaporin1",
+   "name_ko": "아쿠아포린-1 (물 통로·삼투) 세포 안 출구",
+   "name_en": "transport_port",
+   "position": [
+    -0.5,
+    -0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.nav15.out",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "nav15"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/nav15",
+   "name_ko": "전압개폐 나트륨통로 Nav1.5 (통로·촉진 확산) 세포 밖 입구",
+   "name_en": "transport_port",
+   "position": [
+    1.5,
+    0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.nav15.in",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "nav15"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/nav15",
+   "name_ko": "전압개폐 나트륨통로 Nav1.5 (통로·촉진 확산) 세포 안 출구",
+   "name_en": "transport_port",
+   "position": [
+    1.5,
+    -0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.kv_chimera.out",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "kv_chimera"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/kv_chimera",
+   "name_ko": "전압개폐 칼륨통로 Kv1.2/2.1 (통로) 세포 밖 입구",
+   "name_en": "transport_port",
+   "position": [
+    3.83333,
+    0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.kv_chimera.in",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "kv_chimera"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/kv_chimera",
+   "name_ko": "전압개폐 칼륨통로 Kv1.2/2.1 (통로) 세포 안 출구",
+   "name_en": "transport_port",
+   "position": [
+    3.83333,
+    -0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.cav11.out",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "cav11"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/cav11",
+   "name_ko": "전압개폐 칼슘통로 Cav1.1 α1 (통로) 세포 밖 입구",
+   "name_en": "transport_port",
+   "position": [
+    6.33333,
+    0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.cav11.in",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "cav11"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/cav11",
+   "name_ko": "전압개폐 칼슘통로 Cav1.1 α1 (통로) 세포 안 출구",
+   "name_en": "transport_port",
+   "position": [
+    6.33333,
+    -0.75,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.extracellular",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "glycoproteins_glycocalyx"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/glycoproteins_glycocalyx",
+   "name_ko": "세포 밖(세포외액)",
+   "name_en": "compartment",
+   "position": [
+    0.0,
+    1.33333,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "compartment",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.intracellular",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "glycoproteins_glycocalyx"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/glycoproteins_glycocalyx",
+   "name_ko": "세포 안(세포질)",
+   "name_en": "compartment",
+   "position": [
+    0.0,
+    -1.33333,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "compartment",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "mem.plasma_membrane_transport.diffusion",
+   "scene_id": "micro:mem.plasma_membrane_transport",
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "object": {
+    "asset_id": "micro-mem-plasma-membrane-transport",
+    "node": "glycoproteins_glycocalyx"
+   },
+   "object_id": "micro-mem-plasma-membrane-transport/glycoproteins_glycocalyx",
+   "name_ko": "단순 확산 지점(O₂·CO₂ 이중층 통과)",
+   "name_en": "transport_port",
+   "position": [
+    -7.83333,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "transport_port",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

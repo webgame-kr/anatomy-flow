@@ -1,0 +1,43 @@
+{
+ "asset_id": "micro-cell-basophil",
+ "micro_id": "cell.basophil",
+ "file": "assets/anatomy/micro/cells/cell.basophil.glb",
+ "sha256": "3797a0ee29bc0e7e35b563c86d3f938077c5b46ce54eb56e126c47d72949a06b",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 12 µm",
+ "generator": {
+  "seed": 1004,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.basophil.membrane",
+   "nodes": [
+    "cellbasophilmembrane"
+   ]
+  },
+  {
+   "id": "cell.basophil.nucleus",
+   "nodes": [
+    "cellbasophilnucleus"
+   ]
+  },
+  {
+   "id": "cell.basophil.mitochondria",
+   "nodes": [
+    "cellbasophilmitochondria"
+   ]
+  },
+  {
+   "id": "cell.basophil.granules",
+   "nodes": [
+    "cellbasophilgranules"
+   ]
+  }
+ ]
+}

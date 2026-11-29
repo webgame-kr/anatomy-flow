@@ -1,0 +1,37 @@
+{
+ "asset_id": "micro-tis-dense-regular-ct",
+ "micro_id": "tis.dense_regular_ct",
+ "file": "assets/anatomy/micro/tissues/tis.dense_regular_ct.glb",
+ "sha256": "79276b7bf2f658dd694cff912a73212cbfd6511ea413025309db936f8b3c6b6a",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+ "generator": {
+  "seed": 712,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "dense_regular_ct",
+   "um_per_m": 25,
+   "seed": 712
+  }
+ },
+ "components": [
+  {
+   "id": "tis.dense_regular_ct.collagen_bundles",
+   "nodes": [
+    "collagen_bundles"
+   ]
+  },
+  {
+   "id": "tis.dense_regular_ct.cells_fibrocyte",
+   "nodes": [
+    "arrtisdense_regular_ctfibrocytemembrane",
+    "arrtisdense_regular_ctfibrocytenucleus",
+    "arrtisdense_regular_ctfibrocytenucleolus"
+   ]
+  }
+ ]
+}

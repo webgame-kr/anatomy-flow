@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-osteoclast",
+ "micro_id": "cell.osteoclast",
+ "file": "assets/anatomy/micro/cells/cell.osteoclast.glb",
+ "sha256": "8d0ce00abf587eb36467a49748c1aaf5d62937db1e1427eebaecd0a03fd1d427",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 80 µm",
+ "generator": {
+  "seed": 1025,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.osteoclast.membrane",
+   "nodes": [
+    "cellosteoclastmembrane"
+   ]
+  },
+  {
+   "id": "cell.osteoclast.nuclei",
+   "nodes": [
+    "cellosteoclastnuclei"
+   ]
+  },
+  {
+   "id": "cell.osteoclast.mitochondria",
+   "nodes": [
+    "cellosteoclastmitochondria"
+   ]
+  },
+  {
+   "id": "cell.osteoclast.lysosomes",
+   "nodes": [
+    "cellosteoclastlysosomes"
+   ]
+  },
+  {
+   "id": "cell.osteoclast.vesicles",
+   "nodes": [
+    "cellosteoclastvesicles"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-podocyte",
+ "micro_id": "cell.podocyte",
+ "file": "assets/anatomy/micro/cells/cell.podocyte.glb",
+ "sha256": "33c54b5d09f8449c5a41590f9ef4ea6cb310effbaf9b9d55f727d0f389b894f4",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 20 µm",
+ "generator": {
+  "seed": 1040,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.podocyte.cell_body",
+   "nodes": [
+    "cellpodocytecell_body"
+   ]
+  },
+  {
+   "id": "cell.podocyte.primary_processes",
+   "nodes": [
+    "cellpodocyteprimary_processes"
+   ]
+  },
+  {
+   "id": "cell.podocyte.foot_processes_pedicels",
+   "nodes": [
+    "cellpodocytepedicels"
+   ]
+  },
+  {
+   "id": "cell.podocyte.nucleus",
+   "nodes": [
+    "cellpodocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.podocyte.nucleolus",
+   "nodes": [
+    "cellpodocytenucleolus"
+   ]
+  }
+ ]
+}

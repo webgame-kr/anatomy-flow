@@ -20,6 +20,7 @@ import { createAnatomyManager } from './anatomy-manager.js';
 import { createAnatomyLabels } from './anatomy-labels.js';
 import { createAnatomySearch } from './anatomy-search.js';
 import { createRegistryPanel } from './registry-panel.js';
+import { loadMicroIndex, createMicroPanel, renderMicroBadge, microUrl } from './micro-panel.js';
 import { createAnchorManager } from './anchor-manager.js';
 import { createMotionKit } from '../motion/motion-kit.js';
 import { createPathEditor } from '../motion/path-editor.js';
@@ -33,8 +34,9 @@ const SCENES = {
   'whole-body': 'content/anatomy/whole-body/scene.json',
 };
 const PARAMS = new URLSearchParams(location.search);
-const SCENE_KEY = SCENES[PARAMS.get('scene')] ? PARAMS.get('scene') : 'atlas';
-const SCENE_URL = SCENES[SCENE_KEY];
+// STEP 05-C: ?scene=micro&id=<미세 구조 id> — id는 content/anatomy/micro/index.json 목록에 있을 때만 쓴다(start에서 검사)
+const SCENE_KEY = SCENES[PARAMS.get('scene')] || PARAMS.get('scene') === 'micro' ? PARAMS.get('scene') : 'atlas';
+let SCENE_URL = SCENES[SCENE_KEY];
 const STATUS_KO = { AVAILABLE: '모델 있음', PARTIAL: '일부만 있음', MISSING: '모델 없음', NOT_LOADED: '불러오기 전', PARTLY_LOADED: '일부 불러옴' };
 const REGION_KO = { head_neck: '머리·목', thorax: '가슴', abdomen: '배', pelvis: '골반·샅', upper_limb: '팔', lower_limb: '다리', whole: '전신' };
 const SIDE_KO = { LEFT: '왼쪽', RIGHT: '오른쪽', MIDLINE: '가운데', BILATERAL: '양쪽', UNKNOWN: '-' };
@@ -180,6 +182,13 @@ function boot() {
 
 async function start(e) {
   try {
+    let microIndex = null;
+    try { microIndex = await loadMicroIndex(); } catch (_) { /* 없으면 미세 구조 패널 생략 */ }
+    if (SCENE_KEY === 'micro') {
+      const id = PARAMS.get('id');
+      if (!microIndex || !microIndex.models.some((m) => m.id === id)) throw new Error(`미세 구조 목록에 없는 id: ${id}`);
+      SCENE_URL = `content/anatomy/micro/scenes/${id}.json`;
+    }
     const def = await e.manager.loadScene(SCENE_URL);
     $('credits').textContent = def.credits;
     $('credits').hidden = false;
@@ -194,6 +203,11 @@ async function start(e) {
     if (preset.length) e.manager.presetLayers(preset);
     const ms = await e.manager.start();
     $('ex-loading').hidden = true;
+    // STEP 05-C: 미세 구조 패널·배지·시작 화면 맞춤
+    if (microIndex) createMicroPanel({ container: $('micro-panel'), index: microIndex, currentId: def.micro ? def.micro.id : null });
+    if (def.micro && microIndex) renderMicroBadge({ container: $('micro-badge'), def, index: microIndex, from: PARAMS.get('from') });
+    if (def.ui && def.ui.fit_on_start) await e.manager.view('whole');
+    e.microIndex = microIndex;
     log(`장면 준비: ${def.scene_name} · ${ms}ms · 구조 ${e.anatomy.list().length}개`);
     renderLayers();
     renderInfo();
@@ -702,6 +716,15 @@ function renderInfo() {
     dl.append(dt, dd);
   }
   box.append(h, en, dl);
+  // STEP 05-C: 이 구조의 미세 구조(하위 규모) 링크 — 전신 Atlas 구조 → 조직·기능 단위, 미세 장면 부품 → 세포소기관·분자
+  const micro = E.microIndex ? E.microIndex.models.filter((m) => (m.parents || []).includes(`atlas:${id}`) || (m.parents || []).includes(id)
+    || (m.registry_id && (m.registry_id === s.concept_id || m.registry_id === id))) : [];
+  if (micro.length) {
+    const box2 = document.createElement('p');
+    box2.className = 'micro-links';
+    box2.innerHTML = '▼ 미세 구조로 확대: ' + micro.slice(0, 8).map((m) => `<a href="${microUrl(m.id, E.manager.scene.micro ? E.manager.scene.micro.id : `atlas:${id}`)}">${m.ko}</a>`).join(' · ');
+    box.appendChild(box2);
+  }
   if (s.notes) {
     const n = document.createElement('p');
     n.className = 'note';

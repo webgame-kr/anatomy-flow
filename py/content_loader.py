@@ -9,7 +9,7 @@ SHAPES = ('circle', 'rect', 'ellipse', 'path')
 
 # STEP 03-D: 3D 콘텐츠(version 2) 필드
 TRANSITIONS = ('move', 'jump', 'scene')  # move: 경로를 따라 이동, jump: 이동 없이 바로 도착, scene: 스케일 장면 전환(STEP 04-A)
-LEVELS = ('BODY', 'ORGAN', 'TISSUE', 'CELL', 'MOLECULAR')
+LEVELS = ('BODY', 'ORGAN', 'TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MOLECULAR')  # STEP 05-C: 기능 단위·세포소기관 추가
 REVISIT = ('relearn', 'review')         # 순환으로 다시 온 노드: 새 학습 시점 / 복습(첫 시도 통계 제외)
 STATUSES = ('VERIFIED', 'APPROXIMATE', 'PENDING', 'CONCEPT', 'TEST',
             'GEOMETRY_CHECKED', 'ANATOMY_REVIEWED', 'CONCEPTUAL')   # STEP 04-A 경로 상태도 노드에 쓸 수 있다

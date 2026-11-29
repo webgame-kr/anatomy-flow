@@ -1,0 +1,43 @@
+{
+ "asset_id": "micro-cell-skeletal_muscle_fiber",
+ "micro_id": "cell.skeletal_muscle_fiber",
+ "file": "assets/anatomy/micro/cells/cell.skeletal_muscle_fiber.glb",
+ "sha256": "12178789cf1e64b471c673d358bfadd611458240d19da006754a59f2c4eb72ed",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 60 µm",
+ "generator": {
+  "seed": 1022,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.skeletal_muscle_fiber.sarcolemma",
+   "nodes": [
+    "cellskeletal_muscle_fibersarcolemma"
+   ]
+  },
+  {
+   "id": "cell.skeletal_muscle_fiber.nuclei_peripheral",
+   "nodes": [
+    "cellskeletal_muscle_fibernuclei"
+   ]
+  },
+  {
+   "id": "cell.skeletal_muscle_fiber.myofibrils_A_band",
+   "nodes": [
+    "cellskeletal_muscle_fiberA_bands"
+   ]
+  },
+  {
+   "id": "cell.skeletal_muscle_fiber.myofibrils_I_band",
+   "nodes": [
+    "cellskeletal_muscle_fiberI_bands"
+   ]
+  }
+ ]
+}

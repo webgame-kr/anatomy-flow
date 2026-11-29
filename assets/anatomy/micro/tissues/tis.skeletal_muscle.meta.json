@@ -1,0 +1,44 @@
+{
+ "asset_id": "micro-tis-skeletal-muscle",
+ "micro_id": "tis.skeletal_muscle",
+ "file": "assets/anatomy/micro/tissues/tis.skeletal_muscle.glb",
+ "sha256": "6cc8ca9c8f598e36392a73094d68db6d7a022bfb5cd4d5dc4e9824ff08665cad",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+ "generator": {
+  "seed": 721,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "skeletal_muscle_tissue",
+   "um_per_m": 40,
+   "seed": 721
+  }
+ },
+ "components": [
+  {
+   "id": "tis.skeletal_muscle.cells_fiber",
+   "nodes": [
+    "arrtisskeletal_musclefibersarcolemma",
+    "arrtisskeletal_musclefibernuclei",
+    "arrtisskeletal_musclefiberA_bands",
+    "arrtisskeletal_musclefiberI_bands"
+   ]
+  },
+  {
+   "id": "tis.skeletal_muscle.endomysium",
+   "nodes": [
+    "endomysium_matrix"
+   ]
+  },
+  {
+   "id": "tis.skeletal_muscle.capillaries",
+   "nodes": [
+    "capillaries"
+   ]
+  }
+ ]
+}

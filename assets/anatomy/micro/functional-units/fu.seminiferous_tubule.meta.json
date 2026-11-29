@@ -1,0 +1,64 @@
+{
+ "asset_id": "micro-fu-seminiferous-tubule",
+ "micro_id": "fu.seminiferous_tubule",
+ "file": "assets/anatomy/micro/functional-units/fu.seminiferous_tubule.glb",
+ "sha256": "b9b896c7157b9aa5ca6df161fd7d37785569410b23546701f30f3b53fc108803",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 120 µm",
+ "generator": {
+  "seed": 901,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "seminiferous_tubule",
+   "um_per_m": 120,
+   "seed": 901
+  }
+ },
+ "components": [
+  {
+   "id": "fu.seminiferous_tubule.basement",
+   "nodes": [
+    "tubule_wall_basement"
+   ]
+  },
+  {
+   "id": "fu.seminiferous_tubule.cells_sertoli",
+   "nodes": [
+    "arrfuseminiferous_tubulesertolimembrane",
+    "arrfuseminiferous_tubulesertolinucleus",
+    "arrfuseminiferous_tubulesertolinucleolus"
+   ]
+  },
+  {
+   "id": "fu.seminiferous_tubule.cells_spermatogonia",
+   "nodes": [
+    "arrfuseminiferous_tubulespermatogoniamembrane",
+    "arrfuseminiferous_tubulespermatogonianucleus",
+    "arrfuseminiferous_tubulespermatogonianucleolus",
+    "arrfuseminiferous_tubulespermatogoniachromatin"
+   ]
+  },
+  {
+   "id": "fu.seminiferous_tubule.cells_sperm",
+   "nodes": [
+    "arrfuseminiferous_tubulespermhead",
+    "arrfuseminiferous_tubulespermacrosome",
+    "arrfuseminiferous_tubulespermmidpiece",
+    "arrfuseminiferous_tubulespermmito_sheath",
+    "arrfuseminiferous_tubulespermflagellum"
+   ]
+  },
+  {
+   "id": "fu.seminiferous_tubule.cells_leydig",
+   "nodes": [
+    "arrfuseminiferous_tubuleleydigmembrane",
+    "arrfuseminiferous_tubuleleydignucleus",
+    "arrfuseminiferous_tubuleleydignucleolus"
+   ]
+  }
+ ]
+}

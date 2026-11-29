@@ -1,0 +1,53 @@
+{
+ "asset_id": "micro-tis-peripheral-nerve",
+ "micro_id": "tis.peripheral_nerve",
+ "file": "assets/anatomy/micro/tissues/tis.peripheral_nerve.glb",
+ "sha256": "dbb79b07603512e04ed1cdf0f1194e62088b988b9c0d93105472983198677b39",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 60 µm",
+ "generator": {
+  "seed": 732,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "peripheral_nerve",
+   "um_per_m": 60,
+   "seed": 732
+  }
+ },
+ "components": [
+  {
+   "id": "tis.peripheral_nerve.epineurium",
+   "nodes": [
+    "epineurium"
+   ]
+  },
+  {
+   "id": "tis.peripheral_nerve.perineurium",
+   "nodes": [
+    "perineurium"
+   ]
+  },
+  {
+   "id": "tis.peripheral_nerve.axons",
+   "nodes": [
+    "axons"
+   ]
+  },
+  {
+   "id": "tis.peripheral_nerve.myelin",
+   "nodes": [
+    "myelin_sheaths"
+   ]
+  },
+  {
+   "id": "tis.peripheral_nerve.vasa_nervorum",
+   "nodes": [
+    "vasa_nervorum"
+   ]
+  }
+ ]
+}

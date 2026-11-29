@@ -1,0 +1,54 @@
+{
+ "asset_id": "micro-tis-simple-columnar",
+ "micro_id": "tis.simple_columnar",
+ "file": "assets/anatomy/micro/tissues/tis.simple_columnar.glb",
+ "sha256": "a71a2d7bd1740baba33cbebd38ddfb4f067c7ae975ee32da21f4acb5a06f6a52",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+ "generator": {
+  "seed": 703,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "assembly",
+   "um_per_m": 20,
+   "seed": 703
+  }
+ },
+ "components": [
+  {
+   "id": "tis.simple_columnar.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "tis.simple_columnar.lamina_propria",
+   "nodes": [
+    "lamina_propria"
+   ]
+  },
+  {
+   "id": "tis.simple_columnar.cells_columnar",
+   "nodes": [
+    "arrtissimple_columnarcolumnarmembrane",
+    "arrtissimple_columnarcolumnarnucleus",
+    "arrtissimple_columnarcolumnarnucleolus"
+   ]
+  },
+  {
+   "id": "tis.simple_columnar.cells_goblet",
+   "nodes": [
+    "arrtissimple_columnargobletmembrane",
+    "arrtissimple_columnargobletnucleus",
+    "arrtissimple_columnargobletmucus",
+    "arrtissimple_columnargobletrer",
+    "arrtissimple_columnargobletrer_ribosomes",
+    "arrtissimple_columnargobletgolgi"
+   ]
+  }
+ ]
+}

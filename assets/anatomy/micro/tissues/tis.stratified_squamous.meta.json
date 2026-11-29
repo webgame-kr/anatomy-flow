@@ -1,0 +1,65 @@
+{
+ "asset_id": "micro-tis-stratified-squamous",
+ "micro_id": "tis.stratified_squamous",
+ "file": "assets/anatomy/micro/tissues/tis.stratified_squamous.glb",
+ "sha256": "d504441b7ee19c5897ed70d9cb95d40431a4ee18dfbcd81cab96de4f75841c28",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+ "generator": {
+  "seed": 705,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "stratified_squamous",
+   "um_per_m": 20,
+   "seed": 705
+  }
+ },
+ "components": [
+  {
+   "id": "tis.stratified_squamous.cells_basal",
+   "nodes": [
+    "arrtisstratified_squamousbasalmembrane",
+    "arrtisstratified_squamousbasalnucleus",
+    "arrtisstratified_squamousbasalnucleolus"
+   ]
+  },
+  {
+   "id": "tis.stratified_squamous.cells_mid",
+   "nodes": [
+    "arrtisstratified_squamousmidmembrane",
+    "arrtisstratified_squamousmidnucleus",
+    "arrtisstratified_squamousmidnucleolus",
+    "arrtisstratified_squamousmidmelanin"
+   ]
+  },
+  {
+   "id": "tis.stratified_squamous.cells_surface",
+   "nodes": [
+    "arrtisstratified_squamoussurfacemembrane",
+    "arrtisstratified_squamoussurfacenucleus"
+   ]
+  },
+  {
+   "id": "tis.stratified_squamous.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "tis.stratified_squamous.lamina_propria",
+   "nodes": [
+    "connective_tissue"
+   ]
+  },
+  {
+   "id": "tis.stratified_squamous.collagen",
+   "nodes": [
+    "collagen_fibers"
+   ]
+  }
+ ]
+}

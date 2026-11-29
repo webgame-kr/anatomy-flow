@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-ciliated_epithelial",
+ "micro_id": "cell.ciliated_epithelial",
+ "file": "assets/anatomy/micro/cells/cell.ciliated_epithelial.glb",
+ "sha256": "7d4e741437444ff58c65f9245e0a2af0d9c0b4303b406c9462297b9cc3514ad0",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 25 µm",
+ "generator": {
+  "seed": 1016,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.ciliated_epithelial.membrane",
+   "nodes": [
+    "cellciliated_epithelialmembrane"
+   ]
+  },
+  {
+   "id": "cell.ciliated_epithelial.nucleus",
+   "nodes": [
+    "cellciliated_epithelialnucleus"
+   ]
+  },
+  {
+   "id": "cell.ciliated_epithelial.nucleolus",
+   "nodes": [
+    "cellciliated_epithelialnucleolus"
+   ]
+  },
+  {
+   "id": "cell.ciliated_epithelial.mitochondria",
+   "nodes": [
+    "cellciliated_epithelialmitochondria"
+   ]
+  },
+  {
+   "id": "cell.ciliated_epithelial.cilia",
+   "nodes": [
+    "cellciliated_epithelialcilia"
+   ]
+  }
+ ]
+}

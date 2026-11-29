@@ -1,0 +1,43 @@
+{
+ "asset_id": "micro-cell-microglia",
+ "micro_id": "cell.microglia",
+ "file": "assets/anatomy/micro/cells/cell.microglia.glb",
+ "sha256": "32eea38885ee37a986a1b6f7e16ec3ae4c53100ad3841c80704fcc563a30c164",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 15 µm",
+ "generator": {
+  "seed": 1032,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.microglia.membrane",
+   "nodes": [
+    "cellmicrogliamembrane"
+   ]
+  },
+  {
+   "id": "cell.microglia.nucleus",
+   "nodes": [
+    "cellmicroglianucleus"
+   ]
+  },
+  {
+   "id": "cell.microglia.nucleolus",
+   "nodes": [
+    "cellmicroglianucleolus"
+   ]
+  },
+  {
+   "id": "cell.microglia.lysosomes",
+   "nodes": [
+    "cellmicroglialysosomes"
+   ]
+  }
+ ]
+}

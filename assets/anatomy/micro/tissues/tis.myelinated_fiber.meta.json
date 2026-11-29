@@ -1,0 +1,47 @@
+{
+ "asset_id": "micro-tis-myelinated-fiber",
+ "micro_id": "tis.myelinated_fiber",
+ "file": "assets/anatomy/micro/tissues/tis.myelinated_fiber.glb",
+ "sha256": "cf17b1774aa356d756a2d3cb77c100e220d23d4243d6790b30f4bf7fdde2517c",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+ "generator": {
+  "seed": 733,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "myelinated_fiber",
+   "um_per_m": 40,
+   "seed": 733
+  }
+ },
+ "components": [
+  {
+   "id": "tis.myelinated_fiber.axon",
+   "nodes": [
+    "axon"
+   ]
+  },
+  {
+   "id": "tis.myelinated_fiber.myelin",
+   "nodes": [
+    "myelin_sheath"
+   ]
+  },
+  {
+   "id": "tis.myelinated_fiber.schwann_nuclei",
+   "nodes": [
+    "schwann_cell_nuclei"
+   ]
+  },
+  {
+   "id": "tis.myelinated_fiber.nodes",
+   "nodes": [
+    "nodes_of_ranvier"
+   ]
+  }
+ ]
+}

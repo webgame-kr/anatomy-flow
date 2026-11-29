@@ -1,0 +1,137 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.skin.stratum_basale",
+   "scene_id": "micro:fu.skin",
+   "anatomical_id": "fu.skin",
+   "object": {
+    "asset_id": "micro-fu-skin",
+    "node": "stratum_basale"
+   },
+   "object_id": "micro-fu-skin/stratum_basale",
+   "name_ko": "바닥층(분열·멜라닌세포)",
+   "name_en": "layer",
+   "position": [
+    0.93333,
+    2.37917,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "layer",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.skin.stratum_spinosum",
+   "scene_id": "micro:fu.skin",
+   "anatomical_id": "fu.skin",
+   "object": {
+    "asset_id": "micro-fu-skin",
+    "node": "stratum_spinosum"
+   },
+   "object_id": "micro-fu-skin/stratum_spinosum",
+   "name_ko": "가시층",
+   "name_en": "layer",
+   "position": [
+    0.93333,
+    2.44167,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "layer",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.skin.stratum_granulosum",
+   "scene_id": "micro:fu.skin",
+   "anatomical_id": "fu.skin",
+   "object": {
+    "asset_id": "micro-fu-skin",
+    "node": "stratum_granulosum"
+   },
+   "object_id": "micro-fu-skin/stratum_granulosum",
+   "name_ko": "과립층",
+   "name_en": "layer",
+   "position": [
+    0.93333,
+    2.50417,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "layer",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.skin.stratum_lucidum",
+   "scene_id": "micro:fu.skin",
+   "anatomical_id": "fu.skin",
+   "object": {
+    "asset_id": "micro-fu-skin",
+    "node": "stratum_lucidum"
+   },
+   "object_id": "micro-fu-skin/stratum_lucidum",
+   "name_ko": "투명층(두꺼운 피부만)",
+   "name_en": "layer",
+   "position": [
+    0.93333,
+    2.525,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "layer",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.skin.stratum_corneum",
+   "scene_id": "micro:fu.skin",
+   "anatomical_id": "fu.skin",
+   "object": {
+    "asset_id": "micro-fu-skin",
+    "node": "stratum_corneum"
+   },
+   "object_id": "micro-fu-skin/stratum_corneum",
+   "name_ko": "각질층",
+   "name_en": "layer",
+   "position": [
+    0.93333,
+    2.63333,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "layer",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.skin.pressure_ulcer_site",
+   "scene_id": "micro:fu.skin",
+   "anatomical_id": "fu.skin",
+   "object": {
+    "asset_id": "micro-fu-skin",
+    "node": "stratum_corneum"
+   },
+   "object_id": "micro-fu-skin/stratum_corneum",
+   "name_ko": "욕창·화상 손상 상태 연결 지점(별도 상태 모델)",
+   "name_en": "state",
+   "position": [
+    0.0,
+    2.73333,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "state",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

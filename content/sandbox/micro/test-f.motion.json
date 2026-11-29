@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "scene_id": "mt_f",
+ "description": "진피 혈관 혈류",
+ "marker_size": 0.05,
+ "paths": [
+  {
+   "path_id": "mf.vessel",
+   "name_ko": "진피 얕은 혈관 그물",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -1.0,
+      2.25,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      2.3,
+      -0.0167
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.0,
+      2.2333,
+      -0.0333
+     ]
+    }
+   ],
+   "default_speed": 0.3,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  }
+ ],
+ "actors": []
+}

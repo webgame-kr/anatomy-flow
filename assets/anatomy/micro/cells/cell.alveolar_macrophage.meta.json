@@ -1,0 +1,55 @@
+{
+ "asset_id": "micro-cell-alveolar_macrophage",
+ "micro_id": "cell.alveolar_macrophage",
+ "file": "assets/anatomy/micro/cells/cell.alveolar_macrophage.glb",
+ "sha256": "b3157ac85a2af256f873061a977e40862c51b1e948346e4e37be7ed710c2d9e7",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 20 µm",
+ "generator": {
+  "seed": 1035,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.alveolar_macrophage.membrane",
+   "nodes": [
+    "cellalveolar_macrophagemembrane"
+   ]
+  },
+  {
+   "id": "cell.alveolar_macrophage.nucleus",
+   "nodes": [
+    "cellalveolar_macrophagenucleus"
+   ]
+  },
+  {
+   "id": "cell.alveolar_macrophage.nucleolus",
+   "nodes": [
+    "cellalveolar_macrophagenucleolus"
+   ]
+  },
+  {
+   "id": "cell.alveolar_macrophage.mitochondria",
+   "nodes": [
+    "cellalveolar_macrophagemitochondria"
+   ]
+  },
+  {
+   "id": "cell.alveolar_macrophage.lysosomes",
+   "nodes": [
+    "cellalveolar_macrophagelysosomes"
+   ]
+  },
+  {
+   "id": "cell.alveolar_macrophage.vesicles",
+   "nodes": [
+    "cellalveolar_macrophagevesicles"
+   ]
+  }
+ ]
+}

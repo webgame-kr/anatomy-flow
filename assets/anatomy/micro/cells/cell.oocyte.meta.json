@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-oocyte",
+ "micro_id": "cell.oocyte",
+ "file": "assets/anatomy/micro/cells/cell.oocyte.glb",
+ "sha256": "834860d39c998b8f8c4425225976a7804ec7cf2f6d0ee6b456589013e1042465",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 110 µm",
+ "generator": {
+  "seed": 1055,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.oocyte.membrane",
+   "nodes": [
+    "celloocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.oocyte.nucleus",
+   "nodes": [
+    "celloocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.oocyte.nucleolus",
+   "nodes": [
+    "celloocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.oocyte.mitochondria",
+   "nodes": [
+    "celloocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.oocyte.vesicles",
+   "nodes": [
+    "celloocytevesicles"
+   ]
+  },
+  {
+   "id": "cell.oocyte.zona_pellucida",
+   "nodes": [
+    "celloocytezona_pellucida"
+   ]
+  },
+  {
+   "id": "cell.oocyte.corona_radiata_cells",
+   "nodes": [
+    "celloocytecorona"
+   ]
+  }
+ ]
+}

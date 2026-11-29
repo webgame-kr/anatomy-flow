@@ -23,7 +23,8 @@
      "model_status": "INTEGRATED",
      "assets": [
       "bp3d-cv-preview",
-      "bp3d-cv-pulmonary-vessels"
+      "bp3d-cv-pulmonary-vessels",
+      "micro-fu-alveolar-acinus"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -43,7 +44,8 @@
      "model_status": "INTEGRATED",
      "assets": [
       "bp3d-cv-preview",
-      "bp3d-cv-pulmonary-vessels"
+      "bp3d-cv-pulmonary-vessels",
+      "micro-fu-alveolar-acinus"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -185,7 +187,8 @@
     "bp3d-cv-aorta",
     "bp3d-cv-heart",
     "bp3d-cv-preview",
-    "bp3d-cv-pulmonary-vessels"
+    "bp3d-cv-pulmonary-vessels",
+    "micro-fu-alveolar-acinus"
    ],
    "models_needed": [],
    "relations_among_structures": 4,
@@ -685,11 +688,13 @@
      "name_ko": "부신겉질",
      "name_en": "adrenal cortex",
      "level": "ORGAN_PART",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-adrenal-cortex"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -785,11 +790,10 @@
     "bp3d-nervous-head-neck-brain-left",
     "bp3d-nervous-head-neck-brain-mid",
     "bp3d-nervous-head-neck-brain-right1",
+    "micro-fu-adrenal-cortex",
     "za-viscera-extra"
    ],
-   "models_needed": [
-    "ana.adrenal_cortex"
-   ],
+   "models_needed": [],
    "relations_among_structures": 2,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {
@@ -842,11 +846,13 @@
      "name_ko": "부신속질",
      "name_en": "adrenal medulla",
      "level": "UNKNOWN",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-adrenal-cortex"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -920,11 +926,10 @@
     "bp3d-cv-heart",
     "bp3d-cv-heart-v2",
     "bp3d-cv-preview",
+    "micro-fu-adrenal-cortex",
     "za-nervous-peripheral"
    ],
-   "models_needed": [
-    "ana.adrenal_medulla"
-   ],
+   "models_needed": [],
    "relations_among_structures": 0,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {
@@ -1111,6 +1116,16 @@
      "level": "ORGAN_PART",
      "model_status": "CONCEPTUAL",
      "assets": [
+      "micro-fu-alveolar-acinus",
+      "micro-fu-capillary-types",
+      "micro-fu-pancreas-islet",
+      "micro-fu-thyroid-follicles",
+      "micro-fu-villus",
+      "micro-tis-adipose",
+      "micro-tis-cardiac-muscle",
+      "micro-tis-loose-ct",
+      "micro-tis-nervous",
+      "micro-tis-skeletal-muscle",
       "nf-micro-tissue-capillary"
      ],
      "parts_with_models": 0,
@@ -1125,6 +1140,16 @@
    ],
    "unresolved_terms": [],
    "models_available": [
+    "micro-fu-alveolar-acinus",
+    "micro-fu-capillary-types",
+    "micro-fu-pancreas-islet",
+    "micro-fu-thyroid-follicles",
+    "micro-fu-villus",
+    "micro-tis-adipose",
+    "micro-tis-cardiac-muscle",
+    "micro-tis-loose-ct",
+    "micro-tis-nervous",
+    "micro-tis-skeletal-muscle",
     "nf-micro-tissue-capillary"
    ],
    "models_needed": [
@@ -1508,6 +1533,7 @@
      "level": "FUNCTIONAL_UNIT",
      "model_status": "CONCEPTUAL",
      "assets": [
+      "micro-fu-alveolar-acinus",
       "nf-micro-alveolus"
      ],
      "parts_with_models": 0,
@@ -1527,6 +1553,16 @@
      "level": "ORGAN_PART",
      "model_status": "CONCEPTUAL",
      "assets": [
+      "micro-fu-alveolar-acinus",
+      "micro-fu-capillary-types",
+      "micro-fu-pancreas-islet",
+      "micro-fu-thyroid-follicles",
+      "micro-fu-villus",
+      "micro-tis-adipose",
+      "micro-tis-cardiac-muscle",
+      "micro-tis-loose-ct",
+      "micro-tis-nervous",
+      "micro-tis-skeletal-muscle",
       "nf-micro-tissue-capillary"
      ],
      "parts_with_models": 0,
@@ -1544,11 +1580,13 @@
      "name_ko": "적혈구",
      "name_en": "erythrocyte",
      "level": "CELL",
-     "model_status": "UNKNOWN",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-cell-erythrocyte"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -1558,12 +1596,21 @@
    ],
    "unresolved_terms": [],
    "models_available": [
+    "micro-cell-erythrocyte",
+    "micro-fu-alveolar-acinus",
+    "micro-fu-capillary-types",
+    "micro-fu-pancreas-islet",
+    "micro-fu-thyroid-follicles",
+    "micro-fu-villus",
+    "micro-tis-adipose",
+    "micro-tis-cardiac-muscle",
+    "micro-tis-loose-ct",
+    "micro-tis-nervous",
+    "micro-tis-skeletal-muscle",
     "nf-micro-alveolus",
     "nf-micro-tissue-capillary"
    ],
-   "models_needed": [
-    "ana.erythrocyte"
-   ],
+   "models_needed": [],
    "relations_among_structures": 0,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {
@@ -1778,11 +1825,13 @@
      "name_ko": "집합관",
      "name_en": "collecting duct of renal tubule",
      "level": "UNKNOWN",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-nephron"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -1795,11 +1844,14 @@
      "name_ko": "먼쪽곱슬세관",
      "name_en": "distal convoluted tubule",
      "level": "TISSUE",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-nephron",
+      "micro-fu-renal-corpuscle"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -1829,11 +1881,13 @@
      "name_ko": "콩팥세관고리",
      "name_en": "loop of Henle",
      "level": "TISSUE",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-nephron"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -1846,11 +1900,15 @@
      "name_ko": "토리쪽곱슬세관",
      "name_en": "proximal convoluted tubule",
      "level": "TISSUE",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-nephron",
+      "micro-fu-proximal-tubule-section",
+      "micro-fu-renal-corpuscle"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -1861,13 +1919,13 @@
    "unresolved_terms": [
     "사구체"
    ],
-   "models_available": [],
+   "models_available": [
+    "micro-fu-nephron",
+    "micro-fu-proximal-tubule-section",
+    "micro-fu-renal-corpuscle"
+   ],
    "models_needed": [
-    "ana.collecting_duct_of_renal_tubule",
-    "ana.distal_convoluted_tubule",
-    "ana.glomerular_capsule",
-    "ana.loop_of_henle",
-    "ana.proximal_convoluted_tubule"
+    "ana.glomerular_capsule"
    ],
    "relations_among_structures": 3,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
@@ -2369,11 +2427,13 @@
      "name_ko": "부신겉질",
      "name_en": "adrenal cortex",
      "level": "ORGAN_PART",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-adrenal-cortex"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -2424,11 +2484,10 @@
    "models_available": [
     "bp3d-nervous-head-neck-brain-left",
     "bp3d-nervous-head-neck-brain-mid",
-    "bp3d-nervous-head-neck-brain-right1"
+    "bp3d-nervous-head-neck-brain-right1",
+    "micro-fu-adrenal-cortex"
    ],
-   "models_needed": [
-    "ana.adrenal_cortex"
-   ],
+   "models_needed": [],
    "relations_among_structures": 0,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {
@@ -2472,11 +2531,13 @@
      "name_ko": "이자섬",
      "name_en": "islet of Langerhans",
      "level": "FUNCTIONAL_UNIT",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-fu-pancreas-islet"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -2510,11 +2571,10 @@
    ],
    "models_available": [
     "bp3d-digestive-abdomen-composite",
-    "bp3d-reg-pancreas"
+    "bp3d-reg-pancreas",
+    "micro-fu-pancreas-islet"
    ],
-   "models_needed": [
-    "ana.islet_of_langerhans"
-   ],
+   "models_needed": [],
    "relations_among_structures": 0,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {
@@ -2701,7 +2761,8 @@
      "model_status": "INTEGRATED",
      "assets": [
       "bp3d-body-skin",
-      "bp3d-integumentary-whole"
+      "bp3d-integumentary-whole",
+      "micro-fu-skin"
      ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
@@ -2720,7 +2781,8 @@
     "bp3d-body-skin",
     "bp3d-integumentary-whole",
     "bp3d-nervous-head-neck-brain-left",
-    "bp3d-nervous-head-neck-brain-right1"
+    "bp3d-nervous-head-neck-brain-right1",
+    "micro-fu-skin"
    ],
    "models_needed": [
     "ana.sweat_gland"
@@ -2868,6 +2930,16 @@
      "level": "ORGAN_PART",
      "model_status": "CONCEPTUAL",
      "assets": [
+      "micro-fu-alveolar-acinus",
+      "micro-fu-capillary-types",
+      "micro-fu-pancreas-islet",
+      "micro-fu-thyroid-follicles",
+      "micro-fu-villus",
+      "micro-tis-adipose",
+      "micro-tis-cardiac-muscle",
+      "micro-tis-loose-ct",
+      "micro-tis-nervous",
+      "micro-tis-skeletal-muscle",
       "nf-micro-tissue-capillary"
      ],
      "parts_with_models": 0,
@@ -2901,6 +2973,16 @@
     "손상 조직"
    ],
    "models_available": [
+    "micro-fu-alveolar-acinus",
+    "micro-fu-capillary-types",
+    "micro-fu-pancreas-islet",
+    "micro-fu-thyroid-follicles",
+    "micro-fu-villus",
+    "micro-tis-adipose",
+    "micro-tis-cardiac-muscle",
+    "micro-tis-loose-ct",
+    "micro-tis-nervous",
+    "micro-tis-skeletal-muscle",
     "nf-micro-tissue-capillary"
    ],
    "models_needed": [
@@ -3024,11 +3106,13 @@
      "name_ko": "혈액",
      "name_en": "blood",
      "level": "UNKNOWN",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-tis-blood"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -3060,10 +3144,10 @@
    "unresolved_terms": [
     "폐"
    ],
-   "models_available": [],
-   "models_needed": [
-    "ana.blood"
+   "models_available": [
+    "micro-tis-blood"
    ],
+   "models_needed": [],
    "relations_among_structures": 0,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {
@@ -3104,11 +3188,13 @@
      "name_ko": "혈액",
      "name_en": "blood",
      "level": "UNKNOWN",
-     "model_status": "MISSING",
-     "assets": [],
+     "model_status": "CONCEPTUAL",
+     "assets": [
+      "micro-tis-blood"
+     ],
      "parts_with_models": 0,
      "subtypes_with_models": [],
-     "needs_model": true,
+     "needs_model": false,
      "functional_units": [],
      "functional_units_with_model": [],
      "level_requested_missing": [
@@ -3141,10 +3227,10 @@
     "위장관",
     "간"
    ],
-   "models_available": [],
-   "models_needed": [
-    "ana.blood"
+   "models_available": [
+    "micro-tis-blood"
    ],
+   "models_needed": [],
    "relations_among_structures": 0,
    "relations_needed_note": "구조 사이 혈관 공급·신경 분포·연결 관계와 이동 경로는 STEP 05-D에서 만든다",
    "state_variables": {

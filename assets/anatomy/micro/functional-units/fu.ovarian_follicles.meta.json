@@ -1,0 +1,119 @@
+{
+ "asset_id": "micro-fu-ovarian-follicles",
+ "micro_id": "fu.ovarian_follicles",
+ "file": "assets/anatomy/micro/functional-units/fu.ovarian_follicles.glb",
+ "sha256": "6021e08ad6525f556adac06a592917f28a5ba15b2886f7b9f49cab6b6f76cb9b",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 250 µm",
+ "generator": {
+  "seed": 902,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "ovarian_follicles",
+   "um_per_m": 250,
+   "seed": 902
+  }
+ },
+ "components": [
+  {
+   "id": "fu.ovarian_follicles.cells_oocyte_primordial",
+   "nodes": [
+    "arrfuovarian_folliclesoocyte_primordialmembrane",
+    "arrfuovarian_folliclesoocyte_primordialnucleus",
+    "arrfuovarian_folliclesoocyte_primordialnucleolus",
+    "arrfuovarian_folliclesoocyte_primordialmitochondria",
+    "arrfuovarian_folliclesoocyte_primordialvesicles",
+    "arrfuovarian_folliclesoocyte_primordialzona_pellucida",
+    "arrfuovarian_folliclesoocyte_primordialcorona"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.cells_oocyte_primary",
+   "nodes": [
+    "arrfuovarian_folliclesoocyte_primarymembrane",
+    "arrfuovarian_folliclesoocyte_primarynucleus",
+    "arrfuovarian_folliclesoocyte_primarynucleolus",
+    "arrfuovarian_folliclesoocyte_primarymitochondria",
+    "arrfuovarian_folliclesoocyte_primaryvesicles",
+    "arrfuovarian_folliclesoocyte_primaryzona_pellucida",
+    "arrfuovarian_folliclesoocyte_primarycorona"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.cells_granulosa_primary",
+   "nodes": [
+    "arrfuovarian_folliclesgranulosa_primarymembrane",
+    "arrfuovarian_folliclesgranulosa_primarynucleus",
+    "arrfuovarian_folliclesgranulosa_primarynucleolus"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.cells_oocyte_secondary",
+   "nodes": [
+    "arrfuovarian_folliclesoocyte_secondarymembrane",
+    "arrfuovarian_folliclesoocyte_secondarynucleus",
+    "arrfuovarian_folliclesoocyte_secondarynucleolus",
+    "arrfuovarian_folliclesoocyte_secondarymitochondria",
+    "arrfuovarian_folliclesoocyte_secondaryvesicles",
+    "arrfuovarian_folliclesoocyte_secondaryzona_pellucida",
+    "arrfuovarian_folliclesoocyte_secondarycorona"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.cells_granulosa_secondary",
+   "nodes": [
+    "arrfuovarian_folliclesgranulosa_secondarymembrane",
+    "arrfuovarian_folliclesgranulosa_secondarynucleus",
+    "arrfuovarian_folliclesgranulosa_secondarynucleolus"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.antrum_secondary",
+   "nodes": [
+    "antrum_secondary"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.theca_secondary",
+   "nodes": [
+    "theca_secondary"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.cells_oocyte_graafian",
+   "nodes": [
+    "arrfuovarian_folliclesoocyte_graafianmembrane",
+    "arrfuovarian_folliclesoocyte_graafiannucleus",
+    "arrfuovarian_folliclesoocyte_graafiannucleolus",
+    "arrfuovarian_folliclesoocyte_graafianmitochondria",
+    "arrfuovarian_folliclesoocyte_graafianvesicles",
+    "arrfuovarian_folliclesoocyte_graafianzona_pellucida",
+    "arrfuovarian_folliclesoocyte_graafiancorona"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.cells_granulosa_graafian",
+   "nodes": [
+    "arrfuovarian_folliclesgranulosa_graafianmembrane",
+    "arrfuovarian_folliclesgranulosa_graafiannucleus",
+    "arrfuovarian_folliclesgranulosa_graafiannucleolus"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.antrum_graafian",
+   "nodes": [
+    "antrum_graafian"
+   ]
+  },
+  {
+   "id": "fu.ovarian_follicles.theca_graafian",
+   "nodes": [
+    "theca_graafian"
+   ]
+  }
+ ]
+}

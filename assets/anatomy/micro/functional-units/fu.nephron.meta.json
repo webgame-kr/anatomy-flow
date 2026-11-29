@@ -1,0 +1,119 @@
+{
+ "asset_id": "micro-fu-nephron",
+ "micro_id": "fu.nephron",
+ "file": "assets/anatomy/micro/functional-units/fu.nephron.glb",
+ "sha256": "2cc2449f97468f58053b07669d695164d735ad2654bcb73bc7efac3a98ef1b79",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 1200 µm",
+ "generator": {
+  "seed": 811,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "nephron",
+   "um_per_m": 1200,
+   "seed": 811
+  }
+ },
+ "components": [
+  {
+   "id": "fu.nephron.corpuscle_0",
+   "nodes": [
+    "renal_corpuscle_0"
+   ]
+  },
+  {
+   "id": "fu.nephron.pct_0",
+   "nodes": [
+    "proximal_tubule_0"
+   ]
+  },
+  {
+   "id": "fu.nephron.loop_0",
+   "nodes": [
+    "loop_of_henle_0"
+   ]
+  },
+  {
+   "id": "fu.nephron.dct_0",
+   "nodes": [
+    "distal_tubule_0"
+   ]
+  },
+  {
+   "id": "fu.nephron.peritubular_capillaries",
+   "nodes": [
+    "peritubular_capillaries"
+   ]
+  },
+  {
+   "id": "fu.nephron.afferent_0",
+   "nodes": [
+    "afferent_arteriole_0"
+   ]
+  },
+  {
+   "id": "fu.nephron.efferent_0",
+   "nodes": [
+    "efferent_arteriole_0"
+   ]
+  },
+  {
+   "id": "fu.nephron.corpuscle_1",
+   "nodes": [
+    "renal_corpuscle_1"
+   ]
+  },
+  {
+   "id": "fu.nephron.pct_1",
+   "nodes": [
+    "proximal_tubule_1"
+   ]
+  },
+  {
+   "id": "fu.nephron.loop_1",
+   "nodes": [
+    "loop_of_henle_1"
+   ]
+  },
+  {
+   "id": "fu.nephron.dct_1",
+   "nodes": [
+    "distal_tubule_1"
+   ]
+  },
+  {
+   "id": "fu.nephron.vasa_recta",
+   "nodes": [
+    "vasa_recta"
+   ]
+  },
+  {
+   "id": "fu.nephron.afferent_1",
+   "nodes": [
+    "afferent_arteriole_1"
+   ]
+  },
+  {
+   "id": "fu.nephron.efferent_1",
+   "nodes": [
+    "efferent_arteriole_1"
+   ]
+  },
+  {
+   "id": "fu.nephron.collecting_duct",
+   "nodes": [
+    "collecting_duct"
+   ]
+  },
+  {
+   "id": "fu.nephron.corticomedullary_boundary",
+   "nodes": [
+    "cortex_medulla_boundary"
+   ]
+  }
+ ]
+}

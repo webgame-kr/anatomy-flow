@@ -1,0 +1,55 @@
+{
+ "asset_id": "micro-cell-pancreatic_alpha",
+ "micro_id": "cell.pancreatic_alpha",
+ "file": "assets/anatomy/micro/cells/cell.pancreatic_alpha.glb",
+ "sha256": "fa39a9b1d089a4367bb6cb90798ff4ba474fb0f7896aaec316af2b0842f50f02",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 12 µm",
+ "generator": {
+  "seed": 1041,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.pancreatic_alpha.membrane",
+   "nodes": [
+    "cellpancreatic_alphamembrane"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_alpha.nucleus",
+   "nodes": [
+    "cellpancreatic_alphanucleus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_alpha.nucleolus",
+   "nodes": [
+    "cellpancreatic_alphanucleolus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_alpha.mitochondria",
+   "nodes": [
+    "cellpancreatic_alphamitochondria"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_alpha.granules",
+   "nodes": [
+    "cellpancreatic_alphagranules"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_alpha.golgi",
+   "nodes": [
+    "cellpancreatic_alphagolgi"
+   ]
+  }
+ ]
+}

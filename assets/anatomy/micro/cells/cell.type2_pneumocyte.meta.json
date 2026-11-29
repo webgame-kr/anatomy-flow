@@ -1,0 +1,67 @@
+{
+ "asset_id": "micro-cell-type2_pneumocyte",
+ "micro_id": "cell.type2_pneumocyte",
+ "file": "assets/anatomy/micro/cells/cell.type2_pneumocyte.glb",
+ "sha256": "14437819856f334a3bf31e710884becddaa982d0ff976410a51f011fc30a0850",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 10 µm",
+ "generator": {
+  "seed": 1034,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.type2_pneumocyte.membrane",
+   "nodes": [
+    "celltype2_pneumocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.type2_pneumocyte.nucleus",
+   "nodes": [
+    "celltype2_pneumocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.type2_pneumocyte.nucleolus",
+   "nodes": [
+    "celltype2_pneumocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.type2_pneumocyte.mitochondria",
+   "nodes": [
+    "celltype2_pneumocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.type2_pneumocyte.granules",
+   "nodes": [
+    "celltype2_pneumocytegranules"
+   ]
+  },
+  {
+   "id": "cell.type2_pneumocyte.rough_er",
+   "nodes": [
+    "celltype2_pneumocyterer"
+   ]
+  },
+  {
+   "id": "cell.type2_pneumocyte.ribosomes",
+   "nodes": [
+    "celltype2_pneumocyterer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.type2_pneumocyte.microvilli",
+   "nodes": [
+    "celltype2_pneumocytemicrovilli"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "scene_id": "micro:fu.vessel_walls",
+ "scene_name": "혈관벽(동맥·정맥·세동맥·세정맥) — blood vessel walls",
+ "level": "FUNCTIONAL_UNIT",
+ "anatomical_system": "cardiovascular",
+ "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.vessel_walls.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.vessel_walls.anchors.json",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.vessel_walls",
+  "level": "FUNCTIONAL_UNIT",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-vessel-walls",
+   "url": "assets/anatomy/micro/functional-units/fu.vessel_walls.glb",
+   "load": "lazy",
+   "layers": [
+    "artery",
+    "vein",
+    "arteriole",
+    "venule"
+   ],
+   "bytes": 13124,
+   "triangles": 1108
+  }
+ ],
+ "layers": [
+  {
+   "id": "artery",
+   "name_ko": "근육형 동맥",
+   "groups": [
+    "artery"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "vein",
+   "name_ko": "정맥",
+   "groups": [
+    "vein"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 4
+  },
+  {
+   "id": "arteriole",
+   "name_ko": "세동맥",
+   "groups": [
+    "arteriole"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "venule",
+   "name_ko": "세정맥",
+   "groups": [
+    "venule"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-fibroblast",
+ "micro_id": "cell.fibroblast",
+ "file": "assets/anatomy/micro/cells/cell.fibroblast.glb",
+ "sha256": "5b85ffbb5e53dd81a3b051a8b9ce5316c1ba7d17e7fbd02be3697f1588d15680",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 40 µm",
+ "generator": {
+  "seed": 1019,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.fibroblast.membrane",
+   "nodes": [
+    "cellfibroblastmembrane"
+   ]
+  },
+  {
+   "id": "cell.fibroblast.nucleus",
+   "nodes": [
+    "cellfibroblastnucleus"
+   ]
+  },
+  {
+   "id": "cell.fibroblast.nucleolus",
+   "nodes": [
+    "cellfibroblastnucleolus"
+   ]
+  },
+  {
+   "id": "cell.fibroblast.mitochondria",
+   "nodes": [
+    "cellfibroblastmitochondria"
+   ]
+  },
+  {
+   "id": "cell.fibroblast.rough_er",
+   "nodes": [
+    "cellfibroblastrer"
+   ]
+  },
+  {
+   "id": "cell.fibroblast.ribosomes",
+   "nodes": [
+    "cellfibroblastrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.fibroblast.golgi",
+   "nodes": [
+    "cellfibroblastgolgi"
+   ]
+  }
+ ]
+}

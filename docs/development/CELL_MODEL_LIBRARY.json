@@ -1,0 +1,2476 @@
+{
+ "generated_by": "tools/anatomy/make_micro_catalog.py",
+ "note": "세포 모델은 모두 절차 생성 교육용 개념 모델이다. 크기는 교과서 일반 수치.",
+ "cells": [
+  {
+   "id": "cell.erythrocyte",
+   "name_ko": "적혈구",
+   "name_en": "erythrocyte (red blood cell)",
+   "group": "blood_immune",
+   "archetype": "rbc",
+   "size_um": 7.8,
+   "params": {
+    "d": 7.8
+   },
+   "features": [
+    "양오목 원반",
+    "성숙 적혈구: 핵·미토콘드리아 없음(그리지 않음)"
+   ],
+   "parts": [
+    "cell_body"
+   ],
+   "has_nucleus": false,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.erythrocyte",
+   "cl_id": "CL:0000232",
+   "used_in": [
+    "fu.capillary_types",
+    "fu.respiratory_membrane",
+    "tis.blood"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.erythrocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.platelet",
+   "name_ko": "혈소판",
+   "name_en": "platelet",
+   "group": "blood_immune",
+   "archetype": "platelet",
+   "size_um": 2.5,
+   "params": {},
+   "features": [
+    "완전한 세포가 아닌 거핵세포 세포질 조각: 핵 없음",
+    "과립·가장자리 미세관 고리"
+   ],
+   "parts": [
+    "membrane",
+    "granules",
+    "mitochondria",
+    "cytoskeleton"
+   ],
+   "has_nucleus": false,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.platelet",
+   "cl_id": "CL:0000233",
+   "used_in": [
+    "tis.blood"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.platelet.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.neutrophil",
+   "name_ko": "호중구",
+   "name_en": "neutrophil",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 12,
+   "params": {
+    "d": 12,
+    "nucleus": {
+     "lobes": 4,
+     "lobe_r": 0.2
+    },
+    "organelles": {
+     "granules": {
+      "n": 60,
+      "r": 0.18,
+      "mat": "granule_pale"
+     },
+     "mito": 4,
+     "lysosome": 6
+    }
+   },
+   "features": [
+    "3~5엽 분엽핵",
+    "옅은 특수과립"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "mitochondria",
+    "lysosomes",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.neutrophil",
+   "cl_id": "CL:0000775",
+   "used_in": [
+    "tis.blood"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.neutrophil.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.eosinophil",
+   "name_ko": "호산구",
+   "name_en": "eosinophil",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 13,
+   "params": {
+    "d": 13,
+    "nucleus": {
+     "lobes": 2,
+     "lobe_r": 0.26
+    },
+    "organelles": {
+     "granules": {
+      "n": 45,
+      "r": 0.32,
+      "mat": "granule_red"
+     },
+     "mito": 4
+    }
+   },
+   "features": [
+    "2엽 핵",
+    "큰 호산성 과립(교육용 붉은 색)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.eosinophil",
+   "cl_id": "CL:0000771",
+   "used_in": [
+    "tis.blood"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.eosinophil.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.basophil",
+   "name_ko": "호염기구",
+   "name_en": "basophil",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 12,
+   "params": {
+    "d": 12,
+    "nucleus": {
+     "lobes": 2,
+     "lobe_r": 0.22
+    },
+    "organelles": {
+     "granules": {
+      "n": 35,
+      "r": 0.38,
+      "mat": "granule_blue"
+     },
+     "mito": 3
+    }
+   },
+   "features": [
+    "핵을 가리는 큰 호염기성 과립"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.basophil",
+   "cl_id": "CL:0000767",
+   "used_in": [
+    "tis.blood"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.basophil.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.monocyte",
+   "name_ko": "단핵구",
+   "name_en": "monocyte",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 16,
+   "params": {
+    "d": 16,
+    "nucleus": {
+     "kidney": true,
+     "offset": [
+      0.1,
+      0,
+      0
+     ]
+    },
+    "organelles": {
+     "lysosome": 12,
+     "mito": 8,
+     "golgi": true,
+     "golgi_r": 1.4
+    }
+   },
+   "features": [
+    "콩팥 모양 핵"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "mitochondria",
+    "lysosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.monocyte",
+   "cl_id": "CL:0000576",
+   "used_in": [
+    "tis.blood"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.monocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.macrophage",
+   "name_ko": "대식세포",
+   "name_en": "macrophage",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 21,
+   "params": {
+    "d": 21,
+    "ruffle": 0.25,
+    "processes": 6,
+    "process_len": 1.2,
+    "nucleus": {
+     "r": 0.28,
+     "offset": [
+      0.2,
+      0,
+      0
+     ],
+     "flat": 0.8
+    },
+    "organelles": {
+     "lysosome": 30,
+     "lysosome_scale": 1.6,
+     "mito": 12,
+     "vesicle": 15,
+     "vesicle_scale": 2.5
+    }
+   },
+   "features": [
+    "위족",
+    "많은 리소좀·식포"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lysosomes",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.macrophage",
+   "cl_id": "CL:0000235",
+   "used_in": [
+    "tis.loose_ct"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.macrophage.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.t_lymphocyte",
+   "name_ko": "T림프구",
+   "name_en": "T cell",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 7,
+   "params": {
+    "d": 7,
+    "ruffle": 0.06,
+    "nucleus": {
+     "r": 0.38,
+     "chromatin": true,
+     "offset": [
+      0.05,
+      0,
+      0
+     ]
+    },
+    "organelles": {
+     "mito": 4
+    }
+   },
+   "features": [
+    "큰 둥근 핵, 얇은 세포질",
+    "B세포와 광학현미경 모양으로는 구분 어려움(표면 수용체로 구분) → TCR 표시는 Test C/면역 장면에서"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "chromatin",
+    "mitochondria"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.t_cell",
+   "cl_id": "CL:0000084",
+   "used_in": [
+    "fu.seminiferous_tubule",
+    "tis.blood"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.t_lymphocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.b_lymphocyte",
+   "name_ko": "B림프구",
+   "name_en": "B cell",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 7,
+   "params": {
+    "d": 7,
+    "ruffle": 0.06,
+    "nucleus": {
+     "r": 0.38,
+     "chromatin": true,
+     "offset": [
+      -0.05,
+      0,
+      0
+     ]
+    },
+    "organelles": {
+     "mito": 4,
+     "rer": 1,
+     "rer_w": 1.2,
+     "rer_h": 0.8
+    }
+   },
+   "features": [
+    "T세포와 모양 비슷(표면 항체로 구분)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "chromatin",
+    "mitochondria",
+    "rough_er",
+    "ribosomes"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.b_cell",
+   "cl_id": "CL:0000236",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.b_lymphocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.nk_cell",
+   "name_ko": "자연살해세포",
+   "name_en": "natural killer cell",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 10,
+   "params": {
+    "d": 10,
+    "nucleus": {
+     "r": 0.32,
+     "chromatin": true,
+     "offset": [
+      0.12,
+      0,
+      0
+     ]
+    },
+    "organelles": {
+     "granules": {
+      "n": 14,
+      "r": 0.28,
+      "mat": "granule_red"
+     },
+     "mito": 5
+    }
+   },
+   "features": [
+    "큰 과립 림프구(세포독성 과립)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "chromatin",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.natural_killer_cell",
+   "cl_id": "CL:0000623",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.nk_cell.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.plasma_cell",
+   "name_ko": "형질세포",
+   "name_en": "plasma cell",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 14,
+   "params": {
+    "d": 14,
+    "scale": [
+     1.25,
+     1,
+     0.9
+    ],
+    "nucleus": {
+     "r": 0.28,
+     "chromatin": true,
+     "offset": [
+      0.45,
+      0,
+      0
+     ]
+    },
+    "organelles": {
+     "rer": 7,
+     "rer_w": 5,
+     "rer_h": 3,
+     "rer_offset": [
+      -2.5,
+      0,
+      -1.2
+     ],
+     "golgi": true,
+     "golgi_r": 1.4,
+     "golgi_offset": [
+      1.0,
+      0,
+      1.8
+     ],
+     "mito": 6,
+     "vesicle": 12
+    }
+   },
+   "features": [
+    "치우친 핵(바퀴살 염색질)",
+    "풍부한 거친면소포체(항체 생산)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "chromatin",
+    "mitochondria",
+    "vesicles",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.plasma_cell",
+   "cl_id": "CL:0000786",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.plasma_cell.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.mast_cell",
+   "name_ko": "비만세포",
+   "name_en": "mast cell",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 15,
+   "params": {
+    "d": 15,
+    "scale": [
+     1.2,
+     1,
+     0.85
+    ],
+    "nucleus": {
+     "r": 0.24
+    },
+    "organelles": {
+     "granules": {
+      "n": 90,
+      "r": 0.38,
+      "mat": "granule_purple"
+     },
+     "mito": 4
+    }
+   },
+   "features": [
+    "히스타민 과립이 가득"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.mast_cell",
+   "cl_id": "CL:0000097",
+   "used_in": [
+    "tis.loose_ct"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.mast_cell.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.dendritic_cell",
+   "name_ko": "수지상세포",
+   "name_en": "dendritic cell",
+   "group": "blood_immune",
+   "archetype": "round",
+   "size_um": 12,
+   "params": {
+    "d": 10,
+    "processes": 9,
+    "process_len": 2.6,
+    "nucleus": {
+     "r": 0.36,
+     "kidney": false
+    },
+    "organelles": {
+     "lysosome": 10,
+     "vesicle": 10,
+     "mito": 6
+    }
+   },
+   "features": [
+    "긴 가지 돌기(항원 제시)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lysosomes",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.dendritic_cell",
+   "cl_id": "CL:0000451",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.dendritic_cell.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.squamous_epithelial",
+   "name_ko": "편평상피세포",
+   "name_en": "squamous epithelial cell",
+   "group": "tissue",
+   "archetype": "prism",
+   "size_um": 25,
+   "params": {
+    "r": 12,
+    "h": 2.2,
+    "nucleus": {
+     "rx": 0.22,
+     "rz": 0.4,
+     "z": 0.5,
+     "nucleolus": false
+    },
+    "organelles": {
+     "mito": 6,
+     "mito_size": 0.8
+    }
+   },
+   "features": [
+    "얇고 넓은 다각형, 핵 부위만 볼록"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "mitochondria"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.squamous_epithelial_cell",
+   "cl_id": "CL:0000076",
+   "used_in": [
+    "tis.simple_squamous",
+    "tis.stratified_squamous"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.squamous_epithelial.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.cuboidal_epithelial",
+   "name_ko": "입방상피세포",
+   "name_en": "cuboidal epithelial cell",
+   "group": "tissue",
+   "archetype": "prism",
+   "size_um": 10,
+   "params": {
+    "r": 5,
+    "h": 10,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.22,
+     "z": 0.45
+    },
+    "organelles": {
+     "mito": 12,
+     "golgi": true,
+     "golgi_r": 1.2,
+     "golgi_offset": [
+      0,
+      0,
+      2.5
+     ]
+    }
+   },
+   "features": [
+    "가로·세로 비슷, 가운데 둥근 핵"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.cuboidal_epithelial_cell",
+   "cl_id": "CL:0020029",
+   "used_in": [
+    "fu.ovarian_follicles",
+    "tis.pseudostratified",
+    "tis.simple_cuboidal",
+    "tis.stratified_squamous",
+    "tis.transitional"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.cuboidal_epithelial.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.columnar_epithelial",
+   "name_ko": "원주상피세포",
+   "name_en": "columnar epithelial cell",
+   "group": "tissue",
+   "archetype": "prism",
+   "size_um": 25,
+   "params": {
+    "r": 4.5,
+    "h": 22,
+    "nucleus": {
+     "rx": 0.5,
+     "rz": 0.14,
+     "z": 0.25
+    },
+    "organelles": {
+     "mito": 18,
+     "golgi": true,
+     "golgi_r": 1.4,
+     "golgi_offset": [
+      0,
+      0,
+      3.5
+     ],
+     "rer": 3,
+     "rer_w": 3,
+     "rer_h": 2,
+     "rer_offset": [
+      0,
+      0,
+      -6
+     ]
+    }
+   },
+   "features": [
+    "키 큰 세포, 바닥 쪽 길쭉한 핵"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.simple_columnar_epithelial_cell",
+   "cl_id": "CL:0000146",
+   "used_in": [
+    "tis.simple_columnar"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.columnar_epithelial.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.ciliated_epithelial",
+   "name_ko": "섬모상피세포",
+   "name_en": "ciliated epithelial cell",
+   "group": "tissue",
+   "archetype": "prism",
+   "size_um": 25,
+   "params": {
+    "r": 4.5,
+    "h": 20,
+    "cilia": 40,
+    "cilia_len": 7,
+    "nucleus": {
+     "rx": 0.48,
+     "rz": 0.14,
+     "z": 0.3
+    },
+    "organelles": {
+     "mito": 20
+    }
+   },
+   "features": [
+    "꼭대기 섬모(약 5~10 µm)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "cilia"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.ciliated_epithelial_cell",
+   "cl_id": "CL:0000067",
+   "used_in": [
+    "fu.bronchiole_wall",
+    "tis.pseudostratified"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.ciliated_epithelial.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.goblet",
+   "name_ko": "술잔세포",
+   "name_en": "goblet cell",
+   "group": "tissue",
+   "archetype": "goblet",
+   "size_um": 25,
+   "params": {
+    "h": 22,
+    "rb": 2.2,
+    "rt": 5.0
+   },
+   "features": [
+    "바닥 쪽 좁은 핵",
+    "점액 과립이 찬 술잔 모양 위쪽"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "mucus_granules",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.goblet_cell",
+   "cl_id": "CL:0000160",
+   "used_in": [
+    "fu.bronchiole_wall",
+    "fu.gastric_gland",
+    "fu.villus",
+    "tis.pseudostratified",
+    "tis.simple_columnar"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.goblet.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.endothelial",
+   "name_ko": "혈관내피세포",
+   "name_en": "endothelial cell",
+   "group": "tissue",
+   "archetype": "prism",
+   "size_um": 30,
+   "params": {
+    "r": 14,
+    "h": 1.0,
+    "nucleus": {
+     "rx": 0.2,
+     "rz": 1.1,
+     "z": 0.6,
+     "nucleolus": false
+    },
+    "organelles": {
+     "vesicle": 20,
+     "vesicle_scale": 0.6
+    }
+   },
+   "features": [
+    "매우 얇은 편평 세포",
+    "흡수·수송 소포"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.endothelial_cell",
+   "cl_id": "CL:0000115",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.endothelial.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.fibroblast",
+   "name_ko": "섬유아세포",
+   "name_en": "fibroblast",
+   "group": "tissue",
+   "archetype": "spindle",
+   "size_um": 40,
+   "params": {
+    "l": 40,
+    "r": 4,
+    "flat": 0.5,
+    "nucleus": {
+     "rx": 0.16,
+     "r": 0.6
+    },
+    "organelles": {
+     "rer": 3,
+     "rer_w": 6,
+     "rer_h": 2.4,
+     "rer_offset": [
+      8,
+      0,
+      0
+     ],
+     "golgi": true,
+     "golgi_r": 1.3,
+     "golgi_offset": [
+      -7,
+      0,
+      0
+     ],
+     "mito": 10
+    }
+   },
+   "features": [
+    "방추형, 거친면소포체(콜라겐 생산)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.fibroblast",
+   "cl_id": "CL:0000057",
+   "used_in": [
+    "tis.dense_regular_ct",
+    "tis.loose_ct"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.fibroblast.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.adipocyte",
+   "name_ko": "지방세포",
+   "name_en": "adipocyte (white)",
+   "group": "tissue",
+   "archetype": "adipocyte",
+   "size_um": 80,
+   "params": {
+    "d": 80
+   },
+   "features": [
+    "커다란 지방 방울 하나",
+    "가장자리로 밀린 납작한 핵(반지 모양)"
+   ],
+   "parts": [
+    "membrane",
+    "lipid_droplet",
+    "nucleus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.adipocyte",
+   "cl_id": "CL:0000136",
+   "used_in": [
+    "fu.skin",
+    "tis.adipose",
+    "tis.loose_ct"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.adipocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.smooth_muscle",
+   "name_ko": "평활근세포",
+   "name_en": "smooth muscle cell",
+   "group": "tissue",
+   "archetype": "spindle",
+   "size_um": 100,
+   "params": {
+    "l": 100,
+    "r": 4,
+    "flat": 0.9,
+    "fibers": 18,
+    "nucleus": {
+     "rx": 0.11,
+     "r": 0.5
+    },
+    "organelles": {
+     "mito": 14
+    }
+   },
+   "features": [
+    "방추형, 가운데 핵 하나",
+    "가로무늬 없음"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "contractile_filaments"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.smooth_muscle_cell",
+   "cl_id": "CL:0000192",
+   "used_in": [
+    "tis.smooth_muscle"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.smooth_muscle.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.skeletal_muscle_fiber",
+   "name_ko": "골격근섬유",
+   "name_en": "skeletal muscle fiber (segment)",
+   "group": "tissue",
+   "archetype": "muscle_fiber",
+   "size_um": 60,
+   "params": {
+    "r": 25,
+    "l": 60,
+    "nuclei": 6,
+    "sarcomere": 2.5
+   },
+   "features": [
+    "다핵(가장자리 핵)",
+    "가로무늬(A대·I대) — 일부 구간만 표시"
+   ],
+   "parts": [
+    "sarcolemma",
+    "nuclei_peripheral",
+    "myofibrils_A_band",
+    "myofibrils_I_band"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.skeletal_muscle_fiber",
+   "cl_id": "CL:0008002",
+   "used_in": [
+    "tis.skeletal_muscle"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.skeletal_muscle_fiber.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.cardiomyocyte",
+   "name_ko": "심근세포",
+   "name_en": "cardiac muscle cell",
+   "group": "tissue",
+   "archetype": "cardiomyocyte",
+   "size_um": 100,
+   "params": {
+    "l": 100,
+    "w": 18,
+    "h": 15
+   },
+   "features": [
+    "가지, 중앙 핵",
+    "사이원반",
+    "많은 미토콘드리아"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "intercalated_discs",
+    "mitochondria",
+    "z_lines"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.cardiac_muscle_cell",
+   "cl_id": "CL:0000746",
+   "used_in": [
+    "tis.cardiac_muscle"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.cardiomyocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.osteoblast",
+   "name_ko": "조골세포",
+   "name_en": "osteoblast",
+   "group": "tissue",
+   "archetype": "prism",
+   "size_um": 20,
+   "params": {
+    "r": 8,
+    "h": 16,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.2,
+     "z": 0.3
+    },
+    "organelles": {
+     "rer": 4,
+     "rer_w": 7,
+     "rer_h": 5,
+     "rer_offset": [
+      0,
+      0,
+      2
+     ],
+     "golgi": true,
+     "golgi_r": 1.8,
+     "golgi_offset": [
+      0,
+      0,
+      6
+     ],
+     "vesicle": 15
+    }
+   },
+   "features": [
+    "골기질(유골) 분비: 거친면소포체·골지체 발달"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "vesicles",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.osteoblast",
+   "cl_id": "CL:0000062",
+   "used_in": [
+    "fu.bone_tissue"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.osteoblast.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.osteoclast",
+   "name_ko": "파골세포",
+   "name_en": "osteoclast",
+   "group": "tissue",
+   "archetype": "osteoclast",
+   "size_um": 80,
+   "params": {
+    "d": 60,
+    "nuclei": 8
+   },
+   "features": [
+    "다핵 거대세포",
+    "주름진 가장자리(골흡수면)",
+    "많은 리소좀"
+   ],
+   "parts": [
+    "membrane",
+    "nuclei",
+    "mitochondria",
+    "lysosomes",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.osteoclast",
+   "cl_id": "CL:0000090",
+   "used_in": [
+    "fu.bone_tissue"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.osteoclast.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.osteocyte",
+   "name_ko": "골세포",
+   "name_en": "osteocyte",
+   "group": "tissue",
+   "archetype": "branched",
+   "size_um": 15,
+   "params": {
+    "d": 12,
+    "scale": [
+     1.3,
+     0.8,
+     0.6
+    ],
+    "processes": 14,
+    "len": 3.0
+   },
+   "features": [
+    "골소강 안 세포체",
+    "골세관 속 가는 돌기"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.osteocyte",
+   "cl_id": "CL:0000137",
+   "used_in": [
+    "fu.bone_tissue"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.osteocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.chondrocyte",
+   "name_ko": "연골세포",
+   "name_en": "chondrocyte",
+   "group": "tissue",
+   "archetype": "round",
+   "size_um": 15,
+   "params": {
+    "d": 14,
+    "ruffle": 0.05,
+    "nucleus": {
+     "r": 0.32
+    },
+    "organelles": {
+     "lipid": 4,
+     "rer": 2,
+     "rer_w": 3,
+     "rer_h": 2,
+     "golgi": true,
+     "golgi_r": 1.2,
+     "mito": 6
+    }
+   },
+   "features": [
+    "연골소강 안 둥근 세포"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lipid_droplets",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.chondrocyte",
+   "cl_id": "CL:0000138",
+   "used_in": [
+    "fu.articular_cartilage",
+    "tis.hyaline_cartilage"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.chondrocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.neuron_multipolar",
+   "name_ko": "뉴런(다극)",
+   "name_en": "multipolar neuron",
+   "group": "nervous",
+   "archetype": "neuron",
+   "size_um": 150,
+   "params": {
+    "soma": 20,
+    "dendrites": 7,
+    "axon_len": 150,
+    "axon_r": 1.0,
+    "myelin": true,
+    "internode": 22
+   },
+   "features": [
+    "세포체·가지돌기·축삭둔덕·축삭·축삭말단",
+    "수초·랑비에결절(교육용 짧은 마디 간격, 실제 마디 간격은 수백 µm 이상)"
+   ],
+   "parts": [
+    "soma",
+    "dendrites",
+    "axon_hillock",
+    "axon",
+    "myelin_sheath",
+    "nodes_of_ranvier",
+    "axon_terminals",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.neuron",
+   "cl_id": "CL:0000540",
+   "used_in": [
+    "tis.nervous"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.neuron_multipolar.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.schwann",
+   "name_ko": "슈반세포",
+   "name_en": "Schwann cell",
+   "group": "nervous",
+   "archetype": "spindle",
+   "size_um": 100,
+   "params": {
+    "l": 60,
+    "r": 5,
+    "flat": 1.0,
+    "nucleus": {
+     "rx": 0.12,
+     "r": 0.4
+    },
+    "organelles": {
+     "mito": 6
+    }
+   },
+   "features": [
+    "말초신경 축삭 하나를 감싸 수초 한 마디를 만든다(감싼 모양은 Test C·말초신경 장면)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.schwann_cell",
+   "cl_id": "CL:0002573",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.schwann.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.oligodendrocyte",
+   "name_ko": "희소돌기아교세포",
+   "name_en": "oligodendrocyte",
+   "group": "nervous",
+   "archetype": "branched",
+   "size_um": 12,
+   "params": {
+    "d": 10,
+    "processes": 5,
+    "len": 4.5,
+    "endfeet": true,
+    "mat": "glia"
+   },
+   "features": [
+    "여러 축삭의 수초를 만드는 돌기(끝의 판 = 수초 시작점 표시)"
+   ],
+   "parts": [
+    "membrane",
+    "endfeet",
+    "nucleus",
+    "nucleolus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.oligodendrocyte",
+   "cl_id": "CL:0000128",
+   "used_in": [
+    "tis.nervous"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.oligodendrocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.astrocyte",
+   "name_ko": "별아교세포",
+   "name_en": "astrocyte",
+   "group": "nervous",
+   "archetype": "branched",
+   "size_um": 40,
+   "params": {
+    "d": 10,
+    "processes": 14,
+    "len": 4.0,
+    "endfeet": true,
+    "mat": "astro"
+   },
+   "features": [
+    "별 모양 돌기",
+    "혈관발(모세혈관을 감싸는 끝)"
+   ],
+   "parts": [
+    "membrane",
+    "endfeet",
+    "nucleus",
+    "nucleolus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.astrocyte",
+   "cl_id": "CL:0000127",
+   "used_in": [
+    "tis.nervous"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.astrocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.microglia",
+   "name_ko": "미세아교세포",
+   "name_en": "microglial cell",
+   "group": "nervous",
+   "archetype": "branched",
+   "size_um": 15,
+   "params": {
+    "d": 6,
+    "scale": [
+     1.4,
+     0.8,
+     0.7
+    ],
+    "processes": 7,
+    "len": 4.0,
+    "mat": "microglia",
+    "organelles": {
+     "lysosome": 6
+    }
+   },
+   "features": [
+    "작은 세포체, 가지 많은 돌기(감시 상태)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "lysosomes"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.microglial_cell",
+   "cl_id": "CL:0000129",
+   "used_in": [
+    "tis.nervous"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.microglia.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.type1_pneumocyte",
+   "name_ko": "제1형 폐포세포",
+   "name_en": "type I pneumocyte",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 50,
+   "params": {
+    "r": 25,
+    "h": 0.6,
+    "nucleus": {
+     "rx": 0.12,
+     "rz": 2.5,
+     "z": 0.6,
+     "nucleolus": false
+    },
+    "organelles": {
+     "vesicle": 10,
+     "vesicle_scale": 0.5
+    }
+   },
+   "features": [
+    "매우 얇게 퍼진 세포(기체 교환면)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [
+    "fu.alveolar_acinus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.type1_pneumocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.type2_pneumocyte",
+   "name_ko": "제2형 폐포세포",
+   "name_en": "type II pneumocyte",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 10,
+   "params": {
+    "r": 5,
+    "h": 9,
+    "microvilli": 30,
+    "mv_len": 0.6,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.22,
+     "z": 0.35
+    },
+    "organelles": {
+     "granules": {
+      "n": 14,
+      "r": 0.6,
+      "mat": "surfactant"
+     },
+     "mito": 8,
+     "rer": 2,
+     "rer_w": 3,
+     "rer_h": 2,
+     "rer_offset": [
+      0,
+      0,
+      -2
+     ]
+    }
+   },
+   "features": [
+    "입방형, 층판소체(표면활성제 저장)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules",
+    "rough_er",
+    "ribosomes",
+    "microvilli"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [
+    "fu.alveolar_acinus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.type2_pneumocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.alveolar_macrophage",
+   "name_ko": "폐포대식세포",
+   "name_en": "alveolar macrophage",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 20,
+   "params": {
+    "d": 18,
+    "ruffle": 0.25,
+    "processes": 5,
+    "process_len": 1.0,
+    "nucleus": {
+     "r": 0.28,
+     "offset": [
+      0.25,
+      0,
+      0
+     ]
+    },
+    "organelles": {
+     "lysosome": 25,
+     "lysosome_scale": 1.6,
+     "vesicle": 14,
+     "vesicle_scale": 3,
+     "mito": 10
+    }
+   },
+   "features": [
+    "폐포 안 대식세포(먼지 세포)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lysosomes",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.alveolar_macrophage",
+   "cl_id": "CL:0000583",
+   "used_in": [
+    "fu.alveolar_acinus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.alveolar_macrophage.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.hepatocyte",
+   "name_ko": "간세포",
+   "name_en": "hepatocyte",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 25,
+   "params": {
+    "r": 12,
+    "h": 22,
+    "nucleus": {
+     "rx": 0.32,
+     "rz": 0.18,
+     "z": 0.5
+    },
+    "organelles": {
+     "mito": 50,
+     "mito_size": 0.9,
+     "rer": 3,
+     "rer_w": 7,
+     "rer_h": 4,
+     "rer_offset": [
+      3,
+      0,
+      -4
+     ],
+     "golgi": true,
+     "golgi_r": 1.5,
+     "golgi_offset": [
+      -4,
+      0,
+      4
+     ],
+     "peroxisome": 25,
+     "lysosome": 10,
+     "lipid": 4
+    }
+   },
+   "features": [
+    "다면체 세포, 많은 미토콘드리아·과산화소체",
+    "실제로는 두핵 세포도 흔함(여기서는 한 핵)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lysosomes",
+    "peroxisomes",
+    "lipid_droplets",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.hepatocyte",
+   "cl_id": "CL:0000182",
+   "used_in": [
+    "fu.hepatic_lobule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.hepatocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.proximal_tubule",
+   "name_ko": "근위세뇨관 상피세포",
+   "name_en": "proximal tubule epithelial cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 15,
+   "params": {
+    "r": 6,
+    "h": 14,
+    "microvilli": 90,
+    "mv_len": 2.5,
+    "nucleus": {
+     "rx": 0.42,
+     "rz": 0.18,
+     "z": 0.45
+    },
+    "organelles": {
+     "mito": 45,
+     "mito_size": 1.1,
+     "lysosome": 10,
+     "vesicle": 20
+    }
+   },
+   "features": [
+    "솔가장자리(미세융모)",
+    "바닥 쪽 많은 미토콘드리아(능동수송)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lysosomes",
+    "vesicles",
+    "microvilli"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.epithelial_cell_of_proximal_tubule",
+   "cl_id": "CL:0002306",
+   "used_in": [
+    "fu.proximal_tubule_section"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.proximal_tubule.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.distal_tubule",
+   "name_ko": "원위세뇨관 상피세포",
+   "name_en": "distal tubule epithelial cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 12,
+   "params": {
+    "r": 5,
+    "h": 10,
+    "microvilli": 12,
+    "mv_len": 0.4,
+    "nucleus": {
+     "rx": 0.42,
+     "rz": 0.2,
+     "z": 0.55
+    },
+    "organelles": {
+     "mito": 35
+    }
+   },
+   "features": [
+    "솔가장자리 없음(짧은 미세융모만)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "microvilli"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.kidney_distal_convoluted_tubule_epithelial_cell",
+   "cl_id": "CL:1000849",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.distal_tubule.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.collecting_duct_principal",
+   "name_ko": "집합관 주세포",
+   "name_en": "collecting duct principal cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 10,
+   "params": {
+    "r": 5,
+    "h": 9,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.22,
+     "z": 0.5
+    },
+    "organelles": {
+     "mito": 8,
+     "vesicle": 25,
+     "vesicle_scale": 0.8
+    }
+   },
+   "features": [
+    "물통로(아쿠아포린-2) 소포 — ADH 작용 표시 지점"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.kidney_collecting_duct_principal_cell",
+   "cl_id": "CL:1001431",
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/cell.collecting_duct_principal.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.podocyte",
+   "name_ko": "족세포",
+   "name_en": "podocyte",
+   "group": "organ",
+   "archetype": "podocyte",
+   "size_um": 20,
+   "params": {
+    "d": 8
+   },
+   "features": [
+    "1차 돌기·발돌기(여과틈)"
+   ],
+   "parts": [
+    "cell_body",
+    "primary_processes",
+    "foot_processes_pedicels",
+    "nucleus",
+    "nucleolus"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.podocyte",
+   "cl_id": "CL:0000653",
+   "used_in": [
+    "fu.renal_corpuscle"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.podocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.pancreatic_alpha",
+   "name_ko": "췌장 알파세포",
+   "name_en": "pancreatic A cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 12,
+   "params": {
+    "r": 5,
+    "h": 10,
+    "nucleus": {
+     "rx": 0.42,
+     "rz": 0.2,
+     "z": 0.5
+    },
+    "organelles": {
+     "granules": {
+      "n": 45,
+      "r": 0.22,
+      "mat": "granule_red"
+     },
+     "mito": 6,
+     "golgi": true
+    }
+   },
+   "features": [
+    "글루카곤 분비 과립"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.pancreatic_a_cell",
+   "cl_id": "CL:0000171",
+   "used_in": [
+    "fu.pancreas_islet"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.pancreatic_alpha.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.pancreatic_beta",
+   "name_ko": "췌장 베타세포",
+   "name_en": "pancreatic B cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 12,
+   "params": {
+    "r": 5,
+    "h": 10,
+    "nucleus": {
+     "rx": 0.42,
+     "rz": 0.2,
+     "z": 0.5
+    },
+    "organelles": {
+     "granules": {
+      "n": 60,
+      "r": 0.2,
+      "mat": "granule_blue"
+     },
+     "mito": 8,
+     "golgi": true,
+     "rer": 2,
+     "rer_w": 3,
+     "rer_h": 2
+    }
+   },
+   "features": [
+    "인슐린 분비 과립"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.type_b_pancreatic_cell",
+   "cl_id": "CL:0000169",
+   "used_in": [
+    "fu.pancreas_islet"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.pancreatic_beta.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.pancreatic_delta",
+   "name_ko": "췌장 델타세포",
+   "name_en": "pancreatic D cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 12,
+   "params": {
+    "r": 4.5,
+    "h": 9,
+    "nucleus": {
+     "rx": 0.42,
+     "rz": 0.2,
+     "z": 0.5
+    },
+    "organelles": {
+     "granules": {
+      "n": 30,
+      "r": 0.24,
+      "mat": "granule_pale"
+     },
+     "mito": 5
+    }
+   },
+   "features": [
+    "소마토스타틴 분비 과립"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.pancreatic_d_cell",
+   "cl_id": "CL:0000173",
+   "used_in": [
+    "fu.pancreas_islet"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.pancreatic_delta.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.parietal",
+   "name_ko": "벽세포",
+   "name_en": "parietal cell",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 25,
+   "params": {
+    "d": 22,
+    "scale": [
+     1,
+     1,
+     1.1
+    ],
+    "nucleus": {
+     "r": 0.22
+    },
+    "organelles": {
+     "mito": 70,
+     "mito_size": 1.2,
+     "vesicle": 40,
+     "vesicle_scale": 1.3
+    }
+   },
+   "features": [
+    "많은 미토콘드리아",
+    "세포내 세관·관소포(H⁺/K⁺-ATPase) — 소포로 단순화"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "vesicles"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.parietal_cell",
+   "cl_id": "CL:0000162",
+   "used_in": [
+    "fu.gastric_gland"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.parietal.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.chief",
+   "name_ko": "주세포(위)",
+   "name_en": "chief cell of stomach",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 15,
+   "params": {
+    "r": 5,
+    "h": 14,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.16,
+     "z": 0.25
+    },
+    "organelles": {
+     "rer": 5,
+     "rer_w": 6,
+     "rer_h": 3,
+     "rer_offset": [
+      0,
+      0,
+      -3
+     ],
+     "granules": {
+      "n": 30,
+      "r": 0.4,
+      "mat": "granule_pale"
+     },
+     "golgi": true,
+     "golgi_offset": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "features": [
+    "바닥 쪽 거친면소포체",
+    "꼭대기 효소원 과립(펩시노젠)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "granules",
+    "rough_er",
+    "ribosomes",
+    "golgi"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.peptic_cell",
+   "cl_id": "CL:0000155",
+   "used_in": [
+    "fu.gastric_gland",
+    "fu.pancreas_islet",
+    "tis.glandular"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.chief.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.enterocyte",
+   "name_ko": "장상피세포(흡수세포)",
+   "name_en": "enterocyte",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 25,
+   "params": {
+    "r": 4,
+    "h": 22,
+    "microvilli": 70,
+    "mv_len": 1.2,
+    "nucleus": {
+     "rx": 0.5,
+     "rz": 0.14,
+     "z": 0.3
+    },
+    "organelles": {
+     "mito": 20,
+     "lipid": 3,
+     "golgi": true,
+     "golgi_offset": [
+      0,
+      0,
+      3
+     ]
+    }
+   },
+   "features": [
+    "솔가장자리(미세융모)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lipid_droplets",
+    "golgi",
+    "microvilli"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.enterocyte",
+   "cl_id": "CL:0000584",
+   "used_in": [
+    "fu.villus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.enterocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.kupffer",
+   "name_ko": "쿠퍼세포",
+   "name_en": "Kupffer cell",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 15,
+   "params": {
+    "d": 14,
+    "scale": [
+     1.5,
+     0.8,
+     0.6
+    ],
+    "processes": 4,
+    "process_len": 1.2,
+    "nucleus": {
+     "r": 0.3
+    },
+    "organelles": {
+     "lysosome": 18,
+     "mito": 6
+    }
+   },
+   "features": [
+    "간굴모세혈관 안 대식세포"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lysosomes"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.kupffer_cell",
+   "cl_id": "CL:0000091",
+   "used_in": [
+    "fu.hepatic_lobule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.kupffer.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.keratinocyte",
+   "name_ko": "각질형성세포",
+   "name_en": "keratinocyte",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 15,
+   "params": {
+    "r": 7,
+    "h": 10,
+    "melanin": 10,
+    "nucleus": {
+     "rx": 0.4,
+     "rz": 0.25,
+     "z": 0.45
+    },
+    "organelles": {
+     "mito": 6
+    }
+   },
+   "features": [
+    "다각형 세포, 핵 위 멜라닌 덮개(멜라닌세포에서 받은 과립)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "melanin_granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.keratinocyte",
+   "cl_id": "CL:0000312",
+   "used_in": [
+    "fu.skin",
+    "tis.stratified_squamous"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.keratinocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.melanocyte",
+   "name_ko": "멜라닌세포",
+   "name_en": "melanocyte",
+   "group": "organ",
+   "archetype": "branched",
+   "size_um": 20,
+   "params": {
+    "d": 8,
+    "processes": 6,
+    "len": 3.0,
+    "mat": "membrane",
+    "organelles": {
+     "granules": {
+      "n": 40,
+      "r": 0.2,
+      "mat": "melanin"
+     }
+    }
+   },
+   "features": [
+    "가지 돌기로 멜라닌소체를 각질형성세포에 넘긴다"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.melanocyte",
+   "cl_id": "CL:0000148",
+   "used_in": [
+    "fu.skin"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.melanocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.thyroid_follicular",
+   "name_ko": "갑상샘소포세포",
+   "name_en": "thyroid follicular cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 12,
+   "params": {
+    "r": 5,
+    "h": 9,
+    "microvilli": 15,
+    "mv_len": 0.5,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.22,
+     "z": 0.45
+    },
+    "organelles": {
+     "rer": 2,
+     "rer_w": 3,
+     "rer_h": 2,
+     "golgi": true,
+     "vesicle": 15,
+     "lysosome": 6
+    }
+   },
+   "features": [
+    "입방형(활동성에 따라 높이 다름)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "lysosomes",
+    "vesicles",
+    "rough_er",
+    "ribosomes",
+    "golgi",
+    "microvilli"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": false,
+   "registry_concept_id": "ana.thyroid_follicular_cell",
+   "cl_id": "CL:0002258",
+   "used_in": [
+    "fu.thyroid_follicles"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.thyroid_follicular.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.parafollicular",
+   "name_ko": "소포곁세포(C세포)",
+   "name_en": "parafollicular cell",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 14,
+   "params": {
+    "d": 12,
+    "scale": [
+     1.2,
+     1,
+     0.9
+    ],
+    "nucleus": {
+     "r": 0.3
+    },
+    "organelles": {
+     "granules": {
+      "n": 40,
+      "r": 0.15,
+      "mat": "granule_pale"
+     },
+     "mito": 5
+    }
+   },
+   "features": [
+    "칼시토닌 과립"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "granules"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.parafollicular_cell",
+   "cl_id": "CL:0000570",
+   "used_in": [
+    "fu.thyroid_follicles"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.parafollicular.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.sertoli",
+   "name_ko": "세르톨리세포",
+   "name_en": "Sertoli cell",
+   "group": "organ",
+   "archetype": "prism",
+   "size_um": 70,
+   "params": {
+    "r": 8,
+    "h": 60,
+    "nucleus": {
+     "rx": 0.45,
+     "rz": 0.07,
+     "z": 0.12
+    },
+    "organelles": {
+     "mito": 15,
+     "lipid": 6,
+     "ser": 0
+    }
+   },
+   "features": [
+    "정세관 바닥에서 내강까지 뻗은 키 큰 세포(정자세포를 지지)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lipid_droplets"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.sertoli_cell",
+   "cl_id": "CL:0000216",
+   "used_in": [
+    "fu.seminiferous_tubule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.sertoli.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.leydig",
+   "name_ko": "레이디히세포",
+   "name_en": "Leydig cell",
+   "group": "organ",
+   "archetype": "round",
+   "size_um": 18,
+   "params": {
+    "d": 16,
+    "scale": [
+     1.2,
+     1,
+     0.9
+    ],
+    "nucleus": {
+     "r": 0.28
+    },
+    "organelles": {
+     "lipid": 14,
+     "mito": 12
+    }
+   },
+   "features": [
+    "간질 세포, 지질 방울(스테로이드 합성)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "lipid_droplets"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.leydig_cell",
+   "cl_id": "CL:0000178",
+   "used_in": [
+    "fu.seminiferous_tubule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.leydig.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.spermatozoon",
+   "name_ko": "정자",
+   "name_en": "sperm",
+   "group": "organ",
+   "archetype": "sperm",
+   "size_um": 55,
+   "params": {},
+   "features": [
+    "머리(핵·첨체), 중간부(미토콘드리아 나선), 꼬리(편모)",
+    "꼬리는 실제(약 50 µm)보다 짧게 그림"
+   ],
+   "parts": [
+    "head_nucleus",
+    "acrosome",
+    "midpiece",
+    "mitochondrial_sheath",
+    "flagellum"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.sperm",
+   "cl_id": "CL:0000019",
+   "used_in": [
+    "fu.seminiferous_tubule"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.spermatozoon.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "cell.oocyte",
+   "name_ko": "난자(이차 난모세포)",
+   "name_en": "oocyte",
+   "group": "organ",
+   "archetype": "oocyte",
+   "size_um": 110,
+   "params": {
+    "d": 100
+   },
+   "features": [
+    "투명대, 부챗살관(과립막세포)"
+   ],
+   "parts": [
+    "membrane",
+    "nucleus",
+    "nucleolus",
+    "mitochondria",
+    "vesicles",
+    "zona_pellucida",
+    "corona_radiata_cells"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": "ana.oocyte",
+   "cl_id": "CL:0000023",
+   "used_in": [
+    "fu.ovarian_follicles"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/cell.oocyte.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  }
+ ]
+}

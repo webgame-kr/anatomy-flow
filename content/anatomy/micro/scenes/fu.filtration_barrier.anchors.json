@@ -1,0 +1,49 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.filtration_barrier.blood",
+   "scene_id": "micro:fu.filtration_barrier",
+   "anatomical_id": "fu.filtration_barrier",
+   "object": {
+    "asset_id": "micro-fu-filtration-barrier",
+    "node": "capillary_lumen"
+   },
+   "object_id": "micro-fu-filtration-barrier/capillary_lumen",
+   "name_ko": "혈액 쪽",
+   "name_en": "compartment",
+   "position": [
+    0.0,
+    -0.5,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "compartment",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.filtration_barrier.filtrate",
+   "scene_id": "micro:fu.filtration_barrier",
+   "anatomical_id": "fu.filtration_barrier",
+   "object": {
+    "asset_id": "micro-fu-filtration-barrier",
+    "node": "urinary_space"
+   },
+   "object_id": "micro-fu-filtration-barrier/urinary_space",
+   "name_ko": "여과액 쪽",
+   "name_en": "compartment",
+   "position": [
+    0.0,
+    1.625,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "compartment",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

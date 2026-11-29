@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "scene_id": "mt_d",
+ "verification_status": "CONCEPTUAL",
+ "description": "근절 수축 클립(필라멘트 길이 그대로, 겹침만 변화)",
+ "units": {
+  "time": "ms"
+ },
+ "groups": [],
+ "animations": [
+  {
+   "animation_id": "md.contract",
+   "target_id": "micro-fu-sarcomere",
+   "animation_type": "clip",
+   "clip_name": "contract",
+   "loop": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "가는 필라멘트가 M선 쪽으로 미끄러지고 Z선이 가까워진다. 필라멘트 길이는 바뀌지 않는다."
+  }
+ ],
+ "structures": [],
+ "timelines": []
+}

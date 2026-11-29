@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "scene_id": "mt_b",
+ "note": "엔진 연동 시범 장면(STEP 05-C). 입자 움직임은 교육용 연출이며 확산·여과·분자 동역학 계산이 아니다. 입자 수·속도는 실제 값이 아니다.",
+ "particle_types": {
+  "filtrate": {
+   "render": "points",
+   "size": 0.03,
+   "color": "#e8c43a",
+   "name_ko": "여과되는 작은 물질(물·이온·포도당 표시)"
+  },
+  "protein": {
+   "render": "points",
+   "size": 0.06,
+   "color": "#8e4ec6",
+   "name_ko": "혈장 단백질(여과되지 않음, 표시용)"
+  },
+  "red_blood_cell": {
+   "render": "mesh",
+   "model": "rbc",
+   "size": 0.5,
+   "color": "#c7253e",
+   "states": {
+    "oxygenated": "#d62839",
+    "deoxygenated": "#8a1c3c"
+   },
+   "orient": "tangent"
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.filter",
+   "particle_type": "filtrate",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "source": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "emission_rate": 50,
+   "max_particles": 500,
+   "lifetime": [
+    3,
+    5
+   ],
+   "speed": [
+    0.1,
+    0.16
+   ],
+   "motion": {
+    "mode": "diffuse",
+    "end": "die",
+    "targets": [
+     [
+      0.0,
+      -1.125,
+      0.0
+     ],
+     [
+      0.875,
+      -0.5,
+      0.0
+     ],
+     [
+      -0.875,
+      -0.5,
+      0.0
+     ]
+    ],
+    "target_radius": 0.08
+   }
+  },
+  {
+   "emitter_id": "em.flow_out",
+   "particle_type": "filtrate",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mb.filtrate",
+   "emission_rate": 8,
+   "max_particles": 60,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.18,
+    0.25
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.06
+   }
+  },
+  {
+   "emitter_id": "em.blood",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mb.blood",
+   "emission_rate": 1.0,
+   "max_particles": 8,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.25,
+    0.3
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.04
+   }
+  },
+  {
+   "emitter_id": "em.protein",
+   "particle_type": "protein",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "source": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.625,
+    0.625,
+    0.625
+   ],
+   "emission_rate": 6,
+   "max_particles": 40,
+   "lifetime": [
+    2,
+    4
+   ],
+   "speed": [
+    0.02,
+    0.04
+   ],
+   "motion": {
+    "mode": "diffuse",
+    "end": "die",
+    "targets": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "target_radius": 0.3
+   }
+  }
+ ]
+}

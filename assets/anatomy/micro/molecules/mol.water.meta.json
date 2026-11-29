@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-mol-water",
+ "micro_id": "mol.water",
+ "file": "assets/anatomy/micro/molecules/mol.water.glb",
+ "sha256": "3cc9ac62004ed4baf0014c3b33b9a138b8b140f5dbef93099d9f2ec57b463ed8",
+ "level": "MOLECULE",
+ "model_origin": "REFERENCE_COORDINATES",
+ "verification_status": "SOURCE_CONFIRMED",
+ "source": "PDB Chemical Component Dictionary HOH (이상 좌표, CC0)",
+ "license": "CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.1 nm",
+ "generator": {
+  "seed": 1,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "mol.water.ball_O",
+   "nodes": [
+    "molwaterballO"
+   ]
+  },
+  {
+   "id": "mol.water.ball_H",
+   "nodes": [
+    "molwaterballH"
+   ]
+  },
+  {
+   "id": "mol.water.bonds",
+   "nodes": [
+    "molwaterbonds"
+   ]
+  },
+  {
+   "id": "mol.water.spacefill_O",
+   "nodes": [
+    "molwaterspacefillO"
+   ]
+  },
+  {
+   "id": "mol.water.spacefill_H",
+   "nodes": [
+    "molwaterspacefillH"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "asset_id": "micro-cell-hepatocyte",
+ "micro_id": "cell.hepatocyte",
+ "file": "assets/anatomy/micro/cells/cell.hepatocyte.glb",
+ "sha256": "46144719070e5cc28a8c63fe82535a90b685c3a3dd41ea735555a2f3673d3926",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 25 µm",
+ "generator": {
+  "seed": 1036,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.hepatocyte.membrane",
+   "nodes": [
+    "cellhepatocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.nucleus",
+   "nodes": [
+    "cellhepatocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.nucleolus",
+   "nodes": [
+    "cellhepatocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.mitochondria",
+   "nodes": [
+    "cellhepatocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.lysosomes",
+   "nodes": [
+    "cellhepatocytelysosomes"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.peroxisomes",
+   "nodes": [
+    "cellhepatocyteperoxisomes"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.lipid_droplets",
+   "nodes": [
+    "cellhepatocytelipid"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.rough_er",
+   "nodes": [
+    "cellhepatocyterer"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.ribosomes",
+   "nodes": [
+    "cellhepatocyterer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.hepatocyte.golgi",
+   "nodes": [
+    "cellhepatocytegolgi"
+   ]
+  }
+ ]
+}

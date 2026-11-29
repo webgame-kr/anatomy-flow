@@ -1,0 +1,59 @@
+{
+ "asset_id": "micro-org-er-golgi",
+ "micro_id": "org.er_golgi",
+ "file": "assets/anatomy/micro/organelles/org.er_golgi.glb",
+ "sha256": "f3ab76464828b44ae5f1384f27ee58ae54bfd68c0664443394239bea71316576",
+ "level": "ORGANELLE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm",
+ "generator": {
+  "seed": 504,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "er_golgi",
+   "um_per_m": 2,
+   "seed": 504
+  }
+ },
+ "components": [
+  {
+   "id": "org.er_golgi.rough_er",
+   "nodes": [
+    "rough_er"
+   ]
+  },
+  {
+   "id": "org.er_golgi.ribosomes",
+   "nodes": [
+    "bound_ribosomes"
+   ]
+  },
+  {
+   "id": "org.er_golgi.smooth_er",
+   "nodes": [
+    "smooth_er"
+   ]
+  },
+  {
+   "id": "org.er_golgi.golgi",
+   "nodes": [
+    "golgi_cisternae"
+   ]
+  },
+  {
+   "id": "org.er_golgi.er_to_golgi_vesicles",
+   "nodes": [
+    "er_to_golgi_vesicles"
+   ]
+  },
+  {
+   "id": "org.er_golgi.secretory_vesicles",
+   "nodes": [
+    "secretory_vesicles"
+   ]
+  }
+ ]
+}

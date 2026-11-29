@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "scene_id": "mt_a",
+ "note": "엔진 연동 시범 장면(STEP 05-C). 입자 움직임은 교육용 연출이며 확산·여과·분자 동역학 계산이 아니다. 입자 수·속도는 실제 값이 아니다.",
+ "particle_types": {
+  "oxygen": {
+   "render": "points",
+   "size": 0.035,
+   "color": "#2f8cff",
+   "name_ko": "O₂ (표시용 점)"
+  },
+  "carbon_dioxide": {
+   "render": "points",
+   "size": 0.035,
+   "color": "#9aa0aa",
+   "name_ko": "CO₂ (표시용 점)"
+  },
+  "red_blood_cell": {
+   "render": "mesh",
+   "model": "rbc",
+   "size": 0.5,
+   "color": "#c7253e",
+   "states": {
+    "oxygenated": "#d62839",
+    "deoxygenated": "#8a1c3c"
+   },
+   "orient": "tangent"
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.o2",
+   "particle_type": "oxygen",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "source": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "size": [
+    2.25,
+    0.4,
+    1.25
+   ],
+   "emission_rate": 40,
+   "max_particles": 400,
+   "lifetime": [
+    3,
+    5
+   ],
+   "speed": [
+    0.12,
+    0.2
+   ],
+   "motion": {
+    "mode": "diffuse",
+    "end": "die",
+    "targets": [
+     [
+      -0.5,
+      -0.4,
+      0.0
+     ],
+     [
+      0.5,
+      -0.4,
+      0.0
+     ],
+     [
+      0.0,
+      -0.4,
+      -0.25
+     ]
+    ],
+    "target_radius": 0.1
+   }
+  },
+  {
+   "emitter_id": "em.co2",
+   "particle_type": "carbon_dioxide",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "source": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "size": [
+    2.25,
+    0.3,
+    1.25
+   ],
+   "emission_rate": 30,
+   "max_particles": 300,
+   "lifetime": [
+    3,
+    5
+   ],
+   "speed": [
+    0.12,
+    0.2
+   ],
+   "motion": {
+    "mode": "diffuse",
+    "end": "die",
+    "targets": [
+     [
+      -0.5,
+      0.4,
+      0.0
+     ],
+     [
+      0.5,
+      0.45,
+      0.0
+     ],
+     [
+      0.0,
+      0.425,
+      0.25
+     ]
+    ],
+    "target_radius": 0.1
+   }
+  },
+  {
+   "emitter_id": "em.rbc",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "ma.cap",
+   "emission_rate": 0.6,
+   "max_particles": 6,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.2,
+    0.25
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.05
+   }
+  }
+ ]
+}

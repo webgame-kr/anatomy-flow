@@ -1,0 +1,65 @@
+{
+ "asset_id": "micro-org-nucleus",
+ "micro_id": "org.nucleus",
+ "file": "assets/anatomy/micro/organelles/org.nucleus.glb",
+ "sha256": "cf2f3f4ef264e35c3d6cbd12def24cc2c9105b8acea2426df175bad004677a5e",
+ "level": "ORGANELLE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm",
+ "generator": {
+  "seed": 502,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "nucleus_detail",
+   "um_per_m": 2,
+   "seed": 502
+  }
+ },
+ "components": [
+  {
+   "id": "org.nucleus.outer_nuclear_membrane",
+   "nodes": [
+    "outer_nuclear_membrane"
+   ]
+  },
+  {
+   "id": "org.nucleus.inner_nuclear_membrane",
+   "nodes": [
+    "inner_nuclear_membrane"
+   ]
+  },
+  {
+   "id": "org.nucleus.nuclear_lamina",
+   "nodes": [
+    "nuclear_lamina"
+   ]
+  },
+  {
+   "id": "org.nucleus.nuclear_pores",
+   "nodes": [
+    "nuclear_pore_complexes"
+   ]
+  },
+  {
+   "id": "org.nucleus.nucleolus",
+   "nodes": [
+    "nucleolus"
+   ]
+  },
+  {
+   "id": "org.nucleus.heterochromatin",
+   "nodes": [
+    "heterochromatin"
+   ]
+  },
+  {
+   "id": "org.nucleus.euchromatin",
+   "nodes": [
+    "euchromatin"
+   ]
+  }
+ ]
+}

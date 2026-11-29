@@ -8,7 +8,7 @@
 - 로드맵: `docs/development/ROADMAP.md`
 - 계통별 모델 보유 현황: `docs/development/ANATOMY_COVERAGE.md`
 
-**현재 단계: STEP 05-B 완료 → 다음 STEP 05-C(조직·세포·분자 모델)**
+**현재 단계: STEP 05-C 완료 → 다음 STEP 05-D(관계·연결 데이터)**
 - 지금 3D 모델과 학습 콘텐츠는 **심혈관계 중심**입니다.
 - 다른 계통 모델은 원본 자료 조사만 했고, 아직 변환하지 않았습니다.
 - 모든 모델과 콘텐츠는 전문가 검토 전입니다.
@@ -24,7 +24,8 @@
 - **STEP 04-D:** 입자 엔진(InstancedMesh·Points·Emitter·Object Pool), 에셋 매니페스트·캐시·지연 로딩·LOD, 그래픽 품질, 성능 모니터 (`docs/development/STEP_04D_REPORT.md`)
 - **STEP 05-A:** 전신 해부학 DB(17,419 개념·관계 38,414, BodyParts3D·Uberon·HRA·Z-Anatomy), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·폐엽 연결 (`docs/development/STEP_05A_REPORT.md`)
 - **STEP 05-B:** 전신 모델 라이브러리(BodyParts3D element 2,229개·Z-Anatomy 보완, GLB 74개 31 MB), Explorer 전신 Atlas — 11개 계통 레이어·계층 트리·영역 보기·주변 구조 보기 (`docs/development/STEP_05B_REPORT.md`)
-- **다음 단계:** STEP 05-C~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
+- **STEP 05-C:** 미세 구조 라이브러리 — 조직 19·기능 단위 29·세포 56·세포소기관 9·막 1·분자 38(PDB 실험 구조 20, CCD 18), GLB 152개 15 MB, Tissue Assembly System, Explorer `?scene=micro`, Sandbox 시험 장면 MTA~MTG (`docs/development/STEP_05C_REPORT.md`)
+- **다음 단계:** STEP 05-D~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
 
 3D 해부학 모델 출처: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형 내역은 `assets/licenses/bodyparts3d.md`)
 
@@ -232,6 +233,39 @@ commands = [
 
 - 검증은 두 번 합니다. Python(`scene_commands.validate`)과 JavaScript(`command-runner`)가 각각 명령 종류, 대상 ID, 값을 검사합니다.
 - 잘못된 명령은 로그에 남기고 건너뛰며, 나머지 명령은 계속 실행합니다.
+
+## STEP 05-C 미세 구조 라이브러리 (조직·세포·분자)
+
+> 모든 미세 장면은 장기 안 위치에 정합하지 않은 **독립 확대 장면**입니다. 세포·조직·기능 단위는 절차 생성 교육용 개념 모델(PROCEDURAL_CONCEPTUAL)이고, 분자는 RCSB PDB 실험 구조(EXPERIMENTAL_STRUCTURE) 또는 CCD 표준 좌표(REFERENCE_COORDINATES)입니다. 색은 의사색입니다. 분자 동역학 시뮬레이션이 아닙니다. 전문가 검토 전입니다.
+
+- **화면:** `explorer.html?scene=micro&id=<모델 ID>`
+  - 왼쪽: 수준별 모델 목록
+  - 위: 배지(배율·출처 상태·검증 상태·상위/하위 수준 링크)
+  - 오른쪽: 구성 요소 선택. Atlas 장기 정보 패널의 "▼ 미세 구조로 확대" 링크로 들어온다.
+  - 예: `?scene=micro&id=org.cell_overview`, `?id=fu.nephron`, `?id=mem.plasma_membrane_transport`, `?id=mol.hemoglobin_oxy`
+- **Sandbox 시험 장면:** `index.html?scene=mt_a` … `mt_g`
+  - A 가스 교환 · B 사구체 여과 · C 신경 전달 · D 근수축(클립) · E 융모 흡수 · F 피부 · G 막 수송
+- **모델:** `assets/anatomy/micro/{cells,organelles,membranes,tissues,functional-units,molecules}/*.glb`(+ `*.meta.json`)
+- **데이터:** `content/anatomy/micro/`(index·catalog·scenes·scale-transitions), 결과물 `docs/development/MICRO_*`·`CELL_MODEL_LIBRARY.json`·`TISSUE_ASSEMBLY_CATALOG.json`·`MOLECULAR_ASSET_REGISTRY.csv`
+- **만들기 (개발 도구, Blender·raw-data/pdb 필요):**
+
+  ```powershell
+  python tools/anatomy/micro_build.py
+  ```
+
+  ```powershell
+  python tools/anatomy/make_micro_scenes.py
+  ```
+
+  ```powershell
+  python tools/anatomy/make_micro_catalog.py
+  ```
+
+- **테스트:**
+
+  ```powershell
+  python tests/test_micro_library.py
+  ```
 
 ## STEP 05-B 전신 Atlas (모델 라이브러리)
 

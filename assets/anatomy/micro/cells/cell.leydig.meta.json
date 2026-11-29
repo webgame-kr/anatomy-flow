@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-leydig",
+ "micro_id": "cell.leydig",
+ "file": "assets/anatomy/micro/cells/cell.leydig.glb",
+ "sha256": "0105e1f52dd4eb135678e26b68bb5710a4d6efc7452139bbd621d316c2f03ce8",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 18 µm",
+ "generator": {
+  "seed": 1053,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.leydig.membrane",
+   "nodes": [
+    "cellleydigmembrane"
+   ]
+  },
+  {
+   "id": "cell.leydig.nucleus",
+   "nodes": [
+    "cellleydignucleus"
+   ]
+  },
+  {
+   "id": "cell.leydig.nucleolus",
+   "nodes": [
+    "cellleydignucleolus"
+   ]
+  },
+  {
+   "id": "cell.leydig.mitochondria",
+   "nodes": [
+    "cellleydigmitochondria"
+   ]
+  },
+  {
+   "id": "cell.leydig.lipid_droplets",
+   "nodes": [
+    "cellleydiglipid"
+   ]
+  }
+ ]
+}

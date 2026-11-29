@@ -1,0 +1,47 @@
+{
+ "asset_id": "micro-fu-placental-villus",
+ "micro_id": "fu.placental_villus",
+ "file": "assets/anatomy/micro/functional-units/fu.placental_villus.glb",
+ "sha256": "bbcfe4a4c08202066ff1ecb2cecfc10a39e0857e1bc451a35e625fb5c9881dd9",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+ "generator": {
+  "seed": 904,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "placental_villus",
+   "um_per_m": 400,
+   "seed": 904
+  }
+ },
+ "components": [
+  {
+   "id": "fu.placental_villus.intervillous_space",
+   "nodes": [
+    "intervillous_maternal_blood"
+   ]
+  },
+  {
+   "id": "fu.placental_villus.villi_trophoblast",
+   "nodes": [
+    "chorionic_villi_trophoblast"
+   ]
+  },
+  {
+   "id": "fu.placental_villus.fetal_capillaries",
+   "nodes": [
+    "fetal_capillaries"
+   ]
+  },
+  {
+   "id": "fu.placental_villus.chorionic_plate",
+   "nodes": [
+    "chorionic_plate"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 // 다중 스케일 장면 관리 (STEP 04-A)
-// - 수준(level): BODY, ORGAN, TISSUE, CELL, MOLECULAR. 수준마다 좌표 원점·단위·카메라·Actor 표시 크기를 따로 둔다.
+// - 수준(level): BODY, ORGAN, TISSUE, FUNCTIONAL_UNIT, CELL, ORGANELLE, MOLECULAR (05-C에서 둘 추가). 수준마다 좌표 원점·단위·카메라·Actor 표시 크기를 따로 둔다.
 //   지금 장면이 있는 수준: ORGAN(BodyParts3D 심혈관), TISSUE(개념 장면 content/micro/*.json). 나머지는 자리만 있다.
 // - 전환 때 유지하는 것: 학습 세션, 노드, 논리 Actor ID, 생리 상태(biological_state), 정답·오답 기록, 진행
 //   → Actor를 지우고 새로 만들지 않는다. 같은 Actor를 새 장면의 Checkpoint에 놓고 표시 크기만 바꾼다.
@@ -14,9 +14,12 @@ import * as THREE from 'three';
 export const LEVELS = {
   BODY: { name_ko: '몸 전체', unit_note: '1 장면 m = 실제 1 m', available: false },
   ORGAN: { name_ko: '기관', unit_note: '1 장면 m = 실제 1 m (BodyParts3D 실제 크기)', available: true },
-  TISSUE: { name_ko: '조직', unit_note: '장면별 배율 (개념 장면)', available: true },
-  CELL: { name_ko: '세포', unit_note: '-', available: false },
-  MOLECULAR: { name_ko: '분자', unit_note: '-', available: false },
+  TISSUE: { name_ko: '조직', unit_note: '장면별 배율 (개념 장면 · 05-C 조직 라이브러리)', available: true },
+  // STEP 05-C: 미세 구조 라이브러리(content/anatomy/micro/)에 장면이 생겼다. 학습 장면 전환(scale_change)에 쓰려면 장면을 register 해야 한다.
+  FUNCTIONAL_UNIT: { name_ko: '기능 단위', unit_note: '장면별 배율 (05-C 기능 단위, 독립 확대 장면)', available: true },
+  CELL: { name_ko: '세포', unit_note: '장면별 배율 (05-C 세포 라이브러리, 실제 µm × 배율)', available: true },
+  ORGANELLE: { name_ko: '세포소기관', unit_note: '장면별 배율 (05-C 세포소기관·막)', available: true },
+  MOLECULAR: { name_ko: '분자', unit_note: '장면별 배율 (05-C PDB 실험 구조·CCD 표준 좌표, Å × 배율)', available: true },
 };
 
 const ACTIONS = new Set(['scale_change']);

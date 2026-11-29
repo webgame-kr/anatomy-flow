@@ -1,0 +1,1348 @@
+{
+ "generated": "2026-11-29",
+ "summary": {
+  "micro_models": 152,
+  "by_level": {
+   "CELL": 56,
+   "ORGANELLE": 8,
+   "MEMBRANE": 2,
+   "TISSUE": 19,
+   "FUNCTIONAL_UNIT": 29,
+   "MOLECULAR_COMPLEX": 20,
+   "MOLECULE": 18
+  },
+  "observable_components": 1039,
+  "registry_linked_models": 108,
+  "registry_linked_components": 428,
+  "experimental_structures": 20,
+  "reference_coordinates": 18,
+  "procedural_conceptual": 114,
+  "predicted_structures": 0,
+  "imaging_derived": 0,
+  "expert_reviewed": 0,
+  "json_assemblies": 6,
+  "interaction_points": 98,
+  "files": 152,
+  "bytes": 15292676,
+  "triangles_stored": 2375694,
+  "checklist_items": 139,
+  "checklist_present": 124
+ },
+ "checklist": [
+  {
+   "section": "기본 조직",
+   "item": "단층편평상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.simple_squamous"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "단층입방상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.simple_cuboidal"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "단층원주상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.simple_columnar"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "거짓중층섬모원주상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.pseudostratified"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "중층편평상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.stratified_squamous"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "이행상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.transitional"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "샘상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.glandular"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "성긴결합조직",
+   "status": "PRESENT",
+   "models": [
+    "tis.loose_ct"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "치밀결합조직",
+   "status": "PRESENT",
+   "models": [
+    "tis.dense_regular_ct"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "지방조직",
+   "status": "PRESENT",
+   "models": [
+    "tis.adipose"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "연골",
+   "status": "PRESENT",
+   "models": [
+    "fu.articular_cartilage",
+    "tis.hyaline_cartilage"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "뼈조직",
+   "status": "PRESENT",
+   "models": [
+    "fu.bone_tissue"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "혈액",
+   "status": "PRESENT",
+   "models": [
+    "tis.blood"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "골격근",
+   "status": "PRESENT",
+   "models": [
+    "tis.skeletal_muscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "심장근",
+   "status": "PRESENT",
+   "models": [
+    "tis.cardiac_muscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "평활근",
+   "status": "PRESENT",
+   "models": [
+    "tis.smooth_muscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "신경조직",
+   "status": "PRESENT",
+   "models": [
+    "tis.nervous"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "세포외기질",
+   "status": "PRESENT",
+   "models": [
+    "tis.extracellular_matrix"
+   ],
+   "gap": null
+  },
+  {
+   "section": "기본 조직",
+   "item": "탄력연골·섬유연골",
+   "status": "MISSING",
+   "models": [],
+   "gap": "유리연골만 제작 — 다음 단계"
+  },
+  {
+   "section": "세포",
+   "item": "적혈구",
+   "status": "PRESENT",
+   "models": [
+    "cell.erythrocyte"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "혈소판",
+   "status": "PRESENT",
+   "models": [
+    "cell.platelet",
+    "tis.blood"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "백혈구 5종",
+   "status": "PRESENT",
+   "models": [
+    "cell.neutrophil",
+    "tis.blood"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "대식세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.macrophage"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "림프구 T·B·NK",
+   "status": "PRESENT",
+   "models": [
+    "cell.nk_cell"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "형질세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.plasma_cell"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "비만세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.mast_cell"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "가지세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.dendritic_cell"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "상피세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.squamous_epithelial"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "내피세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.endothelial"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "섬유아세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.fibroblast",
+    "tis.loose_ct"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "지방세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.adipocyte",
+    "fu.skin",
+    "tis.adipose"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "근육세포 3종",
+   "status": "PRESENT",
+   "models": [
+    "cell.cardiomyocyte",
+    "tis.cardiac_muscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "뼈세포 3종",
+   "status": "PRESENT",
+   "models": [
+    "cell.osteoclast",
+    "fu.bone_tissue"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "연골세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.chondrocyte",
+    "fu.articular_cartilage",
+    "tis.hyaline_cartilage"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "뉴런",
+   "status": "PRESENT",
+   "models": [
+    "cell.neuron_multipolar",
+    "tis.nervous"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "신경아교세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.astrocyte"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "폐포세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.type1_pneumocyte",
+    "cell.type2_pneumocyte"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "간세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.hepatocyte",
+    "fu.hepatic_lobule"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "발세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.podocyte",
+    "fu.renal_corpuscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "이자섬세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.pancreatic_beta"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "위 벽세포·주세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.parietal"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "장상피세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.enterocyte"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "각질세포·멜라닌세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.melanocyte",
+    "fu.skin"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "갑상샘세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.thyroid_follicular"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "생식세포·지지세포",
+   "status": "PRESENT",
+   "models": [
+    "cell.sertoli",
+    "fu.seminiferous_tubule"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "정자",
+   "status": "PRESENT",
+   "models": [
+    "cell.spermatozoon"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "난자",
+   "status": "PRESENT",
+   "models": [
+    "cell.oocyte",
+    "fu.ovarian_follicles"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포",
+   "item": "줄기세포(조혈 등)",
+   "status": "MISSING",
+   "models": [],
+   "gap": "형태 근거 정리 전 — 다음 단계"
+  },
+  {
+   "section": "세포",
+   "item": "감각수용세포(막대·원뿔·털세포)",
+   "status": "MISSING",
+   "models": [],
+   "gap": "감각기관 미세 구조는 다음 단계"
+  },
+  {
+   "section": "세포소기관",
+   "item": "세포막",
+   "status": "PRESENT",
+   "models": [
+    "mem.plasma_membrane_transport",
+    "org.cell_overview",
+    "org.vesicle_traffic"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "핵·핵막·핵공·핵소체",
+   "status": "PRESENT",
+   "models": [
+    "cell.alveolar_macrophage",
+    "cell.astrocyte",
+    "cell.b_lymphocyte",
+    "cell.cardiomyocyte",
+    "cell.chief"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "미토콘드리아",
+   "status": "PRESENT",
+   "models": [
+    "cell.alveolar_macrophage",
+    "cell.b_lymphocyte",
+    "cell.basophil",
+    "cell.cardiomyocyte",
+    "cell.chondrocyte"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "거친면·매끈면 소포체",
+   "status": "PRESENT",
+   "models": [
+    "cell.b_lymphocyte",
+    "cell.chief",
+    "cell.chondrocyte",
+    "cell.columnar_epithelial",
+    "cell.fibroblast"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "골지체",
+   "status": "PRESENT",
+   "models": [
+    "cell.chief",
+    "cell.chondrocyte",
+    "cell.columnar_epithelial",
+    "cell.cuboidal_epithelial",
+    "cell.enterocyte"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "리소좀",
+   "status": "PRESENT",
+   "models": [
+    "cell.alveolar_macrophage",
+    "cell.dendritic_cell",
+    "cell.hepatocyte",
+    "cell.kupffer",
+    "cell.macrophage"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "퍼옥시좀",
+   "status": "PRESENT",
+   "models": [
+    "cell.hepatocyte",
+    "org.cell_overview",
+    "org.lysosome_peroxisome"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "리보솜",
+   "status": "PRESENT",
+   "models": [
+    "cell.b_lymphocyte",
+    "cell.chief",
+    "cell.chondrocyte",
+    "cell.columnar_epithelial",
+    "cell.fibroblast"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "세포골격",
+   "status": "PRESENT",
+   "models": [
+    "cell.platelet",
+    "org.cytoskeleton"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "중심체",
+   "status": "PRESENT",
+   "models": [
+    "org.cell_overview",
+    "org.centrosome"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "섬모·편모",
+   "status": "PRESENT",
+   "models": [
+    "cell.ciliated_epithelial",
+    "cell.spermatozoon",
+    "fu.bronchiole_wall",
+    "tis.pseudostratified"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "미세융모",
+   "status": "PRESENT",
+   "models": [
+    "cell.distal_tubule",
+    "cell.enterocyte",
+    "cell.proximal_tubule",
+    "cell.thyroid_follicular",
+    "cell.type2_pneumocyte"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "소포·세포내섭취·세포외배출",
+   "status": "PRESENT",
+   "models": [
+    "cell.alveolar_macrophage",
+    "cell.collecting_duct_principal",
+    "cell.dendritic_cell",
+    "cell.endothelial",
+    "cell.macrophage"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "세포연접(밀착·부착·간극)",
+   "status": "PRESENT",
+   "models": [
+    "fu.nmj"
+   ],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "엔도솜",
+   "status": "MISSING",
+   "models": [],
+   "gap": null
+  },
+  {
+   "section": "세포소기관",
+   "item": "지방 방울",
+   "status": "PRESENT",
+   "models": [
+    "cell.adipocyte",
+    "cell.chondrocyte",
+    "cell.enterocyte",
+    "cell.hepatocyte",
+    "cell.leydig"
+   ],
+   "gap": null
+  },
+  {
+   "section": "막과 수송",
+   "item": "인지질 이중층",
+   "status": "PRESENT",
+   "models": [
+    "cell.adipocyte",
+    "cell.chondrocyte",
+    "cell.enterocyte",
+    "cell.hepatocyte",
+    "cell.leydig"
+   ],
+   "gap": null
+  },
+  {
+   "section": "막과 수송",
+   "item": "콜레스테롤",
+   "status": "PRESENT",
+   "models": [
+    "mem.plasma_membrane_transport"
+   ],
+   "gap": null
+  },
+  {
+   "section": "막과 수송",
+   "item": "이온 통로",
+   "status": "PRESENT",
+   "models": [
+    "fu.synapse",
+    "mol.nav15"
+   ],
+   "gap": null
+  },
+  {
+   "section": "막과 수송",
+   "item": "운반체",
+   "status": "PRESENT",
+   "models": [
+    "mem.plasma_membrane_transport",
+    "mol.glut1"
+   ],
+   "gap": null
+  },
+  {
+   "section": "막과 수송",
+   "item": "펌프(Na⁺/K⁺-ATPase)",
+   "status": "PRESENT",
+   "models": [
+    "mem.plasma_membrane_transport",
+    "mol.na_k_atpase",
+    "org.lysosome_peroxisome"
+   ],
+   "gap": null
+  },
+  {
+   "section": "막과 수송",
+   "item": "아쿠아포린",
+   "status": "PRESENT",
+   "models": [
+    "mem.plasma_membrane_transport",
+    "mol.aquaporin1"
+   ],
+   "gap": null
+  },
+  {
+   "section": "막과 수송",
+   "item": "수용체",
+   "status": "PRESENT",
+   "models": [
+    "fu.synapse",
+    "mol.beta2_adrenergic",
+    "mol.nachr"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "헤모글로빈",
+   "status": "PRESENT",
+   "models": [
+    "mol.hemoglobin_deoxy",
+    "mol.hemoglobin_oxy"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "미오글로빈",
+   "status": "MISSING",
+   "models": [],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "액틴·미오신",
+   "status": "PRESENT",
+   "models": [
+    "mol.actin",
+    "mol.myosin_s1",
+    "org.cell_overview",
+    "org.cytoskeleton"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "콜라겐",
+   "status": "PRESENT",
+   "models": [
+    "tis.dense_regular_ct",
+    "tis.extracellular_matrix",
+    "tis.loose_ct",
+    "tis.pseudostratified",
+    "tis.simple_cuboidal"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "인슐린",
+   "status": "PRESENT",
+   "models": [
+    "mol.insulin"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "ATP",
+   "status": "PRESENT",
+   "models": [
+    "mol.atp"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "포도당",
+   "status": "PRESENT",
+   "models": [
+    "mem.plasma_membrane_transport",
+    "mol.glucose_alpha",
+    "mol.glucose_beta",
+    "mol.glut1"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "DNA",
+   "status": "PRESENT",
+   "models": [
+    "org.mitochondrion"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "항체",
+   "status": "PRESENT",
+   "models": [
+    "mol.igg_antibody"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "효소",
+   "status": "PRESENT",
+   "models": [
+    "mol.ace",
+    "org.mitochondrion"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "신경전달물질",
+   "status": "PRESENT",
+   "models": [
+    "mol.acetylcholine",
+    "mol.acetylcholinesterase",
+    "mol.nachr",
+    "mol.norepinephrine"
+   ],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "호르몬(스테로이드)",
+   "status": "MISSING",
+   "models": [],
+   "gap": null
+  },
+  {
+   "section": "분자",
+   "item": "예측 구조(AlphaFold)",
+   "status": "MISSING",
+   "models": [],
+   "gap": "예측 구조는 이번 단계에서 받지 않았다(실험 구조만)"
+  },
+  {
+   "section": "호흡계",
+   "item": "폐포·호흡세기관지",
+   "status": "PRESENT",
+   "models": [
+    "fu.alveolar_acinus"
+   ],
+   "gap": null
+  },
+  {
+   "section": "호흡계",
+   "item": "호흡막",
+   "status": "PRESENT",
+   "models": [
+    "fu.respiratory_membrane"
+   ],
+   "gap": null
+  },
+  {
+   "section": "호흡계",
+   "item": "세기관지 벽",
+   "status": "PRESENT",
+   "models": [
+    "fu.bronchiole_wall"
+   ],
+   "gap": null
+  },
+  {
+   "section": "호흡계",
+   "item": "기관 점막(섬모상피)",
+   "status": "PRESENT",
+   "models": [
+    "tis.pseudostratified"
+   ],
+   "gap": null
+  },
+  {
+   "section": "호흡계",
+   "item": "계면활성제",
+   "status": "PRESENT",
+   "models": [
+    "cell.type2_pneumocyte",
+    "fu.alveolar_acinus",
+    "fu.respiratory_membrane"
+   ],
+   "gap": null
+  },
+  {
+   "section": "비뇨계",
+   "item": "네프론",
+   "status": "PRESENT",
+   "models": [
+    "fu.nephron"
+   ],
+   "gap": null
+  },
+  {
+   "section": "비뇨계",
+   "item": "콩팥소체",
+   "status": "PRESENT",
+   "models": [
+    "fu.renal_corpuscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "비뇨계",
+   "item": "여과 장벽",
+   "status": "PRESENT",
+   "models": [
+    "fu.filtration_barrier"
+   ],
+   "gap": null
+  },
+  {
+   "section": "비뇨계",
+   "item": "근위세뇨관 단면",
+   "status": "PRESENT",
+   "models": [
+    "fu.proximal_tubule_section"
+   ],
+   "gap": null
+  },
+  {
+   "section": "비뇨계",
+   "item": "집합관",
+   "status": "PRESENT",
+   "models": [
+    "cell.collecting_duct_principal",
+    "fu.nephron"
+   ],
+   "gap": null
+  },
+  {
+   "section": "비뇨계",
+   "item": "방광 이행상피",
+   "status": "PRESENT",
+   "models": [
+    "tis.transitional"
+   ],
+   "gap": null
+  },
+  {
+   "section": "비뇨계",
+   "item": "토리곁장치",
+   "status": "PRESENT",
+   "models": [
+    "fu.renal_corpuscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "심혈관계",
+   "item": "혈관벽 층",
+   "status": "PRESENT",
+   "models": [
+    "fu.vessel_walls"
+   ],
+   "gap": null
+  },
+  {
+   "section": "심혈관계",
+   "item": "모세혈관 3종",
+   "status": "PRESENT",
+   "models": [
+    "fu.capillary_types"
+   ],
+   "gap": null
+  },
+  {
+   "section": "심혈관계",
+   "item": "심장근 조직(사이원판)",
+   "status": "PRESENT",
+   "models": [
+    "tis.cardiac_muscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "심혈관계",
+   "item": "혈액",
+   "status": "PRESENT",
+   "models": [
+    "tis.blood"
+   ],
+   "gap": null
+  },
+  {
+   "section": "심혈관계",
+   "item": "판막 조직",
+   "status": "MISSING",
+   "models": [],
+   "gap": "판막 조직 단면 없음 — 다음 단계"
+  },
+  {
+   "section": "심혈관계",
+   "item": "죽상경화반(병태)",
+   "status": "MISSING",
+   "models": [],
+   "gap": "병태 모델은 정상 모델과 분리해 다음 단계에서"
+  },
+  {
+   "section": "신경계",
+   "item": "뉴런",
+   "status": "PRESENT",
+   "models": [
+    "cell.neuron_multipolar",
+    "tis.nervous"
+   ],
+   "gap": null
+  },
+  {
+   "section": "신경계",
+   "item": "시냅스",
+   "status": "PRESENT",
+   "models": [
+    "fu.synapse"
+   ],
+   "gap": null
+  },
+  {
+   "section": "신경계",
+   "item": "신경근육접합부",
+   "status": "PRESENT",
+   "models": [
+    "fu.nmj"
+   ],
+   "gap": null
+  },
+  {
+   "section": "신경계",
+   "item": "말이집 신경섬유·랑비에 결절",
+   "status": "PRESENT",
+   "models": [
+    "tis.myelinated_fiber"
+   ],
+   "gap": null
+  },
+  {
+   "section": "신경계",
+   "item": "말초신경 단면",
+   "status": "PRESENT",
+   "models": [
+    "tis.peripheral_nerve"
+   ],
+   "gap": null
+  },
+  {
+   "section": "신경계",
+   "item": "혈액뇌장벽",
+   "status": "MISSING",
+   "models": [],
+   "gap": "별아교세포·내피 단독 모델만 있음 — 장벽 장면 다음 단계"
+  },
+  {
+   "section": "근육",
+   "item": "근육원섬유마디 미끄러짐",
+   "status": "PRESENT",
+   "models": [
+    "fu.sarcomere"
+   ],
+   "gap": null
+  },
+  {
+   "section": "근육",
+   "item": "골격근 조직",
+   "status": "PRESENT",
+   "models": [
+    "tis.skeletal_muscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "근육",
+   "item": "평활근",
+   "status": "PRESENT",
+   "models": [
+    "tis.smooth_muscle"
+   ],
+   "gap": null
+  },
+  {
+   "section": "근육",
+   "item": "근형질세망·T세관",
+   "status": "PRESENT",
+   "models": [
+    "fu.sarcomere"
+   ],
+   "gap": null
+  },
+  {
+   "section": "소화계",
+   "item": "융모",
+   "status": "PRESENT",
+   "models": [
+    "fu.placental_villus",
+    "fu.villus"
+   ],
+   "gap": null
+  },
+  {
+   "section": "소화계",
+   "item": "소화관 벽 4층",
+   "status": "PRESENT",
+   "models": [
+    "fu.gi_wall"
+   ],
+   "gap": null
+  },
+  {
+   "section": "소화계",
+   "item": "위샘",
+   "status": "PRESENT",
+   "models": [
+    "fu.gastric_gland"
+   ],
+   "gap": null
+  },
+  {
+   "section": "소화계",
+   "item": "간소엽",
+   "status": "PRESENT",
+   "models": [
+    "fu.hepatic_lobule"
+   ],
+   "gap": null
+  },
+  {
+   "section": "소화계",
+   "item": "이자섬·샘꽈리",
+   "status": "PRESENT",
+   "models": [
+    "fu.pancreas_islet"
+   ],
+   "gap": null
+  },
+  {
+   "section": "소화계",
+   "item": "침샘",
+   "status": "MISSING",
+   "models": [],
+   "gap": "다음 단계"
+  },
+  {
+   "section": "내분비계",
+   "item": "갑상샘 소포",
+   "status": "PRESENT",
+   "models": [
+    "fu.thyroid_follicles"
+   ],
+   "gap": null
+  },
+  {
+   "section": "내분비계",
+   "item": "부신 피질 띠",
+   "status": "PRESENT",
+   "models": [
+    "fu.adrenal_cortex"
+   ],
+   "gap": null
+  },
+  {
+   "section": "내분비계",
+   "item": "이자섬",
+   "status": "PRESENT",
+   "models": [
+    "fu.pancreas_islet"
+   ],
+   "gap": null
+  },
+  {
+   "section": "내분비계",
+   "item": "뇌하수체",
+   "status": "MISSING",
+   "models": [],
+   "gap": "다음 단계"
+  },
+  {
+   "section": "림프·면역계",
+   "item": "림프절",
+   "status": "PRESENT",
+   "models": [
+    "fu.lymph_node"
+   ],
+   "gap": null
+  },
+  {
+   "section": "림프·면역계",
+   "item": "림프모세혈관",
+   "status": "PRESENT",
+   "models": [
+    "fu.lymph_capillary"
+   ],
+   "gap": null
+  },
+  {
+   "section": "림프·면역계",
+   "item": "지라",
+   "status": "PRESENT",
+   "models": [
+    "fu.spleen"
+   ],
+   "gap": null
+  },
+  {
+   "section": "림프·면역계",
+   "item": "가슴샘",
+   "status": "MISSING",
+   "models": [],
+   "gap": "다음 단계"
+  },
+  {
+   "section": "피부",
+   "item": "피부 단면(표피·진피·피하)",
+   "status": "PRESENT",
+   "models": [
+    "fu.skin"
+   ],
+   "gap": null
+  },
+  {
+   "section": "피부",
+   "item": "털집·땀샘·피지샘",
+   "status": "PRESENT",
+   "models": [
+    "fu.skin"
+   ],
+   "gap": null
+  },
+  {
+   "section": "피부",
+   "item": "손상 피부·상처 치유(정상과 분리)",
+   "status": "MISSING",
+   "models": [],
+   "gap": "손상 피부 모델은 정상과 분리해 다음 단계"
+  },
+  {
+   "section": "뼈·관절",
+   "item": "골단위(하버스계)",
+   "status": "PRESENT",
+   "models": [
+    "fu.bone_tissue"
+   ],
+   "gap": null
+  },
+  {
+   "section": "뼈·관절",
+   "item": "관절연골",
+   "status": "PRESENT",
+   "models": [
+    "fu.articular_cartilage"
+   ],
+   "gap": null
+  },
+  {
+   "section": "뼈·관절",
+   "item": "뼈세포 3종",
+   "status": "PRESENT",
+   "models": [
+    "cell.osteocyte",
+    "fu.bone_tissue"
+   ],
+   "gap": null
+  },
+  {
+   "section": "뼈·관절",
+   "item": "성장판",
+   "status": "MISSING",
+   "models": [],
+   "gap": "다음 단계"
+  },
+  {
+   "section": "생식계",
+   "item": "정세관(남)",
+   "status": "PRESENT",
+   "models": [
+    "fu.seminiferous_tubule"
+   ],
+   "gap": null
+  },
+  {
+   "section": "생식계",
+   "item": "정자",
+   "status": "PRESENT",
+   "models": [
+    "cell.spermatozoon"
+   ],
+   "gap": null
+  },
+  {
+   "section": "생식계",
+   "item": "난포 발달(여)",
+   "status": "PRESENT",
+   "models": [
+    "fu.ovarian_follicles"
+   ],
+   "gap": null
+  },
+  {
+   "section": "생식계",
+   "item": "자궁내막",
+   "status": "PRESENT",
+   "models": [
+    "fu.endometrium"
+   ],
+   "gap": null
+  },
+  {
+   "section": "생식계",
+   "item": "태반 융모(임신, 분리)",
+   "status": "PRESENT",
+   "models": [
+    "fu.placental_villus"
+   ],
+   "gap": null
+  }
+ ]
+}

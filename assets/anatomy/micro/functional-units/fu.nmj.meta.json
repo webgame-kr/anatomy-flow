@@ -1,0 +1,53 @@
+{
+ "asset_id": "micro-fu-nmj",
+ "micro_id": "fu.nmj",
+ "file": "assets/anatomy/micro/functional-units/fu.nmj.glb",
+ "sha256": "b05008e35b769befe2c0d062ff76a8dfad37f74752ff86ed6f86449af1b815de",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+ "generator": {
+  "seed": 832,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "nmj",
+   "um_per_m": 40,
+   "seed": 832
+  }
+ },
+ "components": [
+  {
+   "id": "fu.nmj.muscle_fiber",
+   "nodes": [
+    "muscle_fiber"
+   ]
+  },
+  {
+   "id": "fu.nmj.motor_axon",
+   "nodes": [
+    "motor_axon"
+   ]
+  },
+  {
+   "id": "fu.nmj.myelin",
+   "nodes": [
+    "axon_myelin"
+   ]
+  },
+  {
+   "id": "fu.nmj.terminal_boutons",
+   "nodes": [
+    "axon_terminal_boutons"
+   ]
+  },
+  {
+   "id": "fu.nmj.junctional_folds",
+   "nodes": [
+    "junctional_folds"
+   ]
+  }
+ ]
+}

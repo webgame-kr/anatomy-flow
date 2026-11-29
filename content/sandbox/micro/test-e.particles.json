@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "scene_id": "mt_e",
+ "note": "엔진 연동 시범 장면(STEP 05-C). 입자 움직임은 교육용 연출이며 확산·여과·분자 동역학 계산이 아니다. 입자 수·속도는 실제 값이 아니다.",
+ "particle_types": {
+  "glucose": {
+   "render": "points",
+   "size": 0.04,
+   "color": "#e8c43a",
+   "name_ko": "포도당·아미노산(표시용)"
+  },
+  "lipid": {
+   "render": "points",
+   "size": 0.05,
+   "color": "#f2e6a0",
+   "name_ko": "지방(킬로미크론, 표시용)"
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.lumen_glc",
+   "particle_type": "glucose",
+   "emitter_type": "volume",
+   "mode": "continuous",
+   "source": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "size": [
+    2.8,
+    0.4,
+    1.0667
+   ],
+   "emission_rate": 30,
+   "max_particles": 300,
+   "lifetime": [
+    3,
+    5
+   ],
+   "speed": [
+    0.12,
+    0.2
+   ],
+   "motion": {
+    "mode": "diffuse",
+    "end": "die",
+    "targets": [
+     [
+      0.24,
+      2.5333,
+      0.0
+     ],
+     [
+      -0.24,
+      2.0,
+      0.0
+     ]
+    ],
+    "target_radius": 0.1
+   }
+  },
+  {
+   "emitter_id": "em.portal",
+   "particle_type": "glucose",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "me.cap",
+   "emission_rate": 6,
+   "max_particles": 60,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.25,
+    0.32
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.lymph",
+   "particle_type": "lipid",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "me.lacteal",
+   "emission_rate": 4,
+   "max_particles": 40,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.15,
+    0.2
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  }
+ ]
+}

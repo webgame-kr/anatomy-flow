@@ -1,0 +1,65 @@
+{
+ "asset_id": "micro-fu-respiratory-membrane",
+ "micro_id": "fu.respiratory_membrane",
+ "file": "assets/anatomy/micro/functional-units/fu.respiratory_membrane.glb",
+ "sha256": "336b80314479adf1417bd0c8952e7b61e2d208a5332affd5258a30427fa2007d",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 4 µm",
+ "generator": {
+  "seed": 802,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "respiratory_membrane",
+   "um_per_m": 4,
+   "seed": 802
+  }
+ },
+ "components": [
+  {
+   "id": "fu.respiratory_membrane.surfactant",
+   "nodes": [
+    "surfactant"
+   ]
+  },
+  {
+   "id": "fu.respiratory_membrane.type1_cell",
+   "nodes": [
+    "type1_cell"
+   ]
+  },
+  {
+   "id": "fu.respiratory_membrane.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "fu.respiratory_membrane.endothelium",
+   "nodes": [
+    "endothelium"
+   ]
+  },
+  {
+   "id": "fu.respiratory_membrane.alveolar_air",
+   "nodes": [
+    "alveolar_air"
+   ]
+  },
+  {
+   "id": "fu.respiratory_membrane.capillary_lumen",
+   "nodes": [
+    "capillary_lumen"
+   ]
+  },
+  {
+   "id": "fu.respiratory_membrane.cells_rbc",
+   "nodes": [
+    "arrfurespiratory_membranerbccell_body"
+   ]
+  }
+ ]
+}

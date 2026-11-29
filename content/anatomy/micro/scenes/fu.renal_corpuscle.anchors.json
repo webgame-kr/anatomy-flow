@@ -1,0 +1,71 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.renal_corpuscle.filtration",
+   "scene_id": "micro:fu.renal_corpuscle",
+   "anatomical_id": "fu.renal_corpuscle",
+   "object": {
+    "asset_id": "micro-fu-renal-corpuscle",
+    "node": "glomerular_capillaries"
+   },
+   "object_id": "micro-fu-renal-corpuscle/glomerular_capillaries",
+   "name_ko": "여과(혈액 → 보우만주머니 공간)",
+   "name_en": "filtration",
+   "position": [
+    0.5,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "filtration",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.renal_corpuscle.jga",
+   "scene_id": "micro:fu.renal_corpuscle",
+   "anatomical_id": "fu.renal_corpuscle",
+   "object": {
+    "asset_id": "micro-fu-renal-corpuscle",
+    "node": "juxtaglomerular_cells"
+   },
+   "object_id": "micro-fu-renal-corpuscle/juxtaglomerular_cells",
+   "name_ko": "사구체옆장치(레닌·RAAS 시작점)",
+   "name_en": "signal",
+   "position": [
+    -0.875,
+    1.5,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "signal",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.renal_corpuscle.urine_out",
+   "scene_id": "micro:fu.renal_corpuscle",
+   "anatomical_id": "fu.renal_corpuscle",
+   "object": {
+    "asset_id": "micro-fu-renal-corpuscle",
+    "node": "proximal_tubule_start"
+   },
+   "object_id": "micro-fu-renal-corpuscle/proximal_tubule_start",
+   "name_ko": "여과액이 근위세뇨관으로",
+   "name_en": "flow",
+   "position": [
+    1.0,
+    -2.75,
+    -0.25
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "flow",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

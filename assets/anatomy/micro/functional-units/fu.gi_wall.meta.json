@@ -1,0 +1,77 @@
+{
+ "asset_id": "micro-fu-gi-wall",
+ "micro_id": "fu.gi_wall",
+ "file": "assets/anatomy/micro/functional-units/fu.gi_wall.glb",
+ "sha256": "1681238e6329c16d26491d60655459346c562ff3da2225e522072abe709e185f",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 500 µm",
+ "generator": {
+  "seed": 852,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "gi_wall",
+   "um_per_m": 500,
+   "seed": 852
+  }
+ },
+ "components": [
+  {
+   "id": "fu.gi_wall.serosa",
+   "nodes": [
+    "serosa"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.longitudinal_muscle",
+   "nodes": [
+    "longitudinal_muscle"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.circular_muscle",
+   "nodes": [
+    "circular_muscle"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.submucosa",
+   "nodes": [
+    "submucosa"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.muscularis_mucosae",
+   "nodes": [
+    "muscularis_mucosae"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.mucosa",
+   "nodes": [
+    "mucosa"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.villi",
+   "nodes": [
+    "villi"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.submucosal_vessels",
+   "nodes": [
+    "submucosal_vessels"
+   ]
+  },
+  {
+   "id": "fu.gi_wall.myenteric_plexus",
+   "nodes": [
+    "myenteric_plexus_ganglia"
+   ]
+  }
+ ]
+}

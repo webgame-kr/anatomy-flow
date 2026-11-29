@@ -1,0 +1,55 @@
+{
+ "asset_id": "micro-cell-dendritic_cell",
+ "micro_id": "cell.dendritic_cell",
+ "file": "assets/anatomy/micro/cells/cell.dendritic_cell.glb",
+ "sha256": "042d98dfae70905bd680ba319f72c09de1017c5f3f5c32e0fa642eb537382e25",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 12 µm",
+ "generator": {
+  "seed": 1012,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.dendritic_cell.membrane",
+   "nodes": [
+    "celldendritic_cellmembrane"
+   ]
+  },
+  {
+   "id": "cell.dendritic_cell.nucleus",
+   "nodes": [
+    "celldendritic_cellnucleus"
+   ]
+  },
+  {
+   "id": "cell.dendritic_cell.nucleolus",
+   "nodes": [
+    "celldendritic_cellnucleolus"
+   ]
+  },
+  {
+   "id": "cell.dendritic_cell.mitochondria",
+   "nodes": [
+    "celldendritic_cellmitochondria"
+   ]
+  },
+  {
+   "id": "cell.dendritic_cell.lysosomes",
+   "nodes": [
+    "celldendritic_celllysosomes"
+   ]
+  },
+  {
+   "id": "cell.dendritic_cell.vesicles",
+   "nodes": [
+    "celldendritic_cellvesicles"
+   ]
+  }
+ ]
+}

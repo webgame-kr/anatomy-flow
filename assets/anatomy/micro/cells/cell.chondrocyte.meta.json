@@ -1,0 +1,67 @@
+{
+ "asset_id": "micro-cell-chondrocyte",
+ "micro_id": "cell.chondrocyte",
+ "file": "assets/anatomy/micro/cells/cell.chondrocyte.glb",
+ "sha256": "b042336feccac70b2b8e78d21ea146ff82472c93e4548b6da46c0e7ed079d76d",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 15 µm",
+ "generator": {
+  "seed": 1027,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.chondrocyte.membrane",
+   "nodes": [
+    "cellchondrocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.chondrocyte.nucleus",
+   "nodes": [
+    "cellchondrocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.chondrocyte.nucleolus",
+   "nodes": [
+    "cellchondrocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.chondrocyte.mitochondria",
+   "nodes": [
+    "cellchondrocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.chondrocyte.lipid_droplets",
+   "nodes": [
+    "cellchondrocytelipid"
+   ]
+  },
+  {
+   "id": "cell.chondrocyte.rough_er",
+   "nodes": [
+    "cellchondrocyterer"
+   ]
+  },
+  {
+   "id": "cell.chondrocyte.ribosomes",
+   "nodes": [
+    "cellchondrocyterer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.chondrocyte.golgi",
+   "nodes": [
+    "cellchondrocytegolgi"
+   ]
+  }
+ ]
+}

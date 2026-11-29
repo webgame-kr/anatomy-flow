@@ -24,6 +24,7 @@
       <option value="atlas" selected>전신 Atlas (11개 계통)</option>
       <option value="cardiovascular">심혈관계 (학습 경로·Anchor)</option>
       <option value="whole-body">전신 시범 (STEP 05-A)</option>
+      <option value="micro" disabled>미세 구조 (왼쪽 목록에서 선택)</option>
     </select>
     <div class="ex-actions">
       <button id="btn-whole" type="button">전체 보기</button>
@@ -51,6 +52,7 @@
         <ul id="search-results" class="results"></ul>
       </div>
       <div id="layers" class="layers"></div>
+      <section id="micro-panel" class="micro-panel" aria-label="미세 구조 라이브러리"></section>
       <section id="registry-panel" class="registry-panel" aria-label="전신 해부학 DB"></section>
     </aside>
 
@@ -58,6 +60,7 @@
       <div id="ex-loading" class="ex-loading">해부학 모델을 불러오는 중…</div>
       <div id="hover-tip" class="hover-tip" hidden></div>
       <div id="credits" class="credits" hidden></div>
+      <div id="micro-badge" class="micro-badge" hidden></div>
       <div class="cam-bar" role="toolbar" aria-label="카메라">
         <div id="views" class="cam-group"></div>
         <div id="dirs" class="cam-group"></div>

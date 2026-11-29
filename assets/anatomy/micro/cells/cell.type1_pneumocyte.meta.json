@@ -1,0 +1,37 @@
+{
+ "asset_id": "micro-cell-type1_pneumocyte",
+ "micro_id": "cell.type1_pneumocyte",
+ "file": "assets/anatomy/micro/cells/cell.type1_pneumocyte.glb",
+ "sha256": "4cf0a72b36e8201466e68bb322c84767be2e0a666c1c40455ee9461ab2ee2b16",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 50 µm",
+ "generator": {
+  "seed": 1033,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.type1_pneumocyte.membrane",
+   "nodes": [
+    "celltype1_pneumocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.type1_pneumocyte.nucleus",
+   "nodes": [
+    "celltype1_pneumocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.type1_pneumocyte.vesicles",
+   "nodes": [
+    "celltype1_pneumocytevesicles"
+   ]
+  }
+ ]
+}

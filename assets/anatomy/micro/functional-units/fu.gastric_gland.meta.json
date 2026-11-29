@@ -1,0 +1,64 @@
+{
+ "asset_id": "micro-fu-gastric-gland",
+ "micro_id": "fu.gastric_gland",
+ "file": "assets/anatomy/micro/functional-units/fu.gastric_gland.glb",
+ "sha256": "8080ca009ed1af87cf933828901cbca1b33befb9842799567fb1701b810f2c70",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 120 µm",
+ "generator": {
+  "seed": 853,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "gastric_gland",
+   "um_per_m": 120,
+   "seed": 853
+  }
+ },
+ "components": [
+  {
+   "id": "fu.gastric_gland.gland_lumen",
+   "nodes": [
+    "gland_lumen"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland.gastric_pit",
+   "nodes": [
+    "gastric_pit"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland.cells_parietal",
+   "nodes": [
+    "arrfugastric_glandparietalmembrane",
+    "arrfugastric_glandparietalnucleus",
+    "arrfugastric_glandparietalnucleolus",
+    "arrfugastric_glandparietalmitochondria"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland.cells_chief",
+   "nodes": [
+    "arrfugastric_glandchiefmembrane",
+    "arrfugastric_glandchiefnucleus",
+    "arrfugastric_glandchiefnucleolus",
+    "arrfugastric_glandchiefgranules"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland.cells_mucous_neck",
+   "nodes": [
+    "arrfugastric_glandmucous_neckmembrane",
+    "arrfugastric_glandmucous_necknucleus",
+    "arrfugastric_glandmucous_neckmucus",
+    "arrfugastric_glandmucous_neckrer",
+    "arrfugastric_glandmucous_neckrer_ribosomes",
+    "arrfugastric_glandmucous_neckgolgi"
+   ]
+  }
+ ]
+}

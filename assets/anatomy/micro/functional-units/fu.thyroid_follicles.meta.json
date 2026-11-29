@@ -1,0 +1,117 @@
+{
+ "asset_id": "micro-fu-thyroid-follicles",
+ "micro_id": "fu.thyroid_follicles",
+ "file": "assets/anatomy/micro/functional-units/fu.thyroid_follicles.glb",
+ "sha256": "62d4c6cf62dbcc8a6cfce55a9f9b5339e8e4ba4bdb33b73841f24e79d10e7222",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100 µm",
+ "generator": {
+  "seed": 862,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "thyroid_follicles",
+   "um_per_m": 100,
+   "seed": 862
+  }
+ },
+ "components": [
+  {
+   "id": "fu.thyroid_follicles.cells_fc0",
+   "nodes": [
+    "arrfuthyroid_folliclesfc0membrane",
+    "arrfuthyroid_folliclesfc0nucleus",
+    "arrfuthyroid_folliclesfc0nucleolus",
+    "arrfuthyroid_folliclesfc0vesicles",
+    "arrfuthyroid_folliclesfc0microvilli"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.colloid_0",
+   "nodes": [
+    "colloid_0"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.cells_fc1",
+   "nodes": [
+    "arrfuthyroid_folliclesfc1membrane",
+    "arrfuthyroid_folliclesfc1nucleus",
+    "arrfuthyroid_folliclesfc1nucleolus",
+    "arrfuthyroid_folliclesfc1vesicles",
+    "arrfuthyroid_folliclesfc1microvilli"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.colloid_1",
+   "nodes": [
+    "colloid_1"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.cells_fc2",
+   "nodes": [
+    "arrfuthyroid_folliclesfc2membrane",
+    "arrfuthyroid_folliclesfc2nucleus",
+    "arrfuthyroid_folliclesfc2nucleolus",
+    "arrfuthyroid_folliclesfc2vesicles",
+    "arrfuthyroid_folliclesfc2microvilli"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.colloid_2",
+   "nodes": [
+    "colloid_2"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.cells_fc3",
+   "nodes": [
+    "arrfuthyroid_folliclesfc3membrane",
+    "arrfuthyroid_folliclesfc3nucleus",
+    "arrfuthyroid_folliclesfc3nucleolus",
+    "arrfuthyroid_folliclesfc3vesicles",
+    "arrfuthyroid_folliclesfc3microvilli"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.colloid_3",
+   "nodes": [
+    "colloid_3"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.cells_fc4",
+   "nodes": [
+    "arrfuthyroid_folliclesfc4membrane",
+    "arrfuthyroid_folliclesfc4nucleus",
+    "arrfuthyroid_folliclesfc4nucleolus",
+    "arrfuthyroid_folliclesfc4vesicles",
+    "arrfuthyroid_folliclesfc4microvilli"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.colloid_4",
+   "nodes": [
+    "colloid_4"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.cells_parafollicular",
+   "nodes": [
+    "arrfuthyroid_folliclesparafollicularmembrane",
+    "arrfuthyroid_folliclesparafollicularnucleus",
+    "arrfuthyroid_folliclesparafollicularnucleolus"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles.capillaries",
+   "nodes": [
+    "thyroid_capillaries"
+   ]
+  }
+ ]
+}

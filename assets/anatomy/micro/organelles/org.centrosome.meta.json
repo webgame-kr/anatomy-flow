@@ -1,0 +1,35 @@
+{
+ "asset_id": "micro-org-centrosome",
+ "micro_id": "org.centrosome",
+ "file": "assets/anatomy/micro/organelles/org.centrosome.glb",
+ "sha256": "4e764400b0ea5c561a7e2ba5318b5e5e6b1bbd31909e79f0f96628c63429a8e5",
+ "level": "ORGANELLE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 250 nm",
+ "generator": {
+  "seed": 506,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "centrosome",
+   "um_per_m": 250,
+   "seed": 506
+  }
+ },
+ "components": [
+  {
+   "id": "org.centrosome.centrioles",
+   "nodes": [
+    "centrioles_triplets"
+   ]
+  },
+  {
+   "id": "org.centrosome.pericentriolar_material",
+   "nodes": [
+    "pcm"
+   ]
+  }
+ ]
+}

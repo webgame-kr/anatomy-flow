@@ -1,0 +1,37 @@
+{
+ "asset_id": "micro-cell-endothelial",
+ "micro_id": "cell.endothelial",
+ "file": "assets/anatomy/micro/cells/cell.endothelial.glb",
+ "sha256": "b2d24acea855680fde76925bb0260ff1059f823f54b99c6143c6bf043ac53c53",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 30 µm",
+ "generator": {
+  "seed": 1018,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.endothelial.membrane",
+   "nodes": [
+    "cellendothelialmembrane"
+   ]
+  },
+  {
+   "id": "cell.endothelial.nucleus",
+   "nodes": [
+    "cellendothelialnucleus"
+   ]
+  },
+  {
+   "id": "cell.endothelial.vesicles",
+   "nodes": [
+    "cellendothelialvesicles"
+   ]
+  }
+ ]
+}

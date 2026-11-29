@@ -1,0 +1,133 @@
+{
+ "asset_id": "micro-mem-plasma-membrane-transport",
+ "micro_id": "mem.plasma_membrane_transport",
+ "file": "assets/anatomy/micro/membranes/mem.plasma_membrane_transport.glb",
+ "sha256": "de69f0ff0620f4e13d74d1b2f46635fa6b93e23a95c3231b0999a046e43b73ae",
+ "level": "MEMBRANE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 6 nm",
+ "generator": {
+  "seed": 601,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "membrane_transport",
+   "um_per_m": 60,
+   "seed": 601
+  }
+ },
+ "components": [
+  {
+   "id": "mem.plasma_membrane_transport.phospholipids",
+   "nodes": [
+    "lipid_head",
+    "lipid_tail_a",
+    "lipid_tail_b"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.cholesterol",
+   "nodes": [
+    "cholesterol"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.na_k_atpase",
+   "nodes": [
+    "na_k_atpase"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.sglt1",
+   "nodes": [
+    "sglt1"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.glut1",
+   "nodes": [
+    "glut1"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.aquaporin1",
+   "nodes": [
+    "aquaporin1"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.nav15",
+   "nodes": [
+    "nav15"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.kv_chimera",
+   "nodes": [
+    "kv_chimera"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.cav11",
+   "nodes": [
+    "cav11"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.arrows_ion_na",
+   "nodes": [
+    "direction_arrows_ion_na"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.arrows_ion_k",
+   "nodes": [
+    "direction_arrows_ion_k"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.arrows_glucose",
+   "nodes": [
+    "direction_arrows_glucose"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.arrows_water",
+   "nodes": [
+    "direction_arrows_water"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.arrows_ion_ca",
+   "nodes": [
+    "direction_arrows_ion_ca"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.ions_Na",
+   "nodes": [
+    "ion_Na"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.ions_K",
+   "nodes": [
+    "ion_K"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.ions_Ca",
+   "nodes": [
+    "ion_Ca"
+   ]
+  },
+  {
+   "id": "mem.plasma_membrane_transport.ions_Cl",
+   "nodes": [
+    "ion_Cl"
+   ]
+  }
+ ]
+}

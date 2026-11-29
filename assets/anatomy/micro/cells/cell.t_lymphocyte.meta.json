@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-t_lymphocyte",
+ "micro_id": "cell.t_lymphocyte",
+ "file": "assets/anatomy/micro/cells/cell.t_lymphocyte.glb",
+ "sha256": "a2e9e54048e052a37afc0692b5fae95293dac6eaf1b3d29224168734fe59ad02",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 7 µm",
+ "generator": {
+  "seed": 1007,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.t_lymphocyte.membrane",
+   "nodes": [
+    "cellt_lymphocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.t_lymphocyte.nucleus",
+   "nodes": [
+    "cellt_lymphocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.t_lymphocyte.nucleolus",
+   "nodes": [
+    "cellt_lymphocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.t_lymphocyte.chromatin",
+   "nodes": [
+    "cellt_lymphocytechromatin"
+   ]
+  },
+  {
+   "id": "cell.t_lymphocyte.mitochondria",
+   "nodes": [
+    "cellt_lymphocytemitochondria"
+   ]
+  }
+ ]
+}

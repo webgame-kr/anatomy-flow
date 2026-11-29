@@ -1,0 +1,75 @@
+{
+ "asset_id": "micro-fu-hepatic-lobule",
+ "micro_id": "fu.hepatic_lobule",
+ "file": "assets/anatomy/micro/functional-units/fu.hepatic_lobule.glb",
+ "sha256": "badfe85f7719758038c8b9cce605753aeb8e4bbb587f13a1a9f770256aff3775",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+ "generator": {
+  "seed": 854,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "hepatic_lobule",
+   "um_per_m": 300,
+   "seed": 854
+  }
+ },
+ "components": [
+  {
+   "id": "fu.hepatic_lobule.central_vein",
+   "nodes": [
+    "central_vein"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.portal_vein",
+   "nodes": [
+    "portal_vein_branches"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.hepatic_artery",
+   "nodes": [
+    "hepatic_artery_branches"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.bile_ductules",
+   "nodes": [
+    "bile_ducts_interlobular"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.sinusoids",
+   "nodes": [
+    "hepatic_sinusoids"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.bile_canaliculi",
+   "nodes": [
+    "bile_canaliculi"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.cells_hepatocyte",
+   "nodes": [
+    "arrfuhepatic_lobulehepatocytemembrane",
+    "arrfuhepatic_lobulehepatocytenucleus",
+    "arrfuhepatic_lobulehepatocytenucleolus"
+   ]
+  },
+  {
+   "id": "fu.hepatic_lobule.cells_kupffer",
+   "nodes": [
+    "arrfuhepatic_lobulekupffermembrane",
+    "arrfuhepatic_lobulekupffernucleus",
+    "arrfuhepatic_lobulekupffernucleolus"
+   ]
+  }
+ ]
+}

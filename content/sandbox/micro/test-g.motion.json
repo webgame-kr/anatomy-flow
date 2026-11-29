@@ -1,0 +1,353 @@
+{
+ "version": 1,
+ "scene_id": "mt_g",
+ "description": "단백질별 수송 방향 경로",
+ "marker_size": 0.06,
+ "paths": [
+  {
+   "path_id": "mg.pump_na",
+   "name_ko": "Na⁺/K⁺-ATPase: Na⁺ 세포 밖으로",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -7.2,
+      -1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -7.2,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -7.2,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -7.2,
+      1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mg.pump_k",
+   "name_ko": "Na⁺/K⁺-ATPase: K⁺ 세포 안으로",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -6.8,
+      1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -6.8,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -6.8,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -6.8,
+      -1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mg.sglt_na",
+   "name_ko": "SGLT1: Na⁺ 안으로(공동수송)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -4.6333,
+      1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -4.6333,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -4.6333,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -4.6333,
+      -1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mg.sglt_glc",
+   "name_ko": "SGLT1: 포도당 안으로(공동수송)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -4.3667,
+      1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -4.3667,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -4.3667,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -4.3667,
+      -1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mg.glut",
+   "name_ko": "GLUT1: 포도당 안으로(촉진 확산)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -2.3333,
+      1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -2.3333,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -2.3333,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -2.3333,
+      -1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mg.aqp",
+   "name_ko": "아쿠아포린: 물(삼투)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -0.5,
+      1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.5,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.5,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.5,
+      -1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mg.nav",
+   "name_ko": "나트륨통로: Na⁺ 안으로",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      1.5,
+      1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.5,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.5,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.5,
+      -1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mg.kv",
+   "name_ko": "칼륨통로: K⁺ 밖으로",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      3.8333,
+      -1.8333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      3.8333,
+      -0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      3.8333,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      3.8333,
+      1.8333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  }
+ ],
+ "actors": []
+}

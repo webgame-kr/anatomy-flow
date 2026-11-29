@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-collecting_duct_principal",
+ "micro_id": "cell.collecting_duct_principal",
+ "file": "assets/anatomy/micro/cells/cell.collecting_duct_principal.glb",
+ "sha256": "ca371f7f11404c73b2a6816337a78a5f3be27f350cf2cc418b202e2843797b5d",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 10 µm",
+ "generator": {
+  "seed": 1039,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.collecting_duct_principal.membrane",
+   "nodes": [
+    "cellcollecting_duct_principalmembrane"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_principal.nucleus",
+   "nodes": [
+    "cellcollecting_duct_principalnucleus"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_principal.nucleolus",
+   "nodes": [
+    "cellcollecting_duct_principalnucleolus"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_principal.mitochondria",
+   "nodes": [
+    "cellcollecting_duct_principalmitochondria"
+   ]
+  },
+  {
+   "id": "cell.collecting_duct_principal.vesicles",
+   "nodes": [
+    "cellcollecting_duct_principalvesicles"
+   ]
+  }
+ ]
+}

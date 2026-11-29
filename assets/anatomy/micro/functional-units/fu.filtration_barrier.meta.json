@@ -1,0 +1,65 @@
+{
+ "asset_id": "micro-fu-filtration-barrier",
+ "micro_id": "fu.filtration_barrier",
+ "file": "assets/anatomy/micro/functional-units/fu.filtration_barrier.glb",
+ "sha256": "240b91beb6859af9805e69866be76a3016ffdfa7e0ee38788e97138367d0c1f4",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 nm",
+ "generator": {
+  "seed": 813,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "filtration_barrier",
+   "um_per_m": 400,
+   "seed": 813
+  }
+ },
+ "components": [
+  {
+   "id": "fu.filtration_barrier.endothelium",
+   "nodes": [
+    "fenestrated_endothelium"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.fenestrae",
+   "nodes": [
+    "fenestrae_markers"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.gbm",
+   "nodes": [
+    "glomerular_basement_membrane"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.foot_processes",
+   "nodes": [
+    "foot_process"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.slit_diaphragms",
+   "nodes": [
+    "slit_diaphragm"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.capillary_lumen",
+   "nodes": [
+    "capillary_lumen"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier.urinary_space",
+   "nodes": [
+    "urinary_space"
+   ]
+  }
+ ]
+}

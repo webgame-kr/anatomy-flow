@@ -1,0 +1,47 @@
+{
+ "asset_id": "micro-tis-extracellular-matrix",
+ "micro_id": "tis.extracellular_matrix",
+ "file": "assets/anatomy/micro/tissues/tis.extracellular_matrix.glb",
+ "sha256": "5a3a6ab3e09950a1de4bb71f1d24dba68ab9490a3287458469ccfb39fe6182d2",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 15 µm",
+ "generator": {
+  "seed": 716,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "ecm",
+   "um_per_m": 15,
+   "seed": 716
+  }
+ },
+ "components": [
+  {
+   "id": "tis.extracellular_matrix.collagen_fibrils",
+   "nodes": [
+    "collagen_fibrils"
+   ]
+  },
+  {
+   "id": "tis.extracellular_matrix.elastic",
+   "nodes": [
+    "elastic_net"
+   ]
+  },
+  {
+   "id": "tis.extracellular_matrix.proteoglycans",
+   "nodes": [
+    "proteoglycan_aggregates"
+   ]
+  },
+  {
+   "id": "tis.extracellular_matrix.ground_substance",
+   "nodes": [
+    "ground_substance"
+   ]
+  }
+ ]
+}

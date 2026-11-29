@@ -1,0 +1,67 @@
+{
+ "asset_id": "micro-cell-pancreatic_beta",
+ "micro_id": "cell.pancreatic_beta",
+ "file": "assets/anatomy/micro/cells/cell.pancreatic_beta.glb",
+ "sha256": "8fa9fad92826df4deaa95aecd363f9b084d1d30a3e75ef37be4cd95164c69ab6",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 12 µm",
+ "generator": {
+  "seed": 1042,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.pancreatic_beta.membrane",
+   "nodes": [
+    "cellpancreatic_betamembrane"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_beta.nucleus",
+   "nodes": [
+    "cellpancreatic_betanucleus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_beta.nucleolus",
+   "nodes": [
+    "cellpancreatic_betanucleolus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_beta.mitochondria",
+   "nodes": [
+    "cellpancreatic_betamitochondria"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_beta.granules",
+   "nodes": [
+    "cellpancreatic_betagranules"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_beta.rough_er",
+   "nodes": [
+    "cellpancreatic_betarer"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_beta.ribosomes",
+   "nodes": [
+    "cellpancreatic_betarer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_beta.golgi",
+   "nodes": [
+    "cellpancreatic_betagolgi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "asset_id": "micro-cell-melanocyte",
+ "micro_id": "cell.melanocyte",
+ "file": "assets/anatomy/micro/cells/cell.melanocyte.glb",
+ "sha256": "2e830e3b2f733a705c0e925f3972b543a4d12078709d931d0aa82dc1a6649435",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 20 µm",
+ "generator": {
+  "seed": 1049,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.melanocyte.membrane",
+   "nodes": [
+    "cellmelanocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.melanocyte.nucleus",
+   "nodes": [
+    "cellmelanocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.melanocyte.nucleolus",
+   "nodes": [
+    "cellmelanocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.melanocyte.granules",
+   "nodes": [
+    "cellmelanocytegranules"
+   ]
+  }
+ ]
+}

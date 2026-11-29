@@ -1,0 +1,96 @@
+{
+ "asset_id": "micro-fu-alveolar-acinus",
+ "micro_id": "fu.alveolar_acinus",
+ "file": "assets/anatomy/micro/functional-units/fu.alveolar_acinus.glb",
+ "sha256": "1e9dccf9bc206ebd52635ecbb95cb7c8cc190ad94c92839f3d5354bb8c69a1b7",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+ "generator": {
+  "seed": 801,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "alveolar_acinus",
+   "um_per_m": 400,
+   "seed": 801
+  }
+ },
+ "components": [
+  {
+   "id": "fu.alveolar_acinus.terminal_bronchiole",
+   "nodes": [
+    "terminal_bronchiole"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.respiratory_bronchiole",
+   "nodes": [
+    "respiratory_bronchiole"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.alveolar_ducts",
+   "nodes": [
+    "alveolar_ducts"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.alveolar_sacs",
+   "nodes": [
+    "alveolar_sacs"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.alveoli",
+   "nodes": [
+    "alveoli_walls"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.capillary_network",
+   "nodes": [
+    "pulmonary_capillary_network"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.pulmonary_arteriole",
+   "nodes": [
+    "pulmonary_arteriole"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.pulmonary_venule",
+   "nodes": [
+    "pulmonary_venule"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.cells_type1",
+   "nodes": [
+    "arrfualveolar_acinustype1membrane",
+    "arrfualveolar_acinustype1nucleus"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.cells_type2",
+   "nodes": [
+    "arrfualveolar_acinustype2membrane",
+    "arrfualveolar_acinustype2nucleus",
+    "arrfualveolar_acinustype2nucleolus",
+    "arrfualveolar_acinustype2granules",
+    "arrfualveolar_acinustype2microvilli"
+   ]
+  },
+  {
+   "id": "fu.alveolar_acinus.cells_macrophage",
+   "nodes": [
+    "arrfualveolar_acinusmacrophagemembrane",
+    "arrfualveolar_acinusmacrophagenucleus",
+    "arrfualveolar_acinusmacrophagenucleolus"
+   ]
+  }
+ ]
+}

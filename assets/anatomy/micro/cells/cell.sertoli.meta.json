@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-sertoli",
+ "micro_id": "cell.sertoli",
+ "file": "assets/anatomy/micro/cells/cell.sertoli.glb",
+ "sha256": "2fa1abb63df050bb68a6a4e7f87e9ba2f54a34f2928b7cd0006047008a4c3814",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 70 µm",
+ "generator": {
+  "seed": 1052,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.sertoli.membrane",
+   "nodes": [
+    "cellsertolimembrane"
+   ]
+  },
+  {
+   "id": "cell.sertoli.nucleus",
+   "nodes": [
+    "cellsertolinucleus"
+   ]
+  },
+  {
+   "id": "cell.sertoli.nucleolus",
+   "nodes": [
+    "cellsertolinucleolus"
+   ]
+  },
+  {
+   "id": "cell.sertoli.mitochondria",
+   "nodes": [
+    "cellsertolimitochondria"
+   ]
+  },
+  {
+   "id": "cell.sertoli.lipid_droplets",
+   "nodes": [
+    "cellsertolilipid"
+   ]
+  }
+ ]
+}

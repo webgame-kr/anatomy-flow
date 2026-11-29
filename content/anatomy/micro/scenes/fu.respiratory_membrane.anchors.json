@@ -1,0 +1,71 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.respiratory_membrane.air_side",
+   "scene_id": "micro:fu.respiratory_membrane",
+   "anatomical_id": "fu.respiratory_membrane",
+   "object": {
+    "asset_id": "micro-fu-respiratory-membrane",
+    "node": "alveolar_air"
+   },
+   "object_id": "micro-fu-respiratory-membrane/alveolar_air",
+   "name_ko": "폐포 쪽(O₂ 출발)",
+   "name_en": "gas_space",
+   "position": [
+    0.0,
+    0.3625,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "gas_space",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.respiratory_membrane.blood_side",
+   "scene_id": "micro:fu.respiratory_membrane",
+   "anatomical_id": "fu.respiratory_membrane",
+   "object": {
+    "asset_id": "micro-fu-respiratory-membrane",
+    "node": "capillary_lumen"
+   },
+   "object_id": "micro-fu-respiratory-membrane/capillary_lumen",
+   "name_ko": "혈액 쪽(CO₂ 출발)",
+   "name_en": "gas_space",
+   "position": [
+    0.0,
+    -0.375,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "gas_space",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.respiratory_membrane.membrane",
+   "scene_id": "micro:fu.respiratory_membrane",
+   "anatomical_id": "fu.respiratory_membrane",
+   "object": {
+    "asset_id": "micro-fu-respiratory-membrane",
+    "node": "basement_membrane"
+   },
+   "object_id": "micro-fu-respiratory-membrane/basement_membrane",
+   "name_ko": "호흡막 통과 지점(확산)",
+   "name_en": "diffusion",
+   "position": [
+    0.0,
+    0.075,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "diffusion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

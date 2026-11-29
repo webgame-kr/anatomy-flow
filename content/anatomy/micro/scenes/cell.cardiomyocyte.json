@@ -1,0 +1,146 @@
+{
+ "scene_id": "micro:cell.cardiomyocyte",
+ "scene_name": "심근세포 — cardiac muscle cell",
+ "level": "CELL",
+ "anatomical_system": "cardiovascular",
+ "description": "가지, 중앙 핵; 사이원반; 많은 미토콘드리아",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/cell.cardiomyocyte.structures.json",
+ "anchors": "content/anatomy/micro/scenes/cell.cardiomyocyte.anchors.json",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "cell.cardiomyocyte",
+  "level": "CELL",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 100 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-cell-cardiomyocyte",
+   "url": "assets/anatomy/micro/cells/cell.cardiomyocyte.glb",
+   "load": "lazy",
+   "layers": [
+    "surface",
+    "nucleus",
+    "organelles",
+    "specialized"
+   ],
+   "bytes": 28940,
+   "triangles": 9264
+  }
+ ],
+ "layers": [
+  {
+   "id": "surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "surface"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "asset_id": "micro-tis-cardiac-muscle",
+ "micro_id": "tis.cardiac_muscle",
+ "file": "assets/anatomy/micro/tissues/tis.cardiac_muscle.glb",
+ "sha256": "9cdda003c8ccb199ba247ba4ef7da3cc4f9ed6eeeb3f328d6dfddd36d0a90939",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 60 µm",
+ "generator": {
+  "seed": 722,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "cardiac_muscle_tissue",
+   "um_per_m": 60,
+   "seed": 722
+  }
+ },
+ "components": [
+  {
+   "id": "tis.cardiac_muscle.cells_cardiomyocyte",
+   "nodes": [
+    "arrtiscardiac_musclecardiomyocytemembrane",
+    "arrtiscardiac_musclecardiomyocytenucleus",
+    "arrtiscardiac_musclecardiomyocytenucleolus",
+    "arrtiscardiac_musclecardiomyocyteintercalated_discs",
+    "arrtiscardiac_musclecardiomyocytemitochondria",
+    "arrtiscardiac_musclecardiomyocytez_lines"
+   ]
+  },
+  {
+   "id": "tis.cardiac_muscle.capillaries",
+   "nodes": [
+    "capillaries"
+   ]
+  }
+ ]
+}

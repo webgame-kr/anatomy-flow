@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-mast_cell",
+ "micro_id": "cell.mast_cell",
+ "file": "assets/anatomy/micro/cells/cell.mast_cell.glb",
+ "sha256": "79b52925e7771508470716276d27b2c40bebfccacb60fba93802f291018d54ae",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 15 µm",
+ "generator": {
+  "seed": 1011,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.mast_cell.membrane",
+   "nodes": [
+    "cellmast_cellmembrane"
+   ]
+  },
+  {
+   "id": "cell.mast_cell.nucleus",
+   "nodes": [
+    "cellmast_cellnucleus"
+   ]
+  },
+  {
+   "id": "cell.mast_cell.nucleolus",
+   "nodes": [
+    "cellmast_cellnucleolus"
+   ]
+  },
+  {
+   "id": "cell.mast_cell.mitochondria",
+   "nodes": [
+    "cellmast_cellmitochondria"
+   ]
+  },
+  {
+   "id": "cell.mast_cell.granules",
+   "nodes": [
+    "cellmast_cellgranules"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "asset_id": "micro-cell-osteocyte",
+ "micro_id": "cell.osteocyte",
+ "file": "assets/anatomy/micro/cells/cell.osteocyte.glb",
+ "sha256": "0d743d8a55de601e09206a8003733c4110a78b9eaf396bf600c2f8fca509ec73",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 15 µm",
+ "generator": {
+  "seed": 1026,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.osteocyte.membrane",
+   "nodes": [
+    "cellosteocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.osteocyte.nucleus",
+   "nodes": [
+    "cellosteocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.osteocyte.nucleolus",
+   "nodes": [
+    "cellosteocytenucleolus"
+   ]
+  }
+ ]
+}

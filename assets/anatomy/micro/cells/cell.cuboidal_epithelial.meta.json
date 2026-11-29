@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-cuboidal_epithelial",
+ "micro_id": "cell.cuboidal_epithelial",
+ "file": "assets/anatomy/micro/cells/cell.cuboidal_epithelial.glb",
+ "sha256": "435bc4f9311f38d283531a845e2b862f802b2913d05429f47cdd87cb236a8b5e",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 10 µm",
+ "generator": {
+  "seed": 1014,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.cuboidal_epithelial.membrane",
+   "nodes": [
+    "cellcuboidal_epithelialmembrane"
+   ]
+  },
+  {
+   "id": "cell.cuboidal_epithelial.nucleus",
+   "nodes": [
+    "cellcuboidal_epithelialnucleus"
+   ]
+  },
+  {
+   "id": "cell.cuboidal_epithelial.nucleolus",
+   "nodes": [
+    "cellcuboidal_epithelialnucleolus"
+   ]
+  },
+  {
+   "id": "cell.cuboidal_epithelial.mitochondria",
+   "nodes": [
+    "cellcuboidal_epithelialmitochondria"
+   ]
+  },
+  {
+   "id": "cell.cuboidal_epithelial.golgi",
+   "nodes": [
+    "cellcuboidal_epithelialgolgi"
+   ]
+  }
+ ]
+}

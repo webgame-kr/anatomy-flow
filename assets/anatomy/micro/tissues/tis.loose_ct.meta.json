@@ -1,0 +1,85 @@
+{
+ "asset_id": "micro-tis-loose-ct",
+ "micro_id": "tis.loose_ct",
+ "file": "assets/anatomy/micro/tissues/tis.loose_ct.glb",
+ "sha256": "b1640a930045517a11bc5ae6bbef524a3b0cc04f540dcb19820d64129c2bcc5f",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+ "generator": {
+  "seed": 711,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "loose_ct",
+   "um_per_m": 25,
+   "seed": 711
+  }
+ },
+ "components": [
+  {
+   "id": "tis.loose_ct.ground_substance",
+   "nodes": [
+    "ground_substance"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.collagen_fibers",
+   "nodes": [
+    "collagen"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.elastic_fibers",
+   "nodes": [
+    "elastic"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.reticular_fibers",
+   "nodes": [
+    "reticular"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.cells_fibroblast",
+   "nodes": [
+    "arrtisloose_ctfibroblastmembrane",
+    "arrtisloose_ctfibroblastnucleus",
+    "arrtisloose_ctfibroblastnucleolus"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.cells_macrophage",
+   "nodes": [
+    "arrtisloose_ctmacrophagemembrane",
+    "arrtisloose_ctmacrophagenucleus",
+    "arrtisloose_ctmacrophagenucleolus"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.cells_mast",
+   "nodes": [
+    "arrtisloose_ctmastmembrane",
+    "arrtisloose_ctmastnucleus",
+    "arrtisloose_ctmastnucleolus"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.cells_fat",
+   "nodes": [
+    "arrtisloose_ctfatmembrane",
+    "arrtisloose_ctfatlipid_droplet",
+    "arrtisloose_ctfatnucleus"
+   ]
+  },
+  {
+   "id": "tis.loose_ct.capillary",
+   "nodes": [
+    "capillary"
+   ]
+  }
+ ]
+}

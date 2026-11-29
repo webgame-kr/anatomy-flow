@@ -41,7 +41,12 @@ const pending = new Map();
 ws.addEventListener('message', (ev) => {
   const m = JSON.parse(ev.data);
   if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+  // STEP 05-C: 콘솔 오류·잡히지 않은 예외를 작업별로 모은다
+  if (m.method === 'Runtime.exceptionThrown') errors.push('exception: ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text || '').slice(0, 300));
+  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push('console.error: ' + m.params.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300));
+  if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') errors.push('log: ' + (m.params.entry.text || '').slice(0, 200) + ' ' + (m.params.entry.url || ''));
 });
+let errors = [];
 const send = (method, params = {}) => new Promise((resolve) => { seq += 1; pending.set(seq, resolve); ws.send(JSON.stringify({ id: seq, method, params })); });
 const evaluate = async (expr) => {
   const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
@@ -50,11 +55,13 @@ const evaluate = async (expr) => {
 };
 await send('Page.enable');
 await send('Runtime.enable');
+await send('Log.enable');
 const results = [];
 for (const job of jobs) {
   const w = job.width || 1440;
   const h = job.height || 900;
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: job.dpr || 1, mobile: !!job.mobile });
+  errors = [];
   const t0 = Date.now();
   await send('Page.navigate', { url: job.url });
   let ready = false;
@@ -83,8 +90,8 @@ for (const job of jobs) {
   const file = join(outDir, `${job.name}.png`);
   if (shot.result && shot.result.data) writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
   const log = await evaluate("[...document.querySelectorAll('#log li')].slice(0, 6).map((l) => l.textContent)");
-  results.push({ name: job.name, url: job.url, ready, load_ms: loadMs, eval: evalResult, perf, log, file });
-  console.log(`${job.name}: ready=${ready} ${loadMs}ms ${perf ? JSON.stringify(perf) : ''}`);
+  results.push({ name: job.name, url: job.url, ready, load_ms: loadMs, eval: evalResult, perf, log, errors: [...errors], file });
+  console.log(`${job.name}: ready=${ready} ${loadMs}ms errors=${errors.length} ${perf ? JSON.stringify(perf) : ''}`);
 }
 writeFileSync(join(outDir, 'results.json'), JSON.stringify({ renderer: gpu ? 'headless Edge (GPU 요청)' : 'headless Edge SwiftShader (소프트웨어 WebGL)', results }, null, 1));
 ws.close();

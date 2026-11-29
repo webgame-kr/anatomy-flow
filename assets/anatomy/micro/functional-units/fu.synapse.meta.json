@@ -1,0 +1,83 @@
+{
+ "asset_id": "micro-fu-synapse",
+ "micro_id": "fu.synapse",
+ "file": "assets/anatomy/micro/functional-units/fu.synapse.glb",
+ "sha256": "13ee29c7ef8281af1d18d434cced74e449d98c06eb4593d2141c1214bd595dec",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 nm",
+ "generator": {
+  "seed": 831,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "synapse",
+   "um_per_m": 400,
+   "seed": 831
+  }
+ },
+ "components": [
+  {
+   "id": "fu.synapse.presynaptic_terminal",
+   "nodes": [
+    "presynaptic_terminal"
+   ]
+  },
+  {
+   "id": "fu.synapse.synaptic_vesicles",
+   "nodes": [
+    "synaptic_vesicle"
+   ]
+  },
+  {
+   "id": "fu.synapse.mitochondria",
+   "nodes": [
+    "presynaptic_mitochondria"
+   ]
+  },
+  {
+   "id": "fu.synapse.active_zone",
+   "nodes": [
+    "active_zone"
+   ]
+  },
+  {
+   "id": "fu.synapse.ca_channels",
+   "nodes": [
+    "ca_channel"
+   ]
+  },
+  {
+   "id": "fu.synapse.synaptic_cleft",
+   "nodes": [
+    "synaptic_cleft"
+   ]
+  },
+  {
+   "id": "fu.synapse.postsynaptic",
+   "nodes": [
+    "postsynaptic_membrane"
+   ]
+  },
+  {
+   "id": "fu.synapse.psd",
+   "nodes": [
+    "postsynaptic_density"
+   ]
+  },
+  {
+   "id": "fu.synapse.receptors",
+   "nodes": [
+    "nt_receptor"
+   ]
+  },
+  {
+   "id": "fu.synapse.neurotransmitter",
+   "nodes": [
+    "neurotransmitter"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.proximal_tubule_section.lumen",
+   "scene_id": "micro:fu.proximal_tubule_section",
+   "anatomical_id": "fu.proximal_tubule_section",
+   "object": {
+    "asset_id": "micro-fu-proximal-tubule-section",
+    "node": "tubule_basement_membrane"
+   },
+   "object_id": "micro-fu-proximal-tubule-section/tubule_basement_membrane",
+   "name_ko": "세뇨관 내강(여과액)",
+   "name_en": "lumen",
+   "position": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "lumen",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.proximal_tubule_section.reabsorption",
+   "scene_id": "micro:fu.proximal_tubule_section",
+   "anatomical_id": "fu.proximal_tubule_section",
+   "object": {
+    "asset_id": "micro-fu-proximal-tubule-section",
+    "node": "interstitium"
+   },
+   "object_id": "micro-fu-proximal-tubule-section/interstitium",
+   "name_ko": "재흡수: 내강 → 상피 → 간질 → 모세혈관",
+   "name_en": "reabsorption",
+   "position": [
+    0.0,
+    0.0,
+    -1.12
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "reabsorption",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.proximal_tubule_section.secretion",
+   "scene_id": "micro:fu.proximal_tubule_section",
+   "anatomical_id": "fu.proximal_tubule_section",
+   "object": {
+    "asset_id": "micro-fu-proximal-tubule-section",
+    "node": "interstitium"
+   },
+   "object_id": "micro-fu-proximal-tubule-section/interstitium",
+   "name_ko": "분비: 모세혈관 → 내강",
+   "name_en": "secretion",
+   "position": [
+    0.0,
+    0.0,
+    1.12
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "secretion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

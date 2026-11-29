@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-b_lymphocyte",
+ "micro_id": "cell.b_lymphocyte",
+ "file": "assets/anatomy/micro/cells/cell.b_lymphocyte.glb",
+ "sha256": "e75cb79ca9463eaba79e180de465e328921a5a3ec4b01fcbe7cd1b71db7f6bfa",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 7 µm",
+ "generator": {
+  "seed": 1008,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.b_lymphocyte.membrane",
+   "nodes": [
+    "cellb_lymphocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.b_lymphocyte.nucleus",
+   "nodes": [
+    "cellb_lymphocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.b_lymphocyte.nucleolus",
+   "nodes": [
+    "cellb_lymphocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.b_lymphocyte.chromatin",
+   "nodes": [
+    "cellb_lymphocytechromatin"
+   ]
+  },
+  {
+   "id": "cell.b_lymphocyte.mitochondria",
+   "nodes": [
+    "cellb_lymphocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.b_lymphocyte.rough_er",
+   "nodes": [
+    "cellb_lymphocyterer"
+   ]
+  },
+  {
+   "id": "cell.b_lymphocyte.ribosomes",
+   "nodes": [
+    "cellb_lymphocyterer_ribosomes"
+   ]
+  }
+ ]
+}

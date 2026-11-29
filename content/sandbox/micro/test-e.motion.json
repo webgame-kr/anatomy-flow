@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "scene_id": "mt_e",
+ "description": "융모 모세혈관 → 문맥 쪽, 유미관 → 림프 쪽",
+ "marker_size": 0.05,
+ "paths": [
+  {
+   "path_id": "me.cap",
+   "name_ko": "융모 모세혈관(아래로 → 문맥계)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      0.24,
+      3.1333,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.2,
+      2.0,
+      -0.1333
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.24,
+      0.8,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.24,
+      -0.1333,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.3,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "me.lacteal",
+   "name_ko": "중심 유미관(아래로 → 림프)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      2.8667,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      1.6667,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      0.4,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      -0.2667,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.2,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  }
+ ],
+ "actors": []
+}

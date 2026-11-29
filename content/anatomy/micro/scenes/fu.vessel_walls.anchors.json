@@ -1,0 +1,49 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.vessel_walls.artery_lumen",
+   "scene_id": "micro:fu.vessel_walls",
+   "anatomical_id": "fu.vessel_walls",
+   "object": {
+    "asset_id": "micro-fu-vessel-walls",
+    "node": "arteryintima"
+   },
+   "object_id": "micro-fu-vessel-walls/arteryintima",
+   "name_ko": "동맥 내강",
+   "name_en": "lumen",
+   "position": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "lumen",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.vessel_walls.vein_lumen",
+   "scene_id": "micro:fu.vessel_walls",
+   "anatomical_id": "fu.vessel_walls",
+   "object": {
+    "asset_id": "micro-fu-vessel-walls",
+    "node": "veinintima"
+   },
+   "object_id": "micro-fu-vessel-walls/veinintima",
+   "name_ko": "정맥 내강",
+   "name_en": "lumen",
+   "position": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "lumen",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

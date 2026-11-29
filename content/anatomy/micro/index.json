@@ -1,0 +1,3458 @@
+{
+ "generated_by": "tools/anatomy/make_micro_scenes.py",
+ "note": "미세 구조 모델 목록(Explorer ?scene=micro&id=<id>). 모두 독립 확대 장면이다. model_origin과 verification을 따로 적는다.",
+ "levels": [
+  "TISSUE",
+  "FUNCTIONAL_UNIT",
+  "CELL",
+  "ORGANELLE",
+  "MEMBRANE",
+  "MOLECULAR_COMPLEX",
+  "MOLECULE"
+ ],
+ "models": [
+  {
+   "id": "cell.erythrocyte",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "적혈구",
+   "en": "erythrocyte (red blood cell)",
+   "systems": [
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.erythrocyte",
+   "parents": [
+    "tis.blood",
+    "fu.respiratory_membrane",
+    "fu.capillary_types"
+   ],
+   "children": [
+    "mol.hemoglobin_deoxy",
+    "mol.hemoglobin_oxy"
+   ],
+   "mechanisms": [],
+   "bytes": 6912,
+   "triangles": 2560
+  },
+  {
+   "id": "cell.platelet",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "혈소판",
+   "en": "platelet",
+   "systems": [
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.platelet",
+   "parents": [
+    "tis.blood"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 8868,
+   "triangles": 1344
+  },
+  {
+   "id": "cell.neutrophil",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "호중구",
+   "en": "neutrophil",
+   "systems": [
+    "lymphatic_immune",
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.neutrophil",
+   "parents": [
+    "tis.blood"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 17648,
+   "triangles": 3876
+  },
+  {
+   "id": "cell.eosinophil",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "호산구",
+   "en": "eosinophil",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.eosinophil",
+   "parents": [
+    "tis.blood"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 13796,
+   "triangles": 2824
+  },
+  {
+   "id": "cell.basophil",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "호염기구",
+   "en": "basophil",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.basophil",
+   "parents": [
+    "tis.blood"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 12836,
+   "triangles": 2504
+  },
+  {
+   "id": "cell.monocyte",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "단핵구",
+   "en": "monocyte",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.monocyte",
+   "parents": [
+    "tis.blood"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14532,
+   "triangles": 2740
+  },
+  {
+   "id": "cell.macrophage",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "대식세포",
+   "en": "macrophage",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.macrophage",
+   "parents": [
+    "tis.loose_ct"
+   ],
+   "children": [
+    "org.lysosome_peroxisome"
+   ],
+   "mechanisms": [],
+   "bytes": 23640,
+   "triangles": 5468
+  },
+  {
+   "id": "cell.t_lymphocyte",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "T림프구",
+   "en": "T cell",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.t_cell",
+   "parents": [
+    "tis.blood",
+    "fu.seminiferous_tubule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14496,
+   "triangles": 2664
+  },
+  {
+   "id": "cell.b_lymphocyte",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "B림프구",
+   "en": "B cell",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.b_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 18076,
+   "triangles": 3236
+  },
+  {
+   "id": "cell.nk_cell",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "자연살해세포",
+   "en": "natural killer cell",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.natural_killer_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 16712,
+   "triangles": 3064
+  },
+  {
+   "id": "cell.plasma_cell",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "형질세포",
+   "en": "plasma cell",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.plasma_cell",
+   "parents": [],
+   "children": [
+    "mol.igg_antibody",
+    "org.cell_overview",
+    "org.er_golgi"
+   ],
+   "mechanisms": [],
+   "bytes": 28588,
+   "triangles": 7448
+  },
+  {
+   "id": "cell.mast_cell",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "비만세포",
+   "en": "mast cell",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.mast_cell",
+   "parents": [
+    "tis.loose_ct"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 18832,
+   "triangles": 4184
+  },
+  {
+   "id": "cell.dendritic_cell",
+   "level": "CELL",
+   "group": "blood_immune",
+   "group_ko": "혈액·면역세포",
+   "ko": "수지상세포",
+   "en": "dendritic cell",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.dendritic_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22028,
+   "triangles": 4860
+  },
+  {
+   "id": "cell.squamous_epithelial",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "편평상피세포",
+   "en": "squamous epithelial cell",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.squamous_epithelial_cell",
+   "parents": [
+    "tis.simple_squamous",
+    "tis.stratified_squamous"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 9336,
+   "triangles": 1992
+  },
+  {
+   "id": "cell.cuboidal_epithelial",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "입방상피세포",
+   "en": "cuboidal epithelial cell",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.cuboidal_epithelial_cell",
+   "parents": [
+    "tis.simple_cuboidal",
+    "tis.pseudostratified",
+    "tis.stratified_squamous",
+    "tis.transitional",
+    "fu.ovarian_follicles"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 16872,
+   "triangles": 3452
+  },
+  {
+   "id": "cell.columnar_epithelial",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "원주상피세포",
+   "en": "columnar epithelial cell",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.simple_columnar_epithelial_cell",
+   "parents": [
+    "tis.simple_columnar"
+   ],
+   "children": [
+    "org.cell_overview"
+   ],
+   "mechanisms": [],
+   "bytes": 24544,
+   "triangles": 5888
+  },
+  {
+   "id": "cell.ciliated_epithelial",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "섬모상피세포",
+   "en": "ciliated epithelial cell",
+   "systems": [
+    "respiratory"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.ciliated_epithelial_cell",
+   "parents": [
+    "tis.pseudostratified",
+    "fu.bronchiole_wall"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 28504,
+   "triangles": 8272
+  },
+  {
+   "id": "cell.goblet",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "술잔세포",
+   "en": "goblet cell",
+   "systems": [
+    "respiratory",
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.goblet_cell",
+   "parents": [
+    "tis.simple_columnar",
+    "tis.pseudostratified",
+    "fu.villus",
+    "fu.gastric_gland",
+    "fu.bronchiole_wall"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15256,
+   "triangles": 2888
+  },
+  {
+   "id": "cell.endothelial",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "혈관내피세포",
+   "en": "endothelial cell",
+   "systems": [
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.endothelial_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 8352,
+   "triangles": 1672
+  },
+  {
+   "id": "cell.fibroblast",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "섬유아세포",
+   "en": "fibroblast",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.fibroblast",
+   "parents": [
+    "tis.loose_ct",
+    "tis.dense_regular_ct"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 21340,
+   "triangles": 4904
+  },
+  {
+   "id": "cell.adipocyte",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "지방세포",
+   "en": "adipocyte (white)",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.adipocyte",
+   "parents": [
+    "tis.loose_ct",
+    "tis.adipose",
+    "fu.skin"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 10820,
+   "triangles": 2464
+  },
+  {
+   "id": "cell.smooth_muscle",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "평활근세포",
+   "en": "smooth muscle cell",
+   "systems": [
+    "muscular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.smooth_muscle_cell",
+   "parents": [
+    "tis.smooth_muscle"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15848,
+   "triangles": 3656
+  },
+  {
+   "id": "cell.skeletal_muscle_fiber",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "골격근섬유",
+   "en": "skeletal muscle fiber (segment)",
+   "systems": [
+    "muscular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.skeletal_muscle_fiber",
+   "parents": [
+    "tis.skeletal_muscle"
+   ],
+   "children": [
+    "fu.sarcomere"
+   ],
+   "mechanisms": [],
+   "bytes": 17536,
+   "triangles": 6084
+  },
+  {
+   "id": "cell.cardiomyocyte",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "심근세포",
+   "en": "cardiac muscle cell",
+   "systems": [
+    "cardiovascular",
+    "muscular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.cardiac_muscle_cell",
+   "parents": [
+    "tis.cardiac_muscle"
+   ],
+   "children": [
+    "org.mitochondrion"
+   ],
+   "mechanisms": [],
+   "bytes": 28940,
+   "triangles": 9264
+  },
+  {
+   "id": "cell.osteoblast",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "조골세포",
+   "en": "osteoblast",
+   "systems": [
+    "skeletal"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.osteoblast",
+   "parents": [
+    "fu.bone_tissue"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 19960,
+   "triangles": 4600
+  },
+  {
+   "id": "cell.osteoclast",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "파골세포",
+   "en": "osteoclast",
+   "systems": [
+    "skeletal"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.osteoclast",
+   "parents": [
+    "fu.bone_tissue"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22904,
+   "triangles": 6684
+  },
+  {
+   "id": "cell.osteocyte",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "골세포",
+   "en": "osteocyte",
+   "systems": [
+    "skeletal"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.osteocyte",
+   "parents": [
+    "fu.bone_tissue"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 18928,
+   "triangles": 5032
+  },
+  {
+   "id": "cell.chondrocyte",
+   "level": "CELL",
+   "group": "tissue",
+   "group_ko": "조직 구성 세포",
+   "ko": "연골세포",
+   "en": "chondrocyte",
+   "systems": [
+    "skeletal"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.chondrocyte",
+   "parents": [
+    "tis.hyaline_cartilage",
+    "fu.articular_cartilage"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 21432,
+   "triangles": 4148
+  },
+  {
+   "id": "cell.neuron_multipolar",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "뉴런(다극)",
+   "en": "multipolar neuron",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.neuron",
+   "parents": [
+    "tis.nervous"
+   ],
+   "children": [
+    "fu.synapse"
+   ],
+   "mechanisms": [],
+   "bytes": 44244,
+   "triangles": 10716
+  },
+  {
+   "id": "cell.schwann",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "슈반세포",
+   "en": "Schwann cell",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.schwann_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 12220,
+   "triangles": 2408
+  },
+  {
+   "id": "cell.oligodendrocyte",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "희소돌기아교세포",
+   "en": "oligodendrocyte",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.oligodendrocyte",
+   "parents": [
+    "tis.nervous"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14348,
+   "triangles": 3268
+  },
+  {
+   "id": "cell.astrocyte",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "별아교세포",
+   "en": "astrocyte",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.astrocyte",
+   "parents": [
+    "tis.nervous"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22964,
+   "triangles": 6208
+  },
+  {
+   "id": "cell.microglia",
+   "level": "CELL",
+   "group": "nervous",
+   "group_ko": "신경계 세포",
+   "ko": "미세아교세포",
+   "en": "microglial cell",
+   "systems": [
+    "nervous",
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.microglial_cell",
+   "parents": [
+    "tis.nervous"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15160,
+   "triangles": 3388
+  },
+  {
+   "id": "cell.type1_pneumocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "제1형 폐포세포",
+   "en": "type I pneumocyte",
+   "systems": [
+    "respiratory"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": null,
+   "parents": [
+    "fu.alveolar_acinus"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 7776,
+   "triangles": 1472
+  },
+  {
+   "id": "cell.type2_pneumocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "제2형 폐포세포",
+   "en": "type II pneumocyte",
+   "systems": [
+    "respiratory"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": null,
+   "parents": [
+    "fu.alveolar_acinus"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22476,
+   "triangles": 4696
+  },
+  {
+   "id": "cell.alveolar_macrophage",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "폐포대식세포",
+   "en": "alveolar macrophage",
+   "systems": [
+    "respiratory",
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.alveolar_macrophage",
+   "parents": [
+    "fu.alveolar_acinus"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22372,
+   "triangles": 4904
+  },
+  {
+   "id": "cell.hepatocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "간세포",
+   "en": "hepatocyte",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.hepatocyte",
+   "parents": [
+    "fu.hepatic_lobule"
+   ],
+   "children": [
+    "org.cell_overview"
+   ],
+   "mechanisms": [],
+   "bytes": 40496,
+   "triangles": 10508
+  },
+  {
+   "id": "cell.proximal_tubule",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "근위세뇨관 상피세포",
+   "en": "proximal tubule epithelial cell",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.epithelial_cell_of_proximal_tubule",
+   "parents": [
+    "fu.proximal_tubule_section"
+   ],
+   "children": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [],
+   "bytes": 34388,
+   "triangles": 9512
+  },
+  {
+   "id": "cell.distal_tubule",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "원위세뇨관 상피세포",
+   "en": "distal tubule epithelial cell",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.kidney_distal_convoluted_tubule_epithelial_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 24408,
+   "triangles": 6152
+  },
+  {
+   "id": "cell.collecting_duct_principal",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "집합관 주세포",
+   "en": "collecting duct principal cell",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.kidney_collecting_duct_principal_cell",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15928,
+   "triangles": 3172
+  },
+  {
+   "id": "cell.podocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "족세포",
+   "en": "podocyte",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.podocyte",
+   "parents": [
+    "fu.renal_corpuscle"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 20916,
+   "triangles": 5964
+  },
+  {
+   "id": "cell.pancreatic_alpha",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "췌장 알파세포",
+   "en": "pancreatic A cell",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.pancreatic_a_cell",
+   "parents": [
+    "fu.pancreas_islet"
+   ],
+   "children": [
+    "mol.glucagon"
+   ],
+   "mechanisms": [],
+   "bytes": 18344,
+   "triangles": 3632
+  },
+  {
+   "id": "cell.pancreatic_beta",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "췌장 베타세포",
+   "en": "pancreatic B cell",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.type_b_pancreatic_cell",
+   "parents": [
+    "fu.pancreas_islet"
+   ],
+   "children": [
+    "mol.insulin"
+   ],
+   "mechanisms": [],
+   "bytes": 24876,
+   "triangles": 5316
+  },
+  {
+   "id": "cell.pancreatic_delta",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "췌장 델타세포",
+   "en": "pancreatic D cell",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.pancreatic_d_cell",
+   "parents": [
+    "fu.pancreas_islet"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14652,
+   "triangles": 2912
+  },
+  {
+   "id": "cell.parietal",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "벽세포",
+   "en": "parietal cell",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.parietal_cell",
+   "parents": [
+    "fu.gastric_gland"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 38188,
+   "triangles": 11104
+  },
+  {
+   "id": "cell.chief",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "주세포(위)",
+   "en": "chief cell of stomach",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.peptic_cell",
+   "parents": [
+    "tis.glandular",
+    "fu.gastric_gland",
+    "fu.pancreas_islet"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 22052,
+   "triangles": 5472
+  },
+  {
+   "id": "cell.enterocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "장상피세포(흡수세포)",
+   "en": "enterocyte",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.enterocyte",
+   "parents": [
+    "fu.villus"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 23648,
+   "triangles": 5872
+  },
+  {
+   "id": "cell.kupffer",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "쿠퍼세포",
+   "en": "Kupffer cell",
+   "systems": [
+    "digestive",
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.kupffer_cell",
+   "parents": [
+    "fu.hepatic_lobule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 17792,
+   "triangles": 3800
+  },
+  {
+   "id": "cell.keratinocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "각질형성세포",
+   "en": "keratinocyte",
+   "systems": [
+    "integumentary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.keratinocyte",
+   "parents": [
+    "tis.stratified_squamous",
+    "fu.skin"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14200,
+   "triangles": 2632
+  },
+  {
+   "id": "cell.melanocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "멜라닌세포",
+   "en": "melanocyte",
+   "systems": [
+    "integumentary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.melanocyte",
+   "parents": [
+    "fu.skin"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 16476,
+   "triangles": 3816
+  },
+  {
+   "id": "cell.thyroid_follicular",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "갑상샘소포세포",
+   "en": "thyroid follicular cell",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.thyroid_follicular_cell",
+   "parents": [
+    "fu.thyroid_follicles"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 21520,
+   "triangles": 3876
+  },
+  {
+   "id": "cell.parafollicular",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "소포곁세포(C세포)",
+   "en": "parafollicular cell",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.parafollicular_cell",
+   "parents": [
+    "fu.thyroid_follicles"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 16288,
+   "triangles": 3304
+  },
+  {
+   "id": "cell.sertoli",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "세르톨리세포",
+   "en": "Sertoli cell",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.sertoli_cell",
+   "parents": [
+    "fu.seminiferous_tubule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15860,
+   "triangles": 3632
+  },
+  {
+   "id": "cell.leydig",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "레이디히세포",
+   "en": "Leydig cell",
+   "systems": [
+    "reproductive",
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.leydig_cell",
+   "parents": [
+    "fu.seminiferous_tubule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 17036,
+   "triangles": 3624
+  },
+  {
+   "id": "cell.spermatozoon",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "정자",
+   "en": "sperm",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.sperm",
+   "parents": [
+    "fu.seminiferous_tubule"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14812,
+   "triangles": 3936
+  },
+  {
+   "id": "cell.oocyte",
+   "level": "CELL",
+   "group": "organ",
+   "group_ko": "장기 특이 세포",
+   "ko": "난자(이차 난모세포)",
+   "en": "oocyte",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.oocyte",
+   "parents": [
+    "fu.ovarian_follicles"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 48292,
+   "triangles": 14992
+  },
+  {
+   "id": "org.cell_overview",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "세포 내부(일반 동물세포, 잘라 본 모습)",
+   "en": "generic animal cell (cutaway)",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.cell",
+   "parents": [
+    "cell.hepatocyte",
+    "cell.columnar_epithelial",
+    "cell.plasma_cell"
+   ],
+   "children": [
+    "mem.plasma_membrane_transport",
+    "org.centrosome",
+    "org.cytoskeleton",
+    "org.er_golgi",
+    "org.lysosome_peroxisome",
+    "org.mitochondrion",
+    "org.nucleus",
+    "org.vesicle_traffic"
+   ],
+   "mechanisms": [],
+   "bytes": 93668,
+   "triangles": 19388
+  },
+  {
+   "id": "org.nucleus",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "핵(핵막·핵공·핵소체·염색질)",
+   "en": "nucleus",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.nucleus",
+   "parents": [
+    "org.cell_overview"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 31236,
+   "triangles": 7052
+  },
+  {
+   "id": "org.mitochondrion",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "미토콘드리아(능선·ATP 합성효소)",
+   "en": "mitochondrion",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": null,
+   "parents": [
+    "org.cell_overview",
+    "cell.cardiomyocyte"
+   ],
+   "children": [
+    "mol.adp",
+    "mol.atp"
+   ],
+   "mechanisms": [],
+   "bytes": 20604,
+   "triangles": 2420
+  },
+  {
+   "id": "org.er_golgi",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "소포체·골지체·수송소포",
+   "en": "ER, Golgi and transport vesicles",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.golgi_apparatus",
+   "parents": [
+    "org.cell_overview",
+    "cell.plasma_cell"
+   ],
+   "children": [
+    "org.ribosome"
+   ],
+   "mechanisms": [],
+   "bytes": 36148,
+   "triangles": 7796
+  },
+  {
+   "id": "org.cytoskeleton",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "세포골격(미세관·액틴·중간섬유)",
+   "en": "cytoskeleton",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.cytoskeleton",
+   "parents": [
+    "org.cell_overview"
+   ],
+   "children": [
+    "mol.actin"
+   ],
+   "mechanisms": [],
+   "bytes": 43556,
+   "triangles": 5768
+  },
+  {
+   "id": "org.centrosome",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "중심체(중심소체)",
+   "en": "centrosome",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": null,
+   "parents": [
+    "org.cell_overview"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 7420,
+   "triangles": 2472
+  },
+  {
+   "id": "org.ribosome",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "리보솜(개념 모델)",
+   "en": "ribosome (concept)",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.ribosome",
+   "parents": [
+    "org.er_golgi"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 11428,
+   "triangles": 2232
+  },
+  {
+   "id": "org.lysosome_peroxisome",
+   "level": "ORGANELLE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "리소좀·과산화소체",
+   "en": "lysosome and peroxisome",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.lysosome",
+   "parents": [
+    "org.cell_overview",
+    "cell.macrophage"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 13432,
+   "triangles": 2780
+  },
+  {
+   "id": "org.vesicle_traffic",
+   "level": "MEMBRANE",
+   "group": "organelles",
+   "group_ko": "",
+   "ko": "세포내이입·세포외배출(소포 수송)",
+   "en": "endocytosis and exocytosis",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.transport_vesicle",
+   "parents": [
+    "org.cell_overview"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 15776,
+   "triangles": 7256
+  },
+  {
+   "id": "mem.plasma_membrane_transport",
+   "level": "MEMBRANE",
+   "group": "membrane",
+   "group_ko": "",
+   "ko": "세포막과 물질 수송(인지질 이중층·통로·운반체·펌프)",
+   "en": "plasma membrane and transport",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.plasma_membrane",
+   "parents": [
+    "org.cell_overview",
+    "cell.proximal_tubule"
+   ],
+   "children": [
+    "mol.aquaporin1",
+    "mol.beta2_adrenergic",
+    "mol.calcium_ion",
+    "mol.cav11",
+    "mol.chloride_ion",
+    "mol.glut1",
+    "mol.kv_chimera",
+    "mol.na_k_atpase",
+    "mol.nav15",
+    "mol.potassium_ion",
+    "mol.sglt1",
+    "mol.sodium_ion"
+   ],
+   "mechanisms": [
+    "neuro.action_potential",
+    "renal.urine",
+    "endo.glucose"
+   ],
+   "bytes": 1014052,
+   "triangles": 168180
+  },
+  {
+   "id": "tis.simple_squamous",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "단층편평상피",
+   "en": "simple squamous epithelium",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.simple_squamous_epithelium",
+   "parents": [
+    "fu.respiratory_membrane",
+    "fu.capillary_types"
+   ],
+   "children": [
+    "cell.squamous_epithelial"
+   ],
+   "mechanisms": [],
+   "bytes": 30764,
+   "triangles": 12984
+  },
+  {
+   "id": "tis.simple_cuboidal",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "단층입방상피",
+   "en": "simple cuboidal epithelium",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.simple_cuboidal_epithelium",
+   "parents": [
+    "fu.nephron",
+    "fu.thyroid_follicles"
+   ],
+   "children": [
+    "cell.cuboidal_epithelial"
+   ],
+   "mechanisms": [],
+   "bytes": 53540,
+   "triangles": 11216
+  },
+  {
+   "id": "tis.simple_columnar",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "단층원주상피",
+   "en": "simple columnar epithelium",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.simple_columnar_epithelium",
+   "parents": [
+    "fu.villus",
+    "fu.gi_wall"
+   ],
+   "children": [
+    "cell.columnar_epithelial",
+    "cell.goblet"
+   ],
+   "mechanisms": [],
+   "bytes": 45048,
+   "triangles": 5944
+  },
+  {
+   "id": "tis.pseudostratified",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "거짓중층섬모원주상피",
+   "en": "pseudostratified ciliated columnar epithelium",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.pseudostratified_ciliated_columnar_epithelium",
+   "parents": [
+    "atlas:ana.trachea"
+   ],
+   "children": [
+    "cell.ciliated_epithelial",
+    "cell.cuboidal_epithelial",
+    "cell.goblet"
+   ],
+   "mechanisms": [],
+   "bytes": 88032,
+   "triangles": 23268
+  },
+  {
+   "id": "tis.stratified_squamous",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "중층편평상피",
+   "en": "stratified squamous epithelium",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.stratified_squamous_epithelium",
+   "parents": [
+    "fu.skin",
+    "atlas:ana.esophagus"
+   ],
+   "children": [
+    "cell.cuboidal_epithelial",
+    "cell.keratinocyte",
+    "cell.squamous_epithelial"
+   ],
+   "mechanisms": [],
+   "bytes": 100824,
+   "triangles": 17728
+  },
+  {
+   "id": "tis.transitional",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "이행상피",
+   "en": "transitional epithelium (urothelium)",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.urothelium",
+   "parents": [
+    "atlas:ana.urinary_bladder"
+   ],
+   "children": [
+    "cell.cuboidal_epithelial"
+   ],
+   "mechanisms": [],
+   "bytes": 71332,
+   "triangles": 16848
+  },
+  {
+   "id": "tis.glandular",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "샘상피(샘꽈리)",
+   "en": "glandular epithelium (acini)",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.glandular_epithelium",
+   "parents": [
+    "fu.pancreas_islet"
+   ],
+   "children": [
+    "cell.chief"
+   ],
+   "mechanisms": [],
+   "bytes": 65072,
+   "triangles": 7196
+  },
+  {
+   "id": "tis.loose_ct",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "성긴결합조직",
+   "en": "loose connective tissue",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.loose_connective_tissue",
+   "parents": [
+    "fu.skin",
+    "fu.villus"
+   ],
+   "children": [
+    "cell.adipocyte",
+    "cell.fibroblast",
+    "cell.macrophage",
+    "cell.mast_cell",
+    "tis.extracellular_matrix"
+   ],
+   "mechanisms": [],
+   "bytes": 113184,
+   "triangles": 34348
+  },
+  {
+   "id": "tis.dense_regular_ct",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "치밀규칙결합조직(힘줄)",
+   "en": "dense regular connective tissue",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.dense_regular_connective_tissue",
+   "parents": [],
+   "children": [
+    "cell.fibroblast"
+   ],
+   "mechanisms": [],
+   "bytes": 39668,
+   "triangles": 12776
+  },
+  {
+   "id": "tis.adipose",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "지방조직",
+   "en": "adipose tissue",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.adipose_tissue",
+   "parents": [
+    "fu.skin"
+   ],
+   "children": [
+    "cell.adipocyte"
+   ],
+   "mechanisms": [],
+   "bytes": 30436,
+   "triangles": 5272
+  },
+  {
+   "id": "tis.hyaline_cartilage",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "유리연골",
+   "en": "hyaline cartilage",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.hyaline_cartilage_tissue",
+   "parents": [
+    "fu.articular_cartilage",
+    "atlas:ana.trachea"
+   ],
+   "children": [
+    "cell.chondrocyte"
+   ],
+   "mechanisms": [],
+   "bytes": 34084,
+   "triangles": 13364
+  },
+  {
+   "id": "tis.blood",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "혈액(혈구·혈장)",
+   "en": "blood",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.blood",
+   "parents": [
+    "fu.vessel_walls",
+    "fu.capillary_types"
+   ],
+   "children": [
+    "cell.basophil",
+    "cell.eosinophil",
+    "cell.erythrocyte",
+    "cell.monocyte",
+    "cell.neutrophil",
+    "cell.platelet",
+    "cell.t_lymphocyte"
+   ],
+   "mechanisms": [
+    "cv.circulation"
+   ],
+   "bytes": 76428,
+   "triangles": 12820
+  },
+  {
+   "id": "tis.extracellular_matrix",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "세포외기질",
+   "en": "extracellular matrix",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.extracellular_matrix",
+   "parents": [
+    "tis.loose_ct"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 40516,
+   "triangles": 11928
+  },
+  {
+   "id": "tis.skeletal_muscle",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "골격근 조직",
+   "en": "skeletal muscle tissue",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.skeletal_muscle_tissue",
+   "parents": [
+    "atlas:reg.diaphragm"
+   ],
+   "children": [
+    "cell.skeletal_muscle_fiber",
+    "fu.nmj",
+    "fu.sarcomere"
+   ],
+   "mechanisms": [],
+   "bytes": 25940,
+   "triangles": 8720
+  },
+  {
+   "id": "tis.cardiac_muscle",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "심근 조직",
+   "en": "cardiac muscle tissue",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.cardiac_muscle_tissue",
+   "parents": [
+    "atlas:cv.heart"
+   ],
+   "children": [
+    "cell.cardiomyocyte"
+   ],
+   "mechanisms": [
+    "cv.cardiac_cycle",
+    "cv.conduction"
+   ],
+   "bytes": 39600,
+   "triangles": 9348
+  },
+  {
+   "id": "tis.smooth_muscle",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "평활근 조직",
+   "en": "smooth muscle tissue",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.smooth_muscle_tissue",
+   "parents": [
+    "fu.gi_wall",
+    "fu.vessel_walls"
+   ],
+   "children": [
+    "cell.smooth_muscle"
+   ],
+   "mechanisms": [],
+   "bytes": 33352,
+   "triangles": 3656
+  },
+  {
+   "id": "tis.nervous",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "신경조직(뉴런·신경교세포)",
+   "en": "nervous tissue",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.neural_tissue",
+   "parents": [
+    "atlas:ana.brain"
+   ],
+   "children": [
+    "cell.astrocyte",
+    "cell.microglia",
+    "cell.neuron_multipolar",
+    "cell.oligodendrocyte",
+    "fu.synapse"
+   ],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "bytes": 109736,
+   "triangles": 23728
+  },
+  {
+   "id": "tis.peripheral_nerve",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "말초신경 단면",
+   "en": "peripheral nerve (cross-section)",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.nerve",
+   "parents": [
+    "atlas:ana.median_nerve"
+   ],
+   "children": [
+    "tis.myelinated_fiber"
+   ],
+   "mechanisms": [],
+   "bytes": 20768,
+   "triangles": 6592
+  },
+  {
+   "id": "tis.myelinated_fiber",
+   "level": "TISSUE",
+   "group": "tissues",
+   "group_ko": "",
+   "ko": "수초 신경섬유(랑비에결절)",
+   "en": "myelinated nerve fiber",
+   "systems": [],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.myelinated_nerve_fiber",
+   "parents": [
+    "tis.peripheral_nerve"
+   ],
+   "children": [],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "bytes": 10932,
+   "triangles": 2636
+  },
+  {
+   "id": "fu.alveolar_acinus",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "폐포·폐포관(호흡세기관지 → 폐포)",
+   "en": "pulmonary acinus",
+   "systems": [
+    "respiratory"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.pulmonary_acinus",
+   "parents": [
+    "atlas:cv.right_lung",
+    "atlas:cv.left_lung"
+   ],
+   "children": [
+    "cell.alveolar_macrophage",
+    "cell.type1_pneumocyte",
+    "cell.type2_pneumocyte",
+    "fu.respiratory_membrane"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange",
+    "resp.ventilation"
+   ],
+   "bytes": 137252,
+   "triangles": 44064
+  },
+  {
+   "id": "fu.respiratory_membrane",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "호흡막(기체 교환면)",
+   "en": "respiratory membrane",
+   "systems": [
+    "respiratory"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.blood_air_barrier",
+   "parents": [
+    "fu.alveolar_acinus"
+   ],
+   "children": [
+    "cell.erythrocyte",
+    "mol.carbon_dioxide",
+    "mol.oxygen",
+    "tis.simple_squamous"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ],
+   "bytes": 14976,
+   "triangles": 4672
+  },
+  {
+   "id": "fu.nephron",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "네프론(피질·수질옆 비교)",
+   "en": "nephron",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.nephron",
+   "parents": [
+    "atlas:reg.right_kidney",
+    "atlas:reg.left_kidney"
+   ],
+   "children": [
+    "fu.proximal_tubule_section",
+    "fu.renal_corpuscle",
+    "mol.furosemide",
+    "tis.simple_cuboidal"
+   ],
+   "mechanisms": [
+    "renal.urine",
+    "cv.raas"
+   ],
+   "bytes": 34864,
+   "triangles": 7488
+  },
+  {
+   "id": "fu.renal_corpuscle",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "신소체·사구체옆장치",
+   "en": "renal corpuscle and juxtaglomerular apparatus",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.renal_corpuscle",
+   "parents": [
+    "fu.nephron"
+   ],
+   "children": [
+    "cell.podocyte",
+    "fu.filtration_barrier",
+    "mol.ace",
+    "mol.renin"
+   ],
+   "mechanisms": [
+    "renal.urine",
+    "cv.raas"
+   ],
+   "bytes": 58836,
+   "triangles": 13188
+  },
+  {
+   "id": "fu.filtration_barrier",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "사구체 여과장벽",
+   "en": "glomerular filtration barrier",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": null,
+   "parents": [
+    "fu.renal_corpuscle"
+   ],
+   "children": [],
+   "mechanisms": [
+    "renal.urine"
+   ],
+   "bytes": 10828,
+   "triangles": 1820
+  },
+  {
+   "id": "fu.vessel_walls",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "혈관벽(동맥·정맥·세동맥·세정맥)",
+   "en": "blood vessel walls",
+   "systems": [
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.wall_of_blood_vessel",
+   "parents": [
+    "atlas:cv.aorta"
+   ],
+   "children": [
+    "fu.capillary_types",
+    "tis.blood",
+    "tis.smooth_muscle"
+   ],
+   "mechanisms": [
+    "cv.autoregulation",
+    "cv.vasodilator"
+   ],
+   "bytes": 13124,
+   "triangles": 1108
+  },
+  {
+   "id": "fu.capillary_types",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "모세혈관 3형(연속·창·굴)",
+   "en": "capillary types",
+   "systems": [
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.capillary",
+   "parents": [
+    "fu.vessel_walls"
+   ],
+   "children": [
+    "cell.erythrocyte",
+    "tis.blood",
+    "tis.simple_squamous"
+   ],
+   "mechanisms": [
+    "cv.circulation"
+   ],
+   "bytes": 22432,
+   "triangles": 5810
+  },
+  {
+   "id": "fu.synapse",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "화학적 시냅스",
+   "en": "chemical synapse",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": null,
+   "parents": [
+    "cell.neuron_multipolar",
+    "tis.nervous"
+   ],
+   "children": [
+    "mol.acetylcholine",
+    "mol.acetylcholinesterase",
+    "mol.nachr",
+    "mol.norepinephrine"
+   ],
+   "mechanisms": [
+    "neuro.action_potential",
+    "neuro.reflex_arc"
+   ],
+   "bytes": 28940,
+   "triangles": 2740
+  },
+  {
+   "id": "fu.nmj",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "신경근접합부",
+   "en": "neuromuscular junction",
+   "systems": [
+    "nervous",
+    "muscular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.neuromuscular_junction",
+   "parents": [
+    "tis.skeletal_muscle"
+   ],
+   "children": [
+    "mol.acetylcholine",
+    "mol.acetylcholinesterase",
+    "mol.nachr"
+   ],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ],
+   "bytes": 12468,
+   "triangles": 2484
+  },
+  {
+   "id": "fu.sarcomere",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "근절(근원섬유 마디, 수축 애니메이션)",
+   "en": "sarcomere",
+   "systems": [
+    "muscular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.sarcomere",
+   "parents": [
+    "cell.skeletal_muscle_fiber",
+    "tis.skeletal_muscle"
+   ],
+   "children": [
+    "mol.actin",
+    "mol.calcium_ion",
+    "mol.cav11",
+    "mol.myosin_s1",
+    "mol.troponin"
+   ],
+   "mechanisms": [],
+   "bytes": 65944,
+   "triangles": 23384
+  },
+  {
+   "id": "fu.villus",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "장융모·장샘",
+   "en": "intestinal villus",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.intestinal_villus",
+   "parents": [
+    "atlas:ana.jejunum",
+    "atlas:ana.ileum",
+    "fu.gi_wall"
+   ],
+   "children": [
+    "cell.enterocyte",
+    "cell.goblet",
+    "mol.sglt1",
+    "tis.loose_ct",
+    "tis.simple_columnar"
+   ],
+   "mechanisms": [],
+   "bytes": 261280,
+   "triangles": 20936
+  },
+  {
+   "id": "fu.gi_wall",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "소화관 벽 4층",
+   "en": "gastrointestinal wall layers",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.wall_of_small_intestine",
+   "parents": [
+    "atlas:ana.jejunum",
+    "atlas:ana.esophagus"
+   ],
+   "children": [
+    "fu.villus",
+    "tis.simple_columnar",
+    "tis.smooth_muscle"
+   ],
+   "mechanisms": [
+    "gi.swallow",
+    "gi.defecation"
+   ],
+   "bytes": 15656,
+   "triangles": 5588
+  },
+  {
+   "id": "fu.gastric_gland",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "위샘(벽세포·주세포)",
+   "en": "gastric gland",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.gastric_gland",
+   "parents": [
+    "atlas:ana.stomach"
+   ],
+   "children": [
+    "cell.chief",
+    "cell.goblet",
+    "cell.parietal"
+   ],
+   "mechanisms": [],
+   "bytes": 104212,
+   "triangles": 15608
+  },
+  {
+   "id": "fu.hepatic_lobule",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "간소엽",
+   "en": "hepatic lobule",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.liver_lobule",
+   "parents": [
+    "atlas:ana.liver"
+   ],
+   "children": [
+    "cell.hepatocyte",
+    "cell.kupffer"
+   ],
+   "mechanisms": [
+    "pharm.adme"
+   ],
+   "bytes": 107984,
+   "triangles": 6212
+  },
+  {
+   "id": "fu.pancreas_islet",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "췌장섬(랑게르한스섬)·샘꽈리",
+   "en": "pancreatic islet",
+   "systems": [
+    "endocrine",
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.islet_of_langerhans",
+   "parents": [
+    "atlas:reg.pancreas"
+   ],
+   "children": [
+    "cell.chief",
+    "cell.pancreatic_alpha",
+    "cell.pancreatic_beta",
+    "cell.pancreatic_delta",
+    "mol.glucagon",
+    "mol.insulin",
+    "tis.glandular"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "bytes": 98004,
+   "triangles": 14196
+  },
+  {
+   "id": "fu.thyroid_follicles",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "갑상샘소포",
+   "en": "thyroid follicles",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.thyroid_follicle",
+   "parents": [
+    "atlas:ana.thyroid_gland"
+   ],
+   "children": [
+    "cell.parafollicular",
+    "cell.thyroid_follicular",
+    "tis.simple_cuboidal"
+   ],
+   "mechanisms": [
+    "endo.thyroid",
+    "endo.calcium"
+   ],
+   "bytes": 180076,
+   "triangles": 20284
+  },
+  {
+   "id": "fu.adrenal_cortex",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "부신 피질·수질 층",
+   "en": "adrenal cortex and medulla",
+   "systems": [
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.adrenal_cortex",
+   "parents": [
+    "atlas:reg.left_adrenal_gland"
+   ],
+   "children": [
+    "mol.epinephrine",
+    "mol.norepinephrine"
+   ],
+   "mechanisms": [
+    "endo.cortisol",
+    "cv.raas"
+   ],
+   "bytes": 10216,
+   "triangles": 3196
+  },
+  {
+   "id": "fu.lymph_node",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "림프절",
+   "en": "lymph node",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.lymph_node",
+   "parents": [],
+   "children": [
+    "fu.lymph_capillary",
+    "mol.igg_antibody"
+   ],
+   "mechanisms": [
+    "immune.inflammation"
+   ],
+   "bytes": 26384,
+   "triangles": 6188
+  },
+  {
+   "id": "fu.lymph_capillary",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "림프모세혈관·판막",
+   "en": "lymphatic capillary",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.lymphatic_capillary",
+   "parents": [
+    "fu.lymph_node"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 8724,
+   "triangles": 1612
+  },
+  {
+   "id": "fu.spleen",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "비장 백색속질·적색속질",
+   "en": "spleen pulp",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.spleen",
+   "parents": [
+    "atlas:ana.spleen"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 18352,
+   "triangles": 3160
+  },
+  {
+   "id": "fu.bone_tissue",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "골조직(골원·해면골·골수)",
+   "en": "bone tissue (osteon, spongy bone, marrow)",
+   "systems": [
+    "skeletal"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.osteon",
+   "parents": [
+    "atlas:ana.femur"
+   ],
+   "children": [
+    "cell.osteoblast",
+    "cell.osteoclast",
+    "cell.osteocyte"
+   ],
+   "mechanisms": [
+    "endo.calcium"
+   ],
+   "bytes": 101728,
+   "triangles": 23996
+  },
+  {
+   "id": "fu.articular_cartilage",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "관절연골 층",
+   "en": "articular cartilage zones",
+   "systems": [
+    "skeletal"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.articular_cartilage_of_joint",
+   "parents": [
+    "atlas:ana.femur"
+   ],
+   "children": [
+    "cell.chondrocyte",
+    "tis.hyaline_cartilage"
+   ],
+   "mechanisms": [],
+   "bytes": 25500,
+   "triangles": 3600
+  },
+  {
+   "id": "fu.skin",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "피부 단면(정상)",
+   "en": "skin section (normal)",
+   "systems": [
+    "integumentary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ctx.body_outline",
+   "parents": [
+    "atlas:ctx.body_outline"
+   ],
+   "children": [
+    "cell.adipocyte",
+    "cell.keratinocyte",
+    "cell.melanocyte",
+    "tis.adipose",
+    "tis.loose_ct",
+    "tis.stratified_squamous"
+   ],
+   "mechanisms": [
+    "thermo.regulation",
+    "wound.healing"
+   ],
+   "bytes": 97376,
+   "triangles": 18576
+  },
+  {
+   "id": "fu.seminiferous_tubule",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "정세관·간질",
+   "en": "seminiferous tubule",
+   "systems": [
+    "reproductive",
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.seminiferous_tubule_of_testis",
+   "parents": [
+    "atlas:ana.left_testis",
+    "atlas:ana.right_testis"
+   ],
+   "children": [
+    "cell.leydig",
+    "cell.sertoli",
+    "cell.spermatozoon",
+    "cell.t_lymphocyte"
+   ],
+   "mechanisms": [],
+   "bytes": 94492,
+   "triangles": 9816
+  },
+  {
+   "id": "fu.ovarian_follicles",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "난포 발달 단계",
+   "en": "ovarian follicle stages",
+   "systems": [
+    "reproductive",
+    "endocrine"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.ovarian_follicle",
+   "parents": [],
+   "children": [
+    "cell.cuboidal_epithelial",
+    "cell.oocyte"
+   ],
+   "mechanisms": [],
+   "bytes": 313552,
+   "triangles": 66880
+  },
+  {
+   "id": "fu.endometrium",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "자궁내막·자궁샘",
+   "en": "endometrium",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.endometrium",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 17220,
+   "triangles": 4980
+  },
+  {
+   "id": "fu.placental_villus",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "태반 융모(임신 상태 모델)",
+   "en": "placental villus (pregnancy)",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.chorionic_villus",
+   "parents": [],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 14840,
+   "triangles": 3700
+  },
+  {
+   "id": "fu.proximal_tubule_section",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "근위세뇨관 단면(재흡수·분비 지점)",
+   "en": "proximal tubule cross-section",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.proximal_convoluted_tubule",
+   "parents": [
+    "fu.nephron"
+   ],
+   "children": [
+    "cell.proximal_tubule"
+   ],
+   "mechanisms": [
+    "renal.urine",
+    "pharm.adme"
+   ],
+   "bytes": 47488,
+   "triangles": 9384
+  },
+  {
+   "id": "fu.bronchiole_wall",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "세기관지 벽(섬모상피·평활근)",
+   "en": "bronchiole wall",
+   "systems": [
+    "respiratory"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "registry_id": "ana.bronchiole",
+   "parents": [
+    "atlas:cv.right_lung",
+    "atlas:cv.left_lung"
+   ],
+   "children": [
+    "cell.ciliated_epithelial",
+    "cell.goblet"
+   ],
+   "mechanisms": [
+    "resp.ventilation"
+   ],
+   "bytes": 95848,
+   "triangles": 8888
+  },
+  {
+   "id": "mol.hemoglobin_deoxy",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "protein",
+   "group_ko": "단백질",
+   "ko": "헤모글로빈(탈산소형)",
+   "en": "hemoglobin, deoxy",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "cell.erythrocyte"
+   ],
+   "children": [],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ],
+   "bytes": 410460,
+   "triangles": 67532
+  },
+  {
+   "id": "mol.hemoglobin_oxy",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "protein",
+   "group_ko": "단백질",
+   "ko": "헤모글로빈(산소형)",
+   "en": "hemoglobin, oxy",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "cell.erythrocyte"
+   ],
+   "children": [],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ],
+   "bytes": 248876,
+   "triangles": 45996
+  },
+  {
+   "id": "mol.na_k_atpase",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "pump",
+   "group_ko": "펌프",
+   "ko": "Na⁺/K⁺-ATPase",
+   "en": "sodium-potassium pump",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [
+    "mol.atp"
+   ],
+   "mechanisms": [
+    "neuro.action_potential",
+    "renal.urine"
+   ],
+   "bytes": 1170012,
+   "triangles": 120396
+  },
+  {
+   "id": "mol.nav15",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "channel",
+   "group_ko": "이온통로",
+   "ko": "나트륨통로 Nav1.5",
+   "en": "voltage-gated sodium channel Nav1.5",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [],
+   "mechanisms": [
+    "neuro.action_potential",
+    "cv.conduction"
+   ],
+   "bytes": 589404,
+   "triangles": 70656
+  },
+  {
+   "id": "mol.kv_chimera",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "channel",
+   "group_ko": "이온통로",
+   "ko": "칼륨통로 Kv1.2/2.1 키메라",
+   "en": "Kv1.2-2.1 paddle chimera",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "bytes": 680404,
+   "triangles": 70912
+  },
+  {
+   "id": "mol.cav11",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "channel",
+   "group_ko": "이온통로",
+   "ko": "칼슘통로 Cav1.1 복합체",
+   "en": "Cav1.1 complex",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport",
+    "fu.sarcomere"
+   ],
+   "children": [],
+   "mechanisms": [
+    "cv.conduction"
+   ],
+   "bytes": 1314548,
+   "triangles": 145364
+  },
+  {
+   "id": "mol.aquaporin1",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "channel",
+   "group_ko": "이온통로",
+   "ko": "아쿠아포린-1",
+   "en": "aquaporin-1",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [
+    "mol.water"
+   ],
+   "mechanisms": [
+    "renal.urine"
+   ],
+   "bytes": 190300,
+   "triangles": 38372
+  },
+  {
+   "id": "mol.glut1",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "transporter",
+   "group_ko": "운반체",
+   "ko": "포도당 운반체 GLUT1",
+   "en": "glucose transporter GLUT1",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [
+    "mol.glucose_alpha",
+    "mol.glucose_beta"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "bytes": 291940,
+   "triangles": 46636
+  },
+  {
+   "id": "mol.sglt1",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "transporter",
+   "group_ko": "운반체",
+   "ko": "Na⁺-포도당 공동수송체 SGLT1(+MAP17)",
+   "en": "SGLT1-MAP17 complex",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport",
+    "fu.villus"
+   ],
+   "children": [
+    "mol.glucose_alpha"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "bytes": 367740,
+   "triangles": 53608
+  },
+  {
+   "id": "mol.insulin",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "hormone",
+   "group_ko": "호르몬",
+   "ko": "인슐린",
+   "en": "insulin",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "cell.pancreatic_beta",
+    "fu.pancreas_islet"
+   ],
+   "children": [],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "bytes": 98228,
+   "triangles": 24008
+  },
+  {
+   "id": "mol.glucagon",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "hormone",
+   "group_ko": "호르몬",
+   "ko": "글루카곤",
+   "en": "glucagon",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "cell.pancreatic_alpha",
+    "fu.pancreas_islet"
+   ],
+   "children": [],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "bytes": 50248,
+   "triangles": 10764
+  },
+  {
+   "id": "mol.igg_antibody",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "immune",
+   "group_ko": "면역 분자",
+   "ko": "항체(IgG1)",
+   "en": "IgG1 antibody",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "cell.plasma_cell",
+    "fu.lymph_node"
+   ],
+   "children": [],
+   "mechanisms": [
+    "immune.inflammation"
+   ],
+   "bytes": 650164,
+   "triangles": 73060
+  },
+  {
+   "id": "mol.nachr",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "receptor",
+   "group_ko": "수용체",
+   "ko": "니코틴성 아세틸콜린 수용체",
+   "en": "nicotinic acetylcholine receptor",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.nmj",
+    "fu.synapse"
+   ],
+   "children": [
+    "mol.acetylcholine"
+   ],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ],
+   "bytes": 874992,
+   "triangles": 97520
+  },
+  {
+   "id": "mol.beta2_adrenergic",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "receptor",
+   "group_ko": "수용체",
+   "ko": "β2 아드레날린 수용체",
+   "en": "beta-2 adrenergic receptor",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [
+    "mol.epinephrine"
+   ],
+   "mechanisms": [
+    "cv.ans_heart"
+   ],
+   "bytes": 307332,
+   "triangles": 47292
+  },
+  {
+   "id": "mol.ace",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "enzyme",
+   "group_ko": "효소",
+   "ko": "안지오텐신 전환효소(ACE)",
+   "en": "angiotensin-converting enzyme",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.renal_corpuscle"
+   ],
+   "children": [],
+   "mechanisms": [
+    "cv.raas"
+   ],
+   "bytes": 367856,
+   "triangles": 54104
+  },
+  {
+   "id": "mol.renin",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "enzyme",
+   "group_ko": "효소",
+   "ko": "레닌",
+   "en": "renin",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.renal_corpuscle"
+   ],
+   "children": [],
+   "mechanisms": [
+    "cv.raas"
+   ],
+   "bytes": 229784,
+   "triangles": 39588
+  },
+  {
+   "id": "mol.acetylcholinesterase",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "enzyme",
+   "group_ko": "효소",
+   "ko": "아세틸콜린에스터레이스",
+   "en": "acetylcholinesterase",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.synapse",
+    "fu.nmj"
+   ],
+   "children": [],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ],
+   "bytes": 550876,
+   "triangles": 67828
+  },
+  {
+   "id": "mol.actin",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "contractile",
+   "group_ko": "근수축 단백질",
+   "ko": "액틴(단량체)",
+   "en": "actin monomer",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.sarcomere",
+    "org.cytoskeleton"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 260344,
+   "triangles": 42260
+  },
+  {
+   "id": "mol.myosin_s1",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "contractile",
+   "group_ko": "근수축 단백질",
+   "ko": "미오신 머리(S1)",
+   "en": "myosin subfragment-1",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.sarcomere"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 501128,
+   "triangles": 72308
+  },
+  {
+   "id": "mol.troponin",
+   "level": "MOLECULAR_COMPLEX",
+   "group": "contractile",
+   "group_ko": "근수축 단백질",
+   "ko": "트로포닌 복합체(심장형)",
+   "en": "cardiac troponin core",
+   "systems": [],
+   "model_origin": "EXPERIMENTAL_STRUCTURE",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.sarcomere"
+   ],
+   "children": [],
+   "mechanisms": [
+    "cv.cardiac_cycle"
+   ],
+   "bytes": 362620,
+   "triangles": 38256
+  },
+  {
+   "id": "mol.oxygen",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "산소 O₂",
+   "en": "oxygen",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.respiratory_membrane"
+   ],
+   "children": [],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ],
+   "bytes": 4212,
+   "triangles": 340
+  },
+  {
+   "id": "mol.carbon_dioxide",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "이산화탄소 CO₂",
+   "en": "carbon dioxide",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.respiratory_membrane"
+   ],
+   "children": [],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ],
+   "bytes": 6596,
+   "triangles": 520
+  },
+  {
+   "id": "mol.water",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "물 H₂O",
+   "en": "water",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mol.aquaporin1"
+   ],
+   "children": [],
+   "mechanisms": [
+    "renal.urine"
+   ],
+   "bytes": 6516,
+   "triangles": 520
+  },
+  {
+   "id": "mol.sodium_ion",
+   "level": "MOLECULE",
+   "group": "ion",
+   "group_ko": "이온",
+   "ko": "나트륨 이온 Na⁺",
+   "en": "sodium ion",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "bytes": 2612,
+   "triangles": 160
+  },
+  {
+   "id": "mol.potassium_ion",
+   "level": "MOLECULE",
+   "group": "ion",
+   "group_ko": "이온",
+   "ko": "칼륨 이온 K⁺",
+   "en": "potassium ion",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "bytes": 2624,
+   "triangles": 160
+  },
+  {
+   "id": "mol.calcium_ion",
+   "level": "MOLECULE",
+   "group": "ion",
+   "group_ko": "이온",
+   "ko": "칼슘 이온 Ca²⁺",
+   "en": "calcium ion",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport",
+    "fu.sarcomere"
+   ],
+   "children": [],
+   "mechanisms": [
+    "endo.calcium"
+   ],
+   "bytes": 2616,
+   "triangles": 160
+  },
+  {
+   "id": "mol.chloride_ion",
+   "level": "MOLECULE",
+   "group": "ion",
+   "group_ko": "이온",
+   "ko": "염화 이온 Cl⁻",
+   "en": "chloride ion",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 2564,
+   "triangles": 160
+  },
+  {
+   "id": "mol.glucose_alpha",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "포도당(α-D-포도피라노스)",
+   "en": "alpha-D-glucose",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mol.glut1",
+    "mol.sglt1"
+   ],
+   "children": [],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "bytes": 20048,
+   "triangles": 4320
+  },
+  {
+   "id": "mol.glucose_beta",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "포도당(β-D-포도피라노스)",
+   "en": "beta-D-glucose",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "mol.glut1"
+   ],
+   "children": [],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "bytes": 19976,
+   "triangles": 4320
+  },
+  {
+   "id": "mol.atp",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "ATP",
+   "en": "adenosine triphosphate",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "org.mitochondrion",
+    "mol.na_k_atpase"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 34252,
+   "triangles": 8500
+  },
+  {
+   "id": "mol.adp",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "ADP",
+   "en": "adenosine diphosphate",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "org.mitochondrion"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 32232,
+   "triangles": 7600
+  },
+  {
+   "id": "mol.epinephrine",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "아드레날린(에피네프린)",
+   "en": "epinephrine",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.adrenal_cortex",
+    "mol.beta2_adrenergic"
+   ],
+   "children": [],
+   "mechanisms": [
+    "cv.ans_heart"
+   ],
+   "bytes": 22368,
+   "triangles": 4680
+  },
+  {
+   "id": "mol.norepinephrine",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "노르아드레날린",
+   "en": "norepinephrine",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.synapse",
+    "fu.adrenal_cortex"
+   ],
+   "children": [],
+   "mechanisms": [
+    "cv.ans_heart"
+   ],
+   "bytes": 21276,
+   "triangles": 4140
+  },
+  {
+   "id": "mol.acetylcholine",
+   "level": "MOLECULE",
+   "group": "small",
+   "group_ko": "작은 분자",
+   "ko": "아세틸콜린",
+   "en": "acetylcholine",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.synapse",
+    "fu.nmj",
+    "mol.nachr"
+   ],
+   "children": [],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ],
+   "bytes": 22068,
+   "triangles": 4660
+  },
+  {
+   "id": "mol.aspirin",
+   "level": "MOLECULE",
+   "group": "drug",
+   "group_ko": "약물 분자",
+   "ko": "아스피린(약물)",
+   "en": "aspirin",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [],
+   "children": [],
+   "mechanisms": [
+    "pharm.adme"
+   ],
+   "bytes": 18220,
+   "triangles": 3780
+  },
+  {
+   "id": "mol.furosemide",
+   "level": "MOLECULE",
+   "group": "drug",
+   "group_ko": "약물 분자",
+   "ko": "푸로세미드(이뇨제)",
+   "en": "furosemide",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [
+    "fu.nephron"
+   ],
+   "children": [],
+   "mechanisms": [
+    "renal.urine",
+    "pharm.adme"
+   ],
+   "bytes": 29248,
+   "triangles": 5780
+  },
+  {
+   "id": "mol.caffeine",
+   "level": "MOLECULE",
+   "group": "drug",
+   "group_ko": "약물 분자",
+   "ko": "카페인",
+   "en": "caffeine",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [],
+   "children": [],
+   "mechanisms": [
+    "pharm.adme"
+   ],
+   "bytes": 22016,
+   "triangles": 4340
+  },
+  {
+   "id": "mol.penicillin_g",
+   "level": "MOLECULE",
+   "group": "drug",
+   "group_ko": "약물 분자",
+   "ko": "페니실린 G(열린 형태)",
+   "en": "penicillin G (open form)",
+   "systems": [],
+   "model_origin": "REFERENCE_COORDINATES",
+   "verification": "SOURCE_CONFIRMED",
+   "registry_id": null,
+   "parents": [],
+   "children": [],
+   "mechanisms": [
+    "pharm.adme",
+    "infection.chain"
+   ],
+   "bytes": 31536,
+   "triangles": 7760
+  }
+ ]
+}

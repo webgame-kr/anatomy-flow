@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-keratinocyte",
+ "micro_id": "cell.keratinocyte",
+ "file": "assets/anatomy/micro/cells/cell.keratinocyte.glb",
+ "sha256": "2cd1a16daae88ba596ed566490d65330b7839590cca8becf4149f5ece780d09b",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 15 µm",
+ "generator": {
+  "seed": 1048,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.keratinocyte.membrane",
+   "nodes": [
+    "cellkeratinocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.keratinocyte.nucleus",
+   "nodes": [
+    "cellkeratinocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.keratinocyte.nucleolus",
+   "nodes": [
+    "cellkeratinocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.keratinocyte.mitochondria",
+   "nodes": [
+    "cellkeratinocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.keratinocyte.melanin_granules",
+   "nodes": [
+    "cellkeratinocytemelanin"
+   ]
+  }
+ ]
+}

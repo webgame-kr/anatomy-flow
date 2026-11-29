@@ -1,0 +1,161 @@
+{
+ "asset_id": "micro-fu-villus",
+ "micro_id": "fu.villus",
+ "file": "assets/anatomy/micro/functional-units/fu.villus.glb",
+ "sha256": "72a5b83c2dc317da422655626806644f75f0c7a4498098321654810eed09623d",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 150 µm",
+ "generator": {
+  "seed": 851,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "villus",
+   "um_per_m": 150,
+   "seed": 851
+  }
+ },
+ "components": [
+  {
+   "id": "fu.villus.lamina_0",
+   "nodes": [
+    "villus_lamina_propria_0"
+   ]
+  },
+  {
+   "id": "fu.villus.lacteal_0",
+   "nodes": [
+    "lacteal_0"
+   ]
+  },
+  {
+   "id": "fu.villus.capillaries_0",
+   "nodes": [
+    "villus_capillaries_0"
+   ]
+  },
+  {
+   "id": "fu.villus.cells_entero0",
+   "nodes": [
+    "arrfuvillusentero0membrane",
+    "arrfuvillusentero0nucleus",
+    "arrfuvillusentero0nucleolus",
+    "arrfuvillusentero0microvilli"
+   ]
+  },
+  {
+   "id": "fu.villus.cells_goblet0",
+   "nodes": [
+    "arrfuvillusgoblet0membrane",
+    "arrfuvillusgoblet0nucleus",
+    "arrfuvillusgoblet0mucus",
+    "arrfuvillusgoblet0rer",
+    "arrfuvillusgoblet0rer_ribosomes",
+    "arrfuvillusgoblet0golgi"
+   ]
+  },
+  {
+   "id": "fu.villus.lamina_1",
+   "nodes": [
+    "villus_lamina_propria_1"
+   ]
+  },
+  {
+   "id": "fu.villus.lacteal_1",
+   "nodes": [
+    "lacteal_1"
+   ]
+  },
+  {
+   "id": "fu.villus.capillaries_1",
+   "nodes": [
+    "villus_capillaries_1"
+   ]
+  },
+  {
+   "id": "fu.villus.cells_entero1",
+   "nodes": [
+    "arrfuvillusentero1membrane",
+    "arrfuvillusentero1nucleus",
+    "arrfuvillusentero1nucleolus",
+    "arrfuvillusentero1microvilli"
+   ]
+  },
+  {
+   "id": "fu.villus.cells_goblet1",
+   "nodes": [
+    "arrfuvillusgoblet1membrane",
+    "arrfuvillusgoblet1nucleus",
+    "arrfuvillusgoblet1mucus",
+    "arrfuvillusgoblet1rer",
+    "arrfuvillusgoblet1rer_ribosomes",
+    "arrfuvillusgoblet1golgi"
+   ]
+  },
+  {
+   "id": "fu.villus.lamina_2",
+   "nodes": [
+    "villus_lamina_propria_2"
+   ]
+  },
+  {
+   "id": "fu.villus.lacteal_2",
+   "nodes": [
+    "lacteal_2"
+   ]
+  },
+  {
+   "id": "fu.villus.capillaries_2",
+   "nodes": [
+    "villus_capillaries_2"
+   ]
+  },
+  {
+   "id": "fu.villus.cells_entero2",
+   "nodes": [
+    "arrfuvillusentero2membrane",
+    "arrfuvillusentero2nucleus",
+    "arrfuvillusentero2nucleolus",
+    "arrfuvillusentero2microvilli"
+   ]
+  },
+  {
+   "id": "fu.villus.cells_goblet2",
+   "nodes": [
+    "arrfuvillusgoblet2membrane",
+    "arrfuvillusgoblet2nucleus",
+    "arrfuvillusgoblet2mucus",
+    "arrfuvillusgoblet2rer",
+    "arrfuvillusgoblet2rer_ribosomes",
+    "arrfuvillusgoblet2golgi"
+   ]
+  },
+  {
+   "id": "fu.villus.crypt_0",
+   "nodes": [
+    "intestinal_gland_crypt_0"
+   ]
+  },
+  {
+   "id": "fu.villus.crypt_1",
+   "nodes": [
+    "intestinal_gland_crypt_1"
+   ]
+  },
+  {
+   "id": "fu.villus.submucosa",
+   "nodes": [
+    "muscularis_mucosae_submucosa"
+   ]
+  },
+  {
+   "id": "fu.villus.lumen",
+   "nodes": [
+    "intestinal_lumen"
+   ]
+  }
+ ]
+}

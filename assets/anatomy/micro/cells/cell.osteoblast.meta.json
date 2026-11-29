@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-osteoblast",
+ "micro_id": "cell.osteoblast",
+ "file": "assets/anatomy/micro/cells/cell.osteoblast.glb",
+ "sha256": "818e119eb182c502a65b57abd8ea80e833cd8ae3330a8f73aca27fab18c7b9e8",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 20 µm",
+ "generator": {
+  "seed": 1024,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.osteoblast.membrane",
+   "nodes": [
+    "cellosteoblastmembrane"
+   ]
+  },
+  {
+   "id": "cell.osteoblast.nucleus",
+   "nodes": [
+    "cellosteoblastnucleus"
+   ]
+  },
+  {
+   "id": "cell.osteoblast.nucleolus",
+   "nodes": [
+    "cellosteoblastnucleolus"
+   ]
+  },
+  {
+   "id": "cell.osteoblast.vesicles",
+   "nodes": [
+    "cellosteoblastvesicles"
+   ]
+  },
+  {
+   "id": "cell.osteoblast.rough_er",
+   "nodes": [
+    "cellosteoblastrer"
+   ]
+  },
+  {
+   "id": "cell.osteoblast.ribosomes",
+   "nodes": [
+    "cellosteoblastrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.osteoblast.golgi",
+   "nodes": [
+    "cellosteoblastgolgi"
+   ]
+  }
+ ]
+}

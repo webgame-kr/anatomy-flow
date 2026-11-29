@@ -47,7 +47,9 @@ COORDS = {
     'bp3d': 'BodyParts3D 원점, glTF Y-up (+X 환자 왼쪽, +Y 위, +Z 앞), m. glTF (x,y,z) = (X,Z,-Y)×0.001',
     'z-anatomy-aligned': 'Z-Anatomy 좌표에서 측정한 평행 이동 T = (+0.0013, +0.0975, +0.0643) m(Blender Z-up)를 빼서 BodyParts3D 원점에 맞춤(정렬 근사)',
     'concept': '개념 모델 공간 (실제 인체 좌표 아님)',
+    'micro-independent': 'STEP 05-C 미세 구조 독립 확대 장면(단위 m, 실제 크기 × display_scale). 장기 안 위치에 정합하지 않음',
 }
+MICRO_SCALE = {'TISSUE': 'tissue', 'FUNCTIONAL_UNIT': 'tissue', 'CELL': 'cell', 'ORGANELLE': 'cell', 'MEMBRANE': 'cell', 'MOLECULAR_COMPLEX': 'molecule', 'MOLECULE': 'molecule'}
 
 
 def rel(path):
@@ -69,6 +71,17 @@ def main():
             if s.get('kind') == 'model':
                 for a in s.get('asset_ids', []):
                     by_asset.setdefault(a, []).append(s.get('side_of') or s['anatomical_id'])
+    # STEP 05-C: 미세 구조 카탈로그(모델 개념 + 구성 요소 개념) ↔ 미세 자산
+    micro_level = {}
+    micro_path = os.path.join(ROOT, 'content/anatomy/micro/catalog.json')
+    if os.path.exists(micro_path):
+        for e in json.load(open(micro_path, encoding='utf-8'))['entries']:
+            aid = e['asset_ids'][0]
+            micro_level[aid] = e['level']
+            ids = [e['registry_concept_id']] + [c['registry_concept_id'] for c in e['components']]
+            for x in ids:
+                if x and x not in by_asset.get(aid, []):
+                    by_asset.setdefault(aid, []).append(x)
     for s in json.load(open(os.path.join(ROOT, 'content/anatomy/regulation/prep-04c.json'), encoding='utf-8'))['structures']:
         m = s.get('model') or ''
         if ':' in m:
@@ -88,9 +101,10 @@ def main():
         systems = SYSTEM_OF.get(base)
         if not systems:
             reg = r.get('anatomical_system', '')
-            systems = [reg] if reg in SYSTEMS else (['cardiovascular'] if 'cardiovascular' in reg or 'systemic' in reg else ['UNKNOWN'])
+            micro_sys = [x for x in reg.split(',') if x in SYSTEMS] if base in micro_level else []
+            systems = micro_sys if base in micro_level else [reg] if reg in SYSTEMS else (['cardiovascular'] if 'cardiovascular' in reg or 'systemic' in reg else ['UNKNOWN'])
         cat = r.get('source_category', '')
-        coord = 'concept' if cat == 'Self-made' else ('z-anatomy-aligned' if cat == 'Z-Anatomy' else 'bp3d')
+        coord = 'micro-independent' if base in micro_level else 'concept' if cat == 'Self-made' else ('z-anatomy-aligned' if cat == 'Z-Anatomy' else 'bp3d')
         deps = []
         ids = sorted(set(by_asset.get(base, [])))
         assets.append({
@@ -100,7 +114,8 @@ def main():
             'anatomical_system': systems,
             'registry_system': r.get('anatomical_system', ''),
             'anatomical_ids': ids,
-            'scale_level': SCALE_OF.get(base, 'organ'),
+            'scale_level': MICRO_SCALE[micro_level[base]] if base in micro_level else SCALE_OF.get(base, 'organ'),
+            'micro_level': micro_level.get(base),
             'lod_group': lod_group,
             'lod_level': lod_level,
             'file_size': int(r['file_size']) if r.get('file_size', '').isdigit() else None,

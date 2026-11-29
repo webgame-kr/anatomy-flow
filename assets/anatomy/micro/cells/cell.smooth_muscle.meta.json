@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-smooth_muscle",
+ "micro_id": "cell.smooth_muscle",
+ "file": "assets/anatomy/micro/cells/cell.smooth_muscle.glb",
+ "sha256": "0f29497f57299d00cc19198eea49091c69b661f3d9c2c7d6995db118a89efd50",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 100 µm",
+ "generator": {
+  "seed": 1021,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.smooth_muscle.membrane",
+   "nodes": [
+    "cellsmooth_musclemembrane"
+   ]
+  },
+  {
+   "id": "cell.smooth_muscle.nucleus",
+   "nodes": [
+    "cellsmooth_musclenucleus"
+   ]
+  },
+  {
+   "id": "cell.smooth_muscle.nucleolus",
+   "nodes": [
+    "cellsmooth_musclenucleolus"
+   ]
+  },
+  {
+   "id": "cell.smooth_muscle.mitochondria",
+   "nodes": [
+    "cellsmooth_musclemitochondria"
+   ]
+  },
+  {
+   "id": "cell.smooth_muscle.contractile_filaments",
+   "nodes": [
+    "cellsmooth_musclefilaments"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1631 @@
+{
+ "note": "STEP 05-C 미세 모델 사양(세포 제외). builder = tools/blender/micro/builders_*.py 함수. parents: 상위 규모(atlas:<Atlas 구조 ID> 또는 미세 모델 id). mechanisms: Registry 기전 ID(content/anatomy/registry/mechanisms). 크기·배열은 교육용 근사.",
+ "organelles": [
+  {
+   "id": "org.cell_overview",
+   "builder": "generic_cell",
+   "ko": "세포 내부(일반 동물세포, 잘라 본 모습)",
+   "en": "generic animal cell (cutaway)",
+   "um_per_m": 5,
+   "seed": 501,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "cell.hepatocyte",
+    "cell.columnar_epithelial",
+    "cell.plasma_cell"
+   ],
+   "mechanisms": [],
+   "go": "cell"
+  },
+  {
+   "id": "org.nucleus",
+   "builder": "nucleus_detail",
+   "ko": "핵(핵막·핵공·핵소체·염색질)",
+   "en": "nucleus",
+   "um_per_m": 2,
+   "seed": 502,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview"
+   ],
+   "go": "nucleus"
+  },
+  {
+   "id": "org.mitochondrion",
+   "builder": "mitochondrion_detail",
+   "ko": "미토콘드리아(능선·ATP 합성효소)",
+   "en": "mitochondrion",
+   "um_per_m": 0.6,
+   "seed": 503,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview",
+    "cell.cardiomyocyte"
+   ],
+   "go": "mitochondrion"
+  },
+  {
+   "id": "org.er_golgi",
+   "builder": "er_golgi",
+   "ko": "소포체·골지체·수송소포",
+   "en": "ER, Golgi and transport vesicles",
+   "um_per_m": 2,
+   "seed": 504,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview",
+    "cell.plasma_cell"
+   ],
+   "go": "Golgi apparatus"
+  },
+  {
+   "id": "org.cytoskeleton",
+   "builder": "cytoskeleton",
+   "ko": "세포골격(미세관·액틴·중간섬유)",
+   "en": "cytoskeleton",
+   "um_per_m": 40,
+   "unit": "nm",
+   "seed": 505,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview"
+   ],
+   "go": "cytoskeleton"
+  },
+  {
+   "id": "org.centrosome",
+   "builder": "centrosome",
+   "ko": "중심체(중심소체)",
+   "en": "centrosome",
+   "um_per_m": 250,
+   "unit": "nm",
+   "seed": 506,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview"
+   ],
+   "go": "centrosome"
+  },
+  {
+   "id": "org.ribosome",
+   "builder": "ribosome_concept",
+   "ko": "리보솜(개념 모델)",
+   "en": "ribosome (concept)",
+   "um_per_m": 15,
+   "unit": "nm",
+   "seed": 507,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "org.er_golgi"
+   ],
+   "go": "ribosome"
+  },
+  {
+   "id": "org.lysosome_peroxisome",
+   "builder": "lysosome_peroxisome",
+   "ko": "리소좀·과산화소체",
+   "en": "lysosome and peroxisome",
+   "um_per_m": 0.6,
+   "seed": 508,
+   "level": "ORGANELLE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview",
+    "cell.macrophage"
+   ],
+   "go": "lysosome"
+  },
+  {
+   "id": "org.vesicle_traffic",
+   "builder": "vesicle_traffic",
+   "ko": "세포내이입·세포외배출(소포 수송)",
+   "en": "endocytosis and exocytosis",
+   "um_per_m": 200,
+   "unit": "nm",
+   "seed": 509,
+   "level": "MEMBRANE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview"
+   ],
+   "go": "transport vesicle"
+  }
+ ],
+ "membrane": [
+  {
+   "id": "mem.plasma_membrane_transport",
+   "builder": "membrane_transport",
+   "ko": "세포막과 물질 수송(인지질 이중층·통로·운반체·펌프)",
+   "en": "plasma membrane and transport",
+   "um_per_m": 60,
+   "unit": "Å",
+   "seed": 601,
+   "level": "MEMBRANE",
+   "systems": [],
+   "parents": [
+    "org.cell_overview",
+    "cell.proximal_tubule"
+   ],
+   "mechanisms": [
+    "neuro.action_potential",
+    "renal.urine",
+    "endo.glucose"
+   ],
+   "go": "plasma membrane",
+   "w": 1000,
+   "d": 240,
+   "proteins": [
+    {
+     "id": "na_k_atpase",
+     "pdb": "3KDP",
+     "ko": "Na⁺/K⁺-ATPase (능동수송·역수송: Na⁺ 3개 밖, K⁺ 2개 안)",
+     "x": -420,
+     "mat": "pump",
+     "go": "sodium:potassium-exchanging ATPase complex",
+     "transport": "primary_active_antiport",
+     "arrows": [
+      [
+       "Na",
+       "out",
+       "ion_na"
+      ],
+      [
+       "K",
+       "in",
+       "ion_k"
+      ]
+     ],
+     "gap": 70
+    },
+    {
+     "id": "sglt1",
+     "pdb": "7WMV",
+     "chains": [
+      "A"
+     ],
+     "ko": "Na⁺-포도당 공동수송체 SGLT1 (이차 능동수송·공동수송)",
+     "x": -270,
+     "mat": "transporter",
+     "transport": "secondary_active_symport",
+     "arrows": [
+      [
+       "Na",
+       "in",
+       "ion_na"
+      ],
+      [
+       "glc",
+       "in",
+       "glucose"
+      ]
+     ],
+     "gap": 50
+    },
+    {
+     "id": "glut1",
+     "pdb": "4PYP",
+     "ko": "포도당 운반체 GLUT1 (촉진 확산)",
+     "x": -140,
+     "mat": "transporter",
+     "transport": "facilitated_diffusion",
+     "arrows": [
+      [
+       "glc",
+       "in",
+       "glucose"
+      ]
+     ],
+     "gap": 45
+    },
+    {
+     "id": "aquaporin1",
+     "pdb": "1FQY",
+     "ko": "아쿠아포린-1 (물 통로·삼투)",
+     "x": -30,
+     "mat": "aquaporin",
+     "transport": "osmosis_channel",
+     "arrows": [
+      [
+       "H2O",
+       "in",
+       "water"
+      ]
+     ],
+     "gap": 40,
+     "cyto_big": false
+    },
+    {
+     "id": "nav15",
+     "pdb": "6LQA",
+     "ko": "전압개폐 나트륨통로 Nav1.5 (통로·촉진 확산)",
+     "x": 90,
+     "mat": "channel",
+     "transport": "channel",
+     "arrows": [
+      [
+       "Na",
+       "in",
+       "ion_na"
+      ]
+     ],
+     "gap": 60
+    },
+    {
+     "id": "kv_chimera",
+     "pdb": "2R9R",
+     "ko": "전압개폐 칼륨통로 Kv1.2/2.1 (통로)",
+     "x": 230,
+     "mat": "channel",
+     "transport": "channel",
+     "arrows": [
+      [
+       "K",
+       "out",
+       "ion_k"
+      ]
+     ],
+     "gap": 60
+    },
+    {
+     "id": "cav11",
+     "pdb": "5GJV",
+     "chains": [
+      "A"
+     ],
+     "ko": "전압개폐 칼슘통로 Cav1.1 α1 (통로)",
+     "x": 380,
+     "mat": "channel",
+     "transport": "channel",
+     "arrows": [
+      [
+       "Ca",
+       "in",
+       "ion_ca"
+      ]
+     ],
+     "gap": 60
+    }
+   ]
+  }
+ ],
+ "molecules": [
+  {
+   "id": "mol.hemoglobin_deoxy",
+   "pdb": "2DN2",
+   "ko": "헤모글로빈(탈산소형)",
+   "en": "hemoglobin, deoxy",
+   "group": "protein",
+   "parents": [
+    "cell.erythrocyte"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ]
+  },
+  {
+   "id": "mol.hemoglobin_oxy",
+   "pdb": "2DN1",
+   "ko": "헤모글로빈(산소형)",
+   "en": "hemoglobin, oxy",
+   "group": "protein",
+   "parents": [
+    "cell.erythrocyte"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ],
+   "note": "비대칭 단위에 αβ 한 쌍(사슬 2개)만 있다. 생물학적 4량체는 대칭으로 만들어지며 여기서는 그리지 않았다."
+  },
+  {
+   "id": "mol.na_k_atpase",
+   "pdb": "3KDP",
+   "ko": "Na⁺/K⁺-ATPase",
+   "en": "sodium-potassium pump",
+   "group": "pump",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "neuro.action_potential",
+    "renal.urine"
+   ],
+   "note": "비대칭 단위에 복합체 2개(사슬 6개)."
+  },
+  {
+   "id": "mol.nav15",
+   "pdb": "6LQA",
+   "ko": "나트륨통로 Nav1.5",
+   "en": "voltage-gated sodium channel Nav1.5",
+   "group": "channel",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "neuro.action_potential",
+    "cv.conduction"
+   ],
+   "note": "퀴니딘(약물)이 결합한 구조."
+  },
+  {
+   "id": "mol.kv_chimera",
+   "pdb": "2R9R",
+   "ko": "칼륨통로 Kv1.2/2.1 키메라",
+   "en": "Kv1.2-2.1 paddle chimera",
+   "group": "channel",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "note": "쥐 단백질 + β 소단위. 사람 구조가 아니다."
+  },
+  {
+   "id": "mol.cav11",
+   "pdb": "5GJV",
+   "ko": "칼슘통로 Cav1.1 복합체",
+   "en": "Cav1.1 complex",
+   "group": "channel",
+   "parents": [
+    "mem.plasma_membrane_transport",
+    "fu.sarcomere"
+   ],
+   "mechanisms": [
+    "cv.conduction"
+   ],
+   "note": "토끼 골격근 L형 칼슘통로."
+  },
+  {
+   "id": "mol.aquaporin1",
+   "pdb": "1FQY",
+   "ko": "아쿠아포린-1",
+   "en": "aquaporin-1",
+   "group": "channel",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "renal.urine"
+   ],
+   "note": "전자결정학 3.8 Å, 단량체 1개(기능 단위는 4량체)."
+  },
+  {
+   "id": "mol.glut1",
+   "pdb": "4PYP",
+   "ko": "포도당 운반체 GLUT1",
+   "en": "glucose transporter GLUT1",
+   "group": "transporter",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ]
+  },
+  {
+   "id": "mol.sglt1",
+   "pdb": "7WMV",
+   "ko": "Na⁺-포도당 공동수송체 SGLT1(+MAP17)",
+   "en": "SGLT1-MAP17 complex",
+   "group": "transporter",
+   "parents": [
+    "mem.plasma_membrane_transport",
+    "fu.villus"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "note": "억제제 LX2761 결합 구조."
+  },
+  {
+   "id": "mol.insulin",
+   "pdb": "3I40",
+   "ko": "인슐린",
+   "en": "insulin",
+   "group": "hormone",
+   "parents": [
+    "cell.pancreatic_beta",
+    "fu.pancreas_islet"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ]
+  },
+  {
+   "id": "mol.glucagon",
+   "pdb": "1GCN",
+   "ko": "글루카곤",
+   "en": "glucagon",
+   "group": "hormone",
+   "parents": [
+    "cell.pancreatic_alpha",
+    "fu.pancreas_islet"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ],
+   "note": "돼지 글루카곤(사람과 아미노산 서열 같음 — 일반 지식, 강의 대조 전)."
+  },
+  {
+   "id": "mol.igg_antibody",
+   "pdb": "1HZH",
+   "ko": "항체(IgG1)",
+   "en": "IgG1 antibody",
+   "group": "immune",
+   "parents": [
+    "cell.plasma_cell",
+    "fu.lymph_node"
+   ],
+   "mechanisms": [
+    "immune.inflammation"
+   ]
+  },
+  {
+   "id": "mol.nachr",
+   "pdb": "2BG9",
+   "ko": "니코틴성 아세틸콜린 수용체",
+   "en": "nicotinic acetylcholine receptor",
+   "group": "receptor",
+   "parents": [
+    "fu.nmj",
+    "fu.synapse"
+   ],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ],
+   "note": "전기가오리(Torpedo) 수용체, 4 Å. 사람 구조가 아니다."
+  },
+  {
+   "id": "mol.beta2_adrenergic",
+   "pdb": "2RH1",
+   "ko": "β2 아드레날린 수용체",
+   "en": "beta-2 adrenergic receptor",
+   "group": "receptor",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "cv.ans_heart"
+   ],
+   "note": "결정화를 위해 T4 라이소자임을 끼워 넣은 키메라(일부는 수용체가 아님)."
+  },
+  {
+   "id": "mol.ace",
+   "pdb": "1O8A",
+   "ko": "안지오텐신 전환효소(ACE)",
+   "en": "angiotensin-converting enzyme",
+   "group": "enzyme",
+   "parents": [
+    "fu.renal_corpuscle"
+   ],
+   "mechanisms": [
+    "cv.raas"
+   ],
+   "note": "고환형 ACE(사람)."
+  },
+  {
+   "id": "mol.renin",
+   "pdb": "2REN",
+   "ko": "레닌",
+   "en": "renin",
+   "group": "enzyme",
+   "parents": [
+    "fu.renal_corpuscle"
+   ],
+   "mechanisms": [
+    "cv.raas"
+   ]
+  },
+  {
+   "id": "mol.acetylcholinesterase",
+   "pdb": "4EY4",
+   "ko": "아세틸콜린에스터레이스",
+   "en": "acetylcholinesterase",
+   "group": "enzyme",
+   "parents": [
+    "fu.synapse",
+    "fu.nmj"
+   ],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ]
+  },
+  {
+   "id": "mol.actin",
+   "pdb": "1J6Z",
+   "ko": "액틴(단량체)",
+   "en": "actin monomer",
+   "group": "contractile",
+   "parents": [
+    "fu.sarcomere",
+    "org.cytoskeleton"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "mol.myosin_s1",
+   "pdb": "2MYS",
+   "ko": "미오신 머리(S1)",
+   "en": "myosin subfragment-1",
+   "group": "contractile",
+   "parents": [
+    "fu.sarcomere"
+   ],
+   "mechanisms": [],
+   "note": "가벼운 사슬은 Cα 좌표만 있다."
+  },
+  {
+   "id": "mol.troponin",
+   "pdb": "1J1E",
+   "ko": "트로포닌 복합체(심장형)",
+   "en": "cardiac troponin core",
+   "group": "contractile",
+   "parents": [
+    "fu.sarcomere"
+   ],
+   "mechanisms": [
+    "cv.cardiac_cycle"
+   ]
+  },
+  {
+   "id": "mol.oxygen",
+   "ccd": "OXY",
+   "ko": "산소 O₂",
+   "en": "oxygen",
+   "group": "small",
+   "parents": [
+    "fu.respiratory_membrane"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ]
+  },
+  {
+   "id": "mol.carbon_dioxide",
+   "ccd": "CO2",
+   "ko": "이산화탄소 CO₂",
+   "en": "carbon dioxide",
+   "group": "small",
+   "parents": [
+    "fu.respiratory_membrane"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ]
+  },
+  {
+   "id": "mol.water",
+   "ccd": "HOH",
+   "ko": "물 H₂O",
+   "en": "water",
+   "group": "small",
+   "parents": [
+    "mol.aquaporin1"
+   ],
+   "mechanisms": [
+    "renal.urine"
+   ],
+   "note": "CCD 이상 좌표에 수소가 있으면 함께 그린다."
+  },
+  {
+   "id": "mol.sodium_ion",
+   "ccd": "NA",
+   "ko": "나트륨 이온 Na⁺",
+   "en": "sodium ion",
+   "group": "ion",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "ion_r": 0.45,
+   "note": "공간 채움 구는 판데르발스 반지름표를 쓴 표시용이며 실제 이온 반지름(수화 포함)과 다르다."
+  },
+  {
+   "id": "mol.potassium_ion",
+   "ccd": "K",
+   "ko": "칼륨 이온 K⁺",
+   "en": "potassium ion",
+   "group": "ion",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [
+    "neuro.action_potential"
+   ],
+   "ion_r": 0.55,
+   "note": "표시용 구(실제 크기와 다름)."
+  },
+  {
+   "id": "mol.calcium_ion",
+   "ccd": "CA",
+   "ko": "칼슘 이온 Ca²⁺",
+   "en": "calcium ion",
+   "group": "ion",
+   "parents": [
+    "mem.plasma_membrane_transport",
+    "fu.sarcomere"
+   ],
+   "mechanisms": [
+    "endo.calcium"
+   ],
+   "ion_r": 0.43,
+   "note": "표시용 구(실제 크기와 다름)."
+  },
+  {
+   "id": "mol.chloride_ion",
+   "ccd": "CL",
+   "ko": "염화 이온 Cl⁻",
+   "en": "chloride ion",
+   "group": "ion",
+   "parents": [
+    "mem.plasma_membrane_transport"
+   ],
+   "mechanisms": [],
+   "ion_r": 1.0,
+   "note": "표시용 구(실제 크기와 다름)."
+  },
+  {
+   "id": "mol.glucose_alpha",
+   "ccd": "GLC",
+   "ko": "포도당(α-D-포도피라노스)",
+   "en": "alpha-D-glucose",
+   "group": "small",
+   "parents": [
+    "mol.glut1",
+    "mol.sglt1"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ]
+  },
+  {
+   "id": "mol.glucose_beta",
+   "ccd": "BGC",
+   "ko": "포도당(β-D-포도피라노스)",
+   "en": "beta-D-glucose",
+   "group": "small",
+   "parents": [
+    "mol.glut1"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ]
+  },
+  {
+   "id": "mol.atp",
+   "ccd": "ATP",
+   "ko": "ATP",
+   "en": "adenosine triphosphate",
+   "group": "small",
+   "parents": [
+    "org.mitochondrion",
+    "mol.na_k_atpase"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "mol.adp",
+   "ccd": "ADP",
+   "ko": "ADP",
+   "en": "adenosine diphosphate",
+   "group": "small",
+   "parents": [
+    "org.mitochondrion"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "mol.epinephrine",
+   "ccd": "ALE",
+   "ko": "아드레날린(에피네프린)",
+   "en": "epinephrine",
+   "group": "small",
+   "parents": [
+    "fu.adrenal_cortex",
+    "mol.beta2_adrenergic"
+   ],
+   "mechanisms": [
+    "cv.ans_heart"
+   ]
+  },
+  {
+   "id": "mol.norepinephrine",
+   "ccd": "LNR",
+   "ko": "노르아드레날린",
+   "en": "norepinephrine",
+   "group": "small",
+   "parents": [
+    "fu.synapse",
+    "fu.adrenal_cortex"
+   ],
+   "mechanisms": [
+    "cv.ans_heart"
+   ]
+  },
+  {
+   "id": "mol.acetylcholine",
+   "ccd": "ACH",
+   "ko": "아세틸콜린",
+   "en": "acetylcholine",
+   "group": "small",
+   "parents": [
+    "fu.synapse",
+    "fu.nmj",
+    "mol.nachr"
+   ],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ]
+  },
+  {
+   "id": "mol.aspirin",
+   "ccd": "AIN",
+   "ko": "아스피린(약물)",
+   "en": "aspirin",
+   "group": "drug",
+   "parents": [],
+   "mechanisms": [
+    "pharm.adme"
+   ]
+  },
+  {
+   "id": "mol.furosemide",
+   "ccd": "FUN",
+   "ko": "푸로세미드(이뇨제)",
+   "en": "furosemide",
+   "group": "drug",
+   "parents": [
+    "fu.nephron"
+   ],
+   "mechanisms": [
+    "renal.urine",
+    "pharm.adme"
+   ]
+  },
+  {
+   "id": "mol.caffeine",
+   "ccd": "CFF",
+   "ko": "카페인",
+   "en": "caffeine",
+   "group": "drug",
+   "parents": [],
+   "mechanisms": [
+    "pharm.adme"
+   ]
+  },
+  {
+   "id": "mol.penicillin_g",
+   "ccd": "PNM",
+   "ko": "페니실린 G(열린 형태)",
+   "en": "penicillin G (open form)",
+   "group": "drug",
+   "parents": [],
+   "mechanisms": [
+    "pharm.adme",
+    "infection.chain"
+   ],
+   "note": "CCD 'PNM'은 β-락탐 고리가 열린 형태다(단백질 결합 상태)."
+  }
+ ],
+ "tissues": [
+  {
+   "id": "tis.simple_squamous",
+   "builder": "simple_squamous",
+   "ko": "단층편평상피",
+   "en": "simple squamous epithelium",
+   "um_per_m": 25,
+   "seed": 701,
+   "uberon": "simple squamous epithelium",
+   "parents": [
+    "fu.respiratory_membrane",
+    "fu.capillary_types"
+   ]
+  },
+  {
+   "id": "tis.simple_cuboidal",
+   "builder": "assembly",
+   "ko": "단층입방상피",
+   "en": "simple cuboidal epithelium",
+   "um_per_m": 20,
+   "seed": 702,
+   "uberon": "simple cuboidal epithelium",
+   "parents": [
+    "fu.nephron",
+    "fu.thyroid_follicles"
+   ]
+  },
+  {
+   "id": "tis.simple_columnar",
+   "builder": "assembly",
+   "ko": "단층원주상피",
+   "en": "simple columnar epithelium",
+   "um_per_m": 20,
+   "seed": 703,
+   "uberon": "simple columnar epithelium",
+   "parents": [
+    "fu.villus",
+    "fu.gi_wall"
+   ]
+  },
+  {
+   "id": "tis.pseudostratified",
+   "builder": "pseudostratified",
+   "ko": "거짓중층섬모원주상피",
+   "en": "pseudostratified ciliated columnar epithelium",
+   "um_per_m": 20,
+   "seed": 704,
+   "uberon": "pseudostratified ciliated columnar epithelium",
+   "parents": [
+    "atlas:ana.trachea"
+   ]
+  },
+  {
+   "id": "tis.stratified_squamous",
+   "builder": "stratified_squamous",
+   "ko": "중층편평상피",
+   "en": "stratified squamous epithelium",
+   "um_per_m": 20,
+   "seed": 705,
+   "uberon": "stratified squamous epithelium",
+   "parents": [
+    "fu.skin",
+    "atlas:ana.esophagus"
+   ]
+  },
+  {
+   "id": "tis.transitional",
+   "builder": "transitional",
+   "ko": "이행상피",
+   "en": "transitional epithelium (urothelium)",
+   "um_per_m": 20,
+   "seed": 706,
+   "uberon": "urothelium",
+   "parents": [
+    "atlas:ana.urinary_bladder"
+   ]
+  },
+  {
+   "id": "tis.glandular",
+   "builder": "glandular",
+   "ko": "샘상피(샘꽈리)",
+   "en": "glandular epithelium (acini)",
+   "um_per_m": 20,
+   "seed": 707,
+   "uberon": "glandular epithelium",
+   "parents": [
+    "fu.pancreas_islet"
+   ]
+  },
+  {
+   "id": "tis.loose_ct",
+   "builder": "loose_ct",
+   "ko": "성긴결합조직",
+   "en": "loose connective tissue",
+   "um_per_m": 25,
+   "seed": 711,
+   "uberon": "loose connective tissue",
+   "parents": [
+    "fu.skin",
+    "fu.villus"
+   ]
+  },
+  {
+   "id": "tis.dense_regular_ct",
+   "builder": "dense_regular_ct",
+   "ko": "치밀규칙결합조직(힘줄)",
+   "en": "dense regular connective tissue",
+   "um_per_m": 25,
+   "seed": 712,
+   "uberon": "dense regular connective tissue",
+   "parents": []
+  },
+  {
+   "id": "tis.adipose",
+   "builder": "assembly",
+   "ko": "지방조직",
+   "en": "adipose tissue",
+   "um_per_m": 80,
+   "seed": 713,
+   "uberon": "adipose tissue",
+   "parents": [
+    "fu.skin"
+   ]
+  },
+  {
+   "id": "tis.hyaline_cartilage",
+   "builder": "hyaline_cartilage",
+   "ko": "유리연골",
+   "en": "hyaline cartilage",
+   "um_per_m": 30,
+   "seed": 714,
+   "uberon": "hyaline cartilage tissue",
+   "parents": [
+    "fu.articular_cartilage",
+    "atlas:ana.trachea"
+   ]
+  },
+  {
+   "id": "tis.blood",
+   "builder": "assembly",
+   "ko": "혈액(혈구·혈장)",
+   "en": "blood",
+   "um_per_m": 25,
+   "seed": 715,
+   "uberon": "blood",
+   "parents": [
+    "fu.vessel_walls",
+    "fu.capillary_types"
+   ],
+   "mechanisms": [
+    "cv.circulation"
+   ]
+  },
+  {
+   "id": "tis.extracellular_matrix",
+   "builder": "ecm",
+   "ko": "세포외기질",
+   "en": "extracellular matrix",
+   "um_per_m": 15,
+   "seed": 716,
+   "uberon": "extracellular matrix",
+   "parents": [
+    "tis.loose_ct"
+   ]
+  },
+  {
+   "id": "tis.skeletal_muscle",
+   "builder": "skeletal_muscle_tissue",
+   "ko": "골격근 조직",
+   "en": "skeletal muscle tissue",
+   "um_per_m": 40,
+   "seed": 721,
+   "uberon": "skeletal muscle tissue",
+   "parents": [
+    "atlas:reg.diaphragm"
+   ],
+   "children_extra": [
+    "fu.sarcomere"
+   ]
+  },
+  {
+   "id": "tis.cardiac_muscle",
+   "builder": "cardiac_muscle_tissue",
+   "ko": "심근 조직",
+   "en": "cardiac muscle tissue",
+   "um_per_m": 60,
+   "seed": 722,
+   "uberon": "cardiac muscle tissue",
+   "parents": [
+    "atlas:cv.heart"
+   ],
+   "mechanisms": [
+    "cv.cardiac_cycle",
+    "cv.conduction"
+   ]
+  },
+  {
+   "id": "tis.smooth_muscle",
+   "builder": "smooth_muscle_tissue",
+   "ko": "평활근 조직",
+   "en": "smooth muscle tissue",
+   "um_per_m": 30,
+   "seed": 723,
+   "uberon": "smooth muscle tissue",
+   "parents": [
+    "fu.gi_wall",
+    "fu.vessel_walls"
+   ]
+  },
+  {
+   "id": "tis.nervous",
+   "builder": "nervous_tissue",
+   "ko": "신경조직(뉴런·신경교세포)",
+   "en": "nervous tissue",
+   "um_per_m": 40,
+   "seed": 731,
+   "uberon": "nervous tissue",
+   "parents": [
+    "atlas:ana.brain"
+   ],
+   "mechanisms": [
+    "neuro.action_potential"
+   ]
+  },
+  {
+   "id": "tis.peripheral_nerve",
+   "builder": "peripheral_nerve",
+   "ko": "말초신경 단면",
+   "en": "peripheral nerve (cross-section)",
+   "um_per_m": 60,
+   "seed": 732,
+   "uberon": "nerve",
+   "parents": [
+    "atlas:ana.median_nerve"
+   ]
+  },
+  {
+   "id": "tis.myelinated_fiber",
+   "builder": "myelinated_fiber",
+   "ko": "수초 신경섬유(랑비에결절)",
+   "en": "myelinated nerve fiber",
+   "um_per_m": 40,
+   "seed": 733,
+   "uberon": "myelinated nerve fiber",
+   "parents": [
+    "tis.peripheral_nerve"
+   ],
+   "mechanisms": [
+    "neuro.action_potential"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "fu.alveolar_acinus",
+   "builder": "alveolar_acinus",
+   "ko": "폐포·폐포관(호흡세기관지 → 폐포)",
+   "en": "pulmonary acinus",
+   "um_per_m": 400,
+   "seed": 801,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "respiratory"
+   ],
+   "uberon": "pulmonary acinus",
+   "parents": [
+    "atlas:cv.right_lung",
+    "atlas:cv.left_lung"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange",
+    "resp.ventilation"
+   ]
+  },
+  {
+   "id": "fu.respiratory_membrane",
+   "builder": "respiratory_membrane",
+   "ko": "호흡막(기체 교환면)",
+   "en": "respiratory membrane",
+   "um_per_m": 4,
+   "seed": 802,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "respiratory"
+   ],
+   "uberon": "blood-air barrier",
+   "parents": [
+    "fu.alveolar_acinus"
+   ],
+   "mechanisms": [
+    "resp.gas_exchange"
+   ]
+  },
+  {
+   "id": "fu.nephron",
+   "builder": "nephron",
+   "ko": "네프론(피질·수질옆 비교)",
+   "en": "nephron",
+   "um_per_m": 1200,
+   "seed": 811,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "nephron",
+   "parents": [
+    "atlas:reg.right_kidney",
+    "atlas:reg.left_kidney"
+   ],
+   "mechanisms": [
+    "renal.urine",
+    "cv.raas"
+   ]
+  },
+  {
+   "id": "fu.renal_corpuscle",
+   "builder": "renal_corpuscle",
+   "ko": "신소체·사구체옆장치",
+   "en": "renal corpuscle and juxtaglomerular apparatus",
+   "um_per_m": 80,
+   "seed": 812,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "renal corpuscle",
+   "parents": [
+    "fu.nephron"
+   ],
+   "mechanisms": [
+    "renal.urine",
+    "cv.raas"
+   ]
+  },
+  {
+   "id": "fu.filtration_barrier",
+   "builder": "filtration_barrier",
+   "ko": "사구체 여과장벽",
+   "en": "glomerular filtration barrier",
+   "um_per_m": 400,
+   "unit": "nm",
+   "seed": 813,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "glomerular filtration barrier",
+   "parents": [
+    "fu.renal_corpuscle"
+   ],
+   "mechanisms": [
+    "renal.urine"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls",
+   "builder": "vessel_walls",
+   "ko": "혈관벽(동맥·정맥·세동맥·세정맥)",
+   "en": "blood vessel walls",
+   "um_per_m": 300,
+   "seed": 821,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "cardiovascular"
+   ],
+   "uberon": "blood vessel wall",
+   "parents": [
+    "atlas:cv.aorta"
+   ],
+   "mechanisms": [
+    "cv.autoregulation",
+    "cv.vasodilator"
+   ]
+  },
+  {
+   "id": "fu.capillary_types",
+   "builder": "capillary_types",
+   "ko": "모세혈관 3형(연속·창·굴)",
+   "en": "capillary types",
+   "um_per_m": 15,
+   "seed": 822,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "cardiovascular"
+   ],
+   "uberon": "capillary",
+   "parents": [
+    "fu.vessel_walls"
+   ],
+   "mechanisms": [
+    "cv.circulation"
+   ]
+  },
+  {
+   "id": "fu.synapse",
+   "builder": "synapse",
+   "ko": "화학적 시냅스",
+   "en": "chemical synapse",
+   "um_per_m": 400,
+   "unit": "nm",
+   "seed": 831,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "nervous"
+   ],
+   "uberon": "chemical synapse",
+   "parents": [
+    "cell.neuron_multipolar",
+    "tis.nervous"
+   ],
+   "mechanisms": [
+    "neuro.action_potential",
+    "neuro.reflex_arc"
+   ]
+  },
+  {
+   "id": "fu.nmj",
+   "builder": "nmj",
+   "ko": "신경근접합부",
+   "en": "neuromuscular junction",
+   "um_per_m": 40,
+   "seed": 832,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "nervous",
+    "muscular"
+   ],
+   "uberon": "neuromuscular junction",
+   "parents": [
+    "tis.skeletal_muscle"
+   ],
+   "mechanisms": [
+    "neuro.reflex_arc"
+   ]
+  },
+  {
+   "id": "fu.sarcomere",
+   "builder": "sarcomere",
+   "ko": "근절(근원섬유 마디, 수축 애니메이션)",
+   "en": "sarcomere",
+   "um_per_m": 1500,
+   "unit": "nm",
+   "seed": 841,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "muscular"
+   ],
+   "uberon": "sarcomere",
+   "parents": [
+    "cell.skeletal_muscle_fiber",
+    "tis.skeletal_muscle"
+   ],
+   "mechanisms": [],
+   "hidden_layers": [
+    "membranes"
+   ]
+  },
+  {
+   "id": "fu.villus",
+   "builder": "villus",
+   "ko": "장융모·장샘",
+   "en": "intestinal villus",
+   "um_per_m": 150,
+   "seed": 851,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "digestive"
+   ],
+   "uberon": "intestinal villus",
+   "parents": [
+    "atlas:ana.jejunum",
+    "atlas:ana.ileum",
+    "fu.gi_wall"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "fu.gi_wall",
+   "builder": "gi_wall",
+   "ko": "소화관 벽 4층",
+   "en": "gastrointestinal wall layers",
+   "um_per_m": 500,
+   "seed": 852,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "digestive"
+   ],
+   "uberon": "wall of small intestine",
+   "parents": [
+    "atlas:ana.jejunum",
+    "atlas:ana.esophagus"
+   ],
+   "mechanisms": [
+    "gi.swallow",
+    "gi.defecation"
+   ]
+  },
+  {
+   "id": "fu.gastric_gland",
+   "builder": "gastric_gland",
+   "ko": "위샘(벽세포·주세포)",
+   "en": "gastric gland",
+   "um_per_m": 120,
+   "seed": 853,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "digestive"
+   ],
+   "uberon": "gastric gland",
+   "parents": [
+    "atlas:ana.stomach"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "fu.hepatic_lobule",
+   "builder": "hepatic_lobule",
+   "ko": "간소엽",
+   "en": "hepatic lobule",
+   "um_per_m": 300,
+   "seed": 854,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "digestive"
+   ],
+   "uberon": "hepatic lobule",
+   "parents": [
+    "atlas:ana.liver"
+   ],
+   "mechanisms": [
+    "pharm.adme"
+   ]
+  },
+  {
+   "id": "fu.pancreas_islet",
+   "builder": "pancreas_islet",
+   "ko": "췌장섬(랑게르한스섬)·샘꽈리",
+   "en": "pancreatic islet",
+   "um_per_m": 80,
+   "seed": 861,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "endocrine",
+    "digestive"
+   ],
+   "uberon": "islet of Langerhans",
+   "parents": [
+    "atlas:reg.pancreas"
+   ],
+   "mechanisms": [
+    "endo.glucose"
+   ]
+  },
+  {
+   "id": "fu.thyroid_follicles",
+   "builder": "thyroid_follicles",
+   "ko": "갑상샘소포",
+   "en": "thyroid follicles",
+   "um_per_m": 100,
+   "seed": 862,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "endocrine"
+   ],
+   "uberon": "thyroid follicle",
+   "parents": [
+    "atlas:ana.thyroid_gland"
+   ],
+   "mechanisms": [
+    "endo.thyroid",
+    "endo.calcium"
+   ]
+  },
+  {
+   "id": "fu.adrenal_cortex",
+   "builder": "adrenal_cortex",
+   "ko": "부신 피질·수질 층",
+   "en": "adrenal cortex and medulla",
+   "um_per_m": 400,
+   "seed": 863,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "endocrine"
+   ],
+   "uberon": "adrenal cortex",
+   "parents": [
+    "atlas:reg.left_adrenal_gland"
+   ],
+   "mechanisms": [
+    "endo.cortisol",
+    "cv.raas"
+   ]
+  },
+  {
+   "id": "fu.lymph_node",
+   "builder": "lymph_node",
+   "ko": "림프절",
+   "en": "lymph node",
+   "um_per_m": 700,
+   "seed": 871,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "uberon": "lymph node",
+   "parents": [],
+   "mechanisms": [
+    "immune.inflammation"
+   ]
+  },
+  {
+   "id": "fu.lymph_capillary",
+   "builder": "lymph_capillary",
+   "ko": "림프모세혈관·판막",
+   "en": "lymphatic capillary",
+   "um_per_m": 100,
+   "seed": 872,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "uberon": "lymphatic capillary",
+   "parents": [
+    "fu.lymph_node"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "fu.spleen",
+   "builder": "spleen",
+   "ko": "비장 백색속질·적색속질",
+   "en": "spleen pulp",
+   "um_per_m": 400,
+   "seed": 873,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "lymphatic_immune"
+   ],
+   "uberon": "spleen",
+   "parents": [
+    "atlas:ana.spleen"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "fu.bone_tissue",
+   "builder": "bone_tissue",
+   "ko": "골조직(골원·해면골·골수)",
+   "en": "bone tissue (osteon, spongy bone, marrow)",
+   "um_per_m": 300,
+   "seed": 881,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "skeletal"
+   ],
+   "uberon": "osteon",
+   "parents": [
+    "atlas:ana.femur"
+   ],
+   "mechanisms": [
+    "endo.calcium"
+   ]
+  },
+  {
+   "id": "fu.articular_cartilage",
+   "builder": "articular_cartilage",
+   "ko": "관절연골 층",
+   "en": "articular cartilage zones",
+   "um_per_m": 300,
+   "seed": 882,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "skeletal"
+   ],
+   "uberon": "articular cartilage",
+   "parents": [
+    "atlas:ana.femur"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "fu.skin",
+   "builder": "skin",
+   "ko": "피부 단면(정상)",
+   "en": "skin section (normal)",
+   "um_per_m": 600,
+   "seed": 891,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "integumentary"
+   ],
+   "uberon": "skin of body",
+   "parents": [
+    "atlas:ctx.body_outline"
+   ],
+   "mechanisms": [
+    "thermo.regulation",
+    "wound.healing"
+   ],
+   "layer_opacity": {
+    "dermis": 0.3,
+    "hypodermis": 0.3
+   }
+  },
+  {
+   "id": "fu.seminiferous_tubule",
+   "builder": "seminiferous_tubule",
+   "ko": "정세관·간질",
+   "en": "seminiferous tubule",
+   "um_per_m": 120,
+   "seed": 901,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "reproductive",
+    "endocrine"
+   ],
+   "uberon": "seminiferous tubule of testis",
+   "parents": [
+    "atlas:ana.left_testis",
+    "atlas:ana.right_testis"
+   ],
+   "mechanisms": []
+  },
+  {
+   "id": "fu.ovarian_follicles",
+   "builder": "ovarian_follicles",
+   "ko": "난포 발달 단계",
+   "en": "ovarian follicle stages",
+   "um_per_m": 250,
+   "seed": 902,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "reproductive",
+    "endocrine"
+   ],
+   "uberon": "ovarian follicle",
+   "parents": [],
+   "mechanisms": [],
+   "note": "전신 Atlas에 난소가 없어(남성 표본) 상위 연결이 없다."
+  },
+  {
+   "id": "fu.endometrium",
+   "builder": "endometrium",
+   "ko": "자궁내막·자궁샘",
+   "en": "endometrium",
+   "um_per_m": 400,
+   "seed": 903,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "reproductive"
+   ],
+   "uberon": "endometrium",
+   "parents": [],
+   "mechanisms": []
+  },
+  {
+   "id": "fu.placental_villus",
+   "builder": "placental_villus",
+   "ko": "태반 융모(임신 상태 모델)",
+   "en": "placental villus (pregnancy)",
+   "um_per_m": 400,
+   "seed": 904,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "reproductive"
+   ],
+   "uberon": "chorionic villus",
+   "parents": [],
+   "mechanisms": [],
+   "note": "정상 성인 모델과 분리된 임신 상태 장면."
+  },
+  {
+   "id": "fu.proximal_tubule_section",
+   "builder": "assembly",
+   "ko": "근위세뇨관 단면(재흡수·분비 지점)",
+   "en": "proximal tubule cross-section",
+   "um_per_m": 25,
+   "seed": 814,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "proximal convoluted tubule",
+   "parents": [
+    "fu.nephron"
+   ],
+   "mechanisms": [
+    "renal.urine",
+    "pharm.adme"
+   ]
+  },
+  {
+   "id": "fu.bronchiole_wall",
+   "builder": "assembly",
+   "ko": "세기관지 벽(섬모상피·평활근)",
+   "en": "bronchiole wall",
+   "um_per_m": 60,
+   "seed": 803,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "respiratory"
+   ],
+   "uberon": "bronchiole",
+   "parents": [
+    "atlas:cv.right_lung",
+    "atlas:cv.left_lung"
+   ],
+   "mechanisms": [
+    "resp.ventilation"
+   ]
+  }
+ ]
+}

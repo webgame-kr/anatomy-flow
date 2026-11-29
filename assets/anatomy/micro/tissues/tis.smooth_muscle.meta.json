@@ -1,0 +1,33 @@
+{
+ "asset_id": "micro-tis-smooth-muscle",
+ "micro_id": "tis.smooth_muscle",
+ "file": "assets/anatomy/micro/tissues/tis.smooth_muscle.glb",
+ "sha256": "c0e9b06c383ee213d53a3da3c42fa1fde0de05768301883c447571f83c2c31fe",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 30 µm",
+ "generator": {
+  "seed": 723,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "smooth_muscle_tissue",
+   "um_per_m": 30,
+   "seed": 723
+  }
+ },
+ "components": [
+  {
+   "id": "tis.smooth_muscle.cells_smc",
+   "nodes": [
+    "arrtissmooth_musclesmcmembrane",
+    "arrtissmooth_musclesmcnucleus",
+    "arrtissmooth_musclesmcnucleolus",
+    "arrtissmooth_musclesmcmitochondria",
+    "arrtissmooth_musclesmcfilaments"
+   ]
+  }
+ ]
+}

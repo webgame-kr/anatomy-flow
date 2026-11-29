@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-distal_tubule",
+ "micro_id": "cell.distal_tubule",
+ "file": "assets/anatomy/micro/cells/cell.distal_tubule.glb",
+ "sha256": "a57952ac6ff3f2b51d57ead72155c58ce9d2f3785fae535aed0493a06b089545",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 12 µm",
+ "generator": {
+  "seed": 1038,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.distal_tubule.membrane",
+   "nodes": [
+    "celldistal_tubulemembrane"
+   ]
+  },
+  {
+   "id": "cell.distal_tubule.nucleus",
+   "nodes": [
+    "celldistal_tubulenucleus"
+   ]
+  },
+  {
+   "id": "cell.distal_tubule.nucleolus",
+   "nodes": [
+    "celldistal_tubulenucleolus"
+   ]
+  },
+  {
+   "id": "cell.distal_tubule.mitochondria",
+   "nodes": [
+    "celldistal_tubulemitochondria"
+   ]
+  },
+  {
+   "id": "cell.distal_tubule.microvilli",
+   "nodes": [
+    "celldistal_tubulemicrovilli"
+   ]
+  }
+ ]
+}

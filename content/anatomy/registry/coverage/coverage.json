@@ -9,26 +9,26 @@
   "ko_confirmed": 307,
   "ko_draft": 48,
   "translation_needed": 17064,
-  "source_confirmed": 3747,
-  "downloaded": 3733,
+  "source_confirmed": 3738,
+  "downloaded": 3724,
   "glb_converted": 2199,
   "integrated": 2199,
   "integrated_by_element_coverage": 394,
-  "conceptual": 3,
-  "missing": 11796,
-  "unknown": 1873,
-  "source_license_needs_object_check": 187,
+  "conceptual": 220,
+  "missing": 11681,
+  "unknown": 1780,
+  "source_license_needs_object_check": 186,
   "relationships": 38414,
   "expert_reviewed": 0,
-  "model_files_deployed": 102
+  "model_files_deployed": 254
  },
  "model_status": {
-  "MISSING": 11796,
+  "MISSING": 11681,
   "INTEGRATED": 2199,
-  "SOURCE_DOWNLOADED": 1534,
-  "UNKNOWN": 1873,
-  "SOURCE_AVAILABLE": 14,
-  "CONCEPTUAL": 3
+  "SOURCE_DOWNLOADED": 1525,
+  "CONCEPTUAL": 220,
+  "UNKNOWN": 1780,
+  "SOURCE_AVAILABLE": 14
  },
  "terminology_status": {
   "TRANSLATION_NEEDED": 17064,
@@ -82,15 +82,16 @@
    "primary": 3772,
    "ko_named": 44,
    "model_status": {
-    "MISSING": 3171,
+    "MISSING": 3164,
     "INTEGRATED": 336,
-    "UNKNOWN": 44,
-    "SOURCE_DOWNLOADED": 221
+    "UNKNOWN": 43,
+    "SOURCE_DOWNLOADED": 221,
+    "CONCEPTUAL": 8
    },
    "organ_level_rate": {
     "denominator": 2608,
     "model_integrated": 319,
-    "conceptual": 0,
+    "conceptual": 2,
     "source_confirmed": 473,
     "integrated_pct": 12.2,
     "source_pct": 18.1
@@ -103,9 +104,10 @@
    "ko_named": 22,
    "model_status": {
     "SOURCE_DOWNLOADED": 281,
-    "MISSING": 739,
+    "MISSING": 733,
     "INTEGRATED": 408,
-    "UNKNOWN": 98
+    "UNKNOWN": 96,
+    "CONCEPTUAL": 8
    },
    "organ_level_rate": {
     "denominator": 1070,
@@ -122,18 +124,19 @@
    "primary": 3792,
    "ko_named": 58,
    "model_status": {
-    "MISSING": 3149,
-    "UNKNOWN": 368,
+    "MISSING": 3142,
+    "UNKNOWN": 354,
     "INTEGRATED": 307,
-    "SOURCE_DOWNLOADED": 213
+    "SOURCE_DOWNLOADED": 212,
+    "CONCEPTUAL": 22
    },
    "organ_level_rate": {
     "denominator": 1242,
     "model_integrated": 167,
-    "conceptual": 0,
-    "source_confirmed": 254,
+    "conceptual": 1,
+    "source_confirmed": 253,
     "integrated_pct": 13.4,
-    "source_pct": 20.5
+    "source_pct": 20.4
    }
   },
   "cardiovascular": {
@@ -142,20 +145,20 @@
    "primary": 2291,
    "ko_named": 82,
    "model_status": {
-    "MISSING": 1131,
+    "MISSING": 1113,
     "INTEGRATED": 810,
-    "SOURCE_DOWNLOADED": 432,
-    "UNKNOWN": 173,
-    "SOURCE_AVAILABLE": 1,
-    "CONCEPTUAL": 2
+    "SOURCE_DOWNLOADED": 429,
+    "CONCEPTUAL": 27,
+    "UNKNOWN": 169,
+    "SOURCE_AVAILABLE": 1
    },
    "organ_level_rate": {
     "denominator": 1898,
     "model_integrated": 753,
-    "conceptual": 2,
-    "source_confirmed": 1160,
+    "conceptual": 13,
+    "source_confirmed": 1157,
     "integrated_pct": 39.7,
-    "source_pct": 61.1
+    "source_pct": 61.0
    }
   },
   "respiratory": {
@@ -165,16 +168,16 @@
    "ko_named": 29,
    "model_status": {
     "INTEGRATED": 247,
-    "MISSING": 412,
-    "UNKNOWN": 121,
+    "MISSING": 405,
+    "UNKNOWN": 119,
     "SOURCE_DOWNLOADED": 29,
-    "CONCEPTUAL": 1,
+    "CONCEPTUAL": 10,
     "SOURCE_AVAILABLE": 1
    },
    "organ_level_rate": {
     "denominator": 385,
     "model_integrated": 174,
-    "conceptual": 0,
+    "conceptual": 1,
     "source_confirmed": 201,
     "integrated_pct": 45.2,
     "source_pct": 52.2
@@ -186,19 +189,20 @@
    "primary": 1028,
    "ko_named": 38,
    "model_status": {
-    "MISSING": 1288,
-    "UNKNOWN": 238,
+    "MISSING": 1275,
+    "CONCEPTUAL": 30,
     "INTEGRATED": 185,
-    "SOURCE_DOWNLOADED": 78,
+    "UNKNOWN": 222,
+    "SOURCE_DOWNLOADED": 77,
     "SOURCE_AVAILABLE": 1
    },
    "organ_level_rate": {
     "denominator": 904,
     "model_integrated": 154,
-    "conceptual": 0,
-    "source_confirmed": 218,
+    "conceptual": 4,
+    "source_confirmed": 217,
     "integrated_pct": 17.0,
-    "source_pct": 24.1
+    "source_pct": 24.0
    }
   },
   "urinary": {
@@ -207,16 +211,17 @@
    "primary": 474,
    "ko_named": 24,
    "model_status": {
-    "MISSING": 427,
-    "UNKNOWN": 166,
+    "MISSING": 413,
+    "UNKNOWN": 159,
     "INTEGRATED": 14,
     "SOURCE_DOWNLOADED": 9,
+    "CONCEPTUAL": 21,
     "SOURCE_AVAILABLE": 2
    },
    "organ_level_rate": {
     "denominator": 177,
     "model_integrated": 13,
-    "conceptual": 0,
+    "conceptual": 4,
     "source_confirmed": 20,
     "integrated_pct": 7.3,
     "source_pct": 11.3
@@ -228,15 +233,16 @@
    "primary": 102,
    "ko_named": 16,
    "model_status": {
-    "MISSING": 160,
-    "UNKNOWN": 105,
+    "MISSING": 147,
+    "CONCEPTUAL": 22,
     "INTEGRATED": 86,
+    "UNKNOWN": 96,
     "SOURCE_DOWNLOADED": 6
    },
    "organ_level_rate": {
     "denominator": 167,
     "model_integrated": 65,
-    "conceptual": 0,
+    "conceptual": 7,
     "source_confirmed": 70,
     "integrated_pct": 38.9,
     "source_pct": 41.9
@@ -248,19 +254,20 @@
    "primary": 443,
    "ko_named": 16,
    "model_status": {
-    "UNKNOWN": 266,
-    "MISSING": 425,
+    "CONCEPTUAL": 35,
+    "MISSING": 410,
+    "UNKNOWN": 247,
     "INTEGRATED": 13,
-    "SOURCE_DOWNLOADED": 3,
+    "SOURCE_DOWNLOADED": 2,
     "SOURCE_AVAILABLE": 1
    },
    "organ_level_rate": {
     "denominator": 295,
     "model_integrated": 12,
-    "conceptual": 0,
-    "source_confirmed": 16,
+    "conceptual": 5,
+    "source_confirmed": 15,
     "integrated_pct": 4.1,
-    "source_pct": 5.4
+    "source_pct": 5.1
    }
   },
   "integumentary": {
@@ -269,8 +276,9 @@
    "primary": 443,
    "ko_named": 10,
    "model_status": {
-    "MISSING": 427,
-    "UNKNOWN": 77,
+    "MISSING": 414,
+    "UNKNOWN": 73,
+    "CONCEPTUAL": 17,
     "SOURCE_DOWNLOADED": 4,
     "INTEGRATED": 8,
     "SOURCE_AVAILABLE": 1
@@ -278,7 +286,7 @@
    "organ_level_rate": {
     "denominator": 255,
     "model_integrated": 6,
-    "conceptual": 0,
+    "conceptual": 9,
     "source_confirmed": 10,
     "integrated_pct": 2.4,
     "source_pct": 3.9
@@ -290,16 +298,17 @@
    "primary": 454,
    "ko_named": 19,
    "model_status": {
-    "MISSING": 481,
+    "MISSING": 471,
     "SOURCE_DOWNLOADED": 9,
     "INTEGRATED": 22,
-    "UNKNOWN": 79,
+    "UNKNOWN": 77,
+    "CONCEPTUAL": 12,
     "SOURCE_AVAILABLE": 7
    },
    "organ_level_rate": {
     "denominator": 309,
     "model_integrated": 20,
-    "conceptual": 0,
+    "conceptual": 7,
     "source_confirmed": 33,
     "integrated_pct": 6.5,
     "source_pct": 10.7
@@ -311,34 +320,34 @@
    "definition": "tools/anatomy/terms_ko.json 핵심 목록(Claude 작성, 계통별 대표 구조)에 이름이 연결된 개념",
    "denominator": 280,
    "model_integrated": 95,
-   "conceptual": 2,
-   "source_confirmed": 165,
+   "conceptual": 28,
+   "source_confirmed": 163,
    "integrated_pct": 33.9,
-   "source_pct": 58.9
+   "source_pct": 58.2
   },
   "lecture": {
    "definition": "한글 용어가 강의 텍스트에 나오거나(LECTURE_SEEN) 강의 기전 요구 구조로 연결된 개념(자동 연결, 검토 필요)",
    "denominator": 237,
    "model_integrated": 69,
-   "conceptual": 2,
-   "source_confirmed": 139,
+   "conceptual": 23,
+   "source_confirmed": 137,
    "integrated_pct": 29.1,
-   "source_pct": 58.6
+   "source_pct": 57.8
   },
   "micro": {
    "definition": "성인·일반 개념 중 규모가 TISSUE·FUNCTIONAL_UNIT·CELL·ORGANELLE·MOLECULAR",
    "denominator": 3233,
    "model_integrated": 28,
-   "conceptual": 1,
-   "source_confirmed": 48,
+   "conceptual": 141,
+   "source_confirmed": 46,
    "integrated_pct": 0.9,
-   "source_pct": 1.5
+   "source_pct": 1.4
   },
   "organ_level_by_system": {
    "skeletal": {
     "denominator": 2608,
     "model_integrated": 319,
-    "conceptual": 0,
+    "conceptual": 2,
     "source_confirmed": 473,
     "integrated_pct": 12.2,
     "source_pct": 18.1
@@ -354,23 +363,23 @@
    "nervous": {
     "denominator": 1242,
     "model_integrated": 167,
-    "conceptual": 0,
-    "source_confirmed": 254,
+    "conceptual": 1,
+    "source_confirmed": 253,
     "integrated_pct": 13.4,
-    "source_pct": 20.5
+    "source_pct": 20.4
    },
    "cardiovascular": {
     "denominator": 1898,
     "model_integrated": 753,
-    "conceptual": 2,
-    "source_confirmed": 1160,
+    "conceptual": 13,
+    "source_confirmed": 1157,
     "integrated_pct": 39.7,
-    "source_pct": 61.1
+    "source_pct": 61.0
    },
    "respiratory": {
     "denominator": 385,
     "model_integrated": 174,
-    "conceptual": 0,
+    "conceptual": 1,
     "source_confirmed": 201,
     "integrated_pct": 45.2,
     "source_pct": 52.2
@@ -378,15 +387,15 @@
    "digestive": {
     "denominator": 904,
     "model_integrated": 154,
-    "conceptual": 0,
-    "source_confirmed": 218,
+    "conceptual": 4,
+    "source_confirmed": 217,
     "integrated_pct": 17.0,
-    "source_pct": 24.1
+    "source_pct": 24.0
    },
    "urinary": {
     "denominator": 177,
     "model_integrated": 13,
-    "conceptual": 0,
+    "conceptual": 4,
     "source_confirmed": 20,
     "integrated_pct": 7.3,
     "source_pct": 11.3
@@ -394,7 +403,7 @@
    "endocrine": {
     "denominator": 167,
     "model_integrated": 65,
-    "conceptual": 0,
+    "conceptual": 7,
     "source_confirmed": 70,
     "integrated_pct": 38.9,
     "source_pct": 41.9
@@ -402,15 +411,15 @@
    "lymphatic_immune": {
     "denominator": 295,
     "model_integrated": 12,
-    "conceptual": 0,
-    "source_confirmed": 16,
+    "conceptual": 5,
+    "source_confirmed": 15,
     "integrated_pct": 4.1,
-    "source_pct": 5.4
+    "source_pct": 5.1
    },
    "integumentary": {
     "denominator": 255,
     "model_integrated": 6,
-    "conceptual": 0,
+    "conceptual": 9,
     "source_confirmed": 10,
     "integrated_pct": 2.4,
     "source_pct": 3.9
@@ -418,7 +427,7 @@
    "reproductive": {
     "denominator": 309,
     "model_integrated": 20,
-    "conceptual": 0,
+    "conceptual": 7,
     "source_confirmed": 33,
     "integrated_pct": 6.5,
     "source_pct": 10.7
@@ -517,25 +526,6 @@
     "핵심 목록"
    ],
    "bp3d_elements": 342
-  },
-  {
-   "anatomical_id": "ana.lymph_node",
-   "name_ko": "림프절",
-   "name_en": "lymph node",
-   "systems": [
-    "lymphatic_immune"
-   ],
-   "level": "ORGAN",
-   "source": "Z-Anatomy (이름 후보, CC BY-SA)",
-   "fma_id": "FMA:5034",
-   "score": 6,
-   "why": [
-    "강의 용어",
-    "핵심 목록",
-    "장기 수준",
-    "확보율 낮은 계통"
-   ],
-   "bp3d_elements": null
   },
   {
    "anatomical_id": "ana.placenta",
@@ -1077,23 +1067,6 @@
     "핵심 목록"
    ],
    "bp3d_elements": 24
-  },
-  {
-   "anatomical_id": "ana.bile_duct",
-   "name_ko": "쓸개관",
-   "name_en": "bile duct",
-   "systems": [
-    "digestive"
-   ],
-   "level": "ORGAN_PART",
-   "source": "BodyParts3D",
-   "fma_id": "FMA:9706",
-   "score": 4,
-   "why": [
-    "강의 용어",
-    "핵심 목록"
-   ],
-   "bp3d_elements": 4
   },
   {
    "anatomical_id": "ana.bony_pelvis",

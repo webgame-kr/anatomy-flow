@@ -1,0 +1,1708 @@
+{
+ "generated_by": "tools/anatomy/make_micro_catalog.py",
+ "note": "Tissue Assembly System: 세포 라이브러리 템플릿 + 배치 규칙(hex_grid·on_cylinder·on_sphere·scatter_box·along_path·explicit) + 층·관·섬유 → GPU 인스턴싱. JSON 사양만으로 만든 장면과 Python 빌더 장면을 구분한다.",
+ "json_defined": [
+  "fu.bronchiole_wall",
+  "fu.proximal_tubule_section",
+  "tis.adipose",
+  "tis.blood",
+  "tis.simple_columnar",
+  "tis.simple_cuboidal"
+ ],
+ "assemblies": [
+  {
+   "id": "org.cell_overview",
+   "name_ko": "세포 내부(일반 동물세포, 잘라 본 모습)",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: generic_cell)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "세포막",
+    "핵막(이중막)",
+    "핵공",
+    "핵소체",
+    "염색질",
+    "거친면소포체",
+    "리보솜(부착·자유)",
+    "매끈면소포체",
+    "골지체",
+    "수송소포",
+    "분비소포",
+    "미토콘드리아",
+    "리소좀",
+    "과산화소체",
+    "중심체(중심소체 2개)",
+    "미세관",
+    "액틴 미세섬유(세포 피질)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 5 µm",
+   "seed": 501,
+   "gpu_instances": 562
+  },
+  {
+   "id": "org.nucleus",
+   "name_ko": "핵(핵막·핵공·핵소체·염색질)",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: nucleus_detail)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "바깥 핵막",
+    "안쪽 핵막",
+    "핵라미나",
+    "핵공 복합체",
+    "핵소체",
+    "이질염색질(핵막 가까이 응축)",
+    "진정염색질(풀린 섬유)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm",
+   "seed": 502,
+   "gpu_instances": 70
+  },
+  {
+   "id": "org.mitochondrion",
+   "name_ko": "미토콘드리아(능선·ATP 합성효소)",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: mitochondrion_detail)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "바깥막(앞쪽 잘라냄)",
+    "안쪽막",
+    "능선(크리스타)",
+    "기질 과립",
+    "ATP 합성효소(위치 표시)",
+    "미토콘드리아 DNA(고리)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 0.6 µm",
+   "seed": 503,
+   "gpu_instances": 160
+  },
+  {
+   "id": "org.er_golgi",
+   "name_ko": "소포체·골지체·수송소포",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: er_golgi)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "거친면소포체",
+    "부착 리보솜",
+    "매끈면소포체(관 그물)",
+    "골지체 주머니(시스 → 트랜스)",
+    "소포체 → 골지 수송소포",
+    "분비소포(트랜스면에서)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm",
+   "seed": 504,
+   "gpu_instances": 280
+  },
+  {
+   "id": "org.cytoskeleton",
+   "name_ko": "세포골격(미세관·액틴·중간섬유)",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: cytoskeleton)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "미세관(지름 약 25 nm, 13원섬유)",
+    "액틴 미세섬유(지름 약 7 nm, 이중 나선)",
+    "중간섬유(지름 약 10 nm, 밧줄 모양)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 40 nm",
+   "seed": 505,
+   "gpu_instances": 640
+  },
+  {
+   "id": "org.centrosome",
+   "name_ko": "중심체(중심소체)",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: centrosome)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "중심소체 2개(9×3 미세관)",
+    "중심소체 주변 물질"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 250 nm",
+   "seed": 506,
+   "gpu_instances": 0
+  },
+  {
+   "id": "org.ribosome",
+   "name_ko": "리보솜(개념 모델)",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: ribosome_concept)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "큰 소단위(60S)",
+    "작은 소단위(40S)",
+    "mRNA",
+    "새로 만들어지는 폴리펩타이드"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 15 nm",
+   "seed": 507,
+   "gpu_instances": 0
+  },
+  {
+   "id": "org.lysosome_peroxisome",
+   "name_ko": "리소좀·과산화소체",
+   "level": "ORGANELLE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: lysosome_peroxisome)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "리소좀 막",
+    "H⁺ 펌프(V-ATPase, 산성 유지 — 위치 표시)",
+    "가수분해효소·분해 중인 물질",
+    "과산화소체 막",
+    "결정 모양 핵(요산 산화효소 — 동물종에 따라 다름)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 0.6 µm",
+   "seed": 508,
+   "gpu_instances": 0
+  },
+  {
+   "id": "org.vesicle_traffic",
+   "name_ko": "세포내이입·세포외배출(소포 수송)",
+   "level": "MEMBRANE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: vesicle_traffic)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "세포막(단면 띠)",
+    "세포내이입 소포",
+    "클라트린 피복(개념)",
+    "분비소포(막에 다가감)",
+    "내보낸 물질(융합 뒤)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 200 nm",
+   "seed": 509,
+   "gpu_instances": 0
+  },
+  {
+   "id": "mem.plasma_membrane_transport",
+   "name_ko": "세포막과 물질 수송(인지질 이중층·통로·운반체·펌프)",
+   "level": "MEMBRANE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: membrane_transport)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "인지질 이중층(머리·꼬리)",
+    "콜레스테롤",
+    "Na⁺/K⁺-ATPase (능동수송·역수송: Na⁺ 3개 밖, K⁺ 2개 안)",
+    "Na⁺-포도당 공동수송체 SGLT1 (이차 능동수송·공동수송)",
+    "포도당 운반체 GLUT1 (촉진 확산)",
+    "아쿠아포린-1 (물 통로·삼투)",
+    "전압개폐 나트륨통로 Nav1.5 (통로·촉진 확산)",
+    "전압개폐 칼륨통로 Kv1.2/2.1 (통로)",
+    "전압개폐 칼슘통로 Cav1.1 α1 (통로)",
+    "이동 방향: Na⁺",
+    "이동 방향: K⁺",
+    "이동 방향: 포도당",
+    "이동 방향: 물",
+    "이동 방향: Ca²⁺",
+    "Na⁺ (세포 밖에 많음) — 표시용 구",
+    "K⁺ (세포 안에 많음) — 표시용 구",
+    "Ca²⁺ (세포 밖에 많음) — 표시용 구",
+    "Cl⁻ — 표시용 구"
+   ],
+   "interaction_points": 17,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 6 nm",
+   "seed": 601,
+   "gpu_instances": 11576
+  },
+  {
+   "id": "tis.simple_squamous",
+   "name_ko": "단층편평상피",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: simple_squamous)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.squamous_epithelial",
+     "name_ko": "편평상피세포",
+     "instances": 25,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "바닥막",
+    "밑에 있는 결합조직(바탕질)",
+    "아교섬유"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+   "seed": 701,
+   "gpu_instances": 50
+  },
+  {
+   "id": "tis.simple_cuboidal",
+   "name_ko": "단층입방상피",
+   "level": "TISSUE",
+   "definition": "JSON 조립 사양(tools/anatomy/micro/assembly_specs.json)",
+   "arrangement_basis": "교육용 배열(한 층 입방세포를 바닥막 위에 육각 배치)",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "입방상피세포",
+     "instances": 100,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "바닥막",
+    "밑에 있는 결합조직(바탕질)",
+    "아교섬유"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+   "seed": 702,
+   "gpu_instances": 400
+  },
+  {
+   "id": "tis.simple_columnar",
+   "name_ko": "단층원주상피",
+   "level": "TISSUE",
+   "definition": "JSON 조립 사양(tools/anatomy/micro/assembly_specs.json)",
+   "arrangement_basis": "교육용 배열(원주세포 사이에 술잔세포를 9개 중 1개 꼴로 섞음 — 실제 비율 아님)",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.columnar_epithelial",
+     "name_ko": "원주상피세포",
+     "instances": 88,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.goblet",
+     "name_ko": "술잔세포",
+     "instances": 12,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "바닥막",
+    "고유판(결합조직)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+   "seed": 703,
+   "gpu_instances": 336
+  },
+  {
+   "id": "tis.pseudostratified",
+   "name_ko": "거짓중층섬모원주상피",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: pseudostratified)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.ciliated_epithelial",
+     "name_ko": "섬모원주세포",
+     "instances": 54,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.goblet",
+     "name_ko": "술잔세포",
+     "instances": 14,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "바닥세포(줄기세포)",
+     "instances": 13,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "바닥막",
+    "밑에 있는 결합조직(바탕질)",
+    "아교섬유"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+   "seed": 704,
+   "gpu_instances": 339
+  },
+  {
+   "id": "tis.stratified_squamous",
+   "name_ko": "중층편평상피",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: stratified_squamous)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "바닥층 세포(분열)",
+     "instances": 81,
+     "layer": "basal"
+    },
+    {
+     "cell_id": "cell.keratinocyte",
+     "name_ko": "중간층 세포",
+     "instances": 192,
+     "layer": "intermediate"
+    },
+    {
+     "cell_id": "cell.squamous_epithelial",
+     "name_ko": "표면의 납작한 세포",
+     "instances": 75,
+     "layer": "surface"
+    }
+   ],
+   "unique_structures": [
+    "바닥막",
+    "밑에 있는 결합조직(바탕질)",
+    "아교섬유"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+   "seed": 705,
+   "gpu_instances": 1161
+  },
+  {
+   "id": "tis.transitional",
+   "name_ko": "이행상피",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: transitional)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "바닥 세포",
+     "instances": 81,
+     "layer": "basal"
+    },
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "중간 세포",
+     "instances": 64,
+     "layer": "intermediate"
+    },
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "덮개세포(우산세포, 크고 둥근 위쪽)",
+     "instances": 16,
+     "layer": "surface"
+    }
+   ],
+   "unique_structures": [
+    "바닥막",
+    "밑에 있는 결합조직(바탕질)",
+    "아교섬유"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+   "seed": 706,
+   "gpu_instances": 483
+  },
+  {
+   "id": "tis.glandular",
+   "name_ko": "샘상피(샘꽈리)",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: glandular)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.chief",
+     "name_ko": "샘꽈리 분비세포 1",
+     "instances": 46,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.chief",
+     "name_ko": "샘꽈리 분비세포 2",
+     "instances": 46,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.chief",
+     "name_ko": "샘꽈리 분비세포 3",
+     "instances": 46,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "도관(분비물 통로)"
+   ],
+   "interaction_points": 3,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+   "seed": 707,
+   "gpu_instances": 552
+  },
+  {
+   "id": "tis.loose_ct",
+   "name_ko": "성긴결합조직",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: loose_ct)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.fibroblast",
+     "name_ko": "섬유아세포",
+     "instances": 10,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.macrophage",
+     "name_ko": "대식세포",
+     "instances": 3,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.mast_cell",
+     "name_ko": "비만세포",
+     "instances": 3,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.adipocyte",
+     "name_ko": "지방세포",
+     "instances": 2,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "바탕질(무정형 기질)",
+    "아교섬유(굵고 물결)",
+    "탄력섬유(가늘고 가지)",
+    "그물섬유",
+    "모세혈관"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+   "seed": 711,
+   "gpu_instances": 54
+  },
+  {
+   "id": "tis.dense_regular_ct",
+   "name_ko": "치밀규칙결합조직(힘줄)",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: dense_regular_ct)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.fibroblast",
+     "name_ko": "섬유세포(다발 사이 납작한 핵)",
+     "instances": 84,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "나란한 아교섬유 다발"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+   "seed": 712,
+   "gpu_instances": 252
+  },
+  {
+   "id": "tis.adipose",
+   "name_ko": "지방조직",
+   "level": "TISSUE",
+   "definition": "JSON 조립 사양(tools/anatomy/micro/assembly_specs.json)",
+   "arrangement_basis": "교육용 배열(지방세포를 서로 맞닿게 쌓음)",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.adipocyte",
+     "name_ko": "지방세포(큰 지방 방울 + 가장자리 핵)",
+     "instances": 16,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.adipocyte",
+     "name_ko": "지방세포(둘째 층)",
+     "instances": 16,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "모세혈관(지방세포 사이)",
+    "모세혈관(지방세포 사이)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 80 µm",
+   "seed": 713,
+   "gpu_instances": 96
+  },
+  {
+   "id": "tis.hyaline_cartilage",
+   "name_ko": "유리연골",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: hyaline_cartilage)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.chondrocyte",
+     "name_ko": "연골세포(같은 세포에서 나눈 무리)",
+     "instances": 33,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "연골 바탕질(반투명)",
+    "연골막",
+    "연골소강"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 30 µm",
+   "seed": 714,
+   "gpu_instances": 99
+  },
+  {
+   "id": "tis.blood",
+   "name_ko": "혈액(혈구·혈장)",
+   "level": "TISSUE",
+   "definition": "JSON 조립 사양(tools/anatomy/micro/assembly_specs.json)",
+   "arrangement_basis": "교육용 배열(적혈구가 대부분, 백혈구 몇 개와 혈소판). 실제 혈구 수 비율(적혈구 약 수백:1)을 맞추지 않았다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.erythrocyte",
+     "name_ko": "적혈구",
+     "instances": 120,
+     "layer": "rbc"
+    },
+    {
+     "cell_id": "cell.neutrophil",
+     "name_ko": "호중구",
+     "instances": 3,
+     "layer": "wbc"
+    },
+    {
+     "cell_id": "cell.t_lymphocyte",
+     "name_ko": "림프구",
+     "instances": 2,
+     "layer": "wbc"
+    },
+    {
+     "cell_id": "cell.monocyte",
+     "name_ko": "단핵구",
+     "instances": 1,
+     "layer": "wbc"
+    },
+    {
+     "cell_id": "cell.eosinophil",
+     "name_ko": "호산구",
+     "instances": 1,
+     "layer": "wbc"
+    },
+    {
+     "cell_id": "cell.basophil",
+     "name_ko": "호염기구",
+     "instances": 1,
+     "layer": "wbc"
+    },
+    {
+     "cell_id": "cell.platelet",
+     "name_ko": "혈소판",
+     "instances": 25,
+     "layer": "platelets"
+    }
+   ],
+   "unique_structures": [
+    "혈장(공간)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+   "seed": 715,
+   "gpu_instances": 240
+  },
+  {
+   "id": "tis.extracellular_matrix",
+   "name_ko": "세포외기질",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: ecm)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "아교원섬유",
+    "탄력섬유",
+    "프로테오글리칸 집합체(히알루론산 축)",
+    "바탕질(물·당단백질)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 15 µm",
+   "seed": 716,
+   "gpu_instances": 0
+  },
+  {
+   "id": "tis.skeletal_muscle",
+   "name_ko": "골격근 조직",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: skeletal_muscle_tissue)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.skeletal_muscle_fiber",
+     "name_ko": "골격근섬유(다핵·가로무늬)",
+     "instances": 20,
+     "layer": "fibers"
+    }
+   ],
+   "unique_structures": [
+    "근내막·근다발막(결합조직)",
+    "모세혈관"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+   "seed": 721,
+   "gpu_instances": 80
+  },
+  {
+   "id": "tis.cardiac_muscle",
+   "name_ko": "심근 조직",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: cardiac_muscle_tissue)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.cardiomyocyte",
+     "name_ko": "심근세포(가지·사이원반으로 이어짐)",
+     "instances": 24,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "모세혈관"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 60 µm",
+   "seed": 722,
+   "gpu_instances": 144
+  },
+  {
+   "id": "tis.smooth_muscle",
+   "name_ko": "평활근 조직",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: smooth_muscle_tissue)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.smooth_muscle",
+     "name_ko": "평활근세포(서로 엇갈린 방추형)",
+     "instances": 72,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 30 µm",
+   "seed": 723,
+   "gpu_instances": 360
+  },
+  {
+   "id": "tis.nervous",
+   "name_ko": "신경조직(뉴런·신경교세포)",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: nervous_tissue)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.neuron_multipolar",
+     "name_ko": "뉴런",
+     "instances": 2,
+     "layer": "neurons"
+    },
+    {
+     "cell_id": "cell.astrocyte",
+     "name_ko": "별아교세포",
+     "instances": 6,
+     "layer": "glia"
+    },
+    {
+     "cell_id": "cell.oligodendrocyte",
+     "name_ko": "희소돌기아교세포",
+     "instances": 4,
+     "layer": "glia"
+    },
+    {
+     "cell_id": "cell.microglia",
+     "name_ko": "미세아교세포",
+     "instances": 3,
+     "layer": "glia"
+    }
+   ],
+   "unique_structures": [
+    "모세혈관(별아교세포 혈관발과 맞닿음)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+   "seed": 731,
+   "gpu_instances": 75
+  },
+  {
+   "id": "tis.peripheral_nerve",
+   "name_ko": "말초신경 단면",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: peripheral_nerve)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "신경바깥막",
+    "신경다발막(다발 4개)",
+    "축삭",
+    "수초(슈반세포가 만든)",
+    "신경 영양혈관"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 60 µm",
+   "seed": 732,
+   "gpu_instances": 0
+  },
+  {
+   "id": "tis.myelinated_fiber",
+   "name_ko": "수초 신경섬유(랑비에결절)",
+   "level": "TISSUE",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: myelinated_fiber)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "축삭",
+    "수초(겹겹이 감긴 막)",
+    "슈반세포 핵(마디마다 하나)",
+    "랑비에결절(Na⁺ 통로 많음 — 도약전도 지점)"
+   ],
+   "interaction_points": 4,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+   "seed": 733,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.alveolar_acinus",
+   "name_ko": "폐포·폐포관(호흡세기관지 → 폐포)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: alveolar_acinus)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.type1_pneumocyte",
+     "name_ko": "제1형 폐포세포(얇게 퍼짐)",
+     "instances": 8,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.type2_pneumocyte",
+     "name_ko": "제2형 폐포세포(표면활성제)",
+     "instances": 15,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.alveolar_macrophage",
+     "name_ko": "폐포대식세포",
+     "instances": 6,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "종말세기관지",
+    "호흡세기관지",
+    "폐포관",
+    "폐포낭(통로)",
+    "폐포(벽, 반투명)",
+    "폐 모세혈관망(교육용 그물)",
+    "폐동맥 가지(산소 적은 혈액, 교육용 색)",
+    "폐정맥 가지(산소 많은 혈액, 교육용 색)"
+   ],
+   "interaction_points": 5,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+   "seed": 801,
+   "gpu_instances": 109
+  },
+  {
+   "id": "fu.respiratory_membrane",
+   "name_ko": "호흡막(기체 교환면)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: respiratory_membrane)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.erythrocyte",
+     "name_ko": "적혈구",
+     "instances": 2,
+     "layer": "rbc"
+    }
+   ],
+   "unique_structures": [
+    "표면활성제 층",
+    "제1형 폐포세포(세포질)",
+    "융합된 바닥막",
+    "모세혈관 내피세포",
+    "폐포 공기",
+    "모세혈관 내강(혈장)"
+   ],
+   "interaction_points": 3,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 4 µm",
+   "seed": 802,
+   "gpu_instances": 2
+  },
+  {
+   "id": "fu.nephron",
+   "name_ko": "네프론(피질·수질옆 비교)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: nephron)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "피질네프론: 신소체",
+    "피질네프론: 근위세뇨관",
+    "피질네프론: 헨레고리(내림·오름)",
+    "피질네프론: 원위세뇨관(치밀반 지점이 신소체에 닿음)",
+    "세뇨관주위 모세혈관",
+    "피질네프론: 들세동맥",
+    "피질네프론: 날세동맥",
+    "수질옆네프론: 신소체",
+    "수질옆네프론: 근위세뇨관",
+    "수질옆네프론: 헨레고리(내림·오름)",
+    "수질옆네프론: 원위세뇨관(치밀반 지점이 신소체에 닿음)",
+    "곧은혈관(수질옆네프론을 따라 내려감)",
+    "수질옆네프론: 들세동맥",
+    "수질옆네프론: 날세동맥",
+    "집합관(여러 네프론이 모임)",
+    "겉질·속질 경계(표시면)"
+   ],
+   "interaction_points": 9,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 1200 µm",
+   "seed": 811,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.renal_corpuscle",
+   "name_ko": "신소체·사구체옆장치",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: renal_corpuscle)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.podocyte",
+     "name_ko": "족세포(사구체 모세혈관을 감쌈)",
+     "instances": 22,
+     "layer": "podocytes"
+    }
+   ],
+   "unique_structures": [
+    "사구체(모세혈관 뭉치)",
+    "보우만주머니(벽쪽층, 앞쪽 잘라냄)",
+    "보우만주머니 공간(여과액)",
+    "들세동맥(굵음)",
+    "날세동맥(가늚)",
+    "근위세뇨관 시작",
+    "원위세뇨관(치밀반 부분이 사구체 문에 닿음)",
+    "치밀반(나트륨 농도 감지)",
+    "사구체옆세포(레닌 분비)"
+   ],
+   "interaction_points": 3,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 80 µm",
+   "seed": 812,
+   "gpu_instances": 110
+  },
+  {
+   "id": "fu.filtration_barrier",
+   "name_ko": "사구체 여과장벽",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: filtration_barrier)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "창이 뚫린 내피세포(창 약 70~100 nm — 위치 표시)",
+    "내피 창(표시)",
+    "사구체 바닥막(약 300 nm)",
+    "족세포 발돌기",
+    "여과틈막",
+    "모세혈관 내강(혈액)",
+    "보우만주머니 공간(여과액)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 400 nm",
+   "seed": 813,
+   "gpu_instances": 11
+  },
+  {
+   "id": "fu.vessel_walls",
+   "name_ko": "혈관벽(동맥·정맥·세동맥·세정맥)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: vessel_walls)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "근육형 동맥: 내막",
+    "근육형 동맥: 중막(평활근 두꺼움)",
+    "근육형 동맥: 외막",
+    "정맥: 내막",
+    "정맥: 중막(얇음)",
+    "정맥: 외막(두꺼움)",
+    "정맥: 정맥판막",
+    "세동맥: 내막",
+    "세동맥: 평활근 1~2층",
+    "세동맥: 얇은 외막",
+    "세정맥: 내피",
+    "세정맥: 얇은 벽"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+   "seed": 821,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.capillary_types",
+   "name_ko": "모세혈관 3형(연속·창·굴)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: capillary_types)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.erythrocyte",
+     "name_ko": "적혈구",
+     "instances": 6,
+     "layer": "blood"
+    }
+   ],
+   "unique_structures": [
+    "연속모세혈관(근육·뇌 등): 내피",
+    "연속모세혈관(근육·뇌 등): 바닥막",
+    "창모세혈관(콩팥·장·내분비샘): 내피",
+    "창모세혈관(콩팥·장·내분비샘): 창(구멍)",
+    "창모세혈관(콩팥·장·내분비샘): 바닥막",
+    "굴모세혈관(간·비장·골수): 내피",
+    "굴모세혈관(간·비장·골수): 바닥막 (끊김)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 15 µm",
+   "seed": 822,
+   "gpu_instances": 6
+  },
+  {
+   "id": "fu.synapse",
+   "name_ko": "화학적 시냅스",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: synapse)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "축삭말단(시냅스전, 앞쪽 잘라냄)",
+    "시냅스 소포(신경전달물질 저장, 일부는 활성대에 대기)",
+    "미토콘드리아",
+    "활성대(소포 융합 자리)",
+    "전압개폐 Ca²⁺ 통로(위치 표시)",
+    "시냅스 틈(약 20 nm)",
+    "시냅스후 세포(가지돌기)",
+    "시냅스후 치밀질",
+    "신경전달물질 수용체(위치 표시)",
+    "신경전달물질(표시용 점: 실제 분자 크기·수 아님)"
+   ],
+   "interaction_points": 4,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 400 nm",
+   "seed": 831,
+   "gpu_instances": 262
+  },
+  {
+   "id": "fu.nmj",
+   "name_ko": "신경근접합부",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: nmj)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "골격근섬유",
+    "운동신경 축삭",
+    "수초(말단 앞에서 끝남)",
+    "축삭말단(아세틸콜린 소포)",
+    "접합 주름(운동종판, ACh 수용체 밀집)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+   "seed": 832,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.sarcomere",
+   "name_ko": "근절(근원섬유 마디, 수축 애니메이션)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: sarcomere)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "근절 1: 굵은 필라멘트(미오신, 머리 돌기)",
+    "근절 1: M선",
+    "근절 1: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+    "근절 1: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+    "근절 2: 굵은 필라멘트(미오신, 머리 돌기)",
+    "근절 2: M선",
+    "근절 2: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+    "근절 2: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+    "근절 3: 굵은 필라멘트(미오신, 머리 돌기)",
+    "근절 3: M선",
+    "근절 3: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+    "근절 3: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+    "Z선 1",
+    "Z선 2",
+    "Z선 3",
+    "Z선 4",
+    "근형질세망(Ca²⁺ 저장, 반투명 원통으로 단순화)",
+    "T세관(A대·I대 경계, 포유류 골격근)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 1500 nm",
+   "seed": 841,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.villus",
+   "name_ko": "장융모·장샘",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: villus)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.enterocyte",
+     "name_ko": "흡수세포(솔가장자리)",
+     "instances": 246,
+     "layer": "epithelium"
+    },
+    {
+     "cell_id": "cell.goblet",
+     "name_ko": "술잔세포",
+     "instances": 42,
+     "layer": "epithelium"
+    },
+    {
+     "cell_id": "cell.enterocyte",
+     "name_ko": "cells_entero1",
+     "instances": 246,
+     "layer": "epithelium"
+    },
+    {
+     "cell_id": "cell.goblet",
+     "name_ko": "cells_goblet1",
+     "instances": 42,
+     "layer": "epithelium"
+    },
+    {
+     "cell_id": "cell.enterocyte",
+     "name_ko": "cells_entero2",
+     "instances": 246,
+     "layer": "epithelium"
+    },
+    {
+     "cell_id": "cell.goblet",
+     "name_ko": "cells_goblet2",
+     "instances": 42,
+     "layer": "epithelium"
+    }
+   ],
+   "unique_structures": [
+    "융모 1: 고유판(결합조직)",
+    "융모 1: 중심 유미관(지방 흡수 → 림프)",
+    "융모 1: 모세혈관 그물(당·아미노산 흡수 → 문맥)",
+    "융모 2: 고유판(결합조직)",
+    "융모 2: 중심 유미관(지방 흡수 → 림프)",
+    "융모 2: 모세혈관 그물(당·아미노산 흡수 → 문맥)",
+    "융모 3: 고유판(결합조직)",
+    "융모 3: 중심 유미관(지방 흡수 → 림프)",
+    "융모 3: 모세혈관 그물(당·아미노산 흡수 → 문맥)",
+    "장샘(움)",
+    "장샘(움)",
+    "점막근층·점막하층(일부)",
+    "장 내강"
+   ],
+   "interaction_points": 3,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 150 µm",
+   "seed": 851,
+   "gpu_instances": 3708
+  },
+  {
+   "id": "fu.gi_wall",
+   "name_ko": "소화관 벽 4층",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: gi_wall)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "장막",
+    "근육층: 세로근",
+    "근육층: 돌림근",
+    "점막하층(혈관·신경얼기)",
+    "점막근층",
+    "점막(상피·고유판)",
+    "융모",
+    "점막하 혈관",
+    "근육층사이 신경얼기(신경절)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 500 µm",
+   "seed": 852,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.gastric_gland",
+   "name_ko": "위샘(벽세포·주세포)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: gastric_gland)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.parietal",
+     "name_ko": "벽세포(위산·내인자)",
+     "instances": 70,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.chief",
+     "name_ko": "주세포(펩시노젠)",
+     "instances": 75,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.goblet",
+     "name_ko": "목점액세포(점액)",
+     "instances": 45,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "위샘 내강",
+    "위오목(표면점액세포)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 120 µm",
+   "seed": 853,
+   "gpu_instances": 850
+  },
+  {
+   "id": "fu.hepatic_lobule",
+   "name_ko": "간소엽",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: hepatic_lobule)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.hepatocyte",
+     "name_ko": "간세포판(간세포)",
+     "instances": 576,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.kupffer",
+     "name_ko": "쿠퍼세포(굴 안 대식세포)",
+     "instances": 16,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "중심정맥",
+    "간문맥 가지(문맥역)",
+    "간동맥 가지(문맥역)",
+    "소엽사이 담관(문맥역)",
+    "간굴모세혈관(문맥역 → 중심정맥)",
+    "담세관(중심 → 문맥역, 혈류와 반대)"
+   ],
+   "interaction_points": 7,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+   "seed": 854,
+   "gpu_instances": 1776
+  },
+  {
+   "id": "fu.pancreas_islet",
+   "name_ko": "췌장섬(랑게르한스섬)·샘꽈리",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: pancreas_islet)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.pancreatic_beta",
+     "name_ko": "베타세포(인슐린, 사람 섬에서는 고르게 섞여 있음 — 여기서는 구분 쉽게 가운데에)",
+     "instances": 38,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.pancreatic_alpha",
+     "name_ko": "알파세포(글루카곤)",
+     "instances": 53,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.pancreatic_delta",
+     "name_ko": "델타세포(소마토스타틴)",
+     "instances": 29,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.chief",
+     "name_ko": "샘꽈리세포(외분비 — 소화효소)",
+     "instances": 48,
+     "layer": "exocrine"
+    }
+   ],
+   "unique_structures": [
+    "췌장섬 경계(반투명)",
+    "섬 모세혈관(호르몬 → 혈액)"
+   ],
+   "interaction_points": 1,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 80 µm",
+   "seed": 861,
+   "gpu_instances": 672
+  },
+  {
+   "id": "fu.thyroid_follicles",
+   "name_ko": "갑상샘소포",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: thyroid_follicles)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.thyroid_follicular",
+     "name_ko": "갑상샘소포세포",
+     "instances": 70,
+     "layer": "follicles"
+    },
+    {
+     "cell_id": "cell.thyroid_follicular",
+     "name_ko": "cells_fc1",
+     "instances": 70,
+     "layer": "follicles"
+    },
+    {
+     "cell_id": "cell.thyroid_follicular",
+     "name_ko": "cells_fc2",
+     "instances": 70,
+     "layer": "follicles"
+    },
+    {
+     "cell_id": "cell.thyroid_follicular",
+     "name_ko": "cells_fc3",
+     "instances": 70,
+     "layer": "follicles"
+    },
+    {
+     "cell_id": "cell.thyroid_follicular",
+     "name_ko": "cells_fc4",
+     "instances": 70,
+     "layer": "follicles"
+    },
+    {
+     "cell_id": "cell.parafollicular",
+     "name_ko": "소포곁세포(C세포, 칼시토닌)",
+     "instances": 3,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "콜로이드(티로글로불린 저장)",
+    "콜로이드 2",
+    "콜로이드 3",
+    "콜로이드 4",
+    "콜로이드 5",
+    "모세혈관"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 100 µm",
+   "seed": 862,
+   "gpu_instances": 1759
+  },
+  {
+   "id": "fu.adrenal_cortex",
+   "name_ko": "부신 피질·수질 층",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: adrenal_cortex)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "수질(크롬친화세포: 아드레날린·노르아드레날린)",
+    "그물대(안드로겐)",
+    "다발대(코르티솔, 가장 두꺼움)",
+    "사구대(알도스테론)",
+    "피막",
+    "다발대 세포줄(곧게 늘어섬)",
+    "굴모세혈관(피질 → 수질)"
+   ],
+   "interaction_points": 3,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+   "seed": 863,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.lymph_node",
+   "name_ko": "림프절",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: lymph_node)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "피막(앞쪽 잘라냄)",
+    "겉질 림프소절(B세포)",
+    "배중심(B세포 증식)",
+    "속겉질(T세포 영역)",
+    "수질 끈·굴",
+    "들림프관(여러 개)",
+    "날림프관(문에서 나감)",
+    "림프관 판막(한 방향 흐름)"
+   ],
+   "interaction_points": 3,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 700 µm",
+   "seed": 871,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.lymph_capillary",
+   "name_ko": "림프모세혈관·판막",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: lymph_capillary)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "림프모세혈관(한쪽 끝이 막힘)",
+    "겹친 내피 틈(조직액 입구)",
+    "고정 미세섬유",
+    "판막(집합 림프관)"
+   ],
+   "interaction_points": 1,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 100 µm",
+   "seed": 872,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.spleen",
+   "name_ko": "비장 백색속질·적색속질",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: spleen)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "적색속질(적혈구 걸러냄, 굴)",
+    "백색속질(림프 조직)",
+    "중심동맥",
+    "백색속질 2",
+    "중심동맥 2",
+    "백색속질 3",
+    "중심동맥 3",
+    "백색속질 4",
+    "중심동맥 4",
+    "정맥굴(굴모세혈관)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+   "seed": 873,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.bone_tissue",
+   "name_ko": "골조직(골원·해면골·골수)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: bone_tissue)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.osteocyte",
+     "name_ko": "골세포(골세관으로 연결된 돌기)",
+     "instances": 120,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.osteoblast",
+     "name_ko": "조골세포(골형성)",
+     "instances": 6,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.osteoclast",
+     "name_ko": "파골세포(골흡수)",
+     "instances": 2,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "골층판(동심원)",
+    "중심관(하버스관: 혈관·신경)",
+    "관통관(폴크만관)",
+    "골소강",
+    "해면골 잔기둥",
+    "적색골수(조혈, 반투명)"
+   ],
+   "interaction_points": 1,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+   "seed": 881,
+   "gpu_instances": 388
+  },
+  {
+   "id": "fu.articular_cartilage",
+   "name_ko": "관절연골 층",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: articular_cartilage)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.chondrocyte",
+     "name_ko": "연골세포(층마다 모양·배열 다름)",
+     "instances": 56,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "연골밑뼈",
+    "석회화 연골층(조수선 아래)",
+    "깊은층(세포 세로 줄)",
+    "중간층(둥근 세포 흩어짐)",
+    "표면층(납작한 세포)",
+    "관절안(윤활액)"
+   ],
+   "interaction_points": 0,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+   "seed": 882,
+   "gpu_instances": 168
+  },
+  {
+   "id": "fu.skin",
+   "name_ko": "피부 단면(정상)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: skin)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.adipocyte",
+     "name_ko": "지방세포",
+     "instances": 40,
+     "layer": "hypodermis"
+    },
+    {
+     "cell_id": "cell.keratinocyte",
+     "name_ko": "각질형성세포(가시층 일부)",
+     "instances": 26,
+     "layer": "epidermis"
+    },
+    {
+     "cell_id": "cell.melanocyte",
+     "name_ko": "멜라닌세포(바닥층)",
+     "instances": 7,
+     "layer": "epidermis"
+    }
+   ],
+   "unique_structures": [
+    "피하조직(지방)",
+    "진피 그물층(치밀 불규칙 결합조직)",
+    "진피 유두층(성긴 결합조직, 진피유두)",
+    "표피: 바닥층(분열·멜라닌세포)",
+    "표피: 가시층",
+    "표피: 과립층",
+    "표피: 투명층(두꺼운 피부만)",
+    "표피: 각질층",
+    "모낭",
+    "털",
+    "털망울(모유두)",
+    "피지샘",
+    "털세움근",
+    "땀샘(에크린, 분비부·도관)",
+    "진피 혈관(유두층 얕은 그물·깊은 그물)",
+    "마이스너소체(가벼운 촉각, 진피유두)",
+    "파치니소체(진동·압력, 피하)",
+    "자유신경종말(통증·온도)"
+   ],
+   "interaction_points": 6,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+   "seed": 891,
+   "gpu_instances": 245
+  },
+  {
+   "id": "fu.seminiferous_tubule",
+   "name_ko": "정세관·간질",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: seminiferous_tubule)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.sertoli",
+     "name_ko": "세르톨리세포(바닥 → 내강)",
+     "instances": 48,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.t_lymphocyte",
+     "name_ko": "정원세포·정모세포(둥근 세포로 단순화 — 발달 단계별 모양 차이는 표시하지 않음)",
+     "instances": 180,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.spermatozoon",
+     "name_ko": "정자(내강 쪽)",
+     "instances": 30,
+     "layer": "cells"
+    },
+    {
+     "cell_id": "cell.leydig",
+     "name_ko": "레이디히세포(간질, 테스토스테론)",
+     "instances": 5,
+     "layer": "interstitium"
+    }
+   ],
+   "unique_structures": [
+    "정세관 벽(바닥막·근양세포)"
+   ],
+   "interaction_points": 1,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 120 µm",
+   "seed": 901,
+   "gpu_instances": 1029
+  },
+  {
+   "id": "fu.ovarian_follicles",
+   "name_ko": "난포 발달 단계",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: ovarian_follicles)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.oocyte",
+     "name_ko": "원시난포: 난모세포",
+     "instances": 1,
+     "layer": "primordial"
+    },
+    {
+     "cell_id": "cell.oocyte",
+     "name_ko": "일차난포: 난모세포",
+     "instances": 1,
+     "layer": "primary"
+    },
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "일차난포: 과립막세포",
+     "instances": 40,
+     "layer": "primary"
+    },
+    {
+     "cell_id": "cell.oocyte",
+     "name_ko": "이차난포(난포강 생김): 난모세포",
+     "instances": 1,
+     "layer": "secondary"
+    },
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "이차난포(난포강 생김): 과립막세포",
+     "instances": 150,
+     "layer": "secondary"
+    },
+    {
+     "cell_id": "cell.oocyte",
+     "name_ko": "성숙난포(그라프): 난모세포",
+     "instances": 1,
+     "layer": "graafian"
+    },
+    {
+     "cell_id": "cell.cuboidal_epithelial",
+     "name_ko": "성숙난포(그라프): 과립막세포",
+     "instances": 390,
+     "layer": "graafian"
+    }
+   ],
+   "unique_structures": [
+    "이차난포(난포강 생김): 난포강(난포액)",
+    "이차난포(난포강 생김): 난포막(속막·바깥막)",
+    "성숙난포(그라프): 난포강(난포액)",
+    "성숙난포(그라프): 난포막(속막·바깥막)"
+   ],
+   "interaction_points": 1,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 250 µm",
+   "seed": 902,
+   "gpu_instances": 1768
+  },
+  {
+   "id": "fu.endometrium",
+   "name_ko": "자궁내막·자궁샘",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: endometrium)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "자궁근육층",
+    "자궁내막 바닥층(월경 때 남음)",
+    "자궁내막 기능층(월경 때 떨어짐)",
+    "자궁샘",
+    "나선동맥"
+   ],
+   "interaction_points": 1,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+   "seed": 903,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.placental_villus",
+   "name_ko": "태반 융모(임신 상태 모델)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: placental_villus)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [],
+   "unique_structures": [
+    "융모사이공간(모체 혈액)",
+    "융모(합포영양막 덮개)",
+    "태아 모세혈관",
+    "융모막판(태아 쪽)"
+   ],
+   "interaction_points": 1,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+   "seed": 904,
+   "gpu_instances": 0
+  },
+  {
+   "id": "fu.proximal_tubule_section",
+   "name_ko": "근위세뇨관 단면(재흡수·분비 지점)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "JSON 조립 사양(tools/anatomy/micro/assembly_specs.json)",
+   "arrangement_basis": "교육용 배열(근위세뇨관 상피세포가 내강을 둘러쌈 + 세뇨관주위 모세혈관). 세포 수는 실제 단면의 세포 수가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.proximal_tubule",
+     "name_ko": "근위세뇨관 상피세포(솔가장자리 → 내강)",
+     "instances": 48,
+     "layer": "cells"
+    }
+   ],
+   "unique_structures": [
+    "세뇨관 바닥막",
+    "간질(조직액 공간)",
+    "세뇨관주위 모세혈관",
+    "세뇨관주위 모세혈관"
+   ],
+   "interaction_points": 3,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+   "seed": 814,
+   "gpu_instances": 240
+  },
+  {
+   "id": "fu.bronchiole_wall",
+   "name_ko": "세기관지 벽(섬모상피·평활근)",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "JSON 조립 사양(tools/anatomy/micro/assembly_specs.json)",
+   "arrangement_basis": "교육용 배열(섬모원주상피 + 술잔세포가 관 안쪽, 바깥에 평활근 고리). 세기관지에는 연골판이 없다(일반 지식).",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.ciliated_epithelial",
+     "name_ko": "섬모원주세포(관 안쪽)",
+     "instances": 240,
+     "layer": "epithelium"
+    },
+    {
+     "cell_id": "cell.goblet",
+     "name_ko": "술잔세포",
+     "instances": 60,
+     "layer": "epithelium"
+    }
+   ],
+   "unique_structures": [
+    "고유판",
+    "평활근층(기관지 수축·확장)"
+   ],
+   "interaction_points": 2,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 60 µm",
+   "seed": 803,
+   "gpu_instances": 1320
+  }
+ ]
+}

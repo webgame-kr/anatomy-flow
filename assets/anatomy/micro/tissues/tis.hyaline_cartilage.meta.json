@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-tis-hyaline-cartilage",
+ "micro_id": "tis.hyaline_cartilage",
+ "file": "assets/anatomy/micro/tissues/tis.hyaline_cartilage.glb",
+ "sha256": "478cf7b0140ca22422f16c3098d35f5ef741d9ac8af375ec0e2d383e5f849823",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 30 µm",
+ "generator": {
+  "seed": 714,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "hyaline_cartilage",
+   "um_per_m": 30,
+   "seed": 714
+  }
+ },
+ "components": [
+  {
+   "id": "tis.hyaline_cartilage.matrix",
+   "nodes": [
+    "cartilage_matrix"
+   ]
+  },
+  {
+   "id": "tis.hyaline_cartilage.perichondrium",
+   "nodes": [
+    "perichondrium"
+   ]
+  },
+  {
+   "id": "tis.hyaline_cartilage.lacunae",
+   "nodes": [
+    "lacunae"
+   ]
+  },
+  {
+   "id": "tis.hyaline_cartilage.cells_chondrocyte",
+   "nodes": [
+    "arrtishyaline_cartilagechondrocytemembrane",
+    "arrtishyaline_cartilagechondrocytenucleus",
+    "arrtishyaline_cartilagechondrocytenucleolus"
+   ]
+  }
+ ]
+}

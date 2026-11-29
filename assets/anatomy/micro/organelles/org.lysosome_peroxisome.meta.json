@@ -1,0 +1,53 @@
+{
+ "asset_id": "micro-org-lysosome-peroxisome",
+ "micro_id": "org.lysosome_peroxisome",
+ "file": "assets/anatomy/micro/organelles/org.lysosome_peroxisome.glb",
+ "sha256": "b0294dfafb39ef7d93f05159b2939b7a7ac3e1816bbf8787172467b9aaa9bf6c",
+ "level": "ORGANELLE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.6 µm",
+ "generator": {
+  "seed": 508,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "lysosome_peroxisome",
+   "um_per_m": 0.6,
+   "seed": 508
+  }
+ },
+ "components": [
+  {
+   "id": "org.lysosome_peroxisome.lysosome_membrane",
+   "nodes": [
+    "lysosome_membrane"
+   ]
+  },
+  {
+   "id": "org.lysosome_peroxisome.proton_pumps",
+   "nodes": [
+    "v_atpase_proton_pumps"
+   ]
+  },
+  {
+   "id": "org.lysosome_peroxisome.hydrolytic_contents",
+   "nodes": [
+    "hydrolase_contents"
+   ]
+  },
+  {
+   "id": "org.lysosome_peroxisome.peroxisome_membrane",
+   "nodes": [
+    "peroxisome_membrane"
+   ]
+  },
+  {
+   "id": "org.lysosome_peroxisome.crystalloid_core",
+   "nodes": [
+    "crystalloid_core"
+   ]
+  }
+ ]
+}

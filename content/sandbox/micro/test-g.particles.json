@@ -1,0 +1,217 @@
+{
+ "version": 1,
+ "scene_id": "mt_g",
+ "note": "엔진 연동 시범 장면(STEP 05-C). 입자 움직임은 교육용 연출이며 확산·여과·분자 동역학 계산이 아니다. 입자 수·속도는 실제 값이 아니다. 비율 3 Na⁺ : 2 K⁺ (펌프)는 발생 속도 비로만 표시.",
+ "particle_types": {
+  "na": {
+   "render": "points",
+   "size": 0.08,
+   "color": "#a070e0",
+   "name_ko": "Na⁺ (표시용 점)"
+  },
+  "k": {
+   "render": "points",
+   "size": 0.09,
+   "color": "#e0a030",
+   "name_ko": "K⁺ (표시용 점)"
+  },
+  "glc": {
+   "render": "points",
+   "size": 0.09,
+   "color": "#e8d84a",
+   "name_ko": "포도당(표시용 점)"
+  },
+  "water": {
+   "render": "points",
+   "size": 0.06,
+   "color": "#70b0f0",
+   "name_ko": "물(표시용 점)"
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.pump_na",
+   "particle_type": "na",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.pump_na",
+   "emission_rate": 3,
+   "max_particles": 30,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.5,
+    0.6
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.pump_k",
+   "particle_type": "k",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.pump_k",
+   "emission_rate": 2,
+   "max_particles": 20,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.5,
+    0.6
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.sglt_na",
+   "particle_type": "na",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.sglt_na",
+   "emission_rate": 2,
+   "max_particles": 20,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.4,
+    0.5
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.sglt_glc",
+   "particle_type": "glc",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.sglt_glc",
+   "emission_rate": 1,
+   "max_particles": 10,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.4,
+    0.5
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.glut",
+   "particle_type": "glc",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.glut",
+   "emission_rate": 1.5,
+   "max_particles": 15,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.4,
+    0.5
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.aqp",
+   "particle_type": "water",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.aqp",
+   "emission_rate": 6,
+   "max_particles": 60,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.6,
+    0.7
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.01
+   }
+  },
+  {
+   "emitter_id": "em.nav",
+   "particle_type": "na",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.nav",
+   "emission_rate": 4,
+   "max_particles": 40,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.7,
+    0.8
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  },
+  {
+   "emitter_id": "em.kv",
+   "particle_type": "k",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "path_id": "mg.kv",
+   "emission_rate": 3,
+   "max_particles": 30,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.6,
+    0.7
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.02
+   }
+  }
+ ]
+}

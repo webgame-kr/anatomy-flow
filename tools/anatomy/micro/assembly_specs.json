@@ -1,0 +1,67 @@
+{
+ "note": "STEP 05-C Tissue Assembly System 사양. 코드를 고치지 않고 이 JSON만으로 조직·기능 단위 장면을 만든다(builder = assembly). 단위 µm. 세포는 세포 라이브러리(cell_specs.json) 템플릿을 재사용하고 GPU 인스턴싱으로 그린다. 배치 규칙: hex_grid, on_cylinder, on_sphere, scatter_box, along_path, explicit. 세포 수·밀도·비율은 정량 근거가 없는 교육용 배열이다(arrangement_basis).",
+ "assemblies": {
+  "tis.simple_cuboidal": {
+   "arrangement_basis": "교육용 배열(한 층 입방세포를 바닥막 위에 육각 배치)",
+   "layers": [
+    {"id": "basement_membrane", "ko": "바닥막", "layer": "support", "shape": "slab", "w": 95, "d": 85, "h": 0.4, "z": -0.4, "material": "basement", "go": "basement membrane"},
+    {"id": "lamina_propria", "ko": "밑에 있는 결합조직(바탕질)", "layer": "support", "shape": "slab", "w": 95, "d": 85, "h": 12, "z": -12.4, "material": "ecm", "go": "connective tissue"}],
+   "fibers": [{"id": "collagen_fibers", "ko": "아교섬유", "layer": "support", "n": 30, "half": [47, 42, 5.5], "offset": [0, 0, -6.4], "r": 0.35, "material": "collagen", "wavy": 0.8, "go": "collagen fibril"}],
+   "cells": [{"cell": "cell.cuboidal_epithelial", "ko": "입방상피세포", "key": "cuboidal", "layer": "cells", "rule": "hex_grid", "nx": 10, "ny": 10, "spacing": 9.2, "rot_jitter": 0.2, "keep": ["mito"]}]
+  },
+  "tis.simple_columnar": {
+   "arrangement_basis": "교육용 배열(원주세포 사이에 술잔세포를 9개 중 1개 꼴로 섞음 — 실제 비율 아님)",
+   "layers": [
+    {"id": "basement_membrane", "ko": "바닥막", "layer": "support", "shape": "slab", "w": 90, "d": 80, "h": 0.4, "z": -0.4, "material": "basement", "go": "basement membrane"},
+    {"id": "lamina_propria", "ko": "고유판(결합조직)", "layer": "support", "shape": "slab", "w": 90, "d": 80, "h": 12, "z": -12.4, "material": "ecm", "go": "lamina propria"}],
+   "cells": [
+    {"cell": "cell.columnar_epithelial", "ko": "원주상피세포", "key": "columnar", "layer": "cells", "rule": "hex_grid", "nx": 10, "ny": 10, "spacing": 8.4, "skip_every": 9},
+    {"cell": "cell.goblet", "ko": "술잔세포", "key": "goblet", "layer": "cells", "rule": "hex_grid", "nx": 10, "ny": 10, "spacing": 8.4, "every": 9}]
+  },
+  "tis.adipose": {
+   "arrangement_basis": "교육용 배열(지방세포를 서로 맞닿게 쌓음)",
+   "cells": [{"cell": "cell.adipocyte", "ko": "지방세포(큰 지방 방울 + 가장자리 핵)", "key": "adipocyte", "layer": "cells", "rule": "hex_grid", "nx": 4, "ny": 4, "spacing": 80, "z": 0, "rot_jitter": 3.1},
+             {"cell": "cell.adipocyte", "ko": "지방세포(둘째 층)", "key": "adipocyte2", "layer": "cells", "rule": "hex_grid", "nx": 4, "ny": 4, "spacing": 80, "z": 72, "rot_jitter": 3.1, "offset": [40, 23, 0]}],
+   "tubes": [
+    {"id": "capillary_1", "ko": "모세혈관(지방세포 사이)", "layer": "vessels", "points": [[-180, -35, 36], [0, -30, 40], [180, -35, 36]], "r": 3.5, "material": "capillary", "go": "capillary"},
+    {"id": "capillary_2", "ko": "모세혈관(지방세포 사이)", "layer": "vessels", "points": [[-180, 35, 36], [0, 40, 30], [180, 35, 36]], "r": 3.5, "material": "capillary", "go": "capillary"}]
+  },
+  "tis.blood": {
+   "arrangement_basis": "교육용 배열(적혈구가 대부분, 백혈구 몇 개와 혈소판). 실제 혈구 수 비율(적혈구 약 수백:1)을 맞추지 않았다.",
+   "layers": [{"id": "plasma_volume", "ko": "혈장(공간)", "layer": "plasma", "shape": "sphere", "r": 40, "scale": [1.5, 1.0, 1.0], "material": "lumen_blood", "go": "blood plasma"}],
+   "cells": [
+    {"cell": "cell.erythrocyte", "ko": "적혈구", "key": "rbc", "layer": "rbc", "rule": "scatter_box", "n": 120, "half": [52, 33, 33]},
+    {"cell": "cell.neutrophil", "ko": "호중구", "key": "neutrophil", "layer": "wbc", "rule": "scatter_box", "n": 3, "half": [45, 28, 28]},
+    {"cell": "cell.t_lymphocyte", "ko": "림프구", "key": "lymphocyte", "layer": "wbc", "rule": "scatter_box", "n": 2, "half": [45, 28, 28]},
+    {"cell": "cell.monocyte", "ko": "단핵구", "key": "monocyte", "layer": "wbc", "rule": "scatter_box", "n": 1, "half": [40, 25, 25]},
+    {"cell": "cell.eosinophil", "ko": "호산구", "key": "eosinophil", "layer": "wbc", "rule": "scatter_box", "n": 1, "half": [40, 25, 25]},
+    {"cell": "cell.basophil", "ko": "호염기구", "key": "basophil", "layer": "wbc", "rule": "scatter_box", "n": 1, "half": [40, 25, 25]},
+    {"cell": "cell.platelet", "ko": "혈소판", "key": "platelet", "layer": "platelets", "rule": "scatter_box", "n": 25, "half": [52, 33, 33]}]
+  },
+  "fu.proximal_tubule_section": {
+   "arrangement_basis": "교육용 배열(근위세뇨관 상피세포가 내강을 둘러쌈 + 세뇨관주위 모세혈관). 세포 수는 실제 단면의 세포 수가 아니다.",
+   "layers": [
+    {"id": "tubule_basement_membrane", "ko": "세뇨관 바닥막", "layer": "support", "shape": "cylinder", "r": 23, "L": 60, "axis": "X", "cap": false, "material": "basement", "go": "basement membrane"},
+    {"id": "interstitium", "ko": "간질(조직액 공간)", "layer": "support", "shape": "cylinder", "r": 34, "L": 60, "axis": "X", "cap": false, "material": "ecm", "go": "renal interstitium"}],
+   "cells": [{"cell": "cell.proximal_tubule", "ko": "근위세뇨관 상피세포(솔가장자리 → 내강)", "key": "pct", "layer": "cells", "rule": "on_cylinder", "R": 22, "L": 50, "n_around": 12, "n_along": 4, "inward": true, "scale": 0.9, "keep": ["mito"]}],
+   "tubes": [
+    {"id": "peritubular_capillary_a", "ko": "세뇨관주위 모세혈관", "layer": "vessels", "points": [[-30, 28, 12], [0, 30, 14], [30, 28, 12]], "r": 3.2, "material": "capillary", "go": "peritubular capillary"},
+    {"id": "peritubular_capillary_b", "ko": "세뇨관주위 모세혈관", "layer": "vessels", "points": [[-30, -26, -16], [0, -29, -15], [30, -26, -16]], "r": 3.2, "material": "capillary", "go": "peritubular capillary"}],
+   "anchors": [
+    {"id": "lumen", "ko": "세뇨관 내강(여과액)", "node": "tubule_basement_membrane", "pos": [0, 0, 0], "kind": "lumen"},
+    {"id": "reabsorption", "ko": "재흡수: 내강 → 상피 → 간질 → 모세혈관", "node": "interstitium", "pos": [0, 28, 0], "kind": "reabsorption"},
+    {"id": "secretion", "ko": "분비: 모세혈관 → 내강", "node": "interstitium", "pos": [0, -28, 0], "kind": "secretion"}]
+  },
+  "fu.bronchiole_wall": {
+   "arrangement_basis": "교육용 배열(섬모원주상피 + 술잔세포가 관 안쪽, 바깥에 평활근 고리). 세기관지에는 연골판이 없다(일반 지식).",
+   "layers": [
+    {"id": "lamina_propria", "ko": "고유판", "layer": "support", "shape": "cylinder", "r": 70, "L": 120, "axis": "X", "cap": false, "material": "ecm", "go": "lamina propria"},
+    {"id": "smooth_muscle_layer", "ko": "평활근층(기관지 수축·확장)", "layer": "muscle", "shape": "cylinder", "r": 82, "L": 120, "axis": "X", "cap": false, "material": "smooth_muscle", "go": "smooth muscle tissue"}],
+   "cells": [
+    {"cell": "cell.ciliated_epithelial", "ko": "섬모원주세포(관 안쪽)", "key": "ciliated", "layer": "epithelium", "rule": "on_cylinder", "R": 62, "L": 110, "n_around": 30, "n_along": 10, "inward": true, "scale": 0.8, "skip_every": 5},
+    {"cell": "cell.goblet", "ko": "술잔세포", "key": "goblet", "layer": "epithelium", "rule": "on_cylinder", "R": 62, "L": 110, "n_around": 30, "n_along": 10, "inward": true, "scale": 0.75, "every": 5}],
+   "anchors": [{"id": "airway_lumen", "ko": "세기관지 내강(공기)", "node": "lamina_propria", "pos": [0, 0, 0], "kind": "lumen"},
+               {"id": "constriction", "ko": "평활근 수축 지점(기관지 수축)", "node": "smooth_muscle_layer", "pos": [0, 0, 82], "kind": "event"}]
+  }
+ }
+}

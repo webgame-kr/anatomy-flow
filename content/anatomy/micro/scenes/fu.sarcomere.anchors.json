@@ -1,0 +1,49 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.sarcomere.ca_release",
+   "scene_id": "micro:fu.sarcomere",
+   "anatomical_id": "fu.sarcomere",
+   "object": {
+    "asset_id": "micro-fu-sarcomere",
+    "node": "sarcoplasmic_reticulum"
+   },
+   "object_id": "micro-fu-sarcomere/sarcoplasmic_reticulum",
+   "name_ko": "Ca²⁺ 방출(근형질세망)",
+   "name_en": "release",
+   "position": [
+    0.0,
+    0.11667,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "release",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.sarcomere.cross_bridge",
+   "scene_id": "micro:fu.sarcomere",
+   "anatomical_id": "fu.sarcomere",
+   "object": {
+    "asset_id": "micro-fu-sarcomere",
+    "node": "thick_filaments_1"
+   },
+   "object_id": "micro-fu-sarcomere/thick_filaments_1",
+   "name_ko": "가로다리(미오신 머리-액틴 결합)",
+   "name_en": "binding",
+   "position": [
+    0.33333,
+    0.0,
+    -0.02
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "binding",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

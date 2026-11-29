@@ -1,0 +1,97 @@
+{
+ "asset_id": "micro-cell-neuron_multipolar",
+ "micro_id": "cell.neuron_multipolar",
+ "file": "assets/anatomy/micro/cells/cell.neuron_multipolar.glb",
+ "sha256": "404d2442c21300b37821bc907b70855a24bc5b37d9b2cae535a2d0449bb042aa",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 150 µm",
+ "generator": {
+  "seed": 1028,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.neuron_multipolar.soma",
+   "nodes": [
+    "cellneuron_multipolarsoma"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.dendrites",
+   "nodes": [
+    "cellneuron_multipolardendrites"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.axon_hillock",
+   "nodes": [
+    "cellneuron_multipolaraxon_hillock"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.axon",
+   "nodes": [
+    "cellneuron_multipolaraxon"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.myelin_sheath",
+   "nodes": [
+    "cellneuron_multipolarmyelin"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.nodes_of_ranvier",
+   "nodes": [
+    "cellneuron_multipolarnodes"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.axon_terminals",
+   "nodes": [
+    "cellneuron_multipolaraxon_terminals"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.nucleus",
+   "nodes": [
+    "cellneuron_multipolarnucleus"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.nucleolus",
+   "nodes": [
+    "cellneuron_multipolarnucleolus"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.mitochondria",
+   "nodes": [
+    "cellneuron_multipolarmitochondria"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.rough_er",
+   "nodes": [
+    "cellneuron_multipolarnissl_bodies_rough_er"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.ribosomes",
+   "nodes": [
+    "cellneuron_multipolarrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.neuron_multipolar.golgi",
+   "nodes": [
+    "cellneuron_multipolargolgi"
+   ]
+  }
+ ]
+}

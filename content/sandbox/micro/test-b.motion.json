@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "scene_id": "mt_b",
+ "description": "들세동맥 → 사구체 → 날세동맥, 여과액 → 근위세뇨관",
+ "marker_size": 0.05,
+ "paths": [
+  {
+   "path_id": "mb.blood",
+   "name_ko": "들세동맥 → 사구체 → 날세동맥",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      -2.0,
+      2.75,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -1.125,
+      1.5,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      -0.125,
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.375,
+      0.0,
+      -0.25
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.75,
+      1.625,
+      -0.375
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.375,
+      2.875,
+      -0.75
+     ]
+    }
+   ],
+   "default_speed": 0.3,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  },
+  {
+   "path_id": "mb.filtrate",
+   "name_ko": "보우만주머니 공간 → 근위세뇨관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      -0.75,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      -1.1875,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.25,
+      -2.0,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      1.0,
+      -2.75,
+      -0.25
+     ]
+    }
+   ],
+   "default_speed": 0.25,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  }
+ ],
+ "actors": [
+  {
+   "actor_id": "hero_rbc_b",
+   "actor_type": "red_blood_cell",
+   "model_id": "rbc",
+   "display_size": 0.12,
+   "path_id": "mb.blood",
+   "speed": 0.3,
+   "rotation_mode": "tangent"
+  }
+ ]
+}

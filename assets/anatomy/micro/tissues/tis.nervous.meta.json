@@ -1,0 +1,73 @@
+{
+ "asset_id": "micro-tis-nervous",
+ "micro_id": "tis.nervous",
+ "file": "assets/anatomy/micro/tissues/tis.nervous.glb",
+ "sha256": "0c94f6cf117c450b76b845219d7e67dd2bc96918431e35ae84f8ff56364fed88",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 40 µm",
+ "generator": {
+  "seed": 731,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "nervous_tissue",
+   "um_per_m": 40,
+   "seed": 731
+  }
+ },
+ "components": [
+  {
+   "id": "tis.nervous.cells_neuron",
+   "nodes": [
+    "arrtisnervousneuronsoma",
+    "arrtisnervousneurondendrites",
+    "arrtisnervousneuronaxon_hillock",
+    "arrtisnervousneuronaxon",
+    "arrtisnervousneuronmyelin",
+    "arrtisnervousneuronnodes",
+    "arrtisnervousneuronaxon_terminals",
+    "arrtisnervousneuronnucleus",
+    "arrtisnervousneuronnucleolus",
+    "arrtisnervousneuronmitochondria",
+    "arrtisnervousneuronnissl_bodies_rough_er",
+    "arrtisnervousneuronrer_ribosomes",
+    "arrtisnervousneurongolgi"
+   ]
+  },
+  {
+   "id": "tis.nervous.cells_astro",
+   "nodes": [
+    "arrtisnervousastromembrane",
+    "arrtisnervousastroendfeet",
+    "arrtisnervousastronucleus",
+    "arrtisnervousastronucleolus"
+   ]
+  },
+  {
+   "id": "tis.nervous.cells_oligo",
+   "nodes": [
+    "arrtisnervousoligomembrane",
+    "arrtisnervousoligoendfeet",
+    "arrtisnervousoligonucleus",
+    "arrtisnervousoligonucleolus"
+   ]
+  },
+  {
+   "id": "tis.nervous.cells_microglia",
+   "nodes": [
+    "arrtisnervousmicrogliamembrane",
+    "arrtisnervousmicroglianucleus",
+    "arrtisnervousmicroglianucleolus"
+   ]
+  },
+  {
+   "id": "tis.nervous.capillary",
+   "nodes": [
+    "capillary"
+   ]
+  }
+ ]
+}

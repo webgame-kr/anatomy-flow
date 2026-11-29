@@ -1,0 +1,65 @@
+{
+ "asset_id": "micro-fu-adrenal-cortex",
+ "micro_id": "fu.adrenal_cortex",
+ "file": "assets/anatomy/micro/functional-units/fu.adrenal_cortex.glb",
+ "sha256": "e7fa6d7882d461e1ca35c595a610de85244d545b2296453602e3e07203706a80",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+ "generator": {
+  "seed": 863,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "adrenal_cortex",
+   "um_per_m": 400,
+   "seed": 863
+  }
+ },
+ "components": [
+  {
+   "id": "fu.adrenal_cortex.medulla",
+   "nodes": [
+    "medulla"
+   ]
+  },
+  {
+   "id": "fu.adrenal_cortex.zona_reticularis",
+   "nodes": [
+    "zona_reticularis"
+   ]
+  },
+  {
+   "id": "fu.adrenal_cortex.zona_fasciculata",
+   "nodes": [
+    "zona_fasciculata"
+   ]
+  },
+  {
+   "id": "fu.adrenal_cortex.zona_glomerulosa",
+   "nodes": [
+    "zona_glomerulosa"
+   ]
+  },
+  {
+   "id": "fu.adrenal_cortex.capsule",
+   "nodes": [
+    "capsule"
+   ]
+  },
+  {
+   "id": "fu.adrenal_cortex.fasciculata_cords",
+   "nodes": [
+    "fasciculata_cell_cords"
+   ]
+  },
+  {
+   "id": "fu.adrenal_cortex.sinusoids",
+   "nodes": [
+    "cortical_sinusoids"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "asset_id": "micro-cell-schwann",
+ "micro_id": "cell.schwann",
+ "file": "assets/anatomy/micro/cells/cell.schwann.glb",
+ "sha256": "bd077aa2db1e80d98d55aa1de4e57f406077586018bbd79f9fe48e6912b7d83b",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50 µm · 실제 크기 약 100 µm",
+ "generator": {
+  "seed": 1029,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.schwann.membrane",
+   "nodes": [
+    "cellschwannmembrane"
+   ]
+  },
+  {
+   "id": "cell.schwann.nucleus",
+   "nodes": [
+    "cellschwannnucleus"
+   ]
+  },
+  {
+   "id": "cell.schwann.nucleolus",
+   "nodes": [
+    "cellschwannnucleolus"
+   ]
+  },
+  {
+   "id": "cell.schwann.mitochondria",
+   "nodes": [
+    "cellschwannmitochondria"
+   ]
+  }
+ ]
+}

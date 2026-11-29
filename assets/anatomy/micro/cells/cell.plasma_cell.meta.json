@@ -1,0 +1,73 @@
+{
+ "asset_id": "micro-cell-plasma_cell",
+ "micro_id": "cell.plasma_cell",
+ "file": "assets/anatomy/micro/cells/cell.plasma_cell.glb",
+ "sha256": "63ca4374f40540a08f5f64c223ea59fa55999ef7b22cc0bd9205d8c550947ca1",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 14 µm",
+ "generator": {
+  "seed": 1010,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.plasma_cell.membrane",
+   "nodes": [
+    "cellplasma_cellmembrane"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.nucleus",
+   "nodes": [
+    "cellplasma_cellnucleus"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.nucleolus",
+   "nodes": [
+    "cellplasma_cellnucleolus"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.chromatin",
+   "nodes": [
+    "cellplasma_cellchromatin"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.mitochondria",
+   "nodes": [
+    "cellplasma_cellmitochondria"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.vesicles",
+   "nodes": [
+    "cellplasma_cellvesicles"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.rough_er",
+   "nodes": [
+    "cellplasma_cellrer"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.ribosomes",
+   "nodes": [
+    "cellplasma_cellrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.plasma_cell.golgi",
+   "nodes": [
+    "cellplasma_cellgolgi"
+   ]
+  }
+ ]
+}

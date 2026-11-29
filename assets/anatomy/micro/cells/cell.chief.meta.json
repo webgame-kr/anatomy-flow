@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-chief",
+ "micro_id": "cell.chief",
+ "file": "assets/anatomy/micro/cells/cell.chief.glb",
+ "sha256": "3d974dfe440218d2e1d02fbe5006adfdb6317f70bef283ca65acb0ea44249b37",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 15 µm",
+ "generator": {
+  "seed": 1045,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.chief.membrane",
+   "nodes": [
+    "cellchiefmembrane"
+   ]
+  },
+  {
+   "id": "cell.chief.nucleus",
+   "nodes": [
+    "cellchiefnucleus"
+   ]
+  },
+  {
+   "id": "cell.chief.nucleolus",
+   "nodes": [
+    "cellchiefnucleolus"
+   ]
+  },
+  {
+   "id": "cell.chief.granules",
+   "nodes": [
+    "cellchiefgranules"
+   ]
+  },
+  {
+   "id": "cell.chief.rough_er",
+   "nodes": [
+    "cellchiefrer"
+   ]
+  },
+  {
+   "id": "cell.chief.ribosomes",
+   "nodes": [
+    "cellchiefrer_ribosomes"
+   ]
+  },
+  {
+   "id": "cell.chief.golgi",
+   "nodes": [
+    "cellchiefgolgi"
+   ]
+  }
+ ]
+}

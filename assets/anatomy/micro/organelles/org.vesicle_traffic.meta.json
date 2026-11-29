@@ -1,0 +1,53 @@
+{
+ "asset_id": "micro-org-vesicle-traffic",
+ "micro_id": "org.vesicle_traffic",
+ "file": "assets/anatomy/micro/organelles/org.vesicle_traffic.glb",
+ "sha256": "f9c0c96c418a4b7e02536389dfde72beee8f086305fd365cf099bf3eb6484601",
+ "level": "MEMBRANE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 200 nm",
+ "generator": {
+  "seed": 509,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "vesicle_traffic",
+   "um_per_m": 200,
+   "seed": 509
+  }
+ },
+ "components": [
+  {
+   "id": "org.vesicle_traffic.plasma_membrane",
+   "nodes": [
+    "plasma_membrane"
+   ]
+  },
+  {
+   "id": "org.vesicle_traffic.endocytic_vesicle",
+   "nodes": [
+    "endocytic_vesicle"
+   ]
+  },
+  {
+   "id": "org.vesicle_traffic.clathrin_coat",
+   "nodes": [
+    "clathrin_coat"
+   ]
+  },
+  {
+   "id": "org.vesicle_traffic.secretory_vesicle",
+   "nodes": [
+    "secretory_vesicle_docking"
+   ]
+  },
+  {
+   "id": "org.vesicle_traffic.released_cargo",
+   "nodes": [
+    "released_cargo"
+   ]
+  }
+ ]
+}

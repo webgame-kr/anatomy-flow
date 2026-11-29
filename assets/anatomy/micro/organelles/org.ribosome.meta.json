@@ -1,0 +1,47 @@
+{
+ "asset_id": "micro-org-ribosome",
+ "micro_id": "org.ribosome",
+ "file": "assets/anatomy/micro/organelles/org.ribosome.glb",
+ "sha256": "890e0a3ec5dc581e8afd14125237670c739feeebdb152e0c34df3639236589f6",
+ "level": "ORGANELLE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 15 nm",
+ "generator": {
+  "seed": 507,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "ribosome_concept",
+   "um_per_m": 15,
+   "seed": 507
+  }
+ },
+ "components": [
+  {
+   "id": "org.ribosome.large_subunit",
+   "nodes": [
+    "large_subunit_60S"
+   ]
+  },
+  {
+   "id": "org.ribosome.small_subunit",
+   "nodes": [
+    "small_subunit_40S"
+   ]
+  },
+  {
+   "id": "org.ribosome.mrna",
+   "nodes": [
+    "mrna"
+   ]
+  },
+  {
+   "id": "org.ribosome.polypeptide",
+   "nodes": [
+    "nascent_polypeptide"
+   ]
+  }
+ ]
+}

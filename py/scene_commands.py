@@ -40,7 +40,7 @@ MOTION = {
     'camera_unfollow': 'none',
     'scale_change': 'actor',      # STEP 04-A 스케일 전환
 }
-LEVELS = ('BODY', 'ORGAN', 'TISSUE', 'CELL', 'MOLECULAR')
+LEVELS = ('BODY', 'ORGAN', 'TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MOLECULAR')  # STEP 05-C: 기능 단위·세포소기관 추가
 UNTIL = ('end', 'next_stop')
 
 # STEP 04-B 애니메이션 명령 -> 대상 종류 (animation: 애니메이션 ID, timeline: 타임라인 ID, object: Morph 객체, none: 대상 없음, logical: 논리 ID)

@@ -1,0 +1,71 @@
+{
+ "asset_id": "micro-fu-lymph-node",
+ "micro_id": "fu.lymph_node",
+ "file": "assets/anatomy/micro/functional-units/fu.lymph_node.glb",
+ "sha256": "39b30018608f3cb026564ad986953d175134dfa07792d931c6b83d9f5e850bdb",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 700 µm",
+ "generator": {
+  "seed": 871,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "lymph_node",
+   "um_per_m": 700,
+   "seed": 871
+  }
+ },
+ "components": [
+  {
+   "id": "fu.lymph_node.capsule",
+   "nodes": [
+    "lymph_node_capsule"
+   ]
+  },
+  {
+   "id": "fu.lymph_node.follicles",
+   "nodes": [
+    "lymphoid_follicles_cortex"
+   ]
+  },
+  {
+   "id": "fu.lymph_node.germinal_centers",
+   "nodes": [
+    "germinal_centers"
+   ]
+  },
+  {
+   "id": "fu.lymph_node.paracortex",
+   "nodes": [
+    "paracortex"
+   ]
+  },
+  {
+   "id": "fu.lymph_node.medulla",
+   "nodes": [
+    "medullary_cords"
+   ]
+  },
+  {
+   "id": "fu.lymph_node.afferent_lymphatics",
+   "nodes": [
+    "afferent_lymphatic_vessels"
+   ]
+  },
+  {
+   "id": "fu.lymph_node.efferent_lymphatic",
+   "nodes": [
+    "efferent_lymphatic_vessel"
+   ]
+  },
+  {
+   "id": "fu.lymph_node.lymph_valves",
+   "nodes": [
+    "lymphatic_valves"
+   ]
+  }
+ ]
+}

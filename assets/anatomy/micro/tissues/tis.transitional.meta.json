@@ -1,0 +1,65 @@
+{
+ "asset_id": "micro-tis-transitional",
+ "micro_id": "tis.transitional",
+ "file": "assets/anatomy/micro/tissues/tis.transitional.glb",
+ "sha256": "833acfed0216e62ac8bacf8e866f2110f4f24815d87b163e6b22b9aa768fa49b",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+ "generator": {
+  "seed": 706,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "transitional",
+   "um_per_m": 20,
+   "seed": 706
+  }
+ },
+ "components": [
+  {
+   "id": "tis.transitional.cells_basal",
+   "nodes": [
+    "arrtistransitionalbasalmembrane",
+    "arrtistransitionalbasalnucleus",
+    "arrtistransitionalbasalnucleolus"
+   ]
+  },
+  {
+   "id": "tis.transitional.cells_mid",
+   "nodes": [
+    "arrtistransitionalmidmembrane",
+    "arrtistransitionalmidnucleus",
+    "arrtistransitionalmidnucleolus"
+   ]
+  },
+  {
+   "id": "tis.transitional.cells_umbrella",
+   "nodes": [
+    "arrtistransitionalumbrellamembrane",
+    "arrtistransitionalumbrellanucleus",
+    "arrtistransitionalumbrellanucleolus"
+   ]
+  },
+  {
+   "id": "tis.transitional.basement_membrane",
+   "nodes": [
+    "basement_membrane"
+   ]
+  },
+  {
+   "id": "tis.transitional.lamina_propria",
+   "nodes": [
+    "connective_tissue"
+   ]
+  },
+  {
+   "id": "tis.transitional.collagen",
+   "nodes": [
+    "collagen_fibers"
+   ]
+  }
+ ]
+}

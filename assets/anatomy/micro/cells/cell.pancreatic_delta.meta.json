@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-pancreatic_delta",
+ "micro_id": "cell.pancreatic_delta",
+ "file": "assets/anatomy/micro/cells/cell.pancreatic_delta.glb",
+ "sha256": "2ce21dec99dbb76ec6ea13e2b4a099ba36095a50639a7c642dea9237fb0e704c",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 12 µm",
+ "generator": {
+  "seed": 1043,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.pancreatic_delta.membrane",
+   "nodes": [
+    "cellpancreatic_deltamembrane"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_delta.nucleus",
+   "nodes": [
+    "cellpancreatic_deltanucleus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_delta.nucleolus",
+   "nodes": [
+    "cellpancreatic_deltanucleolus"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_delta.mitochondria",
+   "nodes": [
+    "cellpancreatic_deltamitochondria"
+   ]
+  },
+  {
+   "id": "cell.pancreatic_delta.granules",
+   "nodes": [
+    "cellpancreatic_deltagranules"
+   ]
+  }
+ ]
+}

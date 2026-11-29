@@ -1,0 +1,95 @@
+{
+ "asset_id": "micro-fu-vessel-walls",
+ "micro_id": "fu.vessel_walls",
+ "file": "assets/anatomy/micro/functional-units/fu.vessel_walls.glb",
+ "sha256": "c7d70abfb853c6d76af31fbdc17548819f6cff55964083dc21342742a961c6c7",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+ "generator": {
+  "seed": 821,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "vessel_walls",
+   "um_per_m": 300,
+   "seed": 821
+  }
+ },
+ "components": [
+  {
+   "id": "fu.vessel_walls.artery_intima",
+   "nodes": [
+    "arteryintima"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.artery_media",
+   "nodes": [
+    "arterymedia"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.artery_adventitia",
+   "nodes": [
+    "arteryadventitia"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.vein_intima",
+   "nodes": [
+    "veinintima"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.vein_media",
+   "nodes": [
+    "veinmedia"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.vein_adventitia",
+   "nodes": [
+    "veinadventitia"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.vein_valve",
+   "nodes": [
+    "veinvalve"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.arteriole_intima",
+   "nodes": [
+    "arterioleintima"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.arteriole_media",
+   "nodes": [
+    "arteriolemedia"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.arteriole_adventitia",
+   "nodes": [
+    "arterioleadventitia"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.venule_intima",
+   "nodes": [
+    "venuleintima"
+   ]
+  },
+  {
+   "id": "fu.vessel_walls.venule_adventitia",
+   "nodes": [
+    "venuleadventitia"
+   ]
+  }
+ ]
+}

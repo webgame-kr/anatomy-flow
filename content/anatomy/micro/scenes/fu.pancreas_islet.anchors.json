@@ -1,0 +1,27 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.pancreas_islet.insulin_release",
+   "scene_id": "micro:fu.pancreas_islet",
+   "anatomical_id": "fu.pancreas_islet",
+   "object": {
+    "asset_id": "micro-fu-pancreas-islet",
+    "node": "islet_capillaries"
+   },
+   "object_id": "micro-fu-pancreas-islet/islet_capillaries",
+   "name_ko": "인슐린 분비 → 모세혈관",
+   "name_en": "secretion",
+   "position": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "secretion",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

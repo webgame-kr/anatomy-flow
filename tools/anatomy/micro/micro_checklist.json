@@ -1,0 +1,54 @@
+{
+ "note": "STEP 05-C 기준 목록(요구서 6~23장). [표시 이름, 모델 이름·구성 요소 ID 정규식, 없을 때 원인]. 일치는 이름 검사일 뿐 해부학 검증이 아니다.",
+ "sections": {
+  "기본 조직": [
+   ["단층편평상피", "simple_squamous"], ["단층입방상피", "simple_cuboidal"], ["단층원주상피", "simple_columnar"], ["거짓중층섬모원주상피", "pseudostratified"],
+   ["중층편평상피", "stratified_squamous"], ["이행상피", "transitional"], ["샘상피", "glandular"], ["성긴결합조직", "loose_ct"], ["치밀결합조직", "dense_regular"],
+   ["지방조직", "tis\\.adipose"], ["연골", "cartilage"], ["뼈조직", "bone_tissue"], ["혈액", "tis\\.blood"], ["골격근", "tis\\.skeletal_muscle"], ["심장근", "cardiac_muscle"],
+   ["평활근", "tis\\.smooth_muscle"], ["신경조직", "tis\\.nervous"], ["세포외기질", "extracellular_matrix"], ["탄력연골·섬유연골", "elastic_cartilage|fibrocartilage", "유리연골만 제작 — 다음 단계"]
+  ],
+  "세포": [
+   ["적혈구", "erythrocyte"], ["혈소판", "platelet"], ["백혈구 5종", "neutrophil"], ["대식세포", "cell\\.macrophage"], ["림프구 T·B·NK", "nk_cell"], ["형질세포", "plasma_cell"],
+   ["비만세포", "mast_cell"], ["가지세포", "dendritic"], ["상피세포", "squamous_epithelial"], ["내피세포", "endothelial"], ["섬유아세포", "fibroblast"], ["지방세포", "adipocyte"],
+   ["근육세포 3종", "cardiomyocyte"], ["뼈세포 3종", "osteoclast"], ["연골세포", "chondrocyte"], ["뉴런", "neuron"], ["신경아교세포", "astrocyte"], ["폐포세포", "pneumocyte"],
+   ["간세포", "hepatocyte"], ["발세포", "podocyte"], ["이자섬세포", "pancreatic_beta"], ["위 벽세포·주세포", "cell\\.parietal"], ["장상피세포", "enterocyte"], ["각질세포·멜라닌세포", "melanocyte"],
+   ["갑상샘세포", "thyroid_follicular"], ["생식세포·지지세포", "sertoli"], ["정자", "spermatozoon"], ["난자", "oocyte"],
+   ["줄기세포(조혈 등)", "stem_cell|hematopoietic", "형태 근거 정리 전 — 다음 단계"], ["감각수용세포(막대·원뿔·털세포)", "rod_cell|cone_cell|hair_cell", "감각기관 미세 구조는 다음 단계"]
+  ],
+  "세포소기관": [
+   ["세포막", "plasma_membrane"], ["핵·핵막·핵공·핵소체", "nucleolus"], ["미토콘드리아", "mitochondri"], ["거친면·매끈면 소포체", "rough_er|er_rough|rer"], ["골지체", "golgi"],
+   ["리소좀", "lysosome"], ["퍼옥시좀", "peroxisome"], ["리보솜", "ribosome"], ["세포골격", "cytoskeleton"], ["중심체", "centrosome|centriole"], ["섬모·편모", "cili|flagell"],
+   ["미세융모", "microvill"], ["소포·세포내섭취·세포외배출", "vesicle"], ["세포연접(밀착·부착·간극)", "junction", "연접은 상피 조직 장면 구성 요소로만 표시 — 단독 모델 없음"], ["엔도솜", "endosome"], ["지방 방울", "lipid_droplet|fat_droplet|droplet"]
+  ],
+  "막과 수송": [
+   ["인지질 이중층", "lipid|bilayer"], ["콜레스테롤", "cholesterol"], ["이온 통로", "channel"], ["운반체", "transporter|glut|carrier"], ["펌프(Na⁺/K⁺-ATPase)", "na_k|atpase"],
+   ["아쿠아포린", "aquaporin"], ["수용체", "receptor"]
+  ],
+  "분자": [
+   ["헤모글로빈", "hemoglobin"], ["미오글로빈", "myoglobin"], ["액틴·미오신", "actin|myosin"], ["콜라겐", "collagen"], ["인슐린", "insulin"], ["ATP", "mol\\.atp"], ["포도당", "glucose"],
+   ["DNA", "dna"], ["항체", "antibod|immunoglobulin|igg"], ["효소", "lysozyme|carbonic|enzyme|synthase"], ["신경전달물질", "acetylcholine|dopamine|serotonin|norepinephrine|gaba|glutamate"],
+   ["호르몬(스테로이드)", "cortisol|aldosterone|estradiol|testosterone"], ["예측 구조(AlphaFold)", "alphafold|predicted", "예측 구조는 이번 단계에서 받지 않았다(실험 구조만)"]
+  ],
+  "호흡계": [["폐포·호흡세기관지", "alveolar_acinus"], ["호흡막", "respiratory_membrane"], ["세기관지 벽", "bronchiole_wall"], ["기관 점막(섬모상피)", "pseudostratified"], ["계면활성제", "surfactant|type2"]],
+  "비뇨계": [["네프론", "nephron"], ["콩팥소체", "renal_corpuscle"], ["여과 장벽", "filtration_barrier"], ["근위세뇨관 단면", "proximal_tubule_section"], ["집합관", "collecting_duct"], ["방광 이행상피", "transitional"], ["토리곁장치", "juxtaglomerular|macula", "콩팥소체 장면 구성 요소 이름 확인 필요"]],
+  "심혈관계": [["혈관벽 층", "vessel_walls"], ["모세혈관 3종", "capillary_types"], ["심장근 조직(사이원판)", "cardiac_muscle"], ["혈액", "tis\\.blood"], ["판막 조직", "valve_tissue|valve_leaflet", "판막 조직 단면 없음 — 다음 단계"], ["죽상경화반(병태)", "atheroscler|plaque", "병태 모델은 정상 모델과 분리해 다음 단계에서"]],
+  "신경계": [["뉴런", "neuron"], ["시냅스", "fu\\.synapse"], ["신경근육접합부", "nmj"], ["말이집 신경섬유·랑비에 결절", "myelinated"], ["말초신경 단면", "peripheral_nerve"], ["혈액뇌장벽", "blood_brain|bbb", "별아교세포·내피 단독 모델만 있음 — 장벽 장면 다음 단계"]],
+  "근육": [["근육원섬유마디 미끄러짐", "sarcomere"], ["골격근 조직", "tis\\.skeletal_muscle"], ["평활근", "tis\\.smooth_muscle"], ["근형질세망·T세관", "t_tubule|sarcoplasmic", "근섬유 세포 모델에 내부 막계 없음"]],
+  "소화계": [["융모", "villus"], ["소화관 벽 4층", "gi_wall"], ["위샘", "gastric_gland"], ["간소엽", "hepatic_lobule"], ["이자섬·샘꽈리", "pancreas_islet"], ["침샘", "salivary", "다음 단계"]],
+  "내분비계": [["갑상샘 소포", "thyroid_follicles"], ["부신 피질 띠", "adrenal_cortex"], ["이자섬", "pancreas_islet"], ["뇌하수체", "pituitary", "다음 단계"]],
+  "림프·면역계": [["림프절", "lymph_node"], ["림프모세혈관", "lymph_capillary"], ["지라", "spleen"], ["가슴샘", "thymus", "다음 단계"]],
+  "피부": [["피부 단면(표피·진피·피하)", "fu\\.skin"], ["털집·땀샘·피지샘", "hair_follicle|sweat|sebaceous"], ["손상 피부·상처 치유(정상과 분리)", "wound|burn|ulcer|damaged", "손상 피부 모델은 정상과 분리해 다음 단계"]],
+  "뼈·관절": [["골단위(하버스계)", "bone_tissue"], ["관절연골", "articular_cartilage"], ["뼈세포 3종", "osteocyte"], ["성장판", "growth_plate|epiphyseal", "다음 단계"]],
+  "생식계": [["정세관(남)", "seminiferous"], ["정자", "spermatozoon"], ["난포 발달(여)", "ovarian_follicles"], ["자궁내막", "endometrium"], ["태반 융모(임신, 분리)", "placental"]]
+ },
+ "limitations": [
+  "모든 절차 생성 모델(세포·조직·기능 단위)은 교육용 개념 모델이다(PROCEDURAL_CONCEPTUAL). 세포 수·밀도·비율·층 두께는 정량 근거가 없다.",
+  "세포 크기는 교과서 일반 수치이며 강의자료와 대조하지 않았다(COURSE_MATERIAL_CHECKED 아님).",
+  "분자 표면은 원자 부피에서 만든 근사 표면이며 실제 SES/SAS 계산이 아니다. 분자 동역학 시뮬레이션이 아니다.",
+  "CCD 소분자는 이상(ideal) 좌표로 실험 구조가 아니다(REFERENCE_COORDINATES).",
+  "막 수송 장면의 단백질 배치·방향(세포질 쪽)은 경험적 추정이며 OPM 등 막 방향 데이터와 대조하지 않았다.",
+  "근육원섬유마디 수축 클립은 미끄러짐을 보여 주는 교육용 근사다(가교 순환 개별 움직임 없음).",
+  "미세 장면은 장기 안 실제 위치에 정합하지 않은 독립 확대 장면이다.",
+  "전문가 검토를 받은 모델은 없다(EXPERT_REVIEWED 0)."
+ ]
+}

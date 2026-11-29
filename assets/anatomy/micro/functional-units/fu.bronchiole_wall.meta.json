@@ -1,0 +1,55 @@
+{
+ "asset_id": "micro-fu-bronchiole-wall",
+ "micro_id": "fu.bronchiole_wall",
+ "file": "assets/anatomy/micro/functional-units/fu.bronchiole_wall.glb",
+ "sha256": "16ea2e3bf2854283283c605f2ebfff73970c40550a774bb80701dfef4be6d824",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 60 µm",
+ "generator": {
+  "seed": 803,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "assembly",
+   "um_per_m": 60,
+   "seed": 803
+  }
+ },
+ "components": [
+  {
+   "id": "fu.bronchiole_wall.lamina_propria",
+   "nodes": [
+    "lamina_propria"
+   ]
+  },
+  {
+   "id": "fu.bronchiole_wall.smooth_muscle_layer",
+   "nodes": [
+    "smooth_muscle_layer"
+   ]
+  },
+  {
+   "id": "fu.bronchiole_wall.cells_ciliated",
+   "nodes": [
+    "arrfubronchiole_wallciliatedmembrane",
+    "arrfubronchiole_wallciliatednucleus",
+    "arrfubronchiole_wallciliatednucleolus",
+    "arrfubronchiole_wallciliatedcilia"
+   ]
+  },
+  {
+   "id": "fu.bronchiole_wall.cells_goblet",
+   "nodes": [
+    "arrfubronchiole_wallgobletmembrane",
+    "arrfubronchiole_wallgobletnucleus",
+    "arrfubronchiole_wallgobletmucus",
+    "arrfubronchiole_wallgobletrer",
+    "arrfubronchiole_wallgobletrer_ribosomes",
+    "arrfubronchiole_wallgobletgolgi"
+   ]
+  }
+ ]
+}

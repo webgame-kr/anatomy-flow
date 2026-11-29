@@ -85,7 +85,8 @@ check('ID 고정 표: 외부 키 → anatomical_id', idmap['map'].get('UBERON:00
 
 # 개념과 모델 분리
 nephron = find('nephron')
-check('모델 없는 구조도 등록 (nephron: MISSING)', nephron != None and nephron['model_status'] == 'MISSING' and nephron['asset_ids'] == [])
+# STEP 05-C부터 네프론은 미세 구조 개념 모델(절차 생성)이 있어 CONCEPTUAL이다 — 실제 해부 모델(INTEGRATED)로 올리지 않는다
+check('네프론: 등록됨 · 미세 개념 모델만 있음(CONCEPTUAL, INTEGRATED 아님)', nephron != None and nephron['model_status'] == 'CONCEPTUAL' and all(a.startswith('micro-') for a in nephron['asset_ids']))
 lobe = find('upper lobe of right lung')
 check('오른허파 위엽 → Z-Anatomy 폐엽 모델 연결', lobe != None and 'za-resp-lung-lobes' in lobe['asset_ids'] and lobe['model_status'] == 'INTEGRATED')
 liver = find('liver')

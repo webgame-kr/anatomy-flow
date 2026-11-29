@@ -10496,6 +10496,2376 @@
     "node": "FJ2809",
     "anatomical_id": "ana.transverse_arytenoid"
    }
+  ],
+  "micro-cell-erythrocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.erythrocyte"
+   }
+  ],
+  "micro-cell-platelet": [
+   {
+    "node": null,
+    "anatomical_id": "ana.platelet"
+   },
+   {
+    "node": "cellplateletmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellplateletmicrotubule_ring",
+    "anatomical_id": "ana.cytoskeleton"
+   }
+  ],
+  "micro-cell-neutrophil": [
+   {
+    "node": null,
+    "anatomical_id": "ana.neutrophil"
+   },
+   {
+    "node": "cellneutrophilmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellneutrophilnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellneutrophillysosomes",
+    "anatomical_id": "ana.lysosome"
+   }
+  ],
+  "micro-cell-eosinophil": [
+   {
+    "node": null,
+    "anatomical_id": "ana.eosinophil"
+   },
+   {
+    "node": "celleosinophilmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celleosinophilnucleus",
+    "anatomical_id": "ana.nucleus"
+   }
+  ],
+  "micro-cell-basophil": [
+   {
+    "node": null,
+    "anatomical_id": "ana.basophil"
+   },
+   {
+    "node": "cellbasophilmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellbasophilnucleus",
+    "anatomical_id": "ana.nucleus"
+   }
+  ],
+  "micro-cell-monocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.monocyte"
+   },
+   {
+    "node": "cellmonocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellmonocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellmonocytelysosomes",
+    "anatomical_id": "ana.lysosome"
+   },
+   {
+    "node": "cellmonocytegolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-macrophage": [
+   {
+    "node": null,
+    "anatomical_id": "ana.macrophage"
+   },
+   {
+    "node": "cellmacrophagemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellmacrophagenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellmacrophagenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellmacrophagelysosomes",
+    "anatomical_id": "ana.lysosome"
+   }
+  ],
+  "micro-cell-t_lymphocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.t_cell"
+   },
+   {
+    "node": "cellt_lymphocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellt_lymphocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellt_lymphocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellt_lymphocytechromatin",
+    "anatomical_id": "ana.chromatin"
+   }
+  ],
+  "micro-cell-b_lymphocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.b_cell"
+   },
+   {
+    "node": "cellb_lymphocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellb_lymphocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellb_lymphocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellb_lymphocytechromatin",
+    "anatomical_id": "ana.chromatin"
+   },
+   {
+    "node": "cellb_lymphocyterer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   }
+  ],
+  "micro-cell-nk_cell": [
+   {
+    "node": null,
+    "anatomical_id": "ana.natural_killer_cell"
+   },
+   {
+    "node": "cellnk_cellmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellnk_cellnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellnk_cellnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellnk_cellchromatin",
+    "anatomical_id": "ana.chromatin"
+   }
+  ],
+  "micro-cell-plasma_cell": [
+   {
+    "node": null,
+    "anatomical_id": "ana.plasma_cell"
+   },
+   {
+    "node": "cellplasma_cellmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellplasma_cellnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellplasma_cellnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellplasma_cellchromatin",
+    "anatomical_id": "ana.chromatin"
+   },
+   {
+    "node": "cellplasma_cellrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellplasma_cellgolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-mast_cell": [
+   {
+    "node": null,
+    "anatomical_id": "ana.mast_cell"
+   },
+   {
+    "node": "cellmast_cellmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellmast_cellnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellmast_cellnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-dendritic_cell": [
+   {
+    "node": null,
+    "anatomical_id": "ana.dendritic_cell"
+   },
+   {
+    "node": "celldendritic_cellmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celldendritic_cellnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "celldendritic_cellnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "celldendritic_celllysosomes",
+    "anatomical_id": "ana.lysosome"
+   }
+  ],
+  "micro-cell-squamous_epithelial": [
+   {
+    "node": null,
+    "anatomical_id": "ana.squamous_epithelial_cell"
+   },
+   {
+    "node": "cellsquamous_epithelialmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellsquamous_epithelialnucleus",
+    "anatomical_id": "ana.nucleus"
+   }
+  ],
+  "micro-cell-cuboidal_epithelial": [
+   {
+    "node": null,
+    "anatomical_id": "ana.cuboidal_epithelial_cell"
+   },
+   {
+    "node": "cellcuboidal_epithelialmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellcuboidal_epithelialnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellcuboidal_epithelialnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellcuboidal_epithelialgolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-columnar_epithelial": [
+   {
+    "node": null,
+    "anatomical_id": "ana.simple_columnar_epithelial_cell"
+   },
+   {
+    "node": "cellcolumnar_epithelialmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellcolumnar_epithelialnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellcolumnar_epithelialnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellcolumnar_epithelialrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellcolumnar_epithelialgolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-ciliated_epithelial": [
+   {
+    "node": null,
+    "anatomical_id": "ana.ciliated_epithelial_cell"
+   },
+   {
+    "node": "cellciliated_epithelialmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellciliated_epithelialnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellciliated_epithelialnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellciliated_epithelialcilia",
+    "anatomical_id": "ana.cilium"
+   }
+  ],
+  "micro-cell-goblet": [
+   {
+    "node": null,
+    "anatomical_id": "ana.goblet_cell"
+   },
+   {
+    "node": "cellgobletmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellgobletnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellgobletrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellgobletgolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-endothelial": [
+   {
+    "node": null,
+    "anatomical_id": "ana.endothelial_cell"
+   },
+   {
+    "node": "cellendothelialmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellendothelialnucleus",
+    "anatomical_id": "ana.nucleus"
+   }
+  ],
+  "micro-cell-fibroblast": [
+   {
+    "node": null,
+    "anatomical_id": "ana.fibroblast"
+   },
+   {
+    "node": "cellfibroblastmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellfibroblastnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellfibroblastnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellfibroblastrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellfibroblastgolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-adipocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.adipocyte"
+   },
+   {
+    "node": "celladipocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celladipocytelipid_droplet",
+    "anatomical_id": "ana.lipid_droplet"
+   },
+   {
+    "node": "celladipocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   }
+  ],
+  "micro-cell-smooth_muscle": [
+   {
+    "node": null,
+    "anatomical_id": "ana.smooth_muscle_cell"
+   },
+   {
+    "node": "cellsmooth_musclemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellsmooth_musclenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellsmooth_musclenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-skeletal_muscle_fiber": [
+   {
+    "node": null,
+    "anatomical_id": "ana.skeletal_muscle_fiber"
+   },
+   {
+    "node": "cellskeletal_muscle_fibernuclei",
+    "anatomical_id": "ana.nucleus"
+   }
+  ],
+  "micro-cell-cardiomyocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.cardiac_muscle_cell"
+   },
+   {
+    "node": "cellcardiomyocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellcardiomyocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellcardiomyocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-osteoblast": [
+   {
+    "node": null,
+    "anatomical_id": "ana.osteoblast"
+   },
+   {
+    "node": "cellosteoblastmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellosteoblastnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellosteoblastnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellosteoblastrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellosteoblastgolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-osteoclast": [
+   {
+    "node": null,
+    "anatomical_id": "ana.osteoclast"
+   },
+   {
+    "node": "cellosteoclastmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellosteoclastnuclei",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellosteoclastlysosomes",
+    "anatomical_id": "ana.lysosome"
+   }
+  ],
+  "micro-cell-osteocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.osteocyte"
+   },
+   {
+    "node": "cellosteocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellosteocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellosteocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-chondrocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.chondrocyte"
+   },
+   {
+    "node": "cellchondrocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellchondrocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellchondrocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellchondrocytelipid",
+    "anatomical_id": "ana.lipid_droplet"
+   },
+   {
+    "node": "cellchondrocyterer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellchondrocytegolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-neuron_multipolar": [
+   {
+    "node": null,
+    "anatomical_id": "ana.neuron"
+   },
+   {
+    "node": "cellneuron_multipolarsoma",
+    "anatomical_id": "ana.neuronal_cell_body"
+   },
+   {
+    "node": "cellneuron_multipolardendrites",
+    "anatomical_id": "ana.dendrite"
+   },
+   {
+    "node": "cellneuron_multipolaraxon",
+    "anatomical_id": "ana.axon"
+   },
+   {
+    "node": "cellneuron_multipolarmyelin",
+    "anatomical_id": "ana.myelin_sheath"
+   },
+   {
+    "node": "cellneuron_multipolarnodes",
+    "anatomical_id": "ana.node_of_ranvier"
+   },
+   {
+    "node": "cellneuron_multipolarnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellneuron_multipolarnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellneuron_multipolarrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellneuron_multipolargolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-schwann": [
+   {
+    "node": null,
+    "anatomical_id": "ana.schwann_cell"
+   },
+   {
+    "node": "cellschwannmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellschwannnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellschwannnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-oligodendrocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.oligodendrocyte"
+   },
+   {
+    "node": "celloligodendrocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celloligodendrocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "celloligodendrocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-astrocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.astrocyte"
+   },
+   {
+    "node": "cellastrocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellastrocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellastrocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-microglia": [
+   {
+    "node": null,
+    "anatomical_id": "ana.microglial_cell"
+   },
+   {
+    "node": "cellmicrogliamembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellmicroglianucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellmicroglianucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellmicroglialysosomes",
+    "anatomical_id": "ana.lysosome"
+   }
+  ],
+  "micro-cell-type1_pneumocyte": [
+   {
+    "node": "celltype1_pneumocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celltype1_pneumocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   }
+  ],
+  "micro-cell-type2_pneumocyte": [
+   {
+    "node": "celltype2_pneumocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celltype2_pneumocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "celltype2_pneumocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "celltype2_pneumocyterer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "celltype2_pneumocytemicrovilli",
+    "anatomical_id": "ana.microvillus"
+   }
+  ],
+  "micro-cell-alveolar_macrophage": [
+   {
+    "node": null,
+    "anatomical_id": "ana.alveolar_macrophage"
+   },
+   {
+    "node": "cellalveolar_macrophagemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellalveolar_macrophagenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellalveolar_macrophagenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellalveolar_macrophagelysosomes",
+    "anatomical_id": "ana.lysosome"
+   }
+  ],
+  "micro-cell-hepatocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.hepatocyte"
+   },
+   {
+    "node": "cellhepatocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellhepatocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellhepatocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellhepatocytelysosomes",
+    "anatomical_id": "ana.lysosome"
+   },
+   {
+    "node": "cellhepatocytelipid",
+    "anatomical_id": "ana.lipid_droplet"
+   },
+   {
+    "node": "cellhepatocyterer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellhepatocytegolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-proximal_tubule": [
+   {
+    "node": null,
+    "anatomical_id": "ana.epithelial_cell_of_proximal_tubule"
+   },
+   {
+    "node": "cellproximal_tubulemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellproximal_tubulenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellproximal_tubulenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellproximal_tubulelysosomes",
+    "anatomical_id": "ana.lysosome"
+   },
+   {
+    "node": "cellproximal_tubulemicrovilli",
+    "anatomical_id": "ana.microvillus"
+   }
+  ],
+  "micro-cell-distal_tubule": [
+   {
+    "node": null,
+    "anatomical_id": "ana.kidney_distal_convoluted_tubule_epithelial_cell"
+   },
+   {
+    "node": "celldistal_tubulemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celldistal_tubulenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "celldistal_tubulenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "celldistal_tubulemicrovilli",
+    "anatomical_id": "ana.microvillus"
+   }
+  ],
+  "micro-cell-collecting_duct_principal": [
+   {
+    "node": null,
+    "anatomical_id": "ana.kidney_collecting_duct_principal_cell"
+   },
+   {
+    "node": "cellcollecting_duct_principalmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellcollecting_duct_principalnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellcollecting_duct_principalnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-podocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.podocyte"
+   },
+   {
+    "node": "cellpodocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellpodocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-pancreatic_alpha": [
+   {
+    "node": null,
+    "anatomical_id": "ana.pancreatic_a_cell"
+   },
+   {
+    "node": "cellpancreatic_alphamembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellpancreatic_alphanucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellpancreatic_alphanucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellpancreatic_alphagolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-pancreatic_beta": [
+   {
+    "node": null,
+    "anatomical_id": "ana.type_b_pancreatic_cell"
+   },
+   {
+    "node": "cellpancreatic_betamembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellpancreatic_betanucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellpancreatic_betanucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellpancreatic_betarer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellpancreatic_betagolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-pancreatic_delta": [
+   {
+    "node": null,
+    "anatomical_id": "ana.pancreatic_d_cell"
+   },
+   {
+    "node": "cellpancreatic_deltamembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellpancreatic_deltanucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellpancreatic_deltanucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-parietal": [
+   {
+    "node": null,
+    "anatomical_id": "ana.parietal_cell"
+   },
+   {
+    "node": "cellparietalmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellparietalnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellparietalnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-chief": [
+   {
+    "node": null,
+    "anatomical_id": "ana.peptic_cell"
+   },
+   {
+    "node": "cellchiefmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellchiefnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellchiefnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellchiefrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellchiefgolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   }
+  ],
+  "micro-cell-enterocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.enterocyte"
+   },
+   {
+    "node": "cellenterocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellenterocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellenterocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellenterocytelipid",
+    "anatomical_id": "ana.lipid_droplet"
+   },
+   {
+    "node": "cellenterocytegolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   },
+   {
+    "node": "cellenterocytemicrovilli",
+    "anatomical_id": "ana.microvillus"
+   }
+  ],
+  "micro-cell-kupffer": [
+   {
+    "node": null,
+    "anatomical_id": "ana.kupffer_cell"
+   },
+   {
+    "node": "cellkupffermembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellkupffernucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellkupffernucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellkupfferlysosomes",
+    "anatomical_id": "ana.lysosome"
+   }
+  ],
+  "micro-cell-keratinocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.keratinocyte"
+   },
+   {
+    "node": "cellkeratinocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellkeratinocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellkeratinocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-melanocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.melanocyte"
+   },
+   {
+    "node": "cellmelanocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellmelanocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellmelanocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-thyroid_follicular": [
+   {
+    "node": null,
+    "anatomical_id": "ana.thyroid_follicular_cell"
+   },
+   {
+    "node": "cellthyroid_follicularmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellthyroid_follicularnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellthyroid_follicularnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellthyroid_follicularlysosomes",
+    "anatomical_id": "ana.lysosome"
+   },
+   {
+    "node": "cellthyroid_follicularrer_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "cellthyroid_folliculargolgi",
+    "anatomical_id": "ana.golgi_apparatus"
+   },
+   {
+    "node": "cellthyroid_follicularmicrovilli",
+    "anatomical_id": "ana.microvillus"
+   }
+  ],
+  "micro-cell-parafollicular": [
+   {
+    "node": null,
+    "anatomical_id": "ana.parafollicular_cell"
+   },
+   {
+    "node": "cellparafollicularmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellparafollicularnucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellparafollicularnucleolus",
+    "anatomical_id": "ana.nucleolus"
+   }
+  ],
+  "micro-cell-sertoli": [
+   {
+    "node": null,
+    "anatomical_id": "ana.sertoli_cell"
+   },
+   {
+    "node": "cellsertolimembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellsertolinucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellsertolinucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellsertolilipid",
+    "anatomical_id": "ana.lipid_droplet"
+   }
+  ],
+  "micro-cell-leydig": [
+   {
+    "node": null,
+    "anatomical_id": "ana.leydig_cell"
+   },
+   {
+    "node": "cellleydigmembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "cellleydignucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellleydignucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "cellleydiglipid",
+    "anatomical_id": "ana.lipid_droplet"
+   }
+  ],
+  "micro-cell-spermatozoon": [
+   {
+    "node": null,
+    "anatomical_id": "ana.sperm"
+   },
+   {
+    "node": "cellspermatozoonhead",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "cellspermatozoonacrosome",
+    "anatomical_id": "ana.acrosomal_vesicle"
+   }
+  ],
+  "micro-cell-oocyte": [
+   {
+    "node": null,
+    "anatomical_id": "ana.oocyte"
+   },
+   {
+    "node": "celloocytemembrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "celloocytenucleus",
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "celloocytenucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "celloocytezona_pellucida",
+    "anatomical_id": "ana.zona_pellucida"
+   }
+  ],
+  "micro-org-cell-overview": [
+   {
+    "node": null,
+    "anatomical_id": "ana.cell"
+   },
+   {
+    "node": "plasma_membrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "nuclear_envelope",
+    "anatomical_id": "ana.nuclear_envelope"
+   },
+   {
+    "node": "nucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "chromatin",
+    "anatomical_id": "ana.chromatin"
+   },
+   {
+    "node": "ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "golgi_apparatus",
+    "anatomical_id": "ana.golgi_apparatus"
+   },
+   {
+    "node": "transport_vesicles",
+    "anatomical_id": "ana.transport_vesicle"
+   },
+   {
+    "node": "secretory_vesicles",
+    "anatomical_id": "ana.secretory_vesicle"
+   },
+   {
+    "node": "lysosomes",
+    "anatomical_id": "ana.lysosome"
+   },
+   {
+    "node": "microtubules",
+    "anatomical_id": "ana.microtubule"
+   },
+   {
+    "node": "actin_filaments",
+    "anatomical_id": "ana.actin_filament"
+   }
+  ],
+  "micro-org-nucleus": [
+   {
+    "node": null,
+    "anatomical_id": "ana.nucleus"
+   },
+   {
+    "node": "outer_nuclear_membrane",
+    "anatomical_id": "ana.nuclear_outer_membrane"
+   },
+   {
+    "node": "nucleolus",
+    "anatomical_id": "ana.nucleolus"
+   },
+   {
+    "node": "heterochromatin",
+    "anatomical_id": "ana.heterochromatin"
+   },
+   {
+    "node": "euchromatin",
+    "anatomical_id": "ana.euchromatin"
+   }
+  ],
+  "micro-org-er-golgi": [
+   {
+    "node": null,
+    "anatomical_id": "ana.golgi_apparatus"
+   },
+   {
+    "node": "bound_ribosomes",
+    "anatomical_id": "ana.ribosome"
+   },
+   {
+    "node": "golgi_cisternae",
+    "anatomical_id": "ana.golgi_apparatus"
+   },
+   {
+    "node": "secretory_vesicles",
+    "anatomical_id": "ana.secretory_vesicle"
+   }
+  ],
+  "micro-org-cytoskeleton": [
+   {
+    "node": null,
+    "anatomical_id": "ana.cytoskeleton"
+   },
+   {
+    "node": "tubulin_dimers",
+    "anatomical_id": "ana.microtubule"
+   },
+   {
+    "node": "actin_monomers",
+    "anatomical_id": "ana.actin_filament"
+   },
+   {
+    "node": "intermediate_filament",
+    "anatomical_id": "ana.intermediate_filament"
+   }
+  ],
+  "micro-org-centrosome": [
+   {
+    "node": "centrioles_triplets",
+    "anatomical_id": "ana.centriole"
+   }
+  ],
+  "micro-org-ribosome": [
+   {
+    "node": null,
+    "anatomical_id": "ana.ribosome"
+   }
+  ],
+  "micro-org-lysosome-peroxisome": [
+   {
+    "node": null,
+    "anatomical_id": "ana.lysosome"
+   },
+   {
+    "node": "lysosome_membrane",
+    "anatomical_id": "ana.lysosomal_membrane"
+   }
+  ],
+  "micro-org-vesicle-traffic": [
+   {
+    "node": null,
+    "anatomical_id": "ana.transport_vesicle"
+   },
+   {
+    "node": "plasma_membrane",
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "secretory_vesicle_docking",
+    "anatomical_id": "ana.secretory_vesicle"
+   }
+  ],
+  "micro-mem-plasma-membrane-transport": [
+   {
+    "node": null,
+    "anatomical_id": "ana.plasma_membrane"
+   },
+   {
+    "node": "lipid_head",
+    "anatomical_id": "ana.plasma_membrane"
+   }
+  ],
+  "micro-tis-simple-squamous": [
+   {
+    "node": null,
+    "anatomical_id": "ana.simple_squamous_epithelium"
+   },
+   {
+    "node": "basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "connective_tissue",
+    "anatomical_id": "ana.connective_tissue"
+   }
+  ],
+  "micro-tis-simple-cuboidal": [
+   {
+    "node": null,
+    "anatomical_id": "ana.simple_cuboidal_epithelium"
+   },
+   {
+    "node": "basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "lamina_propria",
+    "anatomical_id": "ana.connective_tissue"
+   }
+  ],
+  "micro-tis-simple-columnar": [
+   {
+    "node": null,
+    "anatomical_id": "ana.simple_columnar_epithelium"
+   },
+   {
+    "node": "basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "lamina_propria",
+    "anatomical_id": "ana.lamina_propria"
+   }
+  ],
+  "micro-tis-pseudostratified": [
+   {
+    "node": null,
+    "anatomical_id": "ana.pseudostratified_ciliated_columnar_epithelium"
+   },
+   {
+    "node": "basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "connective_tissue",
+    "anatomical_id": "ana.connective_tissue"
+   }
+  ],
+  "micro-tis-stratified-squamous": [
+   {
+    "node": null,
+    "anatomical_id": "ana.stratified_squamous_epithelium"
+   },
+   {
+    "node": "basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "connective_tissue",
+    "anatomical_id": "ana.connective_tissue"
+   }
+  ],
+  "micro-tis-transitional": [
+   {
+    "node": null,
+    "anatomical_id": "ana.urothelium"
+   },
+   {
+    "node": "basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "connective_tissue",
+    "anatomical_id": "ana.connective_tissue"
+   }
+  ],
+  "micro-tis-glandular": [
+   {
+    "node": null,
+    "anatomical_id": "ana.glandular_epithelium"
+   },
+   {
+    "node": "ducts",
+    "anatomical_id": "ana.duct"
+   }
+  ],
+  "micro-tis-loose-ct": [
+   {
+    "node": null,
+    "anatomical_id": "ana.loose_connective_tissue"
+   },
+   {
+    "node": "ground_substance",
+    "anatomical_id": "ana.extracellular_matrix"
+   },
+   {
+    "node": "elastic",
+    "anatomical_id": "ana.elastic_fiber"
+   },
+   {
+    "node": "capillary",
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "micro-tis-dense-regular-ct": [
+   {
+    "node": null,
+    "anatomical_id": "ana.dense_regular_connective_tissue"
+   }
+  ],
+  "micro-tis-adipose": [
+   {
+    "node": null,
+    "anatomical_id": "ana.adipose_tissue"
+   },
+   {
+    "node": "capillary_1",
+    "anatomical_id": "ana.capillary"
+   },
+   {
+    "node": "capillary_2",
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "micro-tis-hyaline-cartilage": [
+   {
+    "node": null,
+    "anatomical_id": "ana.hyaline_cartilage_tissue"
+   },
+   {
+    "node": "cartilage_matrix",
+    "anatomical_id": "ana.avascular_gag_rich_matrix"
+   },
+   {
+    "node": "perichondrium",
+    "anatomical_id": "ana.perichondrium"
+   }
+  ],
+  "micro-tis-blood": [
+   {
+    "node": null,
+    "anatomical_id": "ana.blood"
+   },
+   {
+    "node": "plasma_volume",
+    "anatomical_id": "ana.blood_plasma"
+   }
+  ],
+  "micro-tis-extracellular-matrix": [
+   {
+    "node": null,
+    "anatomical_id": "ana.extracellular_matrix"
+   },
+   {
+    "node": "elastic_net",
+    "anatomical_id": "ana.elastic_fiber"
+   },
+   {
+    "node": "ground_substance",
+    "anatomical_id": "ana.extracellular_matrix"
+   }
+  ],
+  "micro-tis-skeletal-muscle": [
+   {
+    "node": null,
+    "anatomical_id": "ana.skeletal_muscle_tissue"
+   },
+   {
+    "node": "endomysium_matrix",
+    "anatomical_id": "ana.endomysium"
+   },
+   {
+    "node": "capillaries",
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "micro-tis-cardiac-muscle": [
+   {
+    "node": null,
+    "anatomical_id": "ana.cardiac_muscle_tissue"
+   },
+   {
+    "node": "capillaries",
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "micro-tis-smooth-muscle": [
+   {
+    "node": null,
+    "anatomical_id": "ana.smooth_muscle_tissue"
+   }
+  ],
+  "micro-tis-nervous": [
+   {
+    "node": null,
+    "anatomical_id": "ana.neural_tissue"
+   },
+   {
+    "node": "capillary",
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "micro-tis-peripheral-nerve": [
+   {
+    "node": null,
+    "anatomical_id": "ana.nerve"
+   },
+   {
+    "node": "epineurium",
+    "anatomical_id": "ana.epineurium"
+   },
+   {
+    "node": "perineurium",
+    "anatomical_id": "ana.perineurium"
+   },
+   {
+    "node": "axons",
+    "anatomical_id": "ana.axon"
+   },
+   {
+    "node": "myelin_sheaths",
+    "anatomical_id": "ana.myelin_sheath"
+   }
+  ],
+  "micro-tis-myelinated-fiber": [
+   {
+    "node": null,
+    "anatomical_id": "ana.myelinated_nerve_fiber"
+   },
+   {
+    "node": "axon",
+    "anatomical_id": "ana.axon"
+   },
+   {
+    "node": "myelin_sheath",
+    "anatomical_id": "ana.myelin_sheath"
+   },
+   {
+    "node": "schwann_cell_nuclei",
+    "anatomical_id": "ana.schwann_cell"
+   },
+   {
+    "node": "nodes_of_ranvier",
+    "anatomical_id": "ana.node_of_ranvier"
+   }
+  ],
+  "micro-fu-alveolar-acinus": [
+   {
+    "node": null,
+    "anatomical_id": "ana.pulmonary_acinus"
+   },
+   {
+    "node": "terminal_bronchiole",
+    "anatomical_id": "ana.terminal_bronchiole"
+   },
+   {
+    "node": "respiratory_bronchiole",
+    "anatomical_id": "ana.respiratory_bronchiole"
+   },
+   {
+    "node": "alveolar_ducts",
+    "anatomical_id": "ana.pulmonary_alveolar_duct"
+   },
+   {
+    "node": "alveolar_sacs",
+    "anatomical_id": "ana.alveolar_sac"
+   },
+   {
+    "node": "alveoli_walls",
+    "anatomical_id": "ana.alveolus_of_lung"
+   },
+   {
+    "node": "pulmonary_capillary_network",
+    "anatomical_id": "ana.capillary"
+   },
+   {
+    "node": "pulmonary_arteriole",
+    "anatomical_id": "ana.pulmonary_artery"
+   },
+   {
+    "node": "pulmonary_venule",
+    "anatomical_id": "ana.pulmonary_vein"
+   }
+  ],
+  "micro-fu-respiratory-membrane": [
+   {
+    "node": null,
+    "anatomical_id": "ana.blood_air_barrier"
+   },
+   {
+    "node": "surfactant",
+    "anatomical_id": "ana.pulmonary_surfactant"
+   },
+   {
+    "node": "basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "endothelium",
+    "anatomical_id": "ana.endothelial_cell"
+   }
+  ],
+  "micro-fu-nephron": [
+   {
+    "node": null,
+    "anatomical_id": "ana.nephron"
+   },
+   {
+    "node": "renal_corpuscle_0",
+    "anatomical_id": "ana.renal_corpuscle"
+   },
+   {
+    "node": "proximal_tubule_0",
+    "anatomical_id": "ana.proximal_convoluted_tubule"
+   },
+   {
+    "node": "loop_of_henle_0",
+    "anatomical_id": "ana.loop_of_henle"
+   },
+   {
+    "node": "distal_tubule_0",
+    "anatomical_id": "ana.distal_convoluted_tubule"
+   },
+   {
+    "node": "peritubular_capillaries",
+    "anatomical_id": "ana.peritubular_capillary"
+   },
+   {
+    "node": "afferent_arteriole_0",
+    "anatomical_id": "ana.renal_afferent_arteriole"
+   },
+   {
+    "node": "efferent_arteriole_0",
+    "anatomical_id": "ana.renal_efferent_arteriole"
+   },
+   {
+    "node": "renal_corpuscle_1",
+    "anatomical_id": "ana.renal_corpuscle"
+   },
+   {
+    "node": "proximal_tubule_1",
+    "anatomical_id": "ana.proximal_convoluted_tubule"
+   },
+   {
+    "node": "loop_of_henle_1",
+    "anatomical_id": "ana.loop_of_henle"
+   },
+   {
+    "node": "distal_tubule_1",
+    "anatomical_id": "ana.distal_convoluted_tubule"
+   },
+   {
+    "node": "vasa_recta",
+    "anatomical_id": "ana.vasa_recta"
+   },
+   {
+    "node": "afferent_arteriole_1",
+    "anatomical_id": "ana.renal_afferent_arteriole"
+   },
+   {
+    "node": "efferent_arteriole_1",
+    "anatomical_id": "ana.renal_efferent_arteriole"
+   },
+   {
+    "node": "collecting_duct",
+    "anatomical_id": "ana.collecting_duct_of_renal_tubule"
+   }
+  ],
+  "micro-fu-renal-corpuscle": [
+   {
+    "node": null,
+    "anatomical_id": "ana.renal_corpuscle"
+   },
+   {
+    "node": "afferent_arteriole",
+    "anatomical_id": "ana.renal_afferent_arteriole"
+   },
+   {
+    "node": "efferent_arteriole",
+    "anatomical_id": "ana.renal_efferent_arteriole"
+   },
+   {
+    "node": "proximal_tubule_start",
+    "anatomical_id": "ana.proximal_convoluted_tubule"
+   },
+   {
+    "node": "distal_tubule_macula",
+    "anatomical_id": "ana.distal_convoluted_tubule"
+   },
+   {
+    "node": "macula_densa",
+    "anatomical_id": "ana.macula_densa"
+   }
+  ],
+  "micro-fu-filtration-barrier": [
+   {
+    "node": "fenestrated_endothelium",
+    "anatomical_id": "ana.fenestrated_endothelial_cell"
+   },
+   {
+    "node": "glomerular_basement_membrane",
+    "anatomical_id": "ana.glomerular_basement_membrane"
+   },
+   {
+    "node": "foot_process",
+    "anatomical_id": "ana.podocyte_foot"
+   }
+  ],
+  "micro-fu-vessel-walls": [
+   {
+    "node": null,
+    "anatomical_id": "ana.wall_of_blood_vessel"
+   },
+   {
+    "node": "arteryintima",
+    "anatomical_id": "ana.tunica_intima"
+   },
+   {
+    "node": "arterymedia",
+    "anatomical_id": "ana.tunica_media"
+   },
+   {
+    "node": "arteryadventitia",
+    "anatomical_id": "ana.tunica_adventitia_of_blood_vessel"
+   },
+   {
+    "node": "veinintima",
+    "anatomical_id": "ana.tunica_intima"
+   },
+   {
+    "node": "veinmedia",
+    "anatomical_id": "ana.tunica_media"
+   },
+   {
+    "node": "veinadventitia",
+    "anatomical_id": "ana.tunica_adventitia_of_blood_vessel"
+   },
+   {
+    "node": "veinvalve",
+    "anatomical_id": "ana.venous_valve"
+   },
+   {
+    "node": "arterioleintima",
+    "anatomical_id": "ana.tunica_intima"
+   },
+   {
+    "node": "arteriolemedia",
+    "anatomical_id": "ana.tunica_media"
+   },
+   {
+    "node": "arterioleadventitia",
+    "anatomical_id": "ana.tunica_adventitia_of_blood_vessel"
+   },
+   {
+    "node": "venuleintima",
+    "anatomical_id": "ana.tunica_intima"
+   },
+   {
+    "node": "venuleadventitia",
+    "anatomical_id": "ana.tunica_adventitia_of_blood_vessel"
+   }
+  ],
+  "micro-fu-capillary-types": [
+   {
+    "node": null,
+    "anatomical_id": "ana.capillary"
+   },
+   {
+    "node": "continuous_wall",
+    "anatomical_id": "ana.endothelium"
+   },
+   {
+    "node": "continuous_bm",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "fenestrated_wall",
+    "anatomical_id": "ana.endothelium"
+   },
+   {
+    "node": "fenestrated_bm",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "sinusoid_wall",
+    "anatomical_id": "ana.endothelium"
+   },
+   {
+    "node": "sinusoid_bm",
+    "anatomical_id": "ana.basement_membrane"
+   }
+  ],
+  "micro-fu-synapse": [
+   {
+    "node": "active_zone",
+    "anatomical_id": "ana.presynaptic_active_zone"
+   },
+   {
+    "node": "synaptic_cleft",
+    "anatomical_id": "ana.synaptic_cleft"
+   },
+   {
+    "node": "postsynaptic_membrane",
+    "anatomical_id": "ana.postsynaptic_membrane"
+   }
+  ],
+  "micro-fu-nmj": [
+   {
+    "node": null,
+    "anatomical_id": "ana.neuromuscular_junction"
+   },
+   {
+    "node": "muscle_fiber",
+    "anatomical_id": "ana.skeletal_muscle_fiber"
+   },
+   {
+    "node": "motor_axon",
+    "anatomical_id": "ana.axon"
+   },
+   {
+    "node": "axon_myelin",
+    "anatomical_id": "ana.myelin_sheath"
+   }
+  ],
+  "micro-fu-sarcomere": [
+   {
+    "node": null,
+    "anatomical_id": "ana.sarcomere"
+   },
+   {
+    "node": "thin_filaments_0_L",
+    "anatomical_id": "ana.actin_filament"
+   },
+   {
+    "node": "thin_filaments_0_R",
+    "anatomical_id": "ana.actin_filament"
+   },
+   {
+    "node": "thin_filaments_1_L",
+    "anatomical_id": "ana.actin_filament"
+   },
+   {
+    "node": "thin_filaments_1_R",
+    "anatomical_id": "ana.actin_filament"
+   },
+   {
+    "node": "thin_filaments_2_L",
+    "anatomical_id": "ana.actin_filament"
+   },
+   {
+    "node": "thin_filaments_2_R",
+    "anatomical_id": "ana.actin_filament"
+   }
+  ],
+  "micro-fu-villus": [
+   {
+    "node": null,
+    "anatomical_id": "ana.intestinal_villus"
+   },
+   {
+    "node": "villus_lamina_propria_0",
+    "anatomical_id": "ana.lamina_propria"
+   },
+   {
+    "node": "lacteal_0",
+    "anatomical_id": "ana.lacteal"
+   },
+   {
+    "node": "villus_capillaries_0",
+    "anatomical_id": "ana.capillary"
+   },
+   {
+    "node": "villus_lamina_propria_1",
+    "anatomical_id": "ana.lamina_propria"
+   },
+   {
+    "node": "lacteal_1",
+    "anatomical_id": "ana.lacteal"
+   },
+   {
+    "node": "villus_capillaries_1",
+    "anatomical_id": "ana.capillary"
+   },
+   {
+    "node": "villus_lamina_propria_2",
+    "anatomical_id": "ana.lamina_propria"
+   },
+   {
+    "node": "lacteal_2",
+    "anatomical_id": "ana.lacteal"
+   },
+   {
+    "node": "villus_capillaries_2",
+    "anatomical_id": "ana.capillary"
+   },
+   {
+    "node": "intestinal_gland_crypt_0",
+    "anatomical_id": "ana.crypt_of_lieberkuhn"
+   },
+   {
+    "node": "intestinal_gland_crypt_1",
+    "anatomical_id": "ana.crypt_of_lieberkuhn"
+   },
+   {
+    "node": "muscularis_mucosae_submucosa",
+    "anatomical_id": "ana.submucosa"
+   },
+   {
+    "node": "intestinal_lumen",
+    "anatomical_id": "ana.lumen_of_intestine"
+   }
+  ],
+  "micro-fu-gi-wall": [
+   {
+    "node": null,
+    "anatomical_id": "ana.wall_of_small_intestine"
+   },
+   {
+    "node": "submucosa",
+    "anatomical_id": "ana.submucosa"
+   },
+   {
+    "node": "muscularis_mucosae",
+    "anatomical_id": "ana.muscularis_mucosa"
+   },
+   {
+    "node": "mucosa",
+    "anatomical_id": "ana.mucosa"
+   },
+   {
+    "node": "villi",
+    "anatomical_id": "ana.intestinal_villus"
+   },
+   {
+    "node": "submucosal_vessels",
+    "anatomical_id": "ana.blood_vessel"
+   },
+   {
+    "node": "myenteric_plexus_ganglia",
+    "anatomical_id": "ana.myenteric_nerve_plexus"
+   }
+  ],
+  "micro-fu-gastric-gland": [
+   {
+    "node": null,
+    "anatomical_id": "ana.gastric_gland"
+   },
+   {
+    "node": "gastric_pit",
+    "anatomical_id": "ana.gastric_pit"
+   }
+  ],
+  "micro-fu-hepatic-lobule": [
+   {
+    "node": null,
+    "anatomical_id": "ana.liver_lobule"
+   },
+   {
+    "node": "central_vein",
+    "anatomical_id": "ana.central_vein_of_liver"
+   },
+   {
+    "node": "portal_vein_branches",
+    "anatomical_id": "ana.portal_vein"
+   },
+   {
+    "node": "hepatic_artery_branches",
+    "anatomical_id": "ana.hepatic_artery"
+   },
+   {
+    "node": "bile_ducts_interlobular",
+    "anatomical_id": "ana.bile_duct"
+   },
+   {
+    "node": "hepatic_sinusoids",
+    "anatomical_id": "ana.hepatic_sinusoid"
+   },
+   {
+    "node": "bile_canaliculi",
+    "anatomical_id": "ana.bile_canaliculus"
+   }
+  ],
+  "micro-fu-pancreas-islet": [
+   {
+    "node": null,
+    "anatomical_id": "ana.islet_of_langerhans"
+   },
+   {
+    "node": "islet_boundary",
+    "anatomical_id": "ana.islet_of_langerhans"
+   },
+   {
+    "node": "islet_capillaries",
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "micro-fu-thyroid-follicles": [
+   {
+    "node": null,
+    "anatomical_id": "ana.thyroid_follicle"
+   },
+   {
+    "node": "colloid_0",
+    "anatomical_id": "ana.colloid_of_thyroid_follicle"
+   },
+   {
+    "node": "colloid_1",
+    "anatomical_id": "ana.colloid_of_thyroid_follicle"
+   },
+   {
+    "node": "colloid_2",
+    "anatomical_id": "ana.colloid_of_thyroid_follicle"
+   },
+   {
+    "node": "colloid_3",
+    "anatomical_id": "ana.colloid_of_thyroid_follicle"
+   },
+   {
+    "node": "colloid_4",
+    "anatomical_id": "ana.colloid_of_thyroid_follicle"
+   },
+   {
+    "node": "thyroid_capillaries",
+    "anatomical_id": "ana.capillary"
+   }
+  ],
+  "micro-fu-adrenal-cortex": [
+   {
+    "node": null,
+    "anatomical_id": "ana.adrenal_cortex"
+   },
+   {
+    "node": "medulla",
+    "anatomical_id": "ana.adrenal_medulla"
+   },
+   {
+    "node": "zona_reticularis",
+    "anatomical_id": "ana.zona_reticularis_of_adrenal_gland"
+   },
+   {
+    "node": "zona_fasciculata",
+    "anatomical_id": "ana.zona_fasciculata_of_adrenal_gland"
+   },
+   {
+    "node": "zona_glomerulosa",
+    "anatomical_id": "ana.zona_glomerulosa_of_adrenal_gland"
+   },
+   {
+    "node": "capsule",
+    "anatomical_id": "ana.adrenal_gland_capsule"
+   },
+   {
+    "node": "fasciculata_cell_cords",
+    "anatomical_id": "ana.zona_fasciculata_of_adrenal_gland"
+   },
+   {
+    "node": "cortical_sinusoids",
+    "anatomical_id": "ana.sinusoid"
+   }
+  ],
+  "micro-fu-lymph-node": [
+   {
+    "node": null,
+    "anatomical_id": "ana.lymph_node"
+   },
+   {
+    "node": "lymph_node_capsule",
+    "anatomical_id": "ana.capsule_of_lymph_node"
+   },
+   {
+    "node": "lymphoid_follicles_cortex",
+    "anatomical_id": "ana.lymphoid_follicle"
+   },
+   {
+    "node": "germinal_centers",
+    "anatomical_id": "ana.germinal_center"
+   },
+   {
+    "node": "medullary_cords",
+    "anatomical_id": "ana.medulla_of_lymph_node"
+   },
+   {
+    "node": "afferent_lymphatic_vessels",
+    "anatomical_id": "ana.afferent_lymphatic_vessel"
+   },
+   {
+    "node": "efferent_lymphatic_vessel",
+    "anatomical_id": "ana.efferent_lymphatic_vessel"
+   },
+   {
+    "node": "lymphatic_valves",
+    "anatomical_id": "ana.lymphatic_valve"
+   }
+  ],
+  "micro-fu-lymph-capillary": [
+   {
+    "node": null,
+    "anatomical_id": "ana.lymphatic_capillary"
+   },
+   {
+    "node": "lymph_capillary",
+    "anatomical_id": "ana.lymphatic_capillary"
+   },
+   {
+    "node": "endothelial_flap_valves",
+    "anatomical_id": "ana.lymphatic_capillary"
+   },
+   {
+    "node": "collecting_vessel_valve",
+    "anatomical_id": "ana.lymphatic_valve"
+   }
+  ],
+  "micro-fu-spleen": [
+   {
+    "node": null,
+    "anatomical_id": "ana.spleen"
+   },
+   {
+    "node": "red_pulp",
+    "anatomical_id": "ana.red_pulp_of_spleen"
+   },
+   {
+    "node": "white_pulp_0",
+    "anatomical_id": "ana.white_pulp_of_spleen"
+   },
+   {
+    "node": "white_pulp_1",
+    "anatomical_id": "ana.white_pulp_of_spleen"
+   },
+   {
+    "node": "white_pulp_2",
+    "anatomical_id": "ana.white_pulp_of_spleen"
+   },
+   {
+    "node": "white_pulp_3",
+    "anatomical_id": "ana.white_pulp_of_spleen"
+   },
+   {
+    "node": "splenic_venous_sinuses",
+    "anatomical_id": "ana.splenic_sinusoid"
+   }
+  ],
+  "micro-fu-bone-tissue": [
+   {
+    "node": null,
+    "anatomical_id": "ana.osteon"
+   },
+   {
+    "node": "central_haversian_canals",
+    "anatomical_id": "ana.haversian_canal"
+   },
+   {
+    "node": "spongy_bone_trabeculae",
+    "anatomical_id": "ana.trabecula"
+   },
+   {
+    "node": "red_bone_marrow",
+    "anatomical_id": "ana.red_bone_marrow"
+   }
+  ],
+  "micro-fu-articular-cartilage": [
+   {
+    "node": null,
+    "anatomical_id": "ana.articular_cartilage_of_joint"
+   },
+   {
+    "node": "subchondral_bone",
+    "anatomical_id": "ana.subchondral_region_of_epiphysis"
+   },
+   {
+    "node": "deep",
+    "anatomical_id": "ana.articular_cartilage_of_joint"
+   },
+   {
+    "node": "middle",
+    "anatomical_id": "ana.articular_cartilage_of_joint"
+   },
+   {
+    "node": "superficial",
+    "anatomical_id": "ana.articular_cartilage_of_joint"
+   },
+   {
+    "node": "joint_space_synovial_fluid",
+    "anatomical_id": "ana.synovial_fluid"
+   }
+  ],
+  "micro-fu-skin": [
+   {
+    "node": null,
+    "anatomical_id": "ctx.body_outline"
+   },
+   {
+    "node": "hypodermis",
+    "anatomical_id": "ana.hypodermis"
+   },
+   {
+    "node": "reticular_dermis",
+    "anatomical_id": "ana.reticular_layer_of_dermis"
+   },
+   {
+    "node": "papillary_dermis",
+    "anatomical_id": "ana.papillary_layer_of_dermis"
+   },
+   {
+    "node": "stratum_spinosum",
+    "anatomical_id": "ana.stratum_spinosum_of_epidermis"
+   },
+   {
+    "node": "stratum_granulosum",
+    "anatomical_id": "ana.stratum_granulosum_of_epidermis"
+   },
+   {
+    "node": "hair_follicle",
+    "anatomical_id": "ana.hair_follicle"
+   },
+   {
+    "node": "hair_shaft",
+    "anatomical_id": "ana.hair_shaft"
+   },
+   {
+    "node": "hair_bulb",
+    "anatomical_id": "ana.bulb_of_hair_follicle"
+   },
+   {
+    "node": "sebaceous_gland",
+    "anatomical_id": "ana.sebaceous_gland"
+   },
+   {
+    "node": "arrector_pili",
+    "anatomical_id": "ana.arrector_muscle_of_hair"
+   },
+   {
+    "node": "eccrine_sweat_gland",
+    "anatomical_id": "ana.eccrine_sweat_gland"
+   },
+   {
+    "node": "dermal_blood_vessels",
+    "anatomical_id": "ana.blood_vessel"
+   },
+   {
+    "node": "pacinian_corpuscle",
+    "anatomical_id": "ana.pacinian_corpuscle"
+   },
+   {
+    "node": "free_nerve_endings",
+    "anatomical_id": "ana.unencapsulated_tactile_receptor"
+   }
+  ],
+  "micro-fu-seminiferous-tubule": [
+   {
+    "node": null,
+    "anatomical_id": "ana.seminiferous_tubule_of_testis"
+   },
+   {
+    "node": "tubule_wall_basement",
+    "anatomical_id": "ana.seminiferous_tubule_of_testis"
+   }
+  ],
+  "micro-fu-ovarian-follicles": [
+   {
+    "node": null,
+    "anatomical_id": "ana.ovarian_follicle"
+   }
+  ],
+  "micro-fu-endometrium": [
+   {
+    "node": null,
+    "anatomical_id": "ana.endometrium"
+   },
+   {
+    "node": "myometrium",
+    "anatomical_id": "ana.myometrium"
+   },
+   {
+    "node": "endometrium_basal_layer",
+    "anatomical_id": "ana.basal_layer_of_endometrium"
+   },
+   {
+    "node": "endometrium_functional_layer",
+    "anatomical_id": "ana.functional_layer_of_endometrium"
+   },
+   {
+    "node": "uterine_glands",
+    "anatomical_id": "ana.endometrial_gland"
+   }
+  ],
+  "micro-fu-placental-villus": [
+   {
+    "node": null,
+    "anatomical_id": "ana.chorionic_villus"
+   },
+   {
+    "node": "intervillous_maternal_blood",
+    "anatomical_id": "ana.intervillous_space"
+   },
+   {
+    "node": "chorionic_villi_trophoblast",
+    "anatomical_id": "ana.chorionic_villus"
+   },
+   {
+    "node": "chorionic_plate",
+    "anatomical_id": "ana.chorionic_plate"
+   }
+  ],
+  "micro-fu-proximal-tubule-section": [
+   {
+    "node": null,
+    "anatomical_id": "ana.proximal_convoluted_tubule"
+   },
+   {
+    "node": "tubule_basement_membrane",
+    "anatomical_id": "ana.basement_membrane"
+   },
+   {
+    "node": "interstitium",
+    "anatomical_id": "ana.kidney_interstitium"
+   },
+   {
+    "node": "peritubular_capillary_a",
+    "anatomical_id": "ana.peritubular_capillary"
+   },
+   {
+    "node": "peritubular_capillary_b",
+    "anatomical_id": "ana.peritubular_capillary"
+   }
+  ],
+  "micro-fu-bronchiole-wall": [
+   {
+    "node": null,
+    "anatomical_id": "ana.bronchiole"
+   },
+   {
+    "node": "lamina_propria",
+    "anatomical_id": "ana.lamina_propria"
+   },
+   {
+    "node": "smooth_muscle_layer",
+    "anatomical_id": "ana.smooth_muscle_tissue"
+   }
   ]
  }
 }

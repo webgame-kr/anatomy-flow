@@ -1,0 +1,131 @@
+{
+ "asset_id": "micro-fu-sarcomere",
+ "micro_id": "fu.sarcomere",
+ "file": "assets/anatomy/micro/functional-units/fu.sarcomere.glb",
+ "sha256": "2e7f96f3a89bf6f522909100a59c98d60016b6da56f3dcdf564945165fda8e77",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 1500 nm",
+ "generator": {
+  "seed": 841,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "sarcomere",
+   "um_per_m": 1500,
+   "seed": 841
+  }
+ },
+ "components": [
+  {
+   "id": "fu.sarcomere.thick_0",
+   "nodes": [
+    "thick_filaments_0"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.mline_0",
+   "nodes": [
+    "m_line_0"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thin_0_-1",
+   "nodes": [
+    "thin_filaments_0_L"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thin_0_1",
+   "nodes": [
+    "thin_filaments_0_R"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thick_1",
+   "nodes": [
+    "thick_filaments_1"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.mline_1",
+   "nodes": [
+    "m_line_1"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thin_1_-1",
+   "nodes": [
+    "thin_filaments_1_L"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thin_1_1",
+   "nodes": [
+    "thin_filaments_1_R"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thick_2",
+   "nodes": [
+    "thick_filaments_2"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.mline_2",
+   "nodes": [
+    "m_line_2"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thin_2_-1",
+   "nodes": [
+    "thin_filaments_2_L"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.thin_2_1",
+   "nodes": [
+    "thin_filaments_2_R"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.zline_0",
+   "nodes": [
+    "z_line_0"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.zline_1",
+   "nodes": [
+    "z_line_1"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.zline_2",
+   "nodes": [
+    "z_line_2"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.zline_3",
+   "nodes": [
+    "z_line_3"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.sarcoplasmic_reticulum",
+   "nodes": [
+    "sarcoplasmic_reticulum"
+   ]
+  },
+  {
+   "id": "fu.sarcomere.t_tubules",
+   "nodes": [
+    "t_tubules"
+   ]
+  }
+ ]
+}

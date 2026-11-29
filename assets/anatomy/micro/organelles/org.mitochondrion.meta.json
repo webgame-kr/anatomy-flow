@@ -1,0 +1,59 @@
+{
+ "asset_id": "micro-org-mitochondrion",
+ "micro_id": "org.mitochondrion",
+ "file": "assets/anatomy/micro/organelles/org.mitochondrion.glb",
+ "sha256": "bbd6248c4ccd3f65f9cc0c8f13fe50d45e235042f7560591a5c6e60a44ad1eb1",
+ "level": "ORGANELLE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.6 µm",
+ "generator": {
+  "seed": 503,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "mitochondrion_detail",
+   "um_per_m": 0.6,
+   "seed": 503
+  }
+ },
+ "components": [
+  {
+   "id": "org.mitochondrion.outer_membrane",
+   "nodes": [
+    "mitoouter_membrane"
+   ]
+  },
+  {
+   "id": "org.mitochondrion.inner_membrane",
+   "nodes": [
+    "mitoinner_membrane"
+   ]
+  },
+  {
+   "id": "org.mitochondrion.cristae",
+   "nodes": [
+    "mitocristae"
+   ]
+  },
+  {
+   "id": "org.mitochondrion.matrix_granules",
+   "nodes": [
+    "mitomatrix_granules"
+   ]
+  },
+  {
+   "id": "org.mitochondrion.atp_synthase",
+   "nodes": [
+    "atp_synthase"
+   ]
+  },
+  {
+   "id": "org.mitochondrion.mtDNA",
+   "nodes": [
+    "mtDNA"
+   ]
+  }
+ ]
+}

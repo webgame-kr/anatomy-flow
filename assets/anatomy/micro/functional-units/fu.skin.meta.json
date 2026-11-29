@@ -1,0 +1,156 @@
+{
+ "asset_id": "micro-fu-skin",
+ "micro_id": "fu.skin",
+ "file": "assets/anatomy/micro/functional-units/fu.skin.glb",
+ "sha256": "f6a0652858c1eb571b9a3e795fadd8736ca3815e16005487a35318c34dc43c4a",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+ "generator": {
+  "seed": 891,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "skin",
+   "um_per_m": 600,
+   "seed": 891
+  }
+ },
+ "components": [
+  {
+   "id": "fu.skin.hypodermis",
+   "nodes": [
+    "hypodermis"
+   ]
+  },
+  {
+   "id": "fu.skin.cells_adipocyte",
+   "nodes": [
+    "arrfuskinadipocytemembrane",
+    "arrfuskinadipocytelipid_droplet",
+    "arrfuskinadipocytenucleus"
+   ]
+  },
+  {
+   "id": "fu.skin.reticular_dermis",
+   "nodes": [
+    "reticular_dermis"
+   ]
+  },
+  {
+   "id": "fu.skin.papillary_dermis",
+   "nodes": [
+    "papillary_dermis"
+   ]
+  },
+  {
+   "id": "fu.skin.stratum_basale",
+   "nodes": [
+    "stratum_basale"
+   ]
+  },
+  {
+   "id": "fu.skin.stratum_spinosum",
+   "nodes": [
+    "stratum_spinosum"
+   ]
+  },
+  {
+   "id": "fu.skin.stratum_granulosum",
+   "nodes": [
+    "stratum_granulosum"
+   ]
+  },
+  {
+   "id": "fu.skin.stratum_lucidum",
+   "nodes": [
+    "stratum_lucidum"
+   ]
+  },
+  {
+   "id": "fu.skin.stratum_corneum",
+   "nodes": [
+    "stratum_corneum"
+   ]
+  },
+  {
+   "id": "fu.skin.cells_keratinocyte",
+   "nodes": [
+    "arrfuskinkeratinocytemembrane",
+    "arrfuskinkeratinocytenucleus",
+    "arrfuskinkeratinocytenucleolus",
+    "arrfuskinkeratinocytemelanin"
+   ]
+  },
+  {
+   "id": "fu.skin.cells_melanocyte",
+   "nodes": [
+    "arrfuskinmelanocytemembrane",
+    "arrfuskinmelanocytenucleus",
+    "arrfuskinmelanocytenucleolus"
+   ]
+  },
+  {
+   "id": "fu.skin.hair_follicle",
+   "nodes": [
+    "hair_follicle"
+   ]
+  },
+  {
+   "id": "fu.skin.hair",
+   "nodes": [
+    "hair_shaft"
+   ]
+  },
+  {
+   "id": "fu.skin.hair_bulb",
+   "nodes": [
+    "hair_bulb"
+   ]
+  },
+  {
+   "id": "fu.skin.sebaceous",
+   "nodes": [
+    "sebaceous_gland"
+   ]
+  },
+  {
+   "id": "fu.skin.arrector_pili",
+   "nodes": [
+    "arrector_pili"
+   ]
+  },
+  {
+   "id": "fu.skin.sweat_gland",
+   "nodes": [
+    "eccrine_sweat_gland"
+   ]
+  },
+  {
+   "id": "fu.skin.dermal_vessels",
+   "nodes": [
+    "dermal_blood_vessels"
+   ]
+  },
+  {
+   "id": "fu.skin.meissner",
+   "nodes": [
+    "meissner_corpuscle"
+   ]
+  },
+  {
+   "id": "fu.skin.pacinian",
+   "nodes": [
+    "pacinian_corpuscle"
+   ]
+  },
+  {
+   "id": "fu.skin.free_nerve_endings",
+   "nodes": [
+    "free_nerve_endings"
+   ]
+  }
+ ]
+}

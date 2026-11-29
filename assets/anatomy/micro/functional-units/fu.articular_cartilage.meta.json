@@ -1,0 +1,67 @@
+{
+ "asset_id": "micro-fu-articular-cartilage",
+ "micro_id": "fu.articular_cartilage",
+ "file": "assets/anatomy/micro/functional-units/fu.articular_cartilage.glb",
+ "sha256": "8a4ffc873ff1ea453e413b432af38468e71960ca4805737eaba2db7dd202de87",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 300 µm",
+ "generator": {
+  "seed": 882,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "articular_cartilage",
+   "um_per_m": 300,
+   "seed": 882
+  }
+ },
+ "components": [
+  {
+   "id": "fu.articular_cartilage.subchondral_bone",
+   "nodes": [
+    "subchondral_bone"
+   ]
+  },
+  {
+   "id": "fu.articular_cartilage.calcified",
+   "nodes": [
+    "calcified"
+   ]
+  },
+  {
+   "id": "fu.articular_cartilage.deep",
+   "nodes": [
+    "deep"
+   ]
+  },
+  {
+   "id": "fu.articular_cartilage.middle",
+   "nodes": [
+    "middle"
+   ]
+  },
+  {
+   "id": "fu.articular_cartilage.superficial",
+   "nodes": [
+    "superficial"
+   ]
+  },
+  {
+   "id": "fu.articular_cartilage.cells_chondrocyte",
+   "nodes": [
+    "arrfuarticular_cartilagechondrocytemembrane",
+    "arrfuarticular_cartilagechondrocytenucleus",
+    "arrfuarticular_cartilagechondrocytenucleolus"
+   ]
+  },
+  {
+   "id": "fu.articular_cartilage.synovial_space",
+   "nodes": [
+    "joint_space_synovial_fluid"
+   ]
+  }
+ ]
+}

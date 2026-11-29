@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 05-B(전신 모델 라이브러리·Explorer 전신 Atlas)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 05-C(조직·세포·분자 미세 구조 라이브러리)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -240,7 +240,8 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
    - (완료: STEP 04-C) 생리 상태·계산·인과·되먹임 엔진과 콘텐츠 3개(혈역학, 압력수용체 반사, RAAS).
    - (완료: STEP 04-D) 입자 엔진(InstancedMesh·Points, Emitter, Object Pool), 에셋 매니페스트·캐시·스트리밍·LOD, 그래픽 품질, 성능 모니터.
    - (완료: STEP 05-A) 전신 해부학 Registry(17,419 개념, 관계 38,414), 검색, Coverage Dashboard, Requirement Resolver, 대표 장기·Z-Anatomy 폐엽 연결.
-   - (완료: STEP 05-B) 전신 모델 라이브러리(BodyParts3D element 2,229개 + Z-Anatomy 보완 9 패키지, GLB 74개), Explorer 전신 Atlas(11개 계통 레이어·계층 트리·영역 보기). 다음은 05-C(조직·세포·분자)다.
+   - (완료: STEP 05-B) 전신 모델 라이브러리(BodyParts3D element 2,229개 + Z-Anatomy 보완 9 패키지, GLB 74개), Explorer 전신 Atlas(11개 계통 레이어·계층 트리·영역 보기).
+   - (완료: STEP 05-C) 미세 구조 라이브러리(GLB 152개: 조직·기능 단위·세포 56·세포소기관·막·분자 38), Tissue Assembly System, Explorer 미세 장면, 시험 장면 MTA~MTG. 다음은 05-D(관계·연결 데이터)다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -325,3 +326,38 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **기존 장면 보존:** 심혈관·Play·전신 시범 장면과 기존 GLB·Anchor·Path는 그대로다. Atlas는 새 파일만 쓴다(같은 BodyParts3D 좌표).
 - **화면 검증·성능:** `node tools/validation/cdp-shot.mjs <jobs.json> <out>`(헤드리스 Edge, `NF_GPU=1`이면 GPU). 헤드리스 결과를 모바일 성능으로 보고하지 않는다.
 - **테스트:** `python tests/test_anatomy_library.py`(37, 라이브러리·Atlas 데이터 일관성), `python tests/test_anatomy_registry.py`(27)
+
+## 미세 구조 라이브러리 (STEP 05-C, 2026-11-29)
+- **만들기 (개발 도구, 수업 범위 밖):** 순서는 다음과 같다.
+  - `python tools/anatomy/micro_build.py [--kinds cells,organelles,membrane,tissues,units,molecules] [--only 정규식]`
+  - `make_micro_scenes.py`
+  - `make_micro_catalog.py`
+  - `tools/content/make_asset_manifest.py`
+  - Registry 도구들(`merge_catalogs` …)
+  - 시험 장면은 `tools/content/make_micro_test_scenes.py`
+  - GLB·`content/anatomy/micro/*`·`docs/development/MICRO_*`는 직접 고치지 않는다. 사양(`tools/anatomy/micro/*.json`)이나 빌더를 고친 뒤 다시 만든다.
+- **출처 상태와 검증 상태를 따로 적는다**
+  - 출처 상태(`model_origin`):
+    - EXPERIMENTAL_STRUCTURE: PDB mmCIF
+    - REFERENCE_COORDINATES: CCD 이상 좌표, 실험 구조 아님
+    - PROCEDURAL_CONCEPTUAL: 절차 생성
+    - PREDICTED_STRUCTURE·IMAGING_DERIVED·MANUAL_CONCEPTUAL: 현재 없음
+  - 검증 상태(`verification`):
+    - SOURCE_CONFIRMED·GEOMETRY_CHECKED·COURSE_MATERIAL_CHECKED·EXPERT_REVIEW_PENDING·EXPERT_REVIEWED
+    - EXPERT_REVIEWED는 사람만 올린다.
+  - 예측 구조를 실험 구조로 적지 않는다.
+  - 렌더링을 분자 동역학이라고 쓰지 않는다.
+- **외부 ID:** 받은 파일에서 읽은 것만 쓴다(PDB·CCD ID, mmCIF struct_ref의 UniProt, Registry의 CL·GO). 새 PDB·AlphaFold 파일을 받기 전에는 사용자 승인(파일·출처·크기)을 받는다. 전체 DB를 내려받지 않는다.
+- **세포 구성:** 세포 원형(`cells.py`)과 `features`로 정한다.
+  - 성숙 적혈구는 핵·미토콘드리아가 없다.
+  - 혈소판은 핵 없는 세포 조각이다.
+  - 세포 크기는 교과서 일반 수치이며 강의자료와 대조하지 않았다.
+- **조립:** 반복 세포는 세포 라이브러리 템플릿 + GPU 인스턴싱(EXT_mesh_gpu_instancing)으로 그린다. 독립 Mesh 수천 개로 만들지 않는다.
+  - JSON만으로 만드는 장면은 `assembly_specs.json`(builder `assembly`)이다. 규칙은 hex_grid·on_cylinder·on_sphere·scatter_box·along_path·explicit이고, `arrangement_basis`가 필수다.
+- **분리:** 정상 피부에 손상 상태를 섞지 않는다(손상은 별도 모델). 남녀 생식 구조와 임신(태반)은 따로 둔다. 미세 장면은 독립 확대 장면으로 표시한다.
+- **Blender 주의**
+  - Geometry Nodes Volume→Mesh는 빈 재질 슬롯을 남기므로 `materials.clear()` 뒤 재질을 넣는다.
+  - 위치 키프레임도 µm 배율(s)로 바꾼다.
+  - 여러 객체 클립은 NLA 트랙(이름 = 클립)으로 내보낸다.
+- **Registry:** 미세 모델에 연결된 개념은 `CONCEPTUAL`이다(`model_sources.micro_model`). 실제 해부 모델(INTEGRATED)로 올리지 않는다.
+- **테스트:** `python tests/test_micro_library.py`(44), Registry를 다시 만들었으면 `test_anatomy_registry.py`(27)·`test_anatomy_library.py`(37). 화면은 `node tools/validation/cdp-shot.mjs`(작업별 콘솔 오류 `errors` 기록).

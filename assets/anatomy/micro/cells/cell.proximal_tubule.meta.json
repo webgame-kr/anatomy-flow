@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-proximal_tubule",
+ "micro_id": "cell.proximal_tubule",
+ "file": "assets/anatomy/micro/cells/cell.proximal_tubule.glb",
+ "sha256": "ba63feadf23e35e1381a00875d384c81b8cea80ed7e465456b65f4d9d1d6b4c2",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 15 µm",
+ "generator": {
+  "seed": 1037,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.proximal_tubule.membrane",
+   "nodes": [
+    "cellproximal_tubulemembrane"
+   ]
+  },
+  {
+   "id": "cell.proximal_tubule.nucleus",
+   "nodes": [
+    "cellproximal_tubulenucleus"
+   ]
+  },
+  {
+   "id": "cell.proximal_tubule.nucleolus",
+   "nodes": [
+    "cellproximal_tubulenucleolus"
+   ]
+  },
+  {
+   "id": "cell.proximal_tubule.mitochondria",
+   "nodes": [
+    "cellproximal_tubulemitochondria"
+   ]
+  },
+  {
+   "id": "cell.proximal_tubule.lysosomes",
+   "nodes": [
+    "cellproximal_tubulelysosomes"
+   ]
+  },
+  {
+   "id": "cell.proximal_tubule.vesicles",
+   "nodes": [
+    "cellproximal_tubulevesicles"
+   ]
+  },
+  {
+   "id": "cell.proximal_tubule.microvilli",
+   "nodes": [
+    "cellproximal_tubulemicrovilli"
+   ]
+  }
+ ]
+}

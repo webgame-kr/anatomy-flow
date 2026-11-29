@@ -1,0 +1,43 @@
+{
+ "asset_id": "micro-cell-eosinophil",
+ "micro_id": "cell.eosinophil",
+ "file": "assets/anatomy/micro/cells/cell.eosinophil.glb",
+ "sha256": "0d967763c5304603fd58c66addac91c21eb12faa43c8ab9b75a7e3bfbac66755",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 13 µm",
+ "generator": {
+  "seed": 1003,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.eosinophil.membrane",
+   "nodes": [
+    "celleosinophilmembrane"
+   ]
+  },
+  {
+   "id": "cell.eosinophil.nucleus",
+   "nodes": [
+    "celleosinophilnucleus"
+   ]
+  },
+  {
+   "id": "cell.eosinophil.mitochondria",
+   "nodes": [
+    "celleosinophilmitochondria"
+   ]
+  },
+  {
+   "id": "cell.eosinophil.granules",
+   "nodes": [
+    "celleosinophilgranules"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "asset_id": "micro-tis-blood",
+ "micro_id": "tis.blood",
+ "file": "assets/anatomy/micro/tissues/tis.blood.glb",
+ "sha256": "05f78f02c79939feea9cdb8439512cddb38f7d2fd39eafa6c2bbbe95807dce29",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 25 µm",
+ "generator": {
+  "seed": 715,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "assembly",
+   "um_per_m": 25,
+   "seed": 715
+  }
+ },
+ "components": [
+  {
+   "id": "tis.blood.plasma_volume",
+   "nodes": [
+    "plasma_volume"
+   ]
+  },
+  {
+   "id": "tis.blood.cells_rbc",
+   "nodes": [
+    "arrtisbloodrbccell_body"
+   ]
+  },
+  {
+   "id": "tis.blood.cells_neutrophil",
+   "nodes": [
+    "arrtisbloodneutrophilmembrane",
+    "arrtisbloodneutrophilnucleus"
+   ]
+  },
+  {
+   "id": "tis.blood.cells_lymphocyte",
+   "nodes": [
+    "arrtisbloodlymphocytemembrane",
+    "arrtisbloodlymphocytenucleus",
+    "arrtisbloodlymphocytenucleolus",
+    "arrtisbloodlymphocytechromatin"
+   ]
+  },
+  {
+   "id": "tis.blood.cells_monocyte",
+   "nodes": [
+    "arrtisbloodmonocytemembrane",
+    "arrtisbloodmonocytenucleus"
+   ]
+  },
+  {
+   "id": "tis.blood.cells_eosinophil",
+   "nodes": [
+    "arrtisbloodeosinophilmembrane",
+    "arrtisbloodeosinophilnucleus"
+   ]
+  },
+  {
+   "id": "tis.blood.cells_basophil",
+   "nodes": [
+    "arrtisbloodbasophilmembrane",
+    "arrtisbloodbasophilnucleus"
+   ]
+  },
+  {
+   "id": "tis.blood.cells_platelet",
+   "nodes": [
+    "arrtisbloodplateletmembrane",
+    "arrtisbloodplateletgranules",
+    "arrtisbloodplateletmitochondria",
+    "arrtisbloodplateletmicrotubule_ring"
+   ]
+  }
+ ]
+}

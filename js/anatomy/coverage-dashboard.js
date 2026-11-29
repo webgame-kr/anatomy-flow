@@ -39,6 +39,21 @@ async function main() {
     $('lib-check').innerHTML = '<tr><th>계통 기준 목록</th><th>항목</th><th>있음</th><th>일부</th><th>없음</th><th>있음 비율</th><th></th><th>없는 구조</th></tr>'
       + Object.entries(lib.checklist_rate).map(([k, r]) => `<tr><td>${esc(k)}</td><td>${r.items}</td><td>${r.present}</td><td>${r.partial}</td><td>${r.missing}</td><td>${r.present_pct}%</td><td>${bar(r.present_pct)}</td><td class="muted">${esc(lib.checklist[k].filter((x) => x.status !== 'PRESENT').map((x) => `${x.item}(${ST[x.status]})`).join(', '))}</td></tr>`).join('');
   } catch (err) { $('lib-cards').innerHTML = `<p class="muted">모델 라이브러리 현황 없음: ${esc(err.message)}</p>`; }
+  // STEP 05-C: 미세 구조 라이브러리 (micro-library.json, tools/anatomy/make_micro_catalog.py)
+  try {
+    const mi = await j(BASE + 'coverage/micro-library.json');
+    const s = mi.summary;
+    const mc = [['미세 모델(장면)', s.micro_models], ['관찰 가능한 구성 요소', s.observable_components], ['Registry 연결 모델', s.registry_linked_models],
+      ['Registry 연결 구성 요소', s.registry_linked_components], ['실험 구조(PDB)', s.experimental_structures], ['표준 좌표(CCD)', s.reference_coordinates],
+      ['절차 생성 개념 모델', s.procedural_conceptual], ['예측 구조', s.predicted_structures], ['전문가 검토 완료', s.expert_reviewed], ['파일 크기(MB)', (s.bytes / 1e6).toFixed(1)]];
+    $('micro-cards').innerHTML = mc.map(([k, v]) => `<div class="card"><b>${typeof v === 'number' ? fmt(v) : esc(v)}</b><span>${esc(k)}</span></div>`).join('');
+    $('micro-levels').innerHTML = '<tr><th>수준</th><th>모델 수</th></tr>' + Object.entries(s.by_level).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('');
+    const sec = {};
+    for (const r of mi.checklist) { (sec[r.section] = sec[r.section] || []).push(r); }
+    $('micro-check').innerHTML = '<tr><th>구역</th><th>항목</th><th>있음</th><th>있음 비율</th><th></th><th>없는 구조</th></tr>'
+      + Object.entries(sec).map(([k, rs]) => { const p = rs.filter((x) => x.status === 'PRESENT').length; const pct = Math.round(100 * p / rs.length);
+        return `<tr><td>${esc(k)}</td><td>${rs.length}</td><td>${p}</td><td>${pct}%</td><td>${bar(pct)}</td><td class="muted">${esc(rs.filter((x) => x.status !== 'PRESENT').map((x) => x.item).join(', '))}</td></tr>`; }).join('');
+  } catch (err) { $('micro-cards').innerHTML = `<p class="muted">미세 구조 현황 없음: ${esc(err.message)}</p>`; }
   const rows = ['core', 'lecture', 'micro'].map((k) => cov.rates[k]);
   $('rates').innerHTML = '<tr><th>기준(분모)</th><th>분모</th><th>엔진 연결</th><th>확보율</th><th></th><th>원본 확인율</th></tr>'
     + rows.map((x) => `<tr><td>${esc(x.definition)}</td><td>${fmt(x.denominator)}</td><td>${fmt(x.model_integrated)}</td><td>${x.integrated_pct}%</td><td>${bar(x.integrated_pct)}</td><td>${x.source_pct}%</td></tr>`).join('');

@@ -1,0 +1,37 @@
+{
+ "asset_id": "micro-mol-oxygen",
+ "micro_id": "mol.oxygen",
+ "file": "assets/anatomy/micro/molecules/mol.oxygen.glb",
+ "sha256": "a2b0a6682cb6e5ca48aa3f4d8ac7c23a79b0a736ebb32492fbd4454bc74868b2",
+ "level": "MOLECULE",
+ "model_origin": "REFERENCE_COORDINATES",
+ "verification_status": "SOURCE_CONFIRMED",
+ "source": "PDB Chemical Component Dictionary OXY (이상 좌표, CC0)",
+ "license": "CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.1 nm",
+ "generator": {
+  "seed": 1,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "mol.oxygen.ball_O",
+   "nodes": [
+    "moloxygenballO"
+   ]
+  },
+  {
+   "id": "mol.oxygen.bonds",
+   "nodes": [
+    "moloxygenbonds"
+   ]
+  },
+  {
+   "id": "mol.oxygen.spacefill_O",
+   "nodes": [
+    "moloxygenspacefillO"
+   ]
+  }
+ ]
+}

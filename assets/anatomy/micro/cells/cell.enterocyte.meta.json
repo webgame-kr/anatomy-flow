@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-cell-enterocyte",
+ "micro_id": "cell.enterocyte",
+ "file": "assets/anatomy/micro/cells/cell.enterocyte.glb",
+ "sha256": "d631cb06260b3ad9372ecab9adf06e653128b3bdc6d0b9d923ba32bb4dab2bed",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 25 µm",
+ "generator": {
+  "seed": 1046,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.enterocyte.membrane",
+   "nodes": [
+    "cellenterocytemembrane"
+   ]
+  },
+  {
+   "id": "cell.enterocyte.nucleus",
+   "nodes": [
+    "cellenterocytenucleus"
+   ]
+  },
+  {
+   "id": "cell.enterocyte.nucleolus",
+   "nodes": [
+    "cellenterocytenucleolus"
+   ]
+  },
+  {
+   "id": "cell.enterocyte.mitochondria",
+   "nodes": [
+    "cellenterocytemitochondria"
+   ]
+  },
+  {
+   "id": "cell.enterocyte.lipid_droplets",
+   "nodes": [
+    "cellenterocytelipid"
+   ]
+  },
+  {
+   "id": "cell.enterocyte.golgi",
+   "nodes": [
+    "cellenterocytegolgi"
+   ]
+  },
+  {
+   "id": "cell.enterocyte.microvilli",
+   "nodes": [
+    "cellenterocytemicrovilli"
+   ]
+  }
+ ]
+}

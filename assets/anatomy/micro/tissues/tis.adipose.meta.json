@@ -1,0 +1,51 @@
+{
+ "asset_id": "micro-tis-adipose",
+ "micro_id": "tis.adipose",
+ "file": "assets/anatomy/micro/tissues/tis.adipose.glb",
+ "sha256": "e5a3c2cab7b2be6a369330d34bfa960c46573ea21cfc61454256d7d9f2580a6c",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 80 µm",
+ "generator": {
+  "seed": 713,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "assembly",
+   "um_per_m": 80,
+   "seed": 713
+  }
+ },
+ "components": [
+  {
+   "id": "tis.adipose.capillary_1",
+   "nodes": [
+    "capillary_1"
+   ]
+  },
+  {
+   "id": "tis.adipose.capillary_2",
+   "nodes": [
+    "capillary_2"
+   ]
+  },
+  {
+   "id": "tis.adipose.cells_adipocyte",
+   "nodes": [
+    "arrtisadiposeadipocytemembrane",
+    "arrtisadiposeadipocytelipid_droplet",
+    "arrtisadiposeadipocytenucleus"
+   ]
+  },
+  {
+   "id": "tis.adipose.cells_adipocyte2",
+   "nodes": [
+    "arrtisadiposeadipocyte2membrane",
+    "arrtisadiposeadipocyte2lipid_droplet",
+    "arrtisadiposeadipocyte2nucleus"
+   ]
+  }
+ ]
+}

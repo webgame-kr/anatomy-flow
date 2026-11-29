@@ -1,0 +1,71 @@
+{
+ "asset_id": "micro-fu-capillary-types",
+ "micro_id": "fu.capillary_types",
+ "file": "assets/anatomy/micro/functional-units/fu.capillary_types.glb",
+ "sha256": "12f6a644de54a7410420a312b74ab294c033ce00125f88f65f6797fdacd27ca8",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 15 µm",
+ "generator": {
+  "seed": 822,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "capillary_types",
+   "um_per_m": 15,
+   "seed": 822
+  }
+ },
+ "components": [
+  {
+   "id": "fu.capillary_types.continuous_endothelium",
+   "nodes": [
+    "continuous_wall"
+   ]
+  },
+  {
+   "id": "fu.capillary_types.continuous_basement",
+   "nodes": [
+    "continuous_bm"
+   ]
+  },
+  {
+   "id": "fu.capillary_types.fenestrated_endothelium",
+   "nodes": [
+    "fenestrated_wall"
+   ]
+  },
+  {
+   "id": "fu.capillary_types.fenestrated_fenestrae",
+   "nodes": [
+    "fenestrated_fenestrae"
+   ]
+  },
+  {
+   "id": "fu.capillary_types.fenestrated_basement",
+   "nodes": [
+    "fenestrated_bm"
+   ]
+  },
+  {
+   "id": "fu.capillary_types.sinusoid_endothelium",
+   "nodes": [
+    "sinusoid_wall"
+   ]
+  },
+  {
+   "id": "fu.capillary_types.sinusoid_basement",
+   "nodes": [
+    "sinusoid_bm"
+   ]
+  },
+  {
+   "id": "fu.capillary_types.cells_rbc",
+   "nodes": [
+    "arrfucapillary_typesrbccell_body"
+   ]
+  }
+ ]
+}

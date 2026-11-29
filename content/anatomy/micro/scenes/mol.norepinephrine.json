@@ -1,0 +1,122 @@
+{
+ "scene_id": "micro:mol.norepinephrine",
+ "scene_name": "노르아드레날린 — norepinephrine",
+ "level": "MOLECULE",
+ "anatomical_system": "multiple",
+ "description": "PDB CCD LNR 이상 좌표(표준 기하, 실험 구조 아님); 화학식 C8 H11 N O3; 공간 채움 구는 판데르발스 반지름 표시",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/mol.norepinephrine.structures.json",
+ "anchors": "content/anatomy/micro/scenes/mol.norepinephrine.anchors.json",
+ "source": "PDB Chemical Component Dictionary LNR (이상 좌표, CC0)",
+ "license": "CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)",
+ "credits": "분자 구조: RCSB PDB (rcsb.org, CC0) — Chemical Component Dictionary LNR. Berman et al. (2000) Nucleic Acids Res. 28:235. 표면은 원자 반지름 기반 근사. 색은 교육용.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "mol.norepinephrine",
+  "level": "MOLECULE",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 0.1 nm",
+  "model_origin": "REFERENCE_COORDINATES",
+  "verification": "SOURCE_CONFIRMED",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-mol-norepinephrine",
+   "url": "assets/anatomy/micro/molecules/mol.norepinephrine.glb",
+   "load": "lazy",
+   "layers": [
+    "ballstick",
+    "spacefill"
+   ],
+   "bytes": 21276,
+   "triangles": 4140
+  }
+ ],
+ "layers": [
+  {
+   "id": "ballstick",
+   "name_ko": "공-막대",
+   "groups": [
+    "ballstick"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 5
+  },
+  {
+   "id": "spacefill",
+   "name_ko": "원자(공간 채움)",
+   "groups": [
+    "spacefill"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 4
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

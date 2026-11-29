@@ -1,0 +1,56 @@
+{
+ "asset_id": "micro-tis-glandular",
+ "micro_id": "tis.glandular",
+ "file": "assets/anatomy/micro/tissues/tis.glandular.glb",
+ "sha256": "32d8d8a065c4cf3021fdca9af903222e3a46ab90ae757f0fe4b0e58fa43919c5",
+ "level": "TISSUE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 20 µm",
+ "generator": {
+  "seed": 707,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "glandular",
+   "um_per_m": 20,
+   "seed": 707
+  }
+ },
+ "components": [
+  {
+   "id": "tis.glandular.cells_acinus0",
+   "nodes": [
+    "arrtisglandularacinus0membrane",
+    "arrtisglandularacinus0nucleus",
+    "arrtisglandularacinus0nucleolus",
+    "arrtisglandularacinus0granules"
+   ]
+  },
+  {
+   "id": "tis.glandular.cells_acinus1",
+   "nodes": [
+    "arrtisglandularacinus1membrane",
+    "arrtisglandularacinus1nucleus",
+    "arrtisglandularacinus1nucleolus",
+    "arrtisglandularacinus1granules"
+   ]
+  },
+  {
+   "id": "tis.glandular.cells_acinus2",
+   "nodes": [
+    "arrtisglandularacinus2membrane",
+    "arrtisglandularacinus2nucleus",
+    "arrtisglandularacinus2nucleolus",
+    "arrtisglandularacinus2granules"
+   ]
+  },
+  {
+   "id": "tis.glandular.ducts",
+   "nodes": [
+    "ducts"
+   ]
+  }
+ ]
+}

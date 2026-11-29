@@ -1,0 +1,53 @@
+{
+ "asset_id": "micro-fu-endometrium",
+ "micro_id": "fu.endometrium",
+ "file": "assets/anatomy/micro/functional-units/fu.endometrium.glb",
+ "sha256": "6c4a53d0e5af038020b4e2f0dbee0053836b046c3d34040f5d97d4d5410cd957",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
+ "generator": {
+  "seed": 903,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "endometrium",
+   "um_per_m": 400,
+   "seed": 903
+  }
+ },
+ "components": [
+  {
+   "id": "fu.endometrium.myometrium",
+   "nodes": [
+    "myometrium"
+   ]
+  },
+  {
+   "id": "fu.endometrium.basal_layer",
+   "nodes": [
+    "endometrium_basal_layer"
+   ]
+  },
+  {
+   "id": "fu.endometrium.functional_layer",
+   "nodes": [
+    "endometrium_functional_layer"
+   ]
+  },
+  {
+   "id": "fu.endometrium.uterine_glands",
+   "nodes": [
+    "uterine_glands"
+   ]
+  },
+  {
+   "id": "fu.endometrium.spiral_arteries",
+   "nodes": [
+    "spiral_arteries"
+   ]
+  }
+ ]
+}

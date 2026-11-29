@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "scene_id": "mt_c",
+ "description": "활동전위(전기 신호)가 축삭말단에 도착",
+ "marker_size": 0.05,
+ "paths": [
+  {
+   "path_id": "mc.ap",
+   "name_ko": "활동전위 도착 경로(전기 신호, 개념)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      3.25,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      2.25,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      1.25,
+      0.0
+     ]
+    },
+    {
+     "space": "scene",
+     "position": [
+      0.0,
+      0.3,
+      0.0
+     ]
+    }
+   ],
+   "default_speed": 0.6,
+   "verification_status": "CONCEPTUAL",
+   "source": "project concept path (STEP 05-C micro test scene)",
+   "notes": "교육용 경로. 실제 흐름 경로를 측정한 것이 아니다."
+  }
+ ],
+ "actors": [
+  {
+   "actor_id": "ap_signal",
+   "actor_type": "nerve_signal",
+   "model_id": "nerve_signal",
+   "display_size": 0.15,
+   "path_id": "mc.ap",
+   "speed": 0.6,
+   "rotation_mode": "none"
+  }
+ ]
+}

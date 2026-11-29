@@ -1,0 +1,41 @@
+{
+ "asset_id": "micro-org-cytoskeleton",
+ "micro_id": "org.cytoskeleton",
+ "file": "assets/anatomy/micro/organelles/org.cytoskeleton.glb",
+ "sha256": "b65d0c7ca66631c7503c1206519532e3b58da341fc40538aec5a610ce2c4dfa3",
+ "level": "ORGANELLE",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 40 nm",
+ "generator": {
+  "seed": 505,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "cytoskeleton",
+   "um_per_m": 40,
+   "seed": 505
+  }
+ },
+ "components": [
+  {
+   "id": "org.cytoskeleton.microtubule",
+   "nodes": [
+    "tubulin_dimers"
+   ]
+  },
+  {
+   "id": "org.cytoskeleton.actin",
+   "nodes": [
+    "actin_monomers"
+   ]
+  },
+  {
+   "id": "org.cytoskeleton.intermediate_filament",
+   "nodes": [
+    "intermediate_filament"
+   ]
+  }
+ ]
+}

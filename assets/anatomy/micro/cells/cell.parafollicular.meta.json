@@ -1,0 +1,49 @@
+{
+ "asset_id": "micro-cell-parafollicular",
+ "micro_id": "cell.parafollicular",
+ "file": "assets/anatomy/micro/cells/cell.parafollicular.glb",
+ "sha256": "a2591a4d3c849b53782c51f3c9adceb6d2e24968aedc972613304cffc033574a",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 10 µm · 실제 크기 약 14 µm",
+ "generator": {
+  "seed": 1051,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "cell.parafollicular.membrane",
+   "nodes": [
+    "cellparafollicularmembrane"
+   ]
+  },
+  {
+   "id": "cell.parafollicular.nucleus",
+   "nodes": [
+    "cellparafollicularnucleus"
+   ]
+  },
+  {
+   "id": "cell.parafollicular.nucleolus",
+   "nodes": [
+    "cellparafollicularnucleolus"
+   ]
+  },
+  {
+   "id": "cell.parafollicular.mitochondria",
+   "nodes": [
+    "cellparafollicularmitochondria"
+   ]
+  },
+  {
+   "id": "cell.parafollicular.granules",
+   "nodes": [
+    "cellparafolliculargranules"
+   ]
+  }
+ ]
+}

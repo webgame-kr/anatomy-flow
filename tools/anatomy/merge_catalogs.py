@@ -320,6 +320,21 @@ def main():
                 if o['asset_id'] in deployed and not any(x['asset_id'] == o['asset_id'] and x['node'] == o['node'] for x in concept_assets[key]):
                     concept_assets[key].append({'asset_id': o['asset_id'], 'node': o['node'], 'how': 'ATLAS_NODE'})
                     asset_links[o['asset_id']].append({'node': o['node'], 'key': key})
+    # STEP 05-C: 미세 구조 라이브러리 — 모델 개념과 구성 요소 개념(CL·GO·Uberon)을 미세 자산 노드에 잇는다(절차 생성 개념 모델)
+    micro_path = os.path.join(ROOT, 'content', 'anatomy', 'micro', 'catalog.json')
+    if os.path.exists(micro_path):
+        key_of = {v: k for k, v in idmap.items()}
+        for e in jload(micro_path)['entries']:
+            aid = e['asset_ids'][0]
+            if aid not in deployed:
+                continue
+            how = 'MICRO_EXPERIMENTAL' if e['model_origin'] == 'EXPERIMENTAL_STRUCTURE' else 'MICRO_MODEL'
+            pairs = [(e['registry_concept_id'], None)] + [(c['registry_concept_id'], (c['nodes'] or [None])[0]) for c in e['components']]
+            for rid, node in pairs:
+                key = key_of.get(rid) if rid else None
+                if key and not any(x['asset_id'] == aid and x['node'] == node for x in concept_assets[key]):
+                    concept_assets[key].append({'asset_id': aid, 'node': node, 'how': how})
+                    asset_links[aid].append({'node': node, 'key': key})
     converted_elements = defaultdict(set)
     for r in bp['concepts']:
         for aid, node in r['converted_in']:
@@ -510,8 +525,10 @@ def main():
             inside = sorted({a for e in els for a in converted_elements.get(e, ())})
             for a in inside:
                 assets = assets + [{'asset_id': a, 'node': None, 'how': 'CONTAINED_IN_ASSET (따로 선택 불가일 수 있음)'}]
-        elif any(a['how'] == 'CONCEPT_MODEL' for a in assets):
+        elif any(a['how'] in ('CONCEPT_MODEL', 'MICRO_MODEL', 'MICRO_EXPERIMENTAL') for a in assets):
             status = 'CONCEPTUAL'
+            if any(a['how'] in ('MICRO_MODEL', 'MICRO_EXPERIMENTAL') for a in assets):
+                msrc['micro_model'] = sorted({a['asset_id'] for a in assets if a['how'].startswith('MICRO')})[:6]
         elif els:
             status = 'SOURCE_DOWNLOADED'
         elif za_by_key.get(key):
