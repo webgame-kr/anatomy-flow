@@ -10,30 +10,30 @@
 
 | 항목 | 값 |
 |---|---|
-| 미세 모델(장면) | 173 |
+| 미세 모델(장면) | 174 |
 | 수준 CELL | 70 |
 | 수준 ORGANELLE | 8 |
 | 수준 MEMBRANE | 2 |
 | 수준 TISSUE | 19 |
-| 수준 FUNCTIONAL_UNIT | 36 |
+| 수준 FUNCTIONAL_UNIT | 37 |
 | 수준 MOLECULAR_COMPLEX | 20 |
 | 수준 MOLECULE | 18 |
-| 관찰·선택 가능한 구성 요소 | 1,280 |
-| Registry 개념에 연결된 모델 | 127 |
-| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 576 |
+| 관찰·선택 가능한 구성 요소 | 1,306 |
+| Registry 개념에 연결된 모델 | 128 |
+| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 590 |
 | 실험 구조(PDB) | 20 |
 | 표준 좌표(CCD) | 18 |
-| 절차 생성 개념 모델 | 135 |
+| 절차 생성 개념 모델 | 136 |
 | 예측 구조(AlphaFold) | 0 |
 | 영상 기반 | 0 |
 | 전문가 검토 완료 | 0 |
 | JSON 조립 사양 장면 | 6 |
-| 상호작용 지점(Anchor) | 122 |
-| GLB 파일 | 173 |
-| 파일 크기(byte) | 16,515,620 |
-| 저장 삼각형 | 2,588,682 |
+| 상호작용 지점(Anchor) | 130 |
+| GLB 파일 | 174 |
+| 파일 크기(byte) | 16,630,488 |
+| 저장 삼각형 | 2,607,902 |
 | 기준 목록 항목 | 139 |
-|   └ 모델 있음 | 129 |
+|   └ 모델 있음 | 130 |
 
 ## 2. 기준 목록(요구서 6~23장)
 
@@ -67,7 +67,7 @@
 | 구조 | 상태 | 모델 |
 |---|---|---|
 | 적혈구 | 있음 | cell.erythrocyte |
-| 혈소판 | 있음 | cell.platelet, fu.wound_healing_stages, tis.blood |
+| 혈소판 | 있음 | cell.platelet, fu.atherosclerosis_stages, fu.wound_healing_stages |
 | 백혈구 5종 | 있음 | cell.neutrophil, fu.wound_healing_stages, tis.blood |
 | 대식세포 | 있음 | cell.macrophage |
 | 림프구 T·B·NK | 있음 | cell.nk_cell |
@@ -76,7 +76,7 @@
 | 가지세포 | 있음 | cell.dendritic_cell, cell.neuron_multipolar |
 | 상피세포 | 있음 | cell.squamous_epithelial |
 | 내피세포 | 있음 | cell.endothelial, fu.blood_brain_barrier |
-| 섬유아세포 | 있음 | cell.fibroblast, fu.wound_healing_stages, tis.loose_ct |
+| 섬유아세포 | 있음 | cell.fibroblast, fu.atherosclerosis_stages, fu.wound_healing_stages |
 | 지방세포 | 있음 | cell.adipocyte, fu.skin, tis.adipose |
 | 근육세포 3종 | 있음 | cell.cardiomyocyte, tis.cardiac_muscle |
 | 뼈세포 3종 | 있음 | cell.osteoclast, fu.bone_tissue |
@@ -179,7 +179,7 @@
 | 심장근 조직(사이원판) | 있음 | tis.cardiac_muscle |
 | 혈액 | 있음 | tis.blood |
 | 판막 조직 | 없음 |  |
-| 죽상경화반(병태) | 없음 |  |
+| 죽상경화반(병태) | 있음 | fu.atherosclerosis_stages |
 
 ### 신경계
 
@@ -396,6 +396,7 @@
 | `fu.pressure_injury_stages` | 욕창(압력손상) 단계 비교 — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 36 | 23,084 | 50 |
 | `fu.burn_depth` | 화상 깊이(1·2·3도) — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 15 | 8,776 | 21 |
 | `fu.wound_healing_stages` | 상처치유 3단계 — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 19 | 16,068 | 78 |
+| `fu.atherosclerosis_stages` | 죽상경화 진행 4단계 — 병태 동맥 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 26 | 19,220 | 112 |
 | `mol.hemoglobin_deoxy` | 헤모글로빈(탈산소형) | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 11 | 67,532 | 401 |
 | `mol.hemoglobin_oxy` | 헤모글로빈(산소형) | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 9 | 45,996 | 243 |
 | `mol.na_k_atpase` | Na⁺/K⁺-ATPase | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 15 | 120,396 | 1143 |

@@ -1,0 +1,195 @@
+{
+ "generated_by": "tools/anatomy/atlas_coverage.py",
+ "date": "2026-11-30",
+ "metrics": [
+  {
+   "id": "registered_structures",
+   "name_ko": "등록된 전체 해부학 구조",
+   "value": 17419,
+   "denominator": null,
+   "scope": "전신 해부학 Registry(모델 없는 개념 포함)"
+  },
+  {
+   "id": "model_structures",
+   "name_ko": "실제 3D 모델이 있는 Atlas 구조",
+   "value": 2939,
+   "denominator": 17419,
+   "scope": "등록된 전체 구조(Atlas 구조는 모델이 있는 것 위주로 만든 목록)"
+  },
+  {
+   "id": "observable_in_browser",
+   "name_ko": "브라우저에서 불러와 볼 수 있는 구조(모델 파일 존재 확인)",
+   "value": 2939,
+   "denominator": 2940,
+   "scope": "Atlas 구조 목록"
+  },
+  {
+   "id": "selectable_leaf",
+   "name_ko": "독립 선택 가능한 개별 구조",
+   "value": 2221,
+   "denominator": 2221,
+   "scope": "Atlas 개별 모델 구조"
+  },
+  {
+   "id": "korean_named",
+   "name_ko": "한글 이름이 확정된 구조",
+   "value": 241,
+   "denominator": 2940,
+   "scope": "Atlas 구조 목록"
+  },
+  {
+   "id": "organs_with_internal",
+   "name_ko": "하위 구조 2개 이상으로 나눠 볼 수 있는 주요 장기",
+   "value": 7,
+   "denominator": 15,
+   "scope": "교재 요약 카드가 있는 주요 장기"
+  },
+  {
+   "id": "connectivity_structures",
+   "name_ko": "연결 관계가 있는 Atlas 구조",
+   "value": 494,
+   "denominator": 2940,
+   "scope": "Atlas 구조 목록"
+  },
+  {
+   "id": "route_structures",
+   "name_ko": "경로 탐색 그래프에 있는 Atlas 구조",
+   "value": 205,
+   "denominator": 2940,
+   "scope": "Atlas 구조 목록"
+  },
+  {
+   "id": "micro_zoom",
+   "name_ko": "미세 구조로 이어지는 Atlas 구조",
+   "value": 27,
+   "denominator": 2940,
+   "scope": "Atlas 구조 목록"
+  },
+  {
+   "id": "micro_zoom_organs",
+   "name_ko": "미세 구조로 이어지는 주요 장기",
+   "value": 14,
+   "denominator": 15,
+   "scope": "교재 요약 카드가 있는 주요 장기"
+  },
+  {
+   "id": "organs_with_lesson",
+   "name_ko": "실행 가능한 기전 학습이 있는 주요 장기",
+   "value": 3,
+   "denominator": 15,
+   "scope": "교재 요약 카드가 있는 주요 장기"
+  },
+  {
+   "id": "mechanisms_playable",
+   "name_ko": "타이핑 학습을 실행할 수 있는 기전",
+   "value": 6,
+   "denominator": 21,
+   "scope": "Atlas에 연결한 기전"
+  },
+  {
+   "id": "textbook_cards",
+   "name_ko": "교재·강의 쪽을 근거로 요약한 장기·공통 카드",
+   "value": 18,
+   "denominator": null,
+   "scope": "자체 작성 요약 카드 수"
+  },
+  {
+   "id": "textbook_checked_items",
+   "name_ko": "교재·강의와 대조한 구조 항목",
+   "value": 75,
+   "denominator": 86,
+   "scope": "ANATOMY_STRUCTURE_AUDIT.csv 행"
+  },
+  {
+   "id": "textbook_missing",
+   "name_ko": "교재에 있으나 만들지 못한 항목",
+   "value": 9,
+   "denominator": 86,
+   "scope": "ANATOMY_STRUCTURE_AUDIT.csv 행"
+  },
+  {
+   "id": "expert_reviewed",
+   "name_ko": "전문가 검토 완료",
+   "value": 0,
+   "denominator": 2940,
+   "scope": "Atlas 구조 목록"
+  }
+ ],
+ "organs": [
+  {
+   "title": "심장",
+   "leaf_structures": 17,
+   "micro_models": 1
+  },
+  {
+   "title": "허파(폐)",
+   "leaf_structures": 6,
+   "micro_models": 2
+  },
+  {
+   "title": "기관",
+   "leaf_structures": 0,
+   "micro_models": 2
+  },
+  {
+   "title": "콩팥(신장)",
+   "leaf_structures": 0,
+   "micro_models": 1
+  },
+  {
+   "title": "방광",
+   "leaf_structures": 0,
+   "micro_models": 1
+  },
+  {
+   "title": "간",
+   "leaf_structures": 23,
+   "micro_models": 1
+  },
+  {
+   "title": "위",
+   "leaf_structures": 0,
+   "micro_models": 1
+  },
+  {
+   "title": "작은창자(소장)",
+   "leaf_structures": 7,
+   "micro_models": 0
+  },
+  {
+   "title": "이자(췌장)",
+   "leaf_structures": 3,
+   "micro_models": 1
+  },
+  {
+   "title": "뇌",
+   "leaf_structures": 30,
+   "micro_models": 2
+  },
+  {
+   "title": "피부",
+   "leaf_structures": 0,
+   "micro_models": 1
+  },
+  {
+   "title": "눈",
+   "leaf_structures": 8,
+   "micro_models": 1
+  },
+  {
+   "title": "갑상샘",
+   "leaf_structures": 0,
+   "micro_models": 1
+  },
+  {
+   "title": "가로막(횡격막)",
+   "leaf_structures": 0,
+   "micro_models": 1
+  },
+  {
+   "title": "대동맥",
+   "leaf_structures": 1,
+   "micro_models": 1
+  }
+ ]
+}

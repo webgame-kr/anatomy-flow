@@ -17,6 +17,7 @@ export function createSelectionController({ renderer, camera, registry, material
   let down = null;
   let hoverQueued = null;
   let enabled = true;
+  let seeThrough = 0;          // STEP 05-E: 이 값보다 투명한 구조는 뒤의 불투명 구조에 선택을 양보(0 = 끔, 기존 동작)
 
   const selectBox = new THREE.BoxHelper(undefined, 0x2f6fde);
   selectBox.visible = false;
@@ -35,6 +36,9 @@ export function createSelectionController({ renderer, camera, registry, material
     const meshes = registry.allMeshes().filter(isShown);
     const hits = raycaster.intersectObjects(meshes, false);
     const planes = getClipPlanes ? getClipPlanes() : null;
+    // STEP 05-E: 반투명(투명도 낮춤·고스트) 표층 구조 뒤에 불투명 구조가 있으면 뒤의 것을 고른다.
+    //   반투명 구조만 맞으면 그 구조를 고른다(투명 피부 자체도 선택 가능).
+    let firstSeeThrough = null;
     for (const hit of hits) {
       // 단면으로 잘려 보이지 않는 부분은 건너뛴다
       const mats = Array.isArray(hit.object.material) ? hit.object.material : [hit.object.material];
@@ -42,9 +46,11 @@ export function createSelectionController({ renderer, camera, registry, material
       if (clip && clip.length && planes && clip.some((p) => p.distanceToPoint(hit.point) < 0)) continue;
       if (mats.every((m) => m.opacity <= 0.02)) continue;
       const id = registry.resolvePick(hit.object, level);
-      if (id) return id;
+      if (!id) continue;
+      if (seeThrough > 0 && mats.every((m) => m.transparent && m.opacity < seeThrough)) { if (!firstSeeThrough) firstSeeThrough = id; continue; }
+      return id;
     }
-    return null;
+    return firstSeeThrough;
   }
 
   function select(id) {
@@ -133,6 +139,7 @@ export function createSelectionController({ renderer, camera, registry, material
     onHover(fn) { listeners.hover.add(fn); },
     setLevel(v) { level = v === 'model' ? 'model' : 'part'; },
     setEnabled(v) { enabled = v; if (!v) setHover(null); },
+    setSeeThrough(v) { seeThrough = Number(v) || 0; },
     get selectedId() { return selectedId; },
     get hoverId() { return hoverId; },
     get level() { return level; },

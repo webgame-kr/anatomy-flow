@@ -124,7 +124,7 @@
 | H | 림프순환 | INSUFFICIENT_EVIDENCE | 0 | 7 | 4 |
 | I | 근수축 | MISSING_RULE | 0 | 3 | 2 |
 | J | 상처 치유 | MISSING_RULE | 0 | 0 | 0 |
-| K | 죽상경화 | MISSING_ASSET | 0 | 0 | 0 |
+| K | 죽상경화 | PARTIALLY_READY | 0 | 0 | 0 |
 | L | 감각 전달(시각·평형) | PARTIALLY_READY | 0 | 7 | 5 |
 | M | 혈액뇌장벽 | PARTIALLY_READY | 0 | 1 | 0 |
 | N | 세포내이입 | MISSING_ASSET | 0 | 0 | 0 |

@@ -1777,6 +1777,28 @@
    ],
    "condition": "PATHOLOGY",
    "note": "근거: 상처간호 강의 p5. 정상 피부와 별도 모델"
+  },
+  {
+   "id": "fu.atherosclerosis_stages",
+   "builder": "atherosclerosis_stages",
+   "ko": "죽상경화 진행 4단계 — 병태 동맥",
+   "en": "atherosclerosis progression (stages A–D)",
+   "um_per_m": 600,
+   "unit": "µm",
+   "seed": 1105,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "cardiovascular"
+   ],
+   "uberon": "artery",
+   "parents": [
+    "fu.vessel_walls"
+   ],
+   "mechanisms": [
+    "cv.atherosclerosis"
+   ],
+   "condition": "PATHOLOGY",
+   "note": "근거: 약리학 강의(심혈관계 약물2) p5 그림 40.2, p24. 정상 혈관벽 모델(fu.vessel_walls)과 별도 모델"
   }
  ]
 }

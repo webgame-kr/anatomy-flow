@@ -36,7 +36,7 @@
    "trigger": "조직 손상", "routes": [], "pathology": ["path.wound_healing"], "interfaces": [], "micro": ["fu.wound_healing_stages", "fu.skin"], "molecules": [], "state_variables": [], "animations": [],
    "evidence": [["R.W", "p5"]], "missing_rules": ["단계 전환·병렬 이벤트 타임라인 없음"], "limitations": "기간은 고정하지 않음"},
   {"mechanism_id": "mx.K_atherosclerosis", "test": "K", "name_ko": "죽상경화", "name_en": "atherosclerosis", "pattern": "PATHOLOGY", "registry_mechanism": null,
-   "trigger": "-", "routes": [], "interfaces": [], "micro": ["fu.atherosclerotic_plaque"], "molecules": [], "state_variables": [], "animations": [], "evidence": [], "limitations": "모델·자료 없음(05-C+ 미확보)"},
+   "trigger": "-", "routes": [], "interfaces": [], "micro": ["fu.atherosclerosis_stages", "fu.vessel_walls"], "molecules": [], "state_variables": [], "animations": [], "evidence": [["R.P10", "p5 그림 40.2"], ["R.P10", "p24"], ["R.HA6", "p32"]], "limitations": "단계별 정지 장면(05-E 교육용 개념 모델)만 있다. 단계 전환 애니메이션·혈류 영향 규칙 없음. 실제 환자의 진행을 예측하지 않음"},
   {"mechanism_id": "mx.L_sensory", "test": "L", "name_ko": "감각 전달(시각·평형)", "name_en": "sensory transduction", "pattern": "SEQUENTIAL", "registry_mechanism": null,
    "trigger": "빛·머리 기울임", "routes": [["ana.retinal_rod_cell", "ana.cranial_nerve_ii", "action potential"], ["평형모래막", "다리뇌", "mechanical stimulus"]], "interfaces": [], "micro": ["fu.retina", "fu.vestibular_macula"],
    "molecules": [], "state_variables": [], "animations": [], "evidence": [["R.N4", "p26–29, p46–49"]], "limitations": "청각 털세포 모델 없음"},

@@ -14,6 +14,8 @@ export function createAnatomyManager(ctx) {
   let selected = null;
   const listeners = new Set();
   const loading = new Map();         // asset id → Promise
+  const failed = new Map();          // STEP 05-E: asset id → { kind: NETWORK|CORRUPT, message }
+  let focusToken = 0;                // STEP 05-E: 빠르게 다른 구조를 고르면 늦게 끝난 이전 초점 이동을 버린다
   const selectBox = new THREE.Box3Helper(new THREE.Box3(), 0x2f6fde);
   selectBox.visible = false;
   selectBox.material.depthTest = false;
@@ -34,11 +36,31 @@ export function createAnatomyManager(ctx) {
     await Promise.all(workers);
   }
 
-  async function loadScene(url) {
+  // STEP 05-E: compareUrl — 정상·병태 비교용 두 번째 미세 장면을 같은 장면에 나란히 합친다.
+  //   비교 장면의 레이어·구조 그룹은 'cmp.' 접두어로 분리한다(같은 이름의 레이어가 함께 켜지지 않게). 원본 파일은 바꾸지 않는다.
+  async function loadScene(url, { compareUrl = null } = {}) {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`장면 정의를 읽지 못했습니다: ${url} (${res.status})`);
     sceneDef = await res.json();
     const structures = await (await fetch(sceneDef.object_mapping, { cache: 'no-cache' })).json();
+    sceneDef.compare = null;
+    if (compareUrl) {
+      const r2 = await fetch(compareUrl, { cache: 'no-cache' });
+      if (!r2.ok) throw new Error(`비교 장면을 읽지 못했습니다: ${compareUrl} (${r2.status})`);
+      const def2 = await r2.json();
+      const st2 = await (await fetch(def2.object_mapping, { cache: 'no-cache' })).json();
+      const pre = (g) => `cmp.${g}`;
+      for (const s of st2.structures) {
+        s.anatomical_group = pre(s.anatomical_group);
+        if (s.layer_groups) s.layer_groups = s.layer_groups.map(pre);
+        s.compare_side = 'right';
+        structures.structures.push(s);
+      }
+      for (const s of structures.structures) if (!s.compare_side) s.compare_side = 'left';
+      sceneDef = { ...sceneDef, assets: [...sceneDef.assets, ...def2.assets.map((a) => ({ ...a, layers: (a.layers || []).map(pre), compare: true }))],
+        layers: [...sceneDef.layers, ...def2.layers.map((l) => ({ ...l, id: pre(l.id), groups: l.groups.map(pre), name_ko: `[비교] ${l.name_ko}` }))],
+        compare: { def: def2, asset_ids: def2.assets.map((a) => a.asset_id) } };
+    }
     anatomy.load(structures);
     for (const a of sceneDef.assets) assetUrl.set(a.asset_id, a.url);
     layers.clear();
@@ -82,6 +104,7 @@ export function createAnatomyManager(ctx) {
     const first = new Set();
     for (const [id, l] of layers) if (l.visible && !l.def.kind) assetsOfLayer(id).forEach((a) => first.add(a));
     await runLimited([...first].filter((a) => !registry.has(a)), ensureAsset);
+    layoutCompare();
     apply();
     const ms = Math.round(performance.now() - t0);
     emit('ready', { ms });
@@ -108,17 +131,26 @@ export function createAnatomyManager(ctx) {
     if (!url) { log(`장면 정의에 없는 자산: ${assetId}`, 'error'); return false; }
     const job = (async () => {
       const t0 = performance.now();
+      failed.delete(assetId);
+      emit('asset-status', { assetId, state: 'loading' });
       try {
         const result = await loader.loadUrl(url, assetId);
         if (!registry.has(assetId)) scenes.addModel(result, assetId, { display_name: assetId });
+        placeCompare(assetId);
         anatomy.resolve();
         // 꺼진 레이어의 자산을 다른 이유(예: 경로 점)로 불러와도 레이어 표시 상태를 따르게 한다 (STEP 04-B+)
         apply({ silent: true });
         log(`지연 로딩: ${assetId} ${Math.round(performance.now() - t0)}ms`);
         emit('assets', { assetId });
+        emit('asset-status', { assetId, state: 'ready' });
         return true;
       } catch (err) {
-        log(`모델을 불러오지 못했습니다 (${assetId}): ${err.message}`, 'error');
+        // STEP 05-E: 실패 원인을 남기고(네트워크·파일 손상 구분) 다시 시도할 수 있게 한다. 전체 화면은 멈추지 않는다.
+        const msg = String(err && err.message || err);
+        const kind = /fetch|network|Failed to|404|HTTP/i.test(msg) ? 'NETWORK' : 'CORRUPT';
+        failed.set(assetId, { kind, message: msg, at: Date.now() });
+        log(`모델을 불러오지 못했습니다 (${assetId}): ${msg}`, 'error');
+        emit('asset-status', { assetId, state: 'error', kind, message: msg });
         return false;
       } finally {
         loading.delete(assetId);
@@ -126,6 +158,61 @@ export function createAnatomyManager(ctx) {
     })();
     loading.set(assetId, job);
     return job;
+  }
+
+  // STEP 05-E 정상·병태 비교: 비교 자산을 기본 모델 오른쪽에 나란히 놓는다(두 모델 모두 독립 확대 장면, 같은 카메라).
+  function layoutCompare() {
+    if (!sceneDef || !sceneDef.compare) return false;
+    const baseIds = sceneDef.assets.filter((a) => !a.compare).map((a) => a.asset_id).filter((a) => registry.has(a));
+    const cmpIds = sceneDef.compare.asset_ids.filter((a) => registry.has(a));
+    if (!baseIds.length || !cmpIds.length) return false;
+    const base = new THREE.Box3();
+    for (const a of baseIds) base.expandByObject(registry.get(a).object3D);
+    // 두 장면의 배율(1 장면 m = 실제 몇 µm)이 다르면 비교 모델 크기를 맞춘다 → 같은 배율로 나란히
+    const um = (d) => { const m = /실제 ([\d.]+) µm/.exec((d && d.scale_note) || ''); return m ? Number(m[1]) : null; };
+    const uBase = um(sceneDef.micro);
+    const uCmp = um(sceneDef.compare.def.micro);
+    const ratio = uBase && uCmp ? uCmp / uBase : 1;
+    sceneDef.compare.scale_ratio = ratio;
+    for (const a of cmpIds) { registry.get(a).object3D.position.x = 0; registry.get(a).object3D.scale.setScalar(ratio); }
+    const cmp = new THREE.Box3();
+    for (const a of cmpIds) { registry.get(a).object3D.updateMatrixWorld(true); cmp.expandByObject(registry.get(a).object3D); }
+    const gap = Math.max(base.getSize(new THREE.Vector3()).x, 0.2) * 0.25;
+    const dx = base.max.x - cmp.min.x + gap;
+    for (const a of cmpIds) { registry.get(a).object3D.position.x = dx; registry.get(a).object3D.updateMatrixWorld(true); }
+    return true;
+  }
+  function placeCompare(assetId) {
+    if (sceneDef && sceneDef.compare) layoutCompare();
+    return assetId;
+  }
+
+  // STEP 05-E 관찰 상태 스냅샷(가상 해부 Undo·Redo, 사용자 Preset). 시각 상태만 — 생리 상태와 무관하다.
+  function snapshot() {
+    return {
+      hidden: [...hidden], opacity: [...opacityOf.entries()],
+      layers: [...layers.entries()].filter(([, l]) => !l.def.kind).map(([id, l]) => [id, l.visible, l.opacity]),
+      isolated: materials.isolatedId || null, ghost: materials.ghostId || null,
+    };
+  }
+  async function restoreSnapshot(snap, { loadAssets = true } = {}) {
+    if (!snap) return;
+    hidden.clear();
+    for (const id of snap.hidden || []) hidden.add(id);
+    opacityOf.clear();
+    for (const [id, v] of snap.opacity || []) opacityOf.set(id, v);
+    for (const [id, vis, op] of snap.layers || []) { const l = layers.get(id); if (l) { l.visible = vis; l.opacity = op; } }
+    if (loadAssets) {
+      const need = new Set();
+      for (const [id, l] of layers) if (l.visible && !l.def.kind) assetsOfLayer(id).forEach((a) => need.add(a));
+      await runLimited([...need].filter((a) => !registry.has(a)), ensureAsset);
+    }
+    apply();
+    emit('layer', { restored: true });
+  }
+  function setStructuresVisible(ids, visible) {
+    for (const id of ids) { if (visible) hidden.delete(id); else hidden.add(id); }
+    apply();
   }
 
   async function ensureLayerAssets(layerId) {
@@ -224,13 +311,16 @@ export function createAnatomyManager(ctx) {
   async function focus(id, direction = null) {
     const s = anatomy.get(id);
     if (!s) return false;
+    const token = ++focusToken;
     if (anatomy.objectIdsOf(id).length === 0) {
       // 지연 로딩 레이어의 구조면 불러온 뒤 초점
       await runLimited(s.asset_ids.filter((a) => !registry.has(a)), ensureAsset);
     }
+    if (token !== focusToken) return false;      // 그 사이 다른 구조를 골랐다
     // 꺼진 레이어의 구조에 초점을 맞추면 그 레이어를 켠다 (구조가 속한 레이어 중 켜진 것이 하나도 없을 때)
     const ls = layersOf(id);
-    if (ls.length && !ls.some((l) => l.visible)) await setLayerVisible(ls[0].id, true);
+    if (ls.length && !ls.some((l) => l.visible)) await setLayerVisible((ls.find((l) => l.id !== 'alternates') || ls[0]).id, true);
+    if (token !== focusToken) return false;
     const box = anatomy.worldBox(id);
     if (box.isEmpty()) return false;
     return camera.focusBox(box, { direction: direction ? camera.directionOf(direction) : null });
@@ -330,6 +420,14 @@ export function createAnatomyManager(ctx) {
     restoreAll,
     soloLayers,
     presetLayers: (ids) => { layerPreset = new Set(ids); },
+    snapshot,
+    restoreSnapshot,
+    setStructuresVisible,
+    layoutCompare,
+    failedAssets: () => [...failed.entries()].map(([id, f]) => ({ asset_id: id, ...f })),
+    loadingAssets: () => [...loading.keys()],
+    retryFailed: async () => { const ids = [...failed.keys()]; await runLimited(ids, ensureAsset); apply(); return ids.length; },
+    hiddenList: () => [...hidden],
     neighbors,
     layersOf: (id) => layersOf(id).map((l) => l.id),
     assetsOfLayer,

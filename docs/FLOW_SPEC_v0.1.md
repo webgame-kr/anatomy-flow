@@ -604,3 +604,21 @@ v0.1 형식은 그대로 쓸 수 있다(`version` 생략 = 1). `"version": 2`이
   - 원본: `tools/anatomy/connectivity/mechanisms.json`
   - 검사기: `tools/anatomy/mechanism_resolver.py`. Route Finder로 경로를 실제로 탐색해 판정한다.
   - 판정 종류: READY · PARTIALLY_READY · MISSING_ASSET · MISSING_CONNECTION · MISSING_PATH · MISSING_ANIMATION · MISSING_RULE · INSUFFICIENT_EVIDENCE · BLOCKED
+
+## 12. Atlas 학습 데이터 (STEP 05-E)
+
+`content/anatomy/atlas/learning.json`(생성물, `make_atlas_learning.py`).
+
+| 필드 | 내용 |
+|---|---|
+| `organs[]` | `ids`(anatomical_id), `location`·`structure`·`function`·`clinical`(자체 작성), `evidence[{alias,page,label}]`, `mechanisms[]`, `micro[]` |
+| `groups[]` | 계통 공통 설명(`groups` = anatomical_group) |
+| `mechanisms{id}` | `lesson`(있을 때만 학습 가능), `readiness`, `routes`, `micro`, `micro_missing` |
+| `pathology_pairs[]` | `normal`·`pathology`(미세 id), `summary`, `changes`, `variables`, `hide_layers`, `evidence` |
+| `presets[]` | `layers`, `opacity`, `view`, `direction` |
+| `explode_sets[]` | 상위 구조가 없는 분해 묶음(`ids`, `basis`) |
+| `quiz` | `structures`(answers), `relations`, `sequences`(`ask` = 물어볼 자리), `functions`, `pathology` |
+
+Atlas URL: `?layers=` `?view=` `?dir=` `?focus=` `?mode=` `?tool=section|dissect|explode|compare|route|view` `?quiz=1` `?route=` `?compare=`.
+Play URL 추가: `from=atlas`, `anatomical_id`, `mechanism_id`, `return`(explorer.html 상대 주소만).
+퀴즈 API: `anatomy_quiz.load(bank)`, `make({scope,types,count})`, `answer(value)`, `summary()`.

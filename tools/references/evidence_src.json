@@ -42,7 +42,7 @@
    "label": "내분비생리 강의",
    "source_type": "LECTURE",
    "subject": "간호생리학",
-   "how": "텍스트(p3–65) 열람",
+   "how": "텍스트(p3–65) 열람 · 05-E: p21 쪽 이미지 열람",
    "reference_id": "ref.70a97040b7"
   },
   "R.ET": {
@@ -56,7 +56,7 @@
    "label": "소화생리 강의",
    "source_type": "LECTURE",
    "subject": "간호생리학",
-   "how": "텍스트 p32–33 열람",
+   "how": "텍스트 p32–33 열람 · 05-E: p7, p10 열람",
    "reference_id": "ref.b519612103"
   },
   "R.W": {
@@ -105,14 +105,14 @@
    "label": "건강사정 강의: 흉곽과 폐",
    "source_type": "LECTURE",
    "subject": "건강사정",
-   "how": "텍스트 p5–6 열람",
+   "how": "텍스트 p5–6 열람 · 05-E: p7 열람",
    "reference_id": "ref.14d5ec5b7c"
   },
   "R.HA6": {
    "label": "건강사정 강의: 심장과 혈관",
    "source_type": "LECTURE",
    "subject": "건강사정",
-   "how": "STEP 04-A 대조(CARDIOVASCULAR_CONTENT_AUDIT) 쪽",
+   "how": "STEP 04-A 대조(CARDIOVASCULAR_CONTENT_AUDIT) 쪽 · 05-E: 텍스트 p2–3, p16, p32 열람",
    "reference_id": "ref.cc2e4f0ea5"
   },
   "R.AT": {
@@ -126,8 +126,50 @@
    "label": "기본간호학 강의: 배뇨요구",
    "source_type": "LECTURE",
    "subject": "기본간호학",
-   "how": "텍스트 p4–7 열람",
+   "how": "텍스트 p4–7 열람 · 05-E: p2 열람",
    "reference_id": "ref.d5a0d9dd5d"
+  },
+  "R.P10": {
+   "label": "약리학 강의: 심혈관계 약물2(죽상경화)",
+   "source_type": "LECTURE",
+   "subject": "약리학",
+   "how": "쪽 이미지 p5(그림 40.2) + 텍스트 p23–24 열람",
+   "reference_id": "ref.f042aa54e4"
+  },
+  "R.HA3": {
+   "label": "건강사정 강의: 피부·머리·목",
+   "source_type": "LECTURE",
+   "subject": "건강사정",
+   "how": "텍스트 p2–3 열람",
+   "reference_id": "ref.816aa5e252"
+  },
+  "R.HA4": {
+   "label": "건강사정 강의: 눈·귀·코",
+   "source_type": "LECTURE",
+   "subject": "건강사정",
+   "how": "텍스트 p3–4 열람",
+   "reference_id": "ref.6a59db6980"
+  },
+  "R.HA7": {
+   "label": "건강사정 강의: 유방·복부",
+   "source_type": "LECTURE",
+   "subject": "건강사정",
+   "how": "텍스트 p24–28 열람",
+   "reference_id": "ref.0457048324"
+  },
+  "R.HA8": {
+   "label": "건강사정 강의: 근골격계",
+   "source_type": "LECTURE",
+   "subject": "건강사정",
+   "how": "텍스트 p5–6 열람",
+   "reference_id": "ref.81eb0ab915"
+  },
+  "R.HA9": {
+   "label": "건강사정 강의: 신경계 1",
+   "source_type": "LECTURE",
+   "subject": "건강사정",
+   "how": "텍스트 p4–5 열람",
+   "reference_id": "ref.f57c066774"
   }
  },
  "audit": [
@@ -859,6 +901,51 @@
    "SOURCE_INSUFFICIENT",
    "NOT_MADE",
    "심혈관 해부 강의 자료 없음(기존 MISSING_MATERIALS)"
+  ],
+  [
+   "fu.atherosclerosis_stages",
+   "A 내피 손상(단핵구·혈소판 부착, 지질 유입)",
+   "R.P10",
+   "p5 그림 40.2A",
+   "NEW_MODEL",
+   "ADDED",
+   "정상 혈관벽(fu.vessel_walls)과 별도 병태 모델"
+  ],
+  [
+   "fu.atherosclerosis_stages",
+   "B 지방줄무늬(지질 축적·거품세포·민무늬근육 이동)",
+   "R.P10",
+   "p5 그림 40.2B",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.atherosclerosis_stages",
+   "C 섬유판(지질 고임·콜라겐 덮개)",
+   "R.P10",
+   "p5 그림 40.2C",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.atherosclerosis_stages",
+   "D 복합 병변(얇아진 덮개·혈전)",
+   "R.P10",
+   "p5 그림 40.2D",
+   "NEW_MODEL",
+   "ADDED",
+   ""
+  ],
+  [
+   "fu.atherosclerosis_stages",
+   "혈관벽 층 이름(내피·속막·중간막·바깥막)",
+   "R.P10",
+   "p5 그림 40.2A",
+   "TERM_MISMATCH",
+   "FIXED",
+   "교재 그림 용어로 부품 이름 작성(정상 모델 fu.vessel_walls는 내막·중막·외막 — 같은 층, 용어만 다름)"
   ]
  ],
  "terms": [

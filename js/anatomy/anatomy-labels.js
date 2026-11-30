@@ -11,12 +11,22 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
   container.appendChild(layer);
   const els = new Map();        // anatomical_id → { el, w, h }
   let mode = 'both';            // ko | en | both
-  let scope = 'major';          // all | major | selected | off
+  let scope = 'major';          // all | major | selected | off | system(현재 계통 주요 구조) | custom(사용자 지정)
   let major = new Set();
+  // STEP 05-E 학습자 라벨: 사용자 지정·현재 계통 목록·퀴즈 숨김(정답 라벨)·가림 판정·작은 구조 생략
+  let custom = new Set();
+  let systemList = () => [];
+  let quizHidden = new Set();
+  let occlusion = null;          // (id, Vector3 world) → true면 다른 구조 뒤에 가려짐
+  const occluded = new Set();
+  let occAt = 0;
+  let occIx = 0;
+  let minPx = 10;
   let selected = null;
   let hover = null;
   const v = new THREE.Vector3();
   const camPos = new THREE.Vector3();
+  const sz = new THREE.Vector3();
 
   function text(s) {
     if (mode === 'ko') return s.name_ko;
@@ -48,7 +58,8 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
   function wanted() {
     if (scope === 'off') return [];
     if (scope === 'selected') return [selected, hover].filter(Boolean);
-    const base = scope === 'all' ? anatomy.list().map((s) => s.anatomical_id) : [...major];
+    const base = scope === 'all' ? anatomy.list().map((s) => s.anatomical_id)
+      : scope === 'custom' ? [...custom] : scope === 'system' ? systemList() : [...major];
     const set = new Set(base);
     if (selected) set.add(selected);
     if (hover) set.add(hover);
@@ -62,11 +73,24 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
     const H = rect.height;
     camera.getWorldPosition(camPos);
     const items = [];
+    const now = performance.now();
+    // 가림 검사는 광선을 쏘므로 120ms마다 라벨 하나씩만 돌아가며 한다
+    const recheck = occlusion && now - occAt > 120;
+    let checkId = null;
+    if (recheck) { occAt = now; const ids = [...els.keys()].filter((k) => !els.get(k).el.hidden); checkId = ids.length ? ids[occIx++ % ids.length] : null; }
     for (const id of wanted()) {
+      if (quizHidden.has(id)) continue;
       if (!anatomy.isVisible(id)) continue;
       const box = anatomy.worldBox(id, true);
       if (box.isEmpty()) continue;
       box.getCenter(v);
+      if (id === checkId) { if (occlusion(id, v.clone())) occluded.add(id); else occluded.delete(id); }
+      // 화면에서 아주 작게 보이는 구조(먼 거리)는 주요 라벨이어도 생략(선택·hover는 항상)
+      if (id !== selected && id !== hover && minPx > 0) {
+        const r = box.getSize(sz).length() / 2;
+        const px = (r / Math.max(v.distanceTo(camPos), 1e-6)) * (H / 2) / Math.tan((camera.fov * Math.PI) / 360);
+        if (px < minPx) continue;
+      }
       const dist = v.distanceTo(camPos);
       v.project(camera);
       if (v.z > 1 || v.z < -1) continue;                         // 카메라 뒤 또는 시야 밖(깊이)
@@ -91,6 +115,7 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
       item.el.style.transform = `translate(${Math.round(r.x)}px, ${Math.round(r.y)}px)`;
       item.el.classList.toggle('sel', it.id === selected);
       item.el.classList.toggle('hov', it.id === hover && it.id !== selected);
+      item.el.classList.toggle('occ', occluded.has(it.id) && it.id !== selected);
     }
     for (const [id, item] of els) item.el.hidden = !shown.has(id);
     return shown.size;
@@ -104,6 +129,13 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
     setSelected(id) { selected = id; },
     setHover(id) { hover = id; },
     setVisible(on) { layer.hidden = !on; },
+    setCustom(list) { custom = new Set(list || []); },
+    toggleCustom(id) { if (custom.has(id)) custom.delete(id); else custom.add(id); return custom.has(id); },
+    get custom() { return [...custom]; },
+    setSystemList(fn) { systemList = fn; },
+    setQuizHidden(list) { quizHidden = new Set(list || []); },
+    setOcclusion(fn) { occlusion = fn; occluded.clear(); },
+    setMinPixels(px) { minPx = px; },
     clear() { for (const item of els.values()) item.el.remove(); els.clear(); },
     get count() { return [...els.values()].filter((i) => !i.el.hidden).length; },
     get mode() { return mode; },

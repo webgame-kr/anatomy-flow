@@ -12,12 +12,14 @@ const PRESETS = {
   left: new THREE.Vector3(1, 0, 0),
   right: new THREE.Vector3(-1, 0, 0),
   top: new THREE.Vector3(0, 1, 0.0001),
+  bottom: new THREE.Vector3(0, -1, 0.0001),   // STEP 05-E: 아래쪽(maxPolarAngle을 푼 화면에서만 의미)
   iso: new THREE.Vector3(1, 0.75, 1),
 };
-const PRESET_NAMES = { front: '정면', back: '후면', left: '좌측', right: '우측', top: '상단', iso: '사선' };
+const PRESET_NAMES = { front: '정면', back: '후면', left: '좌측', right: '우측', top: '상단', bottom: '하단', iso: '사선' };
 
 export function createCameraController({ camera, controls, registry }) {
   let anim = null;          // 진행 중인 카메라 이동 (하나만)
+  let reduced = false;      // STEP 05-E: 움직임 줄이기 — 카메라 전환을 즉시 한다
   let home = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov };
   let followId = null;      // STEP 03 확장: 추적 대상
   let frame = { front: new THREE.Vector3(0, 0, 1), up: new THREE.Vector3(0, 1, 0) };
@@ -68,6 +70,7 @@ export function createCameraController({ camera, controls, registry }) {
   }
 
   function animateTo(position, target, duration = 700) {
+    if (reduced) duration = 0;
     anim = {
       t: 0,
       duration: Math.max(0.001, duration / 1000),
@@ -262,6 +265,8 @@ export function createCameraController({ camera, controls, registry }) {
     get followSuspended() { return follow.suspended; },
     get followTarget() { return followId; },
     get animating() { return !!anim; },
+    setReducedMotion(v) { reduced = !!v; },
+    animateTo,
     presetNames: PRESET_NAMES,
   };
 }

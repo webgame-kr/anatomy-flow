@@ -16,9 +16,11 @@ export function createClippingController({ renderer, scene, registry, materials 
   helper.visible = false;
   scene.add(helper);
 
-  const DEFAULT = { enabled: false, axis: 'x', t: 0.5, flip: false, scope: 'all', targetId: null, targetIds: null, custom: null, excludeTypes: ['actor'], showHelper: true };
+  const DEFAULT = { enabled: false, axis: 'x', t: 0.5, flip: false, scope: 'all', targetId: null, targetIds: null, custom: null, multi: null, excludeTypes: ['actor'], showHelper: true };
   const st = { ...DEFAULT };
   let applied = [];          // 현재 단면이 적용된 Mesh
+  const extra = [];          // STEP 05-E 여러 단면용 평면
+  let active = [plane];
 
   // 선택 범위: targetIds(여러 객체, STEP 03-B 논리 구조)가 있으면 그것을, 없으면 targetId 하나
   function selectedIds() {
@@ -61,6 +63,27 @@ export function createClippingController({ renderer, scene, registry, materials 
     if (!st.enabled) return { active: false };
     const box = scopeBox();
     if (box.isEmpty()) return { active: false, reason: '단면을 적용할 객체가 없습니다.' };
+    // STEP 05-E: 여러 단면 조합(시상·관상·수평 등). multi = [{axis, t, flip}] — 각 평면이 잘라 낸 부분을 모두 숨긴다
+    if (st.multi && st.multi.length) {
+      const list = [];
+      st.multi.slice(0, 3).forEach((m, i) => {
+        const p = extra[i] || (extra[i] = new THREE.Plane());
+        const min = box.min[m.axis];
+        const max = box.max[m.axis];
+        const pos = min + (max - min) * m.t;
+        p.normal.copy(AXES[m.axis]).multiplyScalar(m.flip ? 1 : -1);
+        p.constant = m.flip ? -pos : pos;
+        list.push(p);
+      });
+      active = list;
+      for (const mesh of scopeMeshes()) { materials.setClip(mesh, list); applied.push(mesh); }
+      plane.copy(list[0]);
+      const size = box.getSize(new THREE.Vector3());
+      helper.size = Math.max(size.x, size.y, size.z) * 1.2 || 1;
+      helper.visible = !!st.showHelper;
+      return { active: true, multi: list.length, meshes: applied.length };
+    }
+    active = [plane];
     if (st.custom) {
       setPlane(st.custom.normal, st.custom.point);
       for (const mesh of scopeMeshes()) { materials.setClip(mesh, [plane]); applied.push(mesh); }
@@ -124,7 +147,7 @@ export function createClippingController({ renderer, scene, registry, materials 
     update,
     movePlane,
     get appliedCount() { return applied.length; },
-    planes: () => (st.enabled ? [plane] : null),
+    planes: () => (st.enabled ? active.slice() : null),
     get state() { return { ...st }; },
     helper,
   };

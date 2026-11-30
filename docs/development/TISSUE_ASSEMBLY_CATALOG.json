@@ -2052,6 +2052,77 @@
    "scale": "독립 확대 장면 · 1 장면 m = 실제 400 µm",
    "seed": 923,
    "gpu_instances": 246
+  },
+  {
+   "id": "fu.atherosclerosis_stages",
+   "name_ko": "죽상경화 진행 4단계 — 병태 동맥",
+   "level": "FUNCTIONAL_UNIT",
+   "definition": "Python 빌더(tools/blender/micro/builders_*.py: atherosclerosis_stages)",
+   "arrangement_basis": "교육용 배열 — 세포 수·밀도·비율은 정량 근거가 아니다.",
+   "cell_arrays": [
+    {
+     "cell_id": "cell.monocyte",
+     "name_ko": "A: 내피에 붙는 단핵구(확대)",
+     "instances": 4,
+     "layer": "a_injury"
+    },
+    {
+     "cell_id": "cell.platelet",
+     "name_ko": "A: 손상 부위 혈소판(확대)",
+     "instances": 16,
+     "layer": "a_injury"
+    },
+    {
+     "cell_id": "cell.macrophage",
+     "name_ko": "B: 지질을 포식한 거품세포(대식세포, 확대)",
+     "instances": 6,
+     "layer": "b_fatty_streak"
+    },
+    {
+     "cell_id": "cell.smooth_muscle",
+     "name_ko": "B: 속막으로 이동하는 민무늬근육세포(확대)",
+     "instances": 3,
+     "layer": "b_fatty_streak"
+    },
+    {
+     "cell_id": "cell.fibroblast",
+     "name_ko": "C: 섬유모세포(확대)",
+     "instances": 3,
+     "layer": "c_fibrous_plaque"
+    },
+    {
+     "cell_id": "cell.platelet",
+     "name_ko": "D: 혈소판 응집(확대)",
+     "instances": 12,
+     "layer": "d_complicated"
+    }
+   ],
+   "unique_structures": [
+    "A 내피 손상: 내피·속막",
+    "A 내피 손상: 중간막(민무늬근육)",
+    "A 내피 손상: 바깥막",
+    "A: 손상된 내피(고혈압·흡연·고지혈증 등 만성 손상)",
+    "A: 속막으로 들어가는 지질(표시)",
+    "B 지방줄무늬: 내피·속막",
+    "B 지방줄무늬: 중간막(민무늬근육)",
+    "B 지방줄무늬: 바깥막",
+    "B: 지질 축적(지방줄무늬)",
+    "C 섬유판: 내피·속막",
+    "C 섬유판: 중간막(민무늬근육)",
+    "C 섬유판: 바깥막",
+    "C: 지질 고임(판의 중심)",
+    "C: 콜라겐 덮개(섬유 조직) — 내강이 좁아짐(오른쪽 절반은 속이 보이게 잘라 냄)",
+    "D 복합 병변: 내피·속막",
+    "D 복합 병변: 중간막(민무늬근육)",
+    "D 복합 병변: 바깥막",
+    "D: 커진 지질 고임",
+    "D: 얇아진 콜라겐 덮개(파열 — 오른쪽이 열려 있음)",
+    "D: 혈전(파열 부위, 내강을 더 좁힘)"
+   ],
+   "interaction_points": 8,
+   "scale": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+   "seed": 1105,
+   "gpu_instances": 159
   }
  ]
 }

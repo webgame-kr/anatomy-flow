@@ -49,7 +49,7 @@ export function createNetworkPanel({ E, select }) {
       for (const g of GROUPS) {
         const rows = rel.filter((r) => g.rels.includes(r[0]) && (g.dir === 'any' || r[3] === g.dir));
         if (!rows.length) continue;
-        html += `<div class="net-group"><b>${esc(g.ko)}</b> <span class="muted">${rows.length}</span><ul>`
+        html += `<div class="net-group"><b>${esc(g.ko)}</b> <span class="muted">${rows.length}</span> ${rows.some((r) => E.anatomy.has(r[1])) ? `<button type="button" class="net-hl" aria-pressed="false" data-ids="${esc(rows.map((r) => r[1]).filter((x) => E.anatomy.has(x)).join(' '))}">3D 강조</button>` : ''}<ul>`
           + rows.slice(0, 12).map((r) => `<li><a href="#" data-id="${esc(r[1])}">${esc(r[2])}</a> <span class="net-rel">${esc(REL_KO[r[0]] || r[0])}${r[10] ? ' · ' + esc(r[10]) : ''}</span>`
             + ` <span class="net-st st-${esc(r[4])}">${esc(STATUS_KO[r[4]] || r[4])}</span>${r[6] ? ' <span class="net-geo">3D 경로</span>' : ''}</li>`).join('')
           + (rows.length > 12 ? `<li class="muted">… ${rows.length - 12}개 더</li>` : '') + '</ul></div>';
@@ -65,6 +65,18 @@ export function createNetworkPanel({ E, select }) {
       body.innerHTML = html;
       body.classList.remove('muted');
       body.querySelectorAll('a[data-id]').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); if (E.anatomy.get(a.dataset.id)) select(a.dataset.id); }));
+      // STEP 05-E: 관계 종류별로 이 장면에 있는 구조만 강조(선택 구조의 관계만, 전신에 선을 그리지 않음)
+      body.querySelectorAll('.net-hl').forEach((b) => b.addEventListener('click', async () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        for (const x of b.dataset.ids.split(' ')) {
+          const s = E.anatomy.get(x);
+          if (on && s && !E.anatomy.objectIdsOf(x).length) for (const a of s.asset_ids) await E.manager.ensureAsset(a);
+          const ls = E.manager.layersOf(x);
+          if (on && ls.length && !ls.some((l) => E.manager.layerState(l).visible)) await E.manager.setLayerVisible(ls[0], true);
+          for (const oid of E.anatomy.objectIdsOf(x)) E.materials.setHighlight(oid, 'event', on);
+        }
+      }));
       const idOfName = (txt) => { const hit = Object.entries(names).find(([, v]) => v === txt); return hit ? hit[0] : txt; };
       body.querySelector('#net-go').addEventListener('click', () => runRoute(id, idOfName(body.querySelector('#net-target').value.trim()), body.querySelector('#net-entity').value, body.querySelector('#net-result')));
       body.querySelector('#net-clear').addEventListener('click', clearOverlay);

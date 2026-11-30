@@ -22,6 +22,8 @@ function asArray(m) {
 }
 
 export function createMaterialController({ registry }) {
+  let ghostOpacity = GHOST_OPACITY;
+  const style = { select: { ...HIGHLIGHT.select }, event: { ...HIGHLIGHT.event }, hover: { ...HIGHLIGHT.hover } };
   const states = new Map();   // mesh -> 상태
   let isolatedId = null;
   let ghostId = null;
@@ -76,7 +78,7 @@ export function createMaterialController({ registry }) {
     ensureOwned(mesh, st);
     const originals = asArray(st.original);
     const owned = asArray(st.owned);
-    const hl = st.hl.select ? HIGHLIGHT.select : (st.hl.event ? HIGHLIGHT.event : (st.hl.hover ? HIGHLIGHT.hover : null));
+    const hl = st.hl.select ? style.select : (st.hl.event ? style.event : (st.hl.hover ? style.hover : null));
     let translucent = false;
     owned.forEach((m, i) => {
       const o = originals[i] || originals[0];
@@ -84,7 +86,7 @@ export function createMaterialController({ registry }) {
         if (st.color) m.color.set(st.color);
         else m.color.copy(o.color);
       }
-      const op = o.opacity * st.opacity * (st.ghost ? GHOST_OPACITY : 1);
+      const op = o.opacity * st.opacity * (st.ghost ? ghostOpacity : 1);
       const wantTransparent = o.transparent || op < 0.999;
       const clip = st.clip;
       const needsUpdate = m.transparent !== wantTransparent ||
@@ -283,7 +285,16 @@ export function createMaterialController({ registry }) {
     });
   });
 
+  // STEP 05-E: 화면마다 강조 정도를 바꿀 수 있다(Atlas는 과도한 발광을 줄임). 기본값은 기존과 같다.
+  function setHighlightStyle(kind, color, intensity) {
+    if (!style[kind]) return;
+    if (color) style[kind].color = new THREE.Color(color);
+    if (intensity != null) style[kind].intensity = intensity;
+  }
+
   return {
+    setHighlightStyle,
+    setGhostOpacity(v) { ghostOpacity = v; },
     setColor,
     setOpacity,
     setVisible,

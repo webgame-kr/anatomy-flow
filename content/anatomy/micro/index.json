@@ -60,7 +60,8 @@
    "registry_id": "ana.platelet",
    "parents": [
     "tis.blood",
-    "fu.wound_healing_stages"
+    "fu.wound_healing_stages",
+    "fu.atherosclerosis_stages"
    ],
    "children": [],
    "mechanisms": [],
@@ -162,7 +163,8 @@
    "condition": "NORMAL",
    "registry_id": "ana.monocyte",
    "parents": [
-    "tis.blood"
+    "tis.blood",
+    "fu.atherosclerosis_stages"
    ],
    "children": [],
    "mechanisms": [],
@@ -188,7 +190,8 @@
    "registry_id": "ana.macrophage",
    "parents": [
     "tis.loose_ct",
-    "fu.wound_healing_stages"
+    "fu.wound_healing_stages",
+    "fu.atherosclerosis_stages"
    ],
    "children": [
     "org.lysosome_peroxisome"
@@ -518,7 +521,8 @@
    "parents": [
     "tis.loose_ct",
     "tis.dense_regular_ct",
-    "fu.wound_healing_stages"
+    "fu.wound_healing_stages",
+    "fu.atherosclerosis_stages"
    ],
    "children": [],
    "mechanisms": [],
@@ -570,7 +574,8 @@
    "parents": [
     "tis.smooth_muscle",
     "fu.villus",
-    "fu.gastric_gland"
+    "fu.gastric_gland",
+    "fu.atherosclerosis_stages"
    ],
    "children": [],
    "mechanisms": [],
@@ -2772,6 +2777,7 @@
     "atlas:cv.aorta"
    ],
    "children": [
+    "fu.atherosclerosis_stages",
     "fu.capillary_types",
     "tis.blood",
     "tis.smooth_muscle"
@@ -3720,6 +3726,41 @@
    ],
    "bytes": 79664,
    "triangles": 16068
+  },
+  {
+   "id": "fu.atherosclerosis_stages",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "죽상경화 진행 4단계 — 병태 동맥",
+   "en": "atherosclerosis progression (stages A–D)",
+   "systems": [
+    "cardiovascular"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "PATHOLOGY",
+   "registry_id": "ana.artery",
+   "parents": [
+    "fu.vessel_walls"
+   ],
+   "children": [
+    "cell.fibroblast",
+    "cell.macrophage",
+    "cell.monocyte",
+    "cell.platelet",
+    "cell.smooth_muscle"
+   ],
+   "mechanisms": [
+    "cv.atherosclerosis"
+   ],
+   "bytes": 114868,
+   "triangles": 19220
   },
   {
    "id": "mol.hemoglobin_deoxy",

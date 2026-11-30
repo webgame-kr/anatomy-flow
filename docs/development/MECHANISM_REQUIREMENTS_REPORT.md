@@ -17,7 +17,7 @@
 | H | 림프순환 | **INSUFFICIENT_EVIDENCE** | 조직액→왼빗장밑정맥(lymph): OK 7단계, 3D 0, 장면전환 4, 근거 부족 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>교환 인터페이스 근거 미확인: if.tissue_fluid_lymph<br>애니메이션·입자 연출 없음 |
 | I | 근수축 | **MISSING_RULE** | ana.motor_neuron→ana.skeletal_muscle_fiber(action potential): OK 2단계, 3D 0, 장면전환 2, 교재·강의<br>ana.motor_neuron→ana.skeletal_muscle_fiber(acetylcholine): OK 1단계, 3D 0, 장면전환 0, 교재·강의 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>규칙·데이터 필요: 근형질세망 Ca²⁺·가로다리 순환 — 자료·모델 없음(05-C+ 미확보) |
 | J | 상처 치유 | **MISSING_RULE** | - | 규칙·데이터 필요: 단계 전환·병렬 이벤트 타임라인 없음<br>애니메이션·입자 연출 없음 |
-| K | 죽상경화 | **MISSING_ASSET** | - | 모델 없음: fu.atherosclerotic_plaque<br>애니메이션·입자 연출 없음<br>교재·강의 근거 없음 — 자료 확인 필요 |
+| K | 죽상경화 | **PARTIALLY_READY** | - | 애니메이션·입자 연출 없음 |
 | L | 감각 전달(시각·평형) | **PARTIALLY_READY** | ana.retinal_rod_cell→ana.cranial_nerve_ii(action potential): OK 3단계, 3D 0, 장면전환 3, 교재·강의<br>평형모래막→다리뇌(mechanical stimulus): OK 4단계, 3D 0, 장면전환 2, 교재·강의 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>애니메이션·입자 연출 없음 |
 | M | 혈액뇌장벽 | **PARTIALLY_READY** | brain capillary lumen→brain interstitial space(transcellular only): OK 1단계, 3D 0, 장면전환 0, 교재·강의 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>애니메이션·입자 연출 없음 |
 | N | 세포내이입 | **MISSING_ASSET** | - | 모델 없음: fu.endosome<br>애니메이션·입자 연출 없음<br>교재·강의 근거 없음 — 자료 확인 필요 |
@@ -31,7 +31,7 @@
 |---|---|
 | BLOCKED | 1 |
 | INSUFFICIENT_EVIDENCE | 3 |
-| MISSING_ASSET | 2 |
+| MISSING_ASSET | 1 |
 | MISSING_CONNECTION | 23 |
 | MISSING_RULE | 3 |
-| PARTIALLY_READY | 8 |
+| PARTIALLY_READY | 9 |

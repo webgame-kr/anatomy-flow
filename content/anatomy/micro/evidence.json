@@ -982,6 +982,63 @@
    "last_reviewed": "2026-11-30",
    "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
   },
+  "fu.atherosclerosis_stages": {
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "evidence": [
+    {
+     "reference_id": "ref.f042aa54e4",
+     "alias": "R.P10",
+     "source_type": "LECTURE",
+     "location": "p5 그림 40.2A",
+     "checked_claim": "A 내피 손상(단핵구·혈소판 부착, 지질 유입)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.f042aa54e4",
+     "alias": "R.P10",
+     "source_type": "LECTURE",
+     "location": "p5 그림 40.2B",
+     "checked_claim": "B 지방줄무늬(지질 축적·거품세포·민무늬근육 이동)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.f042aa54e4",
+     "alias": "R.P10",
+     "source_type": "LECTURE",
+     "location": "p5 그림 40.2C",
+     "checked_claim": "C 섬유판(지질 고임·콜라겐 덮개)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.f042aa54e4",
+     "alias": "R.P10",
+     "source_type": "LECTURE",
+     "location": "p5 그림 40.2D",
+     "checked_claim": "D 복합 병변(얇아진 덮개·혈전)",
+     "finding": "NEW_MODEL",
+     "action": "ADDED"
+    },
+    {
+     "reference_id": "ref.f042aa54e4",
+     "alias": "R.P10",
+     "source_type": "LECTURE",
+     "location": "p5 그림 40.2A",
+     "checked_claim": "혈관벽 층 이름(내피·속막·중간막·바깥막)",
+     "finding": "TERM_MISMATCH",
+     "action": "FIXED"
+    }
+   ],
+   "unresolved_issues": [],
+   "last_reviewed": "2026-11-30",
+   "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님"
+  },
   "mem.plasma_membrane_transport": {
    "verification_checks": [
     "PHYSIOLOGY_CHECKED",

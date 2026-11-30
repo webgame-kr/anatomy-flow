@@ -582,3 +582,10 @@ docs/              development/, references/ (기존 ARCHITECTURE.md는 그대�
 - `docs/references/REFERENCES.md`: 참고 사이트
 - `docs/references/asset_registry.csv`: 모델 대장
 - `tools/blender/README.md`: 모델 처리 계획
+
+## STEP 05-E 통합 Anatomy Atlas
+
+- 홈: `home.html` · Atlas: `explorer.html` · 학습: `play.html` · 개발자 Sandbox: `index.html`
+- 만들기: `python tools/anatomy/make_atlas_learning.py`, 확보율·공개 검사: `python tools/anatomy/atlas_coverage.py`
+- 시험: `python tests/test_anatomy_quiz.py`, 화면 시나리오 `tests/atlas-scenarios.js`
+- 보고서: `docs/development/STEP_05E_REPORT.md`

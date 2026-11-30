@@ -258,6 +258,17 @@ async function boot() {
     fit();
   }
 
+  // STEP 05-E: Atlas에서 시작한 학습이면 원래 관찰 위치로 돌아가는 링크(explorer.html 상대 주소만 허용)
+  if (params.get('from') === 'atlas') {
+    const back = params.get('return') || '';
+    const href = /^explorer\.html(\?[\w=&.%~-]*)?$/.test(back) ? back : 'explorer.html';
+    $('btn-atlas').href = href;
+    $('btn-atlas').hidden = false;
+    const again = $('btn-atlas').cloneNode(true);
+    again.id = 'btn-atlas-done';
+    $('ov-done').querySelector('.card').appendChild(again);
+  }
+
   window.__play = { engine, game, mode, session, logs, typing, cycle, physio };
   ui.renderAll(typing);
   await game.loadLesson(pick.url);

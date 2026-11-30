@@ -7,6 +7,7 @@
 |---|---|---|---|---|---|
 | `path.pressure_injury` | 욕창(압력손상) | fu.pressure_injury_stages | interface if.capillary_tissue_fluid → REDUCED | R.W p44–47 | - |
 | `path.wound_healing` | 상처치유 과정 | fu.wound_healing_stages | node skin → STAGED | R.W p5 | - |
+| `path.atherosclerosis` | 죽상경화 진행(단계 비교) | fu.atherosclerosis_stages | node artery → STAGED | R.P10 p5 | - |
 | `path.urethral_obstruction_test` | (엔진 시험용) 요도 폐쇄 | - | edge urinary bladder>internal urethral sphincter → BLOCK (간선 e.00127) | - 엔진 시험용 상태 — 의학 콘텐츠 아님 | 예 |
 
 ## Route Finder 확인

@@ -9,9 +9,11 @@ const PY_FILES = ['sandbox3d.py', 'scene_commands.py', 'motion_link.py',
   'biological_state.py', 'formula_engine.py', 'causal_engine.py', 'feedback_engine.py', 'scenario_engine.py', 'physiology_commands.py',
   'lesson.py',
   // STEP 05-D: 통합 해부학 연결망 + Route Finder
-  'anatomical_graph.py', 'route_finder.py'];
+  'anatomical_graph.py', 'route_finder.py',
+  // STEP 05-E 해부학 퀴즈 (typing_engine 다음)
+  'anatomy_quiz.py'];
 // Worker 파일이 바뀌면 올린다 (브라우저·Pages 캐시에 남은 이전 Worker를 쓰지 않도록)
-const WORKER_VERSION = '05d-1';
+const WORKER_VERSION = '05e-1';
 const INIT_TIMEOUT_MS = 90000;
 const CALL_TIMEOUT_MS = 10000;
 

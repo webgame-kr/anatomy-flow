@@ -14,6 +14,8 @@ let ready = false;
 
 // Python에서 호출을 허용하는 함수 목록 ("모듈.함수"). 모듈 없이 오면 STEP 01의 sandbox3d로 본다.
 const ALLOWED = new Set([
+  // STEP 05-E 해부학 퀴즈
+  'anatomy_quiz.load', 'anatomy_quiz.make', 'anatomy_quiz.answer', 'anatomy_quiz.summary',
   // STEP 05-D 연결망·Route Finder
   'anatomical_graph.load', 'anatomical_graph.neighbors', 'anatomical_graph.summary', 'route_finder.find_route', 'route_finder.clear_cache',
   'sandbox3d.ping', 'sandbox3d.reset', 'sandbox3d.create', 'sandbox3d.remove', 'sandbox3d.move',
@@ -82,6 +84,7 @@ async function init({ pyodideBase, pyBase, files }) {
     modules.physiology_commands = py.pyimport('physiology_commands');
     modules.anatomical_graph = py.pyimport('anatomical_graph');   // STEP 05-D
     modules.route_finder = py.pyimport('route_finder');
+    modules.anatomy_quiz = py.pyimport('anatomy_quiz');           // STEP 05-E
     ready = true;
     const info = toPlain(sandbox.ping());
     postMessage({ type: 'ready', python: info.python, pyodide: py.version, ping: info });

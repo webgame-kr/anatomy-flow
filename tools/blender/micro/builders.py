@@ -266,7 +266,8 @@ def build(kind, item, out_root):
     import builders_units
     import builders_cplus   # 05-C+ 교재 대조 후 다시 만든 빌더가 먼저
     import builders_cplus_b
-    fn = getattr(builders_cplus, item['builder'], None) or getattr(builders_cplus_b, item['builder'], None) or getattr(builders_tissue, item['builder'], None) or getattr(builders_units, item['builder'])
+    import builders_05e     # STEP 05-E 병태(죽상경화) — 정상 모델과 별도
+    fn = getattr(builders_05e, item['builder'], None) or getattr(builders_cplus, item['builder'], None) or getattr(builders_cplus_b, item['builder'], None) or getattr(builders_tissue, item['builder'], None) or getattr(builders_units, item['builder'])
     S = Scene(item)
     fn(S)
     r = S.finish(out_root, item.get('category', kind))

@@ -117,7 +117,9 @@ export function drawRoute(scene, res, centerOf, { color = 0xff7a00, radius = 0.0
         mm.renderOrder = 998;
         group.add(mm);
       } else {
-        seg(prev, c, hasPath ? solidMat : dashMat, !hasPath);
+        // STEP 05-E: 이 화면에 경로 점이 없으면(다른 장면의 3D 경로) 직선 실선으로 꾸미지 않고 점선으로 그린다
+        const solid = hasPath && !pathPoints;
+        seg(prev, c, solid ? solidMat : dashMat, !solid);
       }
       if (e && e.scale_transition) {
         const d = new THREE.Mesh(diamond, sceneMat);

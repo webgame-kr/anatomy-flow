@@ -84,11 +84,11 @@ export function renderMicroBadge({ container, def, index, from }) {
     const cm = index.models.find((x) => x.id === c);
     return cm ? `<a href="${microUrl(c, m.id)}">${esc(LEVEL_KO[cm.level] || '')}: ${esc(cm.ko)}</a>` : '';
   }).filter(Boolean);
-  container.innerHTML = `<div class="mb-row"><b>${esc(LEVEL_KO[m.level] || m.level)}</b> · ${esc(m.scale_note)}</div>`
+  container.innerHTML = `<details><summary class="mb-row"><b>${esc(LEVEL_KO[m.level] || m.level)}</b> · ${esc(m.scale_note)} · ${esc(ORIGIN_KO[m.model_origin] || m.model_origin)}</summary>`
     + `<div class="mb-row muted">${esc(ORIGIN_KO[m.model_origin] || m.model_origin)} · ${esc(VERIF_KO[m.verification] || m.verification)} · ${esc(m.magnification_note || '')}</div>`
     + (me.condition && me.condition !== 'NORMAL' ? '<div class="mb-row"><b>병태(손상) 상태 모델</b> — 정상 구조 모델과 따로 만든 장면</div>' : '')
     + ((me.checks || []).length ? `<div class="mb-row muted">자료 대조(AI, 전문가 검토 아님): ${(me.checks || []).map((c) => esc(CHECK_KO[c] || c)).join(' · ')}</div>` : '')
     + (ups.length ? `<div class="mb-row">▲ 상위 규모: ${ups.join(' · ')}</div>` : '')
-    + (downs.length ? `<div class="mb-row">▼ 하위 규모: ${downs.join(' · ')}</div>` : '');
+    + (downs.length ? `<div class="mb-row">▼ 하위 규모: ${downs.join(' · ')}</div>` : '') + '</details>';
   container.hidden = false;
 }

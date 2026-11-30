@@ -39,6 +39,11 @@ async function main() {
     $('lib-check').innerHTML = '<tr><th>계통 기준 목록</th><th>항목</th><th>있음</th><th>일부</th><th>없음</th><th>있음 비율</th><th></th><th>없는 구조</th></tr>'
       + Object.entries(lib.checklist_rate).map(([k, r]) => `<tr><td>${esc(k)}</td><td>${r.items}</td><td>${r.present}</td><td>${r.partial}</td><td>${r.missing}</td><td>${r.present_pct}%</td><td>${bar(r.present_pct)}</td><td class="muted">${esc(lib.checklist[k].filter((x) => x.status !== 'PRESENT').map((x) => `${x.item}(${ST[x.status]})`).join(', '))}</td></tr>`).join('');
   } catch (err) { $('lib-cards').innerHTML = `<p class="muted">모델 라이브러리 현황 없음: ${esc(err.message)}</p>`; }
+  // STEP 05-E: 통합 Atlas 관찰 범위 (atlas.json, tools/anatomy/atlas_coverage.py)
+  try {
+    const at = await j(BASE + 'coverage/atlas.json');
+    $('atlas-table').innerHTML = '<tr><th>지표</th><th>값</th><th>분모·기준</th></tr>' + at.metrics.map((m) => `<tr><td>${esc(m.name_ko)}</td><td>${fmt(m.value)}</td><td class="muted">${m.denominator ? `${fmt(m.denominator)} · ` : ''}${esc(m.scope)}</td></tr>`).join('');
+  } catch (err) { $('atlas-table').innerHTML = `<tr><td class="muted">Atlas 현황 없음: ${esc(err.message)}</td></tr>`; }
   // STEP 05-D: 해부 연결망·기전 준비도 (connectivity.json, tools/anatomy/mechanism_resolver.py)
   try {
     const cn = (await j(BASE + 'coverage/connectivity.json')).metrics;

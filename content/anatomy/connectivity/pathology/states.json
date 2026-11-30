@@ -42,6 +42,26 @@
    "default": false
   },
   {
+   "state_id": "path.atherosclerosis",
+   "name_ko": "죽상경화 진행(단계 비교)",
+   "model": "fu.atherosclerosis_stages",
+   "affects": [
+    {
+     "kind": "node",
+     "id": "artery",
+     "effect": "STAGED",
+     "note": "A 내피 손상 → B 지방줄무늬 → C 섬유판 → D 복합 병변(혈전). 특정 혈관 관계를 막지 않음(근거·규칙 없음)"
+    }
+   ],
+   "evidence": [
+    [
+     "R.P10",
+     "p5"
+    ]
+   ],
+   "default": false
+  },
+  {
    "state_id": "path.urethral_obstruction_test",
    "name_ko": "(엔진 시험용) 요도 폐쇄",
    "model": null,

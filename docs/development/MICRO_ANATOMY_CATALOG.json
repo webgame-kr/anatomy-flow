@@ -113,7 +113,8 @@
    ],
    "parent_structure_ids": [
     "tis.blood",
-    "fu.wound_healing_stages"
+    "fu.wound_healing_stages",
+    "fu.atherosclerosis_stages"
    ],
    "child_structure_ids": [],
    "cell_type_ids": [],
@@ -529,7 +530,8 @@
     "lymphatic_immune"
    ],
    "parent_structure_ids": [
-    "tis.blood"
+    "tis.blood",
+    "fu.atherosclerosis_stages"
    ],
    "child_structure_ids": [],
    "cell_type_ids": [],
@@ -643,7 +645,8 @@
    ],
    "parent_structure_ids": [
     "tis.loose_ct",
-    "fu.wound_healing_stages"
+    "fu.wound_healing_stages",
+    "fu.atherosclerosis_stages"
    ],
    "child_structure_ids": [
     "org.lysosome_peroxisome"
@@ -2206,7 +2209,8 @@
    "parent_structure_ids": [
     "tis.loose_ct",
     "tis.dense_regular_ct",
-    "fu.wound_healing_stages"
+    "fu.wound_healing_stages",
+    "fu.atherosclerosis_stages"
    ],
    "child_structure_ids": [],
    "cell_type_ids": [],
@@ -2437,7 +2441,8 @@
    "parent_structure_ids": [
     "tis.smooth_muscle",
     "fu.villus",
-    "fu.gastric_gland"
+    "fu.gastric_gland",
+    "fu.atherosclerosis_stages"
    ],
    "child_structure_ids": [],
    "cell_type_ids": [],
@@ -13969,6 +13974,7 @@
     "atlas:cv.aorta"
    ],
    "child_structure_ids": [
+    "fu.atherosclerosis_stages",
     "fu.capillary_types",
     "tis.blood",
     "tis.smooth_muscle"
@@ -21084,6 +21090,493 @@
      "builder": "wound_healing_stages",
      "um_per_m": 400,
      "seed": 923
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages",
+   "level": "FUNCTIONAL_UNIT",
+   "name_ko": "죽상경화 진행 4단계 — 병태 동맥",
+   "name_en": "atherosclerosis progression (stages A–D)",
+   "synonyms": [
+    "arterial subtree",
+    "arterial tree organ part",
+    "arteries"
+   ],
+   "anatomical_systems": [
+    "cardiovascular"
+   ],
+   "parent_structure_ids": [
+    "fu.vessel_walls"
+   ],
+   "child_structure_ids": [
+    "cell.fibroblast",
+    "cell.macrophage",
+    "cell.monocyte",
+    "cell.platelet",
+    "cell.smooth_muscle"
+   ],
+   "cell_type_ids": [
+    "cell.fibroblast",
+    "cell.macrophage",
+    "cell.monocyte",
+    "cell.platelet",
+    "cell.smooth_muscle"
+   ],
+   "registry_concept_id": "ana.artery",
+   "external_database_ids": {
+    "UBERON": "UBERON:0001637"
+   },
+   "related_mechanisms": [
+    "cv.atherosclerosis"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.atherosclerosis_stages.glb",
+   "animation_ids": [],
+   "interaction_points": [
+    {
+     "id": "fu.atherosclerosis_stages.a_injury_label",
+     "name_ko": "A 내피 손상",
+     "kind": "label",
+     "node": "a_injuryintima",
+     "position": [
+      0.0,
+      2.46667,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.atherosclerosis_stages.a_injury_lumen",
+     "name_ko": "A 내피 손상: 내강",
+     "kind": "lumen",
+     "node": "a_injuryintima",
+     "position": [
+      0.0,
+      1.9,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.atherosclerosis_stages.b_fatty_streak_label",
+     "name_ko": "B 지방줄무늬",
+     "kind": "label",
+     "node": "b_fatty_streakintima",
+     "position": [
+      0.0,
+      1.2,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.atherosclerosis_stages.b_fatty_streak_lumen",
+     "name_ko": "B 지방줄무늬: 내강",
+     "kind": "lumen",
+     "node": "b_fatty_streakintima",
+     "position": [
+      0.0,
+      0.63333,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.atherosclerosis_stages.c_fibrous_plaque_label",
+     "name_ko": "C 섬유판",
+     "kind": "label",
+     "node": "c_fibrous_plaqueintima",
+     "position": [
+      0.0,
+      -0.06667,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.atherosclerosis_stages.c_fibrous_plaque_lumen",
+     "name_ko": "C 섬유판: 내강",
+     "kind": "lumen",
+     "node": "c_fibrous_plaqueintima",
+     "position": [
+      0.0,
+      -0.63333,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_complicated_label",
+     "name_ko": "D 복합 병변",
+     "kind": "label",
+     "node": "d_complicatedintima",
+     "position": [
+      0.0,
+      -1.33333,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_complicated_lumen",
+     "name_ko": "D 복합 병변: 내강",
+     "kind": "lumen",
+     "node": "d_complicatedintima",
+     "position": [
+      0.0,
+      -1.9,
+      -0.0
+     ]
+    }
+   ],
+   "components": [
+    {
+     "id": "fu.atherosclerosis_stages.a_injury_intima",
+     "name_ko": "A 내피 손상: 내피·속막",
+     "layer": "a_injury",
+     "registry_concept_id": "ana.tunica_intima",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "a_injuryintima"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.a_injury_media",
+     "name_ko": "A 내피 손상: 중간막(민무늬근육)",
+     "layer": "a_injury",
+     "registry_concept_id": "ana.tunica_media",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "a_injurymedia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.a_injury_adventitia",
+     "name_ko": "A 내피 손상: 바깥막",
+     "layer": "a_injury",
+     "registry_concept_id": "ana.tunica_adventitia_of_blood_vessel",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "a_injuryadventitia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.a_endothelium_damage",
+     "name_ko": "A: 손상된 내피(고혈압·흡연·고지혈증 등 만성 손상)",
+     "layer": "a_injury",
+     "registry_concept_id": "ana.endothelium",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "a_endothelium_damage"
+     ],
+     "triangles": 960
+    },
+    {
+     "id": "fu.atherosclerosis_stages.cells_a_monocytes",
+     "name_ko": "A: 내피에 붙는 단핵구(확대)",
+     "layer": "a_injury",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": "cell.monocyte",
+     "nodes": [
+      "arrfuatherosclerosis_stagesa_monocytesmembrane",
+      "arrfuatherosclerosis_stagesa_monocytesnucleus"
+     ],
+     "triangles": 1240
+    },
+    {
+     "id": "fu.atherosclerosis_stages.cells_a_platelets",
+     "name_ko": "A: 손상 부위 혈소판(확대)",
+     "layer": "a_injury",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": "cell.platelet",
+     "nodes": [
+      "arrfuatherosclerosis_stagesa_plateletsmembrane",
+      "arrfuatherosclerosis_stagesa_plateletsgranules",
+      "arrfuatherosclerosis_stagesa_plateletsmitochondria",
+      "arrfuatherosclerosis_stagesa_plateletsmicrotubule_ring"
+     ],
+     "triangles": 1344
+    },
+    {
+     "id": "fu.atherosclerosis_stages.a_lipid_entry",
+     "name_ko": "A: 속막으로 들어가는 지질(표시)",
+     "layer": "a_injury",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "a_lipid_entry"
+     ],
+     "triangles": 2200
+    },
+    {
+     "id": "fu.atherosclerosis_stages.b_fatty_streak_intima",
+     "name_ko": "B 지방줄무늬: 내피·속막",
+     "layer": "b_fatty_streak",
+     "registry_concept_id": "ana.tunica_intima",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "b_fatty_streakintima"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.b_fatty_streak_media",
+     "name_ko": "B 지방줄무늬: 중간막(민무늬근육)",
+     "layer": "b_fatty_streak",
+     "registry_concept_id": "ana.tunica_media",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "b_fatty_streakmedia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.b_fatty_streak_adventitia",
+     "name_ko": "B 지방줄무늬: 바깥막",
+     "layer": "b_fatty_streak",
+     "registry_concept_id": "ana.tunica_adventitia_of_blood_vessel",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "b_fatty_streakadventitia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.b_lipid_streak",
+     "name_ko": "B: 지질 축적(지방줄무늬)",
+     "layer": "b_fatty_streak",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "b_lipid_streak"
+     ],
+     "triangles": 960
+    },
+    {
+     "id": "fu.atherosclerosis_stages.cells_b_foam_cells",
+     "name_ko": "B: 지질을 포식한 거품세포(대식세포, 확대)",
+     "layer": "b_fatty_streak",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": "cell.macrophage",
+     "nodes": [
+      "arrfuatherosclerosis_stagesb_foam_cellsmembrane",
+      "arrfuatherosclerosis_stagesb_foam_cellsnucleus",
+      "arrfuatherosclerosis_stagesb_foam_cellsnucleolus"
+     ],
+     "triangles": 3128
+    },
+    {
+     "id": "fu.atherosclerosis_stages.cells_b_smc",
+     "name_ko": "B: 속막으로 이동하는 민무늬근육세포(확대)",
+     "layer": "b_fatty_streak",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": "cell.smooth_muscle",
+     "nodes": [
+      "arrfuatherosclerosis_stagesb_smcmembrane",
+      "arrfuatherosclerosis_stagesb_smcnucleus",
+      "arrfuatherosclerosis_stagesb_smcnucleolus",
+      "arrfuatherosclerosis_stagesb_smcfilaments"
+     ],
+     "triangles": 1976
+    },
+    {
+     "id": "fu.atherosclerosis_stages.c_fibrous_plaque_intima",
+     "name_ko": "C 섬유판: 내피·속막",
+     "layer": "c_fibrous_plaque",
+     "registry_concept_id": "ana.tunica_intima",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "c_fibrous_plaqueintima"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.c_fibrous_plaque_media",
+     "name_ko": "C 섬유판: 중간막(민무늬근육)",
+     "layer": "c_fibrous_plaque",
+     "registry_concept_id": "ana.tunica_media",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "c_fibrous_plaquemedia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.c_fibrous_plaque_adventitia",
+     "name_ko": "C 섬유판: 바깥막",
+     "layer": "c_fibrous_plaque",
+     "registry_concept_id": "ana.tunica_adventitia_of_blood_vessel",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "c_fibrous_plaqueadventitia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.c_lipid_core",
+     "name_ko": "C: 지질 고임(판의 중심)",
+     "layer": "c_fibrous_plaque",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "c_lipid_core"
+     ],
+     "triangles": 960
+    },
+    {
+     "id": "fu.atherosclerosis_stages.c_fibrous_cap",
+     "name_ko": "C: 콜라겐 덮개(섬유 조직) — 내강이 좁아짐(오른쪽 절반은 속이 보이게 잘라 냄)",
+     "layer": "c_fibrous_plaque",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "c_fibrous_cap"
+     ],
+     "triangles": 496
+    },
+    {
+     "id": "fu.atherosclerosis_stages.cells_c_fibroblasts",
+     "name_ko": "C: 섬유모세포(확대)",
+     "layer": "c_fibrous_plaque",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": "cell.fibroblast",
+     "nodes": [
+      "arrfuatherosclerosis_stagesc_fibroblastsmembrane",
+      "arrfuatherosclerosis_stagesc_fibroblastsnucleus",
+      "arrfuatherosclerosis_stagesc_fibroblastsnucleolus"
+     ],
+     "triangles": 1688
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_complicated_intima",
+     "name_ko": "D 복합 병변: 내피·속막",
+     "layer": "d_complicated",
+     "registry_concept_id": "ana.tunica_intima",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "d_complicatedintima"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_complicated_media",
+     "name_ko": "D 복합 병변: 중간막(민무늬근육)",
+     "layer": "d_complicated",
+     "registry_concept_id": "ana.tunica_media",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "d_complicatedmedia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_complicated_adventitia",
+     "name_ko": "D 복합 병변: 바깥막",
+     "layer": "d_complicated",
+     "registry_concept_id": "ana.tunica_adventitia_of_blood_vessel",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "d_complicatedadventitia"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_lipid_core",
+     "name_ko": "D: 커진 지질 고임",
+     "layer": "d_complicated",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "d_lipid_core"
+     ],
+     "triangles": 960
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_thin_cap",
+     "name_ko": "D: 얇아진 콜라겐 덮개(파열 — 오른쪽이 열려 있음)",
+     "layer": "d_complicated",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "d_thin_cap"
+     ],
+     "triangles": 568
+    },
+    {
+     "id": "fu.atherosclerosis_stages.d_thrombus",
+     "name_ko": "D: 혈전(파열 부위, 내강을 더 좁힘)",
+     "layer": "d_complicated",
+     "registry_concept_id": "ana.blood_clot",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "d_thrombus"
+     ],
+     "triangles": 676
+    },
+    {
+     "id": "fu.atherosclerosis_stages.cells_d_platelets",
+     "name_ko": "D: 혈소판 응집(확대)",
+     "layer": "d_complicated",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": "cell.platelet",
+     "nodes": [
+      "arrfuatherosclerosis_stagesd_plateletsmembrane",
+      "arrfuatherosclerosis_stagesd_plateletsgranules",
+      "arrfuatherosclerosis_stagesd_plateletsmitochondria",
+      "arrfuatherosclerosis_stagesd_plateletsmicrotubule_ring"
+     ],
+     "triangles": 1344
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "PATHOLOGY",
+   "expert_reviewed": false,
+   "file_size": 114868,
+   "triangles_stored": 19220,
+   "triangles_drawn": 80852,
+   "generator": {
+    "seed": 1105,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "atherosclerosis_stages",
+     "um_per_m": 600,
+     "seed": 1105
     }
    }
   },

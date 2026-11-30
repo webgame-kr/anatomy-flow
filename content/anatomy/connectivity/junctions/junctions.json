@@ -1,523 +1,38 @@
 {
  "junctions": [
   {
-   "junction_id": "j.ana.external_iliac_artery",
-   "anatomical_id": "ana.external_iliac_artery",
-   "name_ko": "external iliac artery",
+   "junction_id": "j.ana.common_carotid_artery_plus_branches",
+   "anatomical_id": "ana.common_carotid_artery_plus_branches",
+   "name_ko": "온목동맥",
    "kind": "BRANCH",
    "inbound_edges": [],
    "outbound_edges": [
-    "e.00454",
-    "e.00862",
-    "e.01366"
-   ]
-  },
-  {
-   "junction_id": "j.ana.subclavian_vein",
-   "anatomical_id": "ana.subclavian_vein",
-   "name_ko": "subclavian vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00293",
-    "e.00296",
-    "e.00298",
-    "e.00536",
-    "e.00539",
-    "e.00542",
-    "e.00873",
-    "e.01157"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.subscapular_vein",
-   "anatomical_id": "ana.subscapular_vein",
-   "name_ko": "subscapular vein",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00541",
-    "e.00542"
-   ]
-  },
-  {
-   "junction_id": "j.ana.ileocolic_artery",
-   "anatomical_id": "ana.ileocolic_artery",
-   "name_ko": "ileocolic artery",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00388"
-   ],
-   "outbound_edges": [
-    "e.01897",
-    "e.02175",
-    "e.02177",
-    "e.02179",
-    "e.02197"
-   ]
-  },
-  {
-   "junction_id": "j.ana.mesenteric_artery",
-   "anatomical_id": "ana.mesenteric_artery",
-   "name_ko": "mesenteric artery",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.02182",
-    "e.02189"
-   ]
-  },
-  {
-   "junction_id": "j.ana.lingual_vein",
-   "anatomical_id": "ana.lingual_vein",
-   "name_ko": "lingual vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.02011",
-    "e.02013",
-    "e.02015"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.arcuate_artery_of_foot",
-   "anatomical_id": "ana.arcuate_artery_of_foot",
-   "name_ko": "활꼴동맥",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00022",
-    "e.01788"
-   ],
-   "outbound_edges": [
-    "e.00023"
-   ]
-  },
-  {
-   "junction_id": "j.ana.bronchiole",
-   "anatomical_id": "ana.bronchiole",
-   "name_ko": "세기관지",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00071",
-    "e.00885"
-   ],
-   "outbound_edges": [
-    "e.00072"
-   ]
-  },
-  {
-   "junction_id": "j.ana.urethra",
-   "anatomical_id": "ana.urethra",
-   "name_ko": "요도",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00128",
-    "e.00211",
-    "e.00213",
-    "e.00214",
-    "e.00230"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.common_hepatic_artery",
-   "anatomical_id": "ana.common_hepatic_artery",
-   "name_ko": "common hepatic artery",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.01098"
-   ],
-   "outbound_edges": [
-    "e.01396",
-    "e.01695"
-   ]
-  },
-  {
-   "junction_id": "j.ana.hepatic_sinusoid",
-   "anatomical_id": "ana.hepatic_sinusoid",
-   "name_ko": "굴모세혈관",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00037",
-    "e.00038",
-    "e.02038"
-   ],
-   "outbound_edges": [
-    "e.00039"
-   ]
-  },
-  {
-   "junction_id": "j.ana.retromandibular_vein",
-   "anatomical_id": "ana.retromandibular_vein",
-   "name_ko": "retromandibular vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00797",
-    "e.00798",
-    "e.00801",
-    "e.00802",
-    "e.00804"
-   ],
-   "outbound_edges": [
-    "e.00796"
-   ]
-  },
-  {
-   "junction_id": "j.ana.proper_hepatic_artery",
-   "anatomical_id": "ana.proper_hepatic_artery",
-   "name_ko": "고유간동맥",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.01695"
-   ],
-   "outbound_edges": [
-    "e.00036",
-    "e.02206"
-   ]
-  },
-  {
-   "junction_id": "j.ana.basilic_vein",
-   "anatomical_id": "ana.basilic_vein",
-   "name_ko": "basilic vein",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00540"
-   ],
-   "outbound_edges": [
-    "e.00535",
-    "e.00536"
-   ]
-  },
-  {
-   "junction_id": "j.ana.inferior_pancreaticoduodenal_artery",
-   "anatomical_id": "ana.inferior_pancreaticoduodenal_artery",
-   "name_ko": "inferior pancreaticoduodenal artery",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00385"
-   ],
-   "outbound_edges": [
-    "e.02156",
-    "e.02160"
-   ]
-  },
-  {
-   "junction_id": "j.ana.external_jugular_vein",
-   "anatomical_id": "ana.external_jugular_vein",
-   "name_ko": "external jugular vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00295",
-    "e.00796",
-    "e.01153",
-    "e.01812",
-    "e.01895",
-    "e.02021"
-   ],
-   "outbound_edges": [
-    "e.00293"
-   ]
-  },
-  {
-   "junction_id": "j.ana.hypothalamus",
-   "anatomical_id": "ana.hypothalamus",
-   "name_ko": "시상하부",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00182",
-    "e.00186"
-   ],
-   "outbound_edges": [
-    "e.00177",
-    "e.00191"
-   ]
-  },
-  {
-   "junction_id": "j.ana.inferior_mesenteric_vein",
-   "anatomical_id": "ana.inferior_mesenteric_vein",
-   "name_ko": "아래창자간막정맥",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.01900",
-    "e.01952",
-    "e.02224"
-   ],
-   "outbound_edges": [
-    "e.00034",
-    "e.00395"
-   ]
-  },
-  {
-   "junction_id": "j.ana.left_bronchial_vein",
-   "anatomical_id": "ana.left_bronchial_vein",
-   "name_ko": "left bronchial vein",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.02132",
-    "e.02133"
-   ]
-  },
-  {
-   "junction_id": "j.cv.left_subclavian_artery",
-   "anatomical_id": "cv.left_subclavian_artery",
-   "name_ko": "왼빗장밑동맥",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00048",
-    "e.00701"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.cv.brachiocephalic_artery",
-   "anatomical_id": "cv.brachiocephalic_artery",
-   "name_ko": "팔머리동맥",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00042",
-    "e.00619"
-   ],
-   "outbound_edges": [
-    "e.00043",
-    "e.00044"
-   ]
-  },
-  {
-   "junction_id": "j.ana.subclavian_artery",
-   "anatomical_id": "ana.subclavian_artery",
-   "name_ko": "빗장밑동맥",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00629",
-    "e.00937",
-    "e.01999"
-   ]
-  },
-  {
-   "junction_id": "j.ana.brachial_vein",
-   "anatomical_id": "ana.brachial_vein",
-   "name_ko": "brachial vein",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.02051",
-    "e.02054"
-   ],
-   "outbound_edges": [
-    "e.00538",
-    "e.00539"
-   ]
-  },
-  {
-   "junction_id": "j.ana.internal_iliac_vein",
-   "anatomical_id": "ana.internal_iliac_vein",
-   "name_ko": "internal iliac vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00438",
-    "e.00440",
-    "e.00442",
-    "e.00463",
-    "e.00941",
-    "e.01186",
-    "e.01196",
-    "e.01197",
-    "e.01990",
-    "e.01992",
-    "e.01993"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.cx.hepatopancreatic_sphincter",
-   "anatomical_id": "cx.hepatopancreatic_sphincter",
-   "name_ko": "쓸개이자관팽대조임근",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00099",
-    "e.00101"
-   ],
-   "outbound_edges": [
-    "e.00102"
-   ]
-  },
-  {
-   "junction_id": "j.ana.thick_ascending_limb_of_loop_of_henle",
-   "anatomical_id": "ana.thick_ascending_limb_of_loop_of_henle",
-   "name_ko": "굵은오름다리",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00116",
-    "e.00129"
-   ],
-   "outbound_edges": [
-    "e.00117"
-   ]
-  },
-  {
-   "junction_id": "j.ana.internal_carotid_artery",
-   "anatomical_id": "ana.internal_carotid_artery",
-   "name_ko": "속목동맥",
-   "kind": "BRANCH",
-   "inbound_edges": [
+    "e.00287",
     "e.00623"
-   ],
-   "outbound_edges": [
-    "e.00257",
-    "e.00753",
-    "e.00759",
-    "e.00764",
-    "e.00765",
-    "e.01247",
-    "e.01660",
-    "e.01811",
-    "e.01828",
-    "e.01833",
-    "e.02027"
    ]
   },
   {
-   "junction_id": "j.ana.pulmonary_vein",
-   "anatomical_id": "ana.pulmonary_vein",
-   "name_ko": "폐정맥",
-   "kind": "MERGE",
+   "junction_id": "j.ana.interlobular_artery",
+   "anatomical_id": "ana.interlobular_artery",
+   "name_ko": "소엽사이동맥",
+   "kind": "BRANCH",
    "inbound_edges": [
-    "e.00005",
-    "e.01980"
+    "e.00036"
    ],
    "outbound_edges": [
-    "e.00006"
+    "e.00038",
+    "e.01065"
    ]
   },
   {
-   "junction_id": "j.ana.facial_artery",
-   "anatomical_id": "ana.facial_artery",
-   "name_ko": "facial artery",
+   "junction_id": "j.ana.corpus_luteum",
+   "anatomical_id": "ana.corpus_luteum",
+   "name_ko": "황체",
    "kind": "BRANCH",
    "inbound_edges": [],
    "outbound_edges": [
-    "e.00982",
-    "e.00984",
-    "e.01421",
-    "e.02059",
-    "e.02062"
-   ]
-  },
-  {
-   "junction_id": "j.ana.maxillary_artery",
-   "anatomical_id": "ana.maxillary_artery",
-   "name_ko": "maxillary artery",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00750",
-    "e.01068",
-    "e.01191",
-    "e.01371",
-    "e.01411",
-    "e.01637",
-    "e.01658",
-    "e.01735",
-    "e.01794",
-    "e.02069",
-    "e.02071",
-    "e.02075"
-   ]
-  },
-  {
-   "junction_id": "j.ana.cephalic_vein",
-   "anatomical_id": "ana.cephalic_vein",
-   "name_ko": "cephalic vein",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00297",
-    "e.00298"
-   ]
-  },
-  {
-   "junction_id": "j.ana.renal_vein",
-   "anatomical_id": "ana.renal_vein",
-   "name_ko": "콩팥정맥",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00028",
-    "e.02129"
-   ],
-   "outbound_edges": [
-    "e.00029",
-    "e.00334"
-   ]
-  },
-  {
-   "junction_id": "j.ana.internal_iliac_artery",
-   "anatomical_id": "ana.internal_iliac_artery",
-   "name_ko": "internal iliac artery",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00423",
-    "e.00426",
-    "e.00427",
-    "e.00428",
-    "e.00951",
-    "e.01236",
-    "e.01589",
-    "e.02221"
-   ]
-  },
-  {
-   "junction_id": "j.ana.descending_thin_limb",
-   "anatomical_id": "ana.descending_thin_limb",
-   "name_ko": "내림가는다리",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00114"
-   ],
-   "outbound_edges": [
-    "e.00115",
-    "e.00129"
-   ]
-  },
-  {
-   "junction_id": "j.ana.thoracic_aorta",
-   "anatomical_id": "ana.thoracic_aorta",
-   "name_ko": "thoracic aorta",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.01127",
-    "e.01623",
-    "e.01842"
-   ]
-  },
-  {
-   "junction_id": "j.cx.posterior_lobe_of_pituitary_gland",
-   "anatomical_id": "cx.posterior_lobe_of_pituitary_gland",
-   "name_ko": "뇌하수체 뒤엽",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00191"
-   ],
-   "outbound_edges": [
-    "e.00192",
-    "e.00193"
-   ]
-  },
-  {
-   "junction_id": "j.ana.splenic_vein",
-   "anatomical_id": "ana.splenic_vein",
-   "name_ko": "지라정맥",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00034",
-    "e.00394",
-    "e.00395",
-    "e.02210"
-   ],
-   "outbound_edges": [
-    "e.00033"
+    "e.00185",
+    "e.00186"
    ]
   },
   {
@@ -539,33 +54,77 @@
    "outbound_edges": []
   },
   {
-   "junction_id": "j.ana.abdominal_aorta",
-   "anatomical_id": "ana.abdominal_aorta",
-   "name_ko": "배대동맥",
-   "kind": "BRANCH",
+   "junction_id": "j.cv.left_subclavian_artery",
+   "anatomical_id": "cv.left_subclavian_artery",
+   "name_ko": "왼빗장밑동맥",
+   "kind": "MERGE",
    "inbound_edges": [
-    "e.00013"
+    "e.00048",
+    "e.00701"
    ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.axillary_artery",
+   "anatomical_id": "ana.axillary_artery",
+   "name_ko": "axillary artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
    "outbound_edges": [
-    "e.00021",
-    "e.00049",
-    "e.00052",
-    "e.00053",
-    "e.00054",
-    "e.01615"
+    "e.01815",
+    "e.02085",
+    "e.02092"
    ]
   },
   {
-   "junction_id": "j.cv.superior_vena_cava",
-   "anatomical_id": "cv.superior_vena_cava",
-   "name_ko": "위대정맥",
+   "junction_id": "j.ana.anterior_tibial_vein",
+   "anatomical_id": "ana.anterior_tibial_vein",
+   "name_ko": "anterior tibial vein",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00634",
+    "e.00635"
+   ]
+  },
+  {
+   "junction_id": "j.ana.retromandibular_vein",
+   "anatomical_id": "ana.retromandibular_vein",
+   "name_ko": "retromandibular vein",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.00058",
-    "e.00060"
+    "e.00797",
+    "e.00798",
+    "e.00801",
+    "e.00802",
+    "e.00804"
    ],
    "outbound_edges": [
-    "e.00014"
+    "e.00796"
+   ]
+  },
+  {
+   "junction_id": "j.ana.common_hepatic_duct",
+   "anatomical_id": "ana.common_hepatic_duct",
+   "name_ko": "온간관",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00095"
+   ],
+   "outbound_edges": [
+    "e.00096",
+    "e.00361"
+   ]
+  },
+  {
+   "junction_id": "j.ana.anterior_jugular_vein",
+   "anatomical_id": "ana.anterior_jugular_vein",
+   "name_ko": "anterior jugular vein",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00295",
+    "e.00296"
    ]
   },
   {
@@ -582,32 +141,6 @@
    ]
   },
   {
-   "junction_id": "j.cv.heart",
-   "anatomical_id": "cv.heart",
-   "name_ko": "심장",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.01777"
-   ],
-   "outbound_edges": [
-    "e.00772",
-    "e.00961",
-    "e.01029"
-   ]
-  },
-  {
-   "junction_id": "j.ana.blood",
-   "anatomical_id": "ana.blood",
-   "name_ko": "혈액",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00194",
-    "e.00195",
-    "e.02242"
-   ],
-   "outbound_edges": []
-  },
-  {
    "junction_id": "j.ana.urinary_bladder",
    "anatomical_id": "ana.urinary_bladder",
    "name_ko": "방광",
@@ -621,141 +154,17 @@
    ]
   },
   {
-   "junction_id": "j.ana.pharynx",
-   "anatomical_id": "ana.pharynx",
-   "name_ko": "인두",
-   "kind": "BRANCH_AND_MERGE",
+   "junction_id": "j.ana.inferior_mesenteric_artery",
+   "anatomical_id": "ana.inferior_mesenteric_artery",
+   "name_ko": "아래창자간막동맥",
+   "kind": "BRANCH",
    "inbound_edges": [
-    "e.00065",
-    "e.00077"
+    "e.00054"
    ],
    "outbound_edges": [
-    "e.00066",
-    "e.00078"
-   ]
-  },
-  {
-   "junction_id": "j.ana.kidney",
-   "anatomical_id": "ana.kidney",
-   "name_ko": "콩팥",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00409",
-    "e.01158"
-   ]
-  },
-  {
-   "junction_id": "j.ana.gastroduodenal_artery",
-   "anatomical_id": "ana.gastroduodenal_artery",
-   "name_ko": "gastroduodenal artery",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.01396"
-   ],
-   "outbound_edges": [
-    "e.01868",
-    "e.02149",
-    "e.02152",
-    "e.02202",
-    "e.02204"
-   ]
-  },
-  {
-   "junction_id": "j.ana.common_carotid_artery_plus_branches",
-   "anatomical_id": "ana.common_carotid_artery_plus_branches",
-   "name_ko": "온목동맥",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00287",
-    "e.00623"
-   ]
-  },
-  {
-   "junction_id": "j.ana.caudal_humeral_circumflex_vein",
-   "anatomical_id": "ana.caudal_humeral_circumflex_vein",
-   "name_ko": "caudal humeral circumflex vein",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.01156",
-    "e.01157"
-   ]
-  },
-  {
-   "junction_id": "j.ana.superior_thyroid_vein",
-   "anatomical_id": "ana.superior_thyroid_vein",
-   "name_ko": "superior thyroid vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.01896",
-    "e.02017"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.left_colic_artery",
-   "anatomical_id": "ana.left_colic_artery",
-   "name_ko": "left colic artery",
-   "kind": "BRANCH",
-   "inbound_edges": [
+    "e.01793",
+    "e.01804",
     "e.01957"
-   ],
-   "outbound_edges": [
-    "e.02183",
-    "e.02187"
-   ]
-  },
-  {
-   "junction_id": "j.ana.facial_vein",
-   "anatomical_id": "ana.facial_vein",
-   "name_ko": "facial vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00793",
-    "e.00795",
-    "e.01625",
-    "e.01653",
-    "e.01861",
-    "e.01862",
-    "e.01864",
-    "e.02009"
-   ],
-   "outbound_edges": [
-    "e.00792"
-   ]
-  },
-  {
-   "junction_id": "j.ana.azygos_vein",
-   "anatomical_id": "ana.azygos_vein",
-   "name_ko": "azygos vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.01190",
-    "e.01192",
-    "e.01984",
-    "e.02134"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.cv.inferior_vena_cava",
-   "anatomical_id": "cv.inferior_vena_cava",
-   "name_ko": "아래대정맥",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00029",
-    "e.00041",
-    "e.00063",
-    "e.00064",
-    "e.00334",
-    "e.00338",
-    "e.01916",
-    "e.02082"
-   ],
-   "outbound_edges": [
-    "e.00015"
    ]
   },
   {
@@ -779,29 +188,92 @@
    ]
   },
   {
-   "junction_id": "j.ana.transverse_sinus",
-   "anatomical_id": "ana.transverse_sinus",
-   "name_ko": "transverse sinus",
-   "kind": "MERGE",
+   "junction_id": "j.ana.hypothalamus",
+   "anatomical_id": "ana.hypothalamus",
+   "name_ko": "시상하부",
+   "kind": "BRANCH_AND_MERGE",
    "inbound_edges": [
-    "e.01877",
-    "e.02049"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.great_saphenous_vein",
-   "anatomical_id": "ana.great_saphenous_vein",
-   "name_ko": "great saphenous vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00642",
-    "e.01633",
-    "e.01656",
-    "e.02033"
+    "e.00182",
+    "e.00186"
    ],
    "outbound_edges": [
-    "e.00464"
+    "e.00177",
+    "e.00191"
+   ]
+  },
+  {
+   "junction_id": "j.ana.lateral_thoracic_vein",
+   "anatomical_id": "ana.lateral_thoracic_vein",
+   "name_ko": "lateral thoracic vein",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00872",
+    "e.00873"
+   ]
+  },
+  {
+   "junction_id": "j.ana.thoracic_aorta",
+   "anatomical_id": "ana.thoracic_aorta",
+   "name_ko": "thoracic aorta",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.01127",
+    "e.01623",
+    "e.01842"
+   ]
+  },
+  {
+   "junction_id": "j.ana.subscapular_vein",
+   "anatomical_id": "ana.subscapular_vein",
+   "name_ko": "subscapular vein",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00541",
+    "e.00542"
+   ]
+  },
+  {
+   "junction_id": "j.ana.pharynx",
+   "anatomical_id": "ana.pharynx",
+   "name_ko": "인두",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.00065",
+    "e.00077"
+   ],
+   "outbound_edges": [
+    "e.00066",
+    "e.00078"
+   ]
+  },
+  {
+   "junction_id": "j.cv.superior_vena_cava",
+   "anatomical_id": "cv.superior_vena_cava",
+   "name_ko": "위대정맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00058",
+    "e.00060"
+   ],
+   "outbound_edges": [
+    "e.00014"
+   ]
+  },
+  {
+   "junction_id": "j.cv.brachiocephalic_artery",
+   "anatomical_id": "cv.brachiocephalic_artery",
+   "name_ko": "팔머리동맥",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.00042",
+    "e.00619"
+   ],
+   "outbound_edges": [
+    "e.00043",
+    "e.00044"
    ]
   },
   {
@@ -825,159 +297,17 @@
    ]
   },
   {
-   "junction_id": "j.ana.vein_of_vestibular_aqueduct",
-   "anatomical_id": "ana.vein_of_vestibular_aqueduct",
-   "name_ko": "vein of vestibular aqueduct",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.01877",
-    "e.01878",
-    "e.01879"
-   ]
-  },
-  {
-   "junction_id": "j.ana.renal_artery",
-   "anatomical_id": "ana.renal_artery",
-   "name_ko": "콩팥동맥",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00021",
-    "e.00052"
-   ],
-   "outbound_edges": [
-    "e.00022",
-    "e.00860",
-    "e.00980",
-    "e.02125"
-   ]
-  },
-  {
-   "junction_id": "j.ana.renal_afferent_arteriole",
-   "anatomical_id": "ana.renal_afferent_arteriole",
-   "name_ko": "수입소동맥",
+   "junction_id": "j.ana.angular_vein",
+   "anatomical_id": "ana.angular_vein",
+   "name_ko": "angular vein",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.00023",
-    "e.01065"
+    "e.01665",
+    "e.02042",
+    "e.02044"
    ],
    "outbound_edges": [
-    "e.00024"
-   ]
-  },
-  {
-   "junction_id": "j.ana.internal_pudendal_artery",
-   "anatomical_id": "ana.internal_pudendal_artery",
-   "name_ko": "internal pudendal artery",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.01236"
-   ],
-   "outbound_edges": [
-    "e.00452",
-    "e.00460",
-    "e.01252",
-    "e.01256",
-    "e.01258",
-    "e.01260",
-    "e.01783",
-    "e.02219"
-   ]
-  },
-  {
-   "junction_id": "j.ana.superior_mesenteric_artery",
-   "anatomical_id": "ana.superior_mesenteric_artery",
-   "name_ko": "위창자간막동맥",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00053"
-   ],
-   "outbound_edges": [
-    "e.00385",
-    "e.00386",
-    "e.00388",
-    "e.01134",
-    "e.01731"
-   ]
-  },
-  {
-   "junction_id": "j.ana.interlobular_artery",
-   "anatomical_id": "ana.interlobular_artery",
-   "name_ko": "소엽사이동맥",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00036"
-   ],
-   "outbound_edges": [
-    "e.00038",
-    "e.01065"
-   ]
-  },
-  {
-   "junction_id": "j.ana.anterior_jugular_vein",
-   "anatomical_id": "ana.anterior_jugular_vein",
-   "name_ko": "anterior jugular vein",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00295",
-    "e.00296"
-   ]
-  },
-  {
-   "junction_id": "j.ana.inferior_mesenteric_artery",
-   "anatomical_id": "ana.inferior_mesenteric_artery",
-   "name_ko": "아래창자간막동맥",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00054"
-   ],
-   "outbound_edges": [
-    "e.01793",
-    "e.01804",
-    "e.01957"
-   ]
-  },
-  {
-   "junction_id": "j.ana.hepatic_portal_vein",
-   "anatomical_id": "ana.hepatic_portal_vein",
-   "name_ko": "간문맥",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00032",
-    "e.00033",
-    "e.00109",
-    "e.02166"
-   ],
-   "outbound_edges": [
-    "e.00035",
-    "e.00774",
-    "e.02037"
-   ]
-  },
-  {
-   "junction_id": "j.ana.celiac_artery",
-   "anatomical_id": "ana.celiac_artery",
-   "name_ko": "celiac artery",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00380",
-    "e.00383",
-    "e.01098"
-   ]
-  },
-  {
-   "junction_id": "j.ana.artery",
-   "anatomical_id": "ana.artery",
-   "name_ko": "동맥",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00772",
-    "e.01030"
-   ],
-   "outbound_edges": [
-    "e.01776"
+    "e.01653"
    ]
   },
   {
@@ -994,96 +324,50 @@
    ]
   },
   {
-   "junction_id": "j.ana.corpus_luteum",
-   "anatomical_id": "ana.corpus_luteum",
-   "name_ko": "황체",
+   "junction_id": "j.ana.external_iliac_artery",
+   "anatomical_id": "ana.external_iliac_artery",
+   "name_ko": "external iliac artery",
    "kind": "BRANCH",
    "inbound_edges": [],
    "outbound_edges": [
-    "e.00185",
-    "e.00186"
+    "e.00454",
+    "e.00862",
+    "e.01366"
    ]
   },
   {
-   "junction_id": "j.ana.axillary_artery",
-   "anatomical_id": "ana.axillary_artery",
-   "name_ko": "axillary artery",
+   "junction_id": "j.ana.hepatic_vein",
+   "anatomical_id": "ana.hepatic_vein",
+   "name_ko": "간정맥",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00040"
+   ],
+   "outbound_edges": [
+    "e.00041",
+    "e.00338"
+   ]
+  },
+  {
+   "junction_id": "j.ana.inferior_alveolar_artery",
+   "anatomical_id": "ana.inferior_alveolar_artery",
+   "name_ko": "inferior alveolar artery",
    "kind": "BRANCH",
    "inbound_edges": [],
    "outbound_edges": [
-    "e.01815",
-    "e.02085",
-    "e.02092"
+    "e.00748",
+    "e.02040"
    ]
   },
   {
-   "junction_id": "j.ana.superior_mesenteric_vein",
-   "anatomical_id": "ana.superior_mesenteric_vein",
-   "name_ko": "위창자간막정맥",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00397",
-    "e.00399",
-    "e.00401",
-    "e.01075",
-    "e.01824",
-    "e.01954",
-    "e.02213"
-   ],
-   "outbound_edges": [
-    "e.00032"
-   ]
-  },
-  {
-   "junction_id": "j.ana.sertoli_cell",
-   "anatomical_id": "ana.sertoli_cell",
-   "name_ko": "영양세포",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00178",
-    "e.00180"
-   ],
-   "outbound_edges": [
-    "e.00181"
-   ]
-  },
-  {
-   "junction_id": "j.ana.duodenum",
-   "anatomical_id": "ana.duodenum",
-   "name_ko": "샘창자",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00082",
-    "e.00103"
-   ],
-   "outbound_edges": [
-    "e.00083",
-    "e.00196",
-    "e.00198",
-    "e.00199"
-   ]
-  },
-  {
-   "junction_id": "j.ana.brachiocephalic_vein",
-   "anatomical_id": "ana.brachiocephalic_vein",
-   "name_ko": "brachiocephalic vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00713",
-    "e.01893",
-    "e.01986"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.right_coronary_artery",
-   "anatomical_id": "ana.right_coronary_artery",
-   "name_ko": "right coronary artery",
+   "junction_id": "j.ana.cephalic_vein",
+   "anatomical_id": "ana.cephalic_vein",
+   "name_ko": "cephalic vein",
    "kind": "BRANCH",
    "inbound_edges": [],
    "outbound_edges": [
-    "e.01988",
-    "e.02123"
+    "e.00297",
+    "e.00298"
    ]
   },
   {
@@ -1102,113 +386,6 @@
     "e.02144",
     "e.02208",
     "e.02217"
-   ]
-  },
-  {
-   "junction_id": "j.ana.ovarian_follicle",
-   "anatomical_id": "ana.ovarian_follicle",
-   "name_ko": "난포",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00183"
-   ],
-   "outbound_edges": [
-    "e.00184",
-    "e.00215"
-   ]
-  },
-  {
-   "junction_id": "j.ana.external_iliac_vein",
-   "anatomical_id": "ana.external_iliac_vein",
-   "name_ko": "external iliac vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.01231",
-    "e.01902"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.inferior_alveolar_artery",
-   "anatomical_id": "ana.inferior_alveolar_artery",
-   "name_ko": "inferior alveolar artery",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00748",
-    "e.02040"
-   ]
-  },
-  {
-   "junction_id": "j.ana.arch_of_aorta",
-   "anatomical_id": "ana.arch_of_aorta",
-   "name_ko": "대동맥활",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00011"
-   ],
-   "outbound_edges": [
-    "e.00012",
-    "e.00042",
-    "e.00047",
-    "e.00048",
-    "e.00619",
-    "e.00701"
-   ]
-  },
-  {
-   "junction_id": "j.ana.femoral_vein",
-   "anatomical_id": "ana.femoral_vein",
-   "name_ko": "femoral vein",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00464",
-    "e.00633",
-    "e.00634",
-    "e.00636",
-    "e.01810",
-    "e.02004"
-   ],
-   "outbound_edges": []
-  },
-  {
-   "junction_id": "j.ana.hepatic_vein",
-   "anatomical_id": "ana.hepatic_vein",
-   "name_ko": "간정맥",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00040"
-   ],
-   "outbound_edges": [
-    "e.00041",
-    "e.00338"
-   ]
-  },
-  {
-   "junction_id": "j.ana.common_hepatic_duct",
-   "anatomical_id": "ana.common_hepatic_duct",
-   "name_ko": "온간관",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00095"
-   ],
-   "outbound_edges": [
-    "e.00096",
-    "e.00361"
-   ]
-  },
-  {
-   "junction_id": "j.ana.thoracic_duct",
-   "anatomical_id": "ana.thoracic_duct",
-   "name_ko": "가슴림프관",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00110",
-    "e.00135"
-   ],
-   "outbound_edges": [
-    "e.00111",
-    "e.00136"
    ]
   },
   {
@@ -1236,94 +413,234 @@
    ]
   },
   {
-   "junction_id": "j.ana.angular_vein",
-   "anatomical_id": "ana.angular_vein",
-   "name_ko": "angular vein",
+   "junction_id": "j.ana.hepatic_sinusoid",
+   "anatomical_id": "ana.hepatic_sinusoid",
+   "name_ko": "굴모세혈관",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.01665",
-    "e.02042",
-    "e.02044"
+    "e.00037",
+    "e.00038",
+    "e.02038"
    ],
    "outbound_edges": [
-    "e.01653"
+    "e.00039"
    ]
   },
   {
-   "junction_id": "j.ana.internal_pudendal_vein",
-   "anatomical_id": "ana.internal_pudendal_vein",
-   "name_ko": "internal pudendal vein",
+   "junction_id": "j.ana.femoral_vein",
+   "anatomical_id": "ana.femoral_vein",
+   "name_ko": "femoral vein",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.01907",
-    "e.01909",
-    "e.01911",
-    "e.02227",
-    "e.02230"
+    "e.00464",
+    "e.00633",
+    "e.00634",
+    "e.00636",
+    "e.01810",
+    "e.02004"
    ],
    "outbound_edges": []
   },
   {
-   "junction_id": "j.ana.popliteal_vein",
-   "anatomical_id": "ana.popliteal_vein",
-   "name_ko": "popliteal vein",
-   "kind": "MERGE",
+   "junction_id": "j.ana.hepatic_portal_vein",
+   "anatomical_id": "ana.hepatic_portal_vein",
+   "name_ko": "간문맥",
+   "kind": "BRANCH_AND_MERGE",
    "inbound_edges": [
-    "e.00635",
-    "e.00637",
-    "e.00638",
-    "e.00643",
-    "e.01632"
+    "e.00032",
+    "e.00033",
+    "e.00109",
+    "e.02166"
    ],
    "outbound_edges": [
-    "e.00633"
+    "e.00035",
+    "e.00774",
+    "e.02037"
    ]
   },
   {
-   "junction_id": "j.ana.vertebral_vein",
-   "anatomical_id": "ana.vertebral_vein",
-   "name_ko": "vertebral vein",
+   "junction_id": "j.ana.posterior_tibial_vein",
+   "anatomical_id": "ana.posterior_tibial_vein",
+   "name_ko": "posterior tibial vein",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.02034"
+   ],
+   "outbound_edges": [
+    "e.00636",
+    "e.00637"
+   ]
+  },
+  {
+   "junction_id": "j.ana.inferior_mesenteric_vein",
+   "anatomical_id": "ana.inferior_mesenteric_vein",
+   "name_ko": "아래창자간막정맥",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.01900",
+    "e.01952",
+    "e.02224"
+   ],
+   "outbound_edges": [
+    "e.00034",
+    "e.00395"
+   ]
+  },
+  {
+   "junction_id": "j.ana.renal_pelvis",
+   "anatomical_id": "ana.renal_pelvis",
+   "name_ko": "콩팥깔때기",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.01894",
-    "e.01995"
+    "e.00124",
+    "e.00409"
+   ],
+   "outbound_edges": [
+    "e.00125"
+   ]
+  },
+  {
+   "junction_id": "j.ana.brachiocephalic_vein",
+   "anatomical_id": "ana.brachiocephalic_vein",
+   "name_ko": "brachiocephalic vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00713",
+    "e.01893",
+    "e.01986"
    ],
    "outbound_edges": []
   },
   {
-   "junction_id": "j.ana.superficial_temporal_artery",
-   "anatomical_id": "ana.superficial_temporal_artery",
-   "name_ko": "superficial temporal artery",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00745",
-    "e.01680",
-    "e.01796"
-   ]
-  },
-  {
-   "junction_id": "j.ana.lateral_thoracic_vein",
-   "anatomical_id": "ana.lateral_thoracic_vein",
-   "name_ko": "lateral thoracic vein",
-   "kind": "BRANCH",
-   "inbound_edges": [],
-   "outbound_edges": [
-    "e.00872",
-    "e.00873"
-   ]
-  },
-  {
-   "junction_id": "j.ana.capillary",
-   "anatomical_id": "ana.capillary",
-   "name_ko": "모세혈관",
+   "junction_id": "j.ana.common_hepatic_artery",
+   "anatomical_id": "ana.common_hepatic_artery",
+   "name_ko": "common hepatic artery",
    "kind": "BRANCH",
    "inbound_edges": [
-    "e.00019"
+    "e.01098"
    ],
    "outbound_edges": [
-    "e.00020",
-    "e.00773"
+    "e.01396",
+    "e.01695"
+   ]
+  },
+  {
+   "junction_id": "j.ana.splenic_vein",
+   "anatomical_id": "ana.splenic_vein",
+   "name_ko": "지라정맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00034",
+    "e.00394",
+    "e.00395",
+    "e.02210"
+   ],
+   "outbound_edges": [
+    "e.00033"
+   ]
+  },
+  {
+   "junction_id": "j.cx.hepatopancreatic_sphincter",
+   "anatomical_id": "cx.hepatopancreatic_sphincter",
+   "name_ko": "쓸개이자관팽대조임근",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00099",
+    "e.00101"
+   ],
+   "outbound_edges": [
+    "e.00102"
+   ]
+  },
+  {
+   "junction_id": "j.ana.descending_thin_limb",
+   "anatomical_id": "ana.descending_thin_limb",
+   "name_ko": "내림가는다리",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00114"
+   ],
+   "outbound_edges": [
+    "e.00115",
+    "e.00129"
+   ]
+  },
+  {
+   "junction_id": "j.ana.thick_ascending_limb_of_loop_of_henle",
+   "anatomical_id": "ana.thick_ascending_limb_of_loop_of_henle",
+   "name_ko": "굵은오름다리",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00116",
+    "e.00129"
+   ],
+   "outbound_edges": [
+    "e.00117"
+   ]
+  },
+  {
+   "junction_id": "j.ana.superior_mesenteric_artery",
+   "anatomical_id": "ana.superior_mesenteric_artery",
+   "name_ko": "위창자간막동맥",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00053"
+   ],
+   "outbound_edges": [
+    "e.00385",
+    "e.00386",
+    "e.00388",
+    "e.01134",
+    "e.01731"
+   ]
+  },
+  {
+   "junction_id": "j.cx.arcuate_vein",
+   "anatomical_id": "cx.arcuate_vein",
+   "name_ko": "활꼴정맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00027",
+    "e.00031"
+   ],
+   "outbound_edges": [
+    "e.00028"
+   ]
+  },
+  {
+   "junction_id": "j.ana.azygos_vein",
+   "anatomical_id": "ana.azygos_vein",
+   "name_ko": "azygos vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.01190",
+    "e.01192",
+    "e.01984",
+    "e.02134"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.transverse_sinus",
+   "anatomical_id": "ana.transverse_sinus",
+   "name_ko": "transverse sinus",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.01877",
+    "e.02049"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.celiac_artery",
+   "anatomical_id": "ana.celiac_artery",
+   "name_ko": "celiac artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00380",
+    "e.00383",
+    "e.01098"
    ]
   },
   {
@@ -1338,16 +655,125 @@
    ]
   },
   {
-   "junction_id": "j.ana.posterior_tibial_vein",
-   "anatomical_id": "ana.posterior_tibial_vein",
-   "name_ko": "posterior tibial vein",
-   "kind": "BRANCH",
+   "junction_id": "j.ana.arcuate_artery_of_foot",
+   "anatomical_id": "ana.arcuate_artery_of_foot",
+   "name_ko": "활꼴동맥",
+   "kind": "MERGE",
    "inbound_edges": [
-    "e.02034"
+    "e.00022",
+    "e.01788"
    ],
    "outbound_edges": [
-    "e.00636",
-    "e.00637"
+    "e.00023"
+   ]
+  },
+  {
+   "junction_id": "j.cx.posterior_lobe_of_pituitary_gland",
+   "anatomical_id": "cx.posterior_lobe_of_pituitary_gland",
+   "name_ko": "뇌하수체 뒤엽",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00191"
+   ],
+   "outbound_edges": [
+    "e.00192",
+    "e.00193"
+   ]
+  },
+  {
+   "junction_id": "j.ana.ejaculatory_duct",
+   "anatomical_id": "ana.ejaculatory_duct",
+   "name_ko": "사정관",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00210",
+    "e.00212"
+   ],
+   "outbound_edges": [
+    "e.00211"
+   ]
+  },
+  {
+   "junction_id": "j.ana.mesenteric_artery",
+   "anatomical_id": "ana.mesenteric_artery",
+   "name_ko": "mesenteric artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.02182",
+    "e.02189"
+   ]
+  },
+  {
+   "junction_id": "j.ana.external_jugular_vein",
+   "anatomical_id": "ana.external_jugular_vein",
+   "name_ko": "external jugular vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00295",
+    "e.00796",
+    "e.01153",
+    "e.01812",
+    "e.01895",
+    "e.02021"
+   ],
+   "outbound_edges": [
+    "e.00293"
+   ]
+  },
+  {
+   "junction_id": "j.ana.internal_thoracic_vein",
+   "anatomical_id": "ana.internal_thoracic_vein",
+   "name_ko": "internal thoracic vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.01189",
+    "e.01232"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.renal_afferent_arteriole",
+   "anatomical_id": "ana.renal_afferent_arteriole",
+   "name_ko": "수입소동맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00023",
+    "e.01065"
+   ],
+   "outbound_edges": [
+    "e.00024"
+   ]
+  },
+  {
+   "junction_id": "j.ana.facial_artery",
+   "anatomical_id": "ana.facial_artery",
+   "name_ko": "facial artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00982",
+    "e.00984",
+    "e.01421",
+    "e.02059",
+    "e.02062"
+   ]
+  },
+  {
+   "junction_id": "j.ana.arch_of_aorta",
+   "anatomical_id": "ana.arch_of_aorta",
+   "name_ko": "대동맥활",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00011"
+   ],
+   "outbound_edges": [
+    "e.00012",
+    "e.00042",
+    "e.00047",
+    "e.00048",
+    "e.00619",
+    "e.00701"
    ]
   },
   {
@@ -1365,6 +791,509 @@
    ]
   },
   {
+   "junction_id": "j.ana.vein_of_vestibular_aqueduct",
+   "anatomical_id": "ana.vein_of_vestibular_aqueduct",
+   "name_ko": "vein of vestibular aqueduct",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.01877",
+    "e.01878",
+    "e.01879"
+   ]
+  },
+  {
+   "junction_id": "j.ana.internal_iliac_artery",
+   "anatomical_id": "ana.internal_iliac_artery",
+   "name_ko": "internal iliac artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00423",
+    "e.00426",
+    "e.00427",
+    "e.00428",
+    "e.00951",
+    "e.01236",
+    "e.01589",
+    "e.02221"
+   ]
+  },
+  {
+   "junction_id": "j.ana.basilic_vein",
+   "anatomical_id": "ana.basilic_vein",
+   "name_ko": "basilic vein",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00540"
+   ],
+   "outbound_edges": [
+    "e.00535",
+    "e.00536"
+   ]
+  },
+  {
+   "junction_id": "j.ana.proper_hepatic_artery",
+   "anatomical_id": "ana.proper_hepatic_artery",
+   "name_ko": "고유간동맥",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.01695"
+   ],
+   "outbound_edges": [
+    "e.00036",
+    "e.02206"
+   ]
+  },
+  {
+   "junction_id": "j.ana.capillary",
+   "anatomical_id": "ana.capillary",
+   "name_ko": "모세혈관",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00019"
+   ],
+   "outbound_edges": [
+    "e.00020",
+    "e.00773"
+   ]
+  },
+  {
+   "junction_id": "j.ana.thoracic_duct",
+   "anatomical_id": "ana.thoracic_duct",
+   "name_ko": "가슴림프관",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.00110",
+    "e.00135"
+   ],
+   "outbound_edges": [
+    "e.00111",
+    "e.00136"
+   ]
+  },
+  {
+   "junction_id": "j.ana.kidney",
+   "anatomical_id": "ana.kidney",
+   "name_ko": "콩팥",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00409",
+    "e.01158"
+   ]
+  },
+  {
+   "junction_id": "j.ana.sertoli_cell",
+   "anatomical_id": "ana.sertoli_cell",
+   "name_ko": "영양세포",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00178",
+    "e.00180"
+   ],
+   "outbound_edges": [
+    "e.00181"
+   ]
+  },
+  {
+   "junction_id": "j.ana.internal_carotid_artery",
+   "anatomical_id": "ana.internal_carotid_artery",
+   "name_ko": "속목동맥",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00623"
+   ],
+   "outbound_edges": [
+    "e.00257",
+    "e.00753",
+    "e.00759",
+    "e.00764",
+    "e.00765",
+    "e.01247",
+    "e.01660",
+    "e.01811",
+    "e.01828",
+    "e.01833",
+    "e.02027"
+   ]
+  },
+  {
+   "junction_id": "j.ana.internal_pudendal_artery",
+   "anatomical_id": "ana.internal_pudendal_artery",
+   "name_ko": "internal pudendal artery",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.01236"
+   ],
+   "outbound_edges": [
+    "e.00452",
+    "e.00460",
+    "e.01252",
+    "e.01256",
+    "e.01258",
+    "e.01260",
+    "e.01783",
+    "e.02219"
+   ]
+  },
+  {
+   "junction_id": "j.ana.renal_artery",
+   "anatomical_id": "ana.renal_artery",
+   "name_ko": "콩팥동맥",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.00021",
+    "e.00052"
+   ],
+   "outbound_edges": [
+    "e.00022",
+    "e.00860",
+    "e.00980",
+    "e.02125"
+   ]
+  },
+  {
+   "junction_id": "j.ana.superficial_temporal_artery",
+   "anatomical_id": "ana.superficial_temporal_artery",
+   "name_ko": "superficial temporal artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00745",
+    "e.01680",
+    "e.01796"
+   ]
+  },
+  {
+   "junction_id": "j.ana.abdominal_aorta",
+   "anatomical_id": "ana.abdominal_aorta",
+   "name_ko": "배대동맥",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00013"
+   ],
+   "outbound_edges": [
+    "e.00021",
+    "e.00049",
+    "e.00052",
+    "e.00053",
+    "e.00054",
+    "e.01615"
+   ]
+  },
+  {
+   "junction_id": "j.ana.external_iliac_vein",
+   "anatomical_id": "ana.external_iliac_vein",
+   "name_ko": "external iliac vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.01231",
+    "e.01902"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.superior_mesenteric_vein",
+   "anatomical_id": "ana.superior_mesenteric_vein",
+   "name_ko": "위창자간막정맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00397",
+    "e.00399",
+    "e.00401",
+    "e.01075",
+    "e.01824",
+    "e.01954",
+    "e.02213"
+   ],
+   "outbound_edges": [
+    "e.00032"
+   ]
+  },
+  {
+   "junction_id": "j.ana.vertebral_vein",
+   "anatomical_id": "ana.vertebral_vein",
+   "name_ko": "vertebral vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.01894",
+    "e.01995"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.caudal_humeral_circumflex_vein",
+   "anatomical_id": "ana.caudal_humeral_circumflex_vein",
+   "name_ko": "caudal humeral circumflex vein",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.01156",
+    "e.01157"
+   ]
+  },
+  {
+   "junction_id": "j.ana.left_bronchial_vein",
+   "anatomical_id": "ana.left_bronchial_vein",
+   "name_ko": "left bronchial vein",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.02132",
+    "e.02133"
+   ]
+  },
+  {
+   "junction_id": "j.ana.renal_efferent_arteriole",
+   "anatomical_id": "ana.renal_efferent_arteriole",
+   "name_ko": "수출소동맥",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00025"
+   ],
+   "outbound_edges": [
+    "e.00026",
+    "e.00030"
+   ]
+  },
+  {
+   "junction_id": "j.ana.subclavian_vein",
+   "anatomical_id": "ana.subclavian_vein",
+   "name_ko": "subclavian vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00293",
+    "e.00296",
+    "e.00298",
+    "e.00536",
+    "e.00539",
+    "e.00542",
+    "e.00873",
+    "e.01157"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.lingual_vein",
+   "anatomical_id": "ana.lingual_vein",
+   "name_ko": "lingual vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.02011",
+    "e.02013",
+    "e.02015"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.brachial_vein",
+   "anatomical_id": "ana.brachial_vein",
+   "name_ko": "brachial vein",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.02051",
+    "e.02054"
+   ],
+   "outbound_edges": [
+    "e.00538",
+    "e.00539"
+   ]
+  },
+  {
+   "junction_id": "j.ana.ileocolic_artery",
+   "anatomical_id": "ana.ileocolic_artery",
+   "name_ko": "ileocolic artery",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00388"
+   ],
+   "outbound_edges": [
+    "e.01897",
+    "e.02175",
+    "e.02177",
+    "e.02179",
+    "e.02197"
+   ]
+  },
+  {
+   "junction_id": "j.ana.right_coronary_artery",
+   "anatomical_id": "ana.right_coronary_artery",
+   "name_ko": "right coronary artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.01988",
+    "e.02123"
+   ]
+  },
+  {
+   "junction_id": "j.ana.left_colic_artery",
+   "anatomical_id": "ana.left_colic_artery",
+   "name_ko": "left colic artery",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.01957"
+   ],
+   "outbound_edges": [
+    "e.02183",
+    "e.02187"
+   ]
+  },
+  {
+   "junction_id": "j.ana.common_bile_duct",
+   "anatomical_id": "ana.common_bile_duct",
+   "name_ko": "온쓸개관",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.00096",
+    "e.00098",
+    "e.00346",
+    "e.00361"
+   ],
+   "outbound_edges": [
+    "e.00099",
+    "e.00358"
+   ]
+  },
+  {
+   "junction_id": "j.ana.internal_thoracic_artery",
+   "anatomical_id": "ana.internal_thoracic_artery",
+   "name_ko": "internal thoracic artery",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00937"
+   ],
+   "outbound_edges": [
+    "e.01182",
+    "e.01230",
+    "e.01721",
+    "e.02032"
+   ]
+  },
+  {
+   "junction_id": "j.ana.duodenum",
+   "anatomical_id": "ana.duodenum",
+   "name_ko": "샘창자",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.00082",
+    "e.00103"
+   ],
+   "outbound_edges": [
+    "e.00083",
+    "e.00196",
+    "e.00198",
+    "e.00199"
+   ]
+  },
+  {
+   "junction_id": "j.cv.heart",
+   "anatomical_id": "cv.heart",
+   "name_ko": "심장",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.01777"
+   ],
+   "outbound_edges": [
+    "e.00772",
+    "e.00961",
+    "e.01029"
+   ]
+  },
+  {
+   "junction_id": "j.ana.superior_thyroid_vein",
+   "anatomical_id": "ana.superior_thyroid_vein",
+   "name_ko": "superior thyroid vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.01896",
+    "e.02017"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.ovarian_follicle",
+   "anatomical_id": "ana.ovarian_follicle",
+   "name_ko": "난포",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00183"
+   ],
+   "outbound_edges": [
+    "e.00184",
+    "e.00215"
+   ]
+  },
+  {
+   "junction_id": "j.ana.renal_vein",
+   "anatomical_id": "ana.renal_vein",
+   "name_ko": "콩팥정맥",
+   "kind": "BRANCH_AND_MERGE",
+   "inbound_edges": [
+    "e.00028",
+    "e.02129"
+   ],
+   "outbound_edges": [
+    "e.00029",
+    "e.00334"
+   ]
+  },
+  {
+   "junction_id": "j.ana.bronchiole",
+   "anatomical_id": "ana.bronchiole",
+   "name_ko": "세기관지",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00071",
+    "e.00885"
+   ],
+   "outbound_edges": [
+    "e.00072"
+   ]
+  },
+  {
+   "junction_id": "j.ana.inferior_pancreaticoduodenal_artery",
+   "anatomical_id": "ana.inferior_pancreaticoduodenal_artery",
+   "name_ko": "inferior pancreaticoduodenal artery",
+   "kind": "BRANCH",
+   "inbound_edges": [
+    "e.00385"
+   ],
+   "outbound_edges": [
+    "e.02156",
+    "e.02160"
+   ]
+  },
+  {
+   "junction_id": "j.ana.great_saphenous_vein",
+   "anatomical_id": "ana.great_saphenous_vein",
+   "name_ko": "great saphenous vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00642",
+    "e.01633",
+    "e.01656",
+    "e.02033"
+   ],
+   "outbound_edges": [
+    "e.00464"
+   ]
+  },
+  {
+   "junction_id": "j.ana.pulmonary_vein",
+   "anatomical_id": "ana.pulmonary_vein",
+   "name_ko": "폐정맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00005",
+    "e.01980"
+   ],
+   "outbound_edges": [
+    "e.00006"
+   ]
+  },
+  {
    "junction_id": "j.ana.left_subclavian_vein",
    "anatomical_id": "ana.left_subclavian_vein",
    "name_ko": "왼빗장밑정맥",
@@ -1376,30 +1305,18 @@
    "outbound_edges": []
   },
   {
-   "junction_id": "j.ana.ejaculatory_duct",
-   "anatomical_id": "ana.ejaculatory_duct",
-   "name_ko": "사정관",
+   "junction_id": "j.ana.urethra",
+   "anatomical_id": "ana.urethra",
+   "name_ko": "요도",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.00210",
-    "e.00212"
+    "e.00128",
+    "e.00211",
+    "e.00213",
+    "e.00214",
+    "e.00230"
    ],
-   "outbound_edges": [
-    "e.00211"
-   ]
-  },
-  {
-   "junction_id": "j.cx.arcuate_vein",
-   "anatomical_id": "cx.arcuate_vein",
-   "name_ko": "활꼴정맥",
-   "kind": "MERGE",
-   "inbound_edges": [
-    "e.00027",
-    "e.00031"
-   ],
-   "outbound_edges": [
-    "e.00028"
-   ]
+   "outbound_edges": []
   },
   {
    "junction_id": "j.cv.right_brachiocephalic_vein",
@@ -1412,6 +1329,52 @@
    ],
    "outbound_edges": [
     "e.00058"
+   ]
+  },
+  {
+   "junction_id": "j.ana.blood",
+   "anatomical_id": "ana.blood",
+   "name_ko": "혈액",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00194",
+    "e.00195",
+    "e.02242"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.artery",
+   "anatomical_id": "ana.artery",
+   "name_ko": "동맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00772",
+    "e.01030"
+   ],
+   "outbound_edges": [
+    "e.01776"
+   ]
+  },
+  {
+   "junction_id": "j.ana.maxillary_artery",
+   "anatomical_id": "ana.maxillary_artery",
+   "name_ko": "maxillary artery",
+   "kind": "BRANCH",
+   "inbound_edges": [],
+   "outbound_edges": [
+    "e.00750",
+    "e.01068",
+    "e.01191",
+    "e.01371",
+    "e.01411",
+    "e.01637",
+    "e.01658",
+    "e.01735",
+    "e.01794",
+    "e.02069",
+    "e.02071",
+    "e.02075"
    ]
   },
   {
@@ -1431,82 +1394,119 @@
    ]
   },
   {
-   "junction_id": "j.ana.internal_thoracic_artery",
-   "anatomical_id": "ana.internal_thoracic_artery",
-   "name_ko": "internal thoracic artery",
-   "kind": "BRANCH",
-   "inbound_edges": [
-    "e.00937"
-   ],
-   "outbound_edges": [
-    "e.01182",
-    "e.01230",
-    "e.01721",
-    "e.02032"
-   ]
-  },
-  {
-   "junction_id": "j.ana.internal_thoracic_vein",
-   "anatomical_id": "ana.internal_thoracic_vein",
-   "name_ko": "internal thoracic vein",
+   "junction_id": "j.ana.internal_iliac_vein",
+   "anatomical_id": "ana.internal_iliac_vein",
+   "name_ko": "internal iliac vein",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.01189",
-    "e.01232"
+    "e.00438",
+    "e.00440",
+    "e.00442",
+    "e.00463",
+    "e.00941",
+    "e.01186",
+    "e.01196",
+    "e.01197",
+    "e.01990",
+    "e.01992",
+    "e.01993"
    ],
    "outbound_edges": []
   },
   {
-   "junction_id": "j.ana.common_bile_duct",
-   "anatomical_id": "ana.common_bile_duct",
-   "name_ko": "온쓸개관",
-   "kind": "BRANCH_AND_MERGE",
-   "inbound_edges": [
-    "e.00096",
-    "e.00098",
-    "e.00346",
-    "e.00361"
-   ],
-   "outbound_edges": [
-    "e.00099",
-    "e.00358"
-   ]
-  },
-  {
-   "junction_id": "j.ana.renal_efferent_arteriole",
-   "anatomical_id": "ana.renal_efferent_arteriole",
-   "name_ko": "수출소동맥",
+   "junction_id": "j.ana.gastroduodenal_artery",
+   "anatomical_id": "ana.gastroduodenal_artery",
+   "name_ko": "gastroduodenal artery",
    "kind": "BRANCH",
    "inbound_edges": [
-    "e.00025"
+    "e.01396"
    ],
    "outbound_edges": [
-    "e.00026",
-    "e.00030"
+    "e.01868",
+    "e.02149",
+    "e.02152",
+    "e.02202",
+    "e.02204"
    ]
   },
   {
-   "junction_id": "j.ana.anterior_tibial_vein",
-   "anatomical_id": "ana.anterior_tibial_vein",
-   "name_ko": "anterior tibial vein",
+   "junction_id": "j.cv.inferior_vena_cava",
+   "anatomical_id": "cv.inferior_vena_cava",
+   "name_ko": "아래대정맥",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00029",
+    "e.00041",
+    "e.00063",
+    "e.00064",
+    "e.00334",
+    "e.00338",
+    "e.01916",
+    "e.02082"
+   ],
+   "outbound_edges": [
+    "e.00015"
+   ]
+  },
+  {
+   "junction_id": "j.ana.popliteal_vein",
+   "anatomical_id": "ana.popliteal_vein",
+   "name_ko": "popliteal vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00635",
+    "e.00637",
+    "e.00638",
+    "e.00643",
+    "e.01632"
+   ],
+   "outbound_edges": [
+    "e.00633"
+   ]
+  },
+  {
+   "junction_id": "j.ana.subclavian_artery",
+   "anatomical_id": "ana.subclavian_artery",
+   "name_ko": "빗장밑동맥",
    "kind": "BRANCH",
    "inbound_edges": [],
    "outbound_edges": [
-    "e.00634",
-    "e.00635"
+    "e.00629",
+    "e.00937",
+    "e.01999"
    ]
   },
   {
-   "junction_id": "j.ana.renal_pelvis",
-   "anatomical_id": "ana.renal_pelvis",
-   "name_ko": "콩팥깔때기",
+   "junction_id": "j.ana.internal_pudendal_vein",
+   "anatomical_id": "ana.internal_pudendal_vein",
+   "name_ko": "internal pudendal vein",
    "kind": "MERGE",
    "inbound_edges": [
-    "e.00124",
-    "e.00409"
+    "e.01907",
+    "e.01909",
+    "e.01911",
+    "e.02227",
+    "e.02230"
+   ],
+   "outbound_edges": []
+  },
+  {
+   "junction_id": "j.ana.facial_vein",
+   "anatomical_id": "ana.facial_vein",
+   "name_ko": "facial vein",
+   "kind": "MERGE",
+   "inbound_edges": [
+    "e.00793",
+    "e.00795",
+    "e.01625",
+    "e.01653",
+    "e.01861",
+    "e.01862",
+    "e.01864",
+    "e.02009"
    ],
    "outbound_edges": [
-    "e.00125"
+    "e.00792"
    ]
   }
  ]

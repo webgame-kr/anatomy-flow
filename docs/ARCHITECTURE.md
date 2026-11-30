@@ -261,3 +261,14 @@ network-editor.html + js/anatomy/network-editor.js (노드 그래프 편집·검
   - Atlas: 05-D 새 중심선 `scene_points`
   - 그 밖의 구간은 구조 경계 상자 중심을 잇는 표시선(점선)이다. 실제 내강 경로가 아니다.
 - **미세 장면:** 독립 장면이다(공간 정합 아님). 연결은 `scale_transition`과 Explorer 링크로 한다. Play `scale_change` 등록은 아직 하지 않았다.
+
+## 통합 Atlas (STEP 05-E)
+
+```
+explorer.html ─ anatomy-explorer.js(조립) ─ 기존 엔진(js/engine, js/anatomy)
+                     └ js/atlas/*  ← content/anatomy/atlas/learning.json ← make_atlas_learning.py
+anatomy-quiz.js ─ Worker ─ py/anatomy_quiz.py ─ py/typing_engine.py
+atlas-state.js ─ LocalStorage nurseflow.atlas.v1        home.html(읽기)   play.html(return 링크)
+```
+
+엔진 확장: `clipping-controller`(multi 평면), `selection-controller`(반투명 양보), `material-controller`(강조·고스트 세기), `camera-controller`(하단·움직임 줄이기), `anatomy-manager`(스냅샷·비교 장면·실패 재시도·초점 토큰), `anatomy-labels`(계통·사용자·퀴즈 숨김·가림). 기본값은 기존 화면과 같다.

@@ -23,6 +23,14 @@ import { createRegistryPanel } from './registry-panel.js';
 import { loadMicroIndex, createMicroPanel, renderMicroBadge, microUrl } from './micro-panel.js';
 import { createNetworkPanel } from './network-panel.js';   // STEP 05-D 연결 관계·Route Finder
 import { composePaths } from './path-composer.js';
+// STEP 05-E Anatomy Atlas
+import { createAtlasState } from '../atlas/atlas-state.js';
+import { createAtlasUI } from '../atlas/atlas-ui.js';
+import { createInfoPanel } from '../atlas/info-panel.js';
+import { createAtlasSearch, SYSTEM_KO } from '../atlas/atlas-search.js';
+import { createRouteExplorer } from '../atlas/route-explorer.js';
+import { createAnatomyQuiz } from '../atlas/anatomy-quiz.js';
+import { MODEL_KO, LEVEL_KO } from './registry-search.js';
 import { createAnchorManager } from './anchor-manager.js';
 import { createMotionKit } from '../motion/motion-kit.js';
 import { createPathEditor } from '../motion/path-editor.js';
@@ -97,6 +105,8 @@ function boot() {
       e.manager.tick();
       e.anchors.tick();
       e.labels.update();
+      if (e.atlas) e.atlas.tick();
+      if (e.routeUI) e.routeUI.tick(dt);
     },
     onStats: (s) => { stats = s; if (devOn()) renderDev(); },
     onContextLost: () => fatal('그래픽 컨텍스트를 잃었습니다', 'GPU 메모리가 부족하거나 드라이버가 재설정되었습니다. 페이지를 새로고침하세요.'),
@@ -146,19 +156,27 @@ function boot() {
     guard = true;
     e.selection.select(null);
     guard = false;
-    e.manager.select(oid ? e.anatomy.structureForObject(oid) : null);
+    pickStructure(oid ? e.anatomy.structureForObject(oid) : null);
   });
   e.selection.onHover((oid) => {
     const sid = oid ? e.anatomy.structureForObject(oid) : null;
     const s = sid ? e.anatomy.get(sid) : null;
     e.labels.setHover(sid);
-    $('hover-tip').hidden = !s;
+    $('hover-tip').hidden = !s || !!(e.quiz && e.quiz.active);      // 퀴즈 중에는 이름을 보여 주지 않는다
     if (s) $('hover-tip').textContent = `${s.name_ko} · ${s.name_en}`;
   });
 
   e.manager.onChange((kind, data) => {
-    if (kind === 'select') { e.labels.setSelected(data.id); renderInfo(); markActive(); if (data.id) openRight(); }
-    if (kind === 'state' || kind === 'layer' || kind === 'assets') { renderLayers(); renderInfo(); }
+    if (kind === 'select') {
+      e.labels.setSelected(data.id); renderInfo(); markActive();
+      if (e.atlas) e.atlas.renderCrumbs();
+      if (data.id && !(e.quiz && e.quiz.active)) {
+        openRight();
+        const s = e.anatomy.get(data.id);
+        if (e.state) e.state.visit(data.id, s.name_ko, s.anatomical_system);
+      }
+    }
+    if (kind === 'state' || kind === 'layer' || kind === 'assets') scheduleRender();
   });
   e.anchors.onChange((kind, data) => {
     if (kind !== 'move') renderAnchors(); else renderAnchorEdit();
@@ -191,12 +209,22 @@ async function start(e) {
       if (!microIndex || !microIndex.models.some((m) => m.id === id)) throw new Error(`미세 구조 목록에 없는 id: ${id}`);
       SCENE_URL = `content/anatomy/micro/scenes/${id}.json`;
     }
-    const def = await e.manager.loadScene(SCENE_URL);
+    // STEP 05-E: 미세 장면의 정상·병태 나란히 비교(?compare=<병태 미세 id>) — 목록에 있는 id만
+    const cmp = SCENE_KEY === 'micro' ? PARAMS.get('compare') : null;
+    if (cmp && !microIndex.models.some((m) => m.id === cmp)) throw new Error(`미세 구조 목록에 없는 비교 id: ${cmp}`);
+    e.state = createAtlasState();
+    try { e.learning = await (await fetch('content/anatomy/atlas/learning.json', { cache: 'no-cache' })).json(); } catch (_) { e.learning = null; }
+    const def = await e.manager.loadScene(SCENE_URL, { compareUrl: cmp ? `content/anatomy/micro/scenes/${cmp}.json` : null });
+    e.microIndex = microIndex;
+    buildAtlas(e);
     $('credits').textContent = def.credits;
     $('credits').hidden = false;
     e.labels.setMajor(def.labels.major);
-    e.labels.setMode(def.labels.default_mode);
-    e.labels.setScope(def.labels.default_scope);
+    const lab = e.state.data.settings;
+    e.labels.setMode(lab.labelMode || def.labels.default_mode);
+    e.labels.setScope(def.micro ? 'selected' : lab.labelScope || 'major');
+    $('set-label-mode').value = e.labels.mode;
+    $('set-label-scope').value = e.labels.scope;
     renderCameraBar(def);
     const anchorsJson = await (await fetch(def.anchors, { cache: 'no-cache' })).json();
     e.anchors.load(anchorsJson);
@@ -205,11 +233,22 @@ async function start(e) {
     if (preset.length) e.manager.presetLayers(preset);
     const ms = await e.manager.start();
     $('ex-loading').hidden = true;
+    applyBackground(e);
+    e.atlas.renderPresets();
+    e.atlas.renderCrumbs();
     // STEP 05-C: 미세 구조 패널·배지·시작 화면 맞춤
     if (microIndex) createMicroPanel({ container: $('micro-panel'), index: microIndex, currentId: def.micro ? def.micro.id : null });
     if (def.micro && microIndex) renderMicroBadge({ container: $('micro-badge'), def, index: microIndex, from: PARAMS.get('from') });
     if (def.ui && def.ui.fit_on_start) await e.manager.view('whole');
-    e.microIndex = microIndex;
+    setTimeout(() => e.atlas.setHomeDistance(), 900);
+    if (cmp) {
+      const pr = e.atlas.pairOf();
+      for (const l of (pr && pr.hide_layers) || []) await e.manager.setLayerVisible(l, false);
+      await e.manager.view('whole');
+      renderInfo();
+      openRight();
+    }
+    if (PARAMS.get('tool')) e.atlas.openPanel(PARAMS.get('tool'));
     log(`장면 준비: ${def.scene_name} · ${ms}ms · 구조 ${e.anatomy.list().length}개`);
     renderLayers();
     renderInfo();
@@ -238,13 +277,14 @@ async function start(e) {
       log(`초점: ${focusId}`);
     } else if (PARAMS.get('dir')) e.manager.direction(PARAMS.get('dir'));
     // STEP 05-D: ?route=시작~목표~이동대상 — 경로 탐색을 바로 실행(검증·공유용). 결과는 정보 패널 아래에 표시
+    if (PARAMS.get('quiz') && e.quiz) e.quiz.open();
     if (PARAMS.get('route')) {
       const [src, tgt, ent] = PARAMS.get('route').split('~');
       if (e.anatomy.get(src)) e.manager.select(src);
       const out = document.createElement('div');
       out.id = 'route-auto';
       out.className = 'net-result';
-      $('info').appendChild(out);
+      $('ex-right').insertBefore(out, $('info-actions'));       // 정보 패널을 다시 그려도 결과가 남게
       e.routeResult = e.network.runRoute(src, tgt, ent || 'blood', out).then(async (r) => {
         document.body.dataset.route = r && r.ok ? 'ok' : 'fail';
         // &play=1: 이동 데이터가 있는 장면(심혈관)에서 조립한 3D 경로를 따라 기존 Actor를 실제로 움직인다(Path Composer → motion 명령)
@@ -319,37 +359,121 @@ async function sendSnapshot(e) {
   }
 }
 
+// ---------- STEP 05-E Atlas 조립 ----------
+// 여러 이벤트(자산 하나 불러올 때마다 등)가 몰려도 목록은 한 번만 다시 그린다
+let renderQueued = false;
+function scheduleRender() {
+  if (renderQueued) return;
+  renderQueued = true;
+  setTimeout(() => { renderQueued = false; renderLayers(); refreshInfoButtons(); }, 60);
+}
+function refreshInfoButtons() {
+  const id = E && E.manager.selected;
+  if (!id) return;
+  $('a-hide').textContent = E.manager.isHidden(id) ? '보이기' : '숨기기';
+  const op = E.manager.opacityOf(id);
+  $('a-opacity').value = String(op);
+  $('a-opacity-val').textContent = op.toFixed(2);
+}
+// 3D 클릭·목록 선택: 퀴즈 → 가상 해부 → 일반 선택 순서로 쓴다
+function pickStructure(sid) {
+  if (E.quiz && E.quiz.intercept(sid)) return;
+  if (E.atlas && E.atlas.interceptPick(sid)) return;
+  E.manager.select(sid);
+}
+function applyBackground(e) {
+  const c = getComputedStyle(document.body).getPropertyValue('--viewport-bg').trim();
+  if (c) e.viewport.scene.background = new THREE.Color(c);
+}
+function buildAtlas(e) {
+  e.openRight = openRight;
+  e.atlas = createAtlasUI({ E: e, state: e.state, learning: e.learning, log, renderInfo, renderLayers });
+  e.infoPanel = createInfoPanel({ E: e, state: e.state, learning: e.learning, devOn,
+    onRoute: (a, t, ent) => { e.atlas.openPanel('route'); e.routeUI.find(a, t, ent); },
+    onQuiz: (o) => e.quiz.open(o), onOrganFocus: (id) => e.atlas.organFocus(id) });
+  e.routeUI = createRouteExplorer({ E: e, state: e.state, log, banner: e.atlas.banner });
+  e.atlas.setRouteUI(e.routeUI);
+  if (e.learning) {
+    e.quiz = createAnatomyQuiz({ E: e, state: e.state, learning: e.learning, infoPanel: e.infoPanel, root: $('quiz'), banner: e.atlas.banner, renderInfo, renderLayers, log });
+    $('btn-quiz').addEventListener('click', () => {
+      if (SCENE_KEY !== 'atlas') { location.href = 'explorer.html?scene=atlas&quiz=1'; return; }
+      e.quiz.open();
+    });
+  } else $('btn-quiz').disabled = true;
+  createAtlasSearch({ E: e, state: e.state, learning: e.learning, input: $('search'), list: $('search-results'), onMechanism: showMechanism, onConcept: showConcept });
+  // 라벨: 현재 켜진 계통의 큰 구조 24개(한글 이름이 있는 것)
+  e.labels.setSystemList(() => {
+    if (!e.sysLabels || performance.now() - e.sysLabelsAt > 1500) {
+      e.sysLabelsAt = performance.now();
+      const on = new Set(e.manager.layersList().filter((l) => !l.kind && l.visible).flatMap((l) => l.groups));
+      e.sysLabels = e.anatomy.list().filter((s) => s.objects && s.objects.length && groupsOf(s).some((g) => on.has(g)) && s.name_ko_status !== 'TRANSLATION_NEEDED')
+        .sort((a, b) => (b.triangle_count || 0) - (a.triangle_count || 0)).slice(0, 24).map((s) => s.anatomical_id);
+    }
+    return e.sysLabels;
+  });
+  // 가려진 라벨: 카메라에서 라벨 지점으로 쏜 광선이 다른 불투명 구조에 먼저 닿으면 흐리게 표시
+  const ray = new THREE.Raycaster();
+  const dir = new THREE.Vector3();
+  e.labels.setOcclusion((id, p) => {
+    const cam = e.viewport.camera.position;
+    dir.copy(p).sub(cam);
+    const far = dir.length();
+    ray.set(cam, dir.normalize());
+    ray.far = far;
+    const own = new Set(e.anatomy.meshesOf(id));
+    for (const h of ray.intersectObjects(e.registry.allMeshes().filter((m) => m.visible), false)) {
+      const m = Array.isArray(h.object.material) ? h.object.material[0] : h.object.material;
+      if (m.transparent && m.opacity < 0.6) continue;
+      return !own.has(h.object);
+    }
+    return false;
+  });
+  e.labels.setMinPixels(12);
+}
+// 검색에서 기전을 고르면: 학습 가능 → 시작 링크, 아니면 준비 상태
+function showMechanism(id) {
+  const m = E.learning.mechanisms[id];
+  E.manager.select(null);
+  $('info').innerHTML = `<h2>${m.name_ko}</h2><p class="en-name">생리 기전</p>${m.lesson ? `<p><a class="btn" href="play.html?lesson=${encodeURIComponent(m.lesson)}&from=atlas&mechanism_id=${encodeURIComponent(m.id)}&return=${encodeURIComponent('explorer.html?scene=atlas')}">학습 시작</a></p>` : '<p><span class="chip-wait">구현 대기</span> 타이핑 학습 콘텐츠가 아직 없습니다.</p>'}`
+    + (m.routes.length ? `<p>${m.routes.map((r, i) => `<button type="button" data-mr="${i}">경로 보기: ${r[0]} → ${r[1]}</button>`).join(' ')}</p>` : '')
+    + (m.micro.length ? `<p>미세 장면: ${m.micro.map((x) => `<a href="${microUrl(x)}">${(E.microIndex.models.find((k) => k.id === x) || {}).ko || x}</a>`).join(' · ')}</p>` : '')
+    + (devOn() ? `<p class="src">준비도 ${m.readiness} · 부족 ${m.issues.join(', ') || '-'} · 없는 모델 ${m.micro_missing.join(', ') || '-'}</p>` : '');
+  $('info').querySelectorAll('[data-mr]').forEach((b) => b.addEventListener('click', () => { const r = m.routes[Number(b.dataset.mr)]; E.atlas.openPanel('route'); E.routeUI.find(r[0], r[1], r[2]); }));
+  openRight();
+}
+// 모델이 없는(또는 이 장면에 없는) 해부학 DB 개념: 이름·상위 구조·상태를 보여 주고 있는 상위 구조로 안내한다
+function showConcept(r) {
+  E.manager.select(null);
+  const micro = E.microIndex ? E.microIndex.models.filter((m) => m.registry_id === r.id) : [];
+  const parent = r.parent_id && E.anatomy.has(r.parent_id) ? E.anatomy.get(r.parent_id) : null;
+  const box = $('info');
+  box.innerHTML = '<h2></h2><p class="en-name"></p><dl class="kv"></dl><p class="note"></p>';
+  box.querySelector('h2').textContent = r.name_ko || r.name_en;
+  box.querySelector('.en-name').textContent = r.name_en;
+  for (const [k, v] of [['계통', r.systems.map((s) => SYSTEM_KO[s] || s).join(' · ')], ['규모', LEVEL_KO[r.level] || r.level], ['상위 구조', r.parent_en || '-'], ['3D 모델', MODEL_KO[r.model_status] || r.model_status], ['FMA · Uberon', `${r.fma_id || '-'} · ${r.uberon_id || '-'}`], ['동의어', [...r.ko_alt, ...r.en_alt].slice(0, 8).join(', ') || '-']]) {
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = v;
+    box.querySelector('dl').append(dt, dd);
+  }
+  box.querySelector('.note').textContent = '이 화면에 이 구조의 3D 모델이 없습니다(임의 형상을 만들지 않음).';
+  if (parent) box.appendChild(btn(`상위 구조 보기: ${parent.name_ko}`, () => { E.manager.select(parent.anatomical_id); E.manager.focus(parent.anatomical_id); }));
+  for (const m of micro) { const a = document.createElement('a'); a.className = 'btn'; a.href = microUrl(m.id); a.textContent = `미세 장면: ${m.ko}`; box.appendChild(a); }
+  openRight();
+}
+
 // ---------- UI ----------
 function wireUi(e, getStats) {
   E = e;
   e.THREE = THREE;
   e.network = createNetworkPanel({ E: e, select: (id) => e.manager.select(id) });   // STEP 05-D
   statsOf = getStats;
-  $('btn-whole').addEventListener('click', () => e.manager.view('whole'));
-  $('btn-reset').addEventListener('click', async () => {
-    e.manager.select(null);
-    e.clipping.reset();
-    syncClip();
-    $('ex-loading').hidden = false;
-    e.kit.unload();                 // 이동·이벤트 취소(session 증가), 경로 제거
-    motionLoaded = false;
-    const ms = await e.manager.start();
-    $('ex-loading').hidden = true;
-    syncMotion();
-    const ov = (id) => e.manager.layerState(id).visible;
-    e.labels.setVisible(ov('labels'));
-    e.anchors.setVisible(ov('anchors'));
-    $('an-show').checked = ov('anchors');
-    renderLayers();
-    log(`초기화 (${ms}ms)`);
-  });
   $('btn-settings').addEventListener('click', () => {
     const s = $('settings');
     s.hidden = !s.hidden;
     $('btn-settings').setAttribute('aria-expanded', String(!s.hidden));
   });
-  $('set-label-mode').addEventListener('change', (ev) => e.labels.setMode(ev.target.value));
-  $('set-label-scope').addEventListener('change', (ev) => e.labels.setScope(ev.target.value));
+  $('set-label-mode').addEventListener('change', (ev) => { e.labels.setMode(ev.target.value); e.state.setSetting('labelMode', ev.target.value); });
+  $('set-label-scope').addEventListener('change', (ev) => { e.labels.setScope(ev.target.value); e.state.setSetting('labelScope', ev.target.value); });
   $('set-dev').addEventListener('change', () => { $('dev').hidden = !devOn(); renderDev(); syncMotion(); });
   $('tg-left').addEventListener('click', () => { $('ex-left').classList.toggle('open'); $('ex-right').classList.remove('open'); });
   $('tg-right').addEventListener('click', () => { $('ex-right').classList.toggle('open'); $('ex-left').classList.remove('open'); });
@@ -357,16 +481,12 @@ function wireUi(e, getStats) {
   // 검색
   $('system-select').value = SCENE_KEY;
   $('system-select').addEventListener('change', (ev) => { location.search = `?scene=${encodeURIComponent(ev.target.value)}`; });
-  $('search').addEventListener('input', () => renderSearch());
-  $('search').addEventListener('keydown', (ev) => {
-    if (ev.key === 'Enter') { const first = $('search-results').querySelector('button'); if (first) first.click(); }
-  });
-
   // 선택 구조 조작
   $('a-focus').addEventListener('click', () => e.manager.selected && e.manager.focus(e.manager.selected));
   $('a-isolate').addEventListener('click', () => e.manager.selected && e.manager.isolate(e.manager.selected));
   $('a-ghost').addEventListener('click', () => e.manager.selected && e.manager.ghostOthers(e.manager.selected));
-  $('a-restore').addEventListener('click', () => e.manager.restoreAll());
+  $('a-organ').addEventListener('click', () => e.manager.selected && e.atlas.organFocus(e.manager.selected));
+  $('a-restore').addEventListener('click', () => { e.atlas.clearOrganFocus(); e.manager.restoreAll(); });
   $('a-near').addEventListener('click', () => {
     if (!e.manager.selected) return;
     const n = e.manager.neighbors(e.manager.selected);
@@ -381,17 +501,6 @@ function wireUi(e, getStats) {
     $('a-opacity-val').textContent = v.toFixed(2);
     if (e.manager.selected) e.manager.setStructureOpacity(e.manager.selected, v);
   });
-
-  // 단면
-  const clip = () => {
-    const res = e.manager.setClip({
-      enabled: $('c-on').checked, flip: $('c-flip').checked, scope: $('c-scope').value,
-      axis: document.querySelector('input[name="c-axis"]:checked').value, t: Number($('c-pos').value) / 100,
-    });
-    $('c-val').textContent = res.active ? `${res.position} m · ${res.meshes} Mesh` : (res.reason || '꺼짐');
-  };
-  for (const el of [$('c-on'), $('c-flip'), $('c-scope'), ...document.querySelectorAll('input[name="c-axis"]')]) el.addEventListener('change', clip);
-  $('c-pos').addEventListener('input', clip);
 
   // Anchor
   $('an-show').addEventListener('change', (ev) => { e.anchors.setVisible(ev.target.checked); renderAnchors(); });
@@ -458,8 +567,10 @@ function wireUi(e, getStats) {
   });
 
   window.addEventListener('keydown', (ev) => {
+    if (ev.isComposing || ev.keyCode === 229) return;        // 한글 조합 중
     if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-    if (ev.key === 'Escape') e.manager.select(null);
+    if (e.quiz && e.quiz.active) return;
+    if (ev.key === 'Escape') { if (e.atlas && e.atlas.tool) e.atlas.openPanel(null); else e.manager.select(null); }
     if ((ev.key === 'f' || ev.key === 'F') && e.manager.selected) e.manager.focus(e.manager.selected);
   });
 }
@@ -488,32 +599,6 @@ function btn(label, onClick, cls = '') {
 
 function openRight() {
   if (window.matchMedia('(max-width: 900px)').matches) { $('ex-right').classList.add('open'); $('ex-left').classList.remove('open'); }
-}
-
-function renderSearch() {
-  const ul = $('search-results');
-  ul.innerHTML = '';
-  const q = $('search').value;
-  if (!q.trim()) return;
-  const rows = E.search.search(q);
-  if (rows.length === 0) { ul.innerHTML = '<li class="muted" style="padding:4px 6px">검색 결과 없음</li>'; return; }
-  for (const r of rows) {
-    const li = document.createElement('li');
-    const b = btn('', async () => {
-      if (r.status === 'MISSING') { E.manager.select(r.id); log(`${r.name_ko}: 사용 가능한 3D 모델이 없습니다`, 'warn'); return; }
-      await E.manager.focus(r.id);
-      E.manager.select(r.id);
-    });
-    b.innerHTML = `<span>${r.name_ko} <span class="en">${r.name_en}</span></span>`;
-    if (r.status !== 'AVAILABLE') {
-      const badge = document.createElement('span');
-      badge.className = `badge ${r.status}`;
-      badge.textContent = STATUS_KO[r.status] || r.status;
-      b.appendChild(badge);
-    }
-    li.appendChild(b);
-    ul.appendChild(li);
-  }
 }
 
 function renderLayers() {
@@ -611,9 +696,9 @@ function structureTree(layer, lazy = false) {
     eye.disabled = status === 'MISSING';
     const nm = btn(s.name_ko, async (ev) => {
       ev.preventDefault();
-      if (status === 'MISSING') { E.manager.select(s.anatomical_id); return; }
+      if (E.quiz && E.quiz.active) { pickStructure(s.anatomical_id); return; }
       E.manager.select(s.anatomical_id);
-      await E.manager.focus(s.anatomical_id);
+      if (status !== 'MISSING') await E.manager.focus(s.anatomical_id);
     }, 'nm');
     nm.title = `${s.name_en} · ${s.anatomical_id}`;
     r.append(eye, nm);
@@ -631,14 +716,16 @@ function structureTree(layer, lazy = false) {
     }
     return r;
   };
-  const add = (parentUl, s) => {
+  // STEP 05-E: 관계가 순환해도 하위 목록을 끝없이 만들지 않는다(조상에 이미 있으면 멈춤)
+  const add = (parentUl, s, path = []) => {
     const li = document.createElement('li');
-    const kids = kidsOf(s);
+    const here = [...path, s.anatomical_id];
+    const kids = kidsOf(s).filter((k) => !here.includes(k.anatomical_id));
     if (!lazy || !kids.length) {
       li.appendChild(row(s));
       if (kids.length) {
         const sub = document.createElement('ul');
-        kids.forEach((k) => add(sub, k));
+        kids.forEach((k) => add(sub, k, here));
         li.appendChild(sub);
       }
     } else {
@@ -652,7 +739,7 @@ function structureTree(layer, lazy = false) {
         if (!d.open || d.dataset.filled) return;
         d.dataset.filled = '1';
         const sub = document.createElement('ul');
-        kids.forEach((k) => add(sub, k));
+        kids.forEach((k) => add(sub, k, here));
         d.appendChild(sub);
       };
       d.addEventListener('toggle', fill);
@@ -708,85 +795,19 @@ function renderInfo() {
   const box = $('info');
   $('info-actions').hidden = !id;
   if (!id) {
-    box.innerHTML = '<p class="empty">3D 화면이나 목록에서 구조를 선택하세요.</p>';
+    box.innerHTML = (E.atlas && E.atlas.compareHtml()) || '<p class="empty">3D 화면이나 목록에서 구조를 선택하세요.</p>';
     if (devOn()) renderDev();
     return;
   }
-  const s = E.anatomy.get(id);
   const status = E.anatomy.status(id);
-  const parent = s.parent_id ? E.anatomy.get(s.parent_id) : null;
-  box.innerHTML = '';
-  const h = document.createElement('h2');
-  h.textContent = s.name_ko;
-  const en = document.createElement('p');
-  en.className = 'en-name';
-  en.textContent = s.name_en + (s.aliases.length ? ` · ${s.aliases.join(', ')}` : '');
-  const dl = document.createElement('dl');
-  dl.className = 'kv';
-  const rows = [
-    ['분류', groupsOf(s).map(layerName).join(' · ')],
-    ['3D 모델', STATUS_KO[status] || status],
-    ['FMA', s.fma_id || '-'],
-    ['내부 구조', s.internal_structure_available ? '있음 (원본 모델)' : '없음'],
-    ['구성 파일', (s.element_file_ids || []).length ? `BodyParts3D element ${s.element_file_ids.length}개` : '-'],
-    // STEP 05-A: 자산마다 출처·라이선스가 다르다(Z-Anatomy는 CC BY-SA 4.0) → 구조 데이터의 값을 그대로 보여 준다
-    ['출처', s.source ? (/z-anatomy/i.test(s.source) ? `Z-Anatomy (${s.license || 'CC BY-SA 4.0'})` : `BodyParts3D (${s.license && /SA/.test(s.license) ? s.license : 'CC BY 4.0'})`) : '-'],
-  ];
-  // STEP 05-B: Atlas 구조의 추가 정보
-  if (s.kind) {
-    rows[3] = ['구성', s.kind === 'group' ? `하위 구조 ${s.leaf_count || 0}개 (Registry 관계로 묶음)` : `모델 노드 ${s.objects.length}개`];
-    rows[4] = ['구성 파일', (s.element_file_ids || []).length ? `BodyParts3D element ${s.element_file_ids.length}개` : (s.source || '-')];
-    rows[5] = ['출처·라이선스', s.source ? `${s.source} (${s.license})` : '-'];
-    rows.push(['좌우', SIDE_KO[s.laterality] || s.laterality || '-'], ['영역', REGION_KO[s.region] || '-'], ['Uberon', s.uberon_id || '-']);
-    if (s.name_ko_status && s.name_ko_status !== 'REGISTRY') rows.push(['한글 이름', s.name_ko_status === 'TRANSLATION_NEEDED' ? '번역 필요 (영문 표시)' : '좌우 접두어로 만든 이름 (검토 전)']);
-    rows.push(['검증', s.verification_status]);
-  }
-  for (const [k, v] of rows) {
-    const dt = document.createElement('dt'); dt.textContent = k;
-    const dd = document.createElement('dd'); dd.textContent = v;
-    dl.append(dt, dd);
-  }
-  box.append(h, en, dl);
-  // STEP 05-C: 이 구조의 미세 구조(하위 규모) 링크 — 전신 Atlas 구조 → 조직·기능 단위, 미세 장면 부품 → 세포소기관·분자
-  const micro = E.microIndex ? E.microIndex.models.filter((m) => (m.parents || []).includes(`atlas:${id}`) || (m.parents || []).includes(id)
-    || (m.registry_id && (m.registry_id === s.concept_id || m.registry_id === id))) : [];
-  if (micro.length) {
-    const box2 = document.createElement('p');
-    box2.className = 'micro-links';
-    box2.innerHTML = '▼ 미세 구조로 확대: ' + micro.slice(0, 8).map((m) => `<a href="${microUrl(m.id, E.manager.scene.micro ? E.manager.scene.micro.id : `atlas:${id}`)}">${m.ko}</a>`).join(' · ');
-    box.appendChild(box2);
-  }
-  // STEP 05-D: 선택한 구조와 직접 이어진 연결 관계(공급·배액·신경 지배·흐름·교환·부착) + 경로 찾기
-  if (E.network && !E.manager.scene.micro) E.network.render(box, id);
-  if (s.notes) {
-    const n = document.createElement('p');
-    n.className = 'note';
-    n.textContent = s.notes;
-    box.appendChild(n);
-  }
-  const chips = document.createElement('div');
-  chips.className = 'chips';
-  if (parent) chips.appendChild(btn(`↑ ${parent.name_ko}`, () => E.manager.select(parent.anatomical_id)));
-  for (const c of s.children.slice(0, 40)) {
-    const k = E.anatomy.get(c);
-    if (k) chips.appendChild(btn(k.name_ko, () => E.manager.select(c)));
-  }
-  if (s.children.length > 40) { const more = document.createElement('span'); more.className = 'muted'; more.textContent = ` 외 ${s.children.length - 40}개`; chips.appendChild(more); }
-  if (chips.children.length) box.appendChild(chips);
+  if (E.infoPanel) E.infoPanel.render(box, id);
   $('a-hide').textContent = E.manager.isHidden(id) ? '보이기' : '숨기기';
   const op = E.manager.opacityOf(id);
   $('a-opacity').value = String(op);
   $('a-opacity-val').textContent = op.toFixed(2);
   const missing = status === 'MISSING';
-  for (const b of ['a-focus', 'a-isolate', 'a-ghost', 'a-hide', 'a-near']) $(b).disabled = missing;
+  for (const b of ['a-focus', 'a-isolate', 'a-ghost', 'a-hide', 'a-near', 'a-organ']) $(b).disabled = missing;
   if (devOn()) renderDev();
-}
-
-function syncClip() {
-  const s = E.clipping.state;
-  $('c-on').checked = s.enabled;
-  $('c-flip').checked = s.flip;
-  $('c-val').textContent = '꺼짐';
 }
 
 function renderDev() {

@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 05-D(해부 연결망·Route Finder·기전 준비도)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 05-E(통합 Atlas·가상 해부·퀴즈)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -243,7 +243,8 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
    - (완료: STEP 05-B) 전신 모델 라이브러리(BodyParts3D element 2,229개 + Z-Anatomy 보완 9 패키지, GLB 74개), Explorer 전신 Atlas(11개 계통 레이어·계층 트리·영역 보기).
    - (완료: STEP 05-C) 미세 구조 라이브러리(GLB 152개: 조직·기능 단위·세포 56·세포소기관·막·분자 38), Tissue Assembly System, Explorer 미세 장면, 시험 장면 MTA~MTG.
    - (완료: STEP 05-C+) 교재·강의 기반 검증(근거 DB, 모델 대조·수정).
-   - (완료: STEP 05-D) 해부 연결망(관계 2,244, Port·Gate·교환 인터페이스), Python Route Finder, Path Composer, 기전 준비도 검사, 연결망 편집기. 다음은 05-E(통합 Atlas)다.
+   - (완료: STEP 05-D) 해부 연결망(관계 2,244, Port·Gate·교환 인터페이스), Python Route Finder, Path Composer, 기전 준비도 검사, 연결망 편집기.
+   - (완료: STEP 05-E) 통합 Atlas(검색·정보 패널·가상 해부·단면·분해·경로 재생·병태 비교·퀴즈·홈). 다음은 05-F(그래픽 품질)다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -424,7 +425,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
   - 이 규칙을 바꾸면 `tests/test_route_finder.py`의 부정 테스트를 함께 고친다.
 - **Python:** `py/anatomical_graph.py`, `py/route_finder.py`
   - 수업 범위 문법으로 쓴다(반복문 BFS, 재귀·class 없음).
-  - Worker 허용 목록에 추가했다. 파일을 바꾸면 `WORKER_VERSION`을 올린다(현재 05d-1).
+  - Worker 허용 목록에 추가했다. 파일을 바꾸면 `WORKER_VERSION`을 올린다.
   - 렌더링 프레임마다 부르지 않는다.
 - **3D:**
   - 실제 3D 경로는 기존 STEP 04 경로 22개와 05-D 새 중심선(`paths/traced-atlas.json`, Atlas 좌표)이다.
@@ -439,3 +440,17 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
   - 편집기는 `network-editor.html`(개발자용, JSON 내보내기, 원본을 직접 덮어쓰지 않음)이다.
 - **병태:** `pathology/states.json`. 기본값은 꺼짐이다. `test_only` 상태는 의학 콘텐츠가 아니다.
 - **테스트:** `python tests/test_route_finder.py`(42, 부정 테스트 포함), 브라우저 `tests/network-tests.html`(14). Registry·미세 데이터를 바꿨으면 test_micro_library(66)·test_anatomy_registry(27)도 실행한다.
+
+## 통합 Anatomy Atlas (STEP 05-E, 2026-11-30)
+- **화면:** `explorer.html`이 학습자용 Atlas, `home.html`이 홈이다. `index.html`은 개발자 Sandbox 그대로 둔다. 색·여백은 `css/atlas.css` 토큰으로만 바꾼다.
+- **모듈:** `js/atlas/` — `atlas-state`(기록·Undo·이력), `atlas-ui`(탭·도구·단면·비교·관찰 경로), `dissection-controller`, `exploded-view`, `info-panel`, `atlas-search`, `route-explorer`, `anatomy-quiz`. 조립은 `anatomy-explorer.js`의 `buildAtlas`다. 3D·목록 선택은 `pickStructure`(퀴즈 → 가상 해부 → 선택)로만 한다.
+- **시각 상태만:** 가상 해부·분해·단면은 보이기 상태다. 생리 상태·Registry·Anchor·Path를 바꾸지 않는다. 분해 중에는 경로를 재생하지 않는다.
+- **자동 해부 순서를 만들지 않는다**(층 관계 미확인). 단면에 없는 내부를 만들지 않는다.
+- **학습 데이터:** 원본 `tools/anatomy/atlas/atlas_learning_src.json` → `python tools/anatomy/make_atlas_learning.py` → `content/anatomy/atlas/learning.json`. 요약은 실제로 연 쪽만 근거로 쓰고, 라벨 글자만 보고 위치를 쓰지 않는다(그림을 연다).
+- **퀴즈:** 판정은 `py/anatomy_quiz.py`. 문제를 자동으로 늘릴 때는 만든 문제를 모두 읽고 정답이 하나인지 확인한다(갈래·되먹임 주의). 제출 전 이름이 나오는 자리를 새로 만들면 `quiz.active`일 때 숨긴다.
+- **경로 그리기:** 이 화면에 경로 점이 있는 구간만 실선이다. 나머지는 점선이며 표식을 움직이지 않는다.
+- **병태 비교:** `?scene=micro&id=<정상>&compare=<병태>`. 비교 쪽 레이어는 `cmp.` 접두어, 배율은 `scale_note`로 맞춘다.
+- **기록:** LocalStorage `nurseflow.atlas.v1`. Play 기록 키(`nurseflow.records.v2`)는 읽기만 한다.
+- **Python:** `WORKER_VERSION` 05e-1.
+- **확보율·공개 검사:** `python tools/anatomy/atlas_coverage.py`(`coverage/atlas.json`, `ATLAS_MODEL_GAPS.md`, `PUBLIC_ASSET_AUDIT.md`). 커밋 전에 실행해 비공개 항목이 0인지 본다.
+- **테스트:** `python tests/test_anatomy_quiz.py`(55), 화면 시나리오 `tests/atlas-scenarios.js`(explorer.html 안에서 `run('A'…'K','ERR','J')`, 합계 166). 화면을 바꾸면 자동 시험과 함께 모바일 화면을 눈으로 본다.

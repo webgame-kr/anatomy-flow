@@ -1,0 +1,193 @@
+{
+ "asset_id": "micro-fu-atherosclerosis-stages",
+ "micro_id": "fu.atherosclerosis_stages",
+ "file": "assets/anatomy/micro/functional-units/fu.atherosclerosis_stages.glb",
+ "sha256": "a3bb37e92c858ede9d31b96095f02b16d249cb8839a753d06b25433577266ada",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+ "generator": {
+  "seed": 1105,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "atherosclerosis_stages",
+   "um_per_m": 600,
+   "seed": 1105
+  }
+ },
+ "components": [
+  {
+   "id": "fu.atherosclerosis_stages.a_injury_intima",
+   "nodes": [
+    "a_injuryintima"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.a_injury_media",
+   "nodes": [
+    "a_injurymedia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.a_injury_adventitia",
+   "nodes": [
+    "a_injuryadventitia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.a_endothelium_damage",
+   "nodes": [
+    "a_endothelium_damage"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.cells_a_monocytes",
+   "nodes": [
+    "arrfuatherosclerosis_stagesa_monocytesmembrane",
+    "arrfuatherosclerosis_stagesa_monocytesnucleus"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.cells_a_platelets",
+   "nodes": [
+    "arrfuatherosclerosis_stagesa_plateletsmembrane",
+    "arrfuatherosclerosis_stagesa_plateletsgranules",
+    "arrfuatherosclerosis_stagesa_plateletsmitochondria",
+    "arrfuatherosclerosis_stagesa_plateletsmicrotubule_ring"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.a_lipid_entry",
+   "nodes": [
+    "a_lipid_entry"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.b_fatty_streak_intima",
+   "nodes": [
+    "b_fatty_streakintima"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.b_fatty_streak_media",
+   "nodes": [
+    "b_fatty_streakmedia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.b_fatty_streak_adventitia",
+   "nodes": [
+    "b_fatty_streakadventitia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.b_lipid_streak",
+   "nodes": [
+    "b_lipid_streak"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.cells_b_foam_cells",
+   "nodes": [
+    "arrfuatherosclerosis_stagesb_foam_cellsmembrane",
+    "arrfuatherosclerosis_stagesb_foam_cellsnucleus",
+    "arrfuatherosclerosis_stagesb_foam_cellsnucleolus"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.cells_b_smc",
+   "nodes": [
+    "arrfuatherosclerosis_stagesb_smcmembrane",
+    "arrfuatherosclerosis_stagesb_smcnucleus",
+    "arrfuatherosclerosis_stagesb_smcnucleolus",
+    "arrfuatherosclerosis_stagesb_smcfilaments"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.c_fibrous_plaque_intima",
+   "nodes": [
+    "c_fibrous_plaqueintima"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.c_fibrous_plaque_media",
+   "nodes": [
+    "c_fibrous_plaquemedia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.c_fibrous_plaque_adventitia",
+   "nodes": [
+    "c_fibrous_plaqueadventitia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.c_lipid_core",
+   "nodes": [
+    "c_lipid_core"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.c_fibrous_cap",
+   "nodes": [
+    "c_fibrous_cap"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.cells_c_fibroblasts",
+   "nodes": [
+    "arrfuatherosclerosis_stagesc_fibroblastsmembrane",
+    "arrfuatherosclerosis_stagesc_fibroblastsnucleus",
+    "arrfuatherosclerosis_stagesc_fibroblastsnucleolus"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.d_complicated_intima",
+   "nodes": [
+    "d_complicatedintima"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.d_complicated_media",
+   "nodes": [
+    "d_complicatedmedia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.d_complicated_adventitia",
+   "nodes": [
+    "d_complicatedadventitia"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.d_lipid_core",
+   "nodes": [
+    "d_lipid_core"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.d_thin_cap",
+   "nodes": [
+    "d_thin_cap"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.d_thrombus",
+   "nodes": [
+    "d_thrombus"
+   ]
+  },
+  {
+   "id": "fu.atherosclerosis_stages.cells_d_platelets",
+   "nodes": [
+    "arrfuatherosclerosis_stagesd_plateletsmembrane",
+    "arrfuatherosclerosis_stagesd_plateletsgranules",
+    "arrfuatherosclerosis_stagesd_plateletsmitochondria",
+    "arrfuatherosclerosis_stagesd_plateletsmicrotubule_ring"
+   ]
+  }
+ ]
+}

@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>NURSE FLOW · Anatomy Explorer</title>
+  <title>NURSE FLOW · Anatomy Atlas</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/explorer.css">
+  <link rel="stylesheet" href="css/atlas.css">
   <script type="importmap">
   {
     "imports": {
@@ -16,65 +17,115 @@
   }
   </script>
 </head>
-<body class="explorer">
-  <header class="ex-top">
-    <button id="tg-left" type="button" class="only-mobile" aria-label="구조 패널">구조</button>
-    <div class="brand"><b>NURSE FLOW</b><span>Anatomy Explorer</span></div>
-    <select id="system-select" aria-label="장면">
-      <option value="atlas" selected>전신 Atlas (11개 계통)</option>
-      <option value="cardiovascular">심혈관계 (학습 경로·Anchor)</option>
-      <option value="whole-body">전신 시범 (STEP 05-A)</option>
-      <option value="micro" disabled>미세 구조 (왼쪽 목록에서 선택)</option>
-    </select>
-    <div class="ex-actions">
-      <button id="btn-whole" type="button">전체 보기</button>
-      <button id="btn-reset" type="button">초기화</button>
-      <button id="btn-settings" type="button" aria-expanded="false">설정</button>
-      <a class="btn" href="play.html" title="학습 게임 (STEP 03-D)">Play</a>
-      <a class="btn" href="index.html" title="개발자 Sandbox (STEP 02)">Sandbox</a>
-      <button id="tg-right" type="button" class="only-mobile" aria-label="정보 패널">정보</button>
+<body class="explorer atlas">
+  <a class="skip" href="#info">구조 정보로 건너뛰기</a>
+  <header class="ex-top at-top">
+    <button id="tg-left" type="button" class="only-mobile icon-btn" aria-label="구조 목록 열기" aria-controls="ex-left">☰</button>
+    <a class="brand" href="home.html" title="NURSE FLOW 홈"><b>NURSE FLOW</b><span>Anatomy Atlas</span></a>
+    <nav class="at-nav" aria-label="주요 메뉴">
+      <a href="home.html">홈</a>
+      <a href="explorer.html" aria-current="page">Atlas</a>
+      <a href="play.html" id="nav-learn">학습</a>
+    </nav>
+    <div class="search at-search" role="search">
+      <input id="search" type="search" placeholder="구조·조직·세포·기전 검색 (예: 허파, femur, 사구체, FMA7088)" autocomplete="off" aria-label="통합 해부학 검색" aria-controls="search-results" aria-autocomplete="list">
+      <ul id="search-results" class="results at-results" role="listbox" aria-label="검색 결과"></ul>
     </div>
+    <div class="ex-actions">
+      <button id="btn-recent" type="button" aria-expanded="false" aria-controls="recent-pop" title="최근 관찰한 구조">최근</button>
+      <button id="btn-quiz" type="button" title="해부학 퀴즈">퀴즈</button>
+      <button id="btn-settings" type="button" aria-expanded="false" aria-controls="settings">설정</button>
+      <button id="tg-right" type="button" class="only-mobile icon-btn" aria-label="구조 정보 열기" aria-controls="ex-right">ⓘ</button>
+    </div>
+    <div id="recent-pop" class="settings pop" hidden></div>
     <div id="settings" class="settings" hidden>
+      <label>관찰 장면
+        <select id="system-select" aria-label="장면">
+          <option value="atlas" selected>전신 Atlas (11개 계통)</option>
+          <option value="cardiovascular">심혈관계 (학습 경로·Anchor)</option>
+          <option value="whole-body">전신 시범 (STEP 05-A)</option>
+          <option value="micro" disabled>미세 구조 (왼쪽 목록에서 선택)</option>
+        </select>
+      </label>
       <label>라벨 언어
         <select id="set-label-mode"><option value="both">한글 · 영문</option><option value="ko">한글</option><option value="en">영문</option></select>
       </label>
       <label>라벨 표시
-        <select id="set-label-scope"><option value="major">주요 구조</option><option value="all">전체</option><option value="selected">선택한 구조만</option><option value="off">끄기</option></select>
+        <select id="set-label-scope">
+          <option value="off">라벨 없음</option>
+          <option value="selected">선택 구조만</option>
+          <option value="major">주요 장기</option>
+          <option value="system">현재 계통의 주요 구조</option>
+          <option value="custom">사용자 지정(정보 패널의 🏷)</option>
+          <option value="all">전체(개발 확인용)</option>
+        </select>
       </label>
+      <label class="chk"><input id="set-reduced" type="checkbox"> 움직임 줄이기 (카메라 전환 즉시)</label>
+      <label class="chk"><input id="set-autorotate" type="checkbox"> 자동 회전</label>
+      <label class="chk"><input id="set-seethrough" type="checkbox" checked> 반투명 구조 뒤의 구조를 먼저 선택</label>
       <label class="chk"><input id="set-dev" type="checkbox"> 개발자 모드</label>
+      <p class="note">개발자 도구: <a href="index.html">Sandbox</a> · <a href="network-editor.html">Network Editor</a> · <a href="coverage.html">Coverage</a></p>
     </div>
   </header>
 
   <main class="ex-work">
-    <aside id="ex-left" class="ex-side left" aria-label="구조 목록">
-      <div class="search">
-        <input id="search" type="search" placeholder="구조 검색 (예: 허파, femur, 정중신경, FMA7088)" autocomplete="off">
-        <ul id="search-results" class="results"></ul>
+    <aside id="ex-left" class="ex-side left" aria-label="구조 탐색">
+      <div class="sheet-handle only-mobile" aria-hidden="true"></div>
+      <div class="lt-tabs" role="tablist" aria-label="탐색 방식">
+        <button role="tab" id="lt-systems" aria-selected="true" aria-controls="lp-systems">계통</button>
+        <button role="tab" id="lt-presets" aria-selected="false" aria-controls="lp-presets">조합</button>
+        <button role="tab" id="lt-saved" aria-selected="false" aria-controls="lp-saved">즐겨찾기</button>
+        <button role="tab" id="lt-micro" aria-selected="false" aria-controls="lp-micro">미세·DB</button>
       </div>
-      <div id="layers" class="layers"></div>
-      <section id="micro-panel" class="micro-panel" aria-label="미세 구조 라이브러리"></section>
-      <section id="registry-panel" class="registry-panel" aria-label="전신 해부학 DB"></section>
+      <section id="lp-systems" role="tabpanel" aria-labelledby="lt-systems">
+        <p class="pane-note">계통을 켜고 끄거나 펼쳐서 하위 구조를 고르세요. 오른쪽 숫자는 구조 수입니다.</p>
+        <div id="layers" class="layers"></div>
+      </section>
+      <section id="lp-presets" role="tabpanel" aria-labelledby="lt-presets" hidden>
+        <div id="preset-list" class="preset-list"></div>
+        <h3 class="pane-h">내 관찰 조합</h3>
+        <div class="row"><input id="preset-name" type="text" placeholder="이름 (예: 가슴 내부)" aria-label="관찰 조합 이름"><button id="preset-save" type="button">현재 상태 저장</button></div>
+        <ul id="preset-mine" class="plain-list"></ul>
+      </section>
+      <section id="lp-saved" role="tabpanel" aria-labelledby="lt-saved" hidden>
+        <h3 class="pane-h">즐겨찾기</h3>
+        <ul id="fav-list" class="plain-list"></ul>
+        <h3 class="pane-h">최근 관찰</h3>
+        <ul id="recent-list" class="plain-list"></ul>
+        <h3 class="pane-h">학습 진행 <span class="muted">(관찰한 구조 / 모델이 있는 구조)</span></h3>
+        <div id="progress-list" class="progress-list"></div>
+      </section>
+      <section id="lp-micro" role="tabpanel" aria-labelledby="lt-micro" hidden>
+        <section id="micro-panel" class="micro-panel" aria-label="미세 구조 라이브러리"></section>
+        <section id="registry-panel" class="registry-panel" aria-label="전신 해부학 DB"></section>
+      </section>
     </aside>
 
-    <section id="viewport" class="viewport ex-view" aria-label="3D 화면">
-      <div id="ex-loading" class="ex-loading">해부학 모델을 불러오는 중…</div>
+    <section id="viewport" class="viewport ex-view" aria-label="3D 해부학 화면 — 구조를 클릭하거나 탭해서 선택">
+      <nav id="crumbs" class="crumbs" aria-label="관찰 수준"></nav>
+      <div id="ex-loading" class="ex-loading" role="status">해부학 모델을 불러오는 중…</div>
+      <div id="asset-status" class="asset-status" role="status" hidden></div>
       <div id="hover-tip" class="hover-tip" hidden></div>
-      <div id="credits" class="credits" hidden></div>
       <div id="micro-badge" class="micro-badge" hidden></div>
-      <div class="cam-bar" role="toolbar" aria-label="카메라">
-        <div id="views" class="cam-group"></div>
-        <div id="dirs" class="cam-group"></div>
-      </div>
+      <div id="mode-banner" class="mode-banner" role="status" hidden></div>
+      <svg id="compass" class="compass" viewBox="-50 -50 100 100" role="img" aria-label="방향 표시"></svg>
+      <div id="zoom-ind" class="zoom-ind" aria-live="off"></div>
+      <div id="tool-panel" class="tool-panel" hidden></div>
+      <div id="toolbar" class="at-toolbar" role="toolbar" aria-label="관찰 도구"></div>
+      <div class="cam-bar" hidden><div id="views" class="cam-group"></div><div id="dirs" class="cam-group"></div></div>
+      <div id="credits" class="credits" hidden></div>
       <div id="fatal" class="fatal" hidden></div>
     </section>
 
     <aside id="ex-right" class="ex-side right" aria-label="구조 정보">
-      <section id="info" class="info">
+      <div class="sheet-handle only-mobile" aria-hidden="true"></div>
+      <section id="info" class="info" tabindex="-1" aria-live="polite">
         <p class="empty">3D 화면이나 목록에서 구조를 선택하세요.</p>
       </section>
       <section id="info-actions" class="info-block" hidden>
         <div class="row btns">
-          <button id="a-focus" type="button">초점 이동</button>
+          <button id="a-focus" type="button">초점</button>
+          <button id="a-organ" type="button" title="장기를 확대하고 주변을 흐리게, 관련 혈관·신경을 강조">장기 집중</button>
           <button id="a-isolate" type="button">격리</button>
           <button id="a-ghost" type="button">나머지 투명</button>
           <button id="a-near" type="button" title="선택 구조와 가까운 구조만 남긴다">주변만</button>
@@ -83,21 +134,7 @@
         </div>
         <div class="row"><label for="a-opacity">투명도</label><input id="a-opacity" type="range" min="0.05" max="1" step="0.05" value="1"><span id="a-opacity-val">1.00</span></div>
       </section>
-      <section class="info-block" id="clip-block">
-        <h3>단면</h3>
-        <div class="row">
-          <label class="chk"><input id="c-on" type="checkbox"> 켜기</label>
-          <label class="chk"><input id="c-flip" type="checkbox"> 반전</label>
-          <select id="c-scope" aria-label="단면 범위"><option value="selected">선택 구조</option><option value="all">전체</option></select>
-        </div>
-        <div class="row">
-          <label class="chk"><input type="radio" name="c-axis" value="x" checked> 좌우(X)</label>
-          <label class="chk"><input type="radio" name="c-axis" value="y"> 위아래(Y)</label>
-          <label class="chk"><input type="radio" name="c-axis" value="z"> 앞뒤(Z)</label>
-        </div>
-        <div class="row"><input id="c-pos" type="range" min="0" max="100" value="50" aria-label="단면 위치"><span id="c-val" class="muted">꺼짐</span></div>
-        <p class="note">단면은 모델 표면을 잘라 보여 줄 뿐이며, 원본에 없는 내부 구조를 만들지 않습니다.</p>
-      </section>
+      <section id="quiz" class="quiz" hidden aria-label="해부학 퀴즈"></section>
 
       <section id="dev" class="info-block dev" hidden>
         <h3>개발자</h3>

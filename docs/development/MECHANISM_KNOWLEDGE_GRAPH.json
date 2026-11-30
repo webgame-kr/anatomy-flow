@@ -793,28 +793,38 @@
    "trigger": "-",
    "interfaces": [],
    "micro": [
-    "fu.atherosclerotic_plaque"
+    "fu.atherosclerosis_stages",
+    "fu.vessel_walls"
    ],
    "molecules": [],
    "state_variables": [],
    "animations": [],
    "gates": null,
    "pathology": null,
-   "limitations": "모델·자료 없음(05-C+ 미확보)",
+   "limitations": "단계별 정지 장면(05-E 교육용 개념 모델)만 있다. 단계 전환 애니메이션·혈류 영향 규칙 없음. 실제 환자의 진행을 예측하지 않음",
    "registry_mechanism": null,
    "required_anatomical_ids_from_registry": [],
    "required_routes": [],
-   "source_reference_ids": [],
-   "readiness": "MISSING_ASSET",
+   "source_reference_ids": [
+    [
+     "R.P10",
+     "p5 그림 40.2"
+    ],
+    [
+     "R.P10",
+     "p24"
+    ],
+    [
+     "R.HA6",
+     "p32"
+    ]
+   ],
+   "readiness": "PARTIALLY_READY",
    "issue_categories": [
-    "INSUFFICIENT_EVIDENCE",
-    "MISSING_ANIMATION",
-    "MISSING_ASSET"
+    "MISSING_ANIMATION"
    ],
    "development_tasks": [
-    "모델 없음: fu.atherosclerotic_plaque",
-    "애니메이션·입자 연출 없음",
-    "교재·강의 근거 없음 — 자료 확인 필요"
+    "애니메이션·입자 연출 없음"
    ],
    "expert_review": "NOT_REVIEWED",
    "completion_conditions": "경로 도착 + 필수 애니메이션 완료 후 학습 상태 확정(기존 두 단계 처리)"

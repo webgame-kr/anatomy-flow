@@ -44,7 +44,7 @@
 | `cv.l_bcv_to_svc` | 왼팔머리정맥 → 상대정맥 | GEOMETRY_CHECKED | 1 | cv.svc_to_ra (Anchor 일치) |
 | `cv.r_leg_vein_to_ivc` | 오른넙다리정맥 → 바깥엉덩정맥 → 온엉덩정맥 → 하대정맥 | GEOMETRY_CHECKED | 3 | cv.ivc_to_ra (Anchor 일치) |
 | `cv.l_iliac_vein_to_ivc` | 왼온엉덩정맥 → 하대정맥 | GEOMETRY_CHECKED | 1 | cv.ivc_to_ra (Anchor 일치) |
-| `cx.aorta_to_right_renal_artery` | 배대동맥 → 오른콩팥동맥 | APPROXIMATE | 1 | - |
+| `cx.aorta_to_right_renal_artery` | 배대동맥 → 오른콩팥동맥 | APPROXIMATE | 2 | - |
 | `cx.aorta_to_left_renal_artery` | 배대동맥 → 왼콩팥동맥 | GEOMETRY_CHECKED | 0 | - |
 
 ## 4. 오류 목록
