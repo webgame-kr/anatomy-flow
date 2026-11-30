@@ -45,14 +45,15 @@
 | 배포 | GitHub Pages (정적 사이트) | - |
 
 라이브러리는 모두 jsDelivr CDN에서 버전을 고정해 불러옵니다. 빌드 도구와 npm 설치가 필요 없습니다.
-- Three.js: `index.html`의 importmap
+- Three.js: `sandbox.html`의 importmap
 - Pyodide: `js/python/py-client.js`의 `PYODIDE_VERSION`
 
 ## 폴더 구조
 
 ```
 anatomy-flow/
-├─ index.html              개발자 Sandbox (importmap에 Three.js 버전 고정)
+├─ index.html              홈(첫 주소). 예전 index.html?scene=… 은 sandbox.html로 넘김
+├─ sandbox.html            개발자 Sandbox (importmap에 Three.js 버전 고정)
 ├─ css/style.css
 ├─ js/
 │  ├─ main.js              Sandbox UI 연결 (엔진 모듈 조립)
@@ -107,7 +108,7 @@ anatomy-flow/
 
 ## 로컬 실행
 
-ES 모듈과 Web Worker를 쓰기 때문에 `index.html`을 더블클릭(`file://`)하면 동작하지 않습니다. 로컬 서버로 여세요.
+ES 모듈과 Web Worker를 쓰기 때문에 `sandbox.html`을 더블클릭(`file://`)하면 동작하지 않습니다. 로컬 서버로 여세요.
 
 ```powershell
 cd anatomy-flow
@@ -245,7 +246,7 @@ commands = [
   - 위: 배지(배율·출처 상태·검증 상태·상위/하위 수준 링크)
   - 오른쪽: 구성 요소 선택. Atlas 장기 정보 패널의 "▼ 미세 구조로 확대" 링크로 들어온다.
   - 예: `?scene=micro&id=org.cell_overview`, `?id=fu.nephron`, `?id=mem.plasma_membrane_transport`, `?id=mol.hemoglobin_oxy`
-- **Sandbox 시험 장면:** `index.html?scene=mt_a` … `mt_g`
+- **Sandbox 시험 장면:** `sandbox.html?scene=mt_a` … `mt_g`
   - A 가스 교환 · B 사구체 여과 · C 신경 전달 · D 근수축(클립) · E 융모 흡수 · F 피부 · G 막 수송
 - **모델:** `assets/anatomy/micro/{cells,organelles,membranes,tissues,functional-units,molecules}/*.glb`(+ `*.meta.json`)
 - **데이터:** `content/anatomy/micro/`(index·catalog·scenes·scale-transitions), 결과물 `docs/development/MICRO_*`·`CELL_MODEL_LIBRARY.json`·`TISSUE_ASSEMBLY_CATALOG.json`·`MOLECULAR_ASSET_REGISTRY.csv`
@@ -326,7 +327,7 @@ commands = [
 
 > 입자 수와 움직임은 교육용 연출입니다. 실제 세포 수·농도·유체역학 계산이 아닙니다.
 
-- **Sandbox 시험 장면** (`index.html?scene=<id>`, 오른쪽 "Particles & Streaming"·"Performance" 패널)
+- **Sandbox 시험 장면** (`sandbox.html?scene=<id>`, 오른쪽 "Particles & Streaming"·"Performance" 패널)
 
   | 장면 | 내용 |
   |---|---|
@@ -362,7 +363,7 @@ commands = [
 
   - 화면 왼쪽 위 생리 패널: 상태(기준·현재·방향·근거), 그래프, 자유 실험, 자동 관찰
   - 암기·추론 모드에서는 정답 변수를 숨기고, 실험·관찰은 학습을 마친 뒤에 열립니다.
-- **Sandbox:** `index.html?scene=phys_lab` (PH) — Physiology Editor(모델 불러오기·검사, 값 설정, 시나리오, 되먹임 단계, 관계 추가, 신호)
+- **Sandbox:** `sandbox.html?scene=phys_lab` (PH) — Physiology Editor(모델 불러오기·검사, 값 설정, 시나리오, 되먹임 단계, 관계 추가, 신호)
 - **엔진:** `py/biological_state.py`, `formula_engine.py`, `causal_engine.py`, `feedback_engine.py`, `scenario_engine.py`, `physiology_commands.py`. 데이터 형식은 `docs/FLOW_SPEC_v0.1.md` 8장에 있습니다.
 - **데이터 생성기:** `tools/content/make_physiology_model.py`, `make_physiology_concept.py`, `make_physiology_lessons.py`, `make_physiology_fixture.py`
 - **테스트:**
@@ -392,7 +393,7 @@ commands = [
 
 ## STEP 04-B+ 해부학 자산 확장
 
-- **Sandbox 새 장면** (`index.html?scene=<id>`)
+- **Sandbox 새 장면** (`sandbox.html?scene=<id>`)
 
   | 장면 | 내용 |
   |---|---|
@@ -493,7 +494,7 @@ commands = [
 
 ## STEP 03-B Anatomy Explorer
 
-`explorer.html`은 사용자용 화면이고, `index.html`(개발자 Sandbox)은 그대로 둡니다.
+`explorer.html`은 사용자용 화면이고, `sandbox.html`(개발자 Sandbox)은 그대로 둡니다.
 
 - **데이터:** `content/anatomy/cardiovascular/`
   - `scene.json`: 자산, 레이어, 카메라 시점·방향, 라벨, 출처
@@ -563,7 +564,7 @@ content/<계통>/    sandbox, cardiovascular, digestive, respiratory, urinary, l
 tools/             blender/, asset-processing/, validation/
 docs/              development/, references/ (기존 ARCHITECTURE.md는 그대로 둠)
 ```
-기존 엔진 경로(`py/`, `js/`, `css/`, `index.html`)는 바꾸지 않았습니다.
+기존 엔진 경로(`py/`, `js/`, `css/`, `sandbox.html`)는 바꾸지 않았습니다.
 - 목표 구조의 `python/`은 기존 `py/`가 같은 역할을 합니다.
 - `docs/architecture/`는 기존 `docs/ARCHITECTURE.md`가 같은 역할을 합니다.
 - 빈 폴더는 Git에 올라가지 않으므로, 자료를 넣을 때 함께 커밋됩니다.
@@ -585,7 +586,13 @@ docs/              development/, references/ (기존 ARCHITECTURE.md는 그대�
 
 ## STEP 05-E 통합 Anatomy Atlas
 
-- 홈: `home.html` · Atlas: `explorer.html` · 학습: `play.html` · 개발자 Sandbox: `index.html`
+- 홈: `index.html`(사이트 첫 주소) · Atlas: `explorer.html` · 학습: `play.html` · 개발자 Sandbox: `sandbox.html`
 - 만들기: `python tools/anatomy/make_atlas_learning.py`, 확보율·공개 검사: `python tools/anatomy/atlas_coverage.py`
 - 시험: `python tests/test_anatomy_quiz.py`, 화면 시나리오 `tests/atlas-scenarios.js`
 - 보고서: `docs/development/STEP_05E_REPORT.md`
+
+## STEP 05-F 의료 시각 품질
+
+- 시각 데이터 만들기: `python tools/visual/make_visual_data.py` · 보고 자료: `python tools/visual/make_visual_reports.py`
+- Atlas 설정의 "시각 표현"·"그래픽 품질", 도구 막대의 "움직임" · 개선 전 화면: `?visual=off`
+- 시험: `tests/visual-scenarios.js` · 보고서: `docs/development/STEP_05F_REPORT.md`

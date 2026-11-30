@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "note": "quality-manager의 단계별 시각 효과. 구조·정답·기전은 바꾸지 않는다.",
+ "profiles": {
+  "low": {
+   "detail": 0,
+   "soft": 0,
+   "post": false,
+   "ao": false,
+   "outline": false,
+   "samples": 0,
+   "shadows": false,
+   "shadow_map": 0
+  },
+  "medium": {
+   "detail": 1,
+   "soft": 1,
+   "post": false,
+   "ao": false,
+   "outline": false,
+   "samples": 0,
+   "shadows": false,
+   "shadow_map": 0
+  },
+  "high": {
+   "detail": 1,
+   "soft": 1,
+   "post": true,
+   "ao": true,
+   "outline": true,
+   "samples": 4,
+   "shadows": false,
+   "shadow_map": 0
+  },
+  "ultra": {
+   "detail": 1,
+   "soft": 1,
+   "post": true,
+   "ao": true,
+   "outline": true,
+   "samples": 4,
+   "shadows": true,
+   "shadow_map": 2048
+  }
+ }
+}

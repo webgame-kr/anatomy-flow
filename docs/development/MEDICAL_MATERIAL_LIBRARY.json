@@ -1,0 +1,1996 @@
+{
+ "version": 1,
+ "note": "시각 재질 설정. 측정한 조직 광학 물성이 아니다. 무늬(절차 질감)는 실제 섬유·소엽의 위치가 아니며 해부 구조로 등록하지 않는다.",
+ "rules": [
+  {
+   "scope": "micro",
+   "match": "^(membrane|envelope|head_group|surfactant)$",
+   "tissue": "cell_membrane"
+  },
+  {
+   "scope": "micro",
+   "match": "^(cytoplasm|colloid)$",
+   "tissue": "cytoplasm"
+  },
+  {
+   "scope": "micro",
+   "match": "^(nucleus|nucleolus|chromatin)$",
+   "tissue": "nucleus"
+  },
+  {
+   "scope": "micro",
+   "match": "^(mito|mito_inner|rer|ser|golgi|ribosome|lysosome|peroxisome|vesicle|synaptic_vesicle|granule.*|centriole|cytoskeleton)$",
+   "tissue": "organelle"
+  },
+  {
+   "scope": "micro",
+   "match": "^renal_medulla$",
+   "tissue": "micro_striated"
+  },
+  {
+   "scope": "micro",
+   "match": "^renal_pelvis$",
+   "tissue": "micro_vessel"
+  },
+  {
+   "scope": "micro",
+   "match": "^renal_",
+   "tissue": "micro_epithelium"
+  },
+  {
+   "scope": "micro",
+   "match": "^(erythema|eschar|bruise|scar|fibrin)$",
+   "tissue": "pathological"
+  },
+  {
+   "scope": "micro",
+   "match": "^lipid$",
+   "tissue": "micro_lipid_deposit"
+  },
+  {
+   "scope": "micro",
+   "match": "^(adipose|hypodermis)$",
+   "tissue": "micro_fat"
+  },
+  {
+   "scope": "micro",
+   "match": "^(rbc|platelet|lymphocyte_zone)$",
+   "tissue": "micro_blood"
+  },
+  {
+   "scope": "micro",
+   "match": "^(muscle|muscle_light|smooth_muscle|muscularis)$",
+   "tissue": "micro_muscle"
+  },
+  {
+   "scope": "micro",
+   "match": "^(collagen|elastic|ecm|adventitia|basement|capsule|dermis|serosa|submucosa|bowman)$",
+   "tissue": "micro_matrix"
+  },
+  {
+   "scope": "micro",
+   "match": "^(capillary|endothelium|artery_wall|vein_wall|glomerulus|sinusoid|portal_vein|hepatic_artery|central_vein|pulm_artery|pulm_vein|fetal_capillary|canal|bile|lymph|lacteal|urinary)$",
+   "tissue": "micro_vessel"
+  },
+  {
+   "scope": "micro",
+   "match": "^(bone_matrix|bone|osteon_lamella|cartilage_matrix)$",
+   "tissue": "micro_bone"
+  },
+  {
+   "scope": "micro",
+   "match": "^(axon|neuron|glia|astro|microglia|myelin|receptor_capsule)$",
+   "tissue": "micro_neural"
+  },
+  {
+   "scope": "micro",
+   "match": "^(filtrate|air|water|lumen_blood|maternal_blood|mucus|antrum|zona)$",
+   "tissue": "micro_fluid"
+  },
+  {
+   "scope": "micro",
+   "match": "^(tail|cholesterol)$",
+   "tissue": "molecular_lipid"
+  },
+  {
+   "scope": "micro",
+   "match": "^(channel|pump|transporter|aquaporin|receptor|actin|myosin|titin|glyco|ion_.*|glucose|o2|co2|surf.*|mol.*|chain.*)",
+   "tissue": "molecular_protein"
+  },
+  {
+   "scope": "micro",
+   "match": "^(epithelium|epidermis|keratin|stratum.*|tubule|podocyte|hepatocyte|alveolar_wall|type1|type2|airway|villus|mucosa|gland|parietal|chief|goblet|endometrium|trophoblast|islet|alpha|beta|delta|acinar|cortex.*|medulla.*|follicle_cell|granulosa|theca|red_pulp|white_pulp|germinal|marrow|stratum_basale|sebaceous|sweat)$",
+   "tissue": "micro_epithelium"
+  },
+  {
+   "scope": "node",
+   "match": "^FJ242[2-5]$",
+   "tissue": "heart_cavity"
+  },
+  {
+   "scope": "body",
+   "match": "lung",
+   "tissue": "lung"
+  },
+  {
+   "scope": "body",
+   "match": "thyroid",
+   "tissue": "thyroid"
+  },
+  {
+   "scope": "body",
+   "match": "skin",
+   "tissue": "skin"
+  },
+  {
+   "scope": "body",
+   "match": "papillary",
+   "tissue": "papillary"
+  },
+  {
+   "scope": "body",
+   "match": "valve",
+   "tissue": "valve"
+  },
+  {
+   "scope": "body",
+   "match": "heart_cavity",
+   "tissue": "heart_cavity"
+  },
+  {
+   "scope": "body",
+   "match": "heart",
+   "tissue": "cardiac_muscle"
+  },
+  {
+   "scope": "body",
+   "match": "pulmonary_artery|pulm_artery",
+   "tissue": "pulmonary_artery"
+  },
+  {
+   "scope": "body",
+   "match": "pulmonary_vein|pulm_vein",
+   "tissue": "pulmonary_vein"
+  },
+  {
+   "scope": "body",
+   "match": "portal",
+   "tissue": "portal_vein"
+  },
+  {
+   "scope": "body",
+   "match": "artery",
+   "tissue": "artery"
+  },
+  {
+   "scope": "body",
+   "match": "vein",
+   "tissue": "vein"
+  },
+  {
+   "scope": "body",
+   "match": "airway_cartilage|cartilage",
+   "tissue": "cartilage"
+  },
+  {
+   "scope": "body",
+   "match": "airway",
+   "tissue": "airway"
+  },
+  {
+   "scope": "body",
+   "match": "tooth",
+   "tissue": "tooth"
+  },
+  {
+   "scope": "body",
+   "match": "bone",
+   "tissue": "bone"
+  },
+  {
+   "scope": "body",
+   "match": "tendon",
+   "tissue": "tendon"
+  },
+  {
+   "scope": "body",
+   "match": "ligament",
+   "tissue": "ligament"
+  },
+  {
+   "scope": "body",
+   "match": "muscle",
+   "tissue": "skeletal_muscle"
+  },
+  {
+   "scope": "body",
+   "match": "cns|neural",
+   "tissue": "brain"
+  },
+  {
+   "scope": "body",
+   "match": "csf",
+   "tissue": "csf"
+  },
+  {
+   "scope": "body",
+   "match": "nerve|vagus|sympathetic",
+   "tissue": "nerve"
+  },
+  {
+   "scope": "body",
+   "match": "eye",
+   "tissue": "eye"
+  },
+  {
+   "scope": "body",
+   "match": "liver",
+   "tissue": "liver"
+  },
+  {
+   "scope": "body",
+   "match": "bile",
+   "tissue": "bile"
+  },
+  {
+   "scope": "body",
+   "match": "kidney",
+   "tissue": "kidney"
+  },
+  {
+   "scope": "body",
+   "match": "urinary",
+   "tissue": "urinary"
+  },
+  {
+   "scope": "body",
+   "match": "gut",
+   "tissue": "gut"
+  },
+  {
+   "scope": "body",
+   "match": "spleen|lymphoid",
+   "tissue": "spleen"
+  },
+  {
+   "scope": "body",
+   "match": "gland|adrenal",
+   "tissue": "gland"
+  },
+  {
+   "scope": "body",
+   "match": "repro",
+   "tissue": "repro"
+  }
+ ],
+ "materials": [
+  {
+   "material_id": "skin",
+   "tissue_type": "Skin",
+   "base_color": "#d9a98a",
+   "colors": {
+    "anatomical": "#d9a98a",
+    "system": "#e0b394",
+    "cap": "#c77f6f"
+   },
+   "roughness": 0.62,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "skin",
+   "texture_scale": 900,
+   "texture_scale_micro": 40,
+   "bump": 0.5,
+   "mottle": 0.28,
+   "color2": "#c98f78",
+   "subsurface": {
+    "color": "#8a2b1c",
+    "wrap": 0.45,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "skeletal_muscle",
+   "tissue_type": "Skeletal Muscle",
+   "base_color": "#8f2f2b",
+   "colors": {
+    "anatomical": "#8f2f2b",
+    "system": "#b8433f",
+    "cap": "#8c3a36"
+   },
+   "roughness": 0.52,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 950,
+   "texture_scale_micro": 40,
+   "bump": 1.0,
+   "mottle": 0.42,
+   "color2": "#6f5a58",
+   "subsurface": {
+    "color": "#5c0f0c",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "cardiac_muscle",
+   "tissue_type": "Cardiac Muscle",
+   "base_color": "#8d2d2a",
+   "colors": {
+    "anatomical": "#8d2d2a",
+    "system": "#b03a3a",
+    "cap": "#8a3835"
+   },
+   "roughness": 0.46,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 620,
+   "texture_scale_micro": 40,
+   "bump": 0.3,
+   "mottle": 0.3,
+   "color2": "#76514f",
+   "subsurface": {
+    "color": "#5c0f0c",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "heart_cavity",
+   "tissue_type": "Endocardial surface (chamber volume)",
+   "base_color": "#8c4745",
+   "colors": {
+    "anatomical": "#8c4745",
+    "system": "#a8504d",
+    "cap": "#5a1c1c"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 300,
+   "texture_scale_micro": 40,
+   "bump": 0.3,
+   "mottle": 0.2,
+   "color2": "#8d6260",
+   "subsurface": {
+    "color": "#500f0c",
+    "wrap": 0.25,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "smooth_muscle",
+   "tissue_type": "Smooth Muscle",
+   "base_color": "#b5695f",
+   "colors": {
+    "anatomical": "#b5695f",
+    "system": "#c97a6c",
+    "cap": "#b06a60"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 350,
+   "texture_scale_micro": 40,
+   "bump": 0.4,
+   "mottle": 0.3,
+   "color2": "#a06a60",
+   "subsurface": {
+    "color": "#5c1a14",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "papillary",
+   "tissue_type": "Papillary Muscle",
+   "base_color": "#9a3d38",
+   "colors": {
+    "anatomical": "#9a3d38",
+    "system": "#b5534c",
+    "cap": "#8c3a36"
+   },
+   "roughness": 0.46,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 700,
+   "texture_scale_micro": 40,
+   "bump": 0.9,
+   "mottle": 0.4,
+   "color2": "#7a5552",
+   "subsurface": {
+    "color": "#5c0f0c",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "valve",
+   "tissue_type": "Valve (fibrous connective tissue)",
+   "base_color": "#e2cfae",
+   "colors": {
+    "anatomical": "#e2cfae",
+    "system": "#e8d4a8",
+    "cap": "#dcc6a2"
+   },
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 500,
+   "texture_scale_micro": 40,
+   "bump": 0.2,
+   "mottle": 0.15,
+   "color2": "#cdb28c",
+   "subsurface": {
+    "color": "#7a4a30",
+    "wrap": 0.5,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "tendon",
+   "tissue_type": "Tendon",
+   "base_color": "#e3dccb",
+   "colors": {
+    "anatomical": "#e3dccb",
+    "system": "#e8e0cc",
+    "cap": "#ddd4c0"
+   },
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 1100,
+   "texture_scale_micro": 40,
+   "bump": 0.6,
+   "mottle": 0.25,
+   "color2": "#c4b8a0",
+   "subsurface": {
+    "color": "#5c4630",
+    "wrap": 0.25,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "ligament",
+   "tissue_type": "Ligament",
+   "base_color": "#d8c9a4",
+   "colors": {
+    "anatomical": "#d8c9a4",
+    "system": "#d9c690",
+    "cap": "#d2c29c"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 900,
+   "texture_scale_micro": 40,
+   "bump": 0.6,
+   "mottle": 0.25,
+   "color2": "#b9a67e",
+   "subsurface": {
+    "color": "#54401e",
+    "wrap": 0.25,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "bone",
+   "tissue_type": "Cortical Bone",
+   "base_color": "#ded3ba",
+   "colors": {
+    "anatomical": "#ded3ba",
+    "system": "#e6dcc0",
+    "cap": "#d9b79c"
+   },
+   "roughness": 0.68,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "bone",
+   "texture_scale": 420,
+   "texture_scale_micro": 40,
+   "bump": 0.45,
+   "mottle": 0.32,
+   "color2": "#b8a27c",
+   "subsurface": {
+    "color": "#5a4628",
+    "wrap": 0.2,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "tooth",
+   "tissue_type": "Tooth",
+   "base_color": "#ece5d4",
+   "colors": {
+    "anatomical": "#ece5d4",
+    "system": "#f0ead8",
+    "cap": "#e0d4bc"
+   },
+   "roughness": 0.28,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 400,
+   "texture_scale_micro": 40,
+   "bump": 0.1,
+   "mottle": 0.1,
+   "color2": "#d8cbb0",
+   "subsurface": {
+    "color": "#5a4a30",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "cartilage",
+   "tissue_type": "Hyaline Cartilage",
+   "base_color": "#b9cdd0",
+   "colors": {
+    "anatomical": "#b9cdd0",
+    "system": "#a9cfd6",
+    "cap": "#b4c8cc"
+   },
+   "roughness": 0.34,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 350,
+   "texture_scale_micro": 40,
+   "bump": 0.15,
+   "mottle": 0.15,
+   "color2": "#a3bcc2",
+   "subsurface": {
+    "color": "#2c4a52",
+    "wrap": 0.5,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "fat",
+   "tissue_type": "Adipose Tissue",
+   "base_color": "#e8cf8c",
+   "colors": {
+    "anatomical": "#e8cf8c",
+    "system": "#f0d88c",
+    "cap": "#e6cf90"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fat",
+   "texture_scale": 260,
+   "texture_scale_micro": 40,
+   "bump": 1.4,
+   "mottle": 0.3,
+   "color2": "#d2a860",
+   "subsurface": {
+    "color": "#7a4e10",
+    "wrap": 0.45,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "artery",
+   "tissue_type": "Artery",
+   "base_color": "#b23a36",
+   "colors": {
+    "anatomical": "#b23a36",
+    "system": "#c9302c",
+    "cap": "#b5524c"
+   },
+   "roughness": 0.38,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "vessel",
+   "texture_scale": 500,
+   "texture_scale_micro": 40,
+   "bump": 0.25,
+   "mottle": 0.2,
+   "color2": "#944844",
+   "subsurface": {
+    "color": "#6a1010",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "vein",
+   "tissue_type": "Vein",
+   "base_color": "#4d5f92",
+   "colors": {
+    "anatomical": "#4d5f92",
+    "system": "#3d5fb0",
+    "cap": "#5a688f"
+   },
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "vessel",
+   "texture_scale": 500,
+   "texture_scale_micro": 40,
+   "bump": 0.25,
+   "mottle": 0.2,
+   "color2": "#5a5a80",
+   "subsurface": {
+    "color": "#141c4a",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "pulmonary_artery",
+   "tissue_type": "Pulmonary artery",
+   "base_color": "#5a62a0",
+   "colors": {
+    "anatomical": "#5a62a0",
+    "system": "#4a66b8",
+    "cap": "#5a688f"
+   },
+   "roughness": 0.4,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "vessel",
+   "texture_scale": 500,
+   "texture_scale_micro": 40,
+   "bump": 0.25,
+   "mottle": 0.2,
+   "color2": "#5c5c88",
+   "subsurface": {
+    "color": "#161c50",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "pulmonary_vein",
+   "tissue_type": "Pulmonary vein",
+   "base_color": "#b24a52",
+   "colors": {
+    "anatomical": "#b24a52",
+    "system": "#cc4454",
+    "cap": "#b5524c"
+   },
+   "roughness": 0.4,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "vessel",
+   "texture_scale": 500,
+   "texture_scale_micro": 40,
+   "bump": 0.25,
+   "mottle": 0.2,
+   "color2": "#945058",
+   "subsurface": {
+    "color": "#5a1018",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "portal_vein",
+   "tissue_type": "Portal vein",
+   "base_color": "#6f5490",
+   "colors": {
+    "anatomical": "#6f5490",
+    "system": "#7a55a6",
+    "cap": "#6a5684"
+   },
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "vessel",
+   "texture_scale": 500,
+   "texture_scale_micro": 40,
+   "bump": 0.25,
+   "mottle": 0.2,
+   "color2": "#665078",
+   "subsurface": {
+    "color": "#2a1244",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "lymph_vessel",
+   "tissue_type": "Lymphatic",
+   "base_color": "#b9c78c",
+   "colors": {
+    "anatomical": "#b9c78c",
+    "system": "#b4cc70",
+    "cap": "#b0bc88"
+   },
+   "roughness": 0.45,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "vessel",
+   "texture_scale": 500,
+   "texture_scale_micro": 40,
+   "bump": 0.2,
+   "mottle": 0.15,
+   "color2": "#a0ac78",
+   "subsurface": {
+    "color": "#3a4818",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "nerve",
+   "tissue_type": "Nerve",
+   "base_color": "#e0c56a",
+   "colors": {
+    "anatomical": "#e0c56a",
+    "system": "#f0c840",
+    "cap": "#dcc470"
+   },
+   "roughness": 0.48,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 1300,
+   "texture_scale_micro": 40,
+   "bump": 0.35,
+   "mottle": 0.2,
+   "color2": "#c4a450",
+   "subsurface": {
+    "color": "#6a4e10",
+    "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "brain",
+   "tissue_type": "Brain Tissue",
+   "base_color": "#d8ada0",
+   "colors": {
+    "anatomical": "#d8ada0",
+    "system": "#e2b8a4",
+    "cap": "#e0c8bc"
+   },
+   "roughness": 0.44,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 260,
+   "texture_scale_micro": 40,
+   "bump": 0.12,
+   "mottle": 0.22,
+   "color2": "#bb8580",
+   "subsurface": {
+    "color": "#7a2a24",
+    "wrap": 0.45,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "csf",
+   "tissue_type": "CSF space",
+   "base_color": "#8fb6cf",
+   "colors": {
+    "anatomical": "#8fb6cf",
+    "system": "#7ab2d8",
+    "cap": "#7fa6c0"
+   },
+   "roughness": 0.2,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "none",
+   "texture_scale": 100,
+   "texture_scale_micro": 40,
+   "bump": 0,
+   "mottle": 0,
+   "color2": "#ffffff",
+   "subsurface": {
+    "color": "#1c3c54",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "lung",
+   "tissue_type": "Lung Tissue",
+   "base_color": "#d9a6a2",
+   "colors": {
+    "anatomical": "#d9a6a2",
+    "system": "#e6aeb0",
+    "cap": "#cf9c98"
+   },
+   "roughness": 0.6,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "lung",
+   "texture_scale": 330,
+   "texture_scale_micro": 40,
+   "bump": 0.05,
+   "mottle": 0.18,
+   "color2": "#a5787a",
+   "subsurface": {
+    "color": "#80302c",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "airway",
+   "tissue_type": "Airway",
+   "base_color": "#d9aca0",
+   "colors": {
+    "anatomical": "#d9aca0",
+    "system": "#dcb0a8",
+    "cap": "#c89c92"
+   },
+   "roughness": 0.46,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "vessel",
+   "texture_scale": 400,
+   "texture_scale_micro": 40,
+   "bump": 0.3,
+   "mottle": 0.2,
+   "color2": "#b88a80",
+   "subsurface": {
+    "color": "#6a2a20",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "liver",
+   "tissue_type": "Liver Tissue",
+   "base_color": "#7c3429",
+   "colors": {
+    "anatomical": "#7c3429",
+    "system": "#9a4634",
+    "cap": "#7a3a30"
+   },
+   "roughness": 0.4,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "lobule",
+   "texture_scale": 520,
+   "texture_scale_micro": 40,
+   "bump": 0.04,
+   "mottle": 0.12,
+   "color2": "#6a4038",
+   "subsurface": {
+    "color": "#4a0e08",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "bile",
+   "tissue_type": "Gallbladder / bile duct",
+   "base_color": "#5f7a3c",
+   "colors": {
+    "anatomical": "#5f7a3c",
+    "system": "#6b9444",
+    "cap": "#5f743c"
+   },
+   "roughness": 0.34,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 350,
+   "texture_scale_micro": 40,
+   "bump": 0.2,
+   "mottle": 0.2,
+   "color2": "#566a34",
+   "subsurface": {
+    "color": "#1c2c08",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "kidney",
+   "tissue_type": "Kidney Tissue",
+   "base_color": "#7d3a33",
+   "colors": {
+    "anatomical": "#7d3a33",
+    "system": "#9c4a40",
+    "cap": "#8c4c42"
+   },
+   "roughness": 0.38,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 350,
+   "texture_scale_micro": 40,
+   "bump": 0.06,
+   "mottle": 0.16,
+   "color2": "#6c443e",
+   "subsurface": {
+    "color": "#4a100a",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "urinary",
+   "tissue_type": "Urinary tract",
+   "base_color": "#d8b07c",
+   "colors": {
+    "anatomical": "#d8b07c",
+    "system": "#e0b860",
+    "cap": "#cfa87c"
+   },
+   "roughness": 0.44,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 400,
+   "texture_scale_micro": 40,
+   "bump": 0.25,
+   "mottle": 0.2,
+   "color2": "#b88e60",
+   "subsurface": {
+    "color": "#6a4010",
+    "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "gut",
+   "tissue_type": "Digestive wall",
+   "base_color": "#d49a88",
+   "colors": {
+    "anatomical": "#d49a88",
+    "system": "#dfa58c",
+    "cap": "#c98c7c"
+   },
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 320,
+   "texture_scale_micro": 40,
+   "bump": 0.12,
+   "mottle": 0.18,
+   "color2": "#b87468",
+   "subsurface": {
+    "color": "#7a2a1c",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "gland",
+   "tissue_type": "Glandular Tissue",
+   "base_color": "#c08a6a",
+   "colors": {
+    "anatomical": "#c08a6a",
+    "system": "#d09868",
+    "cap": "#b88468"
+   },
+   "roughness": 0.48,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "lobule",
+   "texture_scale": 420,
+   "texture_scale_micro": 40,
+   "bump": 0.08,
+   "mottle": 0.16,
+   "color2": "#a0684c",
+   "subsurface": {
+    "color": "#5a2410",
+    "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "spleen",
+   "tissue_type": "Lymphoid organ",
+   "base_color": "#6f3246",
+   "colors": {
+    "anatomical": "#6f3246",
+    "system": "#85406a",
+    "cap": "#70384a"
+   },
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "lobule",
+   "texture_scale": 450,
+   "texture_scale_micro": 40,
+   "bump": 0.04,
+   "mottle": 0.14,
+   "color2": "#5c3848",
+   "subsurface": {
+    "color": "#3a0a1c",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "repro",
+   "tissue_type": "Reproductive tissue",
+   "base_color": "#c38a86",
+   "colors": {
+    "anatomical": "#c38a86",
+    "system": "#cf8c94",
+    "cap": "#b87f7c"
+   },
+   "roughness": 0.46,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 350,
+   "texture_scale_micro": 40,
+   "bump": 0.3,
+   "mottle": 0.25,
+   "color2": "#a86c6c",
+   "subsurface": {
+    "color": "#6a1e1e",
+    "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "eye",
+   "tissue_type": "Eye (sclera)",
+   "base_color": "#ece6de",
+   "colors": {
+    "anatomical": "#ece6de",
+    "system": "#f0eae0",
+    "cap": "#d8d0c8"
+   },
+   "roughness": 0.22,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 300,
+   "texture_scale_micro": 40,
+   "bump": 0.05,
+   "mottle": 0.1,
+   "color2": "#e0c8bc",
+   "subsurface": {
+    "color": "#5a3a30",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "hollow",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "thyroid",
+   "tissue_type": "Thyroid",
+   "base_color": "#a9564c",
+   "colors": {
+    "anatomical": "#a9564c",
+    "system": "#c06a5c",
+    "cap": "#a05c52"
+   },
+   "roughness": 0.46,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "lobule",
+   "texture_scale": 480,
+   "texture_scale_micro": 40,
+   "bump": 0.1,
+   "mottle": 0.2,
+   "color2": "#8a4c44",
+   "subsurface": {
+    "color": "#5a140c",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "connective",
+   "tissue_type": "Connective Tissue / fascia",
+   "base_color": "#d9cdbd",
+   "colors": {
+    "anatomical": "#d9cdbd",
+    "system": "#ddd0bc",
+    "cap": "#d2c6b4"
+   },
+   "roughness": 0.55,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 900,
+   "texture_scale_micro": 40,
+   "bump": 0.35,
+   "mottle": 0.2,
+   "color2": "#bfae98",
+   "subsurface": {
+    "color": "#5a4430",
+    "wrap": 0.25,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "cell_membrane",
+   "tissue_type": "Cell Membrane",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "membrane",
+   "texture_scale": 60,
+   "texture_scale_micro": 60,
+   "bump": 0.08,
+   "mottle": 0.08,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#503028",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0.5,
+   "cap_mode": "none",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "cytoplasm",
+   "tissue_type": "Cytoplasm",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "membrane",
+   "texture_scale": 40,
+   "texture_scale_micro": 40,
+   "bump": 0.04,
+   "mottle": 0.06,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#40302a",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0.35,
+   "cap_mode": "none",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "nucleus",
+   "tissue_type": "Nucleus",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.46,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 60,
+   "texture_scale_micro": 60,
+   "bump": 0.22,
+   "mottle": 0.28,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#2a2050",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "organelle",
+   "tissue_type": "Organelle",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.44,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 40,
+   "texture_scale_micro": 40,
+   "bump": 0.1,
+   "mottle": 0.2,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#3a1c10",
+    "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_epithelium",
+   "tissue_type": "Epithelium / tissue layer",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.52,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 45,
+   "texture_scale_micro": 45,
+   "bump": 0.12,
+   "mottle": 0.16,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#6a2a1c",
+    "wrap": 0.45,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_matrix",
+   "tissue_type": "Extracellular matrix",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.62,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 90,
+   "texture_scale_micro": 90,
+   "bump": 0.2,
+   "mottle": 0.16,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#5a3a20",
+    "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0.25,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_fat",
+   "tissue_type": "Adipose (micro)",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.4,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 12,
+   "texture_scale_micro": 12,
+   "bump": 0.04,
+   "mottle": 0.06,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#8a5a10",
+    "wrap": 0.55,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0.25,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_muscle",
+   "tissue_type": "Muscle (micro)",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.48,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 55,
+   "texture_scale_micro": 55,
+   "bump": 0.9,
+   "mottle": 0.35,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#5c0f0c",
+    "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_vessel",
+   "tissue_type": "Capillary / vessel (micro)",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.4,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 50,
+   "texture_scale_micro": 50,
+   "bump": 0.05,
+   "mottle": 0.08,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#6a1010",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0.3,
+   "cap_mode": "hollow",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_blood",
+   "tissue_type": "Blood cell",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.36,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "none",
+   "texture_scale": 10,
+   "texture_scale_micro": 10,
+   "bump": 0,
+   "mottle": 0,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#6a0c10",
+    "wrap": 0.45,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_striated",
+   "tissue_type": "Striated tubule bundle (micro)",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fiber",
+   "texture_scale": 90,
+   "texture_scale_micro": 90,
+   "bump": 0.35,
+   "mottle": 0.3,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#6a2a1c",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_bone",
+   "tissue_type": "Bone (micro)",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.66,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "bone",
+   "texture_scale": 40,
+   "texture_scale_micro": 40,
+   "bump": 0.2,
+   "mottle": 0.35,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#5a4628",
+    "wrap": 0.25,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_neural",
+   "tissue_type": "Neural (micro)",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.44,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 60,
+   "texture_scale_micro": 60,
+   "bump": 0.08,
+   "mottle": 0.12,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#6a4a10",
+    "wrap": 0.45,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "molecular_protein",
+   "tissue_type": "Molecular Protein",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 26,
+   "texture_scale_micro": 26,
+   "bump": 0.08,
+   "mottle": 0.12,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#1a1a30",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "none",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "molecular_lipid",
+   "tissue_type": "Lipid",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.45,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "none",
+   "texture_scale": 10,
+   "texture_scale_micro": 10,
+   "bump": 0,
+   "mottle": 0,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#5a4010",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "none",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "pathological",
+   "tissue_type": "Pathological Tissue",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.46,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "lobule",
+   "texture_scale": 50,
+   "texture_scale_micro": 50,
+   "bump": 0.3,
+   "mottle": 0.3,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#6a1010",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_lipid_deposit",
+   "tissue_type": "Lipid deposit (pathology)",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.36,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "fat",
+   "texture_scale": 26,
+   "texture_scale_micro": 26,
+   "bump": 0.9,
+   "mottle": 0.3,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#8a5a10",
+    "wrap": 0.5,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_fluid",
+   "tissue_type": "Fluid / lumen",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.15,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "none",
+   "texture_scale": 10,
+   "texture_scale_micro": 10,
+   "bump": 0,
+   "mottle": 0,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#103040",
+    "wrap": 0.4,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0.3,
+   "cap_mode": "none",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "micro_generic",
+   "tissue_type": "Micro generic",
+   "base_color": "keep",
+   "colors": {
+    "anatomical": "keep",
+    "system": "keep"
+   },
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": null,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 60,
+   "texture_scale_micro": 60,
+   "bump": 0.1,
+   "mottle": 0.12,
+   "color2": "#a08a80",
+   "subsurface": {
+    "color": "#3a2a20",
+    "wrap": 0.3,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "fresnel": 0,
+   "cap_mode": "solid",
+   "env": 0.5,
+   "visual_mode": "educational pseudo-color",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  }
+ ]
+}

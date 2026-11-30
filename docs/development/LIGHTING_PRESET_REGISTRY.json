@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "note": "조명은 카메라를 따라다닌다(좌표는 화면 오른쪽·위·앞 기준).",
+ "presets": [
+  {
+   "id": "full_body_studio",
+   "name_ko": "전신 스튜디오",
+   "key": {
+    "x": -0.55,
+    "y": 0.75,
+    "z": 0.75,
+    "color": "#fff4e8",
+    "intensity": 2.1
+   },
+   "fill": {
+    "x": 0.8,
+    "y": 0.1,
+    "z": 0.6,
+    "color": "#dfe8ff",
+    "intensity": 0.55
+   },
+   "rim": {
+    "x": 0.35,
+    "y": 0.5,
+    "z": -0.95,
+    "color": "#e6efff",
+    "intensity": 1.3
+   },
+   "hemi": {
+    "sky": "#dfe6f2",
+    "ground": "#4a4440",
+    "intensity": 0.35
+   },
+   "exposure": 1.0,
+   "ao": {
+    "radius": 0.045,
+    "strength": 0.95
+   }
+  },
+  {
+   "id": "organ_focus",
+   "name_ko": "장기 집중",
+   "key": {
+    "x": -0.6,
+    "y": 0.7,
+    "z": 0.7,
+    "color": "#fff2e4",
+    "intensity": 2.3
+   },
+   "fill": {
+    "x": 0.85,
+    "y": 0,
+    "z": 0.5,
+    "color": "#dce6ff",
+    "intensity": 0.5
+   },
+   "rim": {
+    "x": 0.45,
+    "y": 0.55,
+    "z": -0.9,
+    "color": "#eef4ff",
+    "intensity": 1.7
+   },
+   "hemi": {
+    "sky": "#dfe6f2",
+    "ground": "#50443e",
+    "intensity": 0.3
+   },
+   "exposure": 1.0,
+   "ao": {
+    "radius": 0.07,
+    "strength": 1.0
+   }
+  },
+  {
+   "id": "tissue_microscopy",
+   "name_ko": "조직",
+   "key": {
+    "x": -0.45,
+    "y": 0.8,
+    "z": 0.65,
+    "color": "#fff8f0",
+    "intensity": 1.8
+   },
+   "fill": {
+    "x": 0.7,
+    "y": 0.2,
+    "z": 0.7,
+    "color": "#e8f0ff",
+    "intensity": 0.75
+   },
+   "rim": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": -0.9,
+    "color": "#ffffff",
+    "intensity": 1.2
+   },
+   "hemi": {
+    "sky": "#eef2f8",
+    "ground": "#6a625c",
+    "intensity": 0.55
+   },
+   "exposure": 1.05,
+   "ao": {
+    "radius": 0.06,
+    "strength": 0.8
+   }
+  },
+  {
+   "id": "cellular_detail",
+   "name_ko": "세포",
+   "key": {
+    "x": -0.5,
+    "y": 0.7,
+    "z": 0.7,
+    "color": "#ffffff",
+    "intensity": 1.7
+   },
+   "fill": {
+    "x": 0.7,
+    "y": 0.1,
+    "z": 0.7,
+    "color": "#e6eeff",
+    "intensity": 0.8
+   },
+   "rim": {
+    "x": 0.4,
+    "y": 0.6,
+    "z": -0.9,
+    "color": "#dcecff",
+    "intensity": 1.6
+   },
+   "hemi": {
+    "sky": "#eef2f8",
+    "ground": "#6a6a72",
+    "intensity": 0.6
+   },
+   "exposure": 1.05,
+   "ao": {
+    "radius": 0.05,
+    "strength": 0.6
+   }
+  },
+  {
+   "id": "molecular",
+   "name_ko": "분자",
+   "key": {
+    "x": -0.5,
+    "y": 0.75,
+    "z": 0.7,
+    "color": "#ffffff",
+    "intensity": 1.9
+   },
+   "fill": {
+    "x": 0.75,
+    "y": 0,
+    "z": 0.65,
+    "color": "#e6eeff",
+    "intensity": 0.7
+   },
+   "rim": {
+    "x": 0.4,
+    "y": 0.5,
+    "z": -0.9,
+    "color": "#e6f0ff",
+    "intensity": 1.2
+   },
+   "hemi": {
+    "sky": "#eef2f8",
+    "ground": "#5a5a62",
+    "intensity": 0.5
+   },
+   "exposure": 1.0,
+   "ao": {
+    "radius": 0.09,
+    "strength": 1.15
+   }
+  },
+  {
+   "id": "pathology_comparison",
+   "name_ko": "병태 비교(양쪽 같은 조명)",
+   "key": {
+    "x": -0.15,
+    "y": 0.85,
+    "z": 0.8,
+    "color": "#ffffff",
+    "intensity": 1.9
+   },
+   "fill": {
+    "x": 0.15,
+    "y": 0.1,
+    "z": 0.9,
+    "color": "#ffffff",
+    "intensity": 0.6
+   },
+   "rim": {
+    "x": 0,
+    "y": 0.6,
+    "z": -0.9,
+    "color": "#ffffff",
+    "intensity": 0.9
+   },
+   "hemi": {
+    "sky": "#f2f2f2",
+    "ground": "#666666",
+    "intensity": 0.55
+   },
+   "exposure": 1.0,
+   "ao": {
+    "radius": 0.06,
+    "strength": 0.8
+   }
+  },
+  {
+   "id": "flow_learning",
+   "name_ko": "흐름 학습",
+   "key": {
+    "x": -0.5,
+    "y": 0.75,
+    "z": 0.75,
+    "color": "#fff6ee",
+    "intensity": 1.8
+   },
+   "fill": {
+    "x": 0.8,
+    "y": 0.1,
+    "z": 0.6,
+    "color": "#e6eeff",
+    "intensity": 0.7
+   },
+   "rim": {
+    "x": 0.4,
+    "y": 0.5,
+    "z": -0.9,
+    "color": "#e8f0ff",
+    "intensity": 1.0
+   },
+   "hemi": {
+    "sky": "#f0f3f8",
+    "ground": "#7a746e",
+    "intensity": 0.6
+   },
+   "exposure": 1.02,
+   "ao": {
+    "radius": 0.05,
+    "strength": 0.7
+   }
+  },
+  {
+   "id": "high_contrast_section",
+   "name_ko": "단면",
+   "key": {
+    "x": -0.2,
+    "y": 0.5,
+    "z": 0.95,
+    "color": "#ffffff",
+    "intensity": 1.9
+   },
+   "fill": {
+    "x": 0.6,
+    "y": 0.2,
+    "z": 0.8,
+    "color": "#ffffff",
+    "intensity": 0.6
+   },
+   "rim": {
+    "x": 0.3,
+    "y": 0.5,
+    "z": -0.9,
+    "color": "#e6efff",
+    "intensity": 0.8
+   },
+   "hemi": {
+    "sky": "#f4f4f4",
+    "ground": "#5a5450",
+    "intensity": 0.5
+   },
+   "exposure": 1.02,
+   "ao": {
+    "radius": 0.05,
+    "strength": 1.1
+   }
+  }
+ ]
+}

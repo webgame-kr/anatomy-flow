@@ -46,7 +46,7 @@ export function analyze(root, animations = []) {
   };
 }
 
-export function createModelLoader({ onStatus } = {}) {
+export function createModelLoader({ onStatus, prepare = null } = {}) {
   const loading = new Map();   // key -> Promise (같은 모델을 동시에 두 번 받지 않기)
   let dracoLoader = null;
 
@@ -69,6 +69,8 @@ export function createModelLoader({ onStatus } = {}) {
     const root = gltf.scene || (gltf.scenes && gltf.scenes[0]);
     if (!root) throw new Error('모델에 장면(scene)이 없습니다.');
     root.name = root.name || label;
+    // STEP 05-F: 등록 전에 재질을 조직 재질로 바꾼다(없으면 그대로)
+    if (prepare) { const b = new THREE.Box3().setFromObject(root); prepare(root, { url: key.replace(/^url:/, ''), size: b.isEmpty() ? 1 : b.getSize(new THREE.Vector3()).length() }); }
     const report = analyze(root, gltf.animations || []);
     return { key, label, root, animations: gltf.animations || [], report };
   }

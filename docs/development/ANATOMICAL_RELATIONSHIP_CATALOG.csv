@@ -407,7 +407,7 @@ e.00405,ana.quadratus_lumborum,quadratus lumborum,INSERTION_ATTACHMENT,musculosk
 e.00406,ana.quadratus_lumborum,quadratus lumborum,INSERTION_ATTACHMENT,musculoskeletal,ana.rib,갈비뼈,MUSCULOSKELETAL,FORWARD,,,,,uberon:has_muscle_insertion,,SOURCE_FOUND,NOT_A_PATH,Uberon notes: Last rib and transverse processes of lumbar vertebrae
 e.00407,ana.quadratus_lumborum,quadratus lumborum,INSERTION_ATTACHMENT,musculoskeletal,ana.lumbar_vertebra,허리뼈,MUSCULOSKELETAL,FORWARD,,,,,uberon:has_muscle_insertion,,SOURCE_FOUND,NOT_A_PATH,Uberon notes: Last rib and transverse processes of lumbar vertebrae
 e.00408,ana.intercostal_nerve,intercostal nerve,INNERVATES,neural_function,ana.transversus_abdominis_muscle,transversus abdominis muscle,NEURAL,FORWARD,,,,,uberon:innervated_by,,SOURCE_FOUND,NOT_A_PATH,
-e.00409,ana.kidney,콩팥,URINE_FLOW_TO,flow,ana.renal_pelvis,콩팥깔때기,URINARY,FORWARD,filtrate;urine,,,,uberon:channels_from,,SOURCE_FOUND,LOGICAL_ONLY,
+e.00409,ana.kidney,콩팥,URINE_FLOW_TO,flow,ana.renal_pelvis,콩팥깔때기,URINARY,FORWARD,filtrate;urine,,,fu.kidney_section,uberon:channels_from,,SOURCE_FOUND,CONCEPTUAL_PATH,
 e.00410,ana.renal_pelvis,콩팥깔때기,CONTINUOUS_WITH,structural,ana.ureter,요관,STRUCTURAL,UNDIRECTED,,,,,uberon:continuous_with,,SOURCE_FOUND,NOT_A_PATH,
 e.00411,ana.falciform_ligament,falciform ligament,ATTACHES_TO,structural,ana.body_wall,body wall,STRUCTURAL,FORWARD,,,,,uberon:attaches_to,,SOURCE_FOUND,NOT_A_PATH,
 e.00412,ana.falciform_ligament,falciform ligament,ATTACHES_TO,structural,ana.liver,간,STRUCTURAL,FORWARD,,,,,uberon:attaches_to,,SOURCE_FOUND,NOT_A_PATH,
@@ -1156,7 +1156,7 @@ e.01154,ana.auricular_vein,auricular vein,DRAINS,vascular_function,ana.external_
 e.01155,ana.dorsal_intercostal_artery,dorsal intercostal artery,CONNECTED_TO,structural,ana.costo_cervical_trunk,costo-cervical trunk,STRUCTURAL,UNDIRECTED,,,,,uberon:connected_to,,SOURCE_FOUND,NOT_A_PATH,
 e.01156,ana.caudal_humeral_circumflex_vein,caudal humeral circumflex vein,MERGES_INTO,vascular_flow,ana.axillary_vein,axillary vein,CARDIOVASCULAR,FORWARD,blood,,,,uberon:tributary_of,,SOURCE_FOUND,LOGICAL_ONLY,
 e.01157,ana.caudal_humeral_circumflex_vein,caudal humeral circumflex vein,MERGES_INTO,vascular_flow,ana.subclavian_vein,subclavian vein,CARDIOVASCULAR,FORWARD,blood,,,,uberon:tributary_of,,SOURCE_FOUND,LOGICAL_ONLY,
-e.01158,ana.kidney,콩팥,URINE_FLOW_TO,flow,ana.subcardinal_vein,subcardinal vein,URINARY,FORWARD,filtrate;urine,,,,uberon:channels_from,,SOURCE_FOUND,LOGICAL_ONLY,
+e.01158,ana.kidney,콩팥,URINE_FLOW_TO,flow,ana.subcardinal_vein,subcardinal vein,URINARY,FORWARD,filtrate;urine,,,fu.kidney_section,uberon:channels_from,,SOURCE_FOUND,CONCEPTUAL_PATH,
 e.01159,ana.inferior_oblique_extraocular_muscle,inferior oblique extraocular muscle,INSERTION_ATTACHMENT,musculoskeletal,ana.lateral_rectus_extra_ocular_muscle,lateral rectus extra-ocular muscle,MUSCULOSKELETAL,FORWARD,,,,,uberon:has_muscle_insertion,,SOURCE_FOUND,NOT_A_PATH,Uberon notes: laterally onto the eyeball deep to the lateral rectus by a short flat tendon
 e.01160,ana.inferior_oblique_extraocular_muscle,inferior oblique extraocular muscle,ORIGIN_ATTACHMENT,musculoskeletal,ana.maxilla,위턱뼈,MUSCULOSKELETAL,FORWARD,,,,,uberon:has_muscle_origin,,SOURCE_FOUND,NOT_A_PATH,Uberon notes: orbital surface of the maxilla lateral to the lacrimal groove
 e.01161,ana.oculomotor_nerve,눈돌림신경,INNERVATES,neural_function,ana.inferior_oblique_extraocular_muscle,inferior oblique extraocular muscle,NEURAL,FORWARD,,,,,uberon:innervated_by,,SOURCE_FOUND,NOT_A_PATH,

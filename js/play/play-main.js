@@ -111,6 +111,12 @@ async function boot() {
   $('settings').insertBefore(autoLabel, $('settings').querySelector('.row'));
   $('opt-camera').addEventListener('change', (ev) => game.setOption('cameraMode', ev.target.value));
   $('opt-reduced').addEventListener('change', (ev) => game.setOption('reducedMotion', ev.target.checked));
+  // STEP 05-F 연출 길이: 간단 = 다음 구조 강조 생략 + 카메라·이동 2배 빠르게
+  $('opt-cine').addEventListener('change', (ev) => {
+    const simple = ev.target.value === 'simple';
+    game.setOption('cinematic', ev.target.value);
+    for (const [id, k] of [['opt-camspeed', 'cameraSpeed'], ['opt-actorspeed', 'actorSpeed']]) { $(id).value = simple ? '2' : '1'; game.setOption(k, simple ? 2 : 1); }
+  });
   $('opt-camspeed').addEventListener('input', (ev) => game.setOption('cameraSpeed', Number(ev.target.value)));
   $('opt-actorspeed').addEventListener('input', (ev) => game.setOption('actorSpeed', Number(ev.target.value)));
   $('opt-path').addEventListener('change', (ev) => game.setOption('showPath', ev.target.checked));

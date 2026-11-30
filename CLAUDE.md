@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 05-E(통합 Atlas·가상 해부·퀴즈)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 05-F(의료 시각 품질)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -44,7 +44,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - 주석은 짧은 한국어로 쓴다.
 
 ## 라이브러리 버전
-- Three.js: `index.html` importmap → `three@0.160.0`
+- Three.js: `sandbox.html`·`explorer.html`·`play.html` importmap → `three@0.160.0`
 - Pyodide: `js/python/py-client.js` → `PYODIDE_VERSION = '0.26.4'`
 - 버전을 올릴 때는 Sandbox 전체 검증(README의 확인 목록)을 다시 한다.
 - Python 파일을 추가하면 `py-client.js`의 `PY_FILES`와 `py-worker.js`의 `ALLOWED`를 함께 고친다.
@@ -74,7 +74,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
   - `content/<계통>/`: 콘텐츠 JSON
   - `tools/blender/`: 모델 처리
   - 자세한 내용은 `docs/development/MATERIALS_INVENTORY.md`에 있다.
-- **기존 경로 유지:** 엔진 경로(`py/`, `js/`, `css/`, `index.html`)는 바꾸지 않는다. `py/`가 목표 구조의 `python/` 역할을 한다.
+- **기존 경로 유지:** 엔진 경로(`py/`, `js/`, `css/`)는 바꾸지 않는다. (2026-11-30 사용자 결정) 첫 주소 `index.html`은 홈, Sandbox는 `sandbox.html`이다. 예전 `index.html?scene=`·`?simulate=`는 `sandbox.html`로 넘어가므로 이 전환을 없애지 않는다. `py/`가 목표 구조의 `python/` 역할을 한다.
 - **원본 보존:** `raw-models/` 원본은 수정하지 않는다. 처리 결과는 `tools/out/`에서 검수한 뒤 `assets/anatomy/<계통>/`에 새 파일로 둔다.
 - **자산 등록:** 외부 자산은 쓰기 전에 `docs/references/asset_registry.csv`에 등록한다. 모르는 값은 `UNKNOWN` 또는 `PENDING`으로 적고 추측하지 않는다.
 - **공개 배포 조건:** 라이선스를 확인해 `verification_status`가 확인되었고, `assets/licenses/`에 출처 표기를 남긴 자산만 커밋하고 배포한다.
@@ -109,7 +109,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
   - 출처 표기는 `assets/licenses/z-anatomy.md`, 장면 `credits`에 CC-BY-SA를 적는다.
 
 ## 해부학 Explorer (STEP 03-B, 2026-11-28)
-- **화면 분리:** `explorer.html`은 사용자용, `index.html`은 개발자 Sandbox다. 공유 엔진 모듈(`js/engine/`)은 확장만 하고 Sandbox 동작을 깨지 않는다.
+- **화면 분리:** `explorer.html`은 사용자용, `sandbox.html`은 개발자 Sandbox다. 공유 엔진 모듈(`js/engine/`)은 확장만 하고 Sandbox 동작을 깨지 않는다.
 - **해부학 레지스트리**(`js/anatomy/anatomy-registry.js`)
   - 구조와 Mesh는 `"asset:node"` 이름으로 명시적으로 연결한다. Three.js UUID를 쓰지 않는다.
   - 렌더링 상태를 저장하지 않는다. 그 기준은 엔진 레지스트리와 material-controller다.
@@ -244,7 +244,8 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
    - (완료: STEP 05-C) 미세 구조 라이브러리(GLB 152개: 조직·기능 단위·세포 56·세포소기관·막·분자 38), Tissue Assembly System, Explorer 미세 장면, 시험 장면 MTA~MTG.
    - (완료: STEP 05-C+) 교재·강의 기반 검증(근거 DB, 모델 대조·수정).
    - (완료: STEP 05-D) 해부 연결망(관계 2,244, Port·Gate·교환 인터페이스), Python Route Finder, Path Composer, 기전 준비도 검사, 연결망 편집기.
-   - (완료: STEP 05-E) 통합 Atlas(검색·정보 패널·가상 해부·단면·분해·경로 재생·병태 비교·퀴즈·홈). 다음은 05-F(그래픽 품질)다.
+   - (완료: STEP 05-E) 통합 Atlas(검색·정보 패널·가상 해부·단면·분해·경로 재생·병태 비교·퀴즈·홈).
+   - (완료: STEP 05-F) 조직 재질·조명·AO·외곽선·단면 마개·시각 Preset·품질 연결, Z-Anatomy 뒤집힌 면 수정, 콩팥 단면 모델, 움직임 시연. 다음은 06(FLOW Studio)다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -442,7 +443,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **테스트:** `python tests/test_route_finder.py`(42, 부정 테스트 포함), 브라우저 `tests/network-tests.html`(14). Registry·미세 데이터를 바꿨으면 test_micro_library(66)·test_anatomy_registry(27)도 실행한다.
 
 ## 통합 Anatomy Atlas (STEP 05-E, 2026-11-30)
-- **화면:** `explorer.html`이 학습자용 Atlas, `home.html`이 홈이다. `index.html`은 개발자 Sandbox 그대로 둔다. 색·여백은 `css/atlas.css` 토큰으로만 바꾼다.
+- **화면:** `explorer.html`이 학습자용 Atlas, `index.html`이 홈, `sandbox.html`이 개발자 Sandbox다(`home.html`은 예전 링크 전환용). 색·여백은 `css/atlas.css` 토큰으로만 바꾼다.
 - **모듈:** `js/atlas/` — `atlas-state`(기록·Undo·이력), `atlas-ui`(탭·도구·단면·비교·관찰 경로), `dissection-controller`, `exploded-view`, `info-panel`, `atlas-search`, `route-explorer`, `anatomy-quiz`. 조립은 `anatomy-explorer.js`의 `buildAtlas`다. 3D·목록 선택은 `pickStructure`(퀴즈 → 가상 해부 → 선택)로만 한다.
 - **시각 상태만:** 가상 해부·분해·단면은 보이기 상태다. 생리 상태·Registry·Anchor·Path를 바꾸지 않는다. 분해 중에는 경로를 재생하지 않는다.
 - **자동 해부 순서를 만들지 않는다**(층 관계 미확인). 단면에 없는 내부를 만들지 않는다.
@@ -454,3 +455,16 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **Python:** `WORKER_VERSION` 05e-1.
 - **확보율·공개 검사:** `python tools/anatomy/atlas_coverage.py`(`coverage/atlas.json`, `ATLAS_MODEL_GAPS.md`, `PUBLIC_ASSET_AUDIT.md`). 커밋 전에 실행해 비공개 항목이 0인지 본다.
 - **테스트:** `python tests/test_anatomy_quiz.py`(55), 화면 시나리오 `tests/atlas-scenarios.js`(explorer.html 안에서 `run('A'…'K','ERR','J')`, 합계 166). 화면을 바꾸면 자동 시험과 함께 모바일 화면을 눈으로 본다.
+
+## 의료 시각 품질 (STEP 05-F, 2026-11-30)
+- **모듈:** `js/visual/` — `medical-material`(PBR + 절차 질감·부드러운 빛 근사·고스트·단면 마개·움직임 변형), `visual-kit`(재질 라이브러리·조명·Preset·품질), `post-processing`(AO·외곽선·톤매핑을 한 패스로), `motion-demos`. Atlas와 Play가 함께 쓰고 Sandbox는 쓰지 않는다.
+- **데이터:** `content/visual/*.json`은 `python tools/visual/make_visual_data.py`로 만든다(직접 고치지 않음). 예외: `motion-demos.json`은 직접 쓴다.
+- **재질:** GLB 재질 이름(심방·심실 내강처럼 이름이 같으면 노드 이름, scope `node`) → 조직 규칙으로 불러올 때 바꾼다(`model-loader` `prepare`). 원본 재질을 직접 칠하지 않고 `material-controller` 복제본만 바꾼다. 색·거칠기는 시각 설정이며 조직 광학 물성이 아니다. 절차 무늬는 실제 섬유·소엽 위치가 아니고 구조로 등록하지 않는다.
+- **색 변환:** 톤매핑·sRGB는 마지막 한 번만(후처리가 켜지면 합성 패스, 꺼지면 렌더러). 두 경로는 같은 곡선을 쓴다.
+- **단면 마개:** 잘린 안쪽 면을 칠한 시각 보조다. 실제 절단면이라고 쓰지 않는다. 혈관·장관은 hollow(어두운 색)다.
+- **움직임 시연:** 객체 전체 Scale을 쓰지 않는다. 생리 상태와 무관하다. 근거 별칭은 움직임을 실제로 설명한 자료에만 적는다.
+  - 예외(사용자 요구서 05-F 25장): Atlas의 심장 시연은 실제 모델 표면의 근사 변형이다. 판막은 움직이지 않으며 "근사·자료 근거 없음"을 표시한다. 학습(Play)의 심실 수축·판막은 계속 개념 모델만 쓴다.
+- **품질:** `quality-manager` 단계 → `quality-profiles.json`. 구조·정답·기전을 바꾸지 않는다. Auto는 Ultra로 올리지 않는다.
+- **전후 비교:** `?visual=off`(개선 전 그래픽), `tools/validation/visual-jobs.py`. 같은 구도로만 비교한다. 모델 감사는 `tools/blender/geometry_audit.py` → `tools/visual/make_visual_reports.py`.
+- **좌우 대칭 복사 객체:** 음수 배율을 적용하면 면이 뒤집힌다 → 추출 때 `determinant() < 0`이면 `flip_normals`.
+- **테스트:** `tests/visual-scenarios.js`(V1·V2·V3, explorer.html 안에서), `tests/atlas-scenarios.js`(166), Play는 `cv.blood_circulation`을 끝까지 진행해 본다.

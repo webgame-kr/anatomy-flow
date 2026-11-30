@@ -4,7 +4,7 @@
 
 | 요구서 | 기능 | 구현 | 판정 |
 |---|---|---|---|
-| 6 | 홈·Atlas·학습·개발자 화면 분리 | `home.html`, `explorer.html`, `play.html`, `index.html` | PARTIAL (첫 주소는 Sandbox) |
+| 6 | 홈·Atlas·학습·개발자 화면 분리 | `index.html`(홈), `explorer.html`, `play.html`, `sandbox.html` | PASS |
 | 7 | 상단·왼쪽·3D·오른쪽·하단 도구 | `explorer.html`, `css/atlas.css`, `js/atlas/atlas-ui.js` | PASS |
 | 8 | 전신·7개 부위·6방향 | 장면 views, 카메라 `bottom` 추가 | PASS (척주는 조합·검색으로) |
 | 9 | 11개 계통 | 레이어 16개 | PASS |

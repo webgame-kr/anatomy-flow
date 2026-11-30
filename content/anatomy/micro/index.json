@@ -2,6 +2,7 @@
  "generated_by": "tools/anatomy/make_micro_scenes.py",
  "note": "미세 구조 모델 목록(Explorer ?scene=micro&id=<id>). 모두 독립 확대 장면이다. model_origin과 verification을 따로 적는다.",
  "levels": [
+  "ORGAN_PART",
   "TISSUE",
   "FUNCTIONAL_UNIT",
   "CELL",
@@ -2675,6 +2676,7 @@
    "condition": "NORMAL",
    "registry_id": "ana.nephron",
    "parents": [
+    "fu.kidney_section",
     "atlas:reg.right_kidney",
     "atlas:reg.left_kidney"
    ],
@@ -2755,6 +2757,37 @@
    ],
    "bytes": 13144,
    "triangles": 2460
+  },
+  {
+   "id": "fu.kidney_section",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "콩팥 세로 단면(겉질·속질·술잔·깔때기)",
+   "en": "kidney, longitudinal section",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.adult_mammalian_kidney",
+   "parents": [
+    "atlas:reg.right_kidney",
+    "atlas:reg.left_kidney",
+    "atlas:ana.kidney"
+   ],
+   "children": [
+    "fu.nephron"
+   ],
+   "mechanisms": [],
+   "bytes": 99132,
+   "triangles": 16702
   },
   {
    "id": "fu.vessel_walls",

@@ -622,3 +622,9 @@ v0.1 형식은 그대로 쓸 수 있다(`version` 생략 = 1). `"version": 2`이
 Atlas URL: `?layers=` `?view=` `?dir=` `?focus=` `?mode=` `?tool=section|dissect|explode|compare|route|view` `?quiz=1` `?route=` `?compare=`.
 Play URL 추가: `from=atlas`, `anatomical_id`, `mechanism_id`, `return`(explorer.html 상대 주소만).
 퀴즈 API: `anatomy_quiz.load(bank)`, `make({scope,types,count})`, `answer(value)`, `summary()`.
+
+## 13. 시각 데이터 (STEP 05-F)
+
+`content/visual/`: `material-library.json`(rules: scope·match·tissue, materials), `lighting-presets.json`(key·fill·rim·hemi·exposure·ao), `visual-presets.json`(color_mode·lighting·background·ghost·section_cap), `quality-profiles.json`(detail·soft·post·ao·outline·samples·shadows), `camera-presets.json`, `motion-demos.json`(scene, effects: particles·signal·breathe·peristalsis·squeeze·clip).
+URL: `?preset=realistic|educational|section|flow|microscopic|molecular|pathology`, `?quality=low|medium|high|ultra|auto`, `?visual=off`.
+시각 데이터는 해부 ID·모델·생리 상태·학습 판정을 바꾸지 않는다.

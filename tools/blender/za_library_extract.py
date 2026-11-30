@@ -11,6 +11,7 @@ import os
 import re
 import sys
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 from mathutils.kdtree import KDTree
@@ -143,6 +144,15 @@ for pkg in spec['packages']:
             continue
         me.transform(o.matrix_world)
         me.transform(Matrix.Translation(-T))
+        # STEP 05-F: 좌우 대칭 복사(음수 배율) 객체는 변환을 적용하면 면이 뒤집힌다 → 면 방향을 되돌린다. 닫힌 메시는 부피 부호로 한 번 더 확인한다
+        if o.matrix_world.determinant() < 0:
+            me.flip_normals()
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
+        if all(len(e.link_faces) == 2 for e in bm.edges) and bm.calc_volume(signed=True) < 0:
+            me.flip_normals()
+        bm.free()
         nm = node_name(o.name)
         while nm in used:
             nm += '_b'

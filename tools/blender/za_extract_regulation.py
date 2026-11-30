@@ -53,6 +53,8 @@ for name, o in src.items():
     me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=False, depsgraph=dg)
     me.transform(o.matrix_world)
     me.transform(__import__('mathutils').Matrix.Translation(-T))
+    if o.matrix_world.determinant() < 0:      # STEP 05-F: 대칭 복사 객체의 뒤집힌 면
+        me.flip_normals()
     nid, col = WANT[name]
     me.name = nid
     me.materials.clear()

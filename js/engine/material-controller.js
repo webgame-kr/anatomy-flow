@@ -95,6 +95,7 @@ export function createMaterialController({ registry }) {
       m.transparent = wantTransparent;
       m.depthWrite = op < 0.999 ? false : o.depthWrite;
       if (wantTransparent && op < 0.999) translucent = true;
+      if (m.isMedicalMaterial) { m.setGhost(st.ghost); m.setRim(hl ? hl.color : null, hl ? Math.min(0.9, hl.intensity * 4) : 0); }
       if (m.emissive && o.emissive) {
         if (hl) {
           m.emissive.copy(hl.color);
@@ -285,6 +286,14 @@ export function createMaterialController({ registry }) {
     });
   });
 
+  // STEP 05-F: 원본 재질의 색·설정이 바뀌었을 때 복제본을 다시 맞춘다. rebuild면 복제본을 새로 만든다
+  function refreshAll(rebuild = false) {
+    for (const [mesh, st] of states) {
+      if (!st.owned) continue;
+      if (rebuild) dropOwned(mesh, st);
+      apply(mesh);
+    }
+  }
   // STEP 05-E: 화면마다 강조 정도를 바꿀 수 있다(Atlas는 과도한 발광을 줄임). 기본값은 기존과 같다.
   function setHighlightStyle(kind, color, intensity) {
     if (!style[kind]) return;
@@ -294,7 +303,8 @@ export function createMaterialController({ registry }) {
 
   return {
     setHighlightStyle,
-    setGhostOpacity(v) { ghostOpacity = v; },
+    setGhostOpacity(v) { ghostOpacity = v; refreshAll(); },
+    refreshAll,
     setColor,
     setOpacity,
     setVisible,
@@ -311,6 +321,7 @@ export function createMaterialController({ registry }) {
     showAll,
     setClip,
     setBaseMaterial,
+    baseOf: (mesh) => { const st = states.get(mesh); return st ? st.original : mesh.material; },
     apply,
     get isolatedId() { return isolatedId; },
     get ghostId() { return ghostId; },

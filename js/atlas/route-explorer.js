@@ -17,10 +17,12 @@ export function createRouteExplorer({ E, state, log, banner }) {
   let step = -1;
   let playing = false;
   let speed = 1;
+  let followCam = true;
   let clock = 0;
   let curve = null;
   let box = null;
   let lit = [];
+  const d = new THREE.Vector3();
   const marker = new THREE.Mesh(new THREE.SphereGeometry(0.009, 18, 14), new THREE.MeshBasicMaterial({ color: 0xffd24a, depthTest: false }));
   marker.renderOrder = 1000;
   marker.visible = false;
@@ -74,7 +76,7 @@ export function createRouteExplorer({ E, state, log, banner }) {
     const n3 = res.edges.filter((e) => e.path_id).length;
     out.innerHTML = `<p><b>${res.edges.length}단계</b> · 3D 경로 ${n3}구간 · 논리 ${res.edges.length - n3}구간 · 검증(가장 약한 구간): ${esc(res.overall_verification)}</p>
       <div class="row"><button type="button" class="rx-prev" aria-label="이전 단계">⏮</button><button type="button" class="rx-play primary">▶ 재생</button><button type="button" class="rx-next" aria-label="다음 단계">⏭</button><button type="button" class="rx-reset">처음으로</button>
-      <label>속도 <select class="rx-speed">${[0.5, 1, 2].map((v) => `<option value="${v}" ${v === speed ? 'selected' : ''}>${v}×</option>`).join('')}</select></label></div>
+      <label class="chk"><input type="checkbox" class="rx-follow" ${followCam ? 'checked' : ''}> 카메라 따라가기</label> <label>속도 <select class="rx-speed">${[0.5, 1, 2].map((v) => `<option value="${v}" ${v === speed ? 'selected' : ''}>${v}×</option>`).join('')}</select></label></div>
       <p class="rx-now" aria-live="polite"></p>
       <ol class="route-steps">${res.nodes.map((nid, i) => { const e = i ? res.edges[i - 1] : null; return `<li data-i="${i}" class="${e && !e.path_id ? 'logical' : ''}">${e ? `<span class="muted">${esc(REL_KO[e.relationship] || e.relationship)}</span> ` : ''}${esc(res.names[i])}${e ? ` <span class="net-st st-${esc(e.verification)}">${esc(STATUS_KO[e.verification] || e.verification)}</span> <span class="net-geo">${esc(GEOM_KO[e.geometry] || e.geometry)}</span>${e.scale_transition ? ' ◆' : ''}` : ''}</li>`; }).join('')}</ol>`;
     const q = (c) => out.querySelector(c);
@@ -82,6 +84,7 @@ export function createRouteExplorer({ E, state, log, banner }) {
     q('.rx-next').addEventListener('click', () => { pause(); go(Math.min(res.nodes.length - 1, step + 1)); });
     q('.rx-play').addEventListener('click', () => (playing ? pause() : play()));
     q('.rx-reset').addEventListener('click', () => { pause(); go(0); });
+    q('.rx-follow').addEventListener('change', (ev) => { followCam = ev.target.checked; });
     q('.rx-speed').addEventListener('change', (ev) => { speed = Number(ev.target.value); });
     out.querySelectorAll('li[data-i]').forEach((li) => li.addEventListener('click', () => { pause(); go(Number(li.dataset.i)); }));
     if (step >= 0) go(step);
@@ -128,7 +131,11 @@ export function createRouteExplorer({ E, state, log, banner }) {
     if (E.exploded && E.exploded.isActive) { pause(); return; }
     clock += Math.min(dt, 0.25) * speed;
     const dur = curve ? 3 : 1.8;
-    if (curve) marker.position.copy(curve.getPointAt(Math.min(1, clock / dur)));
+    if (curve) {
+      marker.position.copy(curve.getPointAt(Math.min(1, clock / dur)));
+      // 경로 안내 카메라: 표식과 같은 만큼 부드럽게 옮긴다(방향은 사용자가 정한 그대로, 조작하면 그 시점 유지)
+      if (followCam && !E.camera.animating) { const c = E.viewport.controls; d.copy(marker.position).sub(c.target).multiplyScalar(Math.min(1, dt * 3)); c.target.add(d); E.viewport.camera.position.add(d); }
+    }
     if (clock >= dur) {
       if (step >= res.nodes.length - 1) { pause(); log('경로 재생 끝'); return; }
       go(step + 1);

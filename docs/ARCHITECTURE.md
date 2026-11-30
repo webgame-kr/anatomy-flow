@@ -230,7 +230,7 @@ assets/anatomy/micro/<종류>/*.glb ──make_micro_scenes·micro_scenes_extra�
         │ merge_catalogs ──▶ Registry: MICRO_MODEL 연결 개념 = CONCEPTUAL (INTEGRATED로 올리지 않음)
         ▼
 explorer.html?scene=micro&id=…  (micro-panel: 수준별 목록·배지·상위/하위 링크, fit_on_start)
-index.html?scene=mt_a…mt_g     (motion·particles·animation 데이터, make_micro_test_scenes.py)
+sandbox.html?scene=mt_a…mt_g     (motion·particles·animation 데이터, make_micro_test_scenes.py)
 ```
 
 - **좌표:** 미세 장면은 독립 확대 장면이다. 단위는 m이고, `scale_note`에 실제 크기 × 배율을 적는다(예: 1 장면 m = 10 µm). Blender Z-up을 glTF Y-up으로 바꾸는 것은 내보내기와 인스턴스 행렬(G = C·M·C⁻¹)에서 한 번만 한다.
@@ -268,7 +268,16 @@ network-editor.html + js/anatomy/network-editor.js (노드 그래프 편집·검
 explorer.html ─ anatomy-explorer.js(조립) ─ 기존 엔진(js/engine, js/anatomy)
                      └ js/atlas/*  ← content/anatomy/atlas/learning.json ← make_atlas_learning.py
 anatomy-quiz.js ─ Worker ─ py/anatomy_quiz.py ─ py/typing_engine.py
-atlas-state.js ─ LocalStorage nurseflow.atlas.v1        home.html(읽기)   play.html(return 링크)
+atlas-state.js ─ LocalStorage nurseflow.atlas.v1        index.html(홈, 읽기)   play.html(return 링크)
 ```
 
 엔진 확장: `clipping-controller`(multi 평면), `selection-controller`(반투명 양보), `material-controller`(강조·고스트 세기), `camera-controller`(하단·움직임 줄이기), `anatomy-manager`(스냅샷·비교 장면·실패 재시도·초점 토큰), `anatomy-labels`(계통·사용자·퀴즈 숨김·가림). 기본값은 기존 화면과 같다.
+
+## 의료 시각 시스템 (STEP 05-F)
+
+```
+GLB → model-loader(prepare) → visual-kit.upgrade(재질 이름 → 조직) → MedicalMaterial ─ registry ─ material-controller(복제본: 선택·고스트·단면)
+viewport.setRenderOverride(post.render): 장면(MSAA·깊이) → AO(반해상도) → [선택 마스크] → 합성(AO·외곽선·톤매핑·sRGB)
+quality-manager → quality-profiles → SHARED(질감·부드러운 빛) · 후처리 · 그림자
+motion-demos → MedicalMaterial.medMotion(정점 변형·신호 색) · InstancedMesh 입자 · GLB 클립
+```

@@ -292,7 +292,9 @@ export function createAnatomyManager(ctx) {
     emit('select', { id: selected });
   }
 
+  let boxOn = true;      // STEP 05-F: 외곽선을 쓰는 화면에서는 상자를 끈다
   function updateSelectBox() {
+    if (!boxOn) { selectBox.visible = false; return; }
     if (!selected || anatomy.objectIdsOf(selected).length === 0) {
       selectBox.visible = false;
       return;
@@ -420,6 +422,7 @@ export function createAnatomyManager(ctx) {
     restoreAll,
     soloLayers,
     presetLayers: (ids) => { layerPreset = new Set(ids); },
+    setSelectBox(on) { boxOn = on; updateSelectBox(); },
     snapshot,
     restoreSnapshot,
     setStructuresVisible,

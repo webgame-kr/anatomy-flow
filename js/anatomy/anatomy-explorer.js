@@ -31,6 +31,10 @@ import { createAtlasSearch, SYSTEM_KO } from '../atlas/atlas-search.js';
 import { createRouteExplorer } from '../atlas/route-explorer.js';
 import { createAnatomyQuiz } from '../atlas/anatomy-quiz.js';
 import { MODEL_KO, LEVEL_KO } from './registry-search.js';
+// STEP 05-F 의료 시각 시스템
+import { createVisualKit, visualOff } from '../visual/visual-kit.js';
+import { createMotionDemos } from '../visual/motion-demos.js';
+import { createQualityManager } from '../engine/quality-manager.js';
 import { createAnchorManager } from './anchor-manager.js';
 import { createMotionKit } from '../motion/motion-kit.js';
 import { createPathEditor } from '../motion/path-editor.js';
@@ -105,9 +109,12 @@ function boot() {
       e.manager.tick();
       e.anchors.tick();
       e.labels.update();
+      e.visual.tick(dt);
+      if (e.demos) e.demos.tick(dt);
       if (e.atlas) e.atlas.tick();
       if (e.routeUI) e.routeUI.tick(dt);
     },
+    onFrameTime: (raw, ms) => { if (e.quality) e.quality.feed(raw, ms); },
     onStats: (s) => { stats = s; if (devOn()) renderDev(); },
     onContextLost: () => fatal('그래픽 컨텍스트를 잃었습니다', 'GPU 메모리가 부족하거나 드라이버가 재설정되었습니다. 페이지를 새로고침하세요.'),
   });
@@ -122,11 +129,14 @@ function boot() {
   e.registry = createRegistry(world, e.tracker);
   e.objects = createObjectManager({ registry: e.registry, tracker: e.tracker });
   e.materials = createMaterialController({ registry: e.registry });
+  e.visual = createVisualKit({ viewport: e.viewport, materials: e.materials, log });
   e.objects.setMaterialController(e.materials);
   e.camera = createCameraController({ camera, controls, registry: e.registry });
   e.clipping = createClippingController({ renderer, scene, registry: e.registry, materials: e.materials });
   e.selection = createSelectionController({ renderer, camera, registry: e.registry, materials: e.materials, getClipPlanes: () => e.clipping.planes() });
-  e.loader = createModelLoader({ onStatus: (state, d) => { if (state === 'error') log(`모델 오류: ${d.message}`, 'error'); } });
+  e.loader = createModelLoader({ prepare: (root, info) => e.visual.upgrade(root, info), onStatus: (state, d) => { if (state === 'error') log(`모델 오류: ${d.message}`, 'error'); } });
+  e.modelClips = new Map();
+  { const lu = e.loader.loadUrl; e.loader.loadUrl = async (url, label) => { const r = await lu(url, label); e.modelClips.set(label, r.animations || []); return r; }; }
   e.scenes = createSceneManager({
     viewport: e.viewport, registry: e.registry, tracker: e.tracker, objects: e.objects, materials: e.materials,
     selection: e.selection, clipping: e.clipping, camera: e.camera, loader: e.loader, log,
@@ -167,6 +177,7 @@ function boot() {
   });
 
   e.manager.onChange((kind, data) => {
+    if (kind === 'select' || kind === 'assets') e.visual.setSelected(e.manager.selected && !(e.quiz && e.quiz.active) ? e.anatomy.meshesOf(e.manager.selected) : []);
     if (kind === 'select') {
       e.labels.setSelected(data.id); renderInfo(); markActive();
       if (e.atlas) e.atlas.renderCrumbs();
@@ -203,6 +214,7 @@ function boot() {
 async function start(e) {
   try {
     let microIndex = null;
+    await setupVisual(e);
     try { microIndex = await loadMicroIndex(); } catch (_) { /* 없으면 미세 구조 패널 생략 */ }
     if (SCENE_KEY === 'micro') {
       const id = PARAMS.get('id');
@@ -217,6 +229,7 @@ async function start(e) {
     const def = await e.manager.loadScene(SCENE_URL, { compareUrl: cmp ? `content/anatomy/micro/scenes/${cmp}.json` : null });
     e.microIndex = microIndex;
     buildAtlas(e);
+    if ($('set-visual')) $('set-visual').value = e.state.data.settings.visualPreset || '';
     $('credits').textContent = def.credits;
     $('credits').hidden = false;
     e.labels.setMajor(def.labels.major);
@@ -231,6 +244,7 @@ async function start(e) {
     // STEP 05-B: ?layers= 가 있으면 그 레이어만 처음부터 불러온다
     const preset = (PARAMS.get('layers') || '').split(',').map((x) => x.trim()).filter((x) => def.layers.some((l) => l.id === x && !l.kind));
     if (preset.length) e.manager.presetLayers(preset);
+    e.modelClips = e.modelClips || new Map();
     const ms = await e.manager.start();
     $('ex-loading').hidden = true;
     applyBackground(e);
@@ -359,6 +373,26 @@ async function sendSnapshot(e) {
   }
 }
 
+// ---------- STEP 05-F 시각 시스템 ----------
+async function setupVisual(e) {
+  e.quality = createQualityManager();
+  const q0 = PARAMS.get('quality');
+  if (q0) e.quality.setMode(q0);
+  let on = false;
+  try { on = await e.visual.install(); } catch (err) { log(`시각 시스템을 쓰지 못합니다(기본 재질로 계속): ${err.message}`, 'warn'); }
+  const apply = (q) => { e.viewport.setPixelRatioCap(q.pixelRatio); if (on) e.visual.applyQuality(q.level); };
+  if (on) { e.quality.onChange(apply); apply(e.quality.settings()); e.manager.setSelectBox(false); }
+  const sel = $('set-quality');
+  if (sel) { sel.value = e.quality.mode; sel.addEventListener('change', () => e.quality.setMode(sel.value)); }
+  const vp = $('set-visual');
+  if (vp && on) {
+    vp.innerHTML = '<option value="">장면에 맞게(자동)</option>' + e.visual.presets.map((p) => `<option value="${p.id}">${p.name_ko}</option>`).join('');
+    vp.value = (e.state && e.state.data.settings.visualPreset) || '';
+    vp.addEventListener('change', () => { e.state.setSetting('visualPreset', vp.value || null); applyBackground(e); $('visual-note').textContent = (e.visual.presets.find((p) => p.id === e.visual.preset) || {}).note || ''; });
+  }
+  return visualOff();
+}
+
 // ---------- STEP 05-E Atlas 조립 ----------
 // 여러 이벤트(자산 하나 불러올 때마다 등)가 몰려도 목록은 한 번만 다시 그린다
 let renderQueued = false;
@@ -382,6 +416,16 @@ function pickStructure(sid) {
   E.manager.select(sid);
 }
 function applyBackground(e) {
+  // STEP 05-F: 장면 종류에 맞는 시각 Preset(배경 포함). 사용자가 고른 것이 있으면 그것을 쓴다
+  if (e.visual.ready) {
+    const mic = e.manager.scene.micro;
+    const auto = e.manager.scene.compare ? 'pathology' : mic ? (/MOLEC|MEMBRANE/.test(mic.level) ? 'molecular' : 'microscopic') : 'realistic';
+    const want = PARAMS.get('preset') || (!mic && e.state.data.settings.visualPreset) || auto;
+    if (!e.visual.setPreset(want)) e.visual.setPreset(auto);
+    if (mic && !e.manager.scene.compare && /^CELL|ORGANELLE/.test(mic.level)) e.visual.setLighting('cellular_detail');
+    document.body.classList.toggle('vp-light', e.viewport.scene.background.getHSL({}).l > 0.5);
+    return;
+  }
   const c = getComputedStyle(document.body).getPropertyValue('--viewport-bg').trim();
   if (c) e.viewport.scene.background = new THREE.Color(c);
 }
@@ -393,6 +437,8 @@ function buildAtlas(e) {
     onQuiz: (o) => e.quiz.open(o), onOrganFocus: (id) => e.atlas.organFocus(id) });
   e.routeUI = createRouteExplorer({ E: e, state: e.state, log, banner: e.atlas.banner });
   e.atlas.setRouteUI(e.routeUI);
+  e.demos = createMotionDemos({ E: e, banner: e.atlas.banner, log });
+  e.demos.load().catch(() => {});
   if (e.learning) {
     e.quiz = createAnatomyQuiz({ E: e, state: e.state, learning: e.learning, infoPanel: e.infoPanel, root: $('quiz'), banner: e.atlas.banner, renderInfo, renderLayers, log });
     $('btn-quiz').addEventListener('click', () => {

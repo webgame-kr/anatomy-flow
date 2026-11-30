@@ -10,28 +10,29 @@
 
 | 항목 | 값 |
 |---|---|
-| 미세 모델(장면) | 174 |
+| 미세 모델(장면) | 175 |
 | 수준 CELL | 70 |
 | 수준 ORGANELLE | 8 |
 | 수준 MEMBRANE | 2 |
 | 수준 TISSUE | 19 |
 | 수준 FUNCTIONAL_UNIT | 37 |
+| 수준 ORGAN_PART | 1 |
 | 수준 MOLECULAR_COMPLEX | 20 |
 | 수준 MOLECULE | 18 |
-| 관찰·선택 가능한 구성 요소 | 1,306 |
-| Registry 개념에 연결된 모델 | 128 |
-| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 590 |
+| 관찰·선택 가능한 구성 요소 | 1,349 |
+| Registry 개념에 연결된 모델 | 129 |
+| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 632 |
 | 실험 구조(PDB) | 20 |
 | 표준 좌표(CCD) | 18 |
-| 절차 생성 개념 모델 | 136 |
+| 절차 생성 개념 모델 | 137 |
 | 예측 구조(AlphaFold) | 0 |
 | 영상 기반 | 0 |
 | 전문가 검토 완료 | 0 |
 | JSON 조립 사양 장면 | 6 |
-| 상호작용 지점(Anchor) | 130 |
-| GLB 파일 | 174 |
-| 파일 크기(byte) | 16,630,488 |
-| 저장 삼각형 | 2,607,902 |
+| 상호작용 지점(Anchor) | 133 |
+| GLB 파일 | 175 |
+| 파일 크기(byte) | 16,729,620 |
+| 저장 삼각형 | 2,624,604 |
 | 기준 목록 항목 | 139 |
 |   └ 모델 있음 | 130 |
 
@@ -365,6 +366,7 @@
 | `fu.nephron` | 콩팥단위(네프론, 피질·수질옆 비교) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 25 | 7,916 | 42 |
 | `fu.renal_corpuscle` | 콩팥소체·사구체곁장치 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 12 | 14,468 | 62 |
 | `fu.filtration_barrier` | 콩팥여과장벽(사구체 여과장벽) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 9 | 2,460 | 13 |
+| `fu.kidney_section` | 콩팥 세로 단면(겉질·속질·술잔·깔때기) | ORGAN_PART | PROCEDURAL_CONCEPTUAL | 43 | 16,702 | 97 |
 | `fu.vessel_walls` | 혈관벽(동맥·정맥·세동맥·세정맥) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 12 | 1,108 | 13 |
 | `fu.capillary_types` | 모세혈관 3형(연속·창·굴) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 8 | 5,810 | 22 |
 | `fu.synapse` | 화학적 시냅스 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 10 | 2,740 | 28 |

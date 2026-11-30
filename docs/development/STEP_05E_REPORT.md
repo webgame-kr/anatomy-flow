@@ -20,12 +20,12 @@
 
 | 영역 | 파일 | 내용 |
 |---|---|---|
-| 홈 | `home.html` | Atlas·학습·퀴즈 시작, 최근·즐겨찾기, 이 브라우저의 기록 |
+| 홈 | `index.html` | Atlas·학습·퀴즈 시작, 최근·즐겨찾기, 이 브라우저의 기록 |
 | Atlas | `explorer.html` | 상단 통합 검색·최근·퀴즈·설정 / 왼쪽 계통·조합·즐겨찾기·미세 / 3D·도구 막대 / 오른쪽 정보 |
 | 학습 | `play.html` | 기존 타이핑 학습 그대로 + "Atlas로 돌아가기" |
-| 개발자 | `index.html`(Sandbox), `network-editor.html`, `coverage.html` | 기존 그대로 |
+| 개발자 | `sandbox.html`(Sandbox), `network-editor.html`, `coverage.html` | 기존 그대로 |
 
-**결정이 필요한 것:** 사이트 첫 주소(`/`)는 여전히 개발자 Sandbox다. CLAUDE.md가 `index.html`을 Sandbox로 고정하고 있고 기존 링크(`index.html?scene=…`)가 많아서 바꾸지 않았다. 학습자에게 줄 주소는 `home.html`이다.
+**첫 주소(결정됨, 2026-11-30):** 사용자 결정으로 `index.html`을 홈으로, Sandbox를 `sandbox.html`로 옮겼다. 예전 `index.html?scene=…`·`?simulate=…`와 `home.html` 링크는 자동으로 넘어간다.
 
 ## 4. 이전 Explorer와 비교
 
@@ -129,7 +129,7 @@ Play의 학습 전체를 처음부터 끝까지 다시 푸는 검사는 이번�
 1. 한글 이름 8.2%.
 2. 다중 선택, 퀴즈 난이도·교과목·조직 범위, 라틴어 검색(예: "cor")이 없다.
 3. 병태 변화 구조 자동 강조, 단면 마개가 없다.
-4. 첫 주소(`/`)가 Sandbox다(3장).
+4. (해결) 첫 주소를 홈으로 바꿨다(3장).
 5. 림프 배액·수용체·관절 연결 데이터가 부족하다.
 6. 스크린 리더, 실제 모바일 기기, 저사양 GPU에서 확인하지 않았다.
 

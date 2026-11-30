@@ -49,7 +49,7 @@ COORDS = {
     'concept': '개념 모델 공간 (실제 인체 좌표 아님)',
     'micro-independent': 'STEP 05-C 미세 구조 독립 확대 장면(단위 m, 실제 크기 × display_scale). 장기 안 위치에 정합하지 않음',
 }
-MICRO_SCALE = {'TISSUE': 'tissue', 'FUNCTIONAL_UNIT': 'tissue', 'CELL': 'cell', 'ORGANELLE': 'cell', 'MEMBRANE': 'cell', 'MOLECULAR_COMPLEX': 'molecule', 'MOLECULE': 'molecule'}
+MICRO_SCALE = {'ORGAN_PART': 'organ', 'TISSUE': 'tissue', 'FUNCTIONAL_UNIT': 'tissue', 'CELL': 'cell', 'ORGANELLE': 'cell', 'MEMBRANE': 'cell', 'MOLECULAR_COMPLEX': 'molecule', 'MOLECULE': 'molecule'}
 
 
 def rel(path):

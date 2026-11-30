@@ -1121,8 +1121,7 @@
     "urinary"
    ],
    "uberon": "nephron",
-   "parents": [
-    "atlas:reg.right_kidney",
+   "parents": ["fu.kidney_section", "atlas:reg.right_kidney",
     "atlas:reg.left_kidney"
    ],
    "mechanisms": [
@@ -1169,6 +1168,27 @@
    "mechanisms": [
     "renal.urine"
    ]
+  },
+  {
+   "id": "fu.kidney_section",
+   "builder": "kidney_section",
+   "ko": "콩팥 세로 단면(겉질·속질·술잔·깔때기)",
+   "en": "kidney, longitudinal section",
+   "um_per_m": 100000,
+   "unit": "µm",
+   "seed": 1201,
+   "level": "ORGAN_PART",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "kidney",
+   "parents": [
+    "atlas:reg.right_kidney",
+    "atlas:reg.left_kidney",
+    "atlas:ana.kidney"
+   ],
+   "mechanisms": [],
+   "note": "근거: 비뇨계통 강의 p2 그림. 피라밋 수·크기는 그림 배치이며 실제 수치가 아니다"
   },
   {
    "id": "fu.vessel_walls",

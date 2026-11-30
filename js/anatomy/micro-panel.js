@@ -3,7 +3,7 @@
 // - 미세 장면은 모두 "독립 확대 장면"이다. 실제 장기 안 위치에 맞춰 놓은 것이 아니다.
 // - 이동은 페이지 주소(?scene=micro&id=)로 한다. 돌아갈 곳(from)을 주소에 넣어 상위 장면 상태(초점 구조)를 되살린다.
 
-const LEVEL_KO = { TISSUE: '조직', FUNCTIONAL_UNIT: '기능 단위', CELL: '세포', ORGANELLE: '세포소기관', MEMBRANE: '세포막·수송', MOLECULAR_COMPLEX: '분자 복합체', MOLECULE: '분자' };
+const LEVEL_KO = { ORGAN_PART: '장기 부분', TISSUE: '조직', FUNCTIONAL_UNIT: '기능 단위', CELL: '세포', ORGANELLE: '세포소기관', MEMBRANE: '세포막·수송', MOLECULAR_COMPLEX: '분자 복합체', MOLECULE: '분자' };
 const ORIGIN_KO = { PROCEDURAL_CONCEPTUAL: '절차 생성 개념 모델', MANUAL_CONCEPTUAL: '직접 만든 개념 모델', EXPERIMENTAL_STRUCTURE: '실험 구조(PDB)',
   PREDICTED_STRUCTURE: '예측 구조', IMAGING_DERIVED: '영상 기반', REFERENCE_COORDINATES: '표준 좌표(PDB CCD, 실험 구조 아님)' };
 const VERIF_KO = { SOURCE_CONFIRMED: '출처 확인', GEOMETRY_CHECKED: '기하 검사', COURSE_MATERIAL_CHECKED: '강의자료 대조', EXPERT_REVIEW_PENDING: '전문가 검토 전', EXPERT_REVIEWED: '전문가 검토 완료' };

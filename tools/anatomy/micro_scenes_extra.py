@@ -13,7 +13,7 @@ LAYER_KO = {
     # 05-C+ 교재 용어·새 레이어
     'photoreceptors': '빛수용기세포(막대·원뿔)', 'lobes': '뇌하수체 엽', 'hypothalamus': '시상하부', 'portal': '시상하부–하수체 문맥',
     'stage1': '욕창 1단계', 'stage2': '욕창 2단계', 'stage3': '욕창 3단계', 'stage4': '욕창 4단계', 'unstageable': '욕창 미분류', 'dti': '심부조직 손상',
-    'first': '1도 화상', 'second': '2도 화상', 'third': '3도 화상', 'a_injury': 'A 내피 손상', 'b_fatty_streak': 'B 지방줄무늬', 'c_fibrous_plaque': 'C 섬유판', 'd_complicated': 'D 복합 병변',   # 05-E 죽상경화
+    'first': '1도 화상', 'second': '2도 화상', 'third': '3도 화상', 'renal_capsule_layer': '피막(뒤쪽 겉면)', 'renal_cortex_layer': '겉질', 'renal_medulla_layer': '속질(피라밋)', 'renal_collecting': '술잔·깔때기·요관', 'renal_sinus': '콩팥굴 지방', 'a_injury': 'A 내피 손상', 'b_fatty_streak': 'B 지방줄무늬', 'c_fibrous_plaque': 'C 섬유판', 'd_complicated': 'D 복합 병변',   # 05-E 죽상경화
     'inflammation': '① 응고·염증기', 'formation': '② 조직 형성기', 'remodeling': '③ 조직 성숙기',
     'vessel': '모세혈관 벽(내피·치밀결합·바닥막)', 'germ': '생식세포(정조세포 → 정자)', 'tertiary': '삼차난포', 'after_ovulation': '배란 뒤(황체·백체)',
     'glands': '샘(점막샘·점막밑샘)', 'nerves': '신경얼기·신경', 'structure': '구조', 'primordial': '원시난포', 'primary': '일차난포', 'secondary': '이차난포',

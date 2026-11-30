@@ -66,7 +66,7 @@ for m in models:
 # 1. 규모·수준
 check('세포 모델 50개 이상', levels.get('CELL', 0) >= 50)
 check('조직·기능 단위·세포소기관·분자 수준이 모두 있음', levels.get('TISSUE', 0) > 0 and levels.get('FUNCTIONAL_UNIT', 0) > 0 and levels.get('ORGANELLE', 0) > 0 and (levels.get('MOLECULAR_COMPLEX', 0) + levels.get('MOLECULE', 0)) > 0)
-check('수준 이름이 정해진 목록 안', all(m['level'] in ('TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MEMBRANE', 'MOLECULAR_COMPLEX', 'MOLECULE') for m in models))
+check('수준 이름이 정해진 목록 안', all(m['level'] in ('ORGAN_PART', 'TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MEMBRANE', 'MOLECULAR_COMPLEX', 'MOLECULE') for m in models))
 
 # 2. 파일
 missing = []

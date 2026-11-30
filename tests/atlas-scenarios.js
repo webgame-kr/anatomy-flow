@@ -423,10 +423,18 @@ export async function run(which) {
       document.querySelectorAll('#quiz fieldset input').forEach((c) => { if (c.checked !== (c.value === 'identify')) c.click(); });
       $('quiz').querySelector('.qz-go').click();
       check('모바일 퀴즈 시작', await until(() => e.quiz.active, 120000)); await sleep(1500);
-      const cvr = e.viewport.renderer.domElement.getBoundingClientRect();
-      const t = e.anatomy.worldBox(e.quiz.question.target).getCenter(new e.THREE.Vector3()).project(e.viewport.camera);
-      const ty = cvr.top + (1 - t.y) / 2 * cvr.height;
-      check('퀴즈 중 3D 화면이 보이고 강조 구조가 시트 위에 있음', cvr.top >= 40 && cvr.height > 200 && Math.abs(t.x) < 1 && ty > cvr.top && ty < $('ex-right').getBoundingClientRect().top, `canvas ${Math.round(cvr.top)}+${Math.round(cvr.height)} target ${Math.round(ty)}`);
+      const where = () => {      // 낱개 구조를 읽고 카메라가 옮겨 가는 시간은 문제·캐시마다 다르다 → 자리 잡을 때까지 기다린다(최대 10초)
+        const cvr = e.viewport.renderer.domElement.getBoundingClientRect();
+        const t = e.anatomy.worldBox(e.quiz.question.target).getCenter(new e.THREE.Vector3()).project(e.viewport.camera);
+        const ty = cvr.top + (1 - t.y) / 2 * cvr.height;
+        const sheet = $('ex-right').getBoundingClientRect().top;
+        return { ok: cvr.top >= 40 && cvr.height > 200 && Math.abs(t.x) < 1 && ty > cvr.top && ty < sheet, d: `canvas ${Math.round(cvr.top)}+${Math.round(cvr.height)} target ${Math.round(ty)} sheet ${Math.round(sheet)} ${e.quiz.question.target}` };
+      };
+      const t0 = performance.now();
+      await until(() => where().ok, 10000); await sleep(1000);
+      const pos = where();
+      notes.push(`문제 구조가 자리 잡은 시간 ${Math.round(performance.now() - t0 - 1000)} ms, ${pos.d}`);
+      check('퀴즈 중 3D 화면이 보이고 강조 구조가 시트 위에 있음', pos.ok, pos.d);
       const inp = $('quiz').querySelector('.qz-f input').getBoundingClientRect();
       check('입력창이 화면 안', inp.top >= 0 && inp.bottom <= window.innerHeight, `${Math.round(inp.top)}-${Math.round(inp.bottom)}`);
       $('quiz').querySelector('.qz-f input').value = e.learning.quiz.structures.find((s) => s.id === e.quiz.question.target).answers[0];

@@ -196,7 +196,7 @@ def main():
         write_scene(m, m.get('views'))
     index = {'generated_by': 'tools/anatomy/make_micro_scenes.py',
              'note': '미세 구조 모델 목록(Explorer ?scene=micro&id=<id>). 모두 독립 확대 장면이다. model_origin과 verification을 따로 적는다.',
-             'levels': ['TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MEMBRANE', 'MOLECULAR_COMPLEX', 'MOLECULE'],
+             'levels': ['ORGAN_PART', 'TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MEMBRANE', 'MOLECULAR_COMPLEX', 'MOLECULE'],
              'models': [{'id': m['id'], 'level': m['level'], 'group': m.get('group'), 'group_ko': GROUP_KO.get(m.get('group'), m.get('group_ko', '')),
                          'ko': m['ko'], 'en': m['en'], 'systems': m['systems'], 'model_origin': m['model_origin'], 'verification': m['verification'],
                          'checks': m['checks'], 'condition': m['condition'],

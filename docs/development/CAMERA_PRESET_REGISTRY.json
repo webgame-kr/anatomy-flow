@@ -1,0 +1,266 @@
+{
+ "version": 1,
+ "note": "Atlas 카메라 프리셋 모음(원본: scene.json views·directions, learning.json focus_dir)",
+ "modes": [
+  "free_orbit",
+  "organ_focus",
+  "anatomical_views",
+  "cross_section(현재 시점으로 자르기)",
+  "follow_actor(Play)",
+  "path_guided(경로 탐색 카메라 따라가기)",
+  "micro_scene",
+  "back(이전 위치)"
+ ],
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전신",
+   "direction": "front",
+   "box": null
+  },
+  {
+   "id": "head_neck",
+   "name_ko": "머리·목",
+   "direction": "front",
+   "box": [
+    [
+     -0.061,
+     1.354,
+     0.019
+    ],
+    [
+     0.06,
+     1.585,
+     0.178
+    ]
+   ]
+  },
+  {
+   "id": "thorax",
+   "name_ko": "가슴",
+   "direction": "front",
+   "box": [
+    [
+     -0.137,
+     1.074,
+     0.001
+    ],
+    [
+     0.136,
+     1.38,
+     0.192
+    ]
+   ]
+  },
+  {
+   "id": "abdomen",
+   "name_ko": "배",
+   "direction": "front",
+   "box": [
+    [
+     -0.114,
+     0.849,
+     0.023
+    ],
+    [
+     0.11,
+     1.187,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "pelvis",
+   "name_ko": "골반·샅",
+   "direction": "front",
+   "box": [
+    [
+     -0.128,
+     0.734,
+     0.01
+    ],
+    [
+     0.126,
+     1.015,
+     0.169
+    ]
+   ]
+  },
+  {
+   "id": "upper_limb",
+   "name_ko": "팔 (왼쪽)",
+   "direction": "left",
+   "box": [
+    [
+     0.12,
+     0.665,
+     0.046
+    ],
+    [
+     0.306,
+     1.327,
+     0.184
+    ]
+   ]
+  },
+  {
+   "id": "lower_limb",
+   "name_ko": "다리",
+   "direction": "front",
+   "box": [
+    [
+     -0.148,
+     -0.07,
+     0.026
+    ],
+    [
+     0.146,
+     0.798,
+     0.217
+    ]
+   ]
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "정면 (앞)"
+  },
+  {
+   "id": "back",
+   "name_ko": "후면 (뒤)"
+  },
+  {
+   "id": "left",
+   "name_ko": "해부학적 좌측"
+  },
+  {
+   "id": "right",
+   "name_ko": "해부학적 우측"
+  },
+  {
+   "id": "top",
+   "name_ko": "위 (상단)"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  },
+  {
+   "id": "bottom",
+   "name_ko": "아래쪽"
+  }
+ ],
+ "organs": [
+  {
+   "ids": [
+    "cv.heart"
+   ],
+   "title": "심장",
+   "direction": "front"
+  },
+  {
+   "ids": [
+    "ana.lung",
+    "cv.right_lung",
+    "cv.left_lung"
+   ],
+   "title": "허파(폐)",
+   "direction": "front"
+  },
+  {
+   "ids": [
+    "ana.trachea"
+   ],
+   "title": "기관",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ana.kidney",
+    "reg.right_kidney",
+    "reg.left_kidney"
+   ],
+   "title": "콩팥(신장)",
+   "direction": "back"
+  },
+  {
+   "ids": [
+    "ana.urinary_bladder"
+   ],
+   "title": "방광",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ana.liver"
+   ],
+   "title": "간",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ana.stomach"
+   ],
+   "title": "위",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ana.small_intestine"
+   ],
+   "title": "작은창자(소장)",
+   "direction": null
+  },
+  {
+   "ids": [
+    "reg.pancreas"
+   ],
+   "title": "이자(췌장)",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ana.brain"
+   ],
+   "title": "뇌",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ctx.body_outline"
+   ],
+   "title": "피부",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ana.eye",
+    "ana.eyeball_of_camera_type_eye"
+   ],
+   "title": "눈",
+   "direction": null
+  },
+  {
+   "ids": [
+    "ana.thyroid_gland"
+   ],
+   "title": "갑상샘",
+   "direction": null
+  },
+  {
+   "ids": [
+    "reg.diaphragm"
+   ],
+   "title": "가로막(횡격막)",
+   "direction": null
+  },
+  {
+   "ids": [
+    "cv.aorta"
+   ],
+   "title": "대동맥",
+   "direction": null
+  }
+ ]
+}

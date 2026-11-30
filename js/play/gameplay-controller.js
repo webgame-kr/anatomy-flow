@@ -21,7 +21,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   let hints = [];               // 이번 문제의 힌트
   let lastMs = { submit: 0, arrive: 0 };
   let physiology = null;        // STEP 04-C: Python 생리 상태 스냅샷 (표시용. 기준은 Python)
-  const options = { cameraMode: 'auto', reducedMotion: false, cameraSpeed: 1, actorSpeed: 1, showPath: false };
+  const options = { cameraMode: 'auto', reducedMotion: false, cameraSpeed: 1, actorSpeed: 1, showPath: false , cinematic: 'full'};
   const listeners = new Set();
 
   function emit(kind, data = {}) {
@@ -305,6 +305,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     const no = session.no;
     const actor = actorId();
     const cmds = (commands || []).map((c) => (isNum(c.duration) ? { ...c, duration: Math.max(100, c.duration / options.actorSpeed) } : { ...c }));
+    // STEP 05-F 연출: 다음 구조를 잠깐 강조한다(기다리지 않음 — 학습 진행을 막지 않음). 간단 연출·줄이기에서는 생략
+    if (targetStructure && options.cinematic !== 'simple' && !options.reducedMotion && engine.flashStructure) engine.flashStructure(targetStructure);
     const moving = cmds.some((c) => c.action === 'actor_move_to_checkpoint' || c.action === 'actor_move');
     if (moving && options.cameraMode === 'auto' && !options.reducedMotion) engine.camera.startFollow(actor);
     let status = 'ok';

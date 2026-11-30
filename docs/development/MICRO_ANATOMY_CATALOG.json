@@ -3,6 +3,7 @@
  "date": "2026-11-30",
  "note": "미세 구조 공통 규격(STEP 05-C). 등록 구조 수 ≠ 모델 수 ≠ 관찰 가능한 구성 요소 수. model_origin과 verification_status는 따로 적는다. 전문가 검토 전.",
  "levels": [
+  "ORGAN_PART",
   "TISSUE",
   "FUNCTIONAL_UNIT",
   "CELL",
@@ -13070,6 +13071,7 @@
     "urinary"
    ],
    "parent_structure_ids": [
+    "fu.kidney_section",
     "atlas:reg.right_kidney",
     "atlas:reg.left_kidney"
    ],
@@ -13956,6 +13958,616 @@
      "builder": "filtration_barrier",
      "um_per_m": 400,
      "seed": 813
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.kidney_section",
+   "level": "ORGAN_PART",
+   "name_ko": "콩팥 세로 단면(겉질·속질·술잔·깔때기)",
+   "name_en": "kidney, longitudinal section",
+   "synonyms": [
+    "kidney"
+   ],
+   "anatomical_systems": [
+    "urinary"
+   ],
+   "parent_structure_ids": [
+    "atlas:reg.right_kidney",
+    "atlas:reg.left_kidney",
+    "atlas:ana.kidney"
+   ],
+   "child_structure_ids": [
+    "fu.nephron"
+   ],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.adult_mammalian_kidney",
+   "external_database_ids": {
+    "UBERON": "UBERON:0000082"
+   },
+   "related_mechanisms": [],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-kidney-section"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.kidney_section.glb",
+   "animation_ids": [],
+   "interaction_points": [
+    {
+     "id": "fu.kidney_section.papilla",
+     "name_ko": "콩팥유두(소변이 작은술잔으로)",
+     "kind": "flow",
+     "node": "renal_pyramid_4",
+     "position": [
+      0.05923,
+      0.02962,
+      0.03
+     ]
+    },
+    {
+     "id": "fu.kidney_section.pelvis",
+     "name_ko": "콩팥깔때기",
+     "kind": "flow",
+     "node": "renal_pelvis",
+     "position": [
+      -0.16077,
+      -0.03808,
+      0.003
+     ]
+    },
+    {
+     "id": "fu.kidney_section.hilum",
+     "name_ko": "콩팥문",
+     "kind": "label",
+     "node": "renal_artery",
+     "position": [
+      -0.22,
+      0.03808,
+      -0.042
+     ]
+    }
+   ],
+   "components": [
+    {
+     "id": "fu.kidney_section.renal_cortex",
+     "name_ko": "콩팥겉질(피질) — 피라밋 사이로 들어간 부분이 콩팥기둥",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.cortex_of_kidney",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_cortex"
+     ],
+     "triangles": 756
+    },
+    {
+     "id": "fu.kidney_section.renal_capsule",
+     "name_ko": "섬유피막과 뒤쪽 겉면(자르지 않은 쪽)",
+     "layer": "renal_capsule_layer",
+     "registry_concept_id": "ana.kidney_capsule",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_capsule"
+     ],
+     "triangles": 2598
+    },
+    {
+     "id": "fu.kidney_section.pyramid_1",
+     "name_ko": "콩팥피라밋 1(속질) — 끝이 콩팥유두",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.kidney_pyramid",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pyramid_1"
+     ],
+     "triangles": 52
+    },
+    {
+     "id": "fu.kidney_section.medullary_rays_1",
+     "name_ko": "속질부챗살",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.medullary_ray",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "medullary_rays_1"
+     ],
+     "triangles": 252
+    },
+    {
+     "id": "fu.kidney_section.striations_1",
+     "name_ko": "피라밋 줄무늬(곧은 세관·집합관 방향, 표시)",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.renal_medulla",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_striation_1"
+     ],
+     "triangles": 364
+    },
+    {
+     "id": "fu.kidney_section.minor_calyx_1",
+     "name_ko": "작은술잔(소신배) 1",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.minor_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx_1"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.kidney_section.interlobar_1",
+     "name_ko": "엽사이혈관(콩팥기둥)",
+     "layer": "vessels",
+     "registry_concept_id": "ana.interlobar_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "interlobar_artery_1"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.kidney_section.pyramid_2",
+     "name_ko": "콩팥피라밋 2(속질) — 끝이 콩팥유두",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.kidney_pyramid",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pyramid_2"
+     ],
+     "triangles": 52
+    },
+    {
+     "id": "fu.kidney_section.medullary_rays_2",
+     "name_ko": "속질부챗살",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.medullary_ray",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "medullary_rays_2"
+     ],
+     "triangles": 252
+    },
+    {
+     "id": "fu.kidney_section.striations_2",
+     "name_ko": "피라밋 줄무늬(곧은 세관·집합관 방향, 표시)",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.renal_medulla",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_striation_2"
+     ],
+     "triangles": 364
+    },
+    {
+     "id": "fu.kidney_section.minor_calyx_2",
+     "name_ko": "작은술잔(소신배) 2",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.minor_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx_2"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.kidney_section.interlobar_2",
+     "name_ko": "엽사이혈관(콩팥기둥)",
+     "layer": "vessels",
+     "registry_concept_id": "ana.interlobar_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "interlobar_artery_2"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.kidney_section.pyramid_3",
+     "name_ko": "콩팥피라밋 3(속질) — 끝이 콩팥유두",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.kidney_pyramid",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pyramid_3"
+     ],
+     "triangles": 52
+    },
+    {
+     "id": "fu.kidney_section.medullary_rays_3",
+     "name_ko": "속질부챗살",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.medullary_ray",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "medullary_rays_3"
+     ],
+     "triangles": 252
+    },
+    {
+     "id": "fu.kidney_section.striations_3",
+     "name_ko": "피라밋 줄무늬(곧은 세관·집합관 방향, 표시)",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.renal_medulla",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_striation_3"
+     ],
+     "triangles": 364
+    },
+    {
+     "id": "fu.kidney_section.minor_calyx_3",
+     "name_ko": "작은술잔(소신배) 3",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.minor_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx_3"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.kidney_section.interlobar_3",
+     "name_ko": "엽사이혈관(콩팥기둥)",
+     "layer": "vessels",
+     "registry_concept_id": "ana.interlobar_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "interlobar_artery_3"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.kidney_section.pyramid_4",
+     "name_ko": "콩팥피라밋 4(속질) — 끝이 콩팥유두",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.kidney_pyramid",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pyramid_4"
+     ],
+     "triangles": 52
+    },
+    {
+     "id": "fu.kidney_section.medullary_rays_4",
+     "name_ko": "속질부챗살",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.medullary_ray",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "medullary_rays_4"
+     ],
+     "triangles": 252
+    },
+    {
+     "id": "fu.kidney_section.striations_4",
+     "name_ko": "피라밋 줄무늬(곧은 세관·집합관 방향, 표시)",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.renal_medulla",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_striation_4"
+     ],
+     "triangles": 364
+    },
+    {
+     "id": "fu.kidney_section.minor_calyx_4",
+     "name_ko": "작은술잔(소신배) 4",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.minor_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx_4"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.kidney_section.interlobar_4",
+     "name_ko": "엽사이혈관(콩팥기둥)",
+     "layer": "vessels",
+     "registry_concept_id": "ana.interlobar_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "interlobar_artery_4"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.kidney_section.pyramid_5",
+     "name_ko": "콩팥피라밋 5(속질) — 끝이 콩팥유두",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.kidney_pyramid",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pyramid_5"
+     ],
+     "triangles": 52
+    },
+    {
+     "id": "fu.kidney_section.medullary_rays_5",
+     "name_ko": "속질부챗살",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.medullary_ray",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "medullary_rays_5"
+     ],
+     "triangles": 252
+    },
+    {
+     "id": "fu.kidney_section.striations_5",
+     "name_ko": "피라밋 줄무늬(곧은 세관·집합관 방향, 표시)",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.renal_medulla",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_striation_5"
+     ],
+     "triangles": 364
+    },
+    {
+     "id": "fu.kidney_section.minor_calyx_5",
+     "name_ko": "작은술잔(소신배) 5",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.minor_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx_5"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.kidney_section.interlobar_5",
+     "name_ko": "엽사이혈관(콩팥기둥)",
+     "layer": "vessels",
+     "registry_concept_id": "ana.interlobar_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "interlobar_artery_5"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.kidney_section.pyramid_6",
+     "name_ko": "콩팥피라밋 6(속질) — 끝이 콩팥유두",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.kidney_pyramid",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pyramid_6"
+     ],
+     "triangles": 52
+    },
+    {
+     "id": "fu.kidney_section.medullary_rays_6",
+     "name_ko": "속질부챗살",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.medullary_ray",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "medullary_rays_6"
+     ],
+     "triangles": 252
+    },
+    {
+     "id": "fu.kidney_section.striations_6",
+     "name_ko": "피라밋 줄무늬(곧은 세관·집합관 방향, 표시)",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.renal_medulla",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_striation_6"
+     ],
+     "triangles": 364
+    },
+    {
+     "id": "fu.kidney_section.minor_calyx_6",
+     "name_ko": "작은술잔(소신배) 6",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.minor_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx_6"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.kidney_section.interlobar_6",
+     "name_ko": "엽사이혈관(콩팥기둥)",
+     "layer": "vessels",
+     "registry_concept_id": "ana.interlobar_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "interlobar_artery_6"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.kidney_section.pyramid_7",
+     "name_ko": "콩팥피라밋 7(속질) — 끝이 콩팥유두",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.kidney_pyramid",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pyramid_7"
+     ],
+     "triangles": 52
+    },
+    {
+     "id": "fu.kidney_section.medullary_rays_7",
+     "name_ko": "속질부챗살",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": "ana.medullary_ray",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "medullary_rays_7"
+     ],
+     "triangles": 252
+    },
+    {
+     "id": "fu.kidney_section.striations_7",
+     "name_ko": "피라밋 줄무늬(곧은 세관·집합관 방향, 표시)",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": "ana.renal_medulla",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_striation_7"
+     ],
+     "triangles": 364
+    },
+    {
+     "id": "fu.kidney_section.minor_calyx_7",
+     "name_ko": "작은술잔(소신배) 7",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.minor_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx_7"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.kidney_section.interlobar_7",
+     "name_ko": "엽사이혈관(콩팥기둥)",
+     "layer": "vessels",
+     "registry_concept_id": "ana.interlobar_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "interlobar_artery_7"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.kidney_section.major_calyces",
+     "name_ko": "큰술잔(대신배)",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.major_calyx",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "major_calyces"
+     ],
+     "triangles": 2156
+    },
+    {
+     "id": "fu.kidney_section.renal_pelvis",
+     "name_ko": "콩팥깔때기(신우)",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.renal_pelvis",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_pelvis"
+     ],
+     "triangles": 596
+    },
+    {
+     "id": "fu.kidney_section.ureter",
+     "name_ko": "요관",
+     "layer": "renal_collecting",
+     "registry_concept_id": "ana.ureter",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureter"
+     ],
+     "triangles": 452
+    },
+    {
+     "id": "fu.kidney_section.renal_artery",
+     "name_ko": "콩팥동맥",
+     "layer": "vessels",
+     "registry_concept_id": "ana.renal_artery",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_artery"
+     ],
+     "triangles": 452
+    },
+    {
+     "id": "fu.kidney_section.renal_vein",
+     "name_ko": "콩팥정맥",
+     "layer": "vessels",
+     "registry_concept_id": "ana.renal_vein",
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_vein"
+     ],
+     "triangles": 452
+    },
+    {
+     "id": "fu.kidney_section.sinus_fat",
+     "name_ko": "콩팥굴 지방",
+     "layer": "renal_sinus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "renal_sinus_fat"
+     ],
+     "triangles": 3920
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 99132,
+   "triangles_stored": 16702,
+   "triangles_drawn": 16702,
+   "generator": {
+    "seed": 1201,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "kidney_section",
+     "um_per_m": 100000,
+     "seed": 1201
     }
    }
   },

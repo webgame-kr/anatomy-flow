@@ -69,6 +69,8 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
   });
 
   // 렌더링 루프 (Python은 여기서 부르지 않는다)
+  let renderOverride = null;
+  let baseLights = true;
   const clock = new THREE.Clock();
   let frames = 0;
   let statTime = 0;
@@ -78,7 +80,8 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
     const t0 = performance.now();
     if (onFrame) onFrame(dt);
     controls.update();
-    renderer.render(scene, camera);
+    // STEP 05-F: 후처리 렌더러가 있으면 그것을 쓴다(통계는 한 프레임의 모든 패스를 더한 값)
+    if (renderOverride) { renderer.info.autoReset = false; renderer.info.reset(); renderOverride(); } else { renderer.info.autoReset = true; renderer.render(scene, camera); }
     // STEP 04-D: 프레임 간격(raw, 초)과 이번 프레임 처리 시간(ms, CPU 제출 기준 — GPU 완료 시간은 아님)
     if (onFrameTime) onFrameTime(raw, performance.now() - t0, renderer.info.render);
     frames += 1;
@@ -130,6 +133,7 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
 
   // STEP 02: 장면별 조명·배경 (studio: STEP 01 기본값, soft: 그림자 대비가 약한 관찰용)
   function setLighting(name, background) {
+    if (!baseLights) { if (background) scene.background = new THREE.Color(background); return; }
     if (name === 'soft') {
       ambient.intensity = 1.8;
       sun.intensity = 1.2;
@@ -148,5 +152,9 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
     resize();
   }
 
-  return { THREE, scene, renderer, camera, controls, grid, axes, onPick, resetCamera, setLighting, setPixelRatioCap, get pixelRatio() { return renderer.getPixelRatio(); } };
+  // STEP 05-F: 의료 조명을 쓰는 화면에서는 기본 조명을 끈다
+  function setBaseLights(on) { baseLights = on; ambient.visible = on; sun.visible = on; }
+  function setRenderOverride(fn) { renderOverride = fn; }
+
+  return { setBaseLights, setRenderOverride, THREE, scene, renderer, camera, controls, grid, axes, onPick, resetCamera, setLighting, setPixelRatioCap, get pixelRatio() { return renderer.getPixelRatio(); } };
 }

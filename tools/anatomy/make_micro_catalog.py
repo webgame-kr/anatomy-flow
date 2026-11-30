@@ -193,7 +193,7 @@ def main():
         c['used_in'] = sorted({e2['anatomical_id'] for e2 in entries if c['id'] in e2['cell_type_ids'] and e2['anatomical_id'] != c['id']})
     cat = {'generated_by': 'tools/anatomy/make_micro_catalog.py', 'date': common.TODAY,
            'note': '미세 구조 공통 규격(STEP 05-C). 등록 구조 수 ≠ 모델 수 ≠ 관찰 가능한 구성 요소 수. model_origin과 verification_status는 따로 적는다. 전문가 검토 전.',
-           'levels': ['TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MEMBRANE', 'MOLECULAR_COMPLEX', 'MOLECULE'],
+           'levels': ['ORGAN_PART', 'TISSUE', 'FUNCTIONAL_UNIT', 'CELL', 'ORGANELLE', 'MEMBRANE', 'MOLECULAR_COMPLEX', 'MOLECULE'],
            'model_origins': ['EXPERIMENTAL_STRUCTURE', 'PREDICTED_STRUCTURE', 'IMAGING_DERIVED', 'PROCEDURAL_CONCEPTUAL', 'MANUAL_CONCEPTUAL', 'REFERENCE_COORDINATES'],
            'verification_states': ['SOURCE_CONFIRMED', 'GEOMETRY_CHECKED', 'COURSE_MATERIAL_CHECKED', 'EXPERT_REVIEW_PENDING', 'EXPERT_REVIEWED'],
            'entries': entries}

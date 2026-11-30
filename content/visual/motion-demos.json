@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "STEP 05-F 움직임 시연(직접 작성). 교육용 시각 연출이며 실제 이동량·시간·입자 수가 아니다. 근거는 움직임의 방향·순서에 대한 자료 별칭이다(형태·크기의 근거가 아님).",
+ "demos": [
+  {"id": "heart_beat", "scene": "atlas", "title": "심장 수축·이완(근사)", "note": "움직임 형태의 자료 근거 없음. 심실벽이 축 쪽으로 조여지고 심방은 앞서 움직인다. 판막 개폐와 비틀림은 나타내지 않는다.", "requires": ["cv.heart"],
+   "effects": [{"type": "squeeze", "structures": ["ana.heart_ventricle_wall", "cv.left_ventricle.cavity", "cv.right_ventricle.cavity"], "axis": "y", "from": "max", "amp": 0.13, "seconds": 1.6, "phase": 0},
+               {"type": "squeeze", "structures": ["cv.left_atrium.wall", "cv.right_atrium.wall"], "axis": "y", "from": "max", "amp": 0.08, "seconds": 1.6, "phase": 0.18}]},
+  {"id": "breathing", "scene": "atlas", "title": "호흡: 가로막과 허파(근사)", "note": "가로막이 내려가고 허파 아래쪽이 더 많이 늘어난다. 갈비뼈 움직임은 나타내지 않는다.", "evidence": "R.HA5 p7(호흡근 수축까지만)", "requires": ["cv.right_lung", "cv.left_lung", "reg.diaphragm"],
+   "effects": [{"type": "breathe", "structures": ["cv.right_lung", "cv.left_lung", "ana.trachea"], "axis_structures": ["cv.right_lung", "cv.left_lung"], "axis": "y", "from": "max", "amp": 0.09, "seconds": 4.2},
+               {"type": "breathe", "structures": ["reg.diaphragm"], "axis_structures": ["cv.right_lung", "cv.left_lung"], "axis": "y", "from": "max", "amp": 0.09, "seconds": 4.2}]},
+  {"id": "peristalsis", "scene": "atlas", "title": "식도 연동운동(근사)", "note": "움직임 형태의 자료 근거 없음. 좁아지는 띠가 위에서 아래로 이동한다.", "requires": ["ana.esophagus"],
+   "effects": [{"type": "peristalsis", "structures": ["ana.esophagus"], "axis": "y", "from": "max", "amp": 0.55, "width": 0.07, "seconds": 5}]},
+  {"id": "respiratory_exchange", "scene": "micro:fu.respiratory_membrane", "title": "호흡막 기체 교환", "note": "O₂(빨강 두 알)는 공기→혈액, CO₂(회색 세 알)는 혈액→공기.", "evidence": "R.HA5 p5",
+   "effects": [{"type": "particles", "from": "alveolar_air", "to": "capillary_lumen", "through": "y", "shape": "o2", "color": "#e2493e", "count": 26, "size": 0.018, "seconds": 5},
+               {"type": "particles", "from": "capillary_lumen", "to": "alveolar_air", "through": "y", "shape": "co2", "color": "#aab2bd", "count": 20, "size": 0.018, "seconds": 5.5}]},
+  {"id": "synapse", "scene": "micro:fu.synapse", "title": "시냅스 전달: 활동전위와 신경전달물질", "note": "말단이 밝아지는 것은 전기 신호 도착 표시, 팔면체는 신경전달물질.", "evidence": "R.N2 p24–25",
+   "effects": [{"type": "signal", "structures": ["presynaptic_terminal"], "axis": "y", "from": "max", "width": 0.18, "amp": 1, "color": "#7fd0ff", "seconds": 3.2},
+               {"type": "particles", "from": "active_zone", "to": "postsynaptic", "through": "y", "shape": "transmitter", "color": "#ffd84a", "count": 46, "size": 0.010, "seconds": 2.6, "spread": 0.7}]},
+  {"id": "action_potential", "scene": "micro:cell.neuron_multipolar", "title": "활동전위 전도", "note": "활성 구간이 세포체에서 축삭말단으로 이동(교육용 색). 물질이 이동하는 것이 아니다.", "evidence": "R.N2 p24–25",
+   "effects": [{"type": "signal", "structures": ["soma", "axon_hillock", "axon", "myelin_sheath", "nodes_of_ranvier", "axon_terminals"], "axis": "y", "from": "max", "width": 0.07, "amp": 1, "color": "#7fd0ff", "seconds": 2.6}]},
+  {"id": "sarcomere", "scene": "micro:fu.sarcomere", "title": "근절 수축", "note": "모델에 들어 있는 필라멘트 미끄러짐 클립. 가교 순환은 모델·자료가 없어 나타내지 않는다.", "effects": [{"type": "clip", "clip": "contract", "pingpong": true}]},
+  {"id": "nmj", "scene": "micro:fu.nmj", "title": "신경근육접합부", "note": "운동신경 축삭의 신호 도착 뒤 아세틸콜린(팔면체)이 종말에서 근육 쪽으로.", "evidence": "R.N2 p24–25",
+   "effects": [{"type": "signal", "structures": ["motor_axon", "myelin"], "axis": "y", "from": "max", "width": 0.12, "amp": 1, "color": "#7fd0ff", "seconds": 2.8},
+               {"type": "particles", "from": "terminal_boutons", "to": "junctional_folds", "through": "y", "shape": "transmitter", "color": "#ffd84a", "count": 34, "size": 0.008, "seconds": 2.4, "spread": 0.75}]},
+  {"id": "filtration", "scene": "micro:fu.filtration_barrier", "title": "사구체 여과", "note": "물(파랑)은 장벽을 지나고 적혈구는 모세혈관에 남는다.", "evidence": "R.U p6, p8–11",
+   "effects": [{"type": "particles", "from": "capillary_lumen", "to": "urinary_space", "through": "y", "shape": "water", "color": "#6fb4ea", "count": 40, "size": 0.013, "seconds": 4.5},
+               {"type": "particles", "from": "capillary_lumen", "mode": "axis", "shape": "rbc", "color": "#b8323c", "count": 5, "size": 0.06, "radius": 0.2, "seconds": 8}]},
+  {"id": "vessel_flow", "scene": "micro:fu.vessel_walls", "title": "동맥 안 적혈구 흐름", "note": "동맥 축을 따라 이동하는 적혈구(보이게 확대). 실제 유속·농도가 아니다.",
+   "effects": [{"type": "particles", "from": "artery_intima", "mode": "axis", "axis": "x", "shape": "rbc", "color": "#b8323c", "count": 16, "size": 0.035, "size_ref": "artery_intima", "radius": 0.28, "seconds": 5}]}
+ ]
+}

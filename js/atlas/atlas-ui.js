@@ -22,6 +22,7 @@ const ICON = {
   explode: '<rect x="9" y="9" width="6" height="6"/><path d="M3 3l4 4M21 3l-4 4M3 21l4-4M21 21l-4-4"/>',
   compare: '<rect x="3" y="5" width="7.5" height="14" rx="1"/><rect x="13.5" y="5" width="7.5" height="14" rx="1"/>',
   route: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18c6 0 4-12 10-12"/>',
+  motion: '<path d="M3 12h3l2.5-6 4 12 3-8 1.5 2H21"/>',
   view: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
   reset: '<path d="M4 12a8 8 0 1 0 8-8H8"/><path d="M8 1L5 4l3 3"/>',
 };
@@ -42,7 +43,8 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
   E.dissection = dissection;
   E.exploded = exploded;
   controls.maxPolarAngle = Math.PI;      // Atlas: 아래쪽에서도 볼 수 있게(바닥 없음)
-  materials.setHighlightStyle('select', '#6f9bd8', 0.16);   // 과한 발광을 줄인 선택 강조(원본 재질은 material-controller가 보존)
+  // 05-F: 외곽선이 선택을 나타내므로 조직 색이 바뀌지 않게 약하게(외곽선이 없는 화면은 이전 세기)
+  materials.setHighlightStyle('select', '#8fb0de', E.visual && E.visual.ready ? 0.06 : 0.16);   // 과한 발광을 줄인 선택 강조(원본 재질은 material-controller가 보존)
   materials.setHighlightStyle('hover', '#9ab8e0', 0.1);
   materials.setHighlightStyle('event', '#e0a24a', 0.28);
   materials.setGhostOpacity(0.045);      // 여러 겹의 고스트가 어두운 배경에서 뿌옇게 겹치지 않게
@@ -151,9 +153,9 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
   // ---------- 하단 도구 막대 ----------
   const TOOLS = [['rotate', '회전', 'desk'], ['pan', '이동', 'desk'], ['zoomin', '확대', 'desk'], ['zoomout', '축소', 'desk'], '|',
     ['isolate', '격리', 'desk'], ['hide', '숨기기', ''], ['opacity', '투명', 'desk'], '|',
-    ['dissect', '해부', ''], ['section', '단면', ''], ['explode', '분해', ''], ['compare', '비교', ''], ['route', '경로', ''], '|', ['view', '보기', ''], ['reset', '초기화', '']];
+    ['dissect', '해부', ''], ['section', '단면', ''], ['explode', '분해', ''], ['compare', '비교', ''], ['route', '경로', ''], ['motion', '움직임', ''], '|', ['view', '보기', ''], ['reset', '초기화', '']];
   const TIP = { rotate: '드래그로 회전(기본)', pan: '드래그로 화면 이동', zoomin: '확대', zoomout: '축소', isolate: '선택 구조만 보기', hide: '선택 구조 숨기기/보이기', opacity: '선택 구조 투명도',
-    dissect: '가상 해부(보이기 상태만 바꿈)', section: '단면(시상·관상·수평·사용자)', explode: '분해 관찰(원래 위치로 복원 가능)', compare: '정상·병태 비교', route: '경로 탐색·재생', view: '부위·방향 보기', reset: '처음 상태로' };
+    dissect: '가상 해부(보이기 상태만 바꿈)', section: '단면(시상·관상·수평·사용자)', explode: '분해 관찰(원래 위치로 복원 가능)', compare: '정상·병태 비교', route: '경로 탐색·재생', motion: '심장·호흡·신호·물질 이동 시연', view: '부위·방향 보기', reset: '처음 상태로' };
   const bar = $('toolbar');
   for (const t of TOOLS) {
     if (t === '|') { const s = document.createElement('span'); s.className = 'sep'; bar.appendChild(s); continue; }
@@ -200,7 +202,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
   // ---------- 도구 패널 ----------
   function openPanel(id) {
     tool = id;
-    for (const b of bar.querySelectorAll('[data-tool]')) if (['opacity', 'dissect', 'section', 'explode', 'compare', 'route', 'view'].includes(b.dataset.tool)) b.setAttribute('aria-pressed', String(b.dataset.tool === id));
+    for (const b of bar.querySelectorAll('[data-tool]')) if (['opacity', 'dissect', 'section', 'explode', 'compare', 'route', 'motion', 'view'].includes(b.dataset.tool)) b.setAttribute('aria-pressed', String(b.dataset.tool === id));
     const p = $('tool-panel');
     p.hidden = !id;
     if (id !== 'explode' && explodeSet) { explodeSet = null; exploded.restore(); materials.clearIsolation(); banner(null); }
@@ -233,6 +235,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     if (id === 'dissect') renderDissect(p, close);
     if (id === 'explode') renderExplode(p, close);
     if (id === 'compare') renderCompare(p, close);
+    if (id === 'motion') { E.demos.render(p, close); return; }
     if (id === 'route') { p.innerHTML = `<h3>경로 탐색 ${close}</h3><div id="tp-route"></div>`; if (routeUI) routeUI.render($('tp-route')); else $('tp-route').innerHTML = '<p class="muted">경로 탐색기를 준비하는 중…</p>'; }
     if (id !== 'explode') bindClose(p);
   }
@@ -255,7 +258,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
       <div class="row"><label><input type="radio" name="tp-sc" value="all" ${sec.scope === 'all' ? 'checked' : ''}> 전체</label><label><input type="radio" name="tp-sc" value="selected" ${sec.scope === 'selected' ? 'checked' : ''}> 선택 구조만</label></div>
       ${PLANES.map(([a, ko]) => `<div class="plane-row"><label><input type="checkbox" data-pl="${a}" ${sec.on[a] ? 'checked' : ''}> ${ko}</label><input type="range" min="0" max="100" value="${Math.round(sec.t[a] * 100)}" data-pt="${a}" aria-label="${ko} 위치"><label><input type="checkbox" data-pf="${a}" ${sec.flip[a] ? 'checked' : ''}> 반전</label></div>`).join('')}
       <div class="row"><button type="button" id="tp-sc-custom">현재 시점으로 자르기</button><button type="button" id="tp-sc-reset">단면 초기화</button><span id="tp-sc-val" class="muted"></span></div>
-      <p class="note">단면은 모델 표면을 잘라 보여 줄 뿐이며 원본에 없는 내부 조직을 만들지 않습니다. 잘린 면을 채우는 마개(Cap)는 없습니다(속이 빈 표면으로 보임). 여러 평면을 켜면 각 평면이 자른 부분을 모두 숨깁니다.</p>`;
+      <p class="note">단면은 모델 표면을 잘라 보여 줄 뿐이며 원본에 없는 내부 조직을 만들지 않습니다. 잘린 안쪽을 조직 색으로 칠한 면(마개)은 시각 보조이며 실제 절단면 조직이 아닙니다. 혈관·장관처럼 속이 빈 구조는 어두운 색으로 칠합니다(내강 데이터 없음). 여러 평면을 켜면 각 평면이 자른 부분을 모두 숨깁니다.</p>`;
     const upd = () => { $('tp-sc-val').textContent = applySection(); };
     p.querySelectorAll('[name=tp-sc]').forEach((r) => r.addEventListener('change', () => { sec.scope = r.value; upd(); }));
     p.querySelectorAll('[data-pl]').forEach((c) => c.addEventListener('change', () => { sec.on[c.dataset.pl] = c.checked; sec.custom = null; upd(); }));
@@ -357,6 +360,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     if (!ok) return;
     $('tp-ex').addEventListener('input', (ev) => {
       const v = Number(ev.target.value) / 100;
+      if (E.demos) E.demos.stop();
       if (v <= 0) exploded.restore(); else exploded.set(sel, v);
       state.view.exploded = exploded.factor;
       banner(exploded.isActive ? '분해 관찰 중 — 원래 위치가 아닙니다' : null);
@@ -397,6 +401,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     if (E.network) E.network.clearOverlay();
     for (const b of document.querySelectorAll('.net-hl[aria-pressed="true"]')) b.click();
     if (routeUI) routeUI.stop();
+    if (E.demos) E.demos.stop();
     manager.restoreAll();
     manager.select(null);
     openPanel(null);

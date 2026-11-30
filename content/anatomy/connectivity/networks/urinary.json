@@ -96,7 +96,9 @@
    "model_status": "MISSING",
    "laterality": "BILATERAL",
    "level": "ORGAN",
-   "micro": []
+   "micro": [
+    "fu.kidney_section"
+   ]
   },
   {
    "id": "ana.loop_of_henle_ascending_limb_thin_segment",
@@ -994,13 +996,18 @@
    ],
    "required_conditions": [],
    "blocking_conditions": [],
-   "scale_transition": null,
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.kidney_section"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
    "biological_state_dependencies": [],
    "source": "uberon:channels_from",
    "source_reference_ids": [],
    "label": null,
    "verification_status": "SOURCE_FOUND",
-   "geometry_status": "LOGICAL_ONLY",
+   "geometry_status": "CONCEPTUAL_PATH",
    "limitations": null
   },
   {
@@ -1021,13 +1028,18 @@
    ],
    "required_conditions": [],
    "blocking_conditions": [],
-   "scale_transition": null,
+   "scale_transition": {
+    "micro_scenes": [
+     "fu.kidney_section"
+    ],
+    "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
+   },
    "biological_state_dependencies": [],
    "source": "uberon:channels_from",
    "source_reference_ids": [],
    "label": null,
    "verification_status": "SOURCE_FOUND",
-   "geometry_status": "LOGICAL_ONLY",
+   "geometry_status": "CONCEPTUAL_PATH",
    "limitations": null
   }
  ]

@@ -192,7 +192,7 @@ def main():
         nc = 'NC' in lic
         r['deployable'] = ('NO (NC license)' if nc and aid.startswith('test-') else 'NO (not used)' if r.get('technical_status') == 'NOT_USED' else
                            'NO (raw/source archive, git-ignored)' if raw else
-                           'YES' if lic.startswith(('CC-BY-4.0', 'CC-BY-SA-4.0', 'Project-made')) else 'NO (license not confirmed)')
+                           'YES' if lic.startswith(('CC-BY-4.0', 'CC-BY-SA-4.0', 'Project-made', 'CC0')) else 'NO (license not confirmed)')
         if not r.get('license_file'):
             r['license_file'] = ('assets/licenses/bodyparts3d.md' if r['source_category'] == 'BodyParts3D' and not raw else
                                  'assets/licenses/nf-actor-models.md' if aid == 'nf-actor-models' else

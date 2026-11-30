@@ -27,6 +27,7 @@ import { createMicroScene } from '../scale/micro-scene.js';
 import { createAnimationKit } from '../animation/animation-kit.js';
 import { createSignalManager } from '../physiology/signal-manager.js';
 import { createParticleEngine } from '../particles/particle-engine.js';
+import { createVisualKit } from '../visual/visual-kit.js';
 import { createQualityManager } from '../engine/quality-manager.js';
 import { createPerformanceMonitor } from '../engine/performance-monitor.js';
 
@@ -39,6 +40,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.viewport = createViewport(container, {
     onFrame: (dt) => {
       e.objects.tick(dt);
+      e.visual.tick(dt);
       e.anim.tick(dt);         // STEP 04-B: 애니메이션 (경로 갱신·이동보다 먼저)
       e.kit.tick(dt);
       e.particles.update(dt);  // STEP 04-D: 배경 입자 (학습 상태와 무관한 장식, Python 호출 없음)
@@ -65,11 +67,12 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.registry = createRegistry(world, e.tracker);
   e.objects = createObjectManager({ registry: e.registry, tracker: e.tracker });
   e.materials = createMaterialController({ registry: e.registry });
+  e.visual = createVisualKit({ viewport: e.viewport, materials: e.materials, log });
   e.objects.setMaterialController(e.materials);
   e.camera = createCameraController({ camera, controls, registry: e.registry });
   e.clipping = createClippingController({ renderer, scene, registry: e.registry, materials: e.materials });
   e.selection = createSelectionController({ renderer, camera, registry: e.registry, materials: e.materials, getClipPlanes: () => e.clipping.planes() });
-  e.loader = createModelLoader({ onStatus: (state, d) => { if (state === 'error') log(`모델 오류: ${d.message}`, 'error'); } });
+  e.loader = createModelLoader({ prepare: (root, info) => e.visual.upgrade(root, info), onStatus: (state, d) => { if (state === 'error') log(`모델 오류: ${d.message}`, 'error'); } });
   e.scenes = createSceneManager({
     viewport: e.viewport, registry: e.registry, tracker: e.tracker, objects: e.objects, materials: e.materials,
     selection: e.selection, clipping: e.clipping, camera: e.camera, loader: e.loader, log,
@@ -100,6 +103,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   let decorativeOff = false;      // 애니메이션 줄이기: 장식용 배경 입자를 끈다
   function applyQuality(q) {
     e.viewport.setPixelRatioCap(q.pixelRatio);
+    if (e.visual.ready) e.visual.applyQuality(q.level);
     // 품질은 개수만 줄이고(Low 25%), 배경 입자를 완전히 끄는 것은 '애니메이션 줄이기'만 한다
     e.particles.setQuality({ density: decorativeOff ? 0 : q.particleDensity, maxParticles: q.maxParticles });
   }
@@ -143,6 +147,13 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     }
   }
 
+  // STEP 05-F: 다음 구조를 1.2초 강조(장식). 실패해도 무시
+  e.flashStructure = (id) => {
+    if (!e.manager) return;
+    const ids = e.manager.resolveTargets(id);
+    for (const o of ids) e.materials.setHighlight(o, 'event', true);
+    setTimeout(() => { for (const o of ids) if (e.registry.has(o)) e.materials.setHighlight(o, 'event', false); }, 1200);
+  };
   function registerOrgan(def) {
     const actor = e.kit.actors.list()[0];
     const size = actor ? actor.display_size : null;
@@ -256,11 +267,14 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
       });
       e.labels = createAnatomyLabels({ container: labelContainer, camera, anatomy: e.anatomy });
     }
+    // STEP 05-F: 조직 재질·조명(실패해도 기본 재질로 학습은 계속)
+    if (!e.visual.ready) { try { if (await e.visual.install()) applyQuality(e.quality.settings()); } catch (err) { log(`시각 시스템을 쓰지 못합니다: ${err.message}`, 'warn'); } }
     const def = await e.manager.loadScene(url);
     const anchors = await (await fetch(def.anchors, { cache: 'no-cache' })).json();
     e.anchors.load(anchors);
     e.anchors.setVisible(false);
     const ms = await e.manager.start();
+    if (e.visual.ready) e.visual.setPreset('flow');
     sceneInfo = { def, motion: def.motion, credits: def.credits };
     await e.kit.loadUrl(def.motion.paths, def.motion.actors);
     registerOrgan(def);

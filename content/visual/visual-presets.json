@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "note": "보이는 방식만 바꾼다. 해부 ID·생리 상태를 바꾸지 않는다.",
+ "presets": [
+  {
+   "id": "realistic",
+   "name_ko": "자연 해부",
+   "color_mode": "anatomical",
+   "lighting": "full_body_studio",
+   "background": "#24272c",
+   "ghost": 0.3,
+   "note": "조직의 대표적인 자연색. 측정한 실제 색이 아니다."
+  },
+  {
+   "id": "educational",
+   "name_ko": "교육용 구분",
+   "color_mode": "system",
+   "lighting": "full_body_studio",
+   "background": "#2b2e33",
+   "ghost": 0.3,
+   "note": "구조 구분이 쉬운 색. 동맥 빨강·정맥 파랑은 교육용 약속이며 실제 혈액 색이 아니다."
+  },
+  {
+   "id": "section",
+   "name_ko": "단면 관찰",
+   "color_mode": "anatomical",
+   "lighting": "high_contrast_section",
+   "background": "#1f2226",
+   "ghost": 0.3,
+   "note": "단면 마개는 시각 보조(개념적 절단면)다."
+  },
+  {
+   "id": "flow",
+   "name_ko": "흐름 보기",
+   "color_mode": "system",
+   "lighting": "flow_learning",
+   "background": "#22262c",
+   "ghost": 0.3,
+   "note": "혈관·신경을 남기고 나머지를 흐리게 본다.",
+   "emphasize_layers": [
+    "vessels",
+    "heart",
+    "nervous_pns"
+   ]
+  },
+  {
+   "id": "microscopic",
+   "name_ko": "조직·세포",
+   "color_mode": "anatomical",
+   "lighting": "tissue_microscopy",
+   "background": "#22262b",
+   "ghost": 0.3,
+   "note": "미세 구조 색은 교육용 의사색(염색 색 아님)."
+  },
+  {
+   "id": "molecular",
+   "name_ko": "분자",
+   "color_mode": "anatomical",
+   "lighting": "molecular",
+   "background": "#1d2027",
+   "ghost": 0.3,
+   "note": "정적인 구조 표시. 분자 동역학이 아니다."
+  },
+  {
+   "id": "pathology",
+   "name_ko": "병태 비교",
+   "color_mode": "anatomical",
+   "lighting": "pathology_comparison",
+   "background": "#2a2d31",
+   "ghost": 0.3,
+   "note": "정상과 병태를 같은 조명으로 본다."
+  }
+ ]
+}
