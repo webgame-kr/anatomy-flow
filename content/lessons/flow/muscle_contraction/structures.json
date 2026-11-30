@@ -1,0 +1,1073 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.nmj",
+   "name_ko": "신경근접합부",
+   "name_en": "neuromuscular junction",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.neuromuscular_junction",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:muscle",
+   "layer_groups": [
+    "fu.nmj:muscle",
+    "fu.nmj:nerve",
+    "fu.nmj:endplate"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.nmj.muscle_fiber",
+    "fu.nmj.motor_axon",
+    "fu.nmj.myelin",
+    "fu.nmj.terminal_boutons",
+    "fu.nmj.junctional_folds"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "muscle_fiber"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "motor_axon"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_myelin"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_terminal_boutons"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "junctional_folds"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 5
+  },
+  {
+   "anatomical_id": "fu.nmj.muscle_fiber",
+   "name_ko": "골격근섬유",
+   "name_en": "muscle fiber",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.skeletal_muscle_fiber",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:muscle",
+   "layer_groups": [
+    "fu.nmj:muscle"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "muscle_fiber"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 156,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.motor_axon",
+   "name_ko": "운동신경 축삭",
+   "name_en": "motor axon",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.axon",
+   "go_id": "GO:0030424",
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:nerve",
+   "layer_groups": [
+    "fu.nmj:nerve"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "motor_axon"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.myelin",
+   "name_ko": "수초(말단 앞에서 끝남)",
+   "name_en": "myelin",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.myelin_sheath",
+   "go_id": "GO:0043209",
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:nerve",
+   "layer_groups": [
+    "fu.nmj:nerve"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_myelin"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.terminal_boutons",
+   "name_ko": "축삭말단(아세틸콜린 소포)",
+   "name_en": "terminal boutons",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:nerve",
+   "layer_groups": [
+    "fu.nmj:nerve"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_terminal_boutons"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1848,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.junctional_folds",
+   "name_ko": "접합 주름(운동종판, ACh 수용체 밀집)",
+   "name_en": "junctional folds",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:endplate",
+   "layer_groups": [
+    "fu.nmj:endplate"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "junctional_folds"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 280,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere",
+   "name_ko": "근절(근원섬유 마디, 수축 애니메이션)",
+   "name_en": "sarcomere",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.sarcomere",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments",
+    "fu.sarcomere:bands",
+    "fu.sarcomere:membranes"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.sarcomere.thick_0",
+    "fu.sarcomere.mline_0",
+    "fu.sarcomere.thin_0_-1",
+    "fu.sarcomere.thin_0_1",
+    "fu.sarcomere.thick_1",
+    "fu.sarcomere.mline_1",
+    "fu.sarcomere.thin_1_-1",
+    "fu.sarcomere.thin_1_1",
+    "fu.sarcomere.thick_2",
+    "fu.sarcomere.mline_2",
+    "fu.sarcomere.thin_2_-1",
+    "fu.sarcomere.thin_2_1",
+    "fu.sarcomere.zline_0",
+    "fu.sarcomere.zline_1",
+    "fu.sarcomere.zline_2",
+    "fu.sarcomere.zline_3",
+    "fu.sarcomere.sarcoplasmic_reticulum",
+    "fu.sarcomere.t_tubules"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thick_filaments_0"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "m_line_0"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_0_L"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_0_R"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thick_filaments_1"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "m_line_1"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_1_L"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_1_R"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thick_filaments_2"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "m_line_2"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_2_L"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_2_R"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_0"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_1"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_2"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_3"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "sarcoplasmic_reticulum"
+    },
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "t_tubules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 23384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 18
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thick_0",
+   "name_ko": "근절 1: 굵은 필라멘트(미오신, 머리 돌기)",
+   "name_en": "thick 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thick_filaments_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4932,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.mline_0",
+   "name_ko": "근절 1: M선",
+   "name_en": "mline 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:bands",
+   "layer_groups": [
+    "fu.sarcomere:bands"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "m_line_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thin_0_-1",
+   "name_ko": "근절 1: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+   "name_en": "thin 0 -1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_0_L"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thin_0_1",
+   "name_ko": "근절 1: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+   "name_en": "thin 0 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_0_R"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thick_1",
+   "name_ko": "근절 2: 굵은 필라멘트(미오신, 머리 돌기)",
+   "name_en": "thick 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thick_filaments_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4932,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.mline_1",
+   "name_ko": "근절 2: M선",
+   "name_en": "mline 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:bands",
+   "layer_groups": [
+    "fu.sarcomere:bands"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "m_line_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thin_1_-1",
+   "name_ko": "근절 2: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+   "name_en": "thin 1 -1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_1_L"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thin_1_1",
+   "name_ko": "근절 2: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+   "name_en": "thin 1 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_1_R"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thick_2",
+   "name_ko": "근절 3: 굵은 필라멘트(미오신, 머리 돌기)",
+   "name_en": "thick 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thick_filaments_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4932,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.mline_2",
+   "name_ko": "근절 3: M선",
+   "name_en": "mline 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:bands",
+   "layer_groups": [
+    "fu.sarcomere:bands"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "m_line_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thin_2_-1",
+   "name_ko": "근절 3: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+   "name_en": "thin 2 -1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_2_L"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.thin_2_1",
+   "name_ko": "근절 3: 가는 필라멘트(액틴·트로포미오신·트로포닌)",
+   "name_en": "thin 2 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:filaments",
+   "layer_groups": [
+    "fu.sarcomere:filaments"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "thin_filaments_2_R"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.zline_0",
+   "name_ko": "Z선 1",
+   "name_en": "zline 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:bands",
+   "layer_groups": [
+    "fu.sarcomere:bands"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.zline_1",
+   "name_ko": "Z선 2",
+   "name_en": "zline 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:bands",
+   "layer_groups": [
+    "fu.sarcomere:bands"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.zline_2",
+   "name_ko": "Z선 3",
+   "name_en": "zline 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:bands",
+   "layer_groups": [
+    "fu.sarcomere:bands"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.zline_3",
+   "name_ko": "Z선 4",
+   "name_en": "zline 3",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:bands",
+   "layer_groups": [
+    "fu.sarcomere:bands"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "z_line_3"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.sarcoplasmic_reticulum",
+   "name_ko": "근형질세망(Ca²⁺ 저장, 반투명 원통으로 단순화)",
+   "name_en": "sarcoplasmic reticulum",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:membranes",
+   "layer_groups": [
+    "fu.sarcomere:membranes"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "sarcoplasmic_reticulum"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 72,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.sarcomere.t_tubules",
+   "name_ko": "T세관(A대·I대 경계, 포유류 골격근)",
+   "name_en": "t tubules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.sarcomere:membranes",
+   "layer_groups": [
+    "fu.sarcomere:membranes"
+   ],
+   "parent_id": "fu.sarcomere",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-sarcomere",
+     "node": "t_tubules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-sarcomere"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3072,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

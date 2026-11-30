@@ -1,0 +1,704 @@
+{
+ "date": "2026-11-30",
+ "localization": {
+  "structures": 2940,
+  "surveyed": 2940,
+  "old_registered": 241,
+  "old_with_evidence": 207,
+  "old_seen_only": 22,
+  "displayable": 2940,
+  "confirmed": 927,
+  "standard_name_itself_confirmed": 841,
+  "newly_confirmed": 720,
+  "term_seen_only": 193,
+  "candidate_only": 1820,
+  "unresolved": 0,
+  "conflict_pending": 24,
+  "latin": 1488,
+  "grouping": 99,
+  "expert_reviewed": 0,
+  "by_status": {
+   "EXTERNAL_REFERENCE_CONFIRMED": 839,
+   "TERM_SEEN_IN_TEXTBOOK": 818,
+   "TRANSLATION_CANDIDATE": 1638,
+   "LECTURE_CONFIRMED": 175,
+   "TEXTBOOK_CONFIRMED": 287,
+   "TERM_SEEN_IN_LECTURE": 69,
+   "GROUPING_CONCEPT": 99,
+   "COMPOSITIONAL_CANDIDATE": 375,
+   "CONFLICT_PENDING": 24
+  },
+  "pages_scanned": 5506,
+  "pages_textbook": 2296
+ },
+ "models": [
+  {
+   "category": "콩팥 내부",
+   "status": "RESOLVED",
+   "models": [
+    {
+     "id": "fu.kidney_hra",
+     "origin": "IMAGING_DERIVED",
+     "structures": 30,
+     "bytes": 310364
+    },
+    {
+     "id": "fu.kidney_section",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 43,
+     "bytes": 99132
+    },
+    {
+     "id": "fu.nephron",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 25,
+     "bytes": 43128
+    }
+   ],
+   "got": "피막·겉질·기둥·피라미드 11·유두 11·작은/큰콩팥잔·깔때기·요관·문(HRA, 실제 영상 기반). 콩팥동맥·정맥은 콩팥 세로 단면(개념)과 전신 Atlas에 있음. 네프론으로 확대",
+   "lack": "전신 Atlas 콩팥과 좌표 정합 없음(다른 사람). HRA 모델에 혈관 없음"
+  },
+  {
+   "category": "위 내부",
+   "status": "RESOLVED",
+   "models": [
+    {
+     "id": "fu.stomach_section",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 19,
+     "bytes": 194624
+    },
+    {
+     "id": "fu.gi_wall",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 16,
+     "bytes": 27656
+    },
+    {
+     "id": "fu.gastric_gland",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 9,
+     "bytes": 150148
+    }
+   ],
+   "got": "들문·위바닥·위몸통·날문방·날문관·날문·조임근·위주름·내강·점막·점막밑층·빗/돌림/세로근육·장막·위샘 입구(개념). 위샘·소화관 벽으로 확대",
+   "lack": "개념 모델(실제 영상 아님). 벽 두께 과장"
+  },
+  {
+   "category": "방광 내부",
+   "status": "RESOLVED",
+   "models": [
+    {
+     "id": "fu.bladder_female_hra",
+     "origin": "IMAGING_DERIVED",
+     "structures": 6,
+     "bytes": 77996
+    },
+    {
+     "id": "fu.bladder_male_hra",
+     "origin": "IMAGING_DERIVED",
+     "structures": 6,
+     "bytes": 33756
+    },
+    {
+     "id": "fu.bladder_section",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 19,
+     "bytes": 99536
+    }
+   ],
+   "got": "방광삼각·좌우 요관구멍·방광목(HRA 남녀) + 배뇨근·점막·속요도구멍·내강·속/바깥조임근·여성/남성 요도·전립샘(개념)",
+   "lack": "벽 층·조임근은 개념. 충만·배뇨 상태는 학습 장면의 움직임으로만 구분"
+  },
+  {
+   "category": "코르티기관",
+   "status": "RESOLVED",
+   "models": [
+    {
+     "id": "fu.organ_of_corti",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 28,
+     "bytes": 113340
+    }
+   ],
+   "got": "바닥막·덮개막·속털세포 1줄·바깥털세포 3줄·고정섬모·지지세포·터널·계단·신경(개념)",
+   "lack": "달팽이관 전체 나선 모델은 없음(단면 조각)"
+  },
+  {
+   "category": "성장판",
+   "status": "PARTIALLY_RESOLVED",
+   "models": [
+    {
+     "id": "fu.growth_plate",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 16,
+     "bytes": 63312
+    }
+   ],
+   "got": "다섯 영역·연골세포 변화·골단·골간단·혈관 침입·뼈모/뼈파괴세포·닫힌 성장판 비교(개념)",
+   "lack": "사용자 자료에 성장판 영역 근거가 없어 교재 대조를 못 함"
+  },
+  {
+   "category": "여성 생식기관",
+   "status": "RESOLVED",
+   "models": [
+    {
+     "id": "fu.female_pelvis_hra",
+     "origin": "IMAGING_DERIVED",
+     "structures": 37,
+     "bytes": 530552
+    },
+    {
+     "id": "fu.uterus_section",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 49,
+     "bytes": 143468
+    },
+    {
+     "id": "fu.female_sagittal",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 19,
+     "bytes": 36540
+    },
+    {
+     "id": "fu.ovarian_follicles",
+     "origin": "PROCEDURAL_CONCEPTUAL",
+     "structures": 15,
+     "bytes": 321984
+    }
+   ],
+   "got": "자궁·자궁관 4부분·난소·방광·요관·골반뼈(HRA) + 자궁벽 세 층·질·인대·혈관·난포 단계(개념) + 시상단면·바깥생식기관(개념)",
+   "lack": "질·바깥생식기관·곧창자는 HRA 참조 장기에 없어 개념 모델"
+  }
+ ],
+ "mechanisms": [
+  {
+   "id": "cv.baroreflex",
+   "name": "압력수용체 반사",
+   "lesson": "cv.baroreflex",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "CONNECTIVITY_READY",
+    "RULES_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 10,
+   "ref_nodes": 10,
+   "steps": 10,
+   "lack": [],
+   "models": []
+  },
+  {
+   "id": "cv.cardiac_cycle",
+   "name": "심장주기(판막·심실 개념 모델)",
+   "lesson": "cv.cardiac_cycle",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 6,
+   "ref_nodes": 6,
+   "steps": 6,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)"
+   ],
+   "models": []
+  },
+  {
+   "id": "cv.hemodynamics",
+   "name": "혈압과 심박출량",
+   "lesson": "cv.hemodynamics",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "CONNECTIVITY_READY",
+    "RULES_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 13,
+   "ref_nodes": 13,
+   "steps": 13,
+   "lack": [],
+   "models": []
+  },
+  {
+   "id": "cv.raas",
+   "name": "RAAS",
+   "lesson": "cv.raas",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "CONNECTIVITY_READY",
+    "RULES_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 10,
+   "ref_nodes": 10,
+   "steps": 10,
+   "lack": [],
+   "models": []
+  },
+  {
+   "id": "mx.A_circulation",
+   "name": "혈액순환(심장 → 신장 포함)",
+   "lesson": "cv.blood_circulation",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 16,
+   "ref_nodes": 16,
+   "steps": 15,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": []
+  },
+  {
+   "id": "mx.B_gas_exchange",
+   "name": "폐환기와 기체 교환",
+   "lesson": "mx.gas_exchange",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 10,
+   "ref_nodes": 10,
+   "steps": 10,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.alveolar_acinus",
+    "fu.respiratory_membrane"
+   ]
+  },
+  {
+   "id": "mx.C_glucose_absorption",
+   "name": "포도당 소화·흡수",
+   "lesson": "mx.glucose_absorption",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 9,
+   "steps": 9,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.stomach_section",
+    "fu.villus",
+    "mem.plasma_membrane_transport",
+    "fu.hepatic_lobule"
+   ]
+  },
+  {
+   "id": "mx.D_insulin",
+   "name": "인슐린 작용",
+   "lesson": "mx.insulin",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 8,
+   "steps": 9,
+   "lack": [
+    "자료 근거 있는 문제 8/9",
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.pancreas_islet",
+    "cell.pancreatic_beta",
+    "mem.plasma_membrane_transport"
+   ]
+  },
+  {
+   "id": "mx.E_urine_formation",
+   "name": "소변 생성",
+   "lesson": "mx.urine_formation",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 11,
+   "ref_nodes": 11,
+   "steps": 11,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.renal_corpuscle",
+    "fu.nephron",
+    "fu.kidney_hra"
+   ]
+  },
+  {
+   "id": "mx.F_raas",
+   "name": "RAAS",
+   "lesson": "cv.raas",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "RULES_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 10,
+   "ref_nodes": 10,
+   "steps": 10,
+   "lack": [
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": []
+  },
+  {
+   "id": "mx.G_micturition",
+   "name": "배뇨 반사",
+   "lesson": "mx.micturition",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 9,
+   "steps": 9,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.bladder_section"
+   ]
+  },
+  {
+   "id": "mx.H_lymph",
+   "name": "림프순환",
+   "lesson": "mx.lymph",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PARTIALLY_PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 4,
+   "steps": 9,
+   "lack": [
+    "자료 근거 있는 문제 4/9",
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.lymph_capillary",
+    "fu.lymph_node"
+   ]
+  },
+  {
+   "id": "mx.I_muscle_contraction",
+   "name": "근수축",
+   "lesson": "mx.muscle_contraction",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 10,
+   "ref_nodes": 9,
+   "steps": 10,
+   "lack": [
+    "자료 근거 있는 문제 9/10",
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.nmj",
+    "fu.sarcomere"
+   ]
+  },
+  {
+   "id": "mx.J_wound_healing",
+   "name": "상처 치유",
+   "lesson": "mx.wound_healing",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "CONNECTIVITY_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 9,
+   "steps": 9,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)"
+   ],
+   "models": [
+    "fu.wound_healing_stages"
+   ]
+  },
+  {
+   "id": "mx.K_atherosclerosis",
+   "name": "죽상경화",
+   "lesson": "mx.atherosclerosis",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "CONNECTIVITY_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 9,
+   "steps": 9,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)"
+   ],
+   "models": [
+    "fu.atherosclerosis_stages"
+   ]
+  },
+  {
+   "id": "mx.L_sensory",
+   "name": "감각 전달(시각·평형)",
+   "lesson": "mx.vision_balance",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 11,
+   "ref_nodes": 11,
+   "steps": 11,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.retina",
+    "fu.vestibular_macula"
+   ]
+  },
+  {
+   "id": "mx.M_bbb",
+   "name": "혈액뇌장벽",
+   "lesson": "mx.bbb",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 8,
+   "ref_nodes": 7,
+   "steps": 8,
+   "lack": [
+    "자료 근거 있는 문제 7/8",
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.blood_brain_barrier"
+   ]
+  },
+  {
+   "id": "mx.N_endocytosis",
+   "name": "세포내이입",
+   "lesson": "mx.endocytosis",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "CONNECTIVITY_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PARTIALLY_PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 7,
+   "ref_nodes": 3,
+   "steps": 7,
+   "lack": [
+    "자료 근거 있는 문제 3/7",
+    "정량 생리 규칙 없음(방향 표시만)"
+   ],
+   "models": [
+    "org.vesicle_traffic",
+    "org.lysosome_peroxisome"
+   ]
+  },
+  {
+   "id": "mx.O_growth_plate",
+   "name": "성장판 골화",
+   "lesson": "mx.growth_plate",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "CONNECTIVITY_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PARTIALLY_PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 8,
+   "ref_nodes": 0,
+   "steps": 8,
+   "lack": [
+    "자료 근거 있는 문제 0/8",
+    "정량 생리 규칙 없음(방향 표시만)"
+   ],
+   "models": [
+    "fu.growth_plate"
+   ]
+  },
+  {
+   "id": "mx.P_pituitary_axis",
+   "name": "뇌하수체 호르몬 조절",
+   "lesson": "mx.pituitary_axis",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 8,
+   "steps": 9,
+   "lack": [
+    "자료 근거 있는 문제 8/9",
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.pituitary",
+    "fu.thyroid_follicles"
+   ]
+  },
+  {
+   "id": "mx.Q_reproductive",
+   "name": "생식세포 이동·태반 교환",
+   "lesson": "mx.reproduction",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 15,
+   "ref_nodes": 14,
+   "steps": 15,
+   "lack": [
+    "자료 근거 있는 문제 14/15",
+    "정량 생리 규칙 없음(방향 표시만)",
+    "전신 Atlas의 3D 통로 없음(확대 모형 사이 교육용 이동선)"
+   ],
+   "models": [
+    "fu.seminiferous_tubule",
+    "fu.ovarian_follicles",
+    "fu.uterus_section",
+    "fu.placental_villus"
+   ]
+  },
+  {
+   "id": "mx.R_hearing",
+   "name": "청각 전달(05-G 추가)",
+   "lesson": "mx.hearing",
+   "flags": [
+    "MECHANISM_REGISTERED",
+    "ASSETS_READY",
+    "CONNECTIVITY_READY",
+    "ANIMATION_READY",
+    "QUESTIONS_READY",
+    "PLAYABLE",
+    "MEDICAL_REVIEW_PENDING"
+   ],
+   "nodes": 9,
+   "ref_nodes": 9,
+   "steps": 9,
+   "lack": [
+    "정량 생리 규칙 없음(방향 표시만)"
+   ],
+   "models": [
+    "fu.organ_of_corti"
+   ]
+  }
+ ],
+ "mechanism_counts": {
+  "base": 21,
+  "PLAYABLE": 18,
+  "PARTIALLY_PLAYABLE": 3,
+  "NOT_TESTED": 0,
+  "BLOCKED": 0,
+  "with_lesson": 21,
+  "textbook_all": 13
+ },
+ "selectable": {
+  "atlas_model_structures": 2221,
+  "micro_components": 1578
+ },
+ "imaging_models": 4,
+ "concept_models": 143
+}

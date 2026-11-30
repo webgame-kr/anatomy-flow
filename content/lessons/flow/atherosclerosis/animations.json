@@ -1,0 +1,471 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.atherosclerosis",
+ "verification_status": "CONCEPTUAL",
+ "description": "학습 단계 표시용 애니메이션",
+ "units": {
+  "time": "ms"
+ },
+ "groups": [],
+ "animations": [
+  {
+   "animation_id": "an.atherosclerosis.1.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/a_endothelium_damage",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.2.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/a_injuryintima",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.3.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/a_lipid_entry",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.4.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/b_lipid_streak",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.5.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/b_fatty_streakmedia",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.6.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/c_fibrous_cap",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.7.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/c_fibrous_plaqueintima",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.8.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/d_thin_cap",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "color": "#d24a3a"
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "color": "#d24a3a"
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.9.0.0",
+   "target_id": "micro-fu-atherosclerosis-stages/d_thrombus",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "transform",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "scale": 1
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "scale": 1.12
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.atherosclerosis.9.1.0",
+   "target_id": "micro-fu-atherosclerosis-stages/d_thrombus",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  }
+ ],
+ "structures": [],
+ "timelines": [
+  {
+   "timeline_id": "tl.atherosclerosis.1",
+   "blocking": true,
+   "name_ko": "내피",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.1.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.2",
+   "blocking": true,
+   "name_ko": "단핵구",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.2.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.3",
+   "blocking": true,
+   "name_ko": "지질",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.3.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.4",
+   "blocking": true,
+   "name_ko": "거품세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.4.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.5",
+   "blocking": true,
+   "name_ko": "민무늬근육세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.5.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.6",
+   "blocking": true,
+   "name_ko": "콜라겐",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.6.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.7",
+   "blocking": true,
+   "name_ko": "감소",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.7.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.8",
+   "blocking": true,
+   "name_ko": "파열",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.8.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.atherosclerosis.9",
+   "blocking": true,
+   "name_ko": "혈전",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.9.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.atherosclerosis.9.1.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

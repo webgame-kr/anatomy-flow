@@ -1,0 +1,158 @@
+{
+ "scene_id": "micro:fu.kidney_hra",
+ "scene_name": "콩팥 내부(실제 영상 기반, HRA) — left kidney internal structure (HRA)",
+ "level": "ORGAN_PART",
+ "anatomical_system": "urinary",
+ "description": "실제 영상 기반 참조 장기(HRA, CC BY 4.0); 전신 Atlas와 다른 사람의 모델(좌표 정합 안 함, 독립 장면); 여성 Visible Human 왼콩팥. 전신 Atlas(BodyParts3D 남성) 콩팥과 다른 사람의 모델이라 좌표를 맞추지 않았다. 혈관·네프론은 들어 있지 않다(콩팥 세로 단면 개념 모델 참조)",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.kidney_hra.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.kidney_hra.anchors.json",
+ "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+ "license": "CC-BY-4.0 (HRA)",
+ "credits": "3D 모델: Human Reference Atlas (HuBMAP) 3D Reference Organs, CC BY 4.0, humanatlas.io — 노드 나누기·배율만 바꿈. 색은 교육용.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.kidney_hra",
+  "level": "ORGAN_PART",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+  "model_origin": "IMAGING_DERIVED",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-kidney-hra",
+   "url": "assets/anatomy/micro/functional-units/fu.kidney_hra.glb",
+   "load": "lazy",
+   "layers": [
+    "renal_hilum",
+    "renal_capsule_layer",
+    "renal_cortex_layer",
+    "renal_medulla_layer",
+    "renal_collecting"
+   ],
+   "bytes": 310364,
+   "triangles": 109750
+  }
+ ],
+ "layers": [
+  {
+   "id": "renal_hilum",
+   "name_ko": "콩팥문",
+   "groups": [
+    "renal_hilum"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "renal_capsule_layer",
+   "name_ko": "피막(뒤쪽 겉면)",
+   "groups": [
+    "renal_capsule_layer"
+   ],
+   "visible": true,
+   "opacity": 0.1,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "renal_cortex_layer",
+   "name_ko": "겉질",
+   "groups": [
+    "renal_cortex_layer"
+   ],
+   "visible": true,
+   "opacity": 0.22,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "renal_medulla_layer",
+   "name_ko": "속질(피라밋)",
+   "groups": [
+    "renal_medulla_layer"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 22
+  },
+  {
+   "id": "renal_collecting",
+   "name_ko": "술잔·깔때기·요관",
+   "groups": [
+    "renal_collecting"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 4
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

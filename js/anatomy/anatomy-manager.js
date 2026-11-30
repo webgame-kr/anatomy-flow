@@ -73,7 +73,7 @@ export function createAnatomyManager(ctx) {
         scene_id: sceneDef.scene_id, scene_name: sceneDef.scene_name,
         coordinate_system: sceneDef.coordinate_system, camera_defaults: sceneDef.default_camera,
         lighting: sceneDef.lighting, background: sceneDef.background, credits: sceneDef.credits,
-        assets: sceneDef.assets.filter((a) => a.load !== 'lazy').map((a) => ({ asset_id: a.asset_id, display_name: a.asset_id })),
+        assets: sceneDef.assets.filter((a) => a.load !== 'lazy').map((a) => ({ asset_id: a.asset_id, display_name: a.asset_id, ...(a.fit ? { fit: a.fit } : {}), ...(a.position ? { position: a.position } : {}) })),   // 05-G 학습 장면: 모형을 나란히 놓는다
         objects: [],
       }],
     });
@@ -90,6 +90,7 @@ export function createAnatomyManager(ctx) {
     defaultHidden();
     opacityOf.clear();
     selected = null;
+    multi.clear();
     // 초기화하면 레이어도 장면 정의의 기본값으로 (지연 로딩 자산은 다시 불러오지 않는다)
     // STEP 05-B: 공유 링크(?layers=)로 처음 켤 레이어가 정해졌으면 기본 레이어를 불러오지 않는다(한 번만 적용)
     for (const [id, l] of layers) {
@@ -284,12 +285,44 @@ export function createAnatomyManager(ctx) {
   // ---------- 선택 ----------
   function select(id) {
     const prev = selected;
-    if (prev) for (const oid of anatomy.objectIdsOf(prev)) materials.setHighlight(oid, 'select', false);
+    if (prev && !multi.has(prev)) for (const oid of anatomy.objectIdsOf(prev)) materials.setHighlight(oid, 'select', false);
     selected = id && anatomy.has(id) ? id : null;
     if (selected) for (const oid of anatomy.objectIdsOf(selected)) materials.setHighlight(oid, 'select', true);
     if (clipping.state.enabled && clipping.state.scope === 'selected') setClip({});
     updateSelectBox();
     emit('select', { id: selected });
+  }
+
+  // ---------- STEP 05-G 다중 선택 ----------
+  // 선택 목록은 표시 여부와 별개다(숨긴 구조도 목록에 남는다). 재질·모델을 복제하지 않고 기존 강조 층(select)을 쓴다.
+  const multi = new Set();
+  let multiMode = false;
+  const loadedMeshes = (ids) => ids.flatMap((id) => anatomy.meshesOf(id));
+  function paintMulti(id, on) { for (const oid of anatomy.objectIdsOf(id)) materials.setHighlight(oid, 'select', on); }
+  function toggleMulti(id) {
+    if (!id || !anatomy.has(id)) return false;
+    if (multi.has(id)) { multi.delete(id); if (id !== selected) paintMulti(id, false); for (const x of multi) paintMulti(x, true); }
+    else { multi.add(id); paintMulti(id, true); }
+    emit('multi', { ids: [...multi] });
+    return multi.has(id);
+  }
+  function setMulti(ids) {
+    for (const id of multi) if (id !== selected) paintMulti(id, false);
+    multi.clear();
+    for (const id of ids) if (anatomy.has(id)) { multi.add(id); paintMulti(id, true); }
+    emit('multi', { ids: [...multi] });
+  }
+  function clearMulti() { setMulti([]); if (selected) paintMulti(selected, true); }
+  function isolateMany(ids) { materials.clearGhost(); materials.isolateSet(loadedMeshes(ids), 'multi'); emit('state'); }
+  function ghostExcept(ids) { materials.clearIsolation(); materials.ghostSet(loadedMeshes(ids), 'multi'); emit('state'); }
+  async function focusMany(ids) {
+    const need = new Set();
+    for (const id of ids) if (!anatomy.objectIdsOf(id).length) for (const a of anatomy.get(id).asset_ids || []) if (!registry.has(a)) need.add(a);
+    await runLimited([...need], ensureAsset);
+    for (const id of ids) { const ls = layersOf(id); if (ls.length && !ls.some((l) => l.visible)) await setLayerVisible((ls.find((l) => l.id !== 'alternates') || ls[0]).id, true); }
+    for (const id of multi) paintMulti(id, true);      // 늦게 불러온 모델도 강조
+    const box = boxOfStructures(ids);
+    return box.isEmpty() ? false : camera.focusBox(box, {});
   }
 
   let boxOn = true;      // STEP 05-F: 외곽선을 쓰는 화면에서는 상자를 끈다
@@ -401,7 +434,7 @@ export function createAnatomyManager(ctx) {
   }
 
   function setClip(changes) {
-    const ids = selected ? anatomy.objectIdsOf(selected) : [];
+    const ids = [...new Set([...(selected ? anatomy.objectIdsOf(selected) : []), ...[...multi].flatMap((x) => anatomy.objectIdsOf(x))])];
     return clipping.set({ ...changes, targetIds: ids, targetId: null });
   }
 
@@ -445,6 +478,11 @@ export function createAnatomyManager(ctx) {
     layersList: () => [...layers.entries()].map(([id, l]) => ({ id, ...l.def, visible: l.visible, opacity: l.opacity })),
     layerState: (id) => layers.get(id),
     isHidden: (id) => hidden.has(id),
+    toggleMulti, setMulti, clearMulti, isolateMany, ghostExcept, focusMany,
+    multiList: () => [...multi],
+    isMulti: (id) => multi.has(id),
+    setMultiMode(v) { multiMode = !!v; emit('multi', { ids: [...multi], mode: multiMode }); },
+    get multiMode() { return multiMode; },
     opacityOf: (id) => opacityOf.get(id) ?? 1,
     tick: () => { if (selected) updateSelectBox(); },
     onChange(fn) { listeners.add(fn); },

@@ -1,0 +1,115 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.bladder_section.ureter_l",
+   "scene_id": "micro:fu.bladder_section",
+   "anatomical_id": "fu.bladder_section",
+   "object": {
+    "asset_id": "micro-fu-bladder-section",
+    "node": "ureteral_orifice_l"
+   },
+   "object_id": "micro-fu-bladder-section/ureteral_orifice_l",
+   "name_ko": "요관구멍",
+   "name_en": "PORT_IN",
+   "position": [
+    0.20695,
+    -0.162,
+    -0.22984
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "PORT_IN",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "소변이 들어오는 곳"
+  },
+  {
+   "anchor_id": "fu.bladder_section.ureter_r",
+   "scene_id": "micro:fu.bladder_section",
+   "anatomical_id": "fu.bladder_section",
+   "object": {
+    "asset_id": "micro-fu-bladder-section",
+    "node": "ureteral_orifice_r"
+   },
+   "object_id": "micro-fu-bladder-section/ureteral_orifice_r",
+   "name_ko": "요관구멍",
+   "name_en": "PORT_IN",
+   "position": [
+    -0.20695,
+    -0.162,
+    -0.22984
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "PORT_IN",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "소변이 들어오는 곳"
+  },
+  {
+   "anchor_id": "fu.bladder_section.lumen",
+   "scene_id": "micro:fu.bladder_section",
+   "anatomical_id": "fu.bladder_section",
+   "object": {
+    "asset_id": "micro-fu-bladder-section",
+    "node": "lumen"
+   },
+   "object_id": "micro-fu-bladder-section/lumen",
+   "name_ko": "방광 내강",
+   "name_en": "LUMEN",
+   "position": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "LUMEN",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "소변이 모이는 곳"
+  },
+  {
+   "anchor_id": "fu.bladder_section.stretch",
+   "scene_id": "micro:fu.bladder_section",
+   "anatomical_id": "fu.bladder_section",
+   "object": {
+    "asset_id": "micro-fu-bladder-section",
+    "node": "detrusor"
+   },
+   "object_id": "micro-fu-bladder-section/detrusor",
+   "name_ko": "방광벽(신전수용체 위치 표시)",
+   "name_en": "RECEPTOR",
+   "position": [
+    0.378,
+    0.0,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "RECEPTOR",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "강의 p4: 배뇨근 안의 신전수용체"
+  },
+  {
+   "anchor_id": "fu.bladder_section.outlet",
+   "scene_id": "micro:fu.bladder_section",
+   "anatomical_id": "fu.bladder_section",
+   "object": {
+    "asset_id": "micro-fu-bladder-section",
+    "node": "internal_orifice"
+   },
+   "object_id": "micro-fu-bladder-section/internal_orifice",
+   "name_ko": "속요도구멍",
+   "name_en": "PORT_OUT",
+   "position": [
+    0.0,
+    -0.45,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "PORT_OUT",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "배뇨 때 나가는 곳"
+  }
+ ]
+}

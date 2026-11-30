@@ -281,3 +281,13 @@ viewport.setRenderOverride(post.render): 장면(MSAA·깊이) → AO(반해상�
 quality-manager → quality-profiles → SHARED(질감·부드러운 빛) · 후처리 · 그림자
 motion-demos → MedicalMaterial.medMotion(정점 변형·신호 색) · InstancedMesh 입자 · GLB 클립
 ```
+
+## 용어·다중 선택·단면 마개·경량 콘텐츠 (STEP 05-G)
+
+```
+lexicon_*.txt(AI 초안) + Registry + Wikidata(ID 같은 것) + 자료 쪽 색인(비공개) → make_terminology.py → content/anatomy/terminology/atlas-terms.json
+  → js/anatomy/terminology.js: 구조의 name_ko를 표시 모드에 맞춰 바꿈(원래 이름 name_ko0) → 라벨·트리·검색·정보·경로가 같은 이름을 씀
+selection-controller(modifiers) → anatomy-explorer.pickStructure → anatomy-manager(multi: 목록 · 강조 층 공유) → atlas-ui 다중 선택 상자
+clipping-controller 변경 → engine/section-caps.js: 삼각형-평면 교차선 → 닫힌 윤곽(짝홀) → 평면 마개(레지스트리에 등록하지 않음)
+flow_lessons_src.py → make_flow_lessons.py(모델·Anchor 찾기, 검사) → content/lessons/flow/<id>/{lesson,scene,structures,paths,actors,animations}.json → 기존 Play 엔진
+```

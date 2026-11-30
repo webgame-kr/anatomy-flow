@@ -105,19 +105,63 @@ def main():
     def answers_of(s):
         a = [s['name_ko'], s['name_en']] + ans.get(s['anatomical_id'], [])
         out = []
+        en = s['name_en'].lower()
+        side = '왼좌' if en.startswith('left ') else '오른우' if en.startswith('right ') else ''
         for x in a:
+            # 좌우가 있는 구조: 쪽을 밝히지 않은 이름이나 반대쪽 이름은 정답으로 인정하지 않는다
+            if side and any('가' <= ch <= '힣' for ch in x) and not (x.startswith('왼') or x.startswith('좌') if side[0] == '왼' else x.startswith('오른') or x.startswith('우')):
+                continue
             if x and x not in out:
                 out.append(x)
         return out
     pool = []
     seen_names = {}
+    # STEP 05-G: 용어 파이프라인에서 근거가 확인된 이름(cf)도 문제로 쓴다. 후보 이름은 쓰지 않는다.
+    tpath = os.path.join(ROOT, 'content', 'anatomy', 'terminology', 'atlas-terms.json')
+    TERMS = json.load(open(tpath, encoding='utf-8')) if os.path.exists(tpath) else {'terms': {}, 'confirmed_statuses': []}
+    ppath = os.path.join(ROOT, 'references', 'nursing', 'analysis', 'TERMINOLOGY_EVIDENCE_PRIVATE.json')
+    PRIV = json.load(open(ppath, encoding='utf-8'))['evidence'] if os.path.exists(ppath) else {}
+    def confirmed_name(s):
+        t = TERMS['terms'].get(s['anatomical_id']) or {}
+        if any(x in TERMS['confirmed_statuses'] for x in t.get('st', [])) and t.get('cf'):
+            return (t['s'] if t['s'] in t['cf'] else t['cf'][0]), t['cf']
+        return None, []
+    def seen_pages(s):
+        e = PRIV.get(s['anatomical_id']) or {}
+        return len(e.get('pairs', [])) + sum(len(v) for v in (e.get('seen') or {}).values())
     for s in S:
-        if s.get('name_ko_status') not in ('REGISTRY', 'DERIVED_SIDE_PREFIX'):
+        old = s.get('name_ko_status') in ('REGISTRY', 'DERIVED_SIDE_PREFIX')
+        cname, cf = confirmed_name(s)
+        if not old and not cname:
             continue                       # 한글 이름이 확정되지 않은 구조는 문제로 쓰지 않는다
+        if not old:
+            s = {**s, 'name_ko': cname}
+            ans.setdefault(s['anatomical_id'], []).extend(cf)
+        else:
+            ans.setdefault(s['anatomical_id'], []).extend(cf)
+        tt = (TERMS['terms'].get(s['anatomical_id']) or {}).get('t')
+        if tt and cf:
+            ans.setdefault(s['anatomical_id'], []).append(tt)      # 교재가 쓰는 이름도 정답
         if not s['objects'] or s.get('default_hidden') or s['anatomical_group'] == 'alternates':
             continue
         seen_names.setdefault(s['name_ko'], []).append(s['anatomical_id'])
         pool.append(s)
+    parents = {s['anatomical_id']: s.get('parent_id') for s in S}
+    def depth(i):
+        d, seen = 0, set()
+        while parents.get(i) and i not in seen:
+            seen.add(i)
+            i = parents[i]
+            d += 1
+        return d
+    # 난이도: 1 = 장기 카드에 있거나 자료에 자주 나오는 대표 구조(8쪽 이상), 3 = 자료에 거의 안 나오고(1쪽 이하) 계층이 깊은 세부 구조, 2 = 나머지
+    def struct_level(s):
+        n = seen_pages(s)
+        if s['anatomical_id'] in by_id or n >= 8:
+            return 1
+        if n <= 1 and (depth(s['anatomical_id']) >= 3 or s.get('laterality') in ('LEFT', 'RIGHT')):
+            return 3
+        return 2
     structures = []
     for s in pool:
         if len(seen_names[s['name_ko']]) > 1:
@@ -125,8 +169,9 @@ def main():
         layers = [l['id'] for l in scene['layers'] if not l.get('kind') and set(l['groups']) & set(s.get('layer_groups') or [s['anatomical_group']])]
         structures.append({'id': s['anatomical_id'], 'name_ko': s['name_ko'], 'name_en': s['name_en'], 'answers': answers_of(s),
                            'system': s.get('anatomical_system'), 'group': s['anatomical_group'], 'region': s.get('region'),
-                           'layers': layers, 'kind': s.get('kind'), 'parent': s.get('parent_id'),
-                           'locatable': s.get('kind') != 'group' or len(s['objects']) <= 40})
+                           'layers': layers, 'kind': s.get('kind'), 'parent': s.get('parent_id'), 'difficulty': struct_level(s),
+                           # 양쪽에 떨어져 있는 가는 신경·혈관 묶음은 한 화면에서 집기 어려워 찾기 문제에서 뺀다
+                           'locatable': s.get('kind') != 'group' or (len(s['objects']) <= 40 and s['anatomical_group'] not in ('nervous_pns', 'vessels', 'lymph_nodes', 'joints'))})
 
     # 관계 문제: 교재·강의 대조 관계(curated) 중 양쪽 이름이 한글로 있는 것
     edges = []
@@ -166,6 +211,8 @@ def main():
             src_id, tgt_id = e['source_anatomical_id'], e['target_anatomical_id']
         relations.append({'edge': e['edge_id'], 'rel': e['relationship_type'], 'network': e['network_id'], 'q': q.format(a=a), 'a': b, 'a_id': tgt_id, 'from_id': src_id,
                           'evidence': [{'alias': x[0], 'page': x[1]} for x in e.get('source_reference_ids', [])][:2]})
+    for r in relations:
+        r['difficulty'] = 2
     # 같은 질문에 정답이 여러 개(분지 등)면 모호 → 제외
     cnt = {}
     for r in relations:
@@ -200,6 +247,7 @@ def main():
                     continue
                 seqs.append({'network': nid, 'title': src['sequence_titles'].get(nid, nid), 'ask': ask, 'ids': chain, 'names': [names[c] for c in chain],
                              'entity': (es[0].get('accepted_entity_types') or [''])[0],
+                             'difficulty': 3 if len(chain) >= 6 else 2,
                              'evidence': [{'alias': a, 'page': p} for a, p in n.get('evidence', [])][:3]})
     # 분해 관찰 묶음: 머리뼈 — Atlas에 상위 묶음이 없어 Registry IS_A·PART_OF로 고른다(이름 추측 아님). 목뿔뼈·후두연골 제외
     up = {}
@@ -217,15 +265,31 @@ def main():
     skull = [s['anatomical_id'] for s in S if s['kind'] == 'model' and s['anatomical_group'] == 'skeletal' and not s.get('default_hidden')
              and anc(s.get('concept_id') or s['anatomical_id']) & {'ana.skull', 'ana.cranium', 'ana.cranial_bone', 'ana.dermatocranium'} and 'hyoid' not in s['name_en']]
     explode_sets = [{'id': 'set.skull', 'title': '머리뼈', 'ids': skull, 'basis': 'Registry IS_A·PART_OF (skull·cranium·dermatocranium)'}]
+    # STEP 05-G 기전 문제: 학습 콘텐츠(flow)의 질문. 방향 예측·임상·판단·계산 = 3단계, 나머지 = 2단계
+    mech_q = []
+    fdir = os.path.join(ROOT, 'content', 'lessons', 'flow')
+    for k in sorted(os.listdir(fdir)) if os.path.isdir(fdir) else []:
+        le = json.load(open(os.path.join(fdir, k, 'lesson.json'), encoding='utf-8'))
+        for n in le['nodes']:
+            hard = any(x in n['reason_prompt'] for x in ('예측', '임상', '판단', '계산'))
+            if not n['lecture_check']['refs']:
+                continue                   # 자료 근거가 없는 질문은 퀴즈에 쓰지 않는다
+            mech_q.append({'id': n['node_id'], 'lesson': le['id'], 'title': le['title'], 'q': n['reason_prompt'] if not hard else n['prompt'], 'a': n['accepted_answers'][0], 'answers': n['accepted_answers'], 'explain': n['explanation'],
+                           'difficulty': 3 if hard else 2, 'evidence': [{'alias': r.split(' ')[0], 'page': ' '.join(r.split(' ')[1:])} for r in n['lecture_check']['refs']][:2]})
+    for f in src['quiz_function']:
+        f['difficulty'] = 2
+    for f in src['quiz_pathology']:
+        f['difficulty'] = 3
     out = {
         'generated_by': 'tools/anatomy/make_atlas_learning.py', 'date': common.TODAY,
         'note': '설명은 교재·강의자료를 읽고 자체 작성한 요약이다(원문 아님). 전문가 검토 전. 근거 = 자료 별칭 + 쪽.',
         'refs': {k: {'label': v['label'], 'type': v['source_type'], 'subject': v['subject']} for k, v in ev.items()},
         'organs': organs, 'groups': groups, 'by_id': by_id, 'mechanisms': mechanisms, 'pathology_pairs': pairs, 'presets': presets, 'explode_sets': explode_sets,
-        'quiz': {'structures': structures, 'relations': relations, 'sequences': seqs, 'functions': src['quiz_function'], 'pathology': src['quiz_pathology'],
+        'quiz': {'structures': structures, 'relations': relations, 'sequences': seqs, 'functions': src['quiz_function'], 'pathology': src['quiz_pathology'], 'mechanisms': mech_q,
                  'note': '식별·위치 문제는 한글 이름이 확정된(Registry) 구조만 쓴다. 같은 이름 구조·정답이 여럿인 관계 문제는 뺐다.'},
         'stats': {'skull_parts': len(skull), 'organs': len(organs), 'quiz_structures': len(structures), 'quiz_locatable': sum(1 for s in structures if s['locatable']),
                   'quiz_relations': len(relations), 'quiz_sequences': len(seqs), 'quiz_functions': len(src['quiz_function']), 'quiz_pathology': len(src['quiz_pathology']),
+                  'quiz_mechanisms': len(mech_q), 'quiz_by_level': {str(l): sum(1 for x in structures + relations + seqs + src['quiz_function'] + src['quiz_pathology'] + mech_q if x['difficulty'] == l) for l in (1, 2, 3)},
                   'atlas_structures': len(S), 'atlas_ko_named': sum(1 for s in S if s.get('name_ko_status') in ('REGISTRY', 'DERIVED_SIDE_PREFIX'))},
     }
     if errors:

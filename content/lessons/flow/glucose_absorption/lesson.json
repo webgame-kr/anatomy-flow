@@ -1,0 +1,450 @@
+{
+ "version": 2,
+ "id": "mx.glucose_absorption",
+ "content_version": "1.0.0",
+ "title": "포도당의 소화·흡수: 위에서 간까지",
+ "system": "소화기계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/glucose_absorption/scene.json",
+  "animations": "content/lessons/flow/glucose_absorption/animations.json"
+ },
+ "actor_id": "act.glucose_absorption",
+ "start": "n.glucose_absorption.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "form": "다당류·이당류",
+  "place": "위"
+ },
+ "variable_labels": {
+  "form": "탄수화물 형태",
+  "place": "위치"
+ },
+ "mechanism_id": "mx.C_glucose_absorption",
+ "objectives": [
+  "탄수화물이 단당류가 되어 창자융모 상피를 지나 간문맥으로 들어가는 순서와 운반 방식을 설명한다."
+ ],
+ "subjects": [
+  "해부학",
+  "생리학"
+ ],
+ "limits": "효소 반응 속도와 흡수량은 계산하지 않는다. 막 모형의 GLUT1은 촉진확산 운반체의 예시이며 창자 바닥쪽 운반체 종류를 뜻하지 않는다.",
+ "required_models": [
+  "fu.stomach_section",
+  "fu.villus",
+  "mem.plasma_membrane_transport",
+  "fu.hepatic_lobule"
+ ],
+ "evidence_refs": [
+  "R.A16 p16, p19",
+  "R.A16 p20",
+  "R.A16 p9",
+  "R.AS2 p166",
+  "R.D p18",
+  "R.D p21, p26"
+ ],
+ "verification_note": "학습 목표: 탄수화물이 단당류가 되어 창자융모 상피를 지나 간문맥으로 들어가는 순서와 운반 방식을 설명한다. 제한: 효소 반응 속도와 흡수량은 계산하지 않는다. 막 모형의 GLUT1은 촉진확산 운반체의 예시이며 창자 바닥쪽 운반체 종류를 뜻하지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.A16 p16, p19, R.A16 p20, R.A16 p9, R.AS2 p166, R.D p18, R.D p21, p26",
+ "nodes": [
+  {
+   "node_id": "n.glucose_absorption.1",
+   "name_ko": "들문",
+   "name_en": "cardia",
+   "accepted_answers": [
+    "들문",
+    "분문",
+    "cardia"
+   ],
+   "prompt": "식도의 음식덩이가 위로 들어오는 부위는?",
+   "reason_prompt": "식도와 위가 이어지는 곳은?",
+   "explanation": "들문을 지나 위 내강으로 들어온다.",
+   "hint": "위의 입구",
+   "anatomical_id": "fu.stomach_section.cardia",
+   "checkpoint_id": "cp.glucose_absorption.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p9"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.glucose_absorption.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.glucose_absorption.2",
+   "name_ko": "날문조임근",
+   "name_en": "pylorus",
+   "accepted_answers": [
+    "날문조임근",
+    "유문괄약근",
+    "날문",
+    "유문",
+    "pyloric sphincter",
+    "pylorus"
+   ],
+   "prompt": "미즙이 샘창자로 나가는 것을 조절하는, 위 끝의 두꺼운 돌림근육은?",
+   "reason_prompt": "위와 샘창자 사이에서 내용물 배출을 조절하는 것은?",
+   "explanation": "날문의 돌림근육이 두꺼워진 조임근이다.",
+   "hint": "위의 출구",
+   "anatomical_id": "fu.stomach_section.pyloric_sphincter",
+   "checkpoint_id": "cp.glucose_absorption.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p9"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "샘창자"
+    }
+   ]
+  },
+  {
+   "node_id": "n.glucose_absorption.3",
+   "name_ko": "이자 아밀라아제",
+   "name_en": "pancreatic amylase",
+   "accepted_answers": [
+    "이자 아밀라아제",
+    "이자아밀라아제",
+    "췌장 아밀라아제",
+    "췌장아밀라아제",
+    "아밀라아제",
+    "amylase",
+    "pancreatic amylase"
+   ],
+   "prompt": "창자 내강에서 다당류를 더 짧은 당으로 자르는 이자의 효소는?",
+   "reason_prompt": "침샘 효소와 같은 이름을 가진, 이자가 분비하는 탄수화물 소화효소는?",
+   "explanation": "침샘과 이자의 아밀라아제가 다당류를 이당류·삼당류로 나눈다.",
+   "hint": "녹말 분해 효소",
+   "anatomical_id": "fu.villus.lumen",
+   "checkpoint_id": "cp.glucose_absorption.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20",
+     "R.D p18"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "form",
+     "value": "이당류·삼당류"
+    },
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "창자 내강"
+    }
+   ]
+  },
+  {
+   "node_id": "n.glucose_absorption.4",
+   "name_ko": "솔가장자리",
+   "name_en": "brush border",
+   "accepted_answers": [
+    "솔가장자리",
+    "브러시보더",
+    "쇄자연",
+    "brush border",
+    "미세융모"
+   ],
+   "prompt": "말타아제·설탕분해효소·젖당분해효소가 있는, 흡수세포의 표면은?",
+   "reason_prompt": "이당류가 단당류로 잘리는 곳은?",
+   "explanation": "솔가장자리 효소가 이당류를 단당류로 나눈다.",
+   "hint": "미세융모가 빽빽한 면",
+   "anatomical_id": "fu.villus.cells_entero",
+   "checkpoint_id": "cp.glucose_absorption.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20",
+     "R.D p21, p26"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "form",
+     "value": "단당류(포도당)"
+    }
+   ]
+  },
+  {
+   "node_id": "n.glucose_absorption.5",
+   "name_ko": "공동수송",
+   "name_en": "cotransport",
+   "accepted_answers": [
+    "공동수송",
+    "이차능동수송",
+    "이차 능동수송",
+    "공동 수송",
+    "cotransport"
+   ],
+   "prompt": "흡수세포가 포도당을 Na⁺과 함께 세포 안으로 들이는 방식은?",
+   "reason_prompt": "Na⁺ 농도 차이를 이용해 포도당을 옮기는 방식은?",
+   "explanation": "단당류는 촉진확산과 공동수송으로 흡수세포에 들어간다.",
+   "hint": "함께 수송",
+   "anatomical_id": "mem.plasma_membrane_transport.sglt1",
+   "checkpoint_id": "cp.glucose_absorption.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "흡수세포 안"
+    }
+   ]
+  },
+  {
+   "node_id": "n.glucose_absorption.6",
+   "name_ko": "촉진확산",
+   "name_en": "facilitated diffusion",
+   "accepted_answers": [
+    "촉진확산",
+    "촉진 확산",
+    "facilitated diffusion"
+   ],
+   "prompt": "세포 안에 높아진 포도당이 운반체를 통해 에너지 없이 혈액 쪽으로 나가는 방식은?",
+   "reason_prompt": "농도가 높은 쪽에서 낮은 쪽으로 운반체를 통해 이동하는 방식은?",
+   "explanation": "바닥쪽 막에서는 촉진확산으로 사이질액과 모세혈관으로 나간다.",
+   "hint": "운반체를 쓰는 확산",
+   "anatomical_id": "mem.plasma_membrane_transport.glut1",
+   "checkpoint_id": "cp.glucose_absorption.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.glucose_absorption.7",
+   "name_ko": "모세혈관",
+   "name_en": "capillary",
+   "accepted_answers": [
+    "모세혈관",
+    "창자의 모세혈관",
+    "capillary"
+   ],
+   "prompt": "단당류와 아미노산이 들어가는 창자융모 속 혈관은? (지질은 암죽관)",
+   "reason_prompt": "지질과 달리 단당류가 들어가는 관은?",
+   "explanation": "탄수화물과 아미노산은 모세혈관으로, 지질은 암죽미립이 되어 암죽관으로 들어간다.",
+   "hint": "암죽관이 아닌 쪽",
+   "anatomical_id": "fu.villus.capillaries_0",
+   "checkpoint_id": "cp.glucose_absorption.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "창자융모 모세혈관"
+    }
+   ]
+  },
+  {
+   "node_id": "n.glucose_absorption.8",
+   "name_ko": "간문맥",
+   "name_en": "hepatic portal vein",
+   "accepted_answers": [
+    "간문맥",
+    "문맥",
+    "portal vein",
+    "hepatic portal vein"
+   ],
+   "prompt": "창자에서 흡수한 영양소를 간으로 나르는 정맥은?",
+   "reason_prompt": "모세혈관에서 다시 모세혈관으로 이어지는, 간으로 가는 정맥은?",
+   "explanation": "간문맥의 가지는 간세동이에서 굴모세혈관으로 이어진다.",
+   "hint": "간의 문",
+   "anatomical_id": "fu.hepatic_lobule.portal_vein",
+   "checkpoint_id": "cp.glucose_absorption.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p16, p19"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "간문맥"
+    }
+   ]
+  },
+  {
+   "node_id": "n.glucose_absorption.9",
+   "name_ko": "글리코겐",
+   "name_en": "glycogen",
+   "accepted_answers": [
+    "글리코겐",
+    "당원",
+    "glycogen"
+   ],
+   "prompt": "간세포가 남는 포도당을 저장하는 형태는?",
+   "reason_prompt": "인슐린이 있을 때 간에서 포도당이 바뀌어 저장되는 것은?",
+   "explanation": "대부분의 포도당은 글리코겐으로 바뀌어 간이나 근육에 저장되거나 지방으로 바뀐다.",
+   "hint": "동물의 녹말",
+   "anatomical_id": "fu.hepatic_lobule.central_vein",
+   "checkpoint_id": "cp.glucose_absorption.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS2 p166"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "form",
+     "value": "글리코겐으로 저장"
+    },
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "간세포"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.glucose_absorption.1",
+   "source_node": "n.glucose_absorption.1",
+   "target_node": "n.glucose_absorption.2",
+   "path_id": "p.glucose_absorption.1",
+   "checkpoint_id": "cp.glucose_absorption.2",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.2"
+  },
+  {
+   "edge_id": "e.glucose_absorption.2",
+   "source_node": "n.glucose_absorption.2",
+   "target_node": "n.glucose_absorption.3",
+   "path_id": "p.glucose_absorption.2",
+   "checkpoint_id": "cp.glucose_absorption.3",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.3"
+  },
+  {
+   "edge_id": "e.glucose_absorption.3",
+   "source_node": "n.glucose_absorption.3",
+   "target_node": "n.glucose_absorption.4",
+   "path_id": "p.glucose_absorption.3",
+   "checkpoint_id": "cp.glucose_absorption.4",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.4"
+  },
+  {
+   "edge_id": "e.glucose_absorption.4",
+   "source_node": "n.glucose_absorption.4",
+   "target_node": "n.glucose_absorption.5",
+   "path_id": "p.glucose_absorption.4",
+   "checkpoint_id": "cp.glucose_absorption.5",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.5"
+  },
+  {
+   "edge_id": "e.glucose_absorption.5",
+   "source_node": "n.glucose_absorption.5",
+   "target_node": "n.glucose_absorption.6",
+   "path_id": "p.glucose_absorption.5",
+   "checkpoint_id": "cp.glucose_absorption.6",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.6"
+  },
+  {
+   "edge_id": "e.glucose_absorption.6",
+   "source_node": "n.glucose_absorption.6",
+   "target_node": "n.glucose_absorption.7",
+   "path_id": "p.glucose_absorption.6",
+   "checkpoint_id": "cp.glucose_absorption.7",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.7"
+  },
+  {
+   "edge_id": "e.glucose_absorption.7",
+   "source_node": "n.glucose_absorption.7",
+   "target_node": "n.glucose_absorption.8",
+   "path_id": "p.glucose_absorption.7",
+   "checkpoint_id": "cp.glucose_absorption.8",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.8"
+  },
+  {
+   "edge_id": "e.glucose_absorption.8",
+   "source_node": "n.glucose_absorption.8",
+   "target_node": "n.glucose_absorption.9",
+   "path_id": "p.glucose_absorption.8",
+   "checkpoint_id": "cp.glucose_absorption.9",
+   "duration": 1500,
+   "timeline_id": "tl.glucose_absorption.9"
+  }
+ ],
+ "complete": {
+  "node": "n.glucose_absorption.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

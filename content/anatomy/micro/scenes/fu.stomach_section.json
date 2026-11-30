@@ -1,0 +1,158 @@
+{
+ "scene_id": "micro:fu.stomach_section",
+ "scene_name": "위 내부(부위·위주름·벽 층) — stomach, opened",
+ "level": "ORGAN_PART",
+ "anatomical_system": "digestive",
+ "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면; 교육용 개념 모델. 근거: 교재 그림 16-8(a 부위, c 벽 층: 점막·점막밑층·빗·돌림·세로근육·장막). 벽 두께는 보이게 키웠다",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.stomach_section.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.stomach_section.anchors.json",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.stomach_section",
+  "level": "ORGAN_PART",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-stomach-section",
+   "url": "assets/anatomy/micro/functional-units/fu.stomach_section.glb",
+   "load": "lazy",
+   "layers": [
+    "stomach_wall_layers",
+    "stomach_regions",
+    "stomach_mucosa",
+    "stomach_tubes",
+    "stomach_lumen"
+   ],
+   "bytes": 194624,
+   "triangles": 67072
+  }
+ ],
+ "layers": [
+  {
+   "id": "stomach_wall_layers",
+   "name_ko": "위벽 층",
+   "groups": [
+    "stomach_wall_layers"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "stomach_regions",
+   "name_ko": "위 부위(바깥면)",
+   "groups": [
+    "stomach_regions"
+   ],
+   "visible": true,
+   "opacity": 0.92,
+   "system": null,
+   "structures": 8
+  },
+  {
+   "id": "stomach_mucosa",
+   "name_ko": "위주름·위샘 입구",
+   "groups": [
+    "stomach_mucosa"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "stomach_tubes",
+   "name_ko": "식도·샘창자",
+   "groups": [
+    "stomach_tubes"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "stomach_lumen",
+   "name_ko": "내강(표시)",
+   "groups": [
+    "stomach_lumen"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

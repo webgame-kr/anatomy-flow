@@ -29,9 +29,9 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
   const sz = new THREE.Vector3();
 
   function text(s) {
-    if (mode === 'ko') return s.name_ko;
-    if (mode === 'en') return s.name_en;
-    return `${s.name_ko} · ${s.name_en}`;
+    if (mode === 'en' || s.name_ko === s.name_en) return s.name_en;
+    if (mode === 'ko') return s.name_ko + (s.name_pending ? '†' : '');
+    return `${s.name_ko}${s.name_pending ? '†' : ''} · ${s.name_en}`;
   }
 
   function element(id) {

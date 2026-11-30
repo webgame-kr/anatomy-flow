@@ -2678,7 +2678,8 @@
    "parents": [
     "fu.kidney_section",
     "atlas:reg.right_kidney",
-    "atlas:reg.left_kidney"
+    "atlas:reg.left_kidney",
+    "fu.kidney_hra"
    ],
    "children": [
     "fu.proximal_tubule_section",
@@ -2780,7 +2781,8 @@
    "parents": [
     "atlas:reg.right_kidney",
     "atlas:reg.left_kidney",
-    "atlas:ana.kidney"
+    "atlas:ana.kidney",
+    "fu.kidney_hra"
    ],
    "children": [
     "fu.nephron"
@@ -3011,7 +3013,8 @@
    "registry_id": "ana.wall_of_small_intestine",
    "parents": [
     "atlas:ana.jejunum",
-    "atlas:ana.esophagus"
+    "atlas:ana.esophagus",
+    "fu.stomach_section"
    ],
    "children": [
     "fu.villus",
@@ -3045,7 +3048,8 @@
    "condition": "NORMAL",
    "registry_id": "ana.gastric_gland",
    "parents": [
-    "atlas:ana.stomach"
+    "atlas:ana.stomach",
+    "fu.stomach_section"
    ],
    "children": [
     "cell.chief",
@@ -3429,7 +3433,9 @@
    ],
    "condition": "NORMAL",
    "registry_id": "ana.ovarian_follicle",
-   "parents": [],
+   "parents": [
+    "fu.uterus_section"
+   ],
    "children": [
     "cell.cuboidal_epithelial",
     "cell.oocyte",
@@ -3459,7 +3465,9 @@
    ],
    "condition": "NORMAL",
    "registry_id": "ana.endometrium",
-   "parents": [],
+   "parents": [
+    "fu.uterus_section"
+   ],
    "children": [],
    "mechanisms": [],
    "bytes": 18472,
@@ -3482,7 +3490,9 @@
    ],
    "condition": "NORMAL",
    "registry_id": "ana.chorionic_villus",
-   "parents": [],
+   "parents": [
+    "fu.uterus_section"
+   ],
    "children": [],
    "mechanisms": [],
    "bytes": 14848,
@@ -3794,6 +3804,313 @@
    ],
    "bytes": 114868,
    "triangles": 19220
+  },
+  {
+   "id": "fu.kidney_hra",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "콩팥 내부(실제 영상 기반, HRA)",
+   "en": "left kidney internal structure (HRA)",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "IMAGING_DERIVED",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "reg.left_kidney",
+   "parents": [
+    "atlas:reg.left_kidney",
+    "atlas:reg.right_kidney",
+    "atlas:ana.kidney"
+   ],
+   "children": [
+    "fu.kidney_section",
+    "fu.nephron"
+   ],
+   "mechanisms": [
+    "mx.E_urine_formation"
+   ],
+   "bytes": 310364,
+   "triangles": 109750
+  },
+  {
+   "id": "fu.female_pelvis_hra",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "여성 골반 장기(실제 영상 기반, HRA)",
+   "en": "female pelvic organs (HRA)",
+   "systems": [
+    "reproductive",
+    "urinary"
+   ],
+   "model_origin": "IMAGING_DERIVED",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.female_reproductive_system",
+   "parents": [
+    "atlas:ana.bony_pelvis",
+    "atlas:ana.urinary_bladder"
+   ],
+   "children": [
+    "fu.bladder_female_hra",
+    "fu.female_sagittal",
+    "fu.uterus_section"
+   ],
+   "mechanisms": [
+    "mx.Q_reproductive"
+   ],
+   "bytes": 530552,
+   "triangles": 213778
+  },
+  {
+   "id": "fu.bladder_female_hra",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "방광(여성, 실제 영상 기반, HRA)",
+   "en": "female urinary bladder (HRA)",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "IMAGING_DERIVED",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.urinary_bladder",
+   "parents": [
+    "atlas:ana.urinary_bladder",
+    "fu.female_pelvis_hra"
+   ],
+   "children": [
+    "fu.bladder_section"
+   ],
+   "mechanisms": [
+    "mx.G_micturition"
+   ],
+   "bytes": 77996,
+   "triangles": 41290
+  },
+  {
+   "id": "fu.bladder_male_hra",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "방광(남성, 실제 영상 기반, HRA)",
+   "en": "male urinary bladder (HRA)",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "IMAGING_DERIVED",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.urinary_bladder",
+   "parents": [
+    "atlas:ana.urinary_bladder"
+   ],
+   "children": [
+    "fu.bladder_section"
+   ],
+   "mechanisms": [
+    "mx.G_micturition"
+   ],
+   "bytes": 33756,
+   "triangles": 10073
+  },
+  {
+   "id": "fu.bladder_section",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "방광 내부(벽 층·방광삼각·조임근)",
+   "en": "urinary bladder, opened",
+   "systems": [
+    "urinary"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.urinary_bladder",
+   "parents": [
+    "atlas:ana.urinary_bladder",
+    "fu.bladder_female_hra",
+    "fu.bladder_male_hra"
+   ],
+   "children": [],
+   "mechanisms": [
+    "mx.G_micturition"
+   ],
+   "bytes": 99536,
+   "triangles": 30716
+  },
+  {
+   "id": "fu.stomach_section",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "위 내부(부위·위주름·벽 층)",
+   "en": "stomach, opened",
+   "systems": [
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.stomach",
+   "parents": [
+    "atlas:ana.stomach"
+   ],
+   "children": [
+    "fu.gastric_gland",
+    "fu.gi_wall"
+   ],
+   "mechanisms": [
+    "mx.C_glucose_absorption"
+   ],
+   "bytes": 194624,
+   "triangles": 67072
+  },
+  {
+   "id": "fu.uterus_section",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "자궁·자궁관·난소 단면",
+   "en": "uterus, uterine tube and ovary, opened",
+   "systems": [
+    "reproductive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.uterus",
+   "parents": [
+    "fu.female_pelvis_hra"
+   ],
+   "children": [
+    "fu.endometrium",
+    "fu.ovarian_follicles",
+    "fu.placental_villus"
+   ],
+   "mechanisms": [
+    "mx.Q_reproductive"
+   ],
+   "bytes": 143468,
+   "triangles": 36116
+  },
+  {
+   "id": "fu.female_sagittal",
+   "level": "ORGAN_PART",
+   "group": "units",
+   "group_ko": "",
+   "ko": "여성 골반 시상단면(바깥생식기관·방광·곧창자)",
+   "en": "female pelvis, sagittal section",
+   "systems": [
+    "reproductive",
+    "urinary",
+    "digestive"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.female_reproductive_system",
+   "parents": [
+    "fu.female_pelvis_hra"
+   ],
+   "children": [],
+   "mechanisms": [],
+   "bytes": 36540,
+   "triangles": 2468
+  },
+  {
+   "id": "fu.organ_of_corti",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "코르티기관(나선기관)",
+   "en": "organ of Corti",
+   "systems": [
+    "nervous"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.spiral_organ_of_cochlea",
+   "parents": [
+    "atlas:ana.vestibulo_auditory_system",
+    "atlas:ana.cochlear_nerve"
+   ],
+   "children": [],
+   "mechanisms": [
+    "mx.L_sensory"
+   ],
+   "bytes": 113340,
+   "triangles": 40260
+  },
+  {
+   "id": "fu.growth_plate",
+   "level": "FUNCTIONAL_UNIT",
+   "group": "units",
+   "group_ko": "",
+   "ko": "성장판(성장기 뼈) · 닫힌 성장판 비교",
+   "en": "epiphyseal growth plate",
+   "systems": [
+    "skeletal"
+   ],
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification": "EXPERT_REVIEW_PENDING",
+   "checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "registry_id": "ana.growth_plate_cartilage",
+   "parents": [
+    "atlas:ana.femur",
+    "atlas:ana.tibia"
+   ],
+   "children": [],
+   "mechanisms": [
+    "mx.O_growth_plate"
+   ],
+   "bytes": 63312,
+   "triangles": 20900
   },
   {
    "id": "mol.hemoglobin_deoxy",

@@ -1,0 +1,457 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.vision_balance",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.vision_balance.1",
+   "name_ko": "신경절세포 → 색소상피",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/vitreous_side",
+     "position": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/pigment_epithelium",
+     "position": [
+      0.0,
+      2.075,
+      0.525
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.vision_balance.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "색소상피",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.2",
+   "name_ko": "색소상피 → 막대세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/pigment_epithelium",
+     "position": [
+      0.0,
+      2.075,
+      0.525
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/pigment_epithelium",
+     "position": [
+      0.0,
+      1.75,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "막대세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.3",
+   "name_ko": "막대세포 → 로돕신",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/pigment_epithelium",
+     "position": [
+      0.0,
+      1.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/vitreous_side",
+     "position": [
+      0.0,
+      -0.325,
+      0.525
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "로돕신",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.4",
+   "name_ko": "로돕신 → 원뿔세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/vitreous_side",
+     "position": [
+      0.0,
+      -0.325,
+      0.525
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/pigment_epithelium",
+     "position": [
+      0.0,
+      1.75,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "원뿔세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.5",
+   "name_ko": "원뿔세포 → 양극세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/pigment_epithelium",
+     "position": [
+      0.0,
+      1.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/amacrine_cells",
+     "position": [
+      0.25,
+      0.15,
+      -0.0256
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "양극세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.6",
+   "name_ko": "양극세포 → 시각신경",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/amacrine_cells",
+     "position": [
+      0.25,
+      0.15,
+      -0.0256
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/ganglion_axons_optic_nerve",
+     "position": [
+      0.2989,
+      -0.1251,
+      0.0158
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "시각신경",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.7",
+   "name_ko": "시각신경 → 평형모래막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-retina/ganglion_axons_optic_nerve",
+     "position": [
+      0.2989,
+      -0.1251,
+      0.0158
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vestibular-macula/otolithic_membrane",
+     "position": [
+      0.0,
+      1.025,
+      0.7
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "평형모래막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.8",
+   "name_ko": "평형모래막 → 이석",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vestibular-macula/otolithic_membrane",
+     "position": [
+      0.0,
+      1.025,
+      0.7
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vestibular-macula/otolithic_membrane",
+     "position": [
+      0.0,
+      1.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "이석",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.9",
+   "name_ko": "이석 → 타원주머니",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vestibular-macula/otolithic_membrane",
+     "position": [
+      0.0,
+      1.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vestibular-macula/otolithic_membrane",
+     "position": [
+      0.0,
+      1.025,
+      0.7
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "타원주머니",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.vision_balance.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.vision_balance.10",
+   "name_ko": "타원주머니 → 안뜰신경",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vestibular-macula/otolithic_membrane",
+     "position": [
+      0.0,
+      1.025,
+      0.7
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vestibular-macula/vestibular_nerve_fibers",
+     "position": [
+      0.0217,
+      -0.5321,
+      0.021
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.vision_balance.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "안뜰신경",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

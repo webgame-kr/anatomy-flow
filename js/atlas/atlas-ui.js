@@ -23,6 +23,7 @@ const ICON = {
   compare: '<rect x="3" y="5" width="7.5" height="14" rx="1"/><rect x="13.5" y="5" width="7.5" height="14" rx="1"/>',
   route: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18c6 0 4-12 10-12"/>',
   motion: '<path d="M3 12h3l2.5-6 4 12 3-8 1.5 2H21"/>',
+  multi: '<rect x="4" y="4" width="9" height="9" rx="1"/><rect x="11" y="11" width="9" height="9" rx="1"/>',
   view: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
   reset: '<path d="M4 12a8 8 0 1 0 8-8H8"/><path d="M8 1L5 4l3 3"/>',
 };
@@ -152,9 +153,9 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
 
   // ---------- 하단 도구 막대 ----------
   const TOOLS = [['rotate', '회전', 'desk'], ['pan', '이동', 'desk'], ['zoomin', '확대', 'desk'], ['zoomout', '축소', 'desk'], '|',
-    ['isolate', '격리', 'desk'], ['hide', '숨기기', ''], ['opacity', '투명', 'desk'], '|',
+    ['multi', '다중', ''], ['isolate', '격리', 'desk'], ['hide', '숨기기', ''], ['opacity', '투명', 'desk'], '|',
     ['dissect', '해부', ''], ['section', '단면', ''], ['explode', '분해', ''], ['compare', '비교', ''], ['route', '경로', ''], ['motion', '움직임', ''], '|', ['view', '보기', ''], ['reset', '초기화', '']];
-  const TIP = { rotate: '드래그로 회전(기본)', pan: '드래그로 화면 이동', zoomin: '확대', zoomout: '축소', isolate: '선택 구조만 보기', hide: '선택 구조 숨기기/보이기', opacity: '선택 구조 투명도',
+  const TIP = { multi: '다중 선택 모드(Ctrl/Cmd 클릭으로도 추가)', rotate: '드래그로 회전(기본)', pan: '드래그로 화면 이동', zoomin: '확대', zoomout: '축소', isolate: '선택 구조만 보기', hide: '선택 구조 숨기기/보이기', opacity: '선택 구조 투명도',
     dissect: '가상 해부(보이기 상태만 바꿈)', section: '단면(시상·관상·수평·사용자)', explode: '분해 관찰(원래 위치로 복원 가능)', compare: '정상·병태 비교', route: '경로 탐색·재생', motion: '심장·호흡·신호·물질 이동 시연', view: '부위·방향 보기', reset: '처음 상태로' };
   const bar = $('toolbar');
   for (const t of TOOLS) {
@@ -192,10 +193,51 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     if (id === 'rotate' || id === 'pan') { setNavMode(id); return; }
     if (id === 'zoomin') { zoom(0.75); return; }
     if (id === 'zoomout') { zoom(1.33); return; }
+    if (id === 'multi') { manager.setMultiMode(!manager.multiMode); if (manager.multiMode && sel && !manager.multiList().length) manager.toggleMulti(sel); press('multi', manager.multiMode); renderLayers(); renderMulti(); return; }
     if (id === 'isolate') { if (!sel) return needSel(); materials.isolatedId ? manager.restoreAll() : manager.isolate(sel); press('isolate', !!materials.isolatedId); return; }
     if (id === 'hide') { if (!sel) return needSel(); manager.setStructureVisible(sel, manager.isHidden(sel)); return; }
     if (id === 'reset') { await resetAll(); return; }
     openPanel(tool === id ? null : id);
+  }
+  // ---------- STEP 05-G 다중 선택 목록 ----------
+  const mbox = document.createElement('div');
+  mbox.id = 'multi-box';
+  mbox.hidden = true;
+  mbox.setAttribute('role', 'region');
+  mbox.setAttribute('aria-label', '다중 선택');
+  $('viewport').appendChild(mbox);
+  let cmpOpen = false;
+  function renderMulti() {
+    const ids = manager.multiList();
+    mbox.hidden = !(manager.multiMode || ids.length) || !!(E.quiz && E.quiz.active);
+    if (mbox.hidden) { cmpOpen = false; return; }
+    const st = { NOT_LOADED: '불러오기 전', MISSING: '모델 없음', PARTIAL: '일부' };
+    mbox.innerHTML = `<div class="mh"><b>다중 선택 ${ids.length}</b><button type="button" data-m="clear">선택 해제</button><button type="button" data-m="end" aria-label="다중 선택 끝내기">✕</button></div>`
+      + (ids.length ? `<ul>${ids.map((i) => { const s = anatomy.get(i); const t = anatomy.status(i); return `<li><button type="button" data-g="${esc(i)}">${esc(s.name_ko)}</button>${st[t] ? `<small>${st[t]}</small>` : manager.isHidden(i) ? '<small>숨김</small>' : ''}<button type="button" data-d="${esc(i)}" aria-label="${esc(s.name_ko)} 빼기">✕</button></li>`; }).join('')}</ul>
+      <div class="mb"><button type="button" data-m="only">선택만 보기</button><button type="button" data-m="ghost">나머지 흐리게</button><button type="button" data-m="hide">숨기기</button><button type="button" data-m="show">보이기</button><button type="button" data-m="fade">투명하게</button><button type="button" data-m="solid">불투명</button><button type="button" data-m="zoom">전체 확대</button><button type="button" data-m="cmp" aria-expanded="${cmpOpen}">비교</button><button type="button" data-m="restore">전체 복원</button></div>` : '<p class="muted">구조를 눌러 추가하세요. 왼쪽 목록의 체크박스도 쓸 수 있습니다.</p>');
+    if (cmpOpen && ids.length) {
+      const rows = [['영어', (s) => s.name_en0 || s.name_en], ['계통', (s) => s.anatomical_system || '-'], ['쪽', (s) => ({ LEFT: '왼쪽', RIGHT: '오른쪽', MIDLINE: '가운데', BILATERAL: '양쪽' }[s.laterality] || '-')], ['상위', (s) => (s.parent_id && anatomy.get(s.parent_id) ? anatomy.get(s.parent_id).name_ko : '-')],
+        ['모델 크기(mm)', (s) => { const b = anatomy.worldBox(s.anatomical_id); if (b.isEmpty()) return '-'; const z = b.getSize(new THREE.Vector3()); return manager.scene.micro ? '-' : `${[z.x, z.y, z.z].map((v) => Math.round(v * 1000)).join('×')}`; }], ['하위 구조', (s) => String((s.children || []).length)], ['한글 이름', (s) => (s.name_pending ? '검토 대기' : '확인')]];
+      mbox.insertAdjacentHTML('beforeend', `<div class="mc"><table><thead><tr><th></th>${ids.slice(0, 5).map((i) => `<th>${esc(anatomy.get(i).name_ko)}</th>`).join('')}</tr></thead><tbody>${rows.map(([k, f]) => `<tr><th>${k}</th>${ids.slice(0, 5).map((i) => `<td>${esc(f(anatomy.get(i)))}</td>`).join('')}</tr>`).join('')}</tbody></table>${ids.length > 5 ? '<p class="muted">앞의 5개만 비교합니다.</p>' : ''}<p class="note">모델 크기는 이 3D 모델의 경계 상자이며 정상 범위가 아닙니다.</p></div>`);
+    }
+    mbox.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => { manager.select(b.dataset.g); manager.focus(b.dataset.g); }));
+    mbox.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => manager.toggleMulti(b.dataset.d)));
+    mbox.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', async () => {
+      const k = b.dataset.m;
+      const now = manager.multiList();
+      if (k === 'clear') manager.clearMulti();
+      if (k === 'end') { manager.setMultiMode(false); manager.clearMulti(); press('multi', false); renderLayers(); }
+      if (k === 'only') { await manager.focusMany(now); manager.isolateMany(now); }
+      if (k === 'ghost') { await manager.focusMany(now); manager.ghostExcept(now); }
+      if (k === 'hide') manager.setStructuresVisible(now, false);
+      if (k === 'show') manager.setStructuresVisible(now, true);
+      if (k === 'fade') now.forEach((i) => manager.setStructureOpacity(i, 0.25));
+      if (k === 'solid') now.forEach((i) => manager.setStructureOpacity(i, 1));
+      if (k === 'zoom') await manager.focusMany(now);
+      if (k === 'cmp') cmpOpen = !cmpOpen;
+      if (k === 'restore') manager.restoreAll();
+      renderMulti();
+    }));
   }
   function needSel() { banner('먼저 구조를 선택하세요(3D 클릭·검색·목록).', 2500); }
 
@@ -258,12 +300,15 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
       <div class="row"><label><input type="radio" name="tp-sc" value="all" ${sec.scope === 'all' ? 'checked' : ''}> 전체</label><label><input type="radio" name="tp-sc" value="selected" ${sec.scope === 'selected' ? 'checked' : ''}> 선택 구조만</label></div>
       ${PLANES.map(([a, ko]) => `<div class="plane-row"><label><input type="checkbox" data-pl="${a}" ${sec.on[a] ? 'checked' : ''}> ${ko}</label><input type="range" min="0" max="100" value="${Math.round(sec.t[a] * 100)}" data-pt="${a}" aria-label="${ko} 위치"><label><input type="checkbox" data-pf="${a}" ${sec.flip[a] ? 'checked' : ''}> 반전</label></div>`).join('')}
       <div class="row"><button type="button" id="tp-sc-custom">현재 시점으로 자르기</button><button type="button" id="tp-sc-reset">단면 초기화</button><span id="tp-sc-val" class="muted"></span></div>
+      <div class="row"><label><input type="checkbox" id="tp-sc-cap" ${E.caps.enabled ? 'checked' : ''}> 단면 마개(실제 교차선)</label><span id="tp-sc-cst" class="muted" role="status"></span></div>
       <p class="note">단면은 모델 표면을 잘라 보여 줄 뿐이며 원본에 없는 내부 조직을 만들지 않습니다. 잘린 안쪽을 조직 색으로 칠한 면(마개)은 시각 보조이며 실제 절단면 조직이 아닙니다. 혈관·장관처럼 속이 빈 구조는 어두운 색으로 칠합니다(내강 데이터 없음). 여러 평면을 켜면 각 평면이 자른 부분을 모두 숨깁니다.</p>`;
     const upd = () => { $('tp-sc-val').textContent = applySection(); };
     p.querySelectorAll('[name=tp-sc]').forEach((r) => r.addEventListener('change', () => { sec.scope = r.value; upd(); }));
     p.querySelectorAll('[data-pl]').forEach((c) => c.addEventListener('change', () => { sec.on[c.dataset.pl] = c.checked; sec.custom = null; upd(); }));
     p.querySelectorAll('[data-pt]').forEach((r) => r.addEventListener('input', () => { sec.t[r.dataset.pt] = Number(r.value) / 100; sec.on[r.dataset.pt] = true; p.querySelector(`[data-pl="${r.dataset.pt}"]`).checked = true; sec.custom = null; upd(); }));
     p.querySelectorAll('[data-pf]').forEach((c) => c.addEventListener('change', () => { sec.flip[c.dataset.pf] = c.checked; upd(); }));
+    $('tp-sc-cap').addEventListener('change', (ev) => E.caps.setEnabled(ev.target.checked));
+    const capInfo = setInterval(() => { const el = $('tp-sc-cst'); if (!el) { clearInterval(capInfo); return; } const c = E.caps.stats; el.textContent = !E.caps.enabled ? '' : !c.done ? '마개 만드는 중…' : `마개 ${c.caps}개${c.hollow ? ` (속 빈 구조 ${c.hollow})` : ''}${c.open ? ` · 열린 메시 ${c.open}개는 채우지 않음` : ''}${c.skipped ? ` · 생략 ${c.skipped}` : ''}`; }, 300);
     $('tp-sc-custom').addEventListener('click', () => {
       const n = new THREE.Vector3();
       viewport.camera.getWorldDirection(n);
@@ -529,7 +574,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     nav.querySelectorAll('[data-v]').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); pushNav(); manager.view(a.dataset.v); }));
     nav.querySelectorAll('[data-s]').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); goStructure(a.dataset.s); }));
   }
-  function atlasName(id) { const o = learning && learning.organs.find((k) => k.ids.includes(id)); return (E.atlasNames && E.atlasNames[id]) || (o && o.title) || id; }
+  function atlasName(id) { const o = learning && learning.organs.find((k) => k.ids.includes(id)); const t = E.terms && E.terms.get(id); if (t && t.s) return t.s; return (E.atlasNames && E.atlasNames[id]) || (o && o.title) || id; }
 
   // 모델 불러오기 상태(진행·실패·다시 시도)
   const loadingSet = new Set();
@@ -571,11 +616,12 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); dissection.undo().then(() => renderLayers()); }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); dissection.redo().then(() => renderLayers()); }
     if (ev.key === 'Backspace' && !ev.ctrlKey) { backNav(); }
+    if (ev.key === 'Escape' && manager.multiList().length) manager.clearMulti();
     if (ev.key === '/') { ev.preventDefault(); $('search').focus(); }
   });
 
   return {
-    tick, compareHtml, pairOf: () => { const c = manager.scene && manager.scene.compare; return c ? pairs.find((k) => k.normal === manager.scene.micro.id && k.pathology === c.def.micro.id) : null; }, renderCrumbs, renderPresets, renderSaved, showTab, organFocus, clearOrganFocus, resetAll, banner, applyPreset, openPanel, pushNav,
+    tick, renderMulti, compareHtml, pairOf: () => { const c = manager.scene && manager.scene.compare; return c ? pairs.find((k) => k.normal === manager.scene.micro.id && k.pathology === c.def.micro.id) : null; }, renderCrumbs, renderPresets, renderSaved, showTab, organFocus, clearOrganFocus, resetAll, banner, applyPreset, openPanel, pushNav,
     setRouteUI(r) { routeUI = r; },
     setHomeDistance() { homeDist = viewport.camera.position.distanceTo(controls.target); },
     // 3D 클릭을 가상 해부가 먼저 쓰는지

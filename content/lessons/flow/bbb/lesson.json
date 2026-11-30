@@ -1,0 +1,368 @@
+{
+ "version": 2,
+ "id": "mx.bbb",
+ "content_version": "1.0.0",
+ "title": "혈액뇌장벽: 막히는 길과 지나는 길",
+ "system": "신경계·감각",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/bbb/scene.json",
+  "animations": "content/lessons/flow/bbb/animations.json"
+ },
+ "actor_id": "act.bbb",
+ "start": "n.bbb.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "route": "혈액 안"
+ },
+ "variable_labels": {
+  "route": "물질의 길"
+ },
+ "mechanism_id": "mx.M_bbb",
+ "objectives": [
+  "혈액뇌장벽의 구성과 물질이 지날 수 있는 길·없는 길을 구분한다."
+ ],
+ "subjects": [
+  "해부학",
+  "약리학"
+ ],
+ "limits": "약물별 투과 정도를 계산하지 않는다.",
+ "required_models": [
+  "fu.blood_brain_barrier"
+ ],
+ "evidence_refs": [
+  "R.N2 p11–12",
+  "R.N2 p12"
+ ],
+ "verification_note": "학습 목표: 혈액뇌장벽의 구성과 물질이 지날 수 있는 길·없는 길을 구분한다. 제한: 약물별 투과 정도를 계산하지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.N2 p11–12, R.N2 p12",
+ "nodes": [
+  {
+   "node_id": "n.bbb.1",
+   "name_ko": "모세혈관",
+   "name_en": "capillary",
+   "accepted_answers": [
+    "모세혈관",
+    "뇌모세혈관",
+    "capillary"
+   ],
+   "prompt": "혈액뇌장벽이 있는 혈관은?",
+   "reason_prompt": "뇌 조직과 혈액이 만나는 혈관은?",
+   "explanation": "뇌는 몸무게의 2%지만 혈액의 15%를 받는다.",
+   "hint": "가장 가는 혈관",
+   "anatomical_id": "fu.blood_brain_barrier.lumen",
+   "checkpoint_id": "cp.bbb.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N2 p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.bbb.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.bbb.2",
+   "name_ko": "내피세포",
+   "name_en": "endothelium",
+   "accepted_answers": [
+    "내피세포",
+    "혈관내피세포",
+    "endothelial cell",
+    "endothelium"
+   ],
+   "prompt": "장벽을 이루는 모세혈관 벽의 세포는?",
+   "reason_prompt": "치밀결합으로 서로 붙은 세포는?",
+   "explanation": "모세혈관 벽 내피세포들의 치밀결합이 장벽을 이룬다.",
+   "hint": "안쪽을 덮는",
+   "anatomical_id": "fu.blood_brain_barrier.endothelial_cells",
+   "checkpoint_id": "cp.bbb.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N2 p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.bbb.3",
+   "name_ko": "치밀결합",
+   "name_en": "tight junction",
+   "accepted_answers": [
+    "치밀결합",
+    "밀착연접",
+    "치밀이음부",
+    "tight junction"
+   ],
+   "prompt": "내피세포 사이 틈을 막는 이음부는?",
+   "reason_prompt": "세포 사이로 물질이 새지 않게 하는 구조는?",
+   "explanation": "치밀결합 때문에 세포 사이 틈으로 빠져나갈 수 없다.",
+   "hint": "빽빽한 결합",
+   "anatomical_id": "fu.blood_brain_barrier.tight_junctions",
+   "checkpoint_id": "cp.bbb.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N2 p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.bbb.4",
+   "name_ko": "없다",
+   "name_en": "no",
+   "accepted_answers": [
+    "없다",
+    "없음",
+    "못지나간다",
+    "못 지나간다",
+    "아니오",
+    "불가능",
+    "no"
+   ],
+   "prompt": "[판단] 물질이 내피세포 사이 틈으로 지날 수 있을까? (있다/없다)",
+   "reason_prompt": "[판단] 세포곁 경로는 열려 있을까? (있다/없다)",
+   "explanation": "혈액을 떠나는 물질은 틈으로 빠져나갈 수 없다.",
+   "hint": "막혀 있다",
+   "anatomical_id": "fu.blood_brain_barrier.tight_junctions",
+   "checkpoint_id": "cp.bbb.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N2 p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "route",
+     "value": "세포 사이: 막힘"
+    }
+   ]
+  },
+  {
+   "node_id": "n.bbb.5",
+   "name_ko": "세포통과",
+   "name_en": "transcellular",
+   "accepted_answers": [
+    "세포통과",
+    "세포를 통과",
+    "세포 통과",
+    "세포를 통과한다",
+    "세포 안",
+    "세포",
+    "transcellular"
+   ],
+   "prompt": "그래서 혈액을 떠나는 모든 물질이 지나야 하는 길은? (세포 사이 / 세포 통과)",
+   "reason_prompt": "남은 하나의 길은?",
+   "explanation": "모든 물질은 내피세포 자체를 통과해야 한다.",
+   "hint": "틈이 아닌",
+   "anatomical_id": "fu.blood_brain_barrier.endothelial_cells",
+   "checkpoint_id": "cp.bbb.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N2 p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "route",
+     "value": "세포 통과"
+    }
+   ]
+  },
+  {
+   "node_id": "n.bbb.6",
+   "name_ko": "바닥막",
+   "name_en": "basement membrane",
+   "accepted_answers": [
+    "바닥막",
+    "기저막",
+    "basement membrane"
+   ],
+   "prompt": "내피세포 바깥을 두르는 얇은 막은?",
+   "reason_prompt": "내피와 별아교세포 발 사이의 막은?",
+   "explanation": "내피세포 다음에 바닥막을 지난다.",
+   "hint": "세포 아래 막",
+   "anatomical_id": "fu.blood_brain_barrier.basement_membrane",
+   "checkpoint_id": "cp.bbb.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "바닥막 위치는 일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.bbb.7",
+   "name_ko": "별아교세포",
+   "name_en": "astrocyte",
+   "accepted_answers": [
+    "별아교세포",
+    "성상세포",
+    "성상교세포",
+    "astrocyte"
+   ],
+   "prompt": "혈관돌기로 모세혈관에 닿아 치밀결합을 만들도록 자극하는 신경아교세포는?",
+   "reason_prompt": "장벽 형성을 돕는 아교세포는?",
+   "explanation": "별아교세포가 혈관돌기로 모세혈관과 닿아 치밀결합 형성을 자극한다.",
+   "hint": "별 모양",
+   "anatomical_id": "fu.blood_brain_barrier.perivascular_feet",
+   "checkpoint_id": "cp.bbb.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N2 p11–12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.bbb.8",
+   "name_ko": "포도당",
+   "name_en": "glucose",
+   "accepted_answers": [
+    "포도당",
+    "글루코스",
+    "glucose"
+   ],
+   "prompt": "신경세포가 산소와 함께 지속적으로 공급받아야 하는 연료는?",
+   "reason_prompt": "뇌가 ATP를 만드는 데 쓰는 당은?",
+   "explanation": "뇌는 산소와 포도당의 20%를 쓴다.",
+   "hint": "혈당",
+   "anatomical_id": "fu.blood_brain_barrier.perivascular_feet",
+   "checkpoint_id": "cp.bbb.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N2 p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "route",
+     "value": "뇌 조직 도착"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.bbb.1",
+   "source_node": "n.bbb.1",
+   "target_node": "n.bbb.2",
+   "path_id": "p.bbb.1",
+   "checkpoint_id": "cp.bbb.2",
+   "duration": 1500,
+   "timeline_id": "tl.bbb.2"
+  },
+  {
+   "edge_id": "e.bbb.2",
+   "source_node": "n.bbb.2",
+   "target_node": "n.bbb.3",
+   "path_id": "p.bbb.2",
+   "checkpoint_id": "cp.bbb.3",
+   "duration": 1500,
+   "timeline_id": "tl.bbb.3"
+  },
+  {
+   "edge_id": "e.bbb.3",
+   "source_node": "n.bbb.3",
+   "target_node": "n.bbb.4",
+   "path_id": "p.bbb.3",
+   "checkpoint_id": "cp.bbb.4",
+   "duration": 1500,
+   "timeline_id": "tl.bbb.4"
+  },
+  {
+   "edge_id": "e.bbb.4",
+   "source_node": "n.bbb.4",
+   "target_node": "n.bbb.5",
+   "path_id": "p.bbb.4",
+   "checkpoint_id": "cp.bbb.5",
+   "duration": 1500,
+   "timeline_id": "tl.bbb.5"
+  },
+  {
+   "edge_id": "e.bbb.5",
+   "source_node": "n.bbb.5",
+   "target_node": "n.bbb.6",
+   "path_id": "p.bbb.5",
+   "checkpoint_id": "cp.bbb.6",
+   "duration": 1500,
+   "timeline_id": "tl.bbb.6"
+  },
+  {
+   "edge_id": "e.bbb.6",
+   "source_node": "n.bbb.6",
+   "target_node": "n.bbb.7",
+   "path_id": "p.bbb.6",
+   "checkpoint_id": "cp.bbb.7",
+   "duration": 1500,
+   "timeline_id": "tl.bbb.7"
+  },
+  {
+   "edge_id": "e.bbb.7",
+   "source_node": "n.bbb.7",
+   "target_node": "n.bbb.8",
+   "path_id": "p.bbb.7",
+   "checkpoint_id": "cp.bbb.8",
+   "duration": 1500,
+   "timeline_id": "tl.bbb.8"
+  }
+ ],
+ "complete": {
+  "node": "n.bbb.8"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

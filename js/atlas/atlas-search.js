@@ -4,7 +4,7 @@
 import { createRegistrySearch, MODEL_KO, LEVEL_KO } from '../anatomy/registry-search.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const norm = (t) => String(t || '').toLowerCase().replace(/[\s_\-·.,()'’:]/g, '');
+const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[\s_\-·.,()'’:†]/g, '');
 const STATUS_KO = { AVAILABLE: '모델 있음', PARTIAL: '일부만 있음', MISSING: '모델 없음', NOT_LOADED: '모델 있음', PARTLY_LOADED: '모델 있음' };
 export const SYSTEM_KO = { skeletal: '골격계', muscular: '근육계', nervous: '신경계·감각', cardiovascular: '심혈관계', respiratory: '호흡기계', digestive: '소화기계', urinary: '비뇨기계', endocrine: '내분비계', lymphatic_immune: '림프·면역계', integumentary: '외피계', reproductive: '생식계', unassigned: '미분류' };
 
@@ -20,7 +20,7 @@ export function createAtlasSearch({ E, state, learning, input, list, onMechanism
     for (const r of E.search.search(q, 10)) {
       const s = E.anatomy.get(r.id);
       const p = s && s.parent_id ? E.anatomy.get(s.parent_id) : null;
-      out.push({ kind: 'structure', id: r.id, ko: r.name_ko, en: r.name_en, meta: `${SYSTEM_KO[s.anatomical_system] || ''}${p ? ` · 상위 ${p.name_ko}` : ''} · ${STATUS_KO[r.status] || r.status}` });
+      out.push({ kind: 'structure', id: r.id, ko: r.name_ko, en: r.name_en, pending: s.name_pending, meta: `${r.matched === 'latin' ? `라틴어 ${r.matchedText} · ` : r.matched === 'alias' || r.matched === 'clinical' || r.matched === 'textbook' ? `${r.matchedText} · ` : ''}${SYSTEM_KO[s.anatomical_system] || ''}${p ? ` · 상위 ${p.name_ko}` : ''} · ${STATUS_KO[r.status] || r.status}` });
     }
     return out;
   }

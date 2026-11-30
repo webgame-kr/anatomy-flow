@@ -1,0 +1,137 @@
+{
+ "asset_id": "micro-fu-stomach-section",
+ "micro_id": "fu.stomach_section",
+ "file": "assets/anatomy/micro/functional-units/fu.stomach_section.glb",
+ "sha256": "caae9755d04a5d457bc5f2b8ea995da0f476f1c8e9256cdf0615300cbc071050",
+ "level": "ORGAN_PART",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+ "generator": {
+  "seed": 1306,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "stomach_section",
+   "um_per_m": 100000,
+   "seed": 1306
+  }
+ },
+ "components": [
+  {
+   "id": "fu.stomach_section.longitudinal",
+   "nodes": [
+    "longitudinal"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.circular",
+   "nodes": [
+    "circular"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.oblique",
+   "nodes": [
+    "oblique"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.submucosa",
+   "nodes": [
+    "submucosa"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.mucosa",
+   "nodes": [
+    "mucosa"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.fundus",
+   "nodes": [
+    "reg_fundus"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.body",
+   "nodes": [
+    "reg_body"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.antrum",
+   "nodes": [
+    "reg_antrum"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.canal",
+   "nodes": [
+    "reg_canal"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.pylorus",
+   "nodes": [
+    "reg_pylorus"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.rugae",
+   "nodes": [
+    "rugae"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.esophagus",
+   "nodes": [
+    "esophagus"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.cardia",
+   "nodes": [
+    "cardia"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.pyloric_sphincter",
+   "nodes": [
+    "pyloric_sphincter"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.duodenum",
+   "nodes": [
+    "duodenum"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.lumen",
+   "nodes": [
+    "lumen"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.greater_curvature",
+   "nodes": [
+    "greater_curvature"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.lesser_curvature",
+   "nodes": [
+    "lesser_curvature"
+   ]
+  },
+  {
+   "id": "fu.stomach_section.gastric_glands",
+   "nodes": [
+    "gastric_glands"
+   ]
+  }
+ ]
+}

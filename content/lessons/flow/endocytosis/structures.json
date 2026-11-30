@@ -1,0 +1,513 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "org.vesicle_traffic",
+   "name_ko": "세포내이입·세포외배출(소포 수송)",
+   "name_en": "endocytosis and exocytosis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.transport_vesicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.vesicle_traffic:membrane",
+   "layer_groups": [
+    "org.vesicle_traffic:membrane",
+    "org.vesicle_traffic:endocytosis",
+    "org.vesicle_traffic:exocytosis"
+   ],
+   "parent_id": null,
+   "children": [
+    "org.vesicle_traffic.plasma_membrane",
+    "org.vesicle_traffic.endocytic_vesicle",
+    "org.vesicle_traffic.clathrin_coat",
+    "org.vesicle_traffic.secretory_vesicle",
+    "org.vesicle_traffic.released_cargo"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "plasma_membrane"
+    },
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "endocytic_vesicle"
+    },
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "clathrin_coat"
+    },
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "secretory_vesicle_docking"
+    },
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "released_cargo"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-vesicle-traffic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 7256,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 5
+  },
+  {
+   "anatomical_id": "org.vesicle_traffic.plasma_membrane",
+   "name_ko": "세포막(단면 띠)",
+   "name_en": "plasma membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "org.vesicle_traffic:membrane",
+   "layer_groups": [
+    "org.vesicle_traffic:membrane"
+   ],
+   "parent_id": "org.vesicle_traffic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "plasma_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-vesicle-traffic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5120,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.vesicle_traffic.endocytic_vesicle",
+   "name_ko": "세포내이입 소포",
+   "name_en": "endocytic vesicle",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.vesicle_traffic:endocytosis",
+   "layer_groups": [
+    "org.vesicle_traffic:endocytosis"
+   ],
+   "parent_id": "org.vesicle_traffic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "endocytic_vesicle"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-vesicle-traffic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 528,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.vesicle_traffic.clathrin_coat",
+   "name_ko": "클라트린 피복(개념)",
+   "name_en": "clathrin coat",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.vesicle_traffic:endocytosis",
+   "layer_groups": [
+    "org.vesicle_traffic:endocytosis"
+   ],
+   "parent_id": "org.vesicle_traffic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "clathrin_coat"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-vesicle-traffic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.vesicle_traffic.secretory_vesicle",
+   "name_ko": "분비소포(막에 다가감)",
+   "name_en": "secretory vesicle",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.secretory_vesicle",
+   "go_id": "GO:0099503",
+   "anatomical_system": null,
+   "anatomical_group": "org.vesicle_traffic:exocytosis",
+   "layer_groups": [
+    "org.vesicle_traffic:exocytosis"
+   ],
+   "parent_id": "org.vesicle_traffic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "secretory_vesicle_docking"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-vesicle-traffic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 528,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.vesicle_traffic.released_cargo",
+   "name_ko": "내보낸 물질(융합 뒤)",
+   "name_en": "released cargo",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.vesicle_traffic:exocytosis",
+   "layer_groups": [
+    "org.vesicle_traffic:exocytosis"
+   ],
+   "parent_id": "org.vesicle_traffic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-vesicle-traffic",
+     "node": "released_cargo"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-vesicle-traffic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 280,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.lysosome_peroxisome",
+   "name_ko": "리소좀·과산화소체",
+   "name_en": "lysosome and peroxisome",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lysosome",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.lysosome_peroxisome:lysosome",
+   "layer_groups": [
+    "org.lysosome_peroxisome:lysosome",
+    "org.lysosome_peroxisome:peroxisome"
+   ],
+   "parent_id": null,
+   "children": [
+    "org.lysosome_peroxisome.lysosome_membrane",
+    "org.lysosome_peroxisome.proton_pumps",
+    "org.lysosome_peroxisome.hydrolytic_contents",
+    "org.lysosome_peroxisome.peroxisome_membrane",
+    "org.lysosome_peroxisome.crystalloid_core"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "lysosome_membrane"
+    },
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "v_atpase_proton_pumps"
+    },
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "hydrolase_contents"
+    },
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "peroxisome_membrane"
+    },
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "crystalloid_core"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-lysosome-peroxisome"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2780,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 5
+  },
+  {
+   "anatomical_id": "org.lysosome_peroxisome.lysosome_membrane",
+   "name_ko": "리소좀 막",
+   "name_en": "lysosome membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lysosomal_membrane",
+   "go_id": "GO:0005765",
+   "anatomical_system": null,
+   "anatomical_group": "org.lysosome_peroxisome:lysosome",
+   "layer_groups": [
+    "org.lysosome_peroxisome:lysosome"
+   ],
+   "parent_id": "org.lysosome_peroxisome",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "lysosome_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-lysosome-peroxisome"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.lysosome_peroxisome.proton_pumps",
+   "name_ko": "H⁺ 펌프(V-ATPase, 산성 유지 — 위치 표시)",
+   "name_en": "proton pumps",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.lysosome_peroxisome:lysosome",
+   "layer_groups": [
+    "org.lysosome_peroxisome:lysosome"
+   ],
+   "parent_id": "org.lysosome_peroxisome",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "v_atpase_proton_pumps"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-lysosome-peroxisome"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 480,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.lysosome_peroxisome.hydrolytic_contents",
+   "name_ko": "가수분해효소·분해 중인 물질",
+   "name_en": "hydrolytic contents",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.lysosome_peroxisome:lysosome",
+   "layer_groups": [
+    "org.lysosome_peroxisome:lysosome"
+   ],
+   "parent_id": "org.lysosome_peroxisome",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "hydrolase_contents"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-lysosome-peroxisome"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 600,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.lysosome_peroxisome.peroxisome_membrane",
+   "name_ko": "과산화소체 막",
+   "name_en": "peroxisome membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.lysosome_peroxisome:peroxisome",
+   "layer_groups": [
+    "org.lysosome_peroxisome:peroxisome"
+   ],
+   "parent_id": "org.lysosome_peroxisome",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "peroxisome_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-lysosome-peroxisome"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 728,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.lysosome_peroxisome.crystalloid_core",
+   "name_ko": "결정 모양 핵(요산 산화효소 — 동물종에 따라 다름)",
+   "name_en": "crystalloid core",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.lysosome_peroxisome:peroxisome",
+   "layer_groups": [
+    "org.lysosome_peroxisome:peroxisome"
+   ],
+   "parent_id": "org.lysosome_peroxisome",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-lysosome-peroxisome",
+     "node": "crystalloid_core"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-lysosome-peroxisome"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 12,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+ "version": 2,
+ "id": "mx.atherosclerosis",
+ "content_version": "1.0.0",
+ "title": "죽상경화: 정상 동맥에서 복합 병변까지",
+ "system": "심혈관계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/atherosclerosis/scene.json",
+  "animations": "content/lessons/flow/atherosclerosis/animations.json"
+ },
+ "actor_id": "act.atherosclerosis",
+ "start": "n.atherosclerosis.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "stage": "정상에 가까움",
+  "lumen": "넓음"
+ },
+ "variable_labels": {
+  "stage": "단계",
+  "lumen": "내강"
+ },
+ "mechanism_id": "mx.K_atherosclerosis",
+ "objectives": [
+  "내피 손상에서 혈전까지 네 단계의 변화를 순서대로 구분한다."
+ ],
+ "subjects": [
+  "병태생리",
+  "약리학"
+ ],
+ "limits": "협착 정도와 혈류를 계산하지 않는다. 네 단계는 나란히 놓은 비교 모형이다.",
+ "required_models": [
+  "fu.atherosclerosis_stages"
+ ],
+ "evidence_refs": [
+  "R.M p10",
+  "R.P10 p5"
+ ],
+ "verification_note": "학습 목표: 내피 손상에서 혈전까지 네 단계의 변화를 순서대로 구분한다. 제한: 협착 정도와 혈류를 계산하지 않는다. 네 단계는 나란히 놓은 비교 모형이다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.M p10, R.P10 p5",
+ "nodes": [
+  {
+   "node_id": "n.atherosclerosis.1",
+   "name_ko": "내피",
+   "name_en": "endothelial cell",
+   "accepted_answers": [
+    "내피",
+    "내피세포",
+    "혈관내피",
+    "endothelium",
+    "endothelial cell"
+   ],
+   "prompt": "죽상경화에서 가장 먼저 손상되는 동맥 안쪽 세포층은?",
+   "reason_prompt": "고혈압·흡연·고지혈증이 먼저 해치는 층은?",
+   "explanation": "만성 내피 손상이 시작이다.",
+   "hint": "혈관 안쪽",
+   "anatomical_id": "fu.atherosclerosis_stages.a_endothelium_damage",
+   "checkpoint_id": "cp.atherosclerosis.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "stage",
+     "value": "A 내피 손상"
+    },
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.atherosclerosis.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.atherosclerosis.2",
+   "name_ko": "단핵구",
+   "name_en": "monocyte",
+   "accepted_answers": [
+    "단핵구",
+    "monocyte"
+   ],
+   "prompt": "손상된 내피에 붙어 속막으로 들어가는 백혈구는?",
+   "reason_prompt": "조직에서 큰포식세포가 되는 혈액 세포는?",
+   "explanation": "단핵구가 내피에 붙고 속막으로 들어간다.",
+   "hint": "대식세포의 전신",
+   "anatomical_id": "fu.atherosclerosis_stages.a_injury_intima",
+   "checkpoint_id": "cp.atherosclerosis.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5",
+     "R.M p10"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.atherosclerosis.3",
+   "name_ko": "지질",
+   "name_en": "lipid",
+   "accepted_answers": [
+    "지질",
+    "지방",
+    "콜레스테롤",
+    "ldl",
+    "lipid"
+   ],
+   "prompt": "손상된 내피를 지나 속막에 쌓이는 물질은?",
+   "reason_prompt": "지방줄무늬의 주성분은?",
+   "explanation": "지질이 속막에 쌓인다.",
+   "hint": "기름",
+   "anatomical_id": "fu.atherosclerosis_stages.a_lipid_entry",
+   "checkpoint_id": "cp.atherosclerosis.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.atherosclerosis.4",
+   "name_ko": "거품세포",
+   "name_en": "foam cell",
+   "accepted_answers": [
+    "거품세포",
+    "포말세포",
+    "foam cell"
+   ],
+   "prompt": "지질을 포식해 거품처럼 보이는 세포는?",
+   "reason_prompt": "지방줄무늬를 이루는 대식세포는?",
+   "explanation": "지질을 포식한 큰포식세포가 거품세포다.",
+   "hint": "거품",
+   "anatomical_id": "fu.atherosclerosis_stages.b_lipid_streak",
+   "checkpoint_id": "cp.atherosclerosis.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "stage",
+     "value": "B 지방줄무늬"
+    }
+   ]
+  },
+  {
+   "node_id": "n.atherosclerosis.5",
+   "name_ko": "민무늬근육세포",
+   "name_en": "smooth muscle cell",
+   "accepted_answers": [
+    "민무늬근육세포",
+    "평활근세포",
+    "민무늬근",
+    "평활근",
+    "smooth muscle cell"
+   ],
+   "prompt": "중간막에서 속막으로 이동하는 세포는?",
+   "reason_prompt": "섬유판을 만들도록 속막으로 옮겨 오는 근육세포는?",
+   "explanation": "민무늬근육세포가 속막으로 이동한다.",
+   "hint": "중간막의 근육세포",
+   "anatomical_id": "fu.atherosclerosis_stages.b_fatty_streak_media",
+   "checkpoint_id": "cp.atherosclerosis.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.atherosclerosis.6",
+   "name_ko": "콜라겐",
+   "name_en": "collagen",
+   "accepted_answers": [
+    "콜라겐",
+    "교원섬유",
+    "섬유덮개",
+    "collagen"
+   ],
+   "prompt": "지질 고임을 덮는 섬유판의 덮개를 이루는 섬유는?",
+   "reason_prompt": "섬유판의 덮개 성분은?",
+   "explanation": "콜라겐 덮개가 지질 고임을 덮으면 섬유판이 된다.",
+   "hint": "교원섬유",
+   "anatomical_id": "fu.atherosclerosis_stages.c_fibrous_cap",
+   "checkpoint_id": "cp.atherosclerosis.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "stage",
+     "value": "C 섬유판"
+    },
+    {
+     "type": "set_variable",
+     "var": "lumen",
+     "value": "좁아짐"
+    }
+   ]
+  },
+  {
+   "node_id": "n.atherosclerosis.7",
+   "name_ko": "감소",
+   "name_en": "decrease",
+   "accepted_answers": [
+    "감소",
+    "감소한다",
+    "줄어든다",
+    "하강",
+    "떨어진다",
+    "낮아진다",
+    "작아진다",
+    "decrease",
+    "좁아진다",
+    "좁아짐"
+   ],
+   "prompt": "[방향 예측] 판이 커지면 혈관 내강의 넓이는?",
+   "reason_prompt": "[방향 예측] 섬유판이 자라면 혈류가 지나는 공간은?",
+   "explanation": "내강이 좁아진다.",
+   "hint": "공간",
+   "anatomical_id": "fu.atherosclerosis_stages.c_fibrous_plaque_intima",
+   "checkpoint_id": "cp.atherosclerosis.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.atherosclerosis.8",
+   "name_ko": "파열",
+   "name_en": "rupture",
+   "accepted_answers": [
+    "파열",
+    "rupture"
+   ],
+   "prompt": "얇아진 덮개에 일어나 혈전을 부르는 사건은?",
+   "reason_prompt": "복합 병변의 방아쇠는?",
+   "explanation": "덮개가 얇아져 파열되면 혈소판이 모인다.",
+   "hint": "터짐",
+   "anatomical_id": "fu.atherosclerosis_stages.d_thin_cap",
+   "checkpoint_id": "cp.atherosclerosis.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "stage",
+     "value": "D 복합 병변"
+    }
+   ]
+  },
+  {
+   "node_id": "n.atherosclerosis.9",
+   "name_ko": "혈전",
+   "name_en": "thrombus",
+   "accepted_answers": [
+    "혈전",
+    "thrombus"
+   ],
+   "prompt": "파열된 곳에 생겨 내강을 더 막는 덩어리는?",
+   "reason_prompt": "혈소판이 응집해 생기는 것은?",
+   "explanation": "혈전이 내강을 더 막는다.",
+   "hint": "피떡",
+   "anatomical_id": "fu.atherosclerosis_stages.d_thrombus",
+   "checkpoint_id": "cp.atherosclerosis.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "lumen",
+     "value": "더 막힘"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.atherosclerosis.1",
+   "source_node": "n.atherosclerosis.1",
+   "target_node": "n.atherosclerosis.2",
+   "path_id": "p.atherosclerosis.1",
+   "checkpoint_id": "cp.atherosclerosis.2",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.2"
+  },
+  {
+   "edge_id": "e.atherosclerosis.2",
+   "source_node": "n.atherosclerosis.2",
+   "target_node": "n.atherosclerosis.3",
+   "path_id": "p.atherosclerosis.2",
+   "checkpoint_id": "cp.atherosclerosis.3",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.3"
+  },
+  {
+   "edge_id": "e.atherosclerosis.3",
+   "source_node": "n.atherosclerosis.3",
+   "target_node": "n.atherosclerosis.4",
+   "path_id": "p.atherosclerosis.3",
+   "checkpoint_id": "cp.atherosclerosis.4",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.4"
+  },
+  {
+   "edge_id": "e.atherosclerosis.4",
+   "source_node": "n.atherosclerosis.4",
+   "target_node": "n.atherosclerosis.5",
+   "path_id": "p.atherosclerosis.4",
+   "checkpoint_id": "cp.atherosclerosis.5",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.5"
+  },
+  {
+   "edge_id": "e.atherosclerosis.5",
+   "source_node": "n.atherosclerosis.5",
+   "target_node": "n.atherosclerosis.6",
+   "path_id": "p.atherosclerosis.5",
+   "checkpoint_id": "cp.atherosclerosis.6",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.6"
+  },
+  {
+   "edge_id": "e.atherosclerosis.6",
+   "source_node": "n.atherosclerosis.6",
+   "target_node": "n.atherosclerosis.7",
+   "path_id": "p.atherosclerosis.6",
+   "checkpoint_id": "cp.atherosclerosis.7",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.7"
+  },
+  {
+   "edge_id": "e.atherosclerosis.7",
+   "source_node": "n.atherosclerosis.7",
+   "target_node": "n.atherosclerosis.8",
+   "path_id": "p.atherosclerosis.7",
+   "checkpoint_id": "cp.atherosclerosis.8",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.8"
+  },
+  {
+   "edge_id": "e.atherosclerosis.8",
+   "source_node": "n.atherosclerosis.8",
+   "target_node": "n.atherosclerosis.9",
+   "path_id": "p.atherosclerosis.8",
+   "checkpoint_id": "cp.atherosclerosis.9",
+   "duration": 1500,
+   "timeline_id": "tl.atherosclerosis.9"
+  }
+ ],
+ "complete": {
+  "node": "n.atherosclerosis.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

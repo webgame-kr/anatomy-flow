@@ -39,6 +39,17 @@ async function main() {
     $('lib-check').innerHTML = '<tr><th>계통 기준 목록</th><th>항목</th><th>있음</th><th>일부</th><th>없음</th><th>있음 비율</th><th></th><th>없는 구조</th></tr>'
       + Object.entries(lib.checklist_rate).map(([k, r]) => `<tr><td>${esc(k)}</td><td>${r.items}</td><td>${r.present}</td><td>${r.partial}</td><td>${r.missing}</td><td>${r.present_pct}%</td><td>${bar(r.present_pct)}</td><td class="muted">${esc(lib.checklist[k].filter((x) => x.status !== 'PRESENT').map((x) => `${x.item}(${ST[x.status]})`).join(', '))}</td></tr>`).join('');
   } catch (err) { $('lib-cards').innerHTML = `<p class="muted">모델 라이브러리 현황 없음: ${esc(err.message)}</p>`; }
+  // STEP 05-G: 한글화·누락 모델·학습 콘텐츠 (step05g.json, tools/anatomy/make_g_reports.py)
+  try {
+    const g = await j(BASE + 'coverage/step05g.json');
+    const L = g.localization;
+    const p = (v) => `${fmt(v)} (${(v / L.structures * 100).toFixed(1)}%)`;
+    $('g-terms').innerHTML = '<tr><th>한글화 지표</th><th>값</th></tr>' + [['기준 구조(고정 분모)', fmt(L.structures)], ['조사·분류 완료', p(L.surveyed)], ['한글 표시 가능(후보 포함)', p(L.displayable)], ['이름 근거 확인', p(L.confirmed)], ['교재 짝 확인', fmt(L.by_status.TEXTBOOK_CONFIRMED)], ['강의자료 짝 확인', fmt(L.by_status.LECTURE_CONFIRMED)],
+      ['공식 용어집 확인', fmt(L.by_status.STANDARD_TERM_CONFIRMED || 0)], ['공개 DB(같은 ID) 확인', fmt(L.by_status.EXTERNAL_REFERENCE_CONFIRMED)], ['용어만 자료에 나옴', fmt(L.term_seen_only)], ['후보만(검토 대기)', p(L.candidate_only)], ['이름 없음', fmt(L.unresolved)], ['이름 충돌', fmt(L.conflict_pending)], ['라틴어 등록', p(L.latin)], ['전문가 검토', fmt(L.expert_reviewed)]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+    $('g-models').innerHTML = '<tr><th>누락 모델 범주</th><th>결과</th><th>모델(출처·구조 수)</th></tr>' + g.models.map((m) => `<tr><td>${esc(m.category)}</td><td>${esc(m.status)}</td><td>${m.models.map((x) => `<a href="explorer.html?scene=micro&id=${encodeURIComponent(x.id)}">${esc(x.id)}</a> (${x.origin === 'IMAGING_DERIVED' ? '영상 기반' : '개념'}, ${x.structures})`).join('<br>')}</td></tr>`).join('') + `<tr><td>영상 기반 / 개념 모델 수</td><td colspan="2">${g.imaging_models} / ${g.concept_models}</td></tr><tr><td>선택 가능한 구조</td><td colspan="2">Atlas ${fmt(g.selectable.atlas_model_structures)} · 확대 장면 구성 요소 ${fmt(g.selectable.micro_components)}</td></tr>`;
+    const c = g.mechanism_counts;
+    $('g-mechs').innerHTML = `<tr><th colspan="5">기준 기전 ${c.base} · 수업 있음 ${c.with_lesson} · 실행 가능 ${c.PLAYABLE} · 부분 ${c.PARTIALLY_PLAYABLE} · 미구현 ${c.BLOCKED} · 모든 문제에 자료 근거 ${c.textbook_all}</th></tr><tr><th>기전</th><th>수업</th><th>문제</th><th>상태</th><th>부족한 것</th></tr>` + g.mechanisms.map((m) => `<tr><td>${esc(m.name)}</td><td>${m.lesson ? `<a href="play.html?lesson=${encodeURIComponent(m.lesson)}">${esc(m.lesson)}</a>` : '-'}</td><td>${m.ref_nodes}/${m.nodes}</td><td>${esc(m.flags.slice(1).join(' '))}</td><td class="muted">${esc(m.lack.join('; '))}</td></tr>`).join('');
+  } catch (err) { $('g-terms').innerHTML = `<tr><td class="muted">05-G 현황 없음: ${esc(err.message)}</td></tr>`; }
   // STEP 05-E: 통합 Atlas 관찰 범위 (atlas.json, tools/anatomy/atlas_coverage.py)
   try {
     const at = await j(BASE + 'coverage/atlas.json');

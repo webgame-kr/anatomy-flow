@@ -71,6 +71,10 @@ RULES = [
     # 미세 (재질 이름 → 조직)
     ('micro', r'^(membrane|envelope|head_group|surfactant)$', 'cell_membrane'), ('micro', r'^(cytoplasm|colloid)$', 'cytoplasm'), ('micro', r'^(nucleus|nucleolus|chromatin)$', 'nucleus'),
     ('micro', r'^(mito|mito_inner|rer|ser|golgi|ribosome|lysosome|peroxisome|vesicle|synaptic_vesicle|granule.*|centriole|cytoskeleton)$', 'organelle'),
+    # 05-G 새 모델 재질
+    ('micro', r'^(detrusor|muscle_(longitudinal|circular|oblique)|uterus_(wall|ant)|sphincter_(smooth|skeletal)|vagina_wall)$', 'micro_muscle'), ('micro', r'^(hra_bone|bone_new|bone_lamina)$', 'micro_bone'),
+    ('micro', r'^(cart_.*|tectorial|basilar|reissner|ligament_pale|broad_ligament|hra_(capsule|hilum))$', 'micro_matrix'), ('micro', r'^(scala|endolymph|lumen_faint|orifice)$', 'micro_fluid'),
+    ('micro', r'^(chondro_.*|osteoblast|osteoclast|hair_(inner|outer)|pillar|deiters|hensen|stereocilia|stria|urothelium|rugae|stomach_outer|bladder_(dome|base)|trigone|cervix|tube_wall|fimbria|ovary_.*|urethra|prostate|skin_pale|corpus_luteum)$', 'micro_epithelium'), ('micro', r'^(fat_pale|pelvis_fat)$', 'micro_fat'),
     ('micro', r'^renal_medulla$', 'micro_striated'), ('micro', r'^renal_pelvis$', 'micro_vessel'), ('micro', r'^renal_', 'micro_epithelium'),
     ('micro', r'^(erythema|eschar|bruise|scar|fibrin)$', 'pathological'), ('micro', r'^lipid$', 'micro_lipid_deposit'), ('micro', r'^(adipose|hypodermis)$', 'micro_fat'),
     ('micro', r'^(rbc|platelet|lymphocyte_zone)$', 'micro_blood'), ('micro', r'^(muscle|muscle_light|smooth_muscle|muscularis)$', 'micro_muscle'),

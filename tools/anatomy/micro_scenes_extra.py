@@ -13,7 +13,7 @@ LAYER_KO = {
     # 05-C+ 교재 용어·새 레이어
     'photoreceptors': '빛수용기세포(막대·원뿔)', 'lobes': '뇌하수체 엽', 'hypothalamus': '시상하부', 'portal': '시상하부–하수체 문맥',
     'stage1': '욕창 1단계', 'stage2': '욕창 2단계', 'stage3': '욕창 3단계', 'stage4': '욕창 4단계', 'unstageable': '욕창 미분류', 'dti': '심부조직 손상',
-    'first': '1도 화상', 'second': '2도 화상', 'third': '3도 화상', 'renal_capsule_layer': '피막(뒤쪽 겉면)', 'renal_cortex_layer': '겉질', 'renal_medulla_layer': '속질(피라밋)', 'renal_collecting': '술잔·깔때기·요관', 'renal_sinus': '콩팥굴 지방', 'a_injury': 'A 내피 손상', 'b_fatty_streak': 'B 지방줄무늬', 'c_fibrous_plaque': 'C 섬유판', 'd_complicated': 'D 복합 병변',   # 05-E 죽상경화
+    'first': '1도 화상', 'second': '2도 화상', 'third': '3도 화상', 'renal_hilum': '콩팥문', 'uterus': '자궁', 'tubes': '자궁관', 'ovary': '난소', 'pelvis_bone': '골반뼈', 'bladder': '방광', 'ureters': '요관', 'bladder_outer': '방광벽', 'bladder_inner': '방광삼각·요관구멍', 'bladder_wall': '방광벽 층', 'bladder_inside': '방광삼각·구멍', 'sphincters': '조임근', 'female': '여성 요도', 'male': '남성 요도·전립샘', 'bladder_lumen': '내강(표시)', 'stomach_wall_layers': '위벽 층', 'stomach_regions': '위 부위(바깥면)', 'stomach_mucosa': '위주름·위샘 입구', 'stomach_tubes': '식도·샘창자', 'stomach_lumen': '내강(표시)', 'uterine_layers': '자궁벽 층', 'uterine_regions': '자궁 부위', 'uterine_space': '자궁안', 'vagina': '질', 'ligaments': '인대', 'broad': '자궁넓은인대', 'uterine_vessels': '자궁·난소 혈관', 'sag_body': '골반 조직', 'sag_urinary': '비뇨기관', 'sag_genital': '생식기관', 'sag_digestive': '곧창자·항문', 'sag_external': '바깥생식기관', 'corti_membranes': '막(바닥막·덮개막)', 'corti_bone': '뼈·인대', 'corti_support': '지지세포', 'corti_hair': '털세포', 'corti_cilia': '고정섬모', 'corti_spaces': '공간(계단·터널)', 'corti_nerve': '신경', 'gp_zones': '영역(바탕질)', 'gp_bone': '뼈(골단·골간단)', 'gp_cells': '연골세포', 'gp_vessels': '혈관', 'gp_bonecells': '뼈모·뼈파괴세포', 'gp_adult': '성인(닫힌 성장판)', 'renal_capsule_layer': '피막(뒤쪽 겉면)', 'renal_cortex_layer': '겉질', 'renal_medulla_layer': '속질(피라밋)', 'renal_collecting': '술잔·깔때기·요관', 'renal_sinus': '콩팥굴 지방', 'a_injury': 'A 내피 손상', 'b_fatty_streak': 'B 지방줄무늬', 'c_fibrous_plaque': 'C 섬유판', 'd_complicated': 'D 복합 병변',   # 05-E 죽상경화
     'inflammation': '① 응고·염증기', 'formation': '② 조직 형성기', 'remodeling': '③ 조직 성숙기',
     'vessel': '모세혈관 벽(내피·치밀결합·바닥막)', 'germ': '생식세포(정조세포 → 정자)', 'tertiary': '삼차난포', 'after_ovulation': '배란 뒤(황체·백체)',
     'glands': '샘(점막샘·점막밑샘)', 'nerves': '신경얼기·신경', 'structure': '구조', 'primordial': '원시난포', 'primary': '일차난포', 'secondary': '이차난포',
@@ -82,6 +82,8 @@ def build(idx, concepts):
         if mid == 'mem.plasma_membrane_transport':
             origin = 'PROCEDURAL_CONCEPTUAL'
             src = 'NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)'
+        if sp.get('origin'):                          # 05-G: 실제 영상 기반(HRA) 모델
+            origin, src = sp['origin'], sp['source']
         level = sp.get('level') or level_default or ('MOLECULAR_COMPLEX' if is_pdb else 'MOLECULE')
         structs = []
         layers = []
@@ -118,6 +120,8 @@ def build(idx, concepts):
             feats = [f"PDB CCD {sp['ccd']} 이상 좌표(표준 기하, 실험 구조 아님)", f"화학식 {meta.get('formula')}", '공간 채움 구는 판데르발스 반지름 표시']
             if sp.get('note'):
                 feats.append(sp['note'])
+        elif sp.get('origin') == 'IMAGING_DERIVED':
+            feats = ['실제 영상 기반 참조 장기(HRA, CC BY 4.0)', '전신 Atlas와 다른 사람의 모델(좌표 정합 안 함, 독립 장면)', sp.get('note', '')]
         else:
             feats = ['교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화', '실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면']
             if sp.get('note'):
@@ -156,12 +160,14 @@ def build(idx, concepts):
                        'scale': scale, 'model_origin': origin, 'verification': verif, 'condition': sp.get('condition', 'NORMAL'), 'registry_id': reg['anatomical_id'] if reg else None,
                        'parents': sp.get('parents', []), 'mechanisms': sp.get('mechanisms', []), 'features': feats, 'anchors': anchors,
                        'pdb_id': sp.get('pdb'), 'ccd_id': sp.get('ccd'), 'uniprot': unp, 'molecule_meta': meta, 'source_label': src,
-                       'license': 'CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)' if is_mol else 'CC-BY-4.0 (프로젝트 제작)',
+                       'license': sp['license'] if sp.get('license') else 'CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)' if is_mol else 'CC-BY-4.0 (프로젝트 제작)',
                        'credits': ('분자 구조: RCSB PDB (rcsb.org, CC0) — ' + (f"PDB {sp['pdb']} 원저자 구조" if is_pdb else f"Chemical Component Dictionary {sp['ccd']}")
                                    + '. Berman et al. (2000) Nucleic Acids Res. 28:235. 표면은 원자 반지름 기반 근사. 색은 교육용.') if is_mol else None,
                        'animations': r['params'].get('animations', False), 'file_size': r['file_size'], 'triangles': r['triangles'],
                        'triangles_drawn': r.get('triangles_drawn'), 'seed': r.get('seed'), 'params': {k: v for k, v in r['params'].items() if k in ('um_per_m', 'seed', 'builder', 'w', 'd')},
                        'instanced_nodes': r.get('instanced_nodes', {})})
+        if sp.get('credits'):
+            models[-1]['credits'] = sp['credits']
         if models[-1]['credits'] is None:
             models[-1].pop('credits')
     # 상위 → 하위 연결(children)

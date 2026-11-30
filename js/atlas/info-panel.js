@@ -4,6 +4,7 @@
 // - 교재 근거(별칭·쪽)와 외부 DB(Uberon·FMA)·모델 출처를 구분해 적는다. 전문가 검토 여부를 항상 적는다.
 // - 퀴즈 중에는 정답이 되는 이름·설명을 숨긴다(hideAnswer).
 import { createRegistrySearch } from '../anatomy/registry-search.js';
+import { STATUS_KO as TERM_KO } from '../anatomy/terminology.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const STATUS_KO = { AVAILABLE: '모델 있음', PARTIAL: '일부만 있음', MISSING: '모델 없음(미확보)', NOT_LOADED: '아직 불러오지 않음', PARTLY_LOADED: '모델 있음(일부 불러옴)' };
@@ -55,18 +56,20 @@ export function createInfoPanel({ E, state, learning, onRoute, onQuiz, onOrganFo
     const name = hideAnswer ? '(퀴즈 중 — 이름 숨김)' : esc(s.name_ko);
     const tags = [];
     tags.push(`<span class="tagb ${status === 'MISSING' ? 'warn' : ''}">${esc(STATUS_KO[status] || status)}</span>`);
-    if (isMicro) tags.push('<span class="tagb warn">교육용 개념 모델</span>');
+    const imaging = isMicro && E.manager.scene.micro.model_origin === 'IMAGING_DERIVED';
+    if (isMicro) tags.push(imaging ? '<span class="tagb">실제 영상 기반 모델(HRA)</span>' : '<span class="tagb warn">교육용 개념 모델</span>');
     if (s.compare_side === 'right') tags.push('<span class="tagb warn">병태 모델</span>');
-    if (s.name_ko_status === 'TRANSLATION_NEEDED') tags.push('<span class="tagb warn">한글 이름 미확정</span>');
+    if (s.term ? s.name_pending : s.name_ko_status === 'TRANSLATION_NEEDED') tags.push('<span class="tagb warn">한글 이름 검토 대기 †</span>');
     if (org || gcard) tags.push('<span class="tagb ok">교재 요약 있음</span>');
     let html = `<h2>${name}<button class="fav" type="button" aria-pressed="${fav}" aria-label="즐겨찾기" title="즐겨찾기">${fav ? '★' : '☆'}</button>`
       + `<button class="pin" type="button" aria-pressed="${pinned}" aria-label="이 구조의 라벨 고정" title="라벨 고정(라벨 표시: 사용자 지정)">🏷</button></h2>`
-      + `<p class="en-name">${hideAnswer ? '' : esc(s.name_en)}</p><div class="badge-line">${tags.join('')}</div>`;
+      + `<p class="en-name">${hideAnswer || s.name_ko === s.name_en ? '' : esc(s.name_en)}</p><div class="badge-line">${tags.join('')}</div>`;
     if (status === 'MISSING') html += '<p class="note">이 구조는 등록되어 있지만 3D 모델이 없습니다(임의 형상을 만들지 않음). 아래 설명·상위 구조로 확인하세요.</p>';
 
     // 명칭
     if (!hideAnswer) {
-      html += section('명칭', `<p>한글: ${esc(s.name_ko)}${s.name_ko_status === 'TRANSLATION_NEEDED' ? ' <span class="muted">(번역 필요 — 영문 표시)</span>' : ''}<br>영문: ${esc(s.name_en)}</p>`
+      const t = s.term;
+      html += section('명칭', (t ? `<p>표준: ${esc(t.s)}${(t.cf || []).includes(t.s) ? '' : ' <span class="muted">(후보)</span>'}${t.t ? `<br>교재: ${esc(t.t)}` : ''}${t.c ? `<br>임상·옛 용어: ${esc([t.c, ...(t.l || []).filter((x) => x !== t.c)].join(', '))}` : ''}<br>영문: ${esc(s.name_en0)}${t.la ? `<br>라틴어: <i>${esc(t.la.join(', '))}</i> <span class="muted">(${t.las === 'WIKIDATA_TA98' ? 'TA98, Wikidata' : 'Uberon'})</span>` : ''}</p>${(t.cf || []).length ? `<p>확인된 이름: ${esc(t.cf.join(', '))}</p>` : ''}<p class="muted">${esc((t.st || []).map((x) => TERM_KO[x] || x).join(' · '))}</p>` : `<p>한글: ${esc(s.name_ko)}<br>영문: ${esc(s.name_en)}</p>`)
         + `${s.aliases && s.aliases.length ? `<p>다른 이름: ${esc(s.aliases.join(', '))}</p>` : ''}<p id="ip-terms" class="muted">교재 용어·동의어: 펼치면 불러옵니다</p>`
         + `<p class="src">FMA ${esc(s.fma_id || '-')} · Uberon ${esc(s.uberon_id || '-')} (외부 DB 식별자)</p>`, false, 'names');
     }
@@ -113,12 +116,12 @@ export function createInfoPanel({ E, state, learning, onRoute, onQuiz, onOrganFo
 
     // 검증 정보
     let ver = `<p>모델 출처·라이선스: ${esc(s.source ? `${s.source} (${s.license || '-'})` : (isMicro ? 'NURSE FLOW 절차 모델(직접 제작, CC BY 4.0)' : '-'))}</p>`;
-    ver += `<p>모델 유형: ${esc(isMicro ? '교육용 개념 모델(PROCEDURAL_CONCEPTUAL)' : s.kind === 'group' ? '하위 모델을 묶은 상위 구조' : 'BodyParts3D·Z-Anatomy 해부 모델(원본 형상, 변환만)')}</p>`;
+    ver += `<p>모델 유형: ${esc(imaging ? '실제 영상 기반 참조 장기(HRA, IMAGING_DERIVED)' : isMicro ? '교육용 개념 모델(PROCEDURAL_CONCEPTUAL)' : s.kind === 'group' ? '하위 모델을 묶은 상위 구조' : 'BodyParts3D·Z-Anatomy 해부 모델(원본 형상, 변환만)')}</p>`;
     ver += `<p>기술적 검증: ${esc(s.verification_status || '-')}</p>`;
     ver += `<p>교재·강의 대조: ${card ? ev(card.evidence) : '없음(이 구조의 교재 요약이 없음)'}</p>`;
     ver += '<p>전문가 검토: 없음(EXPERT_REVIEW_PENDING)</p>';
     const unk = [];
-    if (s.name_ko_status === 'TRANSLATION_NEEDED') unk.push('한글 이름');
+    if (s.term ? s.name_pending : s.name_ko_status === 'TRANSLATION_NEEDED') unk.push('한글 이름');
     if (!s.internal_structure_available && !isMicro && s.kind !== 'group') unk.push('내부 구조(표면 메시만)');
     if (s.region && !isMicro) unk.push('영역 구분은 경계 상자 기준(GEOMETRY_DERIVED)');
     if (unk.length) ver += `<p>확인되지 않은 부분: ${esc(unk.join(' · '))}</p>`;

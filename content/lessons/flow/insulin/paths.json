@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.insulin",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.insulin.1",
+   "name_ko": "이자섬 → 베타세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pancreas-islet/islet_boundary",
+     "position": [
+      0.0,
+      0.0,
+      0.9625
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
+     "position": [
+      0.0,
+      0.5,
+      0.3353
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.insulin.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "베타세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.insulin.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.insulin.2",
+   "name_ko": "베타세포 → 프로인슐린",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
+     "position": [
+      0.0,
+      0.5,
+      0.3353
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betagolgi",
+     "position": [
+      0.0,
+      0.5202,
+      0.063
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "프로인슐린",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.insulin.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.insulin.3",
+   "name_ko": "프로인슐린 → 세포외배출",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betagolgi",
+     "position": [
+      0.0,
+      0.5202,
+      0.063
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betagranules",
+     "position": [
+      -0.0143,
+      0.5218,
+      0.2222
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "세포외배출",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.insulin.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.insulin.4",
+   "name_ko": "세포외배출 → 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betagranules",
+     "position": [
+      -0.0143,
+      0.5218,
+      0.2222
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pancreas-islet/islet_capillaries",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.insulin.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.insulin.5",
+   "name_ko": "증가 → 수용체",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pancreas-islet/islet_capillaries",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.33333,
+      0.75,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "수용체",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.insulin.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.insulin.6",
+   "name_ko": "수용체 → 포도당",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.33333,
+      0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.3169,
+      -0.0286,
+      0.3622
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "포도당",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.insulin.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.insulin.7",
+   "name_ko": "포도당 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.3169,
+      -0.0286,
+      0.3622
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.33333,
+      -0.75,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.insulin.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.insulin.8",
+   "name_ko": "감소 → 글루카곤",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.33333,
+      -0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pancreas-islet/islet_capillaries",
+     "position": [
+      0.0428,
+      0.0016,
+      0.6432
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.insulin.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "글루카곤",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

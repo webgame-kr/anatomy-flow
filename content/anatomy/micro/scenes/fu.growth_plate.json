@@ -1,0 +1,170 @@
+{
+ "scene_id": "micro:fu.growth_plate",
+ "scene_name": "성장판(성장기 뼈) · 닫힌 성장판 비교 — epiphyseal growth plate",
+ "level": "FUNCTIONAL_UNIT",
+ "anatomical_system": "skeletal",
+ "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면; 교육용 개념 모델. 사용자 자료에서 성장판 층 구분을 찾지 못해 일반 조직학 구성을 썼다(교재 근거 없음). 성장기 상태이며 성인 Atlas 뼈에는 성장판을 넣지 않았다. 닫힌 성장판(뼈끝선)은 레이어에서 켠다",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.growth_plate.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.growth_plate.anchors.json",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.growth_plate",
+  "level": "FUNCTIONAL_UNIT",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-growth-plate",
+   "url": "assets/anatomy/micro/functional-units/fu.growth_plate.glb",
+   "load": "lazy",
+   "layers": [
+    "gp_zones",
+    "gp_bone",
+    "gp_cells",
+    "gp_vessels",
+    "gp_bonecells",
+    "gp_adult"
+   ],
+   "bytes": 63312,
+   "triangles": 20900
+  }
+ ],
+ "layers": [
+  {
+   "id": "gp_zones",
+   "name_ko": "영역(바탕질)",
+   "groups": [
+    "gp_zones"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 5
+  },
+  {
+   "id": "gp_bone",
+   "name_ko": "뼈(골단·골간단)",
+   "groups": [
+    "gp_bone"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "gp_cells",
+   "name_ko": "연골세포",
+   "groups": [
+    "gp_cells"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 4
+  },
+  {
+   "id": "gp_vessels",
+   "name_ko": "혈관",
+   "groups": [
+    "gp_vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "gp_bonecells",
+   "name_ko": "뼈모·뼈파괴세포",
+   "groups": [
+    "gp_bonecells"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "gp_adult",
+   "name_ko": "성인(닫힌 성장판)",
+   "groups": [
+    "gp_adult"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

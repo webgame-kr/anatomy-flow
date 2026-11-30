@@ -24,6 +24,36 @@
   },
   {
    "scope": "micro",
+   "match": "^(detrusor|muscle_(longitudinal|circular|oblique)|uterus_(wall|ant)|sphincter_(smooth|skeletal)|vagina_wall)$",
+   "tissue": "micro_muscle"
+  },
+  {
+   "scope": "micro",
+   "match": "^(hra_bone|bone_new|bone_lamina)$",
+   "tissue": "micro_bone"
+  },
+  {
+   "scope": "micro",
+   "match": "^(cart_.*|tectorial|basilar|reissner|ligament_pale|broad_ligament|hra_(capsule|hilum))$",
+   "tissue": "micro_matrix"
+  },
+  {
+   "scope": "micro",
+   "match": "^(scala|endolymph|lumen_faint|orifice)$",
+   "tissue": "micro_fluid"
+  },
+  {
+   "scope": "micro",
+   "match": "^(chondro_.*|osteoblast|osteoclast|hair_(inner|outer)|pillar|deiters|hensen|stereocilia|stria|urothelium|rugae|stomach_outer|bladder_(dome|base)|trigone|cervix|tube_wall|fimbria|ovary_.*|urethra|prostate|skin_pale|corpus_luteum)$",
+   "tissue": "micro_epithelium"
+  },
+  {
+   "scope": "micro",
+   "match": "^(fat_pale|pelvis_fat)$",
+   "tissue": "micro_fat"
+  },
+  {
+   "scope": "micro",
    "match": "^renal_medulla$",
    "tissue": "micro_striated"
   },

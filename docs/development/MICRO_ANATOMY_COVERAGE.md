@@ -10,31 +10,31 @@
 
 | 항목 | 값 |
 |---|---|
-| 미세 모델(장면) | 175 |
+| 미세 모델(장면) | 185 |
 | 수준 CELL | 70 |
 | 수준 ORGANELLE | 8 |
 | 수준 MEMBRANE | 2 |
 | 수준 TISSUE | 19 |
-| 수준 FUNCTIONAL_UNIT | 37 |
-| 수준 ORGAN_PART | 1 |
+| 수준 FUNCTIONAL_UNIT | 39 |
+| 수준 ORGAN_PART | 9 |
 | 수준 MOLECULAR_COMPLEX | 20 |
 | 수준 MOLECULE | 18 |
-| 관찰·선택 가능한 구성 요소 | 1,349 |
-| Registry 개념에 연결된 모델 | 129 |
+| 관찰·선택 가능한 구성 요소 | 1,578 |
+| Registry 개념에 연결된 모델 | 139 |
 | Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 632 |
 | 실험 구조(PDB) | 20 |
 | 표준 좌표(CCD) | 18 |
-| 절차 생성 개념 모델 | 137 |
+| 절차 생성 개념 모델 | 143 |
 | 예측 구조(AlphaFold) | 0 |
 | 영상 기반 | 0 |
 | 전문가 검토 완료 | 0 |
 | JSON 조립 사양 장면 | 6 |
-| 상호작용 지점(Anchor) | 133 |
-| GLB 파일 | 175 |
-| 파일 크기(byte) | 16,729,620 |
-| 저장 삼각형 | 2,624,604 |
+| 상호작용 지점(Anchor) | 156 |
+| GLB 파일 | 185 |
+| 파일 크기(byte) | 18,333,108 |
+| 저장 삼각형 | 3,197,027 |
 | 기준 목록 항목 | 139 |
-|   └ 모델 있음 | 130 |
+|   └ 모델 있음 | 131 |
 
 ## 2. 기준 목록(요구서 6~23장)
 
@@ -80,7 +80,7 @@
 | 섬유아세포 | 있음 | cell.fibroblast, fu.atherosclerosis_stages, fu.wound_healing_stages |
 | 지방세포 | 있음 | cell.adipocyte, fu.skin, tis.adipose |
 | 근육세포 3종 | 있음 | cell.cardiomyocyte, tis.cardiac_muscle |
-| 뼈세포 3종 | 있음 | cell.osteoclast, fu.bone_tissue |
+| 뼈세포 3종 | 있음 | cell.osteoclast, fu.bone_tissue, fu.growth_plate |
 | 연골세포 | 있음 | cell.chondrocyte, fu.articular_cartilage, tis.hyaline_cartilage |
 | 뉴런 | 있음 | cell.bipolar_retinal, cell.neuron_multipolar, fu.blood_brain_barrier |
 | 신경아교세포 | 있음 | cell.astrocyte |
@@ -94,9 +94,9 @@
 | 갑상샘세포 | 있음 | cell.thyroid_follicular |
 | 생식세포·지지세포 | 있음 | cell.sertoli, fu.seminiferous_tubule |
 | 정자 | 있음 | cell.spermatozoon |
-| 난자 | 있음 | cell.oocyte, fu.ovarian_follicles |
+| 난자 | 있음 | cell.oocyte, fu.ovarian_follicles, fu.uterus_section |
 | 줄기세포(조혈 등) | 없음 |  |
-| 감각수용세포(막대·원뿔·털세포) | 있음 | cell.hair_cell |
+| 감각수용세포(막대·원뿔·털세포) | 있음 | cell.hair_cell, fu.organ_of_corti |
 
 ### 세포소기관
 
@@ -208,7 +208,7 @@
 |---|---|---|
 | 융모 | 있음 | fu.placental_villus, fu.villus |
 | 소화관 벽 4층 | 있음 | fu.gi_wall |
-| 위샘 | 있음 | fu.gastric_gland |
+| 위샘 | 있음 | fu.gastric_gland, fu.stomach_section |
 | 간소엽 | 있음 | fu.hepatic_lobule |
 | 이자섬·샘꽈리 | 있음 | fu.pancreas_islet |
 | 침샘 | 없음 |  |
@@ -246,7 +246,7 @@
 | 골단위(하버스계) | 있음 | fu.bone_tissue |
 | 관절연골 | 있음 | fu.articular_cartilage |
 | 뼈세포 3종 | 있음 | cell.osteocyte, fu.bone_tissue |
-| 성장판 | 없음 |  |
+| 성장판 | 있음 | fu.growth_plate |
 
 ### 생식계
 
@@ -255,7 +255,7 @@
 | 정세관(남) | 있음 | fu.seminiferous_tubule |
 | 정자 | 있음 | cell.spermatozoon |
 | 난포 발달(여) | 있음 | fu.ovarian_follicles |
-| 자궁내막 | 있음 | fu.endometrium |
+| 자궁내막 | 있음 | fu.endometrium, fu.uterus_section |
 | 태반 융모(임신, 분리) | 있음 | fu.placental_villus |
 
 ## 3. 모델 목록
@@ -399,6 +399,16 @@
 | `fu.burn_depth` | 화상 깊이(1·2·3도) — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 15 | 8,776 | 21 |
 | `fu.wound_healing_stages` | 상처치유 3단계 — 손상 피부 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 19 | 16,068 | 78 |
 | `fu.atherosclerosis_stages` | 죽상경화 진행 4단계 — 병태 동맥 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 26 | 19,220 | 112 |
+| `fu.kidney_hra` | 콩팥 내부(실제 영상 기반, HRA) | ORGAN_PART | IMAGING_DERIVED | 30 | 109,750 | 303 |
+| `fu.female_pelvis_hra` | 여성 골반 장기(실제 영상 기반, HRA) | ORGAN_PART | IMAGING_DERIVED | 37 | 213,778 | 518 |
+| `fu.bladder_female_hra` | 방광(여성, 실제 영상 기반, HRA) | ORGAN_PART | IMAGING_DERIVED | 6 | 41,290 | 76 |
+| `fu.bladder_male_hra` | 방광(남성, 실제 영상 기반, HRA) | ORGAN_PART | IMAGING_DERIVED | 6 | 10,073 | 33 |
+| `fu.bladder_section` | 방광 내부(벽 층·방광삼각·조임근) | ORGAN_PART | PROCEDURAL_CONCEPTUAL | 19 | 30,716 | 97 |
+| `fu.stomach_section` | 위 내부(부위·위주름·벽 층) | ORGAN_PART | PROCEDURAL_CONCEPTUAL | 19 | 67,072 | 190 |
+| `fu.uterus_section` | 자궁·자궁관·난소 단면 | ORGAN_PART | PROCEDURAL_CONCEPTUAL | 49 | 36,116 | 140 |
+| `fu.female_sagittal` | 여성 골반 시상단면(바깥생식기관·방광·곧창자) | ORGAN_PART | PROCEDURAL_CONCEPTUAL | 19 | 2,468 | 36 |
+| `fu.organ_of_corti` | 코르티기관(나선기관) | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 28 | 40,260 | 111 |
+| `fu.growth_plate` | 성장판(성장기 뼈) · 닫힌 성장판 비교 | FUNCTIONAL_UNIT | PROCEDURAL_CONCEPTUAL | 16 | 20,900 | 62 |
 | `mol.hemoglobin_deoxy` | 헤모글로빈(탈산소형) | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 11 | 67,532 | 401 |
 | `mol.hemoglobin_oxy` | 헤모글로빈(산소형) | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 9 | 45,996 | 243 |
 | `mol.na_k_atpase` | Na⁺/K⁺-ATPase | MOLECULAR_COMPLEX | EXPERIMENTAL_STRUCTURE | 15 | 120,396 | 1143 |

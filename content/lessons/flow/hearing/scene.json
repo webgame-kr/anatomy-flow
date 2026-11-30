@@ -1,0 +1,179 @@
+{
+ "scene_id": "flow:mx.hearing",
+ "scene_name": "청각 전달: 바닥막 진동에서 달팽이신경까지",
+ "title_ko": "청각 전달: 바닥막 진동에서 달팽이신경까지",
+ "anatomical_system": "multiple",
+ "description": "소리 진동이 털세포에서 신경 신호로 바뀌는 순서와 속·바깥털세포의 차이를 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/hearing/structures.json",
+ "anchors": "content/lessons/flow/hearing/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/hearing/paths.json",
+  "actors": "content/lessons/flow/hearing/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  1,
+  0.35,
+  0.12
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-fu-organ-of-corti",
+   "url": "assets/anatomy/micro/functional-units/fu.organ_of_corti.glb",
+   "load": "initial",
+   "layers": [
+    "fu.organ_of_corti:corti_membranes",
+    "fu.organ_of_corti:corti_bone",
+    "fu.organ_of_corti:corti_support",
+    "fu.organ_of_corti:corti_spaces",
+    "fu.organ_of_corti:corti_hair",
+    "fu.organ_of_corti:corti_cilia",
+    "fu.organ_of_corti:corti_nerve"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.0,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "fu.organ_of_corti:corti_membranes",
+   "name_ko": "막(바닥막·덮개막)",
+   "groups": [
+    "fu.organ_of_corti:corti_membranes"
+   ],
+   "visible": true,
+   "opacity": 0.35
+  },
+  {
+   "id": "fu.organ_of_corti:corti_bone",
+   "name_ko": "뼈·인대",
+   "groups": [
+    "fu.organ_of_corti:corti_bone"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.organ_of_corti:corti_support",
+   "name_ko": "지지세포",
+   "groups": [
+    "fu.organ_of_corti:corti_support"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.organ_of_corti:corti_spaces",
+   "name_ko": "공간(계단·터널)",
+   "groups": [
+    "fu.organ_of_corti:corti_spaces"
+   ],
+   "visible": false,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.organ_of_corti:corti_hair",
+   "name_ko": "털세포",
+   "groups": [
+    "fu.organ_of_corti:corti_hair"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.organ_of_corti:corti_cilia",
+   "name_ko": "고정섬모",
+   "groups": [
+    "fu.organ_of_corti:corti_cilia"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.organ_of_corti:corti_nerve",
+   "name_ko": "신경",
+   "groups": [
+    "fu.organ_of_corti:corti_nerve"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   3.1
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

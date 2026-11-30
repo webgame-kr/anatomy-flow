@@ -1,0 +1,115 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.uterus_section.ovulation",
+   "scene_id": "micro:fu.uterus_section",
+   "anatomical_id": "fu.uterus_section",
+   "object": {
+    "asset_id": "micro-fu-uterus-section",
+    "node": "tertiary"
+   },
+   "object_id": "micro-fu-uterus-section/tertiary",
+   "name_ko": "배란 지점(성숙난포)",
+   "name_en": "RELEASE",
+   "position": [
+    -0.485,
+    0.22,
+    0.025
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "RELEASE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.uterus_section.fimbriae",
+   "scene_id": "micro:fu.uterus_section",
+   "anatomical_id": "fu.uterus_section",
+   "object": {
+    "asset_id": "micro-fu-uterus-section",
+    "node": "fimbriae_r"
+   },
+   "object_id": "micro-fu-uterus-section/fimbriae_r",
+   "name_ko": "자궁관술",
+   "name_en": "CAPTURE",
+   "position": [
+    -0.83,
+    0.26,
+    -0.03
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "CAPTURE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.uterus_section.ampulla",
+   "scene_id": "micro:fu.uterus_section",
+   "anatomical_id": "fu.uterus_section",
+   "object": {
+    "asset_id": "micro-fu-uterus-section",
+    "node": "ampulla_r"
+   },
+   "object_id": "micro-fu-uterus-section/ampulla_r",
+   "name_ko": "자궁관팽대(수정 위치 표시)",
+   "name_en": "FERTILIZATION",
+   "position": [
+    -0.65815,
+    0.4163,
+    -0.01667
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "FERTILIZATION",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.uterus_section.intramural",
+   "scene_id": "micro:fu.uterus_section",
+   "anatomical_id": "fu.uterus_section",
+   "object": {
+    "asset_id": "micro-fu-uterus-section",
+    "node": "intramural_r"
+   },
+   "object_id": "micro-fu-uterus-section/intramural_r",
+   "name_ko": "자궁관 자궁부분",
+   "name_en": "PASSAGE",
+   "position": [
+    -0.14889,
+    0.26926,
+    -0.0
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "PASSAGE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  },
+  {
+   "anchor_id": "fu.uterus_section.implantation",
+   "scene_id": "micro:fu.uterus_section",
+   "anatomical_id": "fu.uterus_section",
+   "object": {
+    "asset_id": "micro-fu-uterus-section",
+    "node": "endometrium"
+   },
+   "object_id": "micro-fu-uterus-section/endometrium",
+   "name_ko": "자궁속막(착상 위치 표시)",
+   "name_en": "IMPLANTATION",
+   "position": [
+    0.0,
+    0.18,
+    -0.03
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "IMPLANTATION",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": ""
+  }
+ ]
+}

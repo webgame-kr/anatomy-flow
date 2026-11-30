@@ -1,0 +1,281 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.endocytosis",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.endocytosis.1",
+   "name_ko": "세포막 → 세포내이입",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/plasma_membrane",
+     "position": [
+      0.0,
+      0.6,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/clathrin_coat",
+     "position": [
+      -0.1005,
+      -0.8,
+      0.2283
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocytosis.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.endocytosis.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "세포내이입",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocytosis.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocytosis.2",
+   "name_ko": "세포내이입 → 포식작용",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/clathrin_coat",
+     "position": [
+      -0.1005,
+      -0.8,
+      0.2283
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/endocytic_vesicle",
+     "position": [
+      -0.1,
+      -0.8,
+      0.175
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocytosis.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "포식작용",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocytosis.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocytosis.3",
+   "name_ko": "포식작용 → 소포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/endocytic_vesicle",
+     "position": [
+      -0.1,
+      -0.8,
+      0.175
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/plasma_membrane",
+     "position": [
+      0.0,
+      -0.6,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocytosis.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "소포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocytosis.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocytosis.4",
+   "name_ko": "소포 → 리소좀",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/plasma_membrane",
+     "position": [
+      0.0,
+      -0.6,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-org-lysosome-peroxisome/lysosome_membrane",
+     "position": [
+      -1.3333,
+      0.0,
+      0.5833
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocytosis.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "리소좀",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocytosis.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocytosis.5",
+   "name_ko": "리소좀 → 항원",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-org-lysosome-peroxisome/lysosome_membrane",
+     "position": [
+      -1.3333,
+      0.0,
+      0.5833
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/secretory_vesicle_docking",
+     "position": [
+      3.0,
+      -0.5,
+      0.1925
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocytosis.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "항원",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocytosis.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocytosis.6",
+   "name_ko": "항원 → 세포외배출",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/secretory_vesicle_docking",
+     "position": [
+      3.0,
+      -0.5,
+      0.1925
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-org-vesicle-traffic/released_cargo",
+     "position": [
+      2.1108,
+      0.875,
+      0.1214
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocytosis.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "세포외배출",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

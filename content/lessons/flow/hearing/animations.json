@@ -1,0 +1,599 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.hearing",
+ "verification_status": "CONCEPTUAL",
+ "description": "학습 단계 표시용 애니메이션",
+ "units": {
+  "time": "ms"
+ },
+ "groups": [],
+ "animations": [
+  {
+   "animation_id": "an.hearing.1.0.0",
+   "target_id": "micro-fu-organ-of-corti/spiral_ligament",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.2.0.0",
+   "target_id": "micro-fu-organ-of-corti/reissner",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.3.0.0",
+   "target_id": "micro-fu-organ-of-corti/basilar_membrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "transform",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "time": 0.25,
+     "value": {
+      "position": [
+       0,
+       0.02,
+       0
+      ]
+     }
+    },
+    {
+     "time": 0.5,
+     "value": {
+      "position": [
+       0,
+       -0.02,
+       0
+      ]
+     }
+    },
+    {
+     "time": 0.75,
+     "value": {
+      "position": [
+       0,
+       0.02,
+       0
+      ]
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.3.1.0",
+   "target_id": "micro-fu-organ-of-corti/basilar_membrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.4.0.0",
+   "target_id": "micro-fu-organ-of-corti/tectorial_membrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.5.0.0",
+   "target_id": "micro-fu-organ-of-corti/outer_hair_cells_2",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.5.1.0",
+   "target_id": "micro-fu-organ-of-corti/outer_stereocilia_2",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.6.0.0",
+   "target_id": "micro-fu-organ-of-corti/inner_hair_cells",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.7.0.0",
+   "target_id": "micro-fu-organ-of-corti/inner_stereocilia",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "transform",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "time": 0.5,
+     "value": {
+      "position": [
+       0.016,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.7.1.0",
+   "target_id": "micro-fu-organ-of-corti/inner_stereocilia",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.8.0.0",
+   "target_id": "micro-fu-organ-of-corti/nerve_fibers",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.hearing.9.0.0",
+   "target_id": "micro-fu-organ-of-corti/spiral_ganglion",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  }
+ ],
+ "structures": [],
+ "timelines": [
+  {
+   "timeline_id": "tl.hearing.1",
+   "blocking": true,
+   "name_ko": "고막",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.1.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.2",
+   "blocking": true,
+   "name_ko": "달팽이관",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.2.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.3",
+   "blocking": true,
+   "name_ko": "바닥막",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.3.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.3.1.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.4",
+   "blocking": true,
+   "name_ko": "덮개막",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.4.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.5",
+   "blocking": true,
+   "name_ko": "바깥털세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.5.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.5.1.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.6",
+   "blocking": true,
+   "name_ko": "속털세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.6.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.7",
+   "blocking": true,
+   "name_ko": "고정섬모",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.7.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.7.1.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.8",
+   "blocking": true,
+   "name_ko": "증가",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.8.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.hearing.9",
+   "blocking": true,
+   "name_ko": "달팽이신경",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.hearing.9.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

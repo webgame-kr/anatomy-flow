@@ -73,6 +73,9 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.clipping = createClippingController({ renderer, scene, registry: e.registry, materials: e.materials });
   e.selection = createSelectionController({ renderer, camera, registry: e.registry, materials: e.materials, getClipPlanes: () => e.clipping.planes() });
   e.loader = createModelLoader({ prepare: (root, info) => e.visual.upgrade(root, info), onStatus: (state, d) => { if (state === 'error') log(`모델 오류: ${d.message}`, 'error'); } });
+  // STEP 05-G: GLB에 든 클립(근절 수축 등)을 애니메이션 엔진에 등록하려고 기억한다
+  e.modelClips = new Map();
+  { const lu = e.loader.loadUrl; e.loader.loadUrl = async (url, label) => { const r = await lu(url, label); if (r.animations && r.animations.length) e.modelClips.set(label, r.animations); return r; }; }
   e.scenes = createSceneManager({
     viewport: e.viewport, registry: e.registry, tracker: e.tracker, objects: e.objects, materials: e.materials,
     selection: e.selection, clipping: e.clipping, camera: e.camera, loader: e.loader, log,
@@ -123,6 +126,26 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   });
   e.anim.setRunner(e.runner);
   e.client = createPythonClient({ onStatus: onPythonStatus });
+  // STEP 05-G 학습 장면: 카메라가 입자를 따라 모형 안으로 들어가지 않게, 지금 모형 전체를 앞에서 보여 준다. 입자는 벽 뒤에서도 보이게 그린다
+  { const sf = e.camera.startFollow; e.camera.startFollow = (...a) => (e.flow ? false : sf(...a)); }
+  e.focusFlow = (structureId, duration = 900) => {
+    const s = e.manager && structureId ? e.anatomy.get(structureId) : null;
+    const root = s && s.asset_ids && e.registry.has(s.asset_ids[0]) ? e.registry.get(s.asset_ids[0]).object3D : null;
+    if (!root) return false;
+    const box = new THREE.Box3();
+    const want = e.anatomy.worldBox(structureId);
+    const all = new THREE.Box3().setFromObject(root);
+    // 작은 구조는 모형의 60% 정도까지 가까이(모형 밖에서)
+    const size = all.getSize(new THREE.Vector3()).length();
+    const c = want.isEmpty() ? all.getCenter(new THREE.Vector3()) : want.getCenter(new THREE.Vector3());
+    const near = !want.isEmpty() && want.getSize(new THREE.Vector3()).length() < size * 0.35;
+    if (near) { box.setFromCenterAndSize(c, all.getSize(new THREE.Vector3()).multiplyScalar(0.62)); } else box.setFromCenterAndSize(all.getCenter(new THREE.Vector3()), all.getSize(new THREE.Vector3()).multiplyScalar(0.8));
+    return e.camera.focusBox(box, { duration, direction: new THREE.Vector3(...((sceneInfo && sceneInfo.def && sceneInfo.def.flow_view) || [0.22, 0.18, 1])).normalize() });
+  };
+  function showActorThrough() {
+    if (!e.flow) return;
+    for (const a of e.kit.actors.list()) { const m = a.object3D; m.material = m.material.clone(); m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 50; }
+  }
   e.selection.onSelect(() => e.selection.select(null));   // Play 화면은 클릭 선택을 쓰지 않는다 (Hover만)
 
   let sceneInfo = null;
@@ -157,10 +180,11 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   function registerOrgan(def) {
     const actor = e.kit.actors.list()[0];
     const size = actor ? actor.display_size : null;
+    e.flow = !!def.flow;      // STEP 05-G: 확대 모형을 나란히 놓은 학습 장면
     e.scale.register(def.scene_id || 'organ', {
-      level: 'ORGAN', conceptual: false, title_ko: def.title_ko || def.name_ko || '기관 (BodyParts3D)',
-      unit_note: '1 장면 m = 실제 1 m (BodyParts3D 실제 크기)',
-      magnification_note: 'Actor(적혈구)만 보이도록 크게 표시한다 (약 385배). 기관 모델은 실제 크기다.',
+      level: 'ORGAN', conceptual: e.flow, title_ko: def.title_ko || def.name_ko || '기관 (BodyParts3D)',
+      unit_note: def.unit_note || '1 장면 m = 실제 1 m (BodyParts3D 실제 크기)',
+      magnification_note: def.magnification_note || 'Actor(적혈구)만 보이도록 크게 표시한다 (약 385배). 기관 모델은 실제 크기다.',
       actor_display_size: size, follow: { ...e.camera.followOptions },
       enter: () => {}, exit: () => {},
       // 도착 확대: Actor 주변 4 cm
@@ -278,8 +302,10 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     sceneInfo = { def, motion: def.motion, credits: def.credits };
     await e.kit.loadUrl(def.motion.paths, def.motion.actors);
     registerOrgan(def);
+    showActorThrough();
     await loadMicro(micro);
     sceneInfo.micro = micro;
+    for (const [aid, clips] of e.modelClips) if (e.registry.has(aid)) e.anim.registerClips(aid, e.registry.get(aid).object3D, clips);
     await loadConcept(animations);
     sceneInfo.animations = animations;
     sceneInfo.start_scale = start_scale;
@@ -342,6 +368,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     e.kit.unload();
     if (e.kind === 'anatomy') {
       await e.kit.loadUrl(sceneInfo.motion.paths, sceneInfo.motion.actors);
+      showActorThrough();
       for (const m of e.micro) m.addPaths();
       // 개념 모델: 형태·판막·타임라인을 처음 상태로 (데이터를 다시 적용) 뒤 경로·Actor 다시 추가
       if (conceptDoc) { const doc = conceptDoc; e.anim.apply(doc); conceptDoc = e.anim.data; addConceptMotion(); }
@@ -448,6 +475,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     get sceneInfo() { return sceneInfo; },
     // 구조 초점: 지연 로딩 레이어면 불러온다(manager.focus)
     async focusStructure(id, duration = 700) {
+      if (e.flow) return e.focusFlow(id, duration);
       if (e.manager && id && e.anatomy.has(id)) {
         if (e.anatomy.objectIdsOf(id).length === 0) return e.manager.focus(id);
         const box = structureBox(id);
@@ -458,6 +486,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     focusActor(actorId, size, duration = 700) {
       const a = e.kit.actors.get(actorId);
       if (!a) return false;
+      if (e.flow) { const s = 0.9; return e.camera.focusBox(new THREE.Box3().setFromCenterAndSize(a.object3D.position, new THREE.Vector3(s, s, s)), { duration, direction: new THREE.Vector3(...((sceneInfo && sceneInfo.def && sceneInfo.def.flow_view) || [0.22, 0.18, 1])).normalize() }); }
       const s = size || Math.max(e.kit.paths.markerSize * 10, a.display_size * 6);
       const box = new THREE.Box3().setFromCenterAndSize(a.object3D.position, new THREE.Vector3(s, s, s));
       return e.camera.focusBox(box, { duration });

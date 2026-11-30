@@ -1,0 +1,323 @@
+{
+ "version": 2,
+ "id": "mx.endocytosis",
+ "content_version": "1.0.0",
+ "title": "세포내이입과 분해: 막에서 리소좀까지",
+ "system": "세포",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/endocytosis/scene.json",
+  "animations": "content/lessons/flow/endocytosis/animations.json"
+ },
+ "actor_id": "act.endocytosis",
+ "start": "n.endocytosis.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "place": "세포 밖"
+ },
+ "variable_labels": {
+  "place": "물질의 위치"
+ },
+ "mechanism_id": "mx.N_endocytosis",
+ "objectives": [
+  "세포가 물질을 막으로 싸서 들이고 분해하며 내보내는 흐름을 구분한다."
+ ],
+ "subjects": [
+  "생리학",
+  "미생물학"
+ ],
+ "limits": "엔도솜 모델이 없어 소포에서 리소좀으로 가는 중간 단계는 글로만 설명한다. 수용체 종류를 나타내지 않는다.",
+ "required_models": [
+  "org.vesicle_traffic",
+  "org.lysosome_peroxisome"
+ ],
+ "evidence_refs": [
+  "R.A16 p20",
+  "R.M p10, p12",
+  "R.M p12"
+ ],
+ "verification_note": "학습 목표: 세포가 물질을 막으로 싸서 들이고 분해하며 내보내는 흐름을 구분한다. 제한: 엔도솜 모델이 없어 소포에서 리소좀으로 가는 중간 단계는 글로만 설명한다. 수용체 종류를 나타내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.A16 p20, R.M p10, p12, R.M p12",
+ "nodes": [
+  {
+   "node_id": "n.endocytosis.1",
+   "name_ko": "세포막",
+   "name_en": "cell membrane",
+   "accepted_answers": [
+    "세포막",
+    "plasma membrane",
+    "cell membrane"
+   ],
+   "prompt": "물질이 세포로 들어올 때 처음 만나는 구조는?",
+   "reason_prompt": "소포가 만들어지는 곳은?",
+   "explanation": "세포막이 안쪽으로 오목해지며 물질을 감싼다.",
+   "hint": "세포의 경계",
+   "anatomical_id": "org.vesicle_traffic.plasma_membrane",
+   "checkpoint_id": "cp.endocytosis.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 세포생물학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.endocytosis.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.endocytosis.2",
+   "name_ko": "세포내이입",
+   "name_en": "endocytosis",
+   "accepted_answers": [
+    "세포내이입",
+    "내포작용",
+    "세포내섭취",
+    "endocytosis"
+   ],
+   "prompt": "막이 물질을 감싸 세포 안으로 들이는 방식은?",
+   "reason_prompt": "세포외배출의 반대 과정은?",
+   "explanation": "막으로 싸서 들이는 것을 세포내이입이라고 한다.",
+   "hint": "안으로 들임",
+   "anatomical_id": "org.vesicle_traffic.clathrin_coat",
+   "checkpoint_id": "cp.endocytosis.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 세포생물학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.endocytosis.3",
+   "name_ko": "포식작용",
+   "name_en": "phagocytosis",
+   "accepted_answers": [
+    "포식작용",
+    "식세포작용",
+    "phagocytosis"
+   ],
+   "prompt": "큰포식세포나 호중구가 세균 같은 큰 입자를 감싸 들이는 방식은?",
+   "reason_prompt": "세포내이입 가운데 \"먹는\" 방식은?",
+   "explanation": "큰포식세포는 항체나 보체와 결합한 세균의 포식작용을 한다.",
+   "hint": "먹는 작용",
+   "anatomical_id": "org.vesicle_traffic.endocytic_vesicle",
+   "checkpoint_id": "cp.endocytosis.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p10, p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "소포 안"
+    }
+   ]
+  },
+  {
+   "node_id": "n.endocytosis.4",
+   "name_ko": "소포",
+   "name_en": "vesicle",
+   "accepted_answers": [
+    "소포",
+    "vesicle"
+   ],
+   "prompt": "막에서 떨어져 나와 물질을 나르는 작은 주머니는?",
+   "reason_prompt": "세포 안 운반 주머니의 이름은?",
+   "explanation": "떨어져 나온 소포가 세포 안으로 움직인다.",
+   "hint": "작은 주머니",
+   "anatomical_id": "org.vesicle_traffic.endocytic_vesicle",
+   "checkpoint_id": "cp.endocytosis.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 세포생물학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.endocytosis.5",
+   "name_ko": "리소좀",
+   "name_en": "lysosome",
+   "accepted_answers": [
+    "리소좀",
+    "용해소체",
+    "lysosome"
+   ],
+   "prompt": "분해효소를 담아 소포의 내용물을 분해하는 세포소기관은?",
+   "reason_prompt": "소포가 합쳐져 내용물을 소화하는 곳은?",
+   "explanation": "소포가 리소좀과 합쳐지면 내용물이 분해된다.",
+   "hint": "세포의 소화기",
+   "anatomical_id": "org.lysosome_peroxisome.lysosome_membrane",
+   "checkpoint_id": "cp.endocytosis.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 세포생물학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "리소좀에서 분해"
+    }
+   ]
+  },
+  {
+   "node_id": "n.endocytosis.6",
+   "name_ko": "항원",
+   "name_en": "antigen",
+   "accepted_answers": [
+    "항원",
+    "antigen"
+   ],
+   "prompt": "분해한 조각 가운데 큰포식세포가 T림프구에 보여 주는 것은?",
+   "reason_prompt": "적응면역을 시작하게 하는, 제시되는 물질은?",
+   "explanation": "큰포식세포는 T림프구로 항원을 전달한다.",
+   "hint": "면역이 알아보는 표지",
+   "anatomical_id": "org.vesicle_traffic.secretory_vesicle",
+   "checkpoint_id": "cp.endocytosis.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.endocytosis.7",
+   "name_ko": "세포외배출",
+   "name_en": "exocytosis",
+   "accepted_answers": [
+    "세포외배출",
+    "세포외유출",
+    "외포작용",
+    "exocytosis"
+   ],
+   "prompt": "분비소포가 막과 합쳐져 물질을 내보내는 방식은?",
+   "reason_prompt": "세포내이입의 반대 과정은?",
+   "explanation": "소포가 막과 융합해 내용물을 밖으로 내보낸다. 흡수세포의 암죽미립도 이렇게 나간다.",
+   "hint": "밖으로",
+   "anatomical_id": "org.vesicle_traffic.released_cargo",
+   "checkpoint_id": "cp.endocytosis.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "세포 밖으로 배출"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.endocytosis.1",
+   "source_node": "n.endocytosis.1",
+   "target_node": "n.endocytosis.2",
+   "path_id": "p.endocytosis.1",
+   "checkpoint_id": "cp.endocytosis.2",
+   "duration": 1500,
+   "timeline_id": "tl.endocytosis.2"
+  },
+  {
+   "edge_id": "e.endocytosis.2",
+   "source_node": "n.endocytosis.2",
+   "target_node": "n.endocytosis.3",
+   "path_id": "p.endocytosis.2",
+   "checkpoint_id": "cp.endocytosis.3",
+   "duration": 1500,
+   "timeline_id": "tl.endocytosis.3"
+  },
+  {
+   "edge_id": "e.endocytosis.3",
+   "source_node": "n.endocytosis.3",
+   "target_node": "n.endocytosis.4",
+   "path_id": "p.endocytosis.3",
+   "checkpoint_id": "cp.endocytosis.4",
+   "duration": 1500,
+   "timeline_id": "tl.endocytosis.4"
+  },
+  {
+   "edge_id": "e.endocytosis.4",
+   "source_node": "n.endocytosis.4",
+   "target_node": "n.endocytosis.5",
+   "path_id": "p.endocytosis.4",
+   "checkpoint_id": "cp.endocytosis.5",
+   "duration": 1500,
+   "timeline_id": "tl.endocytosis.5"
+  },
+  {
+   "edge_id": "e.endocytosis.5",
+   "source_node": "n.endocytosis.5",
+   "target_node": "n.endocytosis.6",
+   "path_id": "p.endocytosis.5",
+   "checkpoint_id": "cp.endocytosis.6",
+   "duration": 1500,
+   "timeline_id": "tl.endocytosis.6"
+  },
+  {
+   "edge_id": "e.endocytosis.6",
+   "source_node": "n.endocytosis.6",
+   "target_node": "n.endocytosis.7",
+   "path_id": "p.endocytosis.6",
+   "checkpoint_id": "cp.endocytosis.7",
+   "duration": 1500,
+   "timeline_id": "tl.endocytosis.7"
+  }
+ ],
+ "complete": {
+  "node": "n.endocytosis.7"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

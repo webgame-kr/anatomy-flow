@@ -13073,7 +13073,8 @@
    "parent_structure_ids": [
     "fu.kidney_section",
     "atlas:reg.right_kidney",
-    "atlas:reg.left_kidney"
+    "atlas:reg.left_kidney",
+    "fu.kidney_hra"
    ],
    "child_structure_ids": [
     "fu.proximal_tubule_section",
@@ -13975,7 +13976,8 @@
    "parent_structure_ids": [
     "atlas:reg.right_kidney",
     "atlas:reg.left_kidney",
-    "atlas:ana.kidney"
+    "atlas:ana.kidney",
+    "fu.kidney_hra"
    ],
    "child_structure_ids": [
     "fu.nephron"
@@ -16101,7 +16103,8 @@
    ],
    "parent_structure_ids": [
     "atlas:ana.jejunum",
-    "atlas:ana.esophagus"
+    "atlas:ana.esophagus",
+    "fu.stomach_section"
    ],
    "child_structure_ids": [
     "fu.villus",
@@ -16366,7 +16369,8 @@
     "digestive"
    ],
    "parent_structure_ids": [
-    "atlas:ana.stomach"
+    "atlas:ana.stomach",
+    "fu.stomach_section"
    ],
    "child_structure_ids": [
     "cell.chief",
@@ -18886,7 +18890,9 @@
     "reproductive",
     "endocrine"
    ],
-   "parent_structure_ids": [],
+   "parent_structure_ids": [
+    "fu.uterus_section"
+   ],
    "child_structure_ids": [
     "cell.cuboidal_epithelial",
     "cell.oocyte",
@@ -19177,7 +19183,9 @@
    "anatomical_systems": [
     "reproductive"
    ],
-   "parent_structure_ids": [],
+   "parent_structure_ids": [
+    "fu.uterus_section"
+   ],
    "child_structure_ids": [],
    "cell_type_ids": [],
    "registry_concept_id": "ana.endometrium",
@@ -19314,7 +19322,9 @@
    "anatomical_systems": [
     "reproductive"
    ],
-   "parent_structure_ids": [],
+   "parent_structure_ids": [
+    "fu.uterus_section"
+   ],
    "child_structure_ids": [],
    "cell_type_ids": [],
    "registry_concept_id": "ana.chorionic_villus",
@@ -22189,6 +22199,3610 @@
      "builder": "atherosclerosis_stages",
      "um_per_m": 600,
      "seed": 1105
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.kidney_hra",
+   "level": "ORGAN_PART",
+   "name_ko": "콩팥 내부(실제 영상 기반, HRA)",
+   "name_en": "left kidney internal structure (HRA)",
+   "synonyms": [],
+   "anatomical_systems": [
+    "urinary"
+   ],
+   "parent_structure_ids": [
+    "atlas:reg.left_kidney",
+    "atlas:reg.right_kidney",
+    "atlas:ana.kidney"
+   ],
+   "child_structure_ids": [
+    "fu.kidney_section",
+    "fu.nephron"
+   ],
+   "cell_type_ids": [],
+   "registry_concept_id": "reg.left_kidney",
+   "external_database_ids": {
+    "UBERON": "UBERON:0004538"
+   },
+   "related_mechanisms": [
+    "mx.E_urine_formation"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.kidney_hra.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "fu.kidney_hra.hilum",
+     "name_ko": "콩팥문(신장문)",
+     "layer": "renal_hilum",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "hilum"
+     ],
+     "triangles": 5927
+    },
+    {
+     "id": "fu.kidney_hra.capsule",
+     "name_ko": "콩팥피막(신장피막)",
+     "layer": "renal_capsule_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "capsule"
+     ],
+     "triangles": 10850
+    },
+    {
+     "id": "fu.kidney_hra.cortex",
+     "name_ko": "콩팥겉질(신피질)",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "cortex"
+     ],
+     "triangles": 13782
+    },
+    {
+     "id": "fu.kidney_hra.column",
+     "name_ko": "콩팥기둥(신장기둥)",
+     "layer": "renal_cortex_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "column"
+     ],
+     "triangles": 26115
+    },
+    {
+     "id": "fu.kidney_hra.papilla_a",
+     "name_ko": "콩팥유두 1",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_a"
+     ],
+     "triangles": 70
+    },
+    {
+     "id": "fu.kidney_hra.papilla_b",
+     "name_ko": "콩팥유두 2",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_b"
+     ],
+     "triangles": 50
+    },
+    {
+     "id": "fu.kidney_hra.papilla_c",
+     "name_ko": "콩팥유두 3",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_c"
+     ],
+     "triangles": 42
+    },
+    {
+     "id": "fu.kidney_hra.papilla_d",
+     "name_ko": "콩팥유두 4",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_d"
+     ],
+     "triangles": 78
+    },
+    {
+     "id": "fu.kidney_hra.papilla_e",
+     "name_ko": "콩팥유두 5",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_e"
+     ],
+     "triangles": 66
+    },
+    {
+     "id": "fu.kidney_hra.papilla_f",
+     "name_ko": "콩팥유두 6",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_f"
+     ],
+     "triangles": 72
+    },
+    {
+     "id": "fu.kidney_hra.papilla_g",
+     "name_ko": "콩팥유두 7",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_g"
+     ],
+     "triangles": 50
+    },
+    {
+     "id": "fu.kidney_hra.papilla_h",
+     "name_ko": "콩팥유두 8",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_h"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.kidney_hra.papilla_i",
+     "name_ko": "콩팥유두 9",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_i"
+     ],
+     "triangles": 62
+    },
+    {
+     "id": "fu.kidney_hra.papilla_j",
+     "name_ko": "콩팥유두 10",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_j"
+     ],
+     "triangles": 86
+    },
+    {
+     "id": "fu.kidney_hra.papilla_k",
+     "name_ko": "콩팥유두 11",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "papilla_k"
+     ],
+     "triangles": 102
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_a",
+     "name_ko": "콩팥피라미드(속질) 1",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_a"
+     ],
+     "triangles": 2782
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_b",
+     "name_ko": "콩팥피라미드(속질) 2",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_b"
+     ],
+     "triangles": 1008
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_c",
+     "name_ko": "콩팥피라미드(속질) 3",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_c"
+     ],
+     "triangles": 668
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_d",
+     "name_ko": "콩팥피라미드(속질) 4",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_d"
+     ],
+     "triangles": 1462
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_e",
+     "name_ko": "콩팥피라미드(속질) 5",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_e"
+     ],
+     "triangles": 1334
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_f",
+     "name_ko": "콩팥피라미드(속질) 6",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_f"
+     ],
+     "triangles": 1730
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_g",
+     "name_ko": "콩팥피라미드(속질) 7",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_g"
+     ],
+     "triangles": 2724
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_h",
+     "name_ko": "콩팥피라미드(속질) 8",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_h"
+     ],
+     "triangles": 718
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_i",
+     "name_ko": "콩팥피라미드(속질) 9",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_i"
+     ],
+     "triangles": 1266
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_j",
+     "name_ko": "콩팥피라미드(속질) 10",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_j"
+     ],
+     "triangles": 1292
+    },
+    {
+     "id": "fu.kidney_hra.pyramid_k",
+     "name_ko": "콩팥피라미드(속질) 11",
+     "layer": "renal_medulla_layer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyramid_k"
+     ],
+     "triangles": 1128
+    },
+    {
+     "id": "fu.kidney_hra.ureter",
+     "name_ko": "왼요관",
+     "layer": "renal_collecting",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureter"
+     ],
+     "triangles": 14944
+    },
+    {
+     "id": "fu.kidney_hra.major_calyx",
+     "name_ko": "큰콩팥잔(대신배)",
+     "layer": "renal_collecting",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "major_calyx"
+     ],
+     "triangles": 4552
+    },
+    {
+     "id": "fu.kidney_hra.minor_calyx",
+     "name_ko": "작은콩팥잔(소신배)",
+     "layer": "renal_collecting",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "minor_calyx"
+     ],
+     "triangles": 13524
+    },
+    {
+     "id": "fu.kidney_hra.pelvis",
+     "name_ko": "콩팥깔때기(신우)",
+     "layer": "renal_collecting",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pelvis"
+     ],
+     "triangles": 3206
+    }
+   ],
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "model_origin": "IMAGING_DERIVED",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 310364,
+   "triangles_stored": 109750,
+   "triangles_drawn": 109750,
+   "generator": {
+    "seed": 1301,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "kidney_hra",
+     "um_per_m": 100000,
+     "seed": 1301
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.female_pelvis_hra",
+   "level": "ORGAN_PART",
+   "name_ko": "여성 골반 장기(실제 영상 기반, HRA)",
+   "name_en": "female pelvic organs (HRA)",
+   "synonyms": [
+    "female organism genitalia",
+    "female organism reproductive system",
+    "genitalia of female organism",
+    "reproductive system of female organism"
+   ],
+   "anatomical_systems": [
+    "reproductive",
+    "urinary"
+   ],
+   "parent_structure_ids": [
+    "atlas:ana.bony_pelvis",
+    "atlas:ana.urinary_bladder"
+   ],
+   "child_structure_ids": [
+    "fu.bladder_female_hra",
+    "fu.female_sagittal",
+    "fu.uterus_section"
+   ],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.female_reproductive_system",
+   "external_database_ids": {
+    "UBERON": "UBERON:0000474"
+   },
+   "related_mechanisms": [
+    "mx.Q_reproductive"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 150000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-female-pelvis-hra"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.female_pelvis_hra.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "fu.female_pelvis_hra.ostium",
+     "name_ko": "자궁관배안구멍",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ostium"
+     ],
+     "triangles": 546
+    },
+    {
+     "id": "fu.female_pelvis_hra.anterior_wall",
+     "name_ko": "자궁 앞벽",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "anterior_wall"
+     ],
+     "triangles": 10147
+    },
+    {
+     "id": "fu.female_pelvis_hra.uterine_body",
+     "name_ko": "자궁몸통(자궁체부)",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_body"
+     ],
+     "triangles": 5344
+    },
+    {
+     "id": "fu.female_pelvis_hra.cervicovaginal",
+     "name_ko": "자궁목질이음부",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "cervicovaginal"
+     ],
+     "triangles": 3766
+    },
+    {
+     "id": "fu.female_pelvis_hra.cervix",
+     "name_ko": "자궁목(자궁경부)",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "cervix"
+     ],
+     "triangles": 3508
+    },
+    {
+     "id": "fu.female_pelvis_hra.uterine_horn",
+     "name_ko": "자궁뿔",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_horn"
+     ],
+     "triangles": 660
+    },
+    {
+     "id": "fu.female_pelvis_hra.external_os",
+     "name_ko": "자궁구멍(외자궁구)",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "external_os"
+     ],
+     "triangles": 270
+    },
+    {
+     "id": "fu.female_pelvis_hra.uterine_fundus",
+     "name_ko": "자궁바닥(자궁저부)",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_fundus"
+     ],
+     "triangles": 3062
+    },
+    {
+     "id": "fu.female_pelvis_hra.internal_os",
+     "name_ko": "속구멍(내자궁구)",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "internal_os"
+     ],
+     "triangles": 216
+    },
+    {
+     "id": "fu.female_pelvis_hra.lower_segment",
+     "name_ko": "자궁 아래부분(자궁잘록)",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "lower_segment"
+     ],
+     "triangles": 1408
+    },
+    {
+     "id": "fu.female_pelvis_hra.posterior_wall",
+     "name_ko": "자궁 뒤벽",
+     "layer": "uterus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "posterior_wall"
+     ],
+     "triangles": 12022
+    },
+    {
+     "id": "fu.female_pelvis_hra.ovary_l",
+     "name_ko": "왼난소",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovary_l"
+     ],
+     "triangles": 424
+    },
+    {
+     "id": "fu.female_pelvis_hra.ovary_r",
+     "name_ko": "오른난소",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovary_r"
+     ],
+     "triangles": 410
+    },
+    {
+     "id": "fu.female_pelvis_hra.ampulla_l",
+     "name_ko": "왼자궁관팽대",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ampulla_l"
+     ],
+     "triangles": 11424
+    },
+    {
+     "id": "fu.female_pelvis_hra.fimbriae_l",
+     "name_ko": "왼자궁관술",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "fimbriae_l"
+     ],
+     "triangles": 2871
+    },
+    {
+     "id": "fu.female_pelvis_hra.isthmus_l",
+     "name_ko": "왼자궁관잘록",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "isthmus_l"
+     ],
+     "triangles": 1870
+    },
+    {
+     "id": "fu.female_pelvis_hra.infundibulum_l",
+     "name_ko": "왼자궁관깔때기",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "infundibulum_l"
+     ],
+     "triangles": 2116
+    },
+    {
+     "id": "fu.female_pelvis_hra.ampulla_r",
+     "name_ko": "오른자궁관팽대",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ampulla_r"
+     ],
+     "triangles": 10440
+    },
+    {
+     "id": "fu.female_pelvis_hra.fimbriae_r",
+     "name_ko": "오른자궁관술",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "fimbriae_r"
+     ],
+     "triangles": 3530
+    },
+    {
+     "id": "fu.female_pelvis_hra.isthmus_r",
+     "name_ko": "오른자궁관잘록",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "isthmus_r"
+     ],
+     "triangles": 1600
+    },
+    {
+     "id": "fu.female_pelvis_hra.infundibulum_r",
+     "name_ko": "오른자궁관깔때기",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "infundibulum_r"
+     ],
+     "triangles": 2200
+    },
+    {
+     "id": "fu.female_pelvis_hra.bladder_base",
+     "name_ko": "방광바닥",
+     "layer": "bladder",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "bladder_base"
+     ],
+     "triangles": 25526
+    },
+    {
+     "id": "fu.female_pelvis_hra.bladder_dome",
+     "name_ko": "방광 지붕",
+     "layer": "bladder",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "bladder_dome"
+     ],
+     "triangles": 11916
+    },
+    {
+     "id": "fu.female_pelvis_hra.trigone",
+     "name_ko": "방광삼각",
+     "layer": "bladder",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "trigone"
+     ],
+     "triangles": 1684
+    },
+    {
+     "id": "fu.female_pelvis_hra.ureteral_orifice_l",
+     "name_ko": "왼요관구멍",
+     "layer": "bladder",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureteral_orifice_l"
+     ],
+     "triangles": 194
+    },
+    {
+     "id": "fu.female_pelvis_hra.ureteral_orifice_r",
+     "name_ko": "오른요관구멍",
+     "layer": "bladder",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureteral_orifice_r"
+     ],
+     "triangles": 180
+    },
+    {
+     "id": "fu.female_pelvis_hra.bladder_neck",
+     "name_ko": "방광목(민무늬근)",
+     "layer": "bladder",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "bladder_neck"
+     ],
+     "triangles": 1790
+    },
+    {
+     "id": "fu.female_pelvis_hra.ureter_l",
+     "name_ko": "왼요관",
+     "layer": "ureters",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureter_l"
+     ],
+     "triangles": 14944
+    },
+    {
+     "id": "fu.female_pelvis_hra.ureter_r",
+     "name_ko": "오른요관",
+     "layer": "ureters",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureter_r"
+     ],
+     "triangles": 12952
+    },
+    {
+     "id": "fu.female_pelvis_hra.coccyx",
+     "name_ko": "꼬리뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "coccyx"
+     ],
+     "triangles": 1390
+    },
+    {
+     "id": "fu.female_pelvis_hra.ilium_l",
+     "name_ko": "왼엉덩뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ilium_l"
+     ],
+     "triangles": 12684
+    },
+    {
+     "id": "fu.female_pelvis_hra.ilium_r",
+     "name_ko": "오른엉덩뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ilium_r"
+     ],
+     "triangles": 11810
+    },
+    {
+     "id": "fu.female_pelvis_hra.ischium_l",
+     "name_ko": "왼궁둥뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ischium_l"
+     ],
+     "triangles": 5392
+    },
+    {
+     "id": "fu.female_pelvis_hra.ischium_r",
+     "name_ko": "오른궁둥뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ischium_r"
+     ],
+     "triangles": 5390
+    },
+    {
+     "id": "fu.female_pelvis_hra.pubis_l",
+     "name_ko": "왼두덩뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pubis_l"
+     ],
+     "triangles": 5376
+    },
+    {
+     "id": "fu.female_pelvis_hra.pubis_r",
+     "name_ko": "오른두덩뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pubis_r"
+     ],
+     "triangles": 5080
+    },
+    {
+     "id": "fu.female_pelvis_hra.sacrum",
+     "name_ko": "엉치뼈",
+     "layer": "pelvis_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "sacrum"
+     ],
+     "triangles": 19636
+    }
+   ],
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "model_origin": "IMAGING_DERIVED",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 530552,
+   "triangles_stored": 213778,
+   "triangles_drawn": 213778,
+   "generator": {
+    "seed": 1302,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "female_pelvis_hra",
+     "um_per_m": 150000,
+     "seed": 1302
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.bladder_female_hra",
+   "level": "ORGAN_PART",
+   "name_ko": "방광(여성, 실제 영상 기반, HRA)",
+   "name_en": "female urinary bladder (HRA)",
+   "synonyms": [
+    "vesica urinaria"
+   ],
+   "anatomical_systems": [
+    "urinary"
+   ],
+   "parent_structure_ids": [
+    "atlas:ana.urinary_bladder",
+    "fu.female_pelvis_hra"
+   ],
+   "child_structure_ids": [
+    "fu.bladder_section"
+   ],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.urinary_bladder",
+   "external_database_ids": {
+    "UBERON": "UBERON:0001255"
+   },
+   "related_mechanisms": [
+    "mx.G_micturition"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-bladder-female-hra"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.bladder_female_hra.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "fu.bladder_female_hra.base",
+     "name_ko": "방광바닥",
+     "layer": "bladder_outer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "base"
+     ],
+     "triangles": 25526
+    },
+    {
+     "id": "fu.bladder_female_hra.dome",
+     "name_ko": "방광 지붕",
+     "layer": "bladder_outer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "dome"
+     ],
+     "triangles": 11916
+    },
+    {
+     "id": "fu.bladder_female_hra.trigone",
+     "name_ko": "방광삼각",
+     "layer": "bladder_inner",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "trigone"
+     ],
+     "triangles": 1684
+    },
+    {
+     "id": "fu.bladder_female_hra.orifice_l",
+     "name_ko": "왼요관구멍",
+     "layer": "bladder_inner",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "orifice_l"
+     ],
+     "triangles": 194
+    },
+    {
+     "id": "fu.bladder_female_hra.orifice_r",
+     "name_ko": "오른요관구멍",
+     "layer": "bladder_inner",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "orifice_r"
+     ],
+     "triangles": 180
+    },
+    {
+     "id": "fu.bladder_female_hra.neck",
+     "name_ko": "방광목(민무늬근)",
+     "layer": "bladder_outer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "neck"
+     ],
+     "triangles": 1790
+    }
+   ],
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "model_origin": "IMAGING_DERIVED",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 77996,
+   "triangles_stored": 41290,
+   "triangles_drawn": 41290,
+   "generator": {
+    "seed": 1303,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "bladder_female_hra",
+     "um_per_m": 50000,
+     "seed": 1303
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.bladder_male_hra",
+   "level": "ORGAN_PART",
+   "name_ko": "방광(남성, 실제 영상 기반, HRA)",
+   "name_en": "male urinary bladder (HRA)",
+   "synonyms": [
+    "vesica urinaria"
+   ],
+   "anatomical_systems": [
+    "urinary"
+   ],
+   "parent_structure_ids": [
+    "atlas:ana.urinary_bladder"
+   ],
+   "child_structure_ids": [
+    "fu.bladder_section"
+   ],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.urinary_bladder",
+   "external_database_ids": {
+    "UBERON": "UBERON:0001255"
+   },
+   "related_mechanisms": [
+    "mx.G_micturition"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-bladder-male-hra"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.bladder_male_hra.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "fu.bladder_male_hra.base",
+     "name_ko": "방광바닥",
+     "layer": "bladder_outer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "base"
+     ],
+     "triangles": 4888
+    },
+    {
+     "id": "fu.bladder_male_hra.dome",
+     "name_ko": "방광 지붕",
+     "layer": "bladder_outer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "dome"
+     ],
+     "triangles": 4498
+    },
+    {
+     "id": "fu.bladder_male_hra.trigone",
+     "name_ko": "방광삼각",
+     "layer": "bladder_inner",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "trigone"
+     ],
+     "triangles": 443
+    },
+    {
+     "id": "fu.bladder_male_hra.orifice_l",
+     "name_ko": "왼요관구멍",
+     "layer": "bladder_inner",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "orifice_l"
+     ],
+     "triangles": 44
+    },
+    {
+     "id": "fu.bladder_male_hra.orifice_r",
+     "name_ko": "오른요관구멍",
+     "layer": "bladder_inner",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "orifice_r"
+     ],
+     "triangles": 88
+    },
+    {
+     "id": "fu.bladder_male_hra.neck",
+     "name_ko": "방광목(민무늬근)",
+     "layer": "bladder_outer",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "neck"
+     ],
+     "triangles": 112
+    }
+   ],
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "model_origin": "IMAGING_DERIVED",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 33756,
+   "triangles_stored": 10073,
+   "triangles_drawn": 10073,
+   "generator": {
+    "seed": 1304,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "bladder_male_hra",
+     "um_per_m": 50000,
+     "seed": 1304
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.bladder_section",
+   "level": "ORGAN_PART",
+   "name_ko": "방광 내부(벽 층·방광삼각·조임근)",
+   "name_en": "urinary bladder, opened",
+   "synonyms": [
+    "vesica urinaria"
+   ],
+   "anatomical_systems": [
+    "urinary"
+   ],
+   "parent_structure_ids": [
+    "atlas:ana.urinary_bladder",
+    "fu.bladder_female_hra",
+    "fu.bladder_male_hra"
+   ],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.urinary_bladder",
+   "external_database_ids": {
+    "UBERON": "UBERON:0001255"
+   },
+   "related_mechanisms": [
+    "mx.G_micturition"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.bladder_section.glb",
+   "animation_ids": [],
+   "interaction_points": [
+    {
+     "id": "fu.bladder_section.ureter_l",
+     "name_ko": "요관구멍",
+     "kind": "PORT_IN",
+     "node": "ureteral_orifice_l",
+     "position": [
+      0.20695,
+      -0.162,
+      -0.22984
+     ]
+    },
+    {
+     "id": "fu.bladder_section.ureter_r",
+     "name_ko": "요관구멍",
+     "kind": "PORT_IN",
+     "node": "ureteral_orifice_r",
+     "position": [
+      -0.20695,
+      -0.162,
+      -0.22984
+     ]
+    },
+    {
+     "id": "fu.bladder_section.lumen",
+     "name_ko": "방광 내강",
+     "kind": "LUMEN",
+     "node": "lumen",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.bladder_section.stretch",
+     "name_ko": "방광벽(신전수용체 위치 표시)",
+     "kind": "RECEPTOR",
+     "node": "detrusor",
+     "position": [
+      0.378,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.bladder_section.outlet",
+     "name_ko": "속요도구멍",
+     "kind": "PORT_OUT",
+     "node": "internal_orifice",
+     "position": [
+      0.0,
+      -0.45,
+      -0.0
+     ]
+    }
+   ],
+   "components": [
+    {
+     "id": "fu.bladder_section.adventitia",
+     "name_ko": "바깥막(장막·외막)",
+     "layer": "bladder_wall",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "adventitia"
+     ],
+     "triangles": 4884
+    },
+    {
+     "id": "fu.bladder_section.detrusor",
+     "name_ko": "배뇨근(민무늬근육)",
+     "layer": "bladder_wall",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "detrusor"
+     ],
+     "triangles": 4884
+    },
+    {
+     "id": "fu.bladder_section.submucosa",
+     "name_ko": "점막밑층",
+     "layer": "bladder_wall",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "submucosa"
+     ],
+     "triangles": 4884
+    },
+    {
+     "id": "fu.bladder_section.mucosa",
+     "name_ko": "방광점막(이행상피)",
+     "layer": "bladder_wall",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "mucosa"
+     ],
+     "triangles": 4884
+    },
+    {
+     "id": "fu.bladder_section.trigone",
+     "name_ko": "방광삼각",
+     "layer": "bladder_inside",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "trigone"
+     ],
+     "triangles": 320
+    },
+    {
+     "id": "fu.bladder_section.ureteral_orifice_l",
+     "name_ko": "왼요관구멍",
+     "layer": "bladder_inside",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureteral_orifice_l"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.bladder_section.ureter_l",
+     "name_ko": "왼요관(방광벽을 비스듬히 지남)",
+     "layer": "ureters",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureter_l"
+     ],
+     "triangles": 316
+    },
+    {
+     "id": "fu.bladder_section.ureteral_orifice_r",
+     "name_ko": "오른요관구멍",
+     "layer": "bladder_inside",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureteral_orifice_r"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.bladder_section.ureter_r",
+     "name_ko": "오른요관(방광벽을 비스듬히 지남)",
+     "layer": "ureters",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ureter_r"
+     ],
+     "triangles": 316
+    },
+    {
+     "id": "fu.bladder_section.internal_orifice",
+     "name_ko": "속요도구멍(내요도구)",
+     "layer": "bladder_inside",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "internal_orifice"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.bladder_section.neck",
+     "name_ko": "방광목",
+     "layer": "bladder_wall",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "neck"
+     ],
+     "triangles": 368
+    },
+    {
+     "id": "fu.bladder_section.internal_sphincter",
+     "name_ko": "속요도조임근(민무늬근육)",
+     "layer": "sphincters",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "internal_sphincter"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.bladder_section.urethra_f",
+     "name_ko": "요도(여성)",
+     "layer": "female",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "urethra_f"
+     ],
+     "triangles": 1112
+    },
+    {
+     "id": "fu.bladder_section.external_sphincter_f",
+     "name_ko": "바깥요도조임근(뼈대근육, 여성)",
+     "layer": "female",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "external_sphincter_f"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.bladder_section.external_orifice_f",
+     "name_ko": "바깥요도구멍(여성)",
+     "layer": "female",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "external_orifice_f"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.bladder_section.urethra_m",
+     "name_ko": "요도(남성: 전립샘·막·해면체 부분)",
+     "layer": "male",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "urethra_m"
+     ],
+     "triangles": 2496
+    },
+    {
+     "id": "fu.bladder_section.prostate",
+     "name_ko": "전립샘",
+     "layer": "male",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "prostate"
+     ],
+     "triangles": 492
+    },
+    {
+     "id": "fu.bladder_section.external_sphincter_m",
+     "name_ko": "바깥요도조임근(뼈대근육, 남성)",
+     "layer": "male",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "external_sphincter_m"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.bladder_section.lumen",
+     "name_ko": "방광 내강(속 공간 표시)",
+     "layer": "bladder_lumen",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "lumen"
+     ],
+     "triangles": 3072
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 99536,
+   "triangles_stored": 30716,
+   "triangles_drawn": 30716,
+   "generator": {
+    "seed": 1305,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "bladder_section",
+     "um_per_m": 100000,
+     "seed": 1305
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.stomach_section",
+   "level": "ORGAN_PART",
+   "name_ko": "위 내부(부위·위주름·벽 층)",
+   "name_en": "stomach, opened",
+   "synonyms": [],
+   "anatomical_systems": [
+    "digestive"
+   ],
+   "parent_structure_ids": [
+    "atlas:ana.stomach"
+   ],
+   "child_structure_ids": [
+    "fu.gastric_gland",
+    "fu.gi_wall"
+   ],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.stomach",
+   "external_database_ids": {
+    "UBERON": "UBERON:0000945"
+   },
+   "related_mechanisms": [
+    "mx.C_glucose_absorption"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-stomach-section"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.stomach_section.glb",
+   "animation_ids": [],
+   "interaction_points": [
+    {
+     "id": "fu.stomach_section.inlet",
+     "name_ko": "들문(식도 → 위)",
+     "kind": "PORT_IN",
+     "node": "cardia",
+     "position": [
+      0.09,
+      0.98,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.stomach_section.lumen",
+     "name_ko": "위 내강 가운데",
+     "kind": "LUMEN",
+     "node": "lumen",
+     "position": [
+      0.10944,
+      0.29744,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.stomach_section.gland",
+     "name_ko": "위샘(점막)",
+     "kind": "SECRETION",
+     "node": "mucosa",
+     "position": [
+      0.10944,
+      0.29744,
+      -0.2208
+     ]
+    },
+    {
+     "id": "fu.stomach_section.outlet",
+     "name_ko": "날문(위 → 샘창자)",
+     "kind": "PORT_OUT",
+     "node": "reg_pylorus",
+     "position": [
+      -0.62,
+      0.3,
+      -0.0
+     ]
+    }
+   ],
+   "components": [
+    {
+     "id": "fu.stomach_section.longitudinal",
+     "name_ko": "세로근육",
+     "layer": "stomach_wall_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "longitudinal"
+     ],
+     "triangles": 7268
+    },
+    {
+     "id": "fu.stomach_section.circular",
+     "name_ko": "돌림근육",
+     "layer": "stomach_wall_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "circular"
+     ],
+     "triangles": 7268
+    },
+    {
+     "id": "fu.stomach_section.oblique",
+     "name_ko": "빗근육",
+     "layer": "stomach_wall_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "oblique"
+     ],
+     "triangles": 7268
+    },
+    {
+     "id": "fu.stomach_section.submucosa",
+     "name_ko": "점막밑층",
+     "layer": "stomach_wall_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "submucosa"
+     ],
+     "triangles": 7268
+    },
+    {
+     "id": "fu.stomach_section.mucosa",
+     "name_ko": "점막",
+     "layer": "stomach_wall_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "mucosa"
+     ],
+     "triangles": 7268
+    },
+    {
+     "id": "fu.stomach_section.fundus",
+     "name_ko": "위바닥(바깥면: 장막)",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "reg_fundus"
+     ],
+     "triangles": 2112
+    },
+    {
+     "id": "fu.stomach_section.body",
+     "name_ko": "위몸통(바깥면: 장막)",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "reg_body"
+     ],
+     "triangles": 2252
+    },
+    {
+     "id": "fu.stomach_section.antrum",
+     "name_ko": "날문방(바깥면: 장막)",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "reg_antrum"
+     ],
+     "triangles": 1196
+    },
+    {
+     "id": "fu.stomach_section.canal",
+     "name_ko": "날문관(바깥면: 장막)",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "reg_canal"
+     ],
+     "triangles": 1536
+    },
+    {
+     "id": "fu.stomach_section.pylorus",
+     "name_ko": "날문(바깥면: 장막)",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "reg_pylorus"
+     ],
+     "triangles": 576
+    },
+    {
+     "id": "fu.stomach_section.rugae",
+     "name_ko": "위주름(위점막 주름)",
+     "layer": "stomach_mucosa",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "rugae"
+     ],
+     "triangles": 8092
+    },
+    {
+     "id": "fu.stomach_section.esophagus",
+     "name_ko": "식도(아래쪽)",
+     "layer": "stomach_tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "esophagus"
+     ],
+     "triangles": 2304
+    },
+    {
+     "id": "fu.stomach_section.cardia",
+     "name_ko": "들문",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "cardia"
+     ],
+     "triangles": 1152
+    },
+    {
+     "id": "fu.stomach_section.pyloric_sphincter",
+     "name_ko": "날문조임근",
+     "layer": "stomach_wall_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pyloric_sphincter"
+     ],
+     "triangles": 960
+    },
+    {
+     "id": "fu.stomach_section.duodenum",
+     "name_ko": "샘창자(십이지장) 시작부분",
+     "layer": "stomach_tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "duodenum"
+     ],
+     "triangles": 2496
+    },
+    {
+     "id": "fu.stomach_section.lumen",
+     "name_ko": "위 내강(속 공간 표시)",
+     "layer": "stomach_lumen",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "lumen"
+     ],
+     "triangles": 5504
+    },
+    {
+     "id": "fu.stomach_section.greater_curvature",
+     "name_ko": "큰굽이(선)",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "greater_curvature"
+     ],
+     "triangles": 556
+    },
+    {
+     "id": "fu.stomach_section.lesser_curvature",
+     "name_ko": "작은굽이(선)",
+     "layer": "stomach_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "lesser_curvature"
+     ],
+     "triangles": 556
+    },
+    {
+     "id": "fu.stomach_section.gastric_glands",
+     "name_ko": "위오목·위샘 입구(표시, 개수 아님)",
+     "layer": "stomach_mucosa",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "gastric_glands"
+     ],
+     "triangles": 1440
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 194624,
+   "triangles_stored": 67072,
+   "triangles_drawn": 67072,
+   "generator": {
+    "seed": 1306,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "stomach_section",
+     "um_per_m": 100000,
+     "seed": 1306
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.uterus_section",
+   "level": "ORGAN_PART",
+   "name_ko": "자궁·자궁관·난소 단면",
+   "name_en": "uterus, uterine tube and ovary, opened",
+   "synonyms": [],
+   "anatomical_systems": [
+    "reproductive"
+   ],
+   "parent_structure_ids": [
+    "fu.female_pelvis_hra"
+   ],
+   "child_structure_ids": [
+    "fu.endometrium",
+    "fu.ovarian_follicles",
+    "fu.placental_villus"
+   ],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.uterus",
+   "external_database_ids": {
+    "UBERON": "UBERON:0000995"
+   },
+   "related_mechanisms": [
+    "mx.Q_reproductive"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-uterus-section"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.uterus_section.glb",
+   "animation_ids": [],
+   "interaction_points": [
+    {
+     "id": "fu.uterus_section.ovulation",
+     "name_ko": "배란 지점(성숙난포)",
+     "kind": "RELEASE",
+     "node": "tertiary",
+     "position": [
+      -0.485,
+      0.22,
+      0.025
+     ]
+    },
+    {
+     "id": "fu.uterus_section.fimbriae",
+     "name_ko": "자궁관술",
+     "kind": "CAPTURE",
+     "node": "fimbriae_r",
+     "position": [
+      -0.83,
+      0.26,
+      -0.03
+     ]
+    },
+    {
+     "id": "fu.uterus_section.ampulla",
+     "name_ko": "자궁관팽대(수정 위치 표시)",
+     "kind": "FERTILIZATION",
+     "node": "ampulla_r",
+     "position": [
+      -0.65815,
+      0.4163,
+      -0.01667
+     ]
+    },
+    {
+     "id": "fu.uterus_section.intramural",
+     "name_ko": "자궁관 자궁부분",
+     "kind": "PASSAGE",
+     "node": "intramural_r",
+     "position": [
+      -0.14889,
+      0.26926,
+      -0.0
+     ]
+    },
+    {
+     "id": "fu.uterus_section.implantation",
+     "name_ko": "자궁속막(착상 위치 표시)",
+     "kind": "IMPLANTATION",
+     "node": "endometrium",
+     "position": [
+      0.0,
+      0.18,
+      -0.03
+     ]
+    }
+   ],
+   "components": [
+    {
+     "id": "fu.uterus_section.perimetrium",
+     "name_ko": "자궁바깥막",
+     "layer": "uterine_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "perimetrium"
+     ],
+     "triangles": 5576
+    },
+    {
+     "id": "fu.uterus_section.myometrium",
+     "name_ko": "자궁근육층(자궁근층)",
+     "layer": "uterine_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "myometrium"
+     ],
+     "triangles": 5396
+    },
+    {
+     "id": "fu.uterus_section.endometrium",
+     "name_ko": "자궁속막(자궁내막)",
+     "layer": "uterine_layers",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "endometrium"
+     ],
+     "triangles": 4136
+    },
+    {
+     "id": "fu.uterus_section.cervix",
+     "name_ko": "자궁목(자궁경부)",
+     "layer": "uterine_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "cervix"
+     ],
+     "triangles": 2336
+    },
+    {
+     "id": "fu.uterus_section.isthmus_of_uterus",
+     "name_ko": "자궁잘록(위치 표시)",
+     "layer": "uterine_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "isthmus_of_uterus"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.uterus_section.internal_os",
+     "name_ko": "속구멍(내자궁구)",
+     "layer": "uterine_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "internal_os"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.uterus_section.external_os",
+     "name_ko": "자궁구멍(외자궁구)",
+     "layer": "uterine_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "external_os"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.uterus_section.fundus",
+     "name_ko": "자궁바닥(자궁저부)(위치 표시)",
+     "layer": "uterine_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "fundus"
+     ],
+     "triangles": 80
+    },
+    {
+     "id": "fu.uterus_section.body",
+     "name_ko": "자궁몸통(자궁체부)(위치 표시)",
+     "layer": "uterine_regions",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "body"
+     ],
+     "triangles": 80
+    },
+    {
+     "id": "fu.uterus_section.uterine_cavity",
+     "name_ko": "자궁안(자궁강)·자궁목관(속 공간 표시)",
+     "layer": "uterine_space",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_cavity"
+     ],
+     "triangles": 48
+    },
+    {
+     "id": "fu.uterus_section.vagina",
+     "name_ko": "질(질점막주름)",
+     "layer": "vagina",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "vagina"
+     ],
+     "triangles": 2200
+    },
+    {
+     "id": "fu.uterus_section.fornix",
+     "name_ko": "질천장",
+     "layer": "vagina",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "fornix"
+     ],
+     "triangles": 384
+    },
+    {
+     "id": "fu.uterus_section.intramural_l",
+     "name_ko": "왼자궁관 자궁부분",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "intramural_l"
+     ],
+     "triangles": 560
+    },
+    {
+     "id": "fu.uterus_section.isthmus_l",
+     "name_ko": "왼자궁관잘록(협부)",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "isthmus_l"
+     ],
+     "triangles": 640
+    },
+    {
+     "id": "fu.uterus_section.ampulla_l",
+     "name_ko": "왼자궁관팽대(팽대부)",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ampulla_l"
+     ],
+     "triangles": 1040
+    },
+    {
+     "id": "fu.uterus_section.infundibulum_l",
+     "name_ko": "왼자궁관깔때기",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "infundibulum_l"
+     ],
+     "triangles": 480
+    },
+    {
+     "id": "fu.uterus_section.fimbriae_l",
+     "name_ko": "왼자궁관술",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "fimbriae_l"
+     ],
+     "triangles": 396
+    },
+    {
+     "id": "fu.uterus_section.ovary_cortex_l",
+     "name_ko": "왼난소겉질(피질)",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovary_cortex_l"
+     ],
+     "triangles": 866
+    },
+    {
+     "id": "fu.uterus_section.ovary_medulla_l",
+     "name_ko": "왼난소속질(수질)",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovary_medulla_l"
+     ],
+     "triangles": 890
+    },
+    {
+     "id": "fu.uterus_section.ovarian_ligament_l",
+     "name_ko": "왼난소인대",
+     "layer": "ligaments",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovarian_ligament_l"
+     ],
+     "triangles": 92
+    },
+    {
+     "id": "fu.uterus_section.suspensory_l",
+     "name_ko": "왼난소걸이인대",
+     "layer": "ligaments",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "suspensory_l"
+     ],
+     "triangles": 172
+    },
+    {
+     "id": "fu.uterus_section.round_ligament_l",
+     "name_ko": "왼자궁원인대",
+     "layer": "ligaments",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "round_ligament_l"
+     ],
+     "triangles": 172
+    },
+    {
+     "id": "fu.uterus_section.broad_ligament_l",
+     "name_ko": "왼자궁넓은인대",
+     "layer": "broad",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "broad_ligament_l"
+     ],
+     "triangles": 32
+    },
+    {
+     "id": "fu.uterus_section.uterine_artery_l",
+     "name_ko": "왼자궁동맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_artery_l"
+     ],
+     "triangles": 492
+    },
+    {
+     "id": "fu.uterus_section.uterine_vein_l",
+     "name_ko": "왼자궁정맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_vein_l"
+     ],
+     "triangles": 492
+    },
+    {
+     "id": "fu.uterus_section.ovarian_artery_l",
+     "name_ko": "왼난소동맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovarian_artery_l"
+     ],
+     "triangles": 300
+    },
+    {
+     "id": "fu.uterus_section.ovarian_vein_l",
+     "name_ko": "왼난소정맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovarian_vein_l"
+     ],
+     "triangles": 300
+    },
+    {
+     "id": "fu.uterus_section.intramural_r",
+     "name_ko": "오른자궁관 자궁부분",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "intramural_r"
+     ],
+     "triangles": 560
+    },
+    {
+     "id": "fu.uterus_section.isthmus_r",
+     "name_ko": "오른자궁관잘록(협부)",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "isthmus_r"
+     ],
+     "triangles": 640
+    },
+    {
+     "id": "fu.uterus_section.ampulla_r",
+     "name_ko": "오른자궁관팽대(팽대부)",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ampulla_r"
+     ],
+     "triangles": 1040
+    },
+    {
+     "id": "fu.uterus_section.infundibulum_r",
+     "name_ko": "오른자궁관깔때기",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "infundibulum_r"
+     ],
+     "triangles": 480
+    },
+    {
+     "id": "fu.uterus_section.fimbriae_r",
+     "name_ko": "오른자궁관술",
+     "layer": "tubes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "fimbriae_r"
+     ],
+     "triangles": 396
+    },
+    {
+     "id": "fu.uterus_section.ovary_cortex_r",
+     "name_ko": "오른난소겉질(피질)",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovary_cortex_r"
+     ],
+     "triangles": 866
+    },
+    {
+     "id": "fu.uterus_section.ovary_medulla_r",
+     "name_ko": "오른난소속질(수질)",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovary_medulla_r"
+     ],
+     "triangles": 890
+    },
+    {
+     "id": "fu.uterus_section.primordial",
+     "name_ko": "원시난포",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "primordial"
+     ],
+     "triangles": 320
+    },
+    {
+     "id": "fu.uterus_section.primary",
+     "name_ko": "일차난포",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "primary"
+     ],
+     "triangles": 160
+    },
+    {
+     "id": "fu.uterus_section.secondary",
+     "name_ko": "이차난포",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "secondary"
+     ],
+     "triangles": 80
+    },
+    {
+     "id": "fu.uterus_section.tertiary",
+     "name_ko": "성숙난포(삼차난포)",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "tertiary"
+     ],
+     "triangles": 80
+    },
+    {
+     "id": "fu.uterus_section.corpus_luteum",
+     "name_ko": "황체",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "corpus_luteum"
+     ],
+     "triangles": 80
+    },
+    {
+     "id": "fu.uterus_section.corpus_albicans",
+     "name_ko": "백체",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "corpus_albicans"
+     ],
+     "triangles": 80
+    },
+    {
+     "id": "fu.uterus_section.oocyte",
+     "name_ko": "난모세포(성숙난포 안)",
+     "layer": "ovary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "oocyte"
+     ],
+     "triangles": 80
+    },
+    {
+     "id": "fu.uterus_section.ovarian_ligament_r",
+     "name_ko": "오른난소인대",
+     "layer": "ligaments",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovarian_ligament_r"
+     ],
+     "triangles": 92
+    },
+    {
+     "id": "fu.uterus_section.suspensory_r",
+     "name_ko": "오른난소걸이인대",
+     "layer": "ligaments",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "suspensory_r"
+     ],
+     "triangles": 172
+    },
+    {
+     "id": "fu.uterus_section.round_ligament_r",
+     "name_ko": "오른자궁원인대",
+     "layer": "ligaments",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "round_ligament_r"
+     ],
+     "triangles": 172
+    },
+    {
+     "id": "fu.uterus_section.broad_ligament_r",
+     "name_ko": "오른자궁넓은인대",
+     "layer": "broad",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "broad_ligament_r"
+     ],
+     "triangles": 32
+    },
+    {
+     "id": "fu.uterus_section.uterine_artery_r",
+     "name_ko": "오른자궁동맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_artery_r"
+     ],
+     "triangles": 492
+    },
+    {
+     "id": "fu.uterus_section.uterine_vein_r",
+     "name_ko": "오른자궁정맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_vein_r"
+     ],
+     "triangles": 492
+    },
+    {
+     "id": "fu.uterus_section.ovarian_artery_r",
+     "name_ko": "오른난소동맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovarian_artery_r"
+     ],
+     "triangles": 300
+    },
+    {
+     "id": "fu.uterus_section.ovarian_vein_r",
+     "name_ko": "오른난소정맥",
+     "layer": "uterine_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovarian_vein_r"
+     ],
+     "triangles": 300
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 143468,
+   "triangles_stored": 36116,
+   "triangles_drawn": 36116,
+   "generator": {
+    "seed": 1307,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "uterus_section",
+     "um_per_m": 100000,
+     "seed": 1307
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.female_sagittal",
+   "level": "ORGAN_PART",
+   "name_ko": "여성 골반 시상단면(바깥생식기관·방광·곧창자)",
+   "name_en": "female pelvis, sagittal section",
+   "synonyms": [
+    "female organism genitalia",
+    "female organism reproductive system",
+    "genitalia of female organism",
+    "reproductive system of female organism"
+   ],
+   "anatomical_systems": [
+    "reproductive",
+    "urinary",
+    "digestive"
+   ],
+   "parent_structure_ids": [
+    "fu.female_pelvis_hra"
+   ],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.female_reproductive_system",
+   "external_database_ids": {
+    "UBERON": "UBERON:0000474"
+   },
+   "related_mechanisms": [],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 150000 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-female-sagittal"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.female_sagittal.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "fu.female_sagittal.pelvic_fat",
+     "name_ko": "골반 지방·결합조직",
+     "layer": "sag_body",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pelvic_fat"
+     ],
+     "triangles": 268
+    },
+    {
+     "id": "fu.female_sagittal.pubic_symphysis",
+     "name_ko": "두덩결합",
+     "layer": "sag_body",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "pubic_symphysis"
+     ],
+     "triangles": 124
+    },
+    {
+     "id": "fu.female_sagittal.bladder_wall",
+     "name_ko": "방광벽(배뇨근)",
+     "layer": "sag_urinary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "bladder_wall"
+     ],
+     "triangles": 188
+    },
+    {
+     "id": "fu.female_sagittal.bladder_lumen",
+     "name_ko": "방광 내강",
+     "layer": "sag_urinary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "bladder_lumen"
+     ],
+     "triangles": 140
+    },
+    {
+     "id": "fu.female_sagittal.urethra",
+     "name_ko": "요도",
+     "layer": "sag_urinary",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "urethra"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.female_sagittal.uterus_myometrium",
+     "name_ko": "자궁(근육층)",
+     "layer": "sag_genital",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterus_myometrium"
+     ],
+     "triangles": 188
+    },
+    {
+     "id": "fu.female_sagittal.uterine_cavity",
+     "name_ko": "자궁안(속막)",
+     "layer": "sag_genital",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_cavity"
+     ],
+     "triangles": 108
+    },
+    {
+     "id": "fu.female_sagittal.cervix",
+     "name_ko": "자궁목",
+     "layer": "sag_genital",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "cervix"
+     ],
+     "triangles": 92
+    },
+    {
+     "id": "fu.female_sagittal.fornix",
+     "name_ko": "질천장",
+     "layer": "sag_genital",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "fornix"
+     ],
+     "triangles": 76
+    },
+    {
+     "id": "fu.female_sagittal.vagina",
+     "name_ko": "질",
+     "layer": "sag_genital",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "vagina"
+     ],
+     "triangles": 124
+    },
+    {
+     "id": "fu.female_sagittal.rectum",
+     "name_ko": "곧창자·구불잘록창자",
+     "layer": "sag_digestive",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "rectum"
+     ],
+     "triangles": 236
+    },
+    {
+     "id": "fu.female_sagittal.rectal_lumen",
+     "name_ko": "곧창자 내강",
+     "layer": "sag_digestive",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "rectal_lumen"
+     ],
+     "triangles": 188
+    },
+    {
+     "id": "fu.female_sagittal.anus",
+     "name_ko": "항문",
+     "layer": "sag_digestive",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "anus"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.female_sagittal.ovary",
+     "name_ko": "난소",
+     "layer": "sag_genital",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ovary"
+     ],
+     "triangles": 92
+    },
+    {
+     "id": "fu.female_sagittal.uterine_tube",
+     "name_ko": "자궁관",
+     "layer": "sag_genital",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "uterine_tube"
+     ],
+     "triangles": 204
+    },
+    {
+     "id": "fu.female_sagittal.labium_minus",
+     "name_ko": "소음순",
+     "layer": "sag_external",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "labium_minus"
+     ],
+     "triangles": 76
+    },
+    {
+     "id": "fu.female_sagittal.labium_majus",
+     "name_ko": "대음순",
+     "layer": "sag_external",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "labium_majus"
+     ],
+     "triangles": 124
+    },
+    {
+     "id": "fu.female_sagittal.clitoris",
+     "name_ko": "음핵",
+     "layer": "sag_external",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "clitoris"
+     ],
+     "triangles": 60
+    },
+    {
+     "id": "fu.female_sagittal.vestibular_gland",
+     "name_ko": "큰질어귀샘",
+     "layer": "sag_external",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "vestibular_gland"
+     ],
+     "triangles": 60
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 36540,
+   "triangles_stored": 2468,
+   "triangles_drawn": 2468,
+   "generator": {
+    "seed": 1308,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "female_sagittal",
+     "um_per_m": 150000,
+     "seed": 1308
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.organ_of_corti",
+   "level": "FUNCTIONAL_UNIT",
+   "name_ko": "코르티기관(나선기관)",
+   "name_en": "organ of Corti",
+   "synonyms": [
+    "cochlear spiral organ",
+    "organum spirale",
+    "spiral organ",
+    "spiral organ of Corti"
+   ],
+   "anatomical_systems": [
+    "nervous"
+   ],
+   "parent_structure_ids": [
+    "atlas:ana.vestibulo_auditory_system",
+    "atlas:ana.cochlear_nerve"
+   ],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.spiral_organ_of_cochlea",
+   "external_database_ids": {
+    "UBERON": "UBERON:0002227"
+   },
+   "related_mechanisms": [
+    "mx.L_sensory"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 250 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-organ-of-corti"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.organ_of_corti.glb",
+   "animation_ids": [],
+   "interaction_points": [
+    {
+     "id": "fu.organ_of_corti.vibration",
+     "name_ko": "바닥막 진동",
+     "kind": "VIBRATION",
+     "node": "basilar_membrane",
+     "position": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    },
+    {
+     "id": "fu.organ_of_corti.bend",
+     "name_ko": "고정섬모 굽음",
+     "kind": "MECHANICAL",
+     "node": "inner_stereocilia",
+     "position": [
+      0.0,
+      0.264,
+      0.216
+     ]
+    },
+    {
+     "id": "fu.organ_of_corti.synapse",
+     "name_ko": "속털세포–신경 연접",
+     "kind": "SYNAPSE",
+     "node": "nerve_fibers",
+     "position": [
+      0.0,
+      0.048,
+      0.176
+     ]
+    },
+    {
+     "id": "fu.organ_of_corti.nerve",
+     "name_ko": "달팽이신경",
+     "kind": "NERVE",
+     "node": "spiral_ganglion",
+     "position": [
+      0.0,
+      0.0,
+      1.48
+     ]
+    }
+   ],
+   "components": [
+    {
+     "id": "fu.organ_of_corti.basilar_membrane",
+     "name_ko": "바닥막(기저막)",
+     "layer": "corti_membranes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "basilar_membrane"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.organ_of_corti.spiral_lamina",
+     "name_ko": "뼈나선판",
+     "layer": "corti_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "spiral_lamina"
+     ],
+     "triangles": 16
+    },
+    {
+     "id": "fu.organ_of_corti.spiral_limbus",
+     "name_ko": "나선가장자리",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "spiral_limbus"
+     ],
+     "triangles": 24
+    },
+    {
+     "id": "fu.organ_of_corti.spiral_ligament",
+     "name_ko": "나선인대",
+     "layer": "corti_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "spiral_ligament"
+     ],
+     "triangles": 24
+    },
+    {
+     "id": "fu.organ_of_corti.stria_vascularis",
+     "name_ko": "혈관줄",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "stria_vascularis"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.organ_of_corti.tectorial_membrane",
+     "name_ko": "덮개막",
+     "layer": "corti_membranes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "tectorial_membrane"
+     ],
+     "triangles": 32
+    },
+    {
+     "id": "fu.organ_of_corti.reissner",
+     "name_ko": "안뜰막(라이스너막)",
+     "layer": "corti_membranes",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "reissner"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.organ_of_corti.reticular_lamina",
+     "name_ko": "그물막",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "reticular_lamina"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.organ_of_corti.cochlear_duct",
+     "name_ko": "달팽이관(속림프 공간)",
+     "layer": "corti_spaces",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "cochlear_duct"
+     ],
+     "triangles": 20
+    },
+    {
+     "id": "fu.organ_of_corti.scala_vestibuli",
+     "name_ko": "안뜰계단(바깥림프)",
+     "layer": "corti_spaces",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "scala_vestibuli"
+     ],
+     "triangles": 72
+    },
+    {
+     "id": "fu.organ_of_corti.scala_tympani",
+     "name_ko": "고실계단(바깥림프)",
+     "layer": "corti_spaces",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "scala_tympani"
+     ],
+     "triangles": 72
+    },
+    {
+     "id": "fu.organ_of_corti.inner_hair_cells",
+     "name_ko": "속털세포(내유모세포, 한 줄)",
+     "layer": "corti_hair",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "inner_hair_cells"
+     ],
+     "triangles": 2688
+    },
+    {
+     "id": "fu.organ_of_corti.inner_stereocilia",
+     "name_ko": "속털세포 고정섬모(부동섬모)",
+     "layer": "corti_cilia",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "inner_stereocilia"
+     ],
+     "triangles": 1600
+    },
+    {
+     "id": "fu.organ_of_corti.outer_hair_cells_1",
+     "name_ko": "바깥털세포(외유모세포) 1줄",
+     "layer": "corti_hair",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_hair_cells_1"
+     ],
+     "triangles": 1920
+    },
+    {
+     "id": "fu.organ_of_corti.outer_stereocilia_1",
+     "name_ko": "바깥털세포 고정섬모 1줄(V자)",
+     "layer": "corti_cilia",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_stereocilia_1"
+     ],
+     "triangles": 2240
+    },
+    {
+     "id": "fu.organ_of_corti.outer_hair_cells_2",
+     "name_ko": "바깥털세포(외유모세포) 2줄",
+     "layer": "corti_hair",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_hair_cells_2"
+     ],
+     "triangles": 1920
+    },
+    {
+     "id": "fu.organ_of_corti.outer_stereocilia_2",
+     "name_ko": "바깥털세포 고정섬모 2줄(V자)",
+     "layer": "corti_cilia",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_stereocilia_2"
+     ],
+     "triangles": 2240
+    },
+    {
+     "id": "fu.organ_of_corti.outer_hair_cells_3",
+     "name_ko": "바깥털세포(외유모세포) 3줄",
+     "layer": "corti_hair",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_hair_cells_3"
+     ],
+     "triangles": 1920
+    },
+    {
+     "id": "fu.organ_of_corti.outer_stereocilia_3",
+     "name_ko": "바깥털세포 고정섬모 3줄(V자)",
+     "layer": "corti_cilia",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_stereocilia_3"
+     ],
+     "triangles": 2240
+    },
+    {
+     "id": "fu.organ_of_corti.inner_pillars",
+     "name_ko": "속기둥세포",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "inner_pillars"
+     ],
+     "triangles": 704
+    },
+    {
+     "id": "fu.organ_of_corti.outer_pillars",
+     "name_ko": "바깥기둥세포",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_pillars"
+     ],
+     "triangles": 704
+    },
+    {
+     "id": "fu.organ_of_corti.tunnel_of_corti",
+     "name_ko": "코르티터널(굴)",
+     "layer": "corti_spaces",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "tunnel_of_corti"
+     ],
+     "triangles": 16
+    },
+    {
+     "id": "fu.organ_of_corti.deiters_cells",
+     "name_ko": "바깥지지세포(바깥손가락세포)",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "deiters_cells"
+     ],
+     "triangles": 3840
+    },
+    {
+     "id": "fu.organ_of_corti.inner_phalangeal",
+     "name_ko": "속지지세포(속손가락세포)",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "inner_phalangeal"
+     ],
+     "triangles": 1280
+    },
+    {
+     "id": "fu.organ_of_corti.hensen_cells",
+     "name_ko": "가장자리 지지세포",
+     "layer": "corti_support",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "hensen_cells"
+     ],
+     "triangles": 3840
+    },
+    {
+     "id": "fu.organ_of_corti.nerve_fibers",
+     "name_ko": "달팽이신경 섬유(속털세포)",
+     "layer": "corti_nerve",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "nerve_fibers"
+     ],
+     "triangles": 4288
+    },
+    {
+     "id": "fu.organ_of_corti.outer_nerve_fibers",
+     "name_ko": "신경섬유(바깥털세포)",
+     "layer": "corti_nerve",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "outer_nerve_fibers"
+     ],
+     "triangles": 5312
+    },
+    {
+     "id": "fu.organ_of_corti.spiral_ganglion",
+     "name_ko": "나선신경절 세포체",
+     "layer": "corti_nerve",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "spiral_ganglion"
+     ],
+     "triangles": 3200
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 113340,
+   "triangles_stored": 40260,
+   "triangles_drawn": 40260,
+   "generator": {
+    "seed": 1309,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "organ_of_corti",
+     "um_per_m": 250,
+     "seed": 1309
+    }
+   }
+  },
+  {
+   "anatomical_id": "fu.growth_plate",
+   "level": "FUNCTIONAL_UNIT",
+   "name_ko": "성장판(성장기 뼈) · 닫힌 성장판 비교",
+   "name_en": "epiphyseal growth plate",
+   "synonyms": [],
+   "anatomical_systems": [
+    "skeletal"
+   ],
+   "parent_structure_ids": [
+    "atlas:ana.femur",
+    "atlas:ana.tibia"
+   ],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": "ana.growth_plate_cartilage",
+   "external_database_ids": {
+    "UBERON": "UBERON:0004129"
+   },
+   "related_mechanisms": [
+    "mx.O_growth_plate"
+   ],
+   "real_dimensions": {},
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-fu-growth-plate"
+   ],
+   "asset_url": "assets/anatomy/micro/functional-units/fu.growth_plate.glb",
+   "animation_ids": [],
+   "interaction_points": [
+    {
+     "id": "fu.growth_plate.rest",
+     "name_ko": "① 휴지",
+     "kind": "STAGE",
+     "node": "chondro_resting",
+     "position": [
+      0.0,
+      0.48333,
+      0.15
+     ]
+    },
+    {
+     "id": "fu.growth_plate.prolif",
+     "name_ko": "② 증식",
+     "kind": "STAGE",
+     "node": "chondro_proliferative",
+     "position": [
+      0.0,
+      0.28333,
+      0.15
+     ]
+    },
+    {
+     "id": "fu.growth_plate.hyper",
+     "name_ko": "③ 비대",
+     "kind": "STAGE",
+     "node": "chondro_hypertrophic",
+     "position": [
+      0.0,
+      0.01667,
+      0.15
+     ]
+    },
+    {
+     "id": "fu.growth_plate.calc",
+     "name_ko": "④ 석회화",
+     "kind": "STAGE",
+     "node": "chondro_calcified",
+     "position": [
+      0.0,
+      -0.14167,
+      0.15
+     ]
+    },
+    {
+     "id": "fu.growth_plate.oss",
+     "name_ko": "⑤ 골화·혈관 침입",
+     "kind": "STAGE",
+     "node": "vascular_invasion",
+     "position": [
+      0.0,
+      -0.25,
+      0.15
+     ]
+    }
+   ],
+   "components": [
+    {
+     "id": "fu.growth_plate.resting",
+     "name_ko": "휴지 영역(저장대) 바탕질",
+     "layer": "gp_zones",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "resting_matrix"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.growth_plate.proliferative",
+     "name_ko": "증식 영역 바탕질",
+     "layer": "gp_zones",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "proliferative_matrix"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.growth_plate.hypertrophic",
+     "name_ko": "비대 영역 바탕질",
+     "layer": "gp_zones",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "hypertrophic_matrix"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.growth_plate.calcification",
+     "name_ko": "석회화 영역 바탕질",
+     "layer": "gp_zones",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "calcification_matrix"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.growth_plate.epiphysis",
+     "name_ko": "골단(뼈끝) 해면뼈",
+     "layer": "gp_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "epiphysis"
+     ],
+     "triangles": 716
+    },
+    {
+     "id": "fu.growth_plate.metaphysis",
+     "name_ko": "골간단(뼈몸통끝) — 일차해면뼈",
+     "layer": "gp_bone",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "metaphysis"
+     ],
+     "triangles": 572
+    },
+    {
+     "id": "fu.growth_plate.ossification",
+     "name_ko": "골화 영역(바탕)",
+     "layer": "gp_zones",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "ossification_matrix"
+     ],
+     "triangles": 12
+    },
+    {
+     "id": "fu.growth_plate.chondro_resting",
+     "name_ko": "연골세포(휴지) — 흩어진 작은 세포",
+     "layer": "gp_cells",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "chondro_resting"
+     ],
+     "triangles": 920
+    },
+    {
+     "id": "fu.growth_plate.chondro_proliferative",
+     "name_ko": "연골세포(증식) — 납작한 세포가 기둥으로 쌓임",
+     "layer": "gp_cells",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "chondro_proliferative"
+     ],
+     "triangles": 8100
+    },
+    {
+     "id": "fu.growth_plate.chondro_hypertrophic",
+     "name_ko": "연골세포(비대) — 아래로 갈수록 커짐",
+     "layer": "gp_cells",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "chondro_hypertrophic"
+     ],
+     "triangles": 4500
+    },
+    {
+     "id": "fu.growth_plate.chondro_calcified",
+     "name_ko": "석회화 영역의 연골세포(퇴화)",
+     "layer": "gp_cells",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "chondro_calcified"
+     ],
+     "triangles": 900
+    },
+    {
+     "id": "fu.growth_plate.vascular_invasion",
+     "name_ko": "혈관 침입 영역(혈관고리)",
+     "layer": "gp_vessels",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "vascular_invasion"
+     ],
+     "triangles": 3296
+    },
+    {
+     "id": "fu.growth_plate.osteoblasts",
+     "name_ko": "뼈모세포(조골세포)",
+     "layer": "gp_bonecells",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "osteoblasts"
+     ],
+     "triangles": 960
+    },
+    {
+     "id": "fu.growth_plate.osteoclasts",
+     "name_ko": "뼈파괴세포(파골세포)",
+     "layer": "gp_bonecells",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "osteoclasts"
+     ],
+     "triangles": 160
+    },
+    {
+     "id": "fu.growth_plate.adult_bone",
+     "name_ko": "성인 뼈(성장판 없음)",
+     "layer": "gp_adult",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "adult_bone"
+     ],
+     "triangles": 704
+    },
+    {
+     "id": "fu.growth_plate.epiphyseal_line",
+     "name_ko": "뼈끝선(닫힌 성장판)",
+     "layer": "gp_adult",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "epiphyseal_line"
+     ],
+     "triangles": 12
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 63312,
+   "triangles_stored": 20900,
+   "triangles_drawn": 20900,
+   "generator": {
+    "seed": 1310,
+    "factory_version": "05c-1",
+    "params": {
+     "builder": "growth_plate",
+     "um_per_m": 600,
+     "seed": 1310
     }
    }
   },

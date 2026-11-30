@@ -1,0 +1,119 @@
+{
+ "asset_id": "micro-fu-growth-plate",
+ "micro_id": "fu.growth_plate",
+ "file": "assets/anatomy/micro/functional-units/fu.growth_plate.glb",
+ "sha256": "392cbe664ba2e185af2c19647b54d5538fd19926dbe1d280e39202eb0b970c9a",
+ "level": "FUNCTIONAL_UNIT",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 600 µm",
+ "generator": {
+  "seed": 1310,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "growth_plate",
+   "um_per_m": 600,
+   "seed": 1310
+  }
+ },
+ "components": [
+  {
+   "id": "fu.growth_plate.resting",
+   "nodes": [
+    "resting_matrix"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.proliferative",
+   "nodes": [
+    "proliferative_matrix"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.hypertrophic",
+   "nodes": [
+    "hypertrophic_matrix"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.calcification",
+   "nodes": [
+    "calcification_matrix"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.epiphysis",
+   "nodes": [
+    "epiphysis"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.metaphysis",
+   "nodes": [
+    "metaphysis"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.ossification",
+   "nodes": [
+    "ossification_matrix"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.chondro_resting",
+   "nodes": [
+    "chondro_resting"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.chondro_proliferative",
+   "nodes": [
+    "chondro_proliferative"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.chondro_hypertrophic",
+   "nodes": [
+    "chondro_hypertrophic"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.chondro_calcified",
+   "nodes": [
+    "chondro_calcified"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.vascular_invasion",
+   "nodes": [
+    "vascular_invasion"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.osteoblasts",
+   "nodes": [
+    "osteoblasts"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.osteoclasts",
+   "nodes": [
+    "osteoclasts"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.adult_bone",
+   "nodes": [
+    "adult_bone"
+   ]
+  },
+  {
+   "id": "fu.growth_plate.epiphyseal_line",
+   "nodes": [
+    "epiphyseal_line"
+   ]
+  }
+ ]
+}

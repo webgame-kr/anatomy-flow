@@ -1,0 +1,115 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.growth_plate.rest",
+   "scene_id": "micro:fu.growth_plate",
+   "anatomical_id": "fu.growth_plate",
+   "object": {
+    "asset_id": "micro-fu-growth-plate",
+    "node": "chondro_resting"
+   },
+   "object_id": "micro-fu-growth-plate/chondro_resting",
+   "name_ko": "① 휴지",
+   "name_en": "STAGE",
+   "position": [
+    0.0,
+    0.48333,
+    0.15
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "STAGE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "연골내 골화 단계"
+  },
+  {
+   "anchor_id": "fu.growth_plate.prolif",
+   "scene_id": "micro:fu.growth_plate",
+   "anatomical_id": "fu.growth_plate",
+   "object": {
+    "asset_id": "micro-fu-growth-plate",
+    "node": "chondro_proliferative"
+   },
+   "object_id": "micro-fu-growth-plate/chondro_proliferative",
+   "name_ko": "② 증식",
+   "name_en": "STAGE",
+   "position": [
+    0.0,
+    0.28333,
+    0.15
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "STAGE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "연골내 골화 단계"
+  },
+  {
+   "anchor_id": "fu.growth_plate.hyper",
+   "scene_id": "micro:fu.growth_plate",
+   "anatomical_id": "fu.growth_plate",
+   "object": {
+    "asset_id": "micro-fu-growth-plate",
+    "node": "chondro_hypertrophic"
+   },
+   "object_id": "micro-fu-growth-plate/chondro_hypertrophic",
+   "name_ko": "③ 비대",
+   "name_en": "STAGE",
+   "position": [
+    0.0,
+    0.01667,
+    0.15
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "STAGE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "연골내 골화 단계"
+  },
+  {
+   "anchor_id": "fu.growth_plate.calc",
+   "scene_id": "micro:fu.growth_plate",
+   "anatomical_id": "fu.growth_plate",
+   "object": {
+    "asset_id": "micro-fu-growth-plate",
+    "node": "chondro_calcified"
+   },
+   "object_id": "micro-fu-growth-plate/chondro_calcified",
+   "name_ko": "④ 석회화",
+   "name_en": "STAGE",
+   "position": [
+    0.0,
+    -0.14167,
+    0.15
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "STAGE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "연골내 골화 단계"
+  },
+  {
+   "anchor_id": "fu.growth_plate.oss",
+   "scene_id": "micro:fu.growth_plate",
+   "anatomical_id": "fu.growth_plate",
+   "object": {
+    "asset_id": "micro-fu-growth-plate",
+    "node": "vascular_invasion"
+   },
+   "object_id": "micro-fu-growth-plate/vascular_invasion",
+   "name_ko": "⑤ 골화·혈관 침입",
+   "name_en": "STAGE",
+   "position": [
+    0.0,
+    -0.25,
+    0.15
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "STAGE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "연골내 골화 단계"
+  }
+ ]
+}

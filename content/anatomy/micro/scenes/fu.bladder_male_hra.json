@@ -1,0 +1,122 @@
+{
+ "scene_id": "micro:fu.bladder_male_hra",
+ "scene_name": "방광(남성, 실제 영상 기반, HRA) — male urinary bladder (HRA)",
+ "level": "ORGAN_PART",
+ "anatomical_system": "urinary",
+ "description": "실제 영상 기반 참조 장기(HRA, CC BY 4.0); 전신 Atlas와 다른 사람의 모델(좌표 정합 안 함, 독립 장면); Visible Human 남성. 전립샘·요도는 들어 있지 않다",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.bladder_male_hra.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.bladder_male_hra.anchors.json",
+ "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+ "license": "CC-BY-4.0 (HRA)",
+ "credits": "3D 모델: Human Reference Atlas (HuBMAP) 3D Reference Organs, CC BY 4.0, humanatlas.io — 노드 나누기·배율만 바꿈. 색은 교육용.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.bladder_male_hra",
+  "level": "ORGAN_PART",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 50000 µm",
+  "model_origin": "IMAGING_DERIVED",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-bladder-male-hra",
+   "url": "assets/anatomy/micro/functional-units/fu.bladder_male_hra.glb",
+   "load": "lazy",
+   "layers": [
+    "bladder_outer",
+    "bladder_inner"
+   ],
+   "bytes": 33756,
+   "triangles": 10073
+  }
+ ],
+ "layers": [
+  {
+   "id": "bladder_outer",
+   "name_ko": "방광벽",
+   "groups": [
+    "bladder_outer"
+   ],
+   "visible": true,
+   "opacity": 0.45,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "bladder_inner",
+   "name_ko": "방광삼각·요관구멍",
+   "groups": [
+    "bladder_inner"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

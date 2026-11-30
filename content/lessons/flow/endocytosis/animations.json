@@ -1,0 +1,381 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.endocytosis",
+ "verification_status": "CONCEPTUAL",
+ "description": "학습 단계 표시용 애니메이션",
+ "units": {
+  "time": "ms"
+ },
+ "groups": [],
+ "animations": [
+  {
+   "animation_id": "an.endocytosis.1.0.0",
+   "target_id": "micro-org-vesicle-traffic/plasma_membrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.endocytosis.2.0.0",
+   "target_id": "micro-org-vesicle-traffic/clathrin_coat",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.endocytosis.3.0.0",
+   "target_id": "micro-org-vesicle-traffic/endocytic_vesicle",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "transform",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "scale": 1
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "scale": 1.12
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.endocytosis.3.1.0",
+   "target_id": "micro-org-vesicle-traffic/endocytic_vesicle",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.endocytosis.4.0.0",
+   "target_id": "micro-org-vesicle-traffic/endocytic_vesicle",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.endocytosis.5.0.0",
+   "target_id": "micro-org-lysosome-peroxisome/lysosome_membrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.endocytosis.6.0.0",
+   "target_id": "micro-org-vesicle-traffic/secretory_vesicle_docking",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.endocytosis.7.0.0",
+   "target_id": "micro-org-vesicle-traffic/released_cargo",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  }
+ ],
+ "structures": [],
+ "timelines": [
+  {
+   "timeline_id": "tl.endocytosis.1",
+   "blocking": true,
+   "name_ko": "세포막",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.1.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.endocytosis.2",
+   "blocking": true,
+   "name_ko": "세포내이입",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.2.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.endocytosis.3",
+   "blocking": true,
+   "name_ko": "포식작용",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.3.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.3.1.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.endocytosis.4",
+   "blocking": true,
+   "name_ko": "소포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.4.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.endocytosis.5",
+   "blocking": true,
+   "name_ko": "리소좀",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.5.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.endocytosis.6",
+   "blocking": true,
+   "name_ko": "항원",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.6.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.endocytosis.7",
+   "blocking": true,
+   "name_ko": "세포외배출",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.endocytosis.7.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

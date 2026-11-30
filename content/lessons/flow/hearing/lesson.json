@@ -1,0 +1,408 @@
+{
+ "version": 2,
+ "id": "mx.hearing",
+ "content_version": "1.0.0",
+ "title": "청각 전달: 바닥막 진동에서 달팽이신경까지",
+ "system": "신경계·감각",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/hearing/scene.json",
+  "animations": "content/lessons/flow/hearing/animations.json"
+ },
+ "actor_id": "act.hearing",
+ "start": "n.hearing.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "energy": "진동(기계)",
+  "bm": "정지"
+ },
+ "variable_labels": {
+  "energy": "에너지 형태",
+  "bm": "바닥막"
+ },
+ "mechanism_id": "mx.R_hearing",
+ "objectives": [
+  "소리 진동이 털세포에서 신경 신호로 바뀌는 순서와 속·바깥털세포의 차이를 설명한다."
+ ],
+ "subjects": [
+  "해부학",
+  "생리학",
+  "건강사정"
+ ],
+ "limits": "진동수·소리 세기를 계산하지 않는다. 가운데귀의 3D 움직임은 나타내지 않는다.",
+ "required_models": [
+  "fu.organ_of_corti"
+ ],
+ "evidence_refs": [
+  "R.HA4 p23",
+  "R.HK p165",
+  "R.N4 p29",
+  "R.N4 p30",
+  "R.N4 p31",
+  "R.N4 p32"
+ ],
+ "verification_note": "학습 목표: 소리 진동이 털세포에서 신경 신호로 바뀌는 순서와 속·바깥털세포의 차이를 설명한다. 제한: 진동수·소리 세기를 계산하지 않는다. 가운데귀의 3D 움직임은 나타내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.HA4 p23, R.HK p165, R.N4 p29, R.N4 p30, R.N4 p31, R.N4 p32",
+ "nodes": [
+  {
+   "node_id": "n.hearing.1",
+   "name_ko": "고막",
+   "name_en": "eardrum",
+   "accepted_answers": [
+    "고막",
+    "tympanic membrane",
+    "eardrum"
+   ],
+   "prompt": "공기의 진동을 처음 받아 떨리는 막은?",
+   "reason_prompt": "공기전도에서 처음 진동하는 구조는?",
+   "explanation": "음파 → 고막 → 귓속뼈 → 나선기관 바닥막 순으로 진동한다.",
+   "hint": "귀의 북",
+   "anatomical_id": "fu.organ_of_corti.spiral_ligament",
+   "checkpoint_id": "cp.hearing.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.HA4 p23",
+     "R.HK p165"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.hearing.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.hearing.2",
+   "name_ko": "달팽이관",
+   "name_en": "cochlear duct",
+   "accepted_answers": [
+    "달팽이관",
+    "와우관",
+    "cochlear duct"
+   ],
+   "prompt": "속림프로 찬 세모꼴 공간(나선기관이 있는 곳)은?",
+   "reason_prompt": "계단(바깥림프) 사이에 있는 속림프 공간은?",
+   "explanation": "달팽이관은 속림프, 안뜰·고실계단은 바깥림프로 차 있다.",
+   "hint": "cochlear duct",
+   "anatomical_id": "fu.organ_of_corti.reissner",
+   "checkpoint_id": "cp.hearing.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p30"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.hearing.3",
+   "name_ko": "바닥막",
+   "name_en": "basilar membrane",
+   "accepted_answers": [
+    "바닥막",
+    "기저막",
+    "basilar membrane"
+   ],
+   "prompt": "소리에 따라 위아래로 흔들리는, 털세포 아래의 막은?",
+   "reason_prompt": "높은 소리일수록 좁은 바닥 쪽이 더 많이 진동하는 막은?",
+   "explanation": "바닥막이 흔들리면 그 위 털세포가 움직인다.",
+   "hint": "나선기관의 바닥",
+   "anatomical_id": "fu.organ_of_corti.basilar_membrane",
+   "checkpoint_id": "cp.hearing.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p32",
+     "R.HA4 p23"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "bm",
+     "value": "진동"
+    }
+   ]
+  },
+  {
+   "node_id": "n.hearing.4",
+   "name_ko": "덮개막",
+   "name_en": "tectorial membrane",
+   "accepted_answers": [
+    "덮개막",
+    "tectorial membrane"
+   ],
+   "prompt": "털세포의 고정섬모 위를 덮는 막은?",
+   "reason_prompt": "털세포를 위에서 붙잡는 막은?",
+   "explanation": "털세포는 바닥막과 덮개막 사이에 고정되어 있다.",
+   "hint": "덮는 막",
+   "anatomical_id": "fu.organ_of_corti.tectorial_membrane",
+   "checkpoint_id": "cp.hearing.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.HA4 p23",
+     "R.HK p165"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.hearing.5",
+   "name_ko": "바깥털세포",
+   "name_en": "outer hair cell",
+   "accepted_answers": [
+    "바깥털세포",
+    "외유모세포",
+    "outer hair cell"
+   ],
+   "prompt": "세 줄로 늘어서고 V자 고정섬모를 가진 털세포는?",
+   "reason_prompt": "소리를 만들기보다 달팽이를 조정해 음높이 구분을 돕는 세포는?",
+   "explanation": "바깥털세포는 세 줄이며 음높이를 더 잘 구분하도록 달팽이를 조정한다.",
+   "hint": "바깥쪽",
+   "anatomical_id": "fu.organ_of_corti.outer_hair_cells_2",
+   "checkpoint_id": "cp.hearing.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p31"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.hearing.6",
+   "name_ko": "속털세포",
+   "name_en": "inner hair cell",
+   "accepted_answers": [
+    "속털세포",
+    "내유모세포",
+    "inner hair cell"
+   ],
+   "prompt": "한 줄로 늘어서고 우리가 듣는 소리를 만드는 털세포는?",
+   "reason_prompt": "청각 신호 대부분을 만드는 세포는?",
+   "explanation": "속털세포가 우리가 듣는 모든 소리의 신호를 만든다. 고정섬모가 약 50~60개다.",
+   "hint": "안쪽",
+   "anatomical_id": "fu.organ_of_corti.inner_hair_cells",
+   "checkpoint_id": "cp.hearing.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p31"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.hearing.7",
+   "name_ko": "고정섬모",
+   "name_en": "stereocilium",
+   "accepted_answers": [
+    "고정섬모",
+    "부동섬모",
+    "stereocilia",
+    "stereocilium"
+   ],
+   "prompt": "바닥막이 흔들릴 때 구부러지는 털세포의 돌기는?",
+   "reason_prompt": "기계 자극을 처음 받는 털세포의 부분은?",
+   "explanation": "고정섬모가 구부러지면 신호가 시작된다.",
+   "hint": "움직이지 않는 섬모",
+   "anatomical_id": "fu.organ_of_corti.inner_stereocilia",
+   "checkpoint_id": "cp.hearing.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p31",
+     "R.HA4 p23"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "energy",
+     "value": "전기 신호로 바뀜"
+    }
+   ]
+  },
+  {
+   "node_id": "n.hearing.8",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "커진다",
+    "increase"
+   ],
+   "prompt": "[방향 예측] 소리가 커지면 달팽이신경이 뇌로 보내는 활동전위 수는?",
+   "reason_prompt": "[방향 예측] 뇌는 발화 속도가 어떻게 변하면 더 큰 소리로 해석할까?",
+   "explanation": "소리가 클수록 바닥막이 세차게 진동하고 활동전위가 늘어난다.",
+   "hint": "발화 속도",
+   "anatomical_id": "fu.organ_of_corti.nerve_fibers",
+   "checkpoint_id": "cp.hearing.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p32"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.hearing.9",
+   "name_ko": "달팽이신경",
+   "name_en": "vestibulocochlear nerve",
+   "accepted_answers": [
+    "달팽이신경",
+    "와우신경",
+    "속귀신경",
+    "안뜰달팽이신경",
+    "전정와우신경",
+    "cochlear nerve",
+    "vestibulocochlear nerve"
+   ],
+   "prompt": "신호를 뇌로 나르는 신경은?",
+   "reason_prompt": "제8뇌신경 가운데 청각을 맡는 신경은?",
+   "explanation": "속귀신경의 달팽이신경을 따라 뇌로 전달된다.",
+   "hint": "제8뇌신경",
+   "anatomical_id": "fu.organ_of_corti.spiral_ganglion",
+   "checkpoint_id": "cp.hearing.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.HA4 p23",
+     "R.N4 p29"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.hearing.1",
+   "source_node": "n.hearing.1",
+   "target_node": "n.hearing.2",
+   "path_id": "p.hearing.1",
+   "checkpoint_id": "cp.hearing.2",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.2"
+  },
+  {
+   "edge_id": "e.hearing.2",
+   "source_node": "n.hearing.2",
+   "target_node": "n.hearing.3",
+   "path_id": "p.hearing.2",
+   "checkpoint_id": "cp.hearing.3",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.3"
+  },
+  {
+   "edge_id": "e.hearing.3",
+   "source_node": "n.hearing.3",
+   "target_node": "n.hearing.4",
+   "path_id": "p.hearing.3",
+   "checkpoint_id": "cp.hearing.4",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.4"
+  },
+  {
+   "edge_id": "e.hearing.4",
+   "source_node": "n.hearing.4",
+   "target_node": "n.hearing.5",
+   "path_id": "p.hearing.4",
+   "checkpoint_id": "cp.hearing.5",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.5"
+  },
+  {
+   "edge_id": "e.hearing.5",
+   "source_node": "n.hearing.5",
+   "target_node": "n.hearing.6",
+   "path_id": "p.hearing.5",
+   "checkpoint_id": "cp.hearing.6",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.6"
+  },
+  {
+   "edge_id": "e.hearing.6",
+   "source_node": "n.hearing.6",
+   "target_node": "n.hearing.7",
+   "path_id": "p.hearing.6",
+   "checkpoint_id": "cp.hearing.7",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.7"
+  },
+  {
+   "edge_id": "e.hearing.7",
+   "source_node": "n.hearing.7",
+   "target_node": "n.hearing.8",
+   "path_id": "p.hearing.7",
+   "checkpoint_id": "cp.hearing.8",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.8"
+  },
+  {
+   "edge_id": "e.hearing.8",
+   "source_node": "n.hearing.8",
+   "target_node": "n.hearing.9",
+   "path_id": "p.hearing.8",
+   "checkpoint_id": "cp.hearing.9",
+   "duration": 1500,
+   "timeline_id": "tl.hearing.9"
+  }
+ ],
+ "complete": {
+  "node": "n.hearing.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

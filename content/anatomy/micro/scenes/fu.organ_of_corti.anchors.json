@@ -1,0 +1,93 @@
+{
+ "note": "상호작용 지점(물질 이동·결합·이벤트 대상). 위치는 노드 로컬 좌표(m).",
+ "anchors": [
+  {
+   "anchor_id": "fu.organ_of_corti.vibration",
+   "scene_id": "micro:fu.organ_of_corti",
+   "anatomical_id": "fu.organ_of_corti",
+   "object": {
+    "asset_id": "micro-fu-organ-of-corti",
+    "node": "basilar_membrane"
+   },
+   "object_id": "micro-fu-organ-of-corti/basilar_membrane",
+   "name_ko": "바닥막 진동",
+   "name_en": "VIBRATION",
+   "position": [
+    0.0,
+    0.0,
+    -0.16
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "VIBRATION",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "소리 → 바닥막 흔들림"
+  },
+  {
+   "anchor_id": "fu.organ_of_corti.bend",
+   "scene_id": "micro:fu.organ_of_corti",
+   "anatomical_id": "fu.organ_of_corti",
+   "object": {
+    "asset_id": "micro-fu-organ-of-corti",
+    "node": "inner_stereocilia"
+   },
+   "object_id": "micro-fu-organ-of-corti/inner_stereocilia",
+   "name_ko": "고정섬모 굽음",
+   "name_en": "MECHANICAL",
+   "position": [
+    0.0,
+    0.264,
+    0.216
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "MECHANICAL",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "털세포 구부러짐"
+  },
+  {
+   "anchor_id": "fu.organ_of_corti.synapse",
+   "scene_id": "micro:fu.organ_of_corti",
+   "anatomical_id": "fu.organ_of_corti",
+   "object": {
+    "asset_id": "micro-fu-organ-of-corti",
+    "node": "nerve_fibers"
+   },
+   "object_id": "micro-fu-organ-of-corti/nerve_fibers",
+   "name_ko": "속털세포–신경 연접",
+   "name_en": "SYNAPSE",
+   "position": [
+    0.0,
+    0.048,
+    0.176
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "SYNAPSE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "신경신호로 바뀜"
+  },
+  {
+   "anchor_id": "fu.organ_of_corti.nerve",
+   "scene_id": "micro:fu.organ_of_corti",
+   "anatomical_id": "fu.organ_of_corti",
+   "object": {
+    "asset_id": "micro-fu-organ-of-corti",
+    "node": "spiral_ganglion"
+   },
+   "object_id": "micro-fu-organ-of-corti/spiral_ganglion",
+   "name_ko": "달팽이신경",
+   "name_en": "NERVE",
+   "position": [
+    0.0,
+    0.0,
+    1.48
+   ],
+   "coordinate_space": "object_local",
+   "optional_direction": null,
+   "interaction_kind": "NERVE",
+   "verification_status": "CONCEPTUAL (교육용 상호작용 지점, 해부학 검증 아님)",
+   "notes": "뇌로 전달"
+  }
+ ]
+}

@@ -17,6 +17,7 @@ export function createSelectionController({ renderer, camera, registry, material
   let down = null;
   let hoverQueued = null;
   let enabled = true;
+  let mods = { multi: false };      // STEP 05-G: 마지막 클릭의 Ctrl/Cmd(다중 선택)
   let seeThrough = 0;          // STEP 05-E: 이 값보다 투명한 구조는 뒤의 불투명 구조에 선택을 양보(0 = 끔, 기존 동작)
 
   const selectBox = new THREE.BoxHelper(undefined, 0x2f6fde);
@@ -100,7 +101,9 @@ export function createSelectionController({ renderer, camera, registry, material
     const d = down;
     down = null;
     if (!enabled || !d || d.moved || d.button !== 0) return;   // 드래그(카메라 회전)면 선택하지 않는다
+    mods = { multi: !!(e.ctrlKey || e.metaKey) };
     select(pick(e.clientX, e.clientY));
+    mods = { multi: false };
   }
 
   function onLeave() {
@@ -140,6 +143,7 @@ export function createSelectionController({ renderer, camera, registry, material
     setLevel(v) { level = v === 'model' ? 'model' : 'part'; },
     setEnabled(v) { enabled = v; if (!v) setHover(null); },
     setSeeThrough(v) { seeThrough = Number(v) || 0; },
+    get modifiers() { return mods; },
     get selectedId() { return selectedId; },
     get hoverId() { return hoverId; },
     get level() { return level; },

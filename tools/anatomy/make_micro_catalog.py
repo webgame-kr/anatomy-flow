@@ -226,14 +226,14 @@ def main():
         new_rows[aid].update({
             'asset_id': aid, 'file_name': e['asset_url'], 'anatomical_system': ','.join(e['anatomical_systems']) or 'micro',
             'anatomical_structure': f"{e['name_ko']} ({e['level']})", 'source': e['source'],
-            'source_url': 'https://www.rcsb.org/' if is_mol else '', 'license': 'CC0 source (RCSB PDB) → processed' if is_mol else 'CC-BY-4.0 (project-made)',
-            'attribution': 'RCSB PDB (rcsb.org), CC0' if is_mol else 'NURSE FLOW 3D procedural model', 'file_format': 'GLB (glTF 2.0 binary, Draco, EXT_mesh_gpu_instancing)',
+            'source_url': 'https://www.rcsb.org/' if is_mol else 'https://humanatlas.io/3d-reference-library' if e['model_origin'] == 'IMAGING_DERIVED' else '', 'license': 'CC0 source (RCSB PDB) → processed' if is_mol else 'CC-BY-4.0 (HRA 3D Reference Organs)' if e['model_origin'] == 'IMAGING_DERIVED' else 'CC-BY-4.0 (project-made)',
+            'attribution': 'RCSB PDB (rcsb.org), CC0' if is_mol else 'Human Reference Atlas (HuBMAP), humanatlas.io, CC BY 4.0' if e['model_origin'] == 'IMAGING_DERIVED' else 'NURSE FLOW 3D procedural model', 'file_format': 'GLB (glTF 2.0 binary, Draco, EXT_mesh_gpu_instancing)',
             'file_size': str(e['file_size']), 'processing_status': 'GENERATED (STEP 05-C micro library)', 'verification_status': f"{e['model_origin']} · {e['verification_status']}",
             'notes': 'STEP 05-C 미세 구조 라이브러리. 독립 확대 장면(장기 안 위치 정합 아님).', 'display_name': e['name_ko'], 'coordinate_system': e['display_scale'], 'unit': 'm',
             'triangle_count': str(e['triangles_stored']), 'mesh_count': str(len(e['components'])), 'metadata_file': e['asset_url'][:-4] + '.meta.json',
-            'source_category': 'RCSB PDB' if is_mol else 'Self-made', 'source_version': (e['external_database_ids'].get('PDB') or e['external_database_ids'].get('PDB_CCD') or 'factory 05c-1'),
+            'source_category': 'RCSB PDB' if is_mol else 'HRA' if e['model_origin'] == 'IMAGING_DERIVED' else 'Self-made', 'source_version': (e['external_database_ids'].get('PDB') or e['external_database_ids'].get('PDB_CCD') or 'factory 05c-1'),
             'animation': 'contract (clip)' if e['animation_ids'] else 'none', 'rig': 'none', 'technical_status': 'BUILT; loaded in Explorer micro scene',
-            'anatomy_review_status': 'NOT_REVIEWED (no expert review)', 'deployable': 'YES', 'license_file': 'assets/licenses/micro-models.md', 'sha256': sha})
+            'anatomy_review_status': 'NOT_REVIEWED (no expert review)', 'deployable': 'YES', 'license_file': 'assets/licenses/hra.md' if e['model_origin'] == 'IMAGING_DERIVED' else 'assets/licenses/micro-models.md', 'sha256': sha})
     kept = [r for r in old if r['asset_id'] not in new_rows and not r['asset_id'].startswith('micro-')]
     with open(CSV, 'w', encoding='utf-8', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=fields)

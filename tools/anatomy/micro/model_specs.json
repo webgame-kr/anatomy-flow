@@ -1121,8 +1121,11 @@
     "urinary"
    ],
    "uberon": "nephron",
-   "parents": ["fu.kidney_section", "atlas:reg.right_kidney",
-    "atlas:reg.left_kidney"
+   "parents": [
+    "fu.kidney_section",
+    "atlas:reg.right_kidney",
+    "atlas:reg.left_kidney",
+    "fu.kidney_hra"
    ],
    "mechanisms": [
     "renal.urine",
@@ -1185,7 +1188,8 @@
    "parents": [
     "atlas:reg.right_kidney",
     "atlas:reg.left_kidney",
-    "atlas:ana.kidney"
+    "atlas:ana.kidney",
+    "fu.kidney_hra"
    ],
    "mechanisms": [],
    "note": "근거: 비뇨계통 강의 p2 그림. 피라밋 수·크기는 그림 배치이며 실제 수치가 아니다"
@@ -1326,7 +1330,8 @@
    "uberon": "wall of small intestine",
    "parents": [
     "atlas:ana.jejunum",
-    "atlas:ana.esophagus"
+    "atlas:ana.esophagus",
+    "fu.stomach_section"
    ],
    "mechanisms": [
     "gi.swallow",
@@ -1346,7 +1351,8 @@
    ],
    "uberon": "gastric gland",
    "parents": [
-    "atlas:ana.stomach"
+    "atlas:ana.stomach",
+    "fu.stomach_section"
    ],
    "mechanisms": []
   },
@@ -1572,7 +1578,9 @@
     "endocrine"
    ],
    "uberon": "ovarian follicle",
-   "parents": [],
+   "parents": [
+    "fu.uterus_section"
+   ],
    "mechanisms": [],
    "note": "전신 Atlas에 난소가 없어(남성 표본) 상위 연결이 없다."
   },
@@ -1588,7 +1596,9 @@
     "reproductive"
    ],
    "uberon": "endometrium",
-   "parents": [],
+   "parents": [
+    "fu.uterus_section"
+   ],
    "mechanisms": []
   },
   {
@@ -1603,7 +1613,9 @@
     "reproductive"
    ],
    "uberon": "chorionic villus",
-   "parents": [],
+   "parents": [
+    "fu.uterus_section"
+   ],
    "mechanisms": [],
    "note": "정상 성인 모델과 분리된 임신 상태 장면."
   },
@@ -1819,6 +1831,273 @@
    ],
    "condition": "PATHOLOGY",
    "note": "근거: 약리학 강의(심혈관계 약물2) p5 그림 40.2, p24. 정상 혈관벽 모델(fu.vessel_walls)과 별도 모델"
+  },
+  {
+   "id": "fu.kidney_hra",
+   "builder": "kidney_hra",
+   "ko": "콩팥 내부(실제 영상 기반, HRA)",
+   "en": "left kidney internal structure (HRA)",
+   "um_per_m": 100000,
+   "unit": "µm",
+   "seed": 1301,
+   "level": "ORGAN_PART",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "left kidney",
+   "parents": [
+    "atlas:reg.left_kidney",
+    "atlas:reg.right_kidney",
+    "atlas:ana.kidney"
+   ],
+   "layer_opacity": {
+    "renal_capsule_layer": 0.1,
+    "renal_cortex_layer": 0.22
+   },
+   "hidden_layers": [
+    "renal_hilum"
+   ],
+   "mechanisms": [
+    "mx.E_urine_formation"
+   ],
+   "origin": "IMAGING_DERIVED",
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "credits": "3D 모델: Human Reference Atlas (HuBMAP) 3D Reference Organs, CC BY 4.0, humanatlas.io — 노드 나누기·배율만 바꿈. 색은 교육용.",
+   "note": "여성 Visible Human 왼콩팥. 전신 Atlas(BodyParts3D 남성) 콩팥과 다른 사람의 모델이라 좌표를 맞추지 않았다. 혈관·네프론은 들어 있지 않다(콩팥 세로 단면 개념 모델 참조)"
+  },
+  {
+   "id": "fu.female_pelvis_hra",
+   "builder": "female_pelvis_hra",
+   "ko": "여성 골반 장기(실제 영상 기반, HRA)",
+   "en": "female pelvic organs (HRA)",
+   "um_per_m": 150000,
+   "unit": "µm",
+   "seed": 1302,
+   "level": "ORGAN_PART",
+   "systems": [
+    "reproductive",
+    "urinary"
+   ],
+   "uberon": "female reproductive system",
+   "parents": [
+    "atlas:ana.bony_pelvis",
+    "atlas:ana.urinary_bladder"
+   ],
+   "mechanisms": [
+    "mx.Q_reproductive"
+   ],
+   "layer_opacity": {
+    "pelvis_bone": 0.35
+   },
+   "origin": "IMAGING_DERIVED",
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "credits": "3D 모델: Human Reference Atlas (HuBMAP) 3D Reference Organs, CC BY 4.0, humanatlas.io — 노드 나누기·배율만 바꿈. 색은 교육용.",
+   "note": "정상 비임신 성인 여성(Visible Human). 질·바깥생식기관·곧창자는 HRA 참조 장기에 없어 여성 골반 시상단면(개념)에서 다룬다. 남성 전신 Atlas에 넣지 않았다"
+  },
+  {
+   "id": "fu.bladder_female_hra",
+   "builder": "bladder_female_hra",
+   "ko": "방광(여성, 실제 영상 기반, HRA)",
+   "en": "female urinary bladder (HRA)",
+   "um_per_m": 50000,
+   "unit": "µm",
+   "seed": 1303,
+   "level": "ORGAN_PART",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "urinary bladder",
+   "parents": [
+    "atlas:ana.urinary_bladder",
+    "fu.female_pelvis_hra"
+   ],
+   "layer_opacity": {
+    "bladder_outer": 0.45
+   },
+   "mechanisms": [
+    "mx.G_micturition"
+   ],
+   "origin": "IMAGING_DERIVED",
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "credits": "3D 모델: Human Reference Atlas (HuBMAP) 3D Reference Organs, CC BY 4.0, humanatlas.io — 노드 나누기·배율만 바꿈. 색은 교육용.",
+   "note": "방광삼각·요관구멍·방광목의 위치가 들어 있다. 벽의 층은 방광 내부(개념) 모델에서 본다"
+  },
+  {
+   "id": "fu.bladder_male_hra",
+   "builder": "bladder_male_hra",
+   "ko": "방광(남성, 실제 영상 기반, HRA)",
+   "en": "male urinary bladder (HRA)",
+   "um_per_m": 50000,
+   "unit": "µm",
+   "seed": 1304,
+   "level": "ORGAN_PART",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "urinary bladder",
+   "parents": [
+    "atlas:ana.urinary_bladder"
+   ],
+   "layer_opacity": {
+    "bladder_outer": 0.45
+   },
+   "mechanisms": [
+    "mx.G_micturition"
+   ],
+   "origin": "IMAGING_DERIVED",
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "CC-BY-4.0 (HRA)",
+   "credits": "3D 모델: Human Reference Atlas (HuBMAP) 3D Reference Organs, CC BY 4.0, humanatlas.io — 노드 나누기·배율만 바꿈. 색은 교육용.",
+   "note": "Visible Human 남성. 전립샘·요도는 들어 있지 않다"
+  },
+  {
+   "id": "fu.bladder_section",
+   "builder": "bladder_section",
+   "ko": "방광 내부(벽 층·방광삼각·조임근)",
+   "en": "urinary bladder, opened",
+   "um_per_m": 100000,
+   "unit": "µm",
+   "seed": 1305,
+   "level": "ORGAN_PART",
+   "systems": [
+    "urinary"
+   ],
+   "uberon": "urinary bladder",
+   "parents": [
+    "atlas:ana.urinary_bladder",
+    "fu.bladder_female_hra",
+    "fu.bladder_male_hra"
+   ],
+   "hidden_layers": [
+    "male"
+   ],
+   "mechanisms": [
+    "mx.G_micturition"
+   ],
+   "note": "교육용 개념 모델. 근거: 배뇨요구 강의 p4(바닥의 세 구멍과 방광삼각, 배뇨근 신전수용체), 교재 그림 19-6·19-8. 용량·압력 수치는 넣지 않았다. 남성 요도는 레이어에서 켠다"
+  },
+  {
+   "id": "fu.stomach_section",
+   "builder": "stomach_section",
+   "ko": "위 내부(부위·위주름·벽 층)",
+   "en": "stomach, opened",
+   "um_per_m": 100000,
+   "unit": "µm",
+   "seed": 1306,
+   "level": "ORGAN_PART",
+   "systems": [
+    "digestive"
+   ],
+   "uberon": "stomach",
+   "parents": [
+    "atlas:ana.stomach"
+   ],
+   "layer_opacity": {
+    "stomach_regions": 0.92
+   },
+   "mechanisms": [
+    "mx.C_glucose_absorption"
+   ],
+   "note": "교육용 개념 모델. 근거: 교재 그림 16-8(a 부위, c 벽 층: 점막·점막밑층·빗·돌림·세로근육·장막). 벽 두께는 보이게 키웠다"
+  },
+  {
+   "id": "fu.uterus_section",
+   "builder": "uterus_section",
+   "ko": "자궁·자궁관·난소 단면",
+   "en": "uterus, uterine tube and ovary, opened",
+   "um_per_m": 100000,
+   "unit": "µm",
+   "seed": 1307,
+   "level": "ORGAN_PART",
+   "systems": [
+    "reproductive"
+   ],
+   "uberon": "uterus",
+   "parents": [
+    "fu.female_pelvis_hra"
+   ],
+   "mechanisms": [
+    "mx.Q_reproductive"
+   ],
+   "note": "교육용 개념 모델(정상 비임신). 근거: 교재 그림 19-10(난포 발달)·19-11(자궁 벽 층·자궁관·인대·혈관). 난포 발달 단계는 한 난소에 모두 표시했다(실제 동시 존재 아님)"
+  },
+  {
+   "id": "fu.female_sagittal",
+   "builder": "female_sagittal",
+   "ko": "여성 골반 시상단면(바깥생식기관·방광·곧창자)",
+   "en": "female pelvis, sagittal section",
+   "um_per_m": 150000,
+   "unit": "µm",
+   "seed": 1308,
+   "level": "ORGAN_PART",
+   "systems": [
+    "reproductive",
+    "urinary",
+    "digestive"
+   ],
+   "uberon": "female reproductive system",
+   "parents": [
+    "fu.female_pelvis_hra"
+   ],
+   "mechanisms": [],
+   "note": "교육용 판 모형. 근거: 교재 그림 19-8a의 배치. 깊이는 표시용"
+  },
+  {
+   "id": "fu.organ_of_corti",
+   "builder": "organ_of_corti",
+   "ko": "코르티기관(나선기관)",
+   "en": "organ of Corti",
+   "um_per_m": 250,
+   "unit": "µm",
+   "seed": 1309,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "nervous"
+   ],
+   "uberon": "spiral organ of cochlea",
+   "parents": [
+    "atlas:ana.cochlea",
+    "atlas:ana.vestibulo_auditory_system",
+    "atlas:ana.cochlear_nerve"
+   ],
+   "mechanisms": [
+    "mx.L_sensory"
+   ],
+   "layer_opacity": {
+    "corti_membranes": 0.35
+   },
+   "note": "교육용 개념 모델. 근거: 감각계통 강의 p30–31(속털세포 한 줄, 바깥털세포 세 줄·V자 고정섬모), 건강사정 강의 p23(청각 경로). 세포 수·크기는 표시용",
+   "hidden_layers": [
+    "corti_spaces"
+   ]
+  },
+  {
+   "id": "fu.growth_plate",
+   "builder": "growth_plate",
+   "ko": "성장판(성장기 뼈) · 닫힌 성장판 비교",
+   "en": "epiphyseal growth plate",
+   "um_per_m": 600,
+   "unit": "µm",
+   "seed": 1310,
+   "level": "FUNCTIONAL_UNIT",
+   "systems": [
+    "skeletal"
+   ],
+   "uberon": "growth plate cartilage",
+   "parents": [
+    "atlas:ana.femur",
+    "atlas:ana.tibia"
+   ],
+   "hidden_layers": [
+    "gp_adult"
+   ],
+   "mechanisms": [
+    "mx.O_growth_plate"
+   ],
+   "note": "교육용 개념 모델. 사용자 자료에서 성장판 층 구분을 찾지 못해 일반 조직학 구성을 썼다(교재 근거 없음). 성장기 상태이며 성인 Atlas 뼈에는 성장판을 넣지 않았다. 닫힌 성장판(뼈끝선)은 레이어에서 켠다"
   }
  ]
 }

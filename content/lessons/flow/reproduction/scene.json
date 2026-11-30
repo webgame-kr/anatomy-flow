@@ -1,0 +1,354 @@
+{
+ "scene_id": "flow:mx.reproduction",
+ "scene_name": "생식세포의 이동과 태반 교환",
+ "title_ko": "생식세포의 이동과 태반 교환",
+ "anatomical_system": "multiple",
+ "description": "정자의 발달 방향, 난포 발달과 배란, 난자가 자궁관을 지나 착상하는 순서, 태반에서의 물질 교환을 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/reproduction/structures.json",
+ "anchors": "content/lessons/flow/reproduction/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/reproduction/paths.json",
+  "actors": "content/lessons/flow/reproduction/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-fu-seminiferous-tubule",
+   "url": "assets/anatomy/micro/functional-units/fu.seminiferous_tubule.glb",
+   "load": "initial",
+   "layers": [
+    "fu.seminiferous_tubule:tubule",
+    "fu.seminiferous_tubule:cells",
+    "fu.seminiferous_tubule:germ",
+    "fu.seminiferous_tubule:interstitium"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-ovarian-follicles",
+   "url": "assets/anatomy/micro/functional-units/fu.ovarian_follicles.glb",
+   "load": "initial",
+   "layers": [
+    "fu.ovarian_follicles:primordial",
+    "fu.ovarian_follicles:primary",
+    "fu.ovarian_follicles:secondary",
+    "fu.ovarian_follicles:tertiary",
+    "fu.ovarian_follicles:after_ovulation"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-uterus-section",
+   "url": "assets/anatomy/micro/functional-units/fu.uterus_section.glb",
+   "load": "initial",
+   "layers": [
+    "fu.uterus_section:uterine_layers",
+    "fu.uterus_section:uterine_regions",
+    "fu.uterus_section:uterine_space",
+    "fu.uterus_section:vagina",
+    "fu.uterus_section:tubes",
+    "fu.uterus_section:ovary",
+    "fu.uterus_section:ligaments",
+    "fu.uterus_section:broad",
+    "fu.uterus_section:uterine_vessels"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-placental-villus",
+   "url": "assets/anatomy/micro/functional-units/fu.placental_villus.glb",
+   "load": "initial",
+   "layers": [
+    "fu.placental_villus:maternal",
+    "fu.placental_villus:fetal"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.175,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "fu.seminiferous_tubule:tubule",
+   "name_ko": "정세관",
+   "groups": [
+    "fu.seminiferous_tubule:tubule"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.seminiferous_tubule:cells",
+   "name_ko": "세포",
+   "groups": [
+    "fu.seminiferous_tubule:cells"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.seminiferous_tubule:germ",
+   "name_ko": "생식세포(정조세포 → 정자)",
+   "groups": [
+    "fu.seminiferous_tubule:germ"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.seminiferous_tubule:interstitium",
+   "name_ko": "간질",
+   "groups": [
+    "fu.seminiferous_tubule:interstitium"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.ovarian_follicles:primordial",
+   "name_ko": "원시난포",
+   "groups": [
+    "fu.ovarian_follicles:primordial"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.ovarian_follicles:primary",
+   "name_ko": "일차난포",
+   "groups": [
+    "fu.ovarian_follicles:primary"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.ovarian_follicles:secondary",
+   "name_ko": "이차난포",
+   "groups": [
+    "fu.ovarian_follicles:secondary"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.ovarian_follicles:tertiary",
+   "name_ko": "삼차난포",
+   "groups": [
+    "fu.ovarian_follicles:tertiary"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.ovarian_follicles:after_ovulation",
+   "name_ko": "배란 뒤(황체·백체)",
+   "groups": [
+    "fu.ovarian_follicles:after_ovulation"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:uterine_layers",
+   "name_ko": "자궁벽 층",
+   "groups": [
+    "fu.uterus_section:uterine_layers"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:uterine_regions",
+   "name_ko": "자궁 부위",
+   "groups": [
+    "fu.uterus_section:uterine_regions"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:uterine_space",
+   "name_ko": "자궁안",
+   "groups": [
+    "fu.uterus_section:uterine_space"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:vagina",
+   "name_ko": "질",
+   "groups": [
+    "fu.uterus_section:vagina"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:tubes",
+   "name_ko": "자궁관",
+   "groups": [
+    "fu.uterus_section:tubes"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:ovary",
+   "name_ko": "난소",
+   "groups": [
+    "fu.uterus_section:ovary"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:ligaments",
+   "name_ko": "인대",
+   "groups": [
+    "fu.uterus_section:ligaments"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:broad",
+   "name_ko": "자궁넓은인대",
+   "groups": [
+    "fu.uterus_section:broad"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.uterus_section:uterine_vessels",
+   "name_ko": "자궁·난소 혈관",
+   "groups": [
+    "fu.uterus_section:uterine_vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.placental_villus:maternal",
+   "name_ko": "모체 쪽",
+   "groups": [
+    "fu.placental_villus:maternal"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.placental_villus:fetal",
+   "name_ko": "태아 쪽",
+   "groups": [
+    "fu.placental_villus:fetal"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   6.4
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

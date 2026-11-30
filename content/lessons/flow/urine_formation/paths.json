@@ -1,0 +1,457 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.urine_formation",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.urine_formation.1",
+   "name_ko": "들세동맥 → 사구체",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-renal-corpuscle/afferent_arteriole",
+     "position": [
+      -1.0014,
+      1.373,
+      0.105
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-renal-corpuscle/glomerular_capillaries",
+     "position": [
+      0.5,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.urine_formation.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "사구체",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.2",
+   "name_ko": "사구체 → 10",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-renal-corpuscle/glomerular_capillaries",
+     "position": [
+      0.5,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-renal-corpuscle/bowman_space",
+     "position": [
+      0.0,
+      0.0,
+      0.77
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "10",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.3",
+   "name_ko": "10 → 토리쪽곱슬세관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-renal-corpuscle/bowman_space",
+     "position": [
+      0.0,
+      0.0,
+      0.77
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/proximal_convoluted_tubule_0",
+     "position": [
+      -0.33333,
+      2.875,
+      -0.25
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "토리쪽곱슬세관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.4",
+   "name_ko": "토리쪽곱슬세관 → 헨레고리",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/proximal_convoluted_tubule_0",
+     "position": [
+      -0.33333,
+      2.875,
+      -0.25
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/loop_turn_1",
+     "position": [
+      0.78333,
+      -1.03333,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "헨레고리",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.5",
+   "name_ko": "헨레고리 → 알도스테론",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/loop_turn_1",
+     "position": [
+      0.78333,
+      -1.03333,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/distal_convoluted_tubule_1",
+     "position": [
+      0.8725,
+      2.0289,
+      0.1195
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "알도스테론",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.6",
+   "name_ko": "알도스테론 → 항이뇨호르몬",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/distal_convoluted_tubule_1",
+     "position": [
+      0.8725,
+      2.0289,
+      0.1195
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      0.5,
+      0.08333
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "항이뇨호르몬",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.7",
+   "name_ko": "항이뇨호르몬 → 콩팥유두",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      0.5,
+      0.08333
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-kidney-hra/papilla_e",
+     "position": [
+      0.18,
+      1.0432,
+      -0.1421
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "콩팥유두",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.8",
+   "name_ko": "콩팥유두 → 작은콩팥잔",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-kidney-hra/papilla_e",
+     "position": [
+      0.18,
+      1.0432,
+      -0.1421
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-kidney-hra/minor_calyx",
+     "position": [
+      0.1412,
+      0.8209,
+      0.1037
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "작은콩팥잔",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.9",
+   "name_ko": "작은콩팥잔 → 콩팥깔때기",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-kidney-hra/minor_calyx",
+     "position": [
+      0.1412,
+      0.8209,
+      0.1037
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-kidney-hra/pelvis",
+     "position": [
+      0.0444,
+      0.8015,
+      0.102
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "콩팥깔때기",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urine_formation.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urine_formation.10",
+   "name_ko": "콩팥깔때기 → 요관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-kidney-hra/pelvis",
+     "position": [
+      0.0444,
+      0.8015,
+      0.102
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-kidney-hra/ureter",
+     "position": [
+      -0.2503,
+      -0.3593,
+      0.3859
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urine_formation.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "요관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

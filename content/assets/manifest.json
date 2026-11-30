@@ -27,6 +27,7 @@
     "micro-cell-osteocyte",
     "micro-fu-articular-cartilage",
     "micro-fu-bone-tissue",
+    "micro-fu-growth-plate",
     "za-joints-extra",
     "za-skeletal-extra"
    ]
@@ -85,6 +86,7 @@
     "micro-cell-schwann",
     "micro-fu-blood-brain-barrier",
     "micro-fu-nmj",
+    "micro-fu-organ-of-corti",
     "micro-fu-pituitary",
     "micro-fu-retina",
     "micro-fu-synapse",
@@ -182,10 +184,12 @@
     "micro-cell-kupffer",
     "micro-cell-pancreatic_acinar",
     "micro-cell-parietal",
+    "micro-fu-female-sagittal",
     "micro-fu-gastric-gland",
     "micro-fu-gi-wall",
     "micro-fu-hepatic-lobule",
     "micro-fu-pancreas-islet",
+    "micro-fu-stomach-section",
     "micro-fu-villus",
     "za-visceral-extra2"
    ]
@@ -201,7 +205,13 @@
     "micro-cell-distal_tubule",
     "micro-cell-podocyte",
     "micro-cell-proximal_tubule",
+    "micro-fu-bladder-female-hra",
+    "micro-fu-bladder-male-hra",
+    "micro-fu-bladder-section",
+    "micro-fu-female-pelvis-hra",
+    "micro-fu-female-sagittal",
     "micro-fu-filtration-barrier",
+    "micro-fu-kidney-hra",
     "micro-fu-kidney-section",
     "micro-fu-nephron",
     "micro-fu-proximal-tubule-section",
@@ -291,9 +301,12 @@
     "micro-cell-spermatogonium",
     "micro-cell-spermatozoon",
     "micro-fu-endometrium",
+    "micro-fu-female-pelvis-hra",
+    "micro-fu-female-sagittal",
     "micro-fu-ovarian-follicles",
     "micro-fu-placental-villus",
-    "micro-fu-seminiferous-tubule"
+    "micro-fu-seminiferous-tubule",
+    "micro-fu-uterus-section"
    ]
   }
  ],
@@ -10094,6 +10107,309 @@
    "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
    "anatomy_review_status": "NOT_REVIEWED (no expert review)",
    "sha256": "a3bb37e92c858ede9d31b96095f02b16d249cb8839a753d06b25433577266ada"
+  },
+  {
+   "asset_id": "micro-fu-kidney-hra",
+   "url": "assets/anatomy/micro/functional-units/fu.kidney_hra.glb",
+   "display_name": "콩팥 내부(실제 영상 기반, HRA)",
+   "anatomical_system": [
+    "urinary"
+   ],
+   "registry_system": "urinary",
+   "anatomical_ids": [
+    "reg.left_kidney"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-kidney-hra",
+   "lod_level": 0,
+   "file_size": 310364,
+   "triangles": 109750,
+   "mesh_count": 30,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "source_category": "HRA",
+   "license": "CC-BY-4.0 (HRA 3D Reference Organs)",
+   "license_file": "assets/licenses/hra.md",
+   "attribution": "Human Reference Atlas (HuBMAP), humanatlas.io, CC BY 4.0",
+   "coordinate_system": "micro-independent",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "3e014b14f1ed9996d51c8381c8aaced31fa3da51dd0f4c8b5c4310bd26ca13a2"
+  },
+  {
+   "asset_id": "micro-fu-female-pelvis-hra",
+   "url": "assets/anatomy/micro/functional-units/fu.female_pelvis_hra.glb",
+   "display_name": "여성 골반 장기(실제 영상 기반, HRA)",
+   "anatomical_system": [
+    "reproductive",
+    "urinary"
+   ],
+   "registry_system": "reproductive,urinary",
+   "anatomical_ids": [
+    "ana.female_reproductive_system"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-female-pelvis-hra",
+   "lod_level": 0,
+   "file_size": 530552,
+   "triangles": 213778,
+   "mesh_count": 37,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "source_category": "HRA",
+   "license": "CC-BY-4.0 (HRA 3D Reference Organs)",
+   "license_file": "assets/licenses/hra.md",
+   "attribution": "Human Reference Atlas (HuBMAP), humanatlas.io, CC BY 4.0",
+   "coordinate_system": "micro-independent",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "9ebcc219f28d91527bcc7e86052409d3eaf36d58f581a8b36b1aa7aea22494ab"
+  },
+  {
+   "asset_id": "micro-fu-bladder-female-hra",
+   "url": "assets/anatomy/micro/functional-units/fu.bladder_female_hra.glb",
+   "display_name": "방광(여성, 실제 영상 기반, HRA)",
+   "anatomical_system": [
+    "urinary"
+   ],
+   "registry_system": "urinary",
+   "anatomical_ids": [
+    "ana.urinary_bladder"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-bladder-female-hra",
+   "lod_level": 0,
+   "file_size": 77996,
+   "triangles": 41290,
+   "mesh_count": 6,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "source_category": "HRA",
+   "license": "CC-BY-4.0 (HRA 3D Reference Organs)",
+   "license_file": "assets/licenses/hra.md",
+   "attribution": "Human Reference Atlas (HuBMAP), humanatlas.io, CC BY 4.0",
+   "coordinate_system": "micro-independent",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "d07a076afde6b76e17d7186ff644390fbbca30f12d90316184ebbd7c82b96d61"
+  },
+  {
+   "asset_id": "micro-fu-bladder-male-hra",
+   "url": "assets/anatomy/micro/functional-units/fu.bladder_male_hra.glb",
+   "display_name": "방광(남성, 실제 영상 기반, HRA)",
+   "anatomical_system": [
+    "urinary"
+   ],
+   "registry_system": "urinary",
+   "anatomical_ids": [
+    "ana.urinary_bladder"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-bladder-male-hra",
+   "lod_level": 0,
+   "file_size": 33756,
+   "triangles": 10073,
+   "mesh_count": 6,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "source_category": "HRA",
+   "license": "CC-BY-4.0 (HRA 3D Reference Organs)",
+   "license_file": "assets/licenses/hra.md",
+   "attribution": "Human Reference Atlas (HuBMAP), humanatlas.io, CC BY 4.0",
+   "coordinate_system": "micro-independent",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "57372eba4e8160e13742727cf6f70a59d708141129bdef309eda52edeedac281"
+  },
+  {
+   "asset_id": "micro-fu-bladder-section",
+   "url": "assets/anatomy/micro/functional-units/fu.bladder_section.glb",
+   "display_name": "방광 내부(벽 층·방광삼각·조임근)",
+   "anatomical_system": [
+    "urinary"
+   ],
+   "registry_system": "urinary",
+   "anatomical_ids": [
+    "ana.urinary_bladder"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-bladder-section",
+   "lod_level": 0,
+   "file_size": 99536,
+   "triangles": 30716,
+   "mesh_count": 19,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "362431125d06034bfa09bc9213013c47b2bac21d468db09caf3ac54a3e308285"
+  },
+  {
+   "asset_id": "micro-fu-stomach-section",
+   "url": "assets/anatomy/micro/functional-units/fu.stomach_section.glb",
+   "display_name": "위 내부(부위·위주름·벽 층)",
+   "anatomical_system": [
+    "digestive"
+   ],
+   "registry_system": "digestive",
+   "anatomical_ids": [
+    "ana.stomach"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-stomach-section",
+   "lod_level": 0,
+   "file_size": 194624,
+   "triangles": 67072,
+   "mesh_count": 19,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "caae9755d04a5d457bc5f2b8ea995da0f476f1c8e9256cdf0615300cbc071050"
+  },
+  {
+   "asset_id": "micro-fu-uterus-section",
+   "url": "assets/anatomy/micro/functional-units/fu.uterus_section.glb",
+   "display_name": "자궁·자궁관·난소 단면",
+   "anatomical_system": [
+    "reproductive"
+   ],
+   "registry_system": "reproductive",
+   "anatomical_ids": [
+    "ana.uterus"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-uterus-section",
+   "lod_level": 0,
+   "file_size": 143468,
+   "triangles": 36116,
+   "mesh_count": 49,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "eb5225b9cfbeedfe7a87e1e8774327a1e79982c96da004e749db75ffd6ab3ecc"
+  },
+  {
+   "asset_id": "micro-fu-female-sagittal",
+   "url": "assets/anatomy/micro/functional-units/fu.female_sagittal.glb",
+   "display_name": "여성 골반 시상단면(바깥생식기관·방광·곧창자)",
+   "anatomical_system": [
+    "reproductive",
+    "urinary",
+    "digestive"
+   ],
+   "registry_system": "reproductive,urinary,digestive",
+   "anatomical_ids": [
+    "ana.female_reproductive_system"
+   ],
+   "scale_level": "organ",
+   "micro_level": "ORGAN_PART",
+   "lod_group": "micro-fu-female-sagittal",
+   "lod_level": 0,
+   "file_size": 36540,
+   "triangles": 2468,
+   "mesh_count": 19,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "04d590fa5eb0e3b126417428e05c98934c083b669e7dfcf9f6c1b6fef45107aa"
+  },
+  {
+   "asset_id": "micro-fu-organ-of-corti",
+   "url": "assets/anatomy/micro/functional-units/fu.organ_of_corti.glb",
+   "display_name": "코르티기관(나선기관)",
+   "anatomical_system": [
+    "nervous"
+   ],
+   "registry_system": "nervous",
+   "anatomical_ids": [
+    "ana.spiral_organ_of_cochlea"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-organ-of-corti",
+   "lod_level": 0,
+   "file_size": 113340,
+   "triangles": 40260,
+   "mesh_count": 28,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "ff6ccedbb5dca36296915d43a03ecfa8604036cfa4454c35324c3f8ddccb99fe"
+  },
+  {
+   "asset_id": "micro-fu-growth-plate",
+   "url": "assets/anatomy/micro/functional-units/fu.growth_plate.glb",
+   "display_name": "성장판(성장기 뼈) · 닫힌 성장판 비교",
+   "anatomical_system": [
+    "skeletal"
+   ],
+   "registry_system": "skeletal",
+   "anatomical_ids": [
+    "ana.growth_plate_cartilage"
+   ],
+   "scale_level": "tissue",
+   "micro_level": "FUNCTIONAL_UNIT",
+   "lod_group": "micro-fu-growth-plate",
+   "lod_level": 0,
+   "file_size": 63312,
+   "triangles": 20900,
+   "mesh_count": 16,
+   "dependencies": [],
+   "load_priority": 2,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "source_category": "Self-made",
+   "license": "CC-BY-4.0 (project-made)",
+   "license_file": "assets/licenses/micro-models.md",
+   "attribution": "NURSE FLOW 3D procedural model",
+   "coordinate_system": "micro-independent",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "anatomy_review_status": "NOT_REVIEWED (no expert review)",
+   "sha256": "392cbe664ba2e185af2c19647b54d5538fd19926dbe1d280e39202eb0b970c9a"
   },
   {
    "asset_id": "micro-mol-hemoglobin-deoxy",

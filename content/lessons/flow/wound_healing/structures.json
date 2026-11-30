@@ -1,0 +1,934 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.wound_healing_stages",
+   "name_ko": "상처치유 3단계 — 손상 피부",
+   "name_en": "wound healing stages",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ctx.body_outline",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation",
+    "fu.wound_healing_stages:formation",
+    "fu.wound_healing_stages:remodeling"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.wound_healing_stages.inflammation_epidermis",
+    "fu.wound_healing_stages.inflammation_dermis",
+    "fu.wound_healing_stages.inflammation_hypodermis",
+    "fu.wound_healing_stages.clot",
+    "fu.wound_healing_stages.cells_platelets",
+    "fu.wound_healing_stages.cells_neutrophils",
+    "fu.wound_healing_stages.cells_macrophages",
+    "fu.wound_healing_stages.formation_epidermis",
+    "fu.wound_healing_stages.formation_dermis",
+    "fu.wound_healing_stages.formation_hypodermis",
+    "fu.wound_healing_stages.granulation",
+    "fu.wound_healing_stages.cells_fibroblasts",
+    "fu.wound_healing_stages.new_capillaries",
+    "fu.wound_healing_stages.epithelial_migration",
+    "fu.wound_healing_stages.remodeling_epidermis",
+    "fu.wound_healing_stages.remodeling_dermis",
+    "fu.wound_healing_stages.remodeling_hypodermis",
+    "fu.wound_healing_stages.collagen_realigned",
+    "fu.wound_healing_stages.scar_contracted"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "inflammation_epidermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "inflammation_dermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "inflammation_hypodermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "fibrin_clot"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsgranules"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsmicrotubule_ring"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesneutrophilsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesneutrophilsnucleus"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesmacrophagesmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesmacrophagesnucleus"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesmacrophagesnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "formation_epidermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "formation_dermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "formation_hypodermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "granulation_tissue"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesfibroblastsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesfibroblastsnucleus"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesfibroblastsnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "new_capillaries"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "migrating_epithelium"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "remodeling_epidermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "remodeling_dermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "remodeling_hypodermis"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "collagen_realigned"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "contracted_scar"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 16068,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면 · 근거: 상처간호 강의 p5. 정상 피부와 별도 모델",
+   "leaf_count": 19
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.inflammation_epidermis",
+   "name_ko": "① 응고·염증기: 표피",
+   "name_en": "inflammation epidermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.outer_epithelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "inflammation_epidermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 400,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.inflammation_dermis",
+   "name_ko": "① 응고·염증기: 진피",
+   "name_en": "inflammation dermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.dermis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "inflammation_dermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 460,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.inflammation_hypodermis",
+   "name_ko": "① 응고·염증기: 피하조직(지방)",
+   "name_en": "inflammation hypodermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.hypodermis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "inflammation_hypodermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 896,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.clot",
+   "name_ko": "섬유소 응괴(출혈을 막음)",
+   "name_en": "clot",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.blood_clot",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "fibrin_clot"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 324,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.cells_platelets",
+   "name_ko": "혈소판(응집, 보이게 확대)",
+   "name_en": "platelet (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsgranules"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesplateletsmicrotubule_ring"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1344,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 40개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.platelet"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.cells_neutrophils",
+   "name_ko": "호중구(염증세포, 확대)",
+   "name_en": "neutrophil (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesneutrophilsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesneutrophilsnucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2076,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 10개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.neutrophil"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.cells_macrophages",
+   "name_ko": "대식세포(손상조직·세균 제거, 확대)",
+   "name_en": "macrophage (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:inflammation",
+   "layer_groups": [
+    "fu.wound_healing_stages:inflammation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesmacrophagesmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesmacrophagesnucleus"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesmacrophagesnucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3128,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 6개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.macrophage"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.formation_epidermis",
+   "name_ko": "② 조직 형성기: 표피",
+   "name_en": "formation epidermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.outer_epithelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:formation",
+   "layer_groups": [
+    "fu.wound_healing_stages:formation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "formation_epidermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 400,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.formation_dermis",
+   "name_ko": "② 조직 형성기: 진피",
+   "name_en": "formation dermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.dermis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:formation",
+   "layer_groups": [
+    "fu.wound_healing_stages:formation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "formation_dermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 460,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.formation_hypodermis",
+   "name_ko": "② 조직 형성기: 피하조직(지방)",
+   "name_en": "formation hypodermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.hypodermis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:formation",
+   "layer_groups": [
+    "fu.wound_healing_stages:formation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "formation_hypodermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 896,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.granulation",
+   "name_ko": "육아조직",
+   "name_en": "granulation",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.granulation_tissue",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:formation",
+   "layer_groups": [
+    "fu.wound_healing_stages:formation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "granulation_tissue"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 324,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.cells_fibroblasts",
+   "name_ko": "섬유아세포(교원섬유 생성, 확대)",
+   "name_en": "fibroblast (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:formation",
+   "layer_groups": [
+    "fu.wound_healing_stages:formation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesfibroblastsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesfibroblastsnucleus"
+    },
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "arrfuwound_healing_stagesfibroblastsnucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1688,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 16개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.fibroblast"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.new_capillaries",
+   "name_ko": "새 모세혈관",
+   "name_en": "new capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:formation",
+   "layer_groups": [
+    "fu.wound_healing_stages:formation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "new_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 816,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.epithelial_migration",
+   "name_ko": "상피세포 이동(상처 표면 덮음)",
+   "name_en": "epithelial migration",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.epithelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:formation",
+   "layer_groups": [
+    "fu.wound_healing_stages:formation"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "migrating_epithelium"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.remodeling_epidermis",
+   "name_ko": "③ 조직 성숙기: 표피",
+   "name_en": "remodeling epidermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.outer_epithelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:remodeling",
+   "layer_groups": [
+    "fu.wound_healing_stages:remodeling"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "remodeling_epidermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 780,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.remodeling_dermis",
+   "name_ko": "③ 조직 성숙기: 진피",
+   "name_en": "remodeling dermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.dermis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:remodeling",
+   "layer_groups": [
+    "fu.wound_healing_stages:remodeling"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "remodeling_dermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.remodeling_hypodermis",
+   "name_ko": "③ 조직 성숙기: 피하조직(지방)",
+   "name_en": "remodeling hypodermis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.hypodermis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:remodeling",
+   "layer_groups": [
+    "fu.wound_healing_stages:remodeling"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "remodeling_hypodermis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 896,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.collagen_realigned",
+   "name_ko": "재배열된 교원섬유(흉터)",
+   "name_en": "collagen realigned",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:remodeling",
+   "layer_groups": [
+    "fu.wound_healing_stages:remodeling"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "collagen_realigned"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 196,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.wound_healing_stages.scar_contracted",
+   "name_ko": "수축한 흉터(인장강도 증가)",
+   "name_en": "scar contracted",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.wound_healing_stages:remodeling",
+   "layer_groups": [
+    "fu.wound_healing_stages:remodeling"
+   ],
+   "parent_id": "fu.wound_healing_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-wound-healing-stages",
+     "node": "contracted_scar"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-wound-healing-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

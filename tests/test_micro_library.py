@@ -130,7 +130,8 @@ for m in mols:
 check('PDB 분자 = 실험 구조, CCD 소분자 = 표준 좌표(실험 구조 아님)', len(bad_origin) == 0)
 check('예측 구조를 실험 구조로 적지 않음(PREDICTED 0개 · AlphaFold ID 없음)', not any(m['model_origin'] == 'PREDICTED_STRUCTURE' for m in models) and not any('AF-' in json.dumps(e['external_database_ids']) for e in cat['entries']))
 check('전문가 검토 완료 모델 없음', not any(m['verification'] == 'EXPERT_REVIEWED' or entry[m['id']]['expert_reviewed'] for m in models))
-check('절차 생성 모델은 PROCEDURAL_CONCEPTUAL', all(m['model_origin'] == 'PROCEDURAL_CONCEPTUAL' for m in models if not m['id'].startswith('mol.')))
+check('절차 생성 모델은 PROCEDURAL_CONCEPTUAL, HRA 모델만 IMAGING_DERIVED', all(m['model_origin'] == ('IMAGING_DERIVED' if m['id'].endswith('_hra') else 'PROCEDURAL_CONCEPTUAL') for m in models if not m['id'].startswith('mol.')))
+check('영상 기반 모델은 HRA 라이선스 파일·출처를 적음', all(rows_['license_file'] == 'assets/licenses/hra.md' and 'HRA' in rows_['license'] for rows_ in csv.DictReader(open('docs/references/asset_registry.csv', encoding='utf-8')) if rows_['asset_id'].endswith('-hra')))
 txt = json.dumps(cat, ensure_ascii=False)
 check('분자 동역학 시뮬레이션이라고 쓰지 않음', ('분자 동역학 시뮬레이션이 아니' in open('docs/development/MICRO_ANATOMY_GAPS.md', encoding='utf-8').read()) and ('molecular dynamics simulation' not in txt.lower()))
 

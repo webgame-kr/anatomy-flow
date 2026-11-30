@@ -21,7 +21,7 @@
 | L | 감각 전달(시각·평형) | **PARTIALLY_READY** | ana.retinal_rod_cell→ana.cranial_nerve_ii(action potential): OK 3단계, 3D 0, 장면전환 3, 교재·강의<br>평형모래막→다리뇌(mechanical stimulus): OK 4단계, 3D 0, 장면전환 2, 교재·강의 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>애니메이션·입자 연출 없음 |
 | M | 혈액뇌장벽 | **PARTIALLY_READY** | brain capillary lumen→brain interstitial space(transcellular only): OK 1단계, 3D 0, 장면전환 0, 교재·강의 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>애니메이션·입자 연출 없음 |
 | N | 세포내이입 | **MISSING_ASSET** | - | 모델 없음: fu.endosome<br>애니메이션·입자 연출 없음<br>교재·강의 근거 없음 — 자료 확인 필요 |
-| O | 성장판 골화 | **BLOCKED** | - | 상태 조건 불일치: age_group=adult (필요: growing) — 실행하지 않음<br>모델 없음: fu.growth_plate<br>애니메이션·입자 연출 없음 |
+| O | 성장판 골화 | **BLOCKED** | - | 상태 조건 불일치: age_group=adult (필요: growing) — 실행하지 않음<br>애니메이션·입자 연출 없음 |
 | P | 뇌하수체 호르몬 조절 | **PARTIALLY_READY** | 시상하부→갑상샘(hormone): OK 2단계, 3D 0, 장면전환 2, 교재·강의<br>시상하부→ana.adrenal_cortex(hormone): OK 2단계, 3D 0, 장면전환 2, 교재·강의<br>시상하부→집합관(hormone): OK 2단계, 3D 0, 장면전환 2, 교재·강의 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>애니메이션·입자 연출 없음 |
 | Q | 생식세포 이동·태반 교환 | **INSUFFICIENT_EVIDENCE** | 정세관→요도(sperm): OK 7단계, 3D 0, 장면전환 1, 교재·강의<br>ana.ovarian_follicle→ana.uterine_lumen(oocyte): OK 5단계, 3D 0, 장면전환 2, 교재·강의 | 3D 경로 없음 구간: 경로가 없는 장기·미세 장면은 장면 전환 또는 개념 경로로 표시(새 3D 경로 제작 필요)<br>교환 인터페이스 근거 미확인: if.placenta<br>애니메이션·입자 연출 없음 |
 

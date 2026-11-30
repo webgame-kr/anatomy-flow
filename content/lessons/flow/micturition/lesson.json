@@ -1,0 +1,421 @@
+{
+ "version": 2,
+ "id": "mx.micturition",
+ "content_version": "1.0.0",
+ "title": "배뇨 반사: 저장에서 배출까지",
+ "system": "비뇨기계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/micturition/scene.json",
+  "animations": "content/lessons/flow/micturition/animations.json"
+ },
+ "actor_id": "act.micturition",
+ "start": "n.micturition.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "bladder": "차오름",
+  "detrusor": "이완",
+  "internal": "수축(닫힘)",
+  "external": "수축(닫힘)"
+ },
+ "variable_labels": {
+  "bladder": "방광",
+  "detrusor": "배뇨근",
+  "internal": "속조임근",
+  "external": "바깥조임근"
+ },
+ "mechanism_id": "mx.G_micturition",
+ "objectives": [
+  "방광이 찰 때의 신호 전달과 배뇨근·조임근의 반대 작용을 설명한다."
+ ],
+ "subjects": [
+  "생리학",
+  "기본간호학"
+ ],
+ "limits": "방광 용량·압력을 계산하지 않는다(교재의 요의량은 설명으로만). 척수·뇌 모델은 이 장면에 없고 경로만 글로 설명한다.",
+ "required_models": [
+  "fu.bladder_section"
+ ],
+ "evidence_refs": [
+  "R.A19 p9",
+  "R.F2 p70",
+  "R.F2 p71",
+  "R.FU p4"
+ ],
+ "verification_note": "학습 목표: 방광이 찰 때의 신호 전달과 배뇨근·조임근의 반대 작용을 설명한다. 제한: 방광 용량·압력을 계산하지 않는다(교재의 요의량은 설명으로만). 척수·뇌 모델은 이 장면에 없고 경로만 글로 설명한다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.A19 p9, R.F2 p70, R.F2 p71, R.FU p4",
+ "nodes": [
+  {
+   "node_id": "n.micturition.1",
+   "name_ko": "요관구멍",
+   "name_en": "ureteral orifice",
+   "accepted_answers": [
+    "요관구멍",
+    "요관 개구부",
+    "요관개구부",
+    "ureteral orifice"
+   ],
+   "prompt": "소변이 요관에서 방광으로 들어오는 구멍은?",
+   "reason_prompt": "방광삼각의 위쪽 두 꼭짓점은?",
+   "explanation": "두 요관구멍과 속요도구멍이 방광삼각을 이룬다.",
+   "hint": "방광삼각의 위 꼭짓점",
+   "anatomical_id": "fu.bladder_section.ureteral_orifice_r",
+   "checkpoint_id": "cp.micturition.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.FU p4"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.micturition.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.micturition.2",
+   "name_ko": "신전수용체",
+   "name_en": "stretch receptor",
+   "accepted_answers": [
+    "신전수용체",
+    "신장수용체",
+    "stretch receptor"
+   ],
+   "prompt": "방광벽이 늘어날 때 자극되는 수용체는?",
+   "reason_prompt": "배뇨근 안에서 방광이 찬 것을 감지하는 것은?",
+   "explanation": "방광 내압이 오르면 배뇨근 안의 신전수용체가 자극된다.",
+   "hint": "늘어남을 감지",
+   "anatomical_id": "fu.bladder_section.detrusor",
+   "checkpoint_id": "cp.micturition.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.FU p4",
+     "R.F2 p70"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "bladder",
+     "value": "팽창"
+    }
+   ]
+  },
+  {
+   "node_id": "n.micturition.3",
+   "name_ko": "엉치척수",
+   "name_en": "s2-s4",
+   "accepted_answers": [
+    "엉치척수",
+    "천수",
+    "천골척수",
+    "척수",
+    "천골",
+    "sacral spinal cord",
+    "s2-s4"
+   ],
+   "prompt": "신호가 전달되는 배뇨반사중추의 위치는? (척수의 부위)",
+   "reason_prompt": "제2~4 높이에 배뇨반사중추가 있는 척수 부위는?",
+   "explanation": "신호는 엉치(천골) 제2~4 높이의 배뇨반사중추로 간다.",
+   "hint": "허리 아래",
+   "anatomical_id": "fu.bladder_section.adventitia",
+   "checkpoint_id": "cp.micturition.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p71"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.micturition.4",
+   "name_ko": "부교감신경",
+   "name_en": "parasympathetic",
+   "accepted_answers": [
+    "부교감신경",
+    "부교감",
+    "parasympathetic"
+   ],
+   "prompt": "배뇨반사중추에서 나와 배뇨근을 수축시키는 자율신경은?",
+   "reason_prompt": "배뇨를 일으키는 쪽 자율신경은?",
+   "explanation": "부교감신경 자극이 배뇨근을 수축시키고 속조임근을 이완시킨다.",
+   "hint": "교감의 반대",
+   "anatomical_id": "fu.bladder_section.detrusor",
+   "checkpoint_id": "cp.micturition.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p71",
+     "R.FU p4"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.micturition.5",
+   "name_ko": "수축",
+   "name_en": "contraction",
+   "accepted_answers": [
+    "수축",
+    "수축한다",
+    "contraction"
+   ],
+   "prompt": "[방향 예측] 부교감신경 자극으로 배뇨근은? (수축/이완)",
+   "reason_prompt": "[방향 예측] 소변을 밀어내려면 배뇨근은?",
+   "explanation": "배뇨근이 수축해 방광 안 압력이 오른다.",
+   "hint": "짜내려면",
+   "anatomical_id": "fu.bladder_section.lumen",
+   "checkpoint_id": "cp.micturition.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p71"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "detrusor",
+     "value": "수축"
+    }
+   ]
+  },
+  {
+   "node_id": "n.micturition.6",
+   "name_ko": "이완",
+   "name_en": "relaxation",
+   "accepted_answers": [
+    "이완",
+    "이완한다",
+    "relaxation"
+   ],
+   "prompt": "[방향 예측] 이때 속요도조임근(민무늬근육)은? (수축/이완)",
+   "reason_prompt": "[방향 예측] 배뇨근과 반대로 움직이는 속조임근은?",
+   "explanation": "속조임근이 이완해 방광목이 열린다.",
+   "hint": "배뇨근과 반대",
+   "anatomical_id": "fu.bladder_section.internal_sphincter",
+   "checkpoint_id": "cp.micturition.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p71"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "internal",
+     "value": "이완(열림)"
+    }
+   ]
+  },
+  {
+   "node_id": "n.micturition.7",
+   "name_ko": "바깥요도조임근",
+   "name_en": "external urethral sphincter",
+   "accepted_answers": [
+    "바깥요도조임근",
+    "외요도괄약근",
+    "외요도 괄약근",
+    "바깥조임근",
+    "external urethral sphincter"
+   ],
+   "prompt": "대뇌가 \"지금은 안 된다\"고 판단하면 수의적으로 수축해 배뇨를 막는 근육은?",
+   "reason_prompt": "뼈대근육이라 의식으로 조절할 수 있는 조임근은?",
+   "explanation": "배뇨가 불가능한 상황이면 바깥요도조임근이 수축해 억제한다. 허락되면 이완한다.",
+   "hint": "의식으로 조절",
+   "anatomical_id": "fu.bladder_section.external_sphincter_f",
+   "checkpoint_id": "cp.micturition.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p71"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "external",
+     "value": "이완(열림)"
+    }
+   ]
+  },
+  {
+   "node_id": "n.micturition.8",
+   "name_ko": "요도",
+   "name_en": "urethra",
+   "accepted_answers": [
+    "요도",
+    "urethra"
+   ],
+   "prompt": "방광의 소변이 몸 밖으로 나가는 관은? (여성은 짧고 남성은 전립샘을 지난다)",
+   "reason_prompt": "방광목 다음에 소변이 지나는 관은?",
+   "explanation": "속요도구멍 → 요도 → 바깥요도구멍으로 나간다.",
+   "hint": "방광 다음의 관",
+   "anatomical_id": "fu.bladder_section.external_orifice_f",
+   "checkpoint_id": "cp.micturition.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p9"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "bladder",
+     "value": "비워짐"
+    }
+   ]
+  },
+  {
+   "node_id": "n.micturition.9",
+   "name_ko": "자동방광",
+   "name_en": "automatic bladder",
+   "accepted_answers": [
+    "자동방광",
+    "automatic bladder",
+    "자동 방광"
+   ],
+   "prompt": "[임상] 엉치 위쪽 척수가 손상되어 수의 조절은 없지만 반사로 배뇨가 일어나는 상태는?",
+   "reason_prompt": "[임상] 배뇨반사 신경로는 온전한데 의식 조절만 사라진 상태는?",
+   "explanation": "반사 신경로가 완전하면 반사적으로 배뇨가 일어날 수 있다.",
+   "hint": "저절로",
+   "anatomical_id": "fu.bladder_section.detrusor",
+   "checkpoint_id": "cp.micturition.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p71"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.micturition.1",
+   "source_node": "n.micturition.1",
+   "target_node": "n.micturition.2",
+   "path_id": "p.micturition.1",
+   "checkpoint_id": "cp.micturition.2",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.2"
+  },
+  {
+   "edge_id": "e.micturition.2",
+   "source_node": "n.micturition.2",
+   "target_node": "n.micturition.3",
+   "path_id": "p.micturition.2",
+   "checkpoint_id": "cp.micturition.3",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.3"
+  },
+  {
+   "edge_id": "e.micturition.3",
+   "source_node": "n.micturition.3",
+   "target_node": "n.micturition.4",
+   "path_id": "p.micturition.3",
+   "checkpoint_id": "cp.micturition.4",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.4"
+  },
+  {
+   "edge_id": "e.micturition.4",
+   "source_node": "n.micturition.4",
+   "target_node": "n.micturition.5",
+   "path_id": "p.micturition.4",
+   "checkpoint_id": "cp.micturition.5",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.5"
+  },
+  {
+   "edge_id": "e.micturition.5",
+   "source_node": "n.micturition.5",
+   "target_node": "n.micturition.6",
+   "path_id": "p.micturition.5",
+   "checkpoint_id": "cp.micturition.6",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.6"
+  },
+  {
+   "edge_id": "e.micturition.6",
+   "source_node": "n.micturition.6",
+   "target_node": "n.micturition.7",
+   "path_id": "p.micturition.6",
+   "checkpoint_id": "cp.micturition.7",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.7"
+  },
+  {
+   "edge_id": "e.micturition.7",
+   "source_node": "n.micturition.7",
+   "target_node": "n.micturition.8",
+   "path_id": "p.micturition.7",
+   "checkpoint_id": "cp.micturition.8",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.8"
+  },
+  {
+   "edge_id": "e.micturition.8",
+   "source_node": "n.micturition.8",
+   "target_node": "n.micturition.9",
+   "path_id": "p.micturition.8",
+   "checkpoint_id": "cp.micturition.9",
+   "duration": 1500,
+   "timeline_id": "tl.micturition.9"
+  }
+ ],
+ "complete": {
+  "node": "n.micturition.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

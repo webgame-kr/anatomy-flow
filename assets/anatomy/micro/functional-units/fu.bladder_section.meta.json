@@ -1,0 +1,137 @@
+{
+ "asset_id": "micro-fu-bladder-section",
+ "micro_id": "fu.bladder_section",
+ "file": "assets/anatomy/micro/functional-units/fu.bladder_section.glb",
+ "sha256": "362431125d06034bfa09bc9213013c47b2bac21d468db09caf3ac54a3e308285",
+ "level": "ORGAN_PART",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+ "generator": {
+  "seed": 1305,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "bladder_section",
+   "um_per_m": 100000,
+   "seed": 1305
+  }
+ },
+ "components": [
+  {
+   "id": "fu.bladder_section.adventitia",
+   "nodes": [
+    "adventitia"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.detrusor",
+   "nodes": [
+    "detrusor"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.submucosa",
+   "nodes": [
+    "submucosa"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.mucosa",
+   "nodes": [
+    "mucosa"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.trigone",
+   "nodes": [
+    "trigone"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.ureteral_orifice_l",
+   "nodes": [
+    "ureteral_orifice_l"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.ureter_l",
+   "nodes": [
+    "ureter_l"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.ureteral_orifice_r",
+   "nodes": [
+    "ureteral_orifice_r"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.ureter_r",
+   "nodes": [
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.internal_orifice",
+   "nodes": [
+    "internal_orifice"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.neck",
+   "nodes": [
+    "neck"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.internal_sphincter",
+   "nodes": [
+    "internal_sphincter"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.urethra_f",
+   "nodes": [
+    "urethra_f"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.external_sphincter_f",
+   "nodes": [
+    "external_sphincter_f"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.external_orifice_f",
+   "nodes": [
+    "external_orifice_f"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.urethra_m",
+   "nodes": [
+    "urethra_m"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.prostate",
+   "nodes": [
+    "prostate"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.external_sphincter_m",
+   "nodes": [
+    "external_sphincter_m"
+   ]
+  },
+  {
+   "id": "fu.bladder_section.lumen",
+   "nodes": [
+    "lumen"
+   ]
+  }
+ ]
+}

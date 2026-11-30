@@ -74,7 +74,7 @@ export function renderMicroBadge({ container, def, index, from }) {
   const ups = (me.parents || []).map((p) => {
     if (p.startsWith('atlas:')) {
       const id = p.slice(6);
-      return `<a href="explorer.html?scene=atlas&focus=${encodeURIComponent(id)}&mode=ghost">전신 Atlas: ${esc(id)}</a>`;
+      return `<a href="explorer.html?scene=atlas&focus=${encodeURIComponent(id)}&mode=ghost">전신 Atlas: ${esc((window.__nfx && window.__nfx.terms && (window.__nfx.terms.get(id) || {}).s) || id)}</a>`;
     }
     const pm = index.models.find((x) => x.id === p);
     return pm ? `<a href="${microUrl(p, m.id)}">${esc(LEVEL_KO[pm.level] || '')}: ${esc(pm.ko)}</a>` : '';

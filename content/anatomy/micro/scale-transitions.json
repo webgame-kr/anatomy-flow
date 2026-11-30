@@ -1006,6 +1006,13 @@
    "kind": "zoom_in"
   },
   {
+   "from": "fu.kidney_hra",
+   "from_level": "ORGAN_PART",
+   "to": "fu.nephron",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
    "from": "fu.nephron",
    "from_level": "FUNCTIONAL_UNIT",
    "to": "fu.renal_corpuscle",
@@ -1036,6 +1043,13 @@
   {
    "from": "atlas:ana.kidney",
    "from_level": "ORGAN",
+   "to": "fu.kidney_section",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.kidney_hra",
+   "from_level": "ORGAN_PART",
    "to": "fu.kidney_section",
    "to_level": "ORGAN_PART",
    "kind": "zoom_in"
@@ -1125,8 +1139,22 @@
    "kind": "zoom_in"
   },
   {
+   "from": "fu.stomach_section",
+   "from_level": "ORGAN_PART",
+   "to": "fu.gi_wall",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
    "from": "atlas:ana.stomach",
    "from_level": "ORGAN",
+   "to": "fu.gastric_gland",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.stomach_section",
+   "from_level": "ORGAN_PART",
    "to": "fu.gastric_gland",
    "to_level": "FUNCTIONAL_UNIT",
    "kind": "zoom_in"
@@ -1205,6 +1233,27 @@
    "from": "atlas:ana.right_testis",
    "from_level": "ORGAN",
    "to": "fu.seminiferous_tubule",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.uterus_section",
+   "from_level": "ORGAN_PART",
+   "to": "fu.ovarian_follicles",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.uterus_section",
+   "from_level": "ORGAN_PART",
+   "to": "fu.endometrium",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.uterus_section",
+   "from_level": "ORGAN_PART",
+   "to": "fu.placental_villus",
    "to_level": "FUNCTIONAL_UNIT",
    "kind": "zoom_in"
   },
@@ -1289,6 +1338,132 @@
    "from": "fu.vessel_walls",
    "from_level": "FUNCTIONAL_UNIT",
    "to": "fu.atherosclerosis_stages",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:reg.left_kidney",
+   "from_level": "ORGAN",
+   "to": "fu.kidney_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:reg.right_kidney",
+   "from_level": "ORGAN",
+   "to": "fu.kidney_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.kidney",
+   "from_level": "ORGAN",
+   "to": "fu.kidney_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.bony_pelvis",
+   "from_level": "ORGAN",
+   "to": "fu.female_pelvis_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.urinary_bladder",
+   "from_level": "ORGAN",
+   "to": "fu.female_pelvis_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.urinary_bladder",
+   "from_level": "ORGAN",
+   "to": "fu.bladder_female_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.female_pelvis_hra",
+   "from_level": "ORGAN_PART",
+   "to": "fu.bladder_female_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.urinary_bladder",
+   "from_level": "ORGAN",
+   "to": "fu.bladder_male_hra",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.urinary_bladder",
+   "from_level": "ORGAN",
+   "to": "fu.bladder_section",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.bladder_female_hra",
+   "from_level": "ORGAN_PART",
+   "to": "fu.bladder_section",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.bladder_male_hra",
+   "from_level": "ORGAN_PART",
+   "to": "fu.bladder_section",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.stomach",
+   "from_level": "ORGAN",
+   "to": "fu.stomach_section",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.female_pelvis_hra",
+   "from_level": "ORGAN_PART",
+   "to": "fu.uterus_section",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "fu.female_pelvis_hra",
+   "from_level": "ORGAN_PART",
+   "to": "fu.female_sagittal",
+   "to_level": "ORGAN_PART",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.vestibulo_auditory_system",
+   "from_level": "ORGAN",
+   "to": "fu.organ_of_corti",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.cochlear_nerve",
+   "from_level": "ORGAN",
+   "to": "fu.organ_of_corti",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.femur",
+   "from_level": "ORGAN",
+   "to": "fu.growth_plate",
+   "to_level": "FUNCTIONAL_UNIT",
+   "kind": "zoom_in"
+  },
+  {
+   "from": "atlas:ana.tibia",
+   "from_level": "ORGAN",
+   "to": "fu.growth_plate",
    "to_level": "FUNCTIONAL_UNIT",
    "kind": "zoom_in"
   },

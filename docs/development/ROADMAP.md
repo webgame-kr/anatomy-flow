@@ -38,7 +38,9 @@
 | STEP 05-D | 해부학 관계·연결 데이터(포함·연결·위치·혈관·신경 분포) | 완료(관계 2,244, Route Finder·Path Composer·기전 준비도·편집기. 새 3D 중심선 2, 내강 검증 0, 전문가 검토 0) |
 | STEP 05-E | 통합 Anatomy Atlas | 완료(검색·정보 패널·가상 해부·단면·분해·경로 재생·병태 비교·퀴즈·홈. 한글 이름 8.2%, 전문가 검토 0) |
 | STEP 05-F | 3D 그래픽 품질 개선 | 완료(조직 재질·조명·AO·단면 마개·Preset·움직임 시연, 뒤집힌 면 184개 수정, 콩팥 단면. 실기기·전문가 검토 없음) |
-| STEP 06 | FLOW Studio(콘텐츠 제작 도구) | 계획 |
+| STEP 05-G | 한글화·누락 모델·기능 공백 해소 | 완료. 21개 기전 모두 수업 있음(실행 가능 18, 부분 3) |
+| ~~STEP 06 FLOW Studio~~ | 취소(사용자 결정 2026-11-30) | 시각적 콘텐츠 편집기를 만들지 않는다 |
+| STEP 06 | Lightweight FLOW Content Factory | 05-G에서 대부분 구현(`tools/content/make_flow_lessons.py`) → 남은 것만 축소 진행 |
 | STEP 07 | 첫 번째 완성형 학습 콘텐츠 | 계획 |
 | STEP 08 | 간호학 콘텐츠 확장 | 계획 |
 | STEP 09 | UI/UX 및 학습 기능 | 계획 |
@@ -79,7 +81,7 @@
 | 다중 규모 | 장기 → 조직 → 세포 → 분자 장면 연결, 같은 Actor 이어 쓰기 | scale-manager, micro-scene |
 | 변이 | 남녀·좌우·연령·질환 레이어 전환(같은 구조 ID에 여러 모델) | 레이어 시스템(Explorer) |
 | 생리 | 계통별 생리 모델 JSON(호흡, 신장, 내분비 등), 모델 사이 변수 공유 | Biological State Engine(04-C) |
-| 콘텐츠 | 콘텐츠 유형 8종을 데이터로 표현, 검사 도구, FLOW Studio 편집기 | lesson v2 형식, physiology ops, Physiology Editor |
+| 콘텐츠 | 콘텐츠 유형 8종을 데이터로 표현, 검사 도구(편집기 없음) | lesson v2 형식, physiology ops, Physiology Editor |
 | 출처 표시 | 장면에 쓴 자산의 라이선스·출처를 자동으로 모아 표시 | 장면 `credits` |
 | 검색·Atlas | 이름·동의어·ID 검색, 계통·규모 탐색, 구조 정보 패널 | Explorer 검색·레이어 |
 

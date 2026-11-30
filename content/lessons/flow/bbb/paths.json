@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.bbb",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.bbb.1",
+   "name_ko": "모세혈관 → 내피세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/capillary_lumen_blood",
+     "position": [
+      0.0,
+      0.0,
+      0.3733
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/endothelial_cells",
+     "position": [
+      0.0,
+      0.0,
+      0.5017
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.bbb.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.bbb.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "내피세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.bbb.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.bbb.2",
+   "name_ko": "내피세포 → 치밀결합",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/endothelial_cells",
+     "position": [
+      0.0,
+      0.0,
+      0.5017
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/tight_junctions",
+     "position": [
+      0.0,
+      0.0133,
+      0.2436
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.bbb.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "치밀결합",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.bbb.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.bbb.3",
+   "name_ko": "치밀결합 → 없다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/tight_junctions",
+     "position": [
+      0.0,
+      0.0133,
+      0.2436
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/tight_junctions",
+     "position": [
+      0.0,
+      0.0,
+      -0.66667
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.bbb.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "없다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.bbb.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.bbb.4",
+   "name_ko": "없다 → 세포통과",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/tight_junctions",
+     "position": [
+      0.0,
+      0.0,
+      -0.66667
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/endothelial_cells",
+     "position": [
+      1.66667,
+      0.71667,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.bbb.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "세포통과",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.bbb.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.bbb.5",
+   "name_ko": "세포통과 → 바닥막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/endothelial_cells",
+     "position": [
+      1.66667,
+      0.71667,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/basement_membrane",
+     "position": [
+      0.0,
+      0.0,
+      0.5483
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.bbb.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "바닥막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.bbb.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.bbb.6",
+   "name_ko": "바닥막 → 별아교세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/basement_membrane",
+     "position": [
+      0.0,
+      0.0,
+      0.5483
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/perivascular_feet",
+     "position": [
+      0.83333,
+      0.0,
+      -0.86667
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.bbb.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "별아교세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.bbb.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.bbb.7",
+   "name_ko": "별아교세포 → 포도당",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/perivascular_feet",
+     "position": [
+      0.83333,
+      0.0,
+      -0.86667
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/perivascular_feet",
+     "position": [
+      0.85333,
+      0.02,
+      -0.86667
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.bbb.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "포도당",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

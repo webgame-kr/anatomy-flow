@@ -1,0 +1,492 @@
+{
+ "version": 2,
+ "id": "mx.vision_balance",
+ "content_version": "1.0.0",
+ "title": "감각 전달: 망막의 시각과 안뜰의 평형",
+ "system": "신경계·감각",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/vision_balance/scene.json",
+  "animations": "content/lessons/flow/vision_balance/animations.json"
+ },
+ "actor_id": "act.vision_balance",
+ "start": "n.vision_balance.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "energy": "빛",
+  "path": "망막"
+ },
+ "variable_labels": {
+  "energy": "자극",
+  "path": "신호 위치"
+ },
+ "mechanism_id": "mx.L_sensory",
+ "objectives": [
+  "빛과 머리 기울임이 신경 신호로 바뀌어 전달되는 순서를 설명한다."
+ ],
+ "subjects": [
+  "해부학",
+  "생리학"
+ ],
+ "limits": "빛의 굴절·초점과 전위 값을 계산하지 않는다. 뇌의 시각겉질·안뜰핵은 이 장면에 없다.",
+ "required_models": [
+  "fu.retina",
+  "fu.vestibular_macula"
+ ],
+ "evidence_refs": [
+  "R.N4 p26",
+  "R.N4 p27",
+  "R.N4 p29",
+  "R.N4 p46",
+  "R.N4 p46, p49",
+  "R.N4 p46–47",
+  "R.N4 p48",
+  "R.N4 p49–50"
+ ],
+ "verification_note": "학습 목표: 빛과 머리 기울임이 신경 신호로 바뀌어 전달되는 순서를 설명한다. 제한: 빛의 굴절·초점과 전위 값을 계산하지 않는다. 뇌의 시각겉질·안뜰핵은 이 장면에 없다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.N4 p26, R.N4 p27, R.N4 p29, R.N4 p46, R.N4 p46, p49, R.N4 p46–47, R.N4 p48, R.N4 p49–50",
+ "nodes": [
+  {
+   "node_id": "n.vision_balance.1",
+   "name_ko": "신경절세포",
+   "name_en": "ganglion cell",
+   "accepted_answers": [
+    "신경절세포",
+    "신경절 세포",
+    "ganglion cell"
+   ],
+   "prompt": "빛이 유리체를 지나 망막에서 가장 먼저 지나는 세포층은? (시각 경로의 이차 신경세포)",
+   "reason_prompt": "유리체에 가장 가까운 망막의 신경세포는?",
+   "explanation": "신경절세포는 유리체에 가까운 한 겹의 층이다. 빛은 이 층을 지나 빛수용기까지 간다.",
+   "hint": "축삭이 시신경이 된다",
+   "anatomical_id": "fu.retina.optic_nerve_fibers",
+   "checkpoint_id": "cp.vision_balance.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p46"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.vision_balance.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.vision_balance.2",
+   "name_ko": "색소상피",
+   "name_en": "pigment epithelium",
+   "accepted_answers": [
+    "색소상피",
+    "망막색소상피",
+    "pigment epithelium"
+   ],
+   "prompt": "망막의 가장 뒤에서 남는 빛을 흡수하는 어두운 층은?",
+   "reason_prompt": "빛이 다시 반사되어 상을 흐리는 것을 막는 층은?",
+   "explanation": "색소상피는 불필요한 빛을 흡수한다.",
+   "hint": "어두운 층",
+   "anatomical_id": "fu.retina.pigment_epithelium",
+   "checkpoint_id": "cp.vision_balance.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p46"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.vision_balance.3",
+   "name_ko": "막대세포",
+   "name_en": "rod cell",
+   "accepted_answers": [
+    "막대세포",
+    "간상세포",
+    "rod",
+    "rod cell"
+   ],
+   "prompt": "어두운 곳에서 활성화되고 색을 구분하지 못하는 빛수용기는?",
+   "reason_prompt": "야간시를 맡는 빛수용기는?",
+   "explanation": "막대세포는 로돕신을 가지며 야간시를 맡는다.",
+   "hint": "막대 모양",
+   "anatomical_id": "fu.retina.cells_rods",
+   "checkpoint_id": "cp.vision_balance.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p46, p49"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "energy",
+     "value": "화학·전기 신호로 바뀜"
+    }
+   ]
+  },
+  {
+   "node_id": "n.vision_balance.4",
+   "name_ko": "로돕신",
+   "name_en": "rhodopsin",
+   "accepted_answers": [
+    "로돕신",
+    "rhodopsin"
+   ],
+   "prompt": "막대세포의 시각색소는? (옵신 + 비타민 A 유도체)",
+   "reason_prompt": "비타민 A가 모자라면 부족해져 야맹증을 부르는 색소는?",
+   "explanation": "로돕신은 옵신과 레티날로 이루어진다. 비타민 A가 부족하면 야맹증이 올 수 있다.",
+   "hint": "rhod-",
+   "anatomical_id": "fu.retina.vitreous",
+   "checkpoint_id": "cp.vision_balance.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p48"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.vision_balance.5",
+   "name_ko": "원뿔세포",
+   "name_en": "cone cell",
+   "accepted_answers": [
+    "원뿔세포",
+    "원추세포",
+    "cone",
+    "cone cell"
+   ],
+   "prompt": "밝은 곳에서 색을 보게 하는 빛수용기는?",
+   "reason_prompt": "포톱신 세 종류로 색을 구분하는 세포는?",
+   "explanation": "원뿔세포는 주간시와 색각을 맡고 S·M·L 세 종류가 있다.",
+   "hint": "원뿔 모양",
+   "anatomical_id": "fu.retina.cells_cones",
+   "checkpoint_id": "cp.vision_balance.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p49–50"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.vision_balance.6",
+   "name_ko": "양극세포",
+   "name_en": "bipolar cell",
+   "accepted_answers": [
+    "양극세포",
+    "두극세포",
+    "bipolar cell"
+   ],
+   "prompt": "빛수용기와 시냅스를 이루는 시각 경로의 일차 신경세포는?",
+   "reason_prompt": "빛수용기 다음에 신호를 받는 세포는?",
+   "explanation": "빛수용기 → 양극세포 → 신경절세포로 전달된다.",
+   "hint": "극이 둘",
+   "anatomical_id": "fu.retina.amacrine_cells",
+   "checkpoint_id": "cp.vision_balance.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p46–47"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "path",
+     "value": "양극세포"
+    }
+   ]
+  },
+  {
+   "node_id": "n.vision_balance.7",
+   "name_ko": "시각신경",
+   "name_en": "optic nerve",
+   "accepted_answers": [
+    "시각신경",
+    "시신경",
+    "optic nerve"
+   ],
+   "prompt": "신경절세포의 축삭이 모여 이루는 신경은?",
+   "reason_prompt": "망막의 신호를 뇌로 나르는 신경은?",
+   "explanation": "신경절세포의 축삭들이 시신경을 이룬다.",
+   "hint": "제2뇌신경",
+   "anatomical_id": "fu.retina.optic_nerve_fibers",
+   "checkpoint_id": "cp.vision_balance.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p46"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "path",
+     "value": "시각신경"
+    }
+   ]
+  },
+  {
+   "node_id": "n.vision_balance.8",
+   "name_ko": "평형모래막",
+   "name_en": "otolithic membrane",
+   "accepted_answers": [
+    "평형모래막",
+    "이석막",
+    "otolithic membrane"
+   ],
+   "prompt": "[평형] 머리를 기울이면 처져서 고정섬모를 구부리는 막은?",
+   "reason_prompt": "[평형] 이석이 얹혀 중력을 받는 막은?",
+   "explanation": "머리를 기울이면 평형모래막이 처지며 털세포를 자극한다.",
+   "hint": "이석이 있는 막",
+   "anatomical_id": "fu.vestibular_macula.otolithic_membrane",
+   "checkpoint_id": "cp.vision_balance.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p27"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "energy",
+     "value": "머리 기울임(기계)"
+    },
+    {
+     "type": "set_variable",
+     "var": "path",
+     "value": "안뜰 반"
+    }
+   ]
+  },
+  {
+   "node_id": "n.vision_balance.9",
+   "name_ko": "이석",
+   "name_en": "otolith",
+   "accepted_answers": [
+    "이석",
+    "평형모래",
+    "otolith"
+   ],
+   "prompt": "단백질과 탄산칼슘으로 되어 막에 무게와 관성을 더하는 것은?",
+   "reason_prompt": "직선 가속도를 느끼게 해 주는 알갱이는?",
+   "explanation": "이석은 막에 무게와 관성을 더해 자극을 강화한다.",
+   "hint": "귀의 돌",
+   "anatomical_id": "fu.vestibular_macula.otolithic_membrane",
+   "checkpoint_id": "cp.vision_balance.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p27"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.vision_balance.10",
+   "name_ko": "타원주머니",
+   "name_en": "utricle",
+   "accepted_answers": [
+    "타원주머니",
+    "난형낭",
+    "utricle"
+   ],
+   "prompt": "차가 앞으로 출발할 때처럼 수평 방향 가속을 느끼는 주머니는?",
+   "reason_prompt": "머리 기울임·전후 가속을 감지하는 곳은?",
+   "explanation": "타원주머니는 수평, 둥근주머니는 수직 방향을 감지한다.",
+   "hint": "둥근주머니가 아닌",
+   "anatomical_id": "fu.vestibular_macula.otolithic_membrane",
+   "checkpoint_id": "cp.vision_balance.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p26"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.vision_balance.11",
+   "name_ko": "안뜰신경",
+   "name_en": "vestibular nerve",
+   "accepted_answers": [
+    "안뜰신경",
+    "전정신경",
+    "vestibular nerve"
+   ],
+   "prompt": "평형 신호를 나르는 신경은? (달팽이신경과 만나 제8뇌신경)",
+   "reason_prompt": "주머니와 반고리관의 신경섬유가 이루는 신경은?",
+   "explanation": "안뜰신경은 달팽이신경과 만나 제8뇌신경이 되고 대부분 다리뇌로 이어진다.",
+   "hint": "안뜰",
+   "anatomical_id": "fu.vestibular_macula.vestibular_nerve",
+   "checkpoint_id": "cp.vision_balance.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.N4 p29"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "path",
+     "value": "안뜰신경"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.vision_balance.1",
+   "source_node": "n.vision_balance.1",
+   "target_node": "n.vision_balance.2",
+   "path_id": "p.vision_balance.1",
+   "checkpoint_id": "cp.vision_balance.2",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.2"
+  },
+  {
+   "edge_id": "e.vision_balance.2",
+   "source_node": "n.vision_balance.2",
+   "target_node": "n.vision_balance.3",
+   "path_id": "p.vision_balance.2",
+   "checkpoint_id": "cp.vision_balance.3",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.3"
+  },
+  {
+   "edge_id": "e.vision_balance.3",
+   "source_node": "n.vision_balance.3",
+   "target_node": "n.vision_balance.4",
+   "path_id": "p.vision_balance.3",
+   "checkpoint_id": "cp.vision_balance.4",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.4"
+  },
+  {
+   "edge_id": "e.vision_balance.4",
+   "source_node": "n.vision_balance.4",
+   "target_node": "n.vision_balance.5",
+   "path_id": "p.vision_balance.4",
+   "checkpoint_id": "cp.vision_balance.5",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.5"
+  },
+  {
+   "edge_id": "e.vision_balance.5",
+   "source_node": "n.vision_balance.5",
+   "target_node": "n.vision_balance.6",
+   "path_id": "p.vision_balance.5",
+   "checkpoint_id": "cp.vision_balance.6",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.6"
+  },
+  {
+   "edge_id": "e.vision_balance.6",
+   "source_node": "n.vision_balance.6",
+   "target_node": "n.vision_balance.7",
+   "path_id": "p.vision_balance.6",
+   "checkpoint_id": "cp.vision_balance.7",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.7"
+  },
+  {
+   "edge_id": "e.vision_balance.7",
+   "source_node": "n.vision_balance.7",
+   "target_node": "n.vision_balance.8",
+   "path_id": "p.vision_balance.7",
+   "checkpoint_id": "cp.vision_balance.8",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.8"
+  },
+  {
+   "edge_id": "e.vision_balance.8",
+   "source_node": "n.vision_balance.8",
+   "target_node": "n.vision_balance.9",
+   "path_id": "p.vision_balance.8",
+   "checkpoint_id": "cp.vision_balance.9",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.9"
+  },
+  {
+   "edge_id": "e.vision_balance.9",
+   "source_node": "n.vision_balance.9",
+   "target_node": "n.vision_balance.10",
+   "path_id": "p.vision_balance.9",
+   "checkpoint_id": "cp.vision_balance.10",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.10"
+  },
+  {
+   "edge_id": "e.vision_balance.10",
+   "source_node": "n.vision_balance.10",
+   "target_node": "n.vision_balance.11",
+   "path_id": "p.vision_balance.10",
+   "checkpoint_id": "cp.vision_balance.11",
+   "duration": 1500,
+   "timeline_id": "tl.vision_balance.11"
+  }
+ ],
+ "complete": {
+  "node": "n.vision_balance.11"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

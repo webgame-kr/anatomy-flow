@@ -1,33 +1,33 @@
 {
  "generated": "2026-11-30",
  "summary": {
-  "micro_models": 175,
+  "micro_models": 185,
   "by_level": {
    "CELL": 70,
    "ORGANELLE": 8,
    "MEMBRANE": 2,
    "TISSUE": 19,
-   "FUNCTIONAL_UNIT": 37,
-   "ORGAN_PART": 1,
+   "FUNCTIONAL_UNIT": 39,
+   "ORGAN_PART": 9,
    "MOLECULAR_COMPLEX": 20,
    "MOLECULE": 18
   },
-  "observable_components": 1349,
-  "registry_linked_models": 129,
+  "observable_components": 1578,
+  "registry_linked_models": 139,
   "registry_linked_components": 632,
   "experimental_structures": 20,
   "reference_coordinates": 18,
-  "procedural_conceptual": 137,
+  "procedural_conceptual": 143,
   "predicted_structures": 0,
   "imaging_derived": 0,
   "expert_reviewed": 0,
   "json_assemblies": 6,
-  "interaction_points": 133,
-  "files": 175,
-  "bytes": 16729620,
-  "triangles_stored": 2624604,
+  "interaction_points": 156,
+  "files": 185,
+  "bytes": 18333108,
+  "triangles_stored": 3197027,
   "checklist_items": 139,
-  "checklist_present": 130
+  "checklist_present": 131
  },
  "checklist": [
   {
@@ -336,7 +336,8 @@
    "status": "PRESENT",
    "models": [
     "cell.osteoclast",
-    "fu.bone_tissue"
+    "fu.bone_tissue",
+    "fu.growth_plate"
    ],
    "gap": null
   },
@@ -473,7 +474,8 @@
    "status": "PRESENT",
    "models": [
     "cell.oocyte",
-    "fu.ovarian_follicles"
+    "fu.ovarian_follicles",
+    "fu.uterus_section"
    ],
    "gap": null
   },
@@ -489,7 +491,8 @@
    "item": "감각수용세포(막대·원뿔·털세포)",
    "status": "PRESENT",
    "models": [
-    "cell.hair_cell"
+    "cell.hair_cell",
+    "fu.organ_of_corti"
    ],
    "gap": null
   },
@@ -1169,7 +1172,8 @@
    "item": "위샘",
    "status": "PRESENT",
    "models": [
-    "fu.gastric_gland"
+    "fu.gastric_gland",
+    "fu.stomach_section"
    ],
    "gap": null
   },
@@ -1329,9 +1333,11 @@
   {
    "section": "뼈·관절",
    "item": "성장판",
-   "status": "MISSING",
-   "models": [],
-   "gap": "다음 단계"
+   "status": "PRESENT",
+   "models": [
+    "fu.growth_plate"
+   ],
+   "gap": null
   },
   {
    "section": "생식계",
@@ -1365,7 +1371,8 @@
    "item": "자궁내막",
    "status": "PRESENT",
    "models": [
-    "fu.endometrium"
+    "fu.endometrium",
+    "fu.uterus_section"
    ],
    "gap": null
   },

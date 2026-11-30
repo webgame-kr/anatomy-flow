@@ -1,0 +1,174 @@
+{
+ "scene_id": "flow:mx.endocytosis",
+ "scene_name": "세포내이입과 분해: 막에서 리소좀까지",
+ "title_ko": "세포내이입과 분해: 막에서 리소좀까지",
+ "anatomical_system": "multiple",
+ "description": "세포가 물질을 막으로 싸서 들이고 분해하며 내보내는 흐름을 구분한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/endocytosis/structures.json",
+ "anchors": "content/lessons/flow/endocytosis/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/endocytosis/paths.json",
+  "actors": "content/lessons/flow/endocytosis/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-org-vesicle-traffic",
+   "url": "assets/anatomy/micro/organelles/org.vesicle_traffic.glb",
+   "load": "initial",
+   "layers": [
+    "org.vesicle_traffic:membrane",
+    "org.vesicle_traffic:endocytosis",
+    "org.vesicle_traffic:exocytosis"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-org-lysosome-peroxisome",
+   "url": "assets/anatomy/micro/organelles/org.lysosome_peroxisome.glb",
+   "load": "initial",
+   "layers": [
+    "org.lysosome_peroxisome:lysosome",
+    "org.lysosome_peroxisome:peroxisome"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "org.vesicle_traffic:membrane",
+   "name_ko": "세포막",
+   "groups": [
+    "org.vesicle_traffic:membrane"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.vesicle_traffic:endocytosis",
+   "name_ko": "세포내이입",
+   "groups": [
+    "org.vesicle_traffic:endocytosis"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.vesicle_traffic:exocytosis",
+   "name_ko": "세포외배출",
+   "groups": [
+    "org.vesicle_traffic:exocytosis"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.lysosome_peroxisome:lysosome",
+   "name_ko": "리소좀",
+   "groups": [
+    "org.lysosome_peroxisome:lysosome"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.lysosome_peroxisome:peroxisome",
+   "name_ko": "과산화소체",
+   "groups": [
+    "org.lysosome_peroxisome:peroxisome"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   4.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

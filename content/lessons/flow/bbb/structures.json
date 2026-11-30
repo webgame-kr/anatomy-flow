@@ -1,0 +1,478 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.blood_brain_barrier",
+   "name_ko": "혈액뇌장벽",
+   "name_en": "blood-brain barrier",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.blood_brain_barrier",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:vessel",
+   "layer_groups": [
+    "fu.blood_brain_barrier:vessel",
+    "fu.blood_brain_barrier:glia",
+    "fu.blood_brain_barrier:neurons"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.blood_brain_barrier.lumen",
+    "fu.blood_brain_barrier.endothelial_cells",
+    "fu.blood_brain_barrier.tight_junctions",
+    "fu.blood_brain_barrier.basement_membrane",
+    "fu.blood_brain_barrier.perivascular_feet",
+    "fu.blood_brain_barrier.cells_astro",
+    "fu.blood_brain_barrier.cells_neuron"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "capillary_lumen_blood"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "endothelial_cells"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "tight_junctions"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "basement_membrane"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "perivascular_feet"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastromembrane"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastroendfeet"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastronucleus"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastronucleolus"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronsoma"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneurondendrites"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneurondendritic_spines"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronaxon_hillock"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronaxon"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronmyelin"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnodes"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronaxon_terminals"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnucleus"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnissl_bodies_rough_er"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronrer_ribosomes"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneurongolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 23312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면 · 근거: 신경조직 강의 p11–12, 그림 10.6. 혈관주위세포는 강의에 없어 넣지 않음.",
+   "leaf_count": 7
+  },
+  {
+   "anatomical_id": "fu.blood_brain_barrier.lumen",
+   "name_ko": "모세혈관 내강(혈액)",
+   "name_en": "lumen",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:vessel",
+   "layer_groups": [
+    "fu.blood_brain_barrier:vessel"
+   ],
+   "parent_id": "fu.blood_brain_barrier",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "capillary_lumen_blood"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.blood_brain_barrier.endothelial_cells",
+   "name_ko": "내피세포(3개, 이음부 = 치밀결합)",
+   "name_en": "endothelial cells",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.endothelial_cell",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:vessel",
+   "layer_groups": [
+    "fu.blood_brain_barrier:vessel"
+   ],
+   "parent_id": "fu.blood_brain_barrier",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "endothelial_cells"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 72,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.blood_brain_barrier.tight_junctions",
+   "name_ko": "치밀결합(세포 사이 틈을 막음)",
+   "name_en": "tight junctions",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tight_junction",
+   "go_id": "GO:0070160",
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:vessel",
+   "layer_groups": [
+    "fu.blood_brain_barrier:vessel"
+   ],
+   "parent_id": "fu.blood_brain_barrier",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "tight_junctions"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.blood_brain_barrier.basement_membrane",
+   "name_ko": "바닥막",
+   "name_en": "basement membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.basement_membrane",
+   "go_id": "GO:0005604",
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:vessel",
+   "layer_groups": [
+    "fu.blood_brain_barrier:vessel"
+   ],
+   "parent_id": "fu.blood_brain_barrier",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "basement_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 72,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.blood_brain_barrier.perivascular_feet",
+   "name_ko": "별아교세포 혈관주위발(혈관돌기)",
+   "name_en": "perivascular feet",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:glia",
+   "layer_groups": [
+    "fu.blood_brain_barrier:glia"
+   ],
+   "parent_id": "fu.blood_brain_barrier",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "perivascular_feet"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.blood_brain_barrier.cells_astro",
+   "name_ko": "별아교세포(성상세포)",
+   "name_en": "astrocyte (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:glia",
+   "layer_groups": [
+    "fu.blood_brain_barrier:glia"
+   ],
+   "parent_id": "fu.blood_brain_barrier",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastromembrane"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastroendfeet"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastronucleus"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierastronucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 6208,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 2개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.astrocyte"
+  },
+  {
+   "anatomical_id": "fu.blood_brain_barrier.cells_neuron",
+   "name_ko": "신경세포(뇌 조직 쪽, 축소)",
+   "name_en": "multipolar neuron (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.blood_brain_barrier:neurons",
+   "layer_groups": [
+    "fu.blood_brain_barrier:neurons"
+   ],
+   "parent_id": "fu.blood_brain_barrier",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronsoma"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneurondendrites"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneurondendritic_spines"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronaxon_hillock"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronaxon"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronmyelin"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnodes"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronaxon_terminals"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnucleus"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronnissl_bodies_rough_er"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneuronrer_ribosomes"
+    },
+    {
+     "asset_id": "micro-fu-blood-brain-barrier",
+     "node": "arrfublood_brain_barrierneurongolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-blood-brain-barrier"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 15608,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 1개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.neuron_multipolar"
+  }
+ ]
+}

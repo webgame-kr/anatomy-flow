@@ -18,6 +18,8 @@ import { createPythonBridge } from '../python/python-bridge.js';
 import { createAnatomyRegistry } from './anatomy-registry.js';
 import { createAnatomyManager } from './anatomy-manager.js';
 import { createAnatomyLabels } from './anatomy-labels.js';
+import { createTerminology, TERM_MODES } from './terminology.js';
+import { createSectionCaps } from '../engine/section-caps.js';
 import { createAnatomySearch } from './anatomy-search.js';
 import { createRegistryPanel } from './registry-panel.js';
 import { loadMicroIndex, createMicroPanel, renderMicroBadge, microUrl } from './micro-panel.js';
@@ -146,8 +148,12 @@ function boot() {
     scene, registry: e.registry, anatomy: e.anatomy, scenes: e.scenes, loader: e.loader, materials: e.materials,
     camera: e.camera, clipping: e.clipping, selection: e.selection, log,
   });
+  // STEP 05-G: 단면 마개(실제 교차선) — 단면·표시 상태가 바뀌면 다시 만든다
+  e.caps = createSectionCaps({ scene, registry: e.registry, clipping: e.clipping });
+  for (const k of ['set', 'reset']) { const f = e.clipping[k]; e.clipping[k] = (...a) => { const r = f(...a); e.caps.schedule(); return r; }; }
+  e.terms = createTerminology();
   e.labels = createAnatomyLabels({ container: $('viewport'), camera, anatomy: e.anatomy });
-  e.search = createAnatomySearch({ anatomy: e.anatomy });
+  e.search = createAnatomySearch({ anatomy: e.anatomy, terms: e.terms });
   e.anchors = createAnchorManager({ scene, camera, renderer, controls, registry: e.registry, anatomy: e.anatomy, log });
   // STEP 03-C: 경로·Actor·이동. 경로 점은 Anchor(object-local)를 그대로 참조한다.
   e.kit = createMotionKit({ scene, registry: e.registry, tracker: e.tracker, materials: e.materials, camera: e.camera, anchors: e.anchors, log });
@@ -173,11 +179,13 @@ function boot() {
     const s = sid ? e.anatomy.get(sid) : null;
     e.labels.setHover(sid);
     $('hover-tip').hidden = !s || !!(e.quiz && e.quiz.active);      // 퀴즈 중에는 이름을 보여 주지 않는다
-    if (s) $('hover-tip').textContent = `${s.name_ko} · ${s.name_en}`;
+    if (s) $('hover-tip').textContent = s.name_ko === s.name_en ? s.name_en : `${s.name_ko}${s.name_pending ? '†' : ''} · ${s.name_en}`;
   });
 
   e.manager.onChange((kind, data) => {
-    if (kind === 'select' || kind === 'assets') e.visual.setSelected(e.manager.selected && !(e.quiz && e.quiz.active) ? e.anatomy.meshesOf(e.manager.selected) : []);
+    if (kind === 'select' || kind === 'assets' || kind === 'multi') { const ids = [...new Set([e.manager.selected, ...e.manager.multiList()].filter(Boolean))]; e.visual.setSelected(ids.length && !(e.quiz && e.quiz.active) ? ids.flatMap((x) => e.anatomy.meshesOf(x)) : []); }
+    if ((kind === 'state' || kind === 'layer' || kind === 'assets') && e.clipping.state.enabled) e.caps.schedule();
+    if (kind === 'multi') { if (e.atlas) e.atlas.renderMulti(); markActive(); }
     if (kind === 'select') {
       e.labels.setSelected(data.id); renderInfo(); markActive();
       if (e.atlas) e.atlas.renderCrumbs();
@@ -226,7 +234,11 @@ async function start(e) {
     if (cmp && !microIndex.models.some((m) => m.id === cmp)) throw new Error(`미세 구조 목록에 없는 비교 id: ${cmp}`);
     e.state = createAtlasState();
     try { e.learning = await (await fetch('content/anatomy/atlas/learning.json', { cache: 'no-cache' })).json(); } catch (_) { e.learning = null; }
+    await e.terms.load();
     const def = await e.manager.loadScene(SCENE_URL, { compareUrl: cmp ? `content/anatomy/micro/scenes/${cmp}.json` : null });
+    e.terms.setMode(PARAMS.get('term') || e.state.data.settings.termMode || 'both');
+    e.terms.apply(e.anatomy);
+    if ($('set-term')) { $('set-term').innerHTML = TERM_MODES.map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('set-term').value = e.terms.mode; }
     e.microIndex = microIndex;
     buildAtlas(e);
     if ($('set-visual')) $('set-visual').value = e.state.data.settings.visualPreset || '';
@@ -413,6 +425,9 @@ function refreshInfoButtons() {
 function pickStructure(sid) {
   if (E.quiz && E.quiz.intercept(sid)) return;
   if (E.atlas && E.atlas.interceptPick(sid)) return;
+  // STEP 05-G: Ctrl/Cmd 클릭 또는 다중 선택 모드 → 추가·해제 (빈 곳을 누르면 그대로 둔다)
+  if (E.selection.modifiers.multi || E.manager.multiMode) { if (sid) { if (!E.manager.multiList().length && E.manager.selected && E.manager.selected !== sid && E.selection.modifiers.multi) E.manager.toggleMulti(E.manager.selected); E.manager.toggleMulti(sid); } return; }
+  if (E.manager.multiList().length) E.manager.clearMulti();
   E.manager.select(sid);
 }
 function applyBackground(e) {
@@ -452,7 +467,7 @@ function buildAtlas(e) {
     if (!e.sysLabels || performance.now() - e.sysLabelsAt > 1500) {
       e.sysLabelsAt = performance.now();
       const on = new Set(e.manager.layersList().filter((l) => !l.kind && l.visible).flatMap((l) => l.groups));
-      e.sysLabels = e.anatomy.list().filter((s) => s.objects && s.objects.length && groupsOf(s).some((g) => on.has(g)) && s.name_ko_status !== 'TRANSLATION_NEEDED')
+      e.sysLabels = e.anatomy.list().filter((s) => s.objects && s.objects.length && groupsOf(s).some((g) => on.has(g)) && !s.name_pending)
         .sort((a, b) => (b.triangle_count || 0) - (a.triangle_count || 0)).slice(0, 24).map((s) => s.anatomical_id);
     }
     return e.sysLabels;
@@ -519,6 +534,7 @@ function wireUi(e, getStats) {
     $('btn-settings').setAttribute('aria-expanded', String(!s.hidden));
   });
   $('set-label-mode').addEventListener('change', (ev) => { e.labels.setMode(ev.target.value); e.state.setSetting('labelMode', ev.target.value); });
+  if ($('set-term')) $('set-term').addEventListener('change', (ev) => { e.state.setSetting('termMode', ev.target.value); e.terms.setMode(ev.target.value); renderLayers(); renderInfo(); if (e.atlas) { e.atlas.renderCrumbs(); e.atlas.renderMulti(); } });
   $('set-label-scope').addEventListener('change', (ev) => { e.labels.setScope(ev.target.value); e.state.setSetting('labelScope', ev.target.value); });
   $('set-dev').addEventListener('change', () => { $('dev').hidden = !devOn(); renderDev(); syncMotion(); });
   $('tg-left').addEventListener('click', () => { $('ex-left').classList.toggle('open'); $('ex-right').classList.remove('open'); });
@@ -740,13 +756,22 @@ function structureTree(layer, lazy = false) {
     const eye = btn(hiddenNow ? '○' : '●', (ev) => { ev.preventDefault(); E.manager.setStructureVisible(s.anatomical_id, hiddenNow); }, 'eye');
     eye.title = hiddenNow ? '보이기' : '숨기기';
     eye.disabled = status === 'MISSING';
-    const nm = btn(s.name_ko, async (ev) => {
+    const nm = btn(s.name_ko + (s.name_pending ? ' †' : ''), async (ev) => {
       ev.preventDefault();
       if (E.quiz && E.quiz.active) { pickStructure(s.anatomical_id); return; }
+      if (E.manager.multiMode || ev.ctrlKey || ev.metaKey) { if (status !== 'MISSING') E.manager.toggleMulti(s.anatomical_id); return; }
       E.manager.select(s.anatomical_id);
       if (status !== 'MISSING') await E.manager.focus(s.anatomical_id);
     }, 'nm');
     nm.title = `${s.name_en} · ${s.anatomical_id}`;
+    if (E.manager.multiMode) {
+      const ck = document.createElement('input');
+      ck.type = 'checkbox'; ck.className = 'ms'; ck.checked = E.manager.isMulti(s.anatomical_id); ck.disabled = status === 'MISSING';
+      ck.setAttribute('aria-label', `${s.name_ko} 다중 선택`);
+      ck.addEventListener('click', (ev) => ev.stopPropagation());
+      ck.addEventListener('change', () => { if (ck.checked !== E.manager.isMulti(s.anatomical_id)) E.manager.toggleMulti(s.anatomical_id); });
+      r.append(ck);
+    }
     r.append(eye, nm);
     if (s.kind === 'group' && s.leaf_count) {
       const c = document.createElement('span');

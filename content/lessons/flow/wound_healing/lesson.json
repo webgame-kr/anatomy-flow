@@ -1,0 +1,406 @@
+{
+ "version": 2,
+ "id": "mx.wound_healing",
+ "content_version": "1.0.0",
+ "title": "상처 치유: 응고·염증에서 성숙까지",
+ "system": "외피계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/wound_healing/scene.json",
+  "animations": "content/lessons/flow/wound_healing/animations.json"
+ },
+ "actor_id": "act.wound_healing",
+ "start": "n.wound_healing.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "stage": "손상 직후",
+  "strength": "약함"
+ },
+ "variable_labels": {
+  "stage": "단계",
+  "strength": "상처의 힘"
+ },
+ "mechanism_id": "mx.J_wound_healing",
+ "objectives": [
+  "상처치유 세 단계에서 주된 세포와 조직 변화를 구분한다."
+ ],
+ "subjects": [
+  "기본간호학",
+  "미생물학"
+ ],
+ "limits": "치유 기간과 세포 수를 나타내지 않는다. 세 단계는 나란히 놓은 비교 모형이다.",
+ "required_models": [
+  "fu.wound_healing_stages"
+ ],
+ "evidence_refs": [
+  "R.M p10",
+  "R.W p5"
+ ],
+ "verification_note": "학습 목표: 상처치유 세 단계에서 주된 세포와 조직 변화를 구분한다. 제한: 치유 기간과 세포 수를 나타내지 않는다. 세 단계는 나란히 놓은 비교 모형이다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.M p10, R.W p5",
+ "nodes": [
+  {
+   "node_id": "n.wound_healing.1",
+   "name_ko": "혈소판",
+   "name_en": "platelet",
+   "accepted_answers": [
+    "혈소판",
+    "platelet"
+   ],
+   "prompt": "출혈을 막으려고 먼저 모여 응집하는 혈액 성분은?",
+   "reason_prompt": "응고기에 응집하는 세포 조각은?",
+   "explanation": "혈소판이 응집하고 섬유소 응괴가 만들어져 출혈을 막는다.",
+   "hint": "피를 멎게",
+   "anatomical_id": "fu.wound_healing_stages.clot",
+   "checkpoint_id": "cp.wound_healing.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "stage",
+     "value": "응고·염증기"
+    },
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.wound_healing.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.wound_healing.2",
+   "name_ko": "섬유소",
+   "name_en": "fibrin",
+   "accepted_answers": [
+    "섬유소",
+    "피브린",
+    "fibrin"
+   ],
+   "prompt": "그물처럼 엉겨 응괴를 이루는 단백질은?",
+   "reason_prompt": "혈소판과 함께 마개를 만드는 단백질은?",
+   "explanation": "섬유소 응괴가 상처를 막는다.",
+   "hint": "fibrin",
+   "anatomical_id": "fu.wound_healing_stages.inflammation_dermis",
+   "checkpoint_id": "cp.wound_healing.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.wound_healing.3",
+   "name_ko": "호중구",
+   "name_en": "neutrophil",
+   "accepted_answers": [
+    "호중구",
+    "중성구",
+    "중성호성백혈구",
+    "neutrophil"
+   ],
+   "prompt": "감염 부위로 많이 이동해 세균을 파괴하는 백혈구는?",
+   "reason_prompt": "염증 초기에 가장 먼저 모이는 포식세포는?",
+   "explanation": "호중구는 감염 부위로 대규모로 이동해 세균을 파괴한다.",
+   "hint": "중성",
+   "anatomical_id": "fu.wound_healing_stages.inflammation_epidermis",
+   "checkpoint_id": "cp.wound_healing.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p10",
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.wound_healing.4",
+   "name_ko": "대식세포",
+   "name_en": "macrophage",
+   "accepted_answers": [
+    "대식세포",
+    "큰포식세포",
+    "macrophage"
+   ],
+   "prompt": "단핵구가 조직에서 바뀐 것으로 손상 조직과 세균을 치우는 세포는?",
+   "reason_prompt": "청소를 맡고 다음 단계를 부르는 포식세포는?",
+   "explanation": "염증세포가 손상 조직과 세균을 제거한다.",
+   "hint": "단핵구에서 온",
+   "anatomical_id": "fu.wound_healing_stages.inflammation_hypodermis",
+   "checkpoint_id": "cp.wound_healing.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p10",
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.wound_healing.5",
+   "name_ko": "섬유아세포",
+   "name_en": "fibroblast",
+   "accepted_answers": [
+    "섬유아세포",
+    "섬유모세포",
+    "fibroblast"
+   ],
+   "prompt": "조직 형성기에 증식해 교원섬유를 만드는 세포는?",
+   "reason_prompt": "콜라겐을 만드는 세포는?",
+   "explanation": "섬유아세포가 증식하고 교원섬유를 생성한다.",
+   "hint": "섬유를 만드는",
+   "anatomical_id": "fu.wound_healing_stages.formation_dermis",
+   "checkpoint_id": "cp.wound_healing.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "stage",
+     "value": "조직 형성기"
+    }
+   ]
+  },
+  {
+   "node_id": "n.wound_healing.6",
+   "name_ko": "육아조직",
+   "name_en": "granulation tissue",
+   "accepted_answers": [
+    "육아조직",
+    "granulation tissue"
+   ],
+   "prompt": "새 모세혈관과 교원섬유로 이루어진 붉은 새 조직은?",
+   "reason_prompt": "형성기에 상처를 채우는 조직은?",
+   "explanation": "새로운 모세혈관이 형성되어 육아조직이 만들어진다.",
+   "hint": "붉은 새살",
+   "anatomical_id": "fu.wound_healing_stages.granulation",
+   "checkpoint_id": "cp.wound_healing.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.wound_healing.7",
+   "name_ko": "상피세포",
+   "name_en": "epithelial cell",
+   "accepted_answers": [
+    "상피세포",
+    "표피세포",
+    "epithelial cell"
+   ],
+   "prompt": "상처 표면을 덮으려고 이동하는 세포는?",
+   "reason_prompt": "재상피화를 하는 세포는?",
+   "explanation": "상피세포가 이동해 상처 표면을 덮는다.",
+   "hint": "겉을 덮는",
+   "anatomical_id": "fu.wound_healing_stages.epithelial_migration",
+   "checkpoint_id": "cp.wound_healing.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.wound_healing.8",
+   "name_ko": "교원섬유",
+   "name_en": "collagen",
+   "accepted_answers": [
+    "교원섬유",
+    "콜라겐",
+    "collagen"
+   ],
+   "prompt": "성숙기에 재배열되고 재형성되는 섬유는?",
+   "reason_prompt": "흉터의 힘을 정하는 섬유는?",
+   "explanation": "교원섬유가 재배열되고 상처가 수축하면서 흉터가 작아진다.",
+   "hint": "콜라겐",
+   "anatomical_id": "fu.wound_healing_stages.collagen_realigned",
+   "checkpoint_id": "cp.wound_healing.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "stage",
+     "value": "조직 성숙기"
+    }
+   ]
+  },
+  {
+   "node_id": "n.wound_healing.9",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "커진다",
+    "increase"
+   ],
+   "prompt": "[방향 예측] 성숙기에 상처의 인장강도는?",
+   "reason_prompt": "[방향 예측] 교원섬유가 재배열되면 잡아당기는 힘에 견디는 정도는?",
+   "explanation": "인장강도가 점차 증가한다. 흉터는 정상 피부와 똑같지 않다.",
+   "hint": "튼튼해진다",
+   "anatomical_id": "fu.wound_healing_stages.scar_contracted",
+   "checkpoint_id": "cp.wound_healing.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.W p5"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "strength",
+     "value": "점차 증가"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.wound_healing.1",
+   "source_node": "n.wound_healing.1",
+   "target_node": "n.wound_healing.2",
+   "path_id": "p.wound_healing.1",
+   "checkpoint_id": "cp.wound_healing.2",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.2"
+  },
+  {
+   "edge_id": "e.wound_healing.2",
+   "source_node": "n.wound_healing.2",
+   "target_node": "n.wound_healing.3",
+   "path_id": "p.wound_healing.2",
+   "checkpoint_id": "cp.wound_healing.3",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.3"
+  },
+  {
+   "edge_id": "e.wound_healing.3",
+   "source_node": "n.wound_healing.3",
+   "target_node": "n.wound_healing.4",
+   "path_id": "p.wound_healing.3",
+   "checkpoint_id": "cp.wound_healing.4",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.4"
+  },
+  {
+   "edge_id": "e.wound_healing.4",
+   "source_node": "n.wound_healing.4",
+   "target_node": "n.wound_healing.5",
+   "path_id": "p.wound_healing.4",
+   "checkpoint_id": "cp.wound_healing.5",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.5"
+  },
+  {
+   "edge_id": "e.wound_healing.5",
+   "source_node": "n.wound_healing.5",
+   "target_node": "n.wound_healing.6",
+   "path_id": "p.wound_healing.5",
+   "checkpoint_id": "cp.wound_healing.6",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.6"
+  },
+  {
+   "edge_id": "e.wound_healing.6",
+   "source_node": "n.wound_healing.6",
+   "target_node": "n.wound_healing.7",
+   "path_id": "p.wound_healing.6",
+   "checkpoint_id": "cp.wound_healing.7",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.7"
+  },
+  {
+   "edge_id": "e.wound_healing.7",
+   "source_node": "n.wound_healing.7",
+   "target_node": "n.wound_healing.8",
+   "path_id": "p.wound_healing.7",
+   "checkpoint_id": "cp.wound_healing.8",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.8"
+  },
+  {
+   "edge_id": "e.wound_healing.8",
+   "source_node": "n.wound_healing.8",
+   "target_node": "n.wound_healing.9",
+   "path_id": "p.wound_healing.8",
+   "checkpoint_id": "cp.wound_healing.9",
+   "duration": 1500,
+   "timeline_id": "tl.wound_healing.9"
+  }
+ ],
+ "complete": {
+  "node": "n.wound_healing.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

@@ -1,0 +1,398 @@
+{
+ "version": 2,
+ "id": "mx.lymph",
+ "content_version": "1.0.0",
+ "title": "림프순환: 조직액에서 정맥까지",
+ "system": "림프·면역계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/lymph/scene.json",
+  "animations": "content/lessons/flow/lymph/animations.json"
+ },
+ "actor_id": "act.lymph",
+ "start": "n.lymph.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "fluid": "조직액"
+ },
+ "variable_labels": {
+  "fluid": "지금 액체"
+ },
+ "mechanism_id": "mx.H_lymph",
+ "objectives": [
+  "조직액이 림프가 되어 림프절을 지나 정맥으로 돌아가는 한 방향 흐름을 설명한다."
+ ],
+ "subjects": [
+  "해부학",
+  "생리학",
+  "미생물학"
+ ],
+ "limits": "림프 유량은 계산하지 않는다. 림프관줄기·가슴림프관의 3D 모델은 없어 마지막 구간은 글로 설명한다.",
+ "required_models": [
+  "fu.lymph_capillary",
+  "fu.lymph_node"
+ ],
+ "evidence_refs": [
+  "R.A16 p20",
+  "R.M p10",
+  "R.M p12"
+ ],
+ "verification_note": "학습 목표: 조직액이 림프가 되어 림프절을 지나 정맥으로 돌아가는 한 방향 흐름을 설명한다. 제한: 림프 유량은 계산하지 않는다. 림프관줄기·가슴림프관의 3D 모델은 없어 마지막 구간은 글로 설명한다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.A16 p20, R.M p10, R.M p12",
+ "nodes": [
+  {
+   "node_id": "n.lymph.1",
+   "name_ko": "림프모세혈관",
+   "name_en": "lymphatic capillary",
+   "accepted_answers": [
+    "림프모세혈관",
+    "모세림프관",
+    "lymph capillary",
+    "lymphatic capillary"
+   ],
+   "prompt": "한쪽 끝이 막혀 있고 조직액을 받아들이는 관은?",
+   "reason_prompt": "림프순환이 시작되는 관은?",
+   "explanation": "림프모세혈관은 한쪽 끝이 막힌 관이다.",
+   "hint": "끝이 막힌 모세관",
+   "anatomical_id": "fu.lymph_capillary.lymph_capillary",
+   "checkpoint_id": "cp.lymph.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "형태는 일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.lymph.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.lymph.2",
+   "name_ko": "림프",
+   "name_en": "lymph",
+   "accepted_answers": [
+    "림프",
+    "림프액",
+    "lymph"
+   ],
+   "prompt": "조직액이 이 관 안으로 들어오면 무엇이라고 부를까?",
+   "reason_prompt": "림프관 안의 액체 이름은?",
+   "explanation": "겹친 내피 틈으로 들어온 조직액을 림프라고 한다.",
+   "hint": "림프관 속 액체",
+   "anatomical_id": "fu.lymph_capillary.flap_valves",
+   "checkpoint_id": "cp.lymph.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 생리학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "fluid",
+     "value": "림프"
+    }
+   ]
+  },
+  {
+   "node_id": "n.lymph.3",
+   "name_ko": "판막",
+   "name_en": "valve",
+   "accepted_answers": [
+    "판막",
+    "valve"
+   ],
+   "prompt": "림프가 거꾸로 흐르지 않게 하는 구조는?",
+   "reason_prompt": "림프가 한 방향으로만 흐르는 까닭은?",
+   "explanation": "림프관의 판막이 역류를 막는다.",
+   "hint": "정맥에도 있는 것",
+   "anatomical_id": "fu.lymph_capillary.valve",
+   "checkpoint_id": "cp.lymph.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 해부학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.lymph.4",
+   "name_ko": "들림프관",
+   "name_en": "afferent lymphatic",
+   "accepted_answers": [
+    "들림프관",
+    "수입림프관",
+    "afferent lymphatic"
+   ],
+   "prompt": "림프절로 들어가는 여러 개의 관은?",
+   "reason_prompt": "림프절에서 개수가 더 많은 쪽 관은?",
+   "explanation": "여러 들림프관이 피막을 뚫고 들어간다.",
+   "hint": "들어가는",
+   "anatomical_id": "fu.lymph_node.afferent_lymphatics",
+   "checkpoint_id": "cp.lymph.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 해부학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.lymph.5",
+   "name_ko": "b세포",
+   "name_en": "b lymphocyte",
+   "accepted_answers": [
+    "b세포",
+    "b림프구",
+    "비세포",
+    "b cell",
+    "b lymphocyte"
+   ],
+   "prompt": "림프소절에 모여 있고 항체를 만드는 형질세포가 되는 림프구는?",
+   "reason_prompt": "배중심에서 증식하는 림프구는?",
+   "explanation": "겉질의 림프소절은 B세포, 속겉질은 T세포가 주로 있다.",
+   "hint": "항체",
+   "anatomical_id": "fu.lymph_node.follicles",
+   "checkpoint_id": "cp.lymph.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [
+     "R.M p10"
+    ],
+    "unconfirmed": [
+     "영역 구분은 일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.lymph.6",
+   "name_ko": "큰포식세포",
+   "name_en": "macrophage",
+   "accepted_answers": [
+    "큰포식세포",
+    "대식세포",
+    "macrophage"
+   ],
+   "prompt": "림프절에서 이물을 포식하고 T림프구에 항원을 전달하는 세포는?",
+   "reason_prompt": "단핵구에서 분화해 항원을 제시하는 포식세포는?",
+   "explanation": "큰포식세포는 포식작용, T림프구로의 항원 전달, 사이토카인 분비를 한다.",
+   "hint": "크게 먹는 세포",
+   "anatomical_id": "fu.lymph_node.medulla",
+   "checkpoint_id": "cp.lymph.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.lymph.7",
+   "name_ko": "날림프관",
+   "name_en": "efferent lymphatic",
+   "accepted_answers": [
+    "날림프관",
+    "수출림프관",
+    "efferent lymphatic"
+   ],
+   "prompt": "림프절의 문에서 나가는 관은?",
+   "reason_prompt": "걸러진 림프가 나가는 관은?",
+   "explanation": "걸러진 림프는 날림프관으로 나간다.",
+   "hint": "나가는",
+   "anatomical_id": "fu.lymph_node.efferent_lymphatic",
+   "checkpoint_id": "cp.lymph.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 해부학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.lymph.8",
+   "name_ko": "가슴림프관",
+   "name_en": "thoracic duct",
+   "accepted_answers": [
+    "가슴림프관",
+    "흉관",
+    "thoracic duct"
+   ],
+   "prompt": "창자의 암죽과 아래쪽 몸의 림프를 모아 올라가는 가장 큰 림프관은?",
+   "reason_prompt": "지질(암죽미립)이 왼빗장밑정맥으로 갈 때 지나는 관은?",
+   "explanation": "암죽미립은 암죽관 → 가슴림프관을 거친다.",
+   "hint": "가슴을 지나는",
+   "anatomical_id": "fu.lymph_node.efferent_lymphatic",
+   "checkpoint_id": "cp.lymph.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.lymph.9",
+   "name_ko": "왼빗장밑정맥",
+   "name_en": "left subclavian vein",
+   "accepted_answers": [
+    "왼빗장밑정맥",
+    "왼쪽빗장밑정맥",
+    "좌쇄골하정맥",
+    "빗장밑정맥",
+    "쇄골하정맥",
+    "subclavian vein",
+    "left subclavian vein"
+   ],
+   "prompt": "가슴림프관의 림프가 혈액으로 돌아가는 정맥은?",
+   "reason_prompt": "림프가 혈관계로 돌아가는 곳은?",
+   "explanation": "왼빗장밑정맥으로 들어가 혈액이 된다.",
+   "hint": "빗장뼈 아래",
+   "anatomical_id": "fu.lymph_node.efferent_lymphatic",
+   "checkpoint_id": "cp.lymph.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A16 p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "fluid",
+     "value": "정맥혈로 돌아감"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.lymph.1",
+   "source_node": "n.lymph.1",
+   "target_node": "n.lymph.2",
+   "path_id": "p.lymph.1",
+   "checkpoint_id": "cp.lymph.2",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.2"
+  },
+  {
+   "edge_id": "e.lymph.2",
+   "source_node": "n.lymph.2",
+   "target_node": "n.lymph.3",
+   "path_id": "p.lymph.2",
+   "checkpoint_id": "cp.lymph.3",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.3"
+  },
+  {
+   "edge_id": "e.lymph.3",
+   "source_node": "n.lymph.3",
+   "target_node": "n.lymph.4",
+   "path_id": "p.lymph.3",
+   "checkpoint_id": "cp.lymph.4",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.4"
+  },
+  {
+   "edge_id": "e.lymph.4",
+   "source_node": "n.lymph.4",
+   "target_node": "n.lymph.5",
+   "path_id": "p.lymph.4",
+   "checkpoint_id": "cp.lymph.5",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.5"
+  },
+  {
+   "edge_id": "e.lymph.5",
+   "source_node": "n.lymph.5",
+   "target_node": "n.lymph.6",
+   "path_id": "p.lymph.5",
+   "checkpoint_id": "cp.lymph.6",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.6"
+  },
+  {
+   "edge_id": "e.lymph.6",
+   "source_node": "n.lymph.6",
+   "target_node": "n.lymph.7",
+   "path_id": "p.lymph.6",
+   "checkpoint_id": "cp.lymph.7",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.7"
+  },
+  {
+   "edge_id": "e.lymph.7",
+   "source_node": "n.lymph.7",
+   "target_node": "n.lymph.8",
+   "path_id": "p.lymph.7",
+   "checkpoint_id": "cp.lymph.8",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.8"
+  },
+  {
+   "edge_id": "e.lymph.8",
+   "source_node": "n.lymph.8",
+   "target_node": "n.lymph.9",
+   "path_id": "p.lymph.8",
+   "checkpoint_id": "cp.lymph.9",
+   "duration": 1500,
+   "timeline_id": "tl.lymph.9"
+  }
+ ],
+ "complete": {
+  "node": "n.lymph.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

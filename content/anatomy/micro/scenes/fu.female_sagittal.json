@@ -1,0 +1,158 @@
+{
+ "scene_id": "micro:fu.female_sagittal",
+ "scene_name": "여성 골반 시상단면(바깥생식기관·방광·곧창자) — female pelvis, sagittal section",
+ "level": "ORGAN_PART",
+ "anatomical_system": "reproductive",
+ "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면; 교육용 판 모형. 근거: 교재 그림 19-8a의 배치. 깊이는 표시용",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.female_sagittal.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.female_sagittal.anchors.json",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.female_sagittal",
+  "level": "ORGAN_PART",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 150000 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-female-sagittal",
+   "url": "assets/anatomy/micro/functional-units/fu.female_sagittal.glb",
+   "load": "lazy",
+   "layers": [
+    "sag_body",
+    "sag_urinary",
+    "sag_genital",
+    "sag_digestive",
+    "sag_external"
+   ],
+   "bytes": 36540,
+   "triangles": 2468
+  }
+ ],
+ "layers": [
+  {
+   "id": "sag_body",
+   "name_ko": "골반 조직",
+   "groups": [
+    "sag_body"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "sag_urinary",
+   "name_ko": "비뇨기관",
+   "groups": [
+    "sag_urinary"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "sag_genital",
+   "name_ko": "생식기관",
+   "groups": [
+    "sag_genital"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 7
+  },
+  {
+   "id": "sag_digestive",
+   "name_ko": "곧창자·항문",
+   "groups": [
+    "sag_digestive"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "sag_external",
+   "name_ko": "바깥생식기관",
+   "groups": [
+    "sag_external"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 4
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

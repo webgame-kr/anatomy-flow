@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 05-F(의료 시각 품질)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 05-G(한글화·누락 모델·콘텐츠)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -245,7 +245,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
    - (완료: STEP 05-C+) 교재·강의 기반 검증(근거 DB, 모델 대조·수정).
    - (완료: STEP 05-D) 해부 연결망(관계 2,244, Port·Gate·교환 인터페이스), Python Route Finder, Path Composer, 기전 준비도 검사, 연결망 편집기.
    - (완료: STEP 05-E) 통합 Atlas(검색·정보 패널·가상 해부·단면·분해·경로 재생·병태 비교·퀴즈·홈).
-   - (완료: STEP 05-F) 조직 재질·조명·AO·외곽선·단면 마개·시각 Preset·품질 연결, Z-Anatomy 뒤집힌 면 수정, 콩팥 단면 모델, 움직임 시연. 다음은 06(FLOW Studio)다.
+   - (완료: STEP 05-F) 조직 재질·조명·AO·외곽선·단면 마개·시각 Preset·품질 연결, Z-Anatomy 뒤집힌 면 수정, 콩팥 단면 모델, 움직임 시연. 다음은 06(경량 콘텐츠 공장, FLOW Studio는 취소)이다.
 4. (개정 2026-11-29) 이후 순서: 04-D 입자·성능 → 05-A 전신 해부학 DB → 05-B 11개 계통 3D 모델 → 05-C 조직·세포·분자 → 05-D 관계·연결 데이터 → 05-E 통합 Atlas → 05-F 그래픽 품질 → 06 FLOW Studio → 07 첫 완성형 콘텐츠 → 08 간호학 확장 → 09 UI/UX → 10 정식 배포. 자세한 내용은 `docs/development/ROADMAP.md`.
 
 ## 전신 플랫폼 원칙 (2026-11-29)
@@ -468,3 +468,16 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **전후 비교:** `?visual=off`(개선 전 그래픽), `tools/validation/visual-jobs.py`. 같은 구도로만 비교한다. 모델 감사는 `tools/blender/geometry_audit.py` → `tools/visual/make_visual_reports.py`.
 - **좌우 대칭 복사 객체:** 음수 배율을 적용하면 면이 뒤집힌다 → 추출 때 `determinant() < 0`이면 `flip_normals`.
 - **테스트:** `tests/visual-scenarios.js`(V1·V2·V3, explorer.html 안에서), `tests/atlas-scenarios.js`(166), Play는 `cv.blood_circulation`을 끝까지 진행해 본다.
+
+## 한글 용어·경량 콘텐츠 (STEP 05-G, 2026-11-30)
+- **FLOW Studio 취소(사용자 결정):** 시각적 콘텐츠 편집기·노드 그래프·타임라인 편집기를 만들지 않는다. 콘텐츠는 `tools/content/flow_lessons_src.py`에 쓰고 생성기로 만든다. `content/lessons/flow/`를 직접 고치지 않는다.
+- **용어:** 원본은 `tools/anatomy/terms/lexicon_*.txt`(AI 초안). `make_terminology.py`가 근거를 붙인다.
+  - 확정 = TEXTBOOK·LECTURE(영어·한글 짝) · EXTERNAL(같은 FMA·Uberon ID의 Wikidata) · STANDARD(공식 용어집, 현재 0). 나머지는 후보이며 화면에 †. 후보를 확정으로 세지 않는다.
+  - 대한의사협회 용어집·KMLE는 재배포 불가, FIPAT TA2는 CC BY-ND → 대량 조회·가공 배포하지 않는다.
+  - 교재 글자 인식 결과(`references/nursing/analysis/_ocr`)와 자료 파일 이름은 비공개. 공개 도구에 자료 파일 이름을 적지 않는다(`OCR_SOURCES.json`).
+  - 화면은 `s.name_ko`(표시 이름)를 쓴다. 원래 이름은 `s.name_ko0`·`s.name_en0`.
+- **퀴즈:** 근거가 확인된 이름만 문제로 쓴다. 좌우 구조의 정답은 쪽을 밝힌 이름만 인정한다. 난이도는 자료 빈도·구조 깊이·관계 수로 정한다(제한 시간으로 정하지 않음).
+- **HRA 모델:** CC BY 4.0, 독립 장면 전용(`fu.*_hra`, IMAGING_DERIVED). 남성 전신 Atlas에 넣지 않는다. 출처 `assets/licenses/hra.md`.
+- **단면 마개:** `section-caps.js`(실제 교차선). 열린 윤곽은 채우지 않고, 속 빈 구조(hollow)는 어두운 색이다. 레지스트리에 등록하지 않는다.
+- **PLAYABLE 판정:** `tests/lesson-bot.js` 완주 + 문제 절반 이상에 자료 근거. 실행 결과가 없으면 올리지 않는다(`make_g_reports.py`).
+- **다시 만들기 순서:** micro_build → make_micro_scenes → make_micro_catalog → make_asset_manifest → make_flow_lessons → make_terminology → make_connectivity → … → make_atlas_learning → atlas_coverage → make_g_reports.

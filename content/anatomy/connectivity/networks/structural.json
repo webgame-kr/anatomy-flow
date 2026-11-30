@@ -1640,7 +1640,9 @@
    "model_status": "INTEGRATED",
    "laterality": "UNKNOWN",
    "level": "ORGAN_PART",
-   "micro": []
+   "micro": [
+    "fu.organ_of_corti"
+   ]
   },
   {
    "id": "ana.common_bile_duct",
@@ -3153,7 +3155,8 @@
    "level": "ORGAN",
    "micro": [
     "fu.bone_tissue",
-    "fu.articular_cartilage"
+    "fu.articular_cartilage",
+    "fu.growth_plate"
    ]
   },
   {
@@ -4435,7 +4438,8 @@
    "laterality": "BILATERAL",
    "level": "ORGAN",
    "micro": [
-    "fu.kidney_section"
+    "fu.kidney_section",
+    "fu.kidney_hra"
    ]
   },
   {
@@ -9898,7 +9902,9 @@
    "model_status": "SOURCE_DOWNLOADED",
    "laterality": "BILATERAL",
    "level": "ORGAN",
-   "micro": []
+   "micro": [
+    "fu.growth_plate"
+   ]
   },
   {
    "id": "ana.tibial_nerve",
@@ -10333,7 +10339,11 @@
    "laterality": "UNKNOWN",
    "level": "ORGAN",
    "micro": [
-    "tis.transitional"
+    "tis.transitional",
+    "fu.female_pelvis_hra",
+    "fu.bladder_female_hra",
+    "fu.bladder_male_hra",
+    "fu.bladder_section"
    ]
   },
   {

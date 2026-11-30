@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.hearing",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.hearing.1",
+   "name_ko": "고막 → 달팽이관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/spiral_ligament",
+     "position": [
+      0.0,
+      0.26,
+      -0.82
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/reissner",
+     "position": [
+      0.0,
+      0.696,
+      0.4848
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.hearing.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "달팽이관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.hearing.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.hearing.2",
+   "name_ko": "달팽이관 → 바닥막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/reissner",
+     "position": [
+      0.0,
+      0.696,
+      0.4848
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/basilar_membrane",
+     "position": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "바닥막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.hearing.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.hearing.3",
+   "name_ko": "바닥막 → 덮개막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/basilar_membrane",
+     "position": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/tectorial_membrane",
+     "position": [
+      0.0,
+      0.36,
+      0.5908
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "덮개막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.hearing.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.hearing.4",
+   "name_ko": "덮개막 → 바깥털세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/tectorial_membrane",
+     "position": [
+      0.0,
+      0.36,
+      0.5908
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/outer_hair_cells_2",
+     "position": [
+      0.0,
+      0.176,
+      -0.1716
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "바깥털세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.hearing.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.hearing.5",
+   "name_ko": "바깥털세포 → 속털세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/outer_hair_cells_2",
+     "position": [
+      0.0,
+      0.176,
+      -0.1716
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/inner_hair_cells",
+     "position": [
+      0.0,
+      0.136,
+      0.2202
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "속털세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.hearing.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.hearing.6",
+   "name_ko": "속털세포 → 고정섬모",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/inner_hair_cells",
+     "position": [
+      0.0,
+      0.136,
+      0.2202
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/inner_stereocilia",
+     "position": [
+      0.0,
+      0.264,
+      0.216
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "고정섬모",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.hearing.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.hearing.7",
+   "name_ko": "고정섬모 → 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/inner_stereocilia",
+     "position": [
+      0.0,
+      0.264,
+      0.216
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/nerve_fibers",
+     "position": [
+      0.0,
+      0.048,
+      0.176
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.hearing.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.hearing.8",
+   "name_ko": "증가 → 달팽이신경",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/nerve_fibers",
+     "position": [
+      0.0,
+      0.048,
+      0.176
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-organ-of-corti/spiral_ganglion",
+     "position": [
+      0.0,
+      0.0,
+      1.48
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.hearing.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "달팽이신경",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

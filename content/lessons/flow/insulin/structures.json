@@ -1,0 +1,1727 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.pancreas_islet",
+   "name_ko": "이자섬·이자꽈리",
+   "name_en": "pancreatic islet",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.islet_of_langerhans",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:islet",
+   "layer_groups": [
+    "fu.pancreas_islet:islet",
+    "fu.pancreas_islet:cells",
+    "fu.pancreas_islet:vessels",
+    "fu.pancreas_islet:exocrine"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.pancreas_islet.islet_capsule",
+    "fu.pancreas_islet.cells_beta",
+    "fu.pancreas_islet.cells_alpha",
+    "fu.pancreas_islet.cells_delta",
+    "fu.pancreas_islet.islet_capillaries",
+    "fu.pancreas_islet.cells_acinar",
+    "fu.pancreas_islet.pancreatic_duct",
+    "fu.pancreas_islet.connective_tissue"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "islet_boundary"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetamembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetanucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetanucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetagranules"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphamembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphanucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphanucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphagranules"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltamembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltanucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltanucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltagranules"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "islet_capillaries"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinarmembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinarnucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinarnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinargranules"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "pancreatic_duct"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "connective_tissue"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 14768,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 8
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.islet_capsule",
+   "name_ko": "이자섬 경계(반투명)",
+   "name_en": "islet capsule",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.islet_of_langerhans",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:islet",
+   "layer_groups": [
+    "fu.pancreas_islet:islet"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "islet_boundary"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 528,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.cells_beta",
+   "name_ko": "베타세포(insulin) — 배치는 교육용",
+   "name_en": "pancreatic B cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:cells",
+   "layer_groups": [
+    "fu.pancreas_islet:cells"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetamembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetanucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetanucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletbetagranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2912,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 38개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.pancreatic_beta"
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.cells_alpha",
+   "name_ko": "알파세포(glucagon)",
+   "name_en": "pancreatic A cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:cells",
+   "layer_groups": [
+    "fu.pancreas_islet:cells"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphamembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphanucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphanucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletalphagranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2612,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 53개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.pancreatic_alpha"
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.cells_delta",
+   "name_ko": "델타세포(somatostatin)",
+   "name_en": "pancreatic D cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:cells",
+   "layer_groups": [
+    "fu.pancreas_islet:cells"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltamembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltanucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltanucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletdeltagranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 29개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.pancreatic_delta"
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.islet_capillaries",
+   "name_ko": "섬 모세혈관(호르몬 → 혈액)",
+   "name_en": "islet capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:vessels",
+   "layer_groups": [
+    "fu.pancreas_islet:vessels"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "islet_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3520,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.cells_acinar",
+   "name_ko": "이자꽈리 외분비세포(소화효소)",
+   "name_en": "pancreatic acinar cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:exocrine",
+   "layer_groups": [
+    "fu.pancreas_islet:exocrine"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinarmembrane"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinarnucleus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinarnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "arrfupancreas_isletacinargranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2392,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 64개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.pancreatic_acinar"
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.pancreatic_duct",
+   "name_ko": "이자관(작은 분비관)",
+   "name_en": "pancreatic duct",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.pancreatic_duct",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:exocrine",
+   "layer_groups": [
+    "fu.pancreas_islet:exocrine"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "pancreatic_duct"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 300,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pancreas_islet.connective_tissue",
+   "name_ko": "결합조직(표시면)",
+   "name_en": "connective tissue",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.connective_tissue",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pancreas_islet:exocrine",
+   "layer_groups": [
+    "fu.pancreas_islet:exocrine"
+   ],
+   "parent_id": "fu.pancreas_islet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pancreas-islet",
+     "node": "connective_tissue"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pancreas-islet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 192,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta",
+   "name_ko": "이자섬 베타세포",
+   "name_en": "pancreatic B cell",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.type_b_pancreatic_cell",
+   "anatomical_system": "endocrine",
+   "anatomical_group": "cell.pancreatic_beta:surface",
+   "layer_groups": [
+    "cell.pancreatic_beta:nucleus",
+    "cell.pancreatic_beta:organelles",
+    "cell.pancreatic_beta:specialized",
+    "cell.pancreatic_beta:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.pancreatic_beta.membrane",
+    "cell.pancreatic_beta.nucleus",
+    "cell.pancreatic_beta.nucleolus",
+    "cell.pancreatic_beta.mitochondria",
+    "cell.pancreatic_beta.granules",
+    "cell.pancreatic_beta.rough_er",
+    "cell.pancreatic_beta.ribosomes",
+    "cell.pancreatic_beta.golgi"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamembrane"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleus"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleolus"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamitochondria"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagranules"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer_ribosomes"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 8,
+   "notes": "인슐린 분비 과립"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:surface",
+   "layer_groups": [
+    "cell.pancreatic_beta:surface"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 648,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:nucleus",
+   "layer_groups": [
+    "cell.pancreatic_beta:nucleus"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:nucleus",
+   "layer_groups": [
+    "cell.pancreatic_beta:nucleus"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.granules",
+   "name_ko": "인슐린 과립",
+   "name_en": "granules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:specialized",
+   "layer_groups": [
+    "cell.pancreatic_beta:specialized"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.rough_er",
+   "name_ko": "거친면소포체",
+   "name_en": "rough er",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 424,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.ribosomes",
+   "name_ko": "리보솜",
+   "name_en": "ribosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.ribosome",
+   "go_id": "GO:0005840",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer_ribosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 720,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.golgi",
+   "name_ko": "골지체",
+   "name_en": "golgi",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.golgi_apparatus",
+   "go_id": "GO:0005794",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 300,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "name_ko": "세포막과 물질 수송(인지질 이중층·통로·운반체·펌프)",
+   "name_en": "plasma membrane and transport",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:bilayer",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:bilayer",
+    "mem.plasma_membrane_transport:proteins",
+    "mem.plasma_membrane_transport:arrows",
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": null,
+   "children": [
+    "mem.plasma_membrane_transport.phospholipids",
+    "mem.plasma_membrane_transport.cholesterol",
+    "mem.plasma_membrane_transport.na_k_atpase",
+    "mem.plasma_membrane_transport.sglt1",
+    "mem.plasma_membrane_transport.glut1",
+    "mem.plasma_membrane_transport.aquaporin1",
+    "mem.plasma_membrane_transport.nav15",
+    "mem.plasma_membrane_transport.kv_chimera",
+    "mem.plasma_membrane_transport.cav11",
+    "mem.plasma_membrane_transport.arrows_ion_na",
+    "mem.plasma_membrane_transport.arrows_ion_k",
+    "mem.plasma_membrane_transport.arrows_glucose",
+    "mem.plasma_membrane_transport.arrows_water",
+    "mem.plasma_membrane_transport.arrows_ion_ca",
+    "mem.plasma_membrane_transport.ions_Na",
+    "mem.plasma_membrane_transport.ions_K",
+    "mem.plasma_membrane_transport.ions_Ca",
+    "mem.plasma_membrane_transport.ions_Cl"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_head"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_a"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_b"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cholesterol"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "na_k_atpase"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "sglt1"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "glut1"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "aquaporin1"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "nav15"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "kv_chimera"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cav11"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_na"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_k"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_glucose"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_water"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_ca"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Na"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_K"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Ca"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Cl"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 168180,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 18
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.phospholipids",
+   "name_ko": "인지질 이중층(머리·꼬리)",
+   "name_en": "phospholipids",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:bilayer",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:bilayer"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_head"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_a"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_b"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 3664개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.cholesterol",
+   "name_ko": "콜레스테롤",
+   "name_en": "cholesterol",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:bilayer",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:bilayer"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cholesterol"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 490개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.na_k_atpase",
+   "name_ko": "Na⁺/K⁺-ATPase (능동수송·역수송: Na⁺ 3개 밖, K⁺ 2개 안)",
+   "name_en": "na k atpase",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "na_k_atpase"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 23704,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 3KDP 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "primary_active_antiport"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.sglt1",
+   "name_ko": "Na⁺-포도당 공동수송체 SGLT1 (이차 능동수송·공동수송)",
+   "name_en": "sglt1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "sglt1"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 33796,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 7WMV 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "secondary_active_symport"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.glut1",
+   "name_ko": "포도당 운반체 GLUT1 (촉진 확산)",
+   "name_en": "glut1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "glut1"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 26124,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 4PYP 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "facilitated_diffusion"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.aquaporin1",
+   "name_ko": "아쿠아포린-1 (물 통로·삼투)",
+   "name_en": "aquaporin1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "aquaporin1"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 26152,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 1FQY 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "osmosis_channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.nav15",
+   "name_ko": "전압개폐 나트륨통로 Nav1.5 (통로·촉진 확산)",
+   "name_en": "nav15",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "nav15"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 23708,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 6LQA 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.kv_chimera",
+   "name_ko": "전압개폐 칼륨통로 Kv1.2/2.1 (통로)",
+   "name_en": "kv chimera",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "kv_chimera"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 7396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 2R9R 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.cav11",
+   "name_ko": "전압개폐 칼슘통로 Cav1.1 α1 (통로)",
+   "name_en": "cav11",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cav11"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 26564,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 5GJV 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_ion_na",
+   "name_ko": "이동 방향: Na⁺",
+   "name_en": "arrows ion na",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_na"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 192,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_ion_k",
+   "name_ko": "이동 방향: K⁺",
+   "name_en": "arrows ion k",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_k"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 128,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_glucose",
+   "name_ko": "이동 방향: 포도당",
+   "name_en": "arrows glucose",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_glucose"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 128,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_water",
+   "name_ko": "이동 방향: 물",
+   "name_en": "arrows water",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_water"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_ion_ca",
+   "name_ko": "이동 방향: Ca²⁺",
+   "name_en": "arrows ion ca",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_ca"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_Na",
+   "name_ko": "Na⁺ (세포 밖에 많음) — 표시용 구",
+   "name_en": "ions_Na",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Na"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 32개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_K",
+   "name_ko": "K⁺ (세포 안에 많음) — 표시용 구",
+   "name_en": "ions_K",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_K"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 31개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_Ca",
+   "name_ko": "Ca²⁺ (세포 밖에 많음) — 표시용 구",
+   "name_en": "ions_Ca",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Ca"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 9개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_Cl",
+   "name_ko": "Cl⁻ — 표시용 구",
+   "name_en": "ions_Cl",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Cl"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 22개(GPU 인스턴싱). "
+  }
+ ]
+}

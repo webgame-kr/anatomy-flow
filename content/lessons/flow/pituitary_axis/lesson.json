@@ -1,0 +1,449 @@
+{
+ "version": 2,
+ "id": "mx.pituitary_axis",
+ "content_version": "1.0.0",
+ "title": "뇌하수체 축: 시상하부에서 갑상샘까지의 되먹임",
+ "system": "내분비계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/pituitary_axis/scene.json",
+  "animations": "content/lessons/flow/pituitary_axis/animations.json"
+ },
+ "actor_id": "act.pituitary_axis",
+ "start": "n.pituitary_axis.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "trh": "기준",
+  "tsh": "기준",
+  "th": "낮음"
+ },
+ "variable_labels": {
+  "trh": "TRH",
+  "tsh": "TSH",
+  "th": "갑상샘호르몬"
+ },
+ "mechanism_id": "mx.P_pituitary_axis",
+ "objectives": [
+  "방출호르몬 → 자극호르몬 → 표적샘 호르몬의 순서와 음성 되먹임을 설명한다."
+ ],
+ "subjects": [
+  "생리학",
+  "성인간호학"
+ ],
+ "limits": "호르몬 농도를 계산하지 않는다. 갑상샘 축을 대표 예로 쓴다.",
+ "required_models": [
+  "fu.pituitary",
+  "fu.thyroid_follicles"
+ ],
+ "evidence_refs": [
+  "R.AS2 p148",
+  "R.AS2 p211",
+  "R.E p14–15",
+  "R.E p15",
+  "R.E p21",
+  "R.TM p45"
+ ],
+ "verification_note": "학습 목표: 방출호르몬 → 자극호르몬 → 표적샘 호르몬의 순서와 음성 되먹임을 설명한다. 제한: 호르몬 농도를 계산하지 않는다. 갑상샘 축을 대표 예로 쓴다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.AS2 p148, R.AS2 p211, R.E p14–15, R.E p15, R.E p21, R.TM p45",
+ "nodes": [
+  {
+   "node_id": "n.pituitary_axis.1",
+   "name_ko": "시상하부",
+   "name_en": "hypothalamus",
+   "accepted_answers": [
+    "시상하부",
+    "hypothalamus"
+   ],
+   "prompt": "방출호르몬을 만드는 뇌 부위는?",
+   "reason_prompt": "뇌하수체를 조절하는 중추는?",
+   "explanation": "시상하부가 방출호르몬으로 뇌하수체를 조절한다.",
+   "hint": "시상 아래",
+   "anatomical_id": "fu.pituitary.hypothalamus",
+   "checkpoint_id": "cp.pituitary_axis.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.E p15",
+     "R.AS2 p148"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.pituitary_axis.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.pituitary_axis.2",
+   "name_ko": "TRH",
+   "name_en": "thyrotropin-releasing hormone",
+   "accepted_answers": [
+    "trh",
+    "갑상샘자극호르몬방출호르몬",
+    "갑상선자극호르몬방출호르몬",
+    "thyrotropin-releasing hormone"
+   ],
+   "prompt": "갑상샘자극호르몬의 분비를 촉진하는 방출호르몬(약어)은?",
+   "reason_prompt": "TSH를 나오게 하는 시상하부 호르몬은?",
+   "explanation": "TSH 분비는 TRH에 의해 촉진된다.",
+   "hint": "T-R-H",
+   "anatomical_id": "fu.pituitary.primary_capillaries",
+   "checkpoint_id": "cp.pituitary_axis.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.E p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "trh",
+     "value": "증가"
+    }
+   ]
+  },
+  {
+   "node_id": "n.pituitary_axis.3",
+   "name_ko": "문맥",
+   "name_en": "hypophyseal portal",
+   "accepted_answers": [
+    "문맥",
+    "하수체문맥",
+    "뇌하수체문맥",
+    "시상하부하수체문맥",
+    "portal vein",
+    "hypophyseal portal"
+   ],
+   "prompt": "방출호르몬을 앞엽으로 나르는 특별한 혈관은?",
+   "reason_prompt": "모세혈관 사이를 잇는 정맥 이름은?",
+   "explanation": "1차 모세혈관 → 문맥 → 2차 모세혈관으로 이어진다.",
+   "hint": "간에도 있는 이름",
+   "anatomical_id": "fu.pituitary.portal_veins",
+   "checkpoint_id": "cp.pituitary_axis.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "혈관 순서는 일반 해부학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.pituitary_axis.4",
+   "name_ko": "앞엽",
+   "name_en": "anterior lobe",
+   "accepted_answers": [
+    "앞엽",
+    "전엽",
+    "뇌하수체 앞엽",
+    "뇌하수체 전엽",
+    "선하수체",
+    "anterior pituitary",
+    "anterior lobe"
+   ],
+   "prompt": "TSH·ACTH·성장호르몬을 분비하는 뇌하수체의 부분은?",
+   "reason_prompt": "문맥을 통해 조절받는 엽은?",
+   "explanation": "앞엽은 TSH, ACTH, GH, FSH, LH, 프로락틴을 분비한다.",
+   "hint": "뒤엽이 아닌",
+   "anatomical_id": "fu.pituitary.anterior_lobe",
+   "checkpoint_id": "cp.pituitary_axis.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.E p14–15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.pituitary_axis.5",
+   "name_ko": "TSH",
+   "name_en": "thyrotropin",
+   "accepted_answers": [
+    "tsh",
+    "갑상샘자극호르몬",
+    "갑상선자극호르몬",
+    "thyrotropin"
+   ],
+   "prompt": "앞엽에서 나와 갑상샘을 자극하는 호르몬(약어)은?",
+   "reason_prompt": "갑상샘소포세포를 자극하는 호르몬은?",
+   "explanation": "TSH가 갑상샘호르몬 분비를 자극한다.",
+   "hint": "T-S-H",
+   "anatomical_id": "fu.pituitary.secondary_capillaries",
+   "checkpoint_id": "cp.pituitary_axis.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.E p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "tsh",
+     "value": "증가"
+    }
+   ]
+  },
+  {
+   "node_id": "n.pituitary_axis.6",
+   "name_ko": "소포세포",
+   "name_en": "follicular cell",
+   "accepted_answers": [
+    "소포세포",
+    "갑상샘소포세포",
+    "갑상선여포세포",
+    "여포세포",
+    "follicular cell"
+   ],
+   "prompt": "TSH가 작용하는 갑상샘의 세포는?",
+   "reason_prompt": "콜로이드를 둘러싸고 호르몬을 만드는 세포는?",
+   "explanation": "소포세포가 갑상샘호르몬을 만들어 모세혈관으로 보낸다.",
+   "hint": "소포를 두르는",
+   "anatomical_id": "fu.thyroid_follicles.colloid_0",
+   "checkpoint_id": "cp.pituitary_axis.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.E p21"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.pituitary_axis.7",
+   "name_ko": "갑상샘호르몬",
+   "name_en": "thyroid hormone",
+   "accepted_answers": [
+    "갑상샘호르몬",
+    "갑상선호르몬",
+    "티록신",
+    "t4",
+    "t3",
+    "thyroxine",
+    "thyroid hormone"
+   ],
+   "prompt": "갑상샘에서 나와 물질대사를 촉진하는 호르몬은?",
+   "reason_prompt": "간·근육의 물질대사를 촉진하는 호르몬은?",
+   "explanation": "티록신은 간·근육 등의 물질대사를 촉진한다.",
+   "hint": "T4",
+   "anatomical_id": "fu.thyroid_follicles.capillaries",
+   "checkpoint_id": "cp.pituitary_axis.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.TM p45"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "th",
+     "value": "증가"
+    }
+   ]
+  },
+  {
+   "node_id": "n.pituitary_axis.8",
+   "name_ko": "감소",
+   "name_en": "decrease",
+   "accepted_answers": [
+    "감소",
+    "감소한다",
+    "줄어든다",
+    "하강",
+    "떨어진다",
+    "낮아진다",
+    "작아진다",
+    "decrease"
+   ],
+   "prompt": "[방향 예측] 갑상샘호르몬이 늘면 TSH 분비는?",
+   "reason_prompt": "[방향 예측] 음성 되먹임에서 TSH는?",
+   "explanation": "TSH 분비는 갑상샘호르몬에 의해 억제된다(음성 되먹임).",
+   "hint": "되먹임",
+   "anatomical_id": "fu.pituitary.anterior_lobe",
+   "checkpoint_id": "cp.pituitary_axis.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.E p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "tsh",
+     "value": "감소"
+    },
+    {
+     "type": "set_variable",
+     "var": "trh",
+     "value": "감소"
+    }
+   ]
+  },
+  {
+   "node_id": "n.pituitary_axis.9",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "커진다",
+    "increase"
+   ],
+   "prompt": "[임상 예측] 갑상샘 자체의 기능이 떨어지면(일차 저하) TSH 수치는?",
+   "reason_prompt": "[임상 예측] 되먹임 억제가 사라지면 TSH는?",
+   "explanation": "일차 갑상샘기능저하에서는 TSH가 증가한다.",
+   "hint": "억제가 풀리면",
+   "anatomical_id": "fu.pituitary.anterior_lobe",
+   "checkpoint_id": "cp.pituitary_axis.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS2 p211"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "th",
+     "value": "낮음(일차 저하)"
+    },
+    {
+     "type": "set_variable",
+     "var": "tsh",
+     "value": "증가"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.pituitary_axis.1",
+   "source_node": "n.pituitary_axis.1",
+   "target_node": "n.pituitary_axis.2",
+   "path_id": "p.pituitary_axis.1",
+   "checkpoint_id": "cp.pituitary_axis.2",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.2"
+  },
+  {
+   "edge_id": "e.pituitary_axis.2",
+   "source_node": "n.pituitary_axis.2",
+   "target_node": "n.pituitary_axis.3",
+   "path_id": "p.pituitary_axis.2",
+   "checkpoint_id": "cp.pituitary_axis.3",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.3"
+  },
+  {
+   "edge_id": "e.pituitary_axis.3",
+   "source_node": "n.pituitary_axis.3",
+   "target_node": "n.pituitary_axis.4",
+   "path_id": "p.pituitary_axis.3",
+   "checkpoint_id": "cp.pituitary_axis.4",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.4"
+  },
+  {
+   "edge_id": "e.pituitary_axis.4",
+   "source_node": "n.pituitary_axis.4",
+   "target_node": "n.pituitary_axis.5",
+   "path_id": "p.pituitary_axis.4",
+   "checkpoint_id": "cp.pituitary_axis.5",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.5"
+  },
+  {
+   "edge_id": "e.pituitary_axis.5",
+   "source_node": "n.pituitary_axis.5",
+   "target_node": "n.pituitary_axis.6",
+   "path_id": "p.pituitary_axis.5",
+   "checkpoint_id": "cp.pituitary_axis.6",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.6"
+  },
+  {
+   "edge_id": "e.pituitary_axis.6",
+   "source_node": "n.pituitary_axis.6",
+   "target_node": "n.pituitary_axis.7",
+   "path_id": "p.pituitary_axis.6",
+   "checkpoint_id": "cp.pituitary_axis.7",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.7"
+  },
+  {
+   "edge_id": "e.pituitary_axis.7",
+   "source_node": "n.pituitary_axis.7",
+   "target_node": "n.pituitary_axis.8",
+   "path_id": "p.pituitary_axis.7",
+   "checkpoint_id": "cp.pituitary_axis.8",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.8"
+  },
+  {
+   "edge_id": "e.pituitary_axis.8",
+   "source_node": "n.pituitary_axis.8",
+   "target_node": "n.pituitary_axis.9",
+   "path_id": "p.pituitary_axis.8",
+   "checkpoint_id": "cp.pituitary_axis.9",
+   "duration": 1500,
+   "timeline_id": "tl.pituitary_axis.9"
+  }
+ ],
+ "complete": {
+  "node": "n.pituitary_axis.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

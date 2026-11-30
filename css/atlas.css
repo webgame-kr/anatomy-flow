@@ -249,3 +249,12 @@ body.quiz-on #info-actions { display: none; }
 /* STEP 05-F: 미세 장면 배지를 왼쪽 아래로(관찰 수준 경로와 겹치지 않게) */
 .micro-badge { top: auto; bottom: 92px; }
 @media (max-width: 600px) { .micro-badge { bottom: 84px; max-width: 70%; font-size: 11px; } }
+
+/* STEP 05-G 다중 선택 */
+#multi-box { position: absolute; left: 12px; bottom: 96px; width: min(340px, calc(100% - 24px)); max-height: 46%; overflow: auto; background: var(--panel, #fff); color: var(--ink, #1b1f24); border: 1px solid var(--line, #d7dbe0); border-radius: 10px; padding: 8px 10px; z-index: 6; box-shadow: 0 4px 14px rgba(0,0,0,.18); font-size: 13px; }
+#multi-box .mh { display: flex; gap: 6px; align-items: center; } #multi-box .mh b { flex: 1; }
+#multi-box ul { list-style: none; margin: 6px 0; padding: 0; } #multi-box li { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line, #e4e7eb); }
+#multi-box li button:first-child { flex: 1; text-align: left; background: none; border: 0; padding: 6px 2px; color: inherit; } #multi-box li small { color: var(--muted, #667); }
+#multi-box .mb { display: flex; flex-wrap: wrap; gap: 4px; } #multi-box button { min-height: 32px; } #multi-box .mc { overflow-x: auto; } #multi-box table { border-collapse: collapse; margin-top: 6px; } #multi-box th, #multi-box td { border: 1px solid var(--line, #e4e7eb); padding: 3px 6px; text-align: left; font-weight: 400; } #multi-box thead th { font-weight: 600; }
+.s-row input.ms { margin: 0 4px 0 0; width: 18px; height: 18px; }
+@media (max-width: 760px) { #multi-box { bottom: 120px; max-height: 34%; } #multi-box button { min-height: 44px; } }

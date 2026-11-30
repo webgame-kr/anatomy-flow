@@ -1,0 +1,206 @@
+{
+ "scene_id": "micro:fu.uterus_section",
+ "scene_name": "자궁·자궁관·난소 단면 — uterus, uterine tube and ovary, opened",
+ "level": "ORGAN_PART",
+ "anatomical_system": "reproductive",
+ "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면; 교육용 개념 모델(정상 비임신). 근거: 교재 그림 19-10(난포 발달)·19-11(자궁 벽 층·자궁관·인대·혈관). 난포 발달 단계는 한 난소에 모두 표시했다(실제 동시 존재 아님)",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.uterus_section.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.uterus_section.anchors.json",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.uterus_section",
+  "level": "ORGAN_PART",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-uterus-section",
+   "url": "assets/anatomy/micro/functional-units/fu.uterus_section.glb",
+   "load": "lazy",
+   "layers": [
+    "uterine_layers",
+    "uterine_regions",
+    "uterine_space",
+    "vagina",
+    "tubes",
+    "ovary",
+    "ligaments",
+    "broad",
+    "uterine_vessels"
+   ],
+   "bytes": 143468,
+   "triangles": 36116
+  }
+ ],
+ "layers": [
+  {
+   "id": "uterine_layers",
+   "name_ko": "자궁벽 층",
+   "groups": [
+    "uterine_layers"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "uterine_regions",
+   "name_ko": "자궁 부위",
+   "groups": [
+    "uterine_regions"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "uterine_space",
+   "name_ko": "자궁안",
+   "groups": [
+    "uterine_space"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "vagina",
+   "name_ko": "질",
+   "groups": [
+    "vagina"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "tubes",
+   "name_ko": "자궁관",
+   "groups": [
+    "tubes"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 10
+  },
+  {
+   "id": "ovary",
+   "name_ko": "난소",
+   "groups": [
+    "ovary"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 11
+  },
+  {
+   "id": "ligaments",
+   "name_ko": "인대",
+   "groups": [
+    "ligaments"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 6
+  },
+  {
+   "id": "broad",
+   "name_ko": "자궁넓은인대",
+   "groups": [
+    "broad"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "uterine_vessels",
+   "name_ko": "자궁·난소 혈관",
+   "groups": [
+    "uterine_vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 8
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

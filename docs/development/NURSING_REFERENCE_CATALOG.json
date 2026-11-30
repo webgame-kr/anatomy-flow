@@ -7,8 +7,8 @@
   "scanned_image_only_files": 9,
   "unreadable_files": 1,
   "duplicate_files": 0,
-  "read_in_detail": 24,
-  "transcripts_found": 1
+  "read_in_detail": 33,
+  "transcripts_found": 2
  },
  "aliases": {
   "R.A16": {
@@ -154,6 +154,60 @@
    "label": "건강사정 강의: 신경계 1",
    "source_type": "LECTURE",
    "subject": "건강사정"
+  },
+  "R.AS1": {
+   "reference_id": "ref.33a9871d7a",
+   "label": "성인간호학 교재(스캔): 신장·근골격",
+   "source_type": "TEXTBOOK",
+   "subject": "성인간호학"
+  },
+  "R.AS2": {
+   "reference_id": "ref.2c3bbf82f8",
+   "label": "성인간호학 교재(스캔): 내분비",
+   "source_type": "TEXTBOOK",
+   "subject": "성인간호학"
+  },
+  "R.F2": {
+   "reference_id": "ref.4081633fa1",
+   "label": "기본간호학2 교재(스캔)",
+   "source_type": "TEXTBOOK",
+   "subject": "기본간호학"
+  },
+  "R.HK": {
+   "reference_id": "ref.991e625525",
+   "label": "핵심건강사정 교재(스캔)",
+   "source_type": "TEXTBOOK",
+   "subject": "건강사정"
+  },
+  "R.AG": {
+   "reference_id": "ref.8c0feeb7c3",
+   "label": "성인간호학 상권 교재(스캔)",
+   "source_type": "TEXTBOOK",
+   "subject": "성인간호학"
+  },
+  "R.P5": {
+   "reference_id": "ref.50b7b110ba",
+   "label": "약리학 강의: 항암제·내분비계 약물",
+   "source_type": "LECTURE",
+   "subject": "약리학"
+  },
+  "R.HA11": {
+   "reference_id": "ref.869067d3c6",
+   "label": "건강사정 강의: 생식기계",
+   "source_type": "LECTURE",
+   "subject": "건강사정"
+  },
+  "R.TM": {
+   "reference_id": "ref.df4fa48e07",
+   "label": "간호생리학 강의: 대사와 체온조절",
+   "source_type": "LECTURE",
+   "subject": "생리학"
+  },
+  "R.ER": {
+   "reference_id": "ref.450ccbd9a4",
+   "label": "내분비·생식 생리 강의 기록",
+   "source_type": "LECTURE_TRANSCRIPT",
+   "subject": "생리학"
   }
  },
  "files": [
@@ -285,16 +339,16 @@
   },
   {
    "reference_id": "ref.8c0feeb7c3",
-   "alias": null,
+   "alias": "R.AG",
    "subject": "성인간호학",
-   "source_type": "TEXTBOOK_SCAN",
-   "label": null,
+   "source_type": "TEXTBOOK",
+   "label": "성인간호학 상권 교재(스캔)",
    "pages": 422,
    "text_pages": 0,
    "image_pages": 422,
    "text_status": "SCANNED_IMAGE_ONLY",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -761,16 +815,16 @@
   },
   {
    "reference_id": "ref.4081633fa1",
-   "alias": null,
+   "alias": "R.F2",
    "subject": "기본간호학",
-   "source_type": "TEXTBOOK_SCAN",
-   "label": null,
+   "source_type": "TEXTBOOK",
+   "label": "기본간호학2 교재(스캔)",
    "pages": 296,
    "text_pages": 0,
    "image_pages": 296,
    "text_status": "SCANNED_IMAGE_ONLY",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -957,16 +1011,16 @@
   },
   {
    "reference_id": "ref.869067d3c6",
-   "alias": null,
+   "alias": "R.HA11",
    "subject": "건강사정",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "건강사정 강의: 생식기계",
    "pages": 51,
    "text_pages": 44,
    "image_pages": 51,
    "text_status": "TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -1097,16 +1151,16 @@
   },
   {
    "reference_id": "ref.991e625525",
-   "alias": null,
+   "alias": "R.HK",
    "subject": "건강사정",
-   "source_type": "TEXTBOOK_SCAN",
-   "label": null,
+   "source_type": "TEXTBOOK",
+   "label": "핵심건강사정 교재(스캔)",
    "pages": 484,
    "text_pages": 0,
    "image_pages": 484,
    "text_status": "SCANNED_IMAGE_ONLY",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -1209,16 +1263,16 @@
   },
   {
    "reference_id": "ref.50b7b110ba",
-   "alias": null,
+   "alias": "R.P5",
    "subject": "약리학",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "약리학 강의: 항암제·내분비계 약물",
    "pages": 71,
    "text_pages": 61,
    "image_pages": 35,
    "text_status": "TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -1279,16 +1333,16 @@
   },
   {
    "reference_id": "ref.df4fa48e07",
-   "alias": null,
+   "alias": "R.TM",
    "subject": "간호생리학(기초간호과학)",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE",
+   "label": "간호생리학 강의: 대사와 체온조절",
    "pages": 50,
    "text_pages": 41,
    "image_pages": 41,
    "text_status": "TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -1377,16 +1431,16 @@
   },
   {
    "reference_id": "ref.450ccbd9a4",
-   "alias": null,
+   "alias": "R.ER",
    "subject": "간호생리학(기초간호과학)",
-   "source_type": "LECTURE_OR_MATERIAL",
-   "label": null,
+   "source_type": "LECTURE_TRANSCRIPT",
+   "label": "내분비·생식 생리 강의 기록",
    "pages": 11,
    "text_pages": 11,
    "image_pages": 0,
    "text_status": "TEXT",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
@@ -1419,30 +1473,30 @@
   },
   {
    "reference_id": "ref.33a9871d7a",
-   "alias": null,
+   "alias": "R.AS1",
    "subject": "스캔(교재 추정)",
-   "source_type": "TEXTBOOK_SCAN",
-   "label": null,
+   "source_type": "TEXTBOOK",
+   "label": "성인간호학 교재(스캔): 신장·근골격",
    "pages": 411,
    "text_pages": 0,
    "image_pages": 1,
    "text_status": "SCANNED_IMAGE_ONLY",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   },
   {
    "reference_id": "ref.2c3bbf82f8",
-   "alias": null,
+   "alias": "R.AS2",
    "subject": "스캔(교재 추정)",
-   "source_type": "TEXTBOOK_SCAN",
-   "label": null,
+   "source_type": "TEXTBOOK",
+   "label": "성인간호학 교재(스캔): 내분비",
    "pages": 412,
    "text_pages": 0,
    "image_pages": 1,
    "text_status": "SCANNED_IMAGE_ONLY",
    "duplicate": false,
-   "read_in_05c_plus": false,
+   "read_in_05c_plus": true,
    "issue": null
   }
  ]

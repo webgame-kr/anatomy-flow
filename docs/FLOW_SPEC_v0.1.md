@@ -628,3 +628,11 @@ Play URL 추가: `from=atlas`, `anatomical_id`, `mechanism_id`, `return`(explore
 `content/visual/`: `material-library.json`(rules: scope·match·tissue, materials), `lighting-presets.json`(key·fill·rim·hemi·exposure·ao), `visual-presets.json`(color_mode·lighting·background·ghost·section_cap), `quality-profiles.json`(detail·soft·post·ao·outline·samples·shadows), `camera-presets.json`, `motion-demos.json`(scene, effects: particles·signal·breathe·peristalsis·squeeze·clip).
 URL: `?preset=realistic|educational|section|flow|microscopic|molecular|pathology`, `?quality=low|medium|high|ultra|auto`, `?visual=off`.
 시각 데이터는 해부 ID·모델·생리 상태·학습 판정을 바꾸지 않는다.
+
+## 14. 용어·경량 콘텐츠 데이터 (STEP 05-G)
+
+- `content/anatomy/terminology/atlas-terms.json` `terms[id]`: `s` 표준 한글 · `t` 교재 용어 · `c` 임상·옛 용어 · `l` 옛 용어들 · `x` 외부 이름 · `cf` 근거가 확인된 이름 · `la` 라틴어 · `las` 라틴어 출처 · `ta98` · `se` 영어 동의어 · `st` 상태들 · `src` 근거 별칭. 검색용이며 학습 정답 허용과 다르다.
+- 학습 장면(`content/lessons/flow/*/scene.json`): `assets[].fit.size`·`position`으로 여러 확대 모형을 나란히 놓는다. 경로 점은 `object_local`만 쓴다(좌표를 손으로 적지 않음). 객체 ID는 `자산/노드`(소문자).
+- 수업 추가 필드: `mechanism_id, objectives, subjects, limits, required_models, evidence_refs`. 기존 수업에는 없어도 된다.
+- 퀴즈 문제: `difficulty` 1~3, 유형 `term`·`system`·`mechanism` 추가, `make({level})`.
+- URL: `?term=both|textbook|standard|clinical|english`.

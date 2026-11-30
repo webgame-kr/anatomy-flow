@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.growth_plate",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.growth_plate.1",
+   "name_ko": "골단 → 휴지 영역",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/epiphysis",
+     "position": [
+      -0.0272,
+      0.6792,
+      0.105
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_resting",
+     "position": [
+      0.0,
+      0.48333,
+      0.15
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.growth_plate.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.growth_plate.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "휴지 영역",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.growth_plate.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.growth_plate.2",
+   "name_ko": "휴지 영역 → 증식 영역",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_resting",
+     "position": [
+      0.0,
+      0.48333,
+      0.15
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_proliferative",
+     "position": [
+      0.0,
+      0.28333,
+      0.15
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.growth_plate.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증식 영역",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.growth_plate.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.growth_plate.3",
+   "name_ko": "증식 영역 → 비대 영역",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_proliferative",
+     "position": [
+      0.0,
+      0.28333,
+      0.15
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_hypertrophic",
+     "position": [
+      0.0,
+      0.01667,
+      0.15
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.growth_plate.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "비대 영역",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.growth_plate.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.growth_plate.4",
+   "name_ko": "비대 영역 → 석회화 영역",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_hypertrophic",
+     "position": [
+      0.0,
+      0.01667,
+      0.15
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_calcified",
+     "position": [
+      0.0,
+      -0.14167,
+      0.15
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.growth_plate.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "석회화 영역",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.growth_plate.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.growth_plate.5",
+   "name_ko": "석회화 영역 → 혈관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/chondro_calcified",
+     "position": [
+      0.0,
+      -0.14167,
+      0.15
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/vascular_invasion",
+     "position": [
+      0.0,
+      -0.25,
+      0.15
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.growth_plate.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "혈관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.growth_plate.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.growth_plate.6",
+   "name_ko": "혈관 → 뼈모세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/vascular_invasion",
+     "position": [
+      0.0,
+      -0.25,
+      0.15
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/metaphysis",
+     "position": [
+      0.0005,
+      -0.4254,
+      0.0707
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.growth_plate.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "뼈모세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.growth_plate.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.growth_plate.7",
+   "name_ko": "뼈모세포 → 뼈끝선",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/metaphysis",
+     "position": [
+      0.0005,
+      -0.4254,
+      0.0707
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-growth-plate/epiphyseal_line",
+     "position": [
+      1.0667,
+      0.18,
+      0.105
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.growth_plate.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "뼈끝선",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.pituitary_axis",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.pituitary_axis.1",
+   "name_ko": "시상하부 → TRH",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/hypothalamus_floor",
+     "position": [
+      0.2667,
+      2.1333,
+      0.6067
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/primary_capillaries",
+     "position": [
+      0.36667,
+      1.86667,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.pituitary_axis.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "TRH",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pituitary_axis.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pituitary_axis.2",
+   "name_ko": "TRH → 문맥",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/primary_capillaries",
+     "position": [
+      0.36667,
+      1.86667,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/hypophyseal_portal_veins",
+     "position": [
+      0.0205,
+      1.0596,
+      0.1222
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "문맥",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pituitary_axis.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pituitary_axis.3",
+   "name_ko": "문맥 → 앞엽",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/hypophyseal_portal_veins",
+     "position": [
+      0.0205,
+      1.0596,
+      0.1222
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/secondary_capillaries",
+     "position": [
+      -0.56667,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "앞엽",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pituitary_axis.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pituitary_axis.4",
+   "name_ko": "앞엽 → TSH",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/secondary_capillaries",
+     "position": [
+      -0.56667,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/secondary_capillaries",
+     "position": [
+      -0.564,
+      0.0005,
+      0.5473
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "TSH",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pituitary_axis.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pituitary_axis.5",
+   "name_ko": "TSH → 소포세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/secondary_capillaries",
+     "position": [
+      -0.564,
+      0.0005,
+      0.5473
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/colloid_0",
+     "position": [
+      -0.0,
+      0.0,
+      0.3183
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "소포세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pituitary_axis.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pituitary_axis.6",
+   "name_ko": "소포세포 → 갑상샘호르몬",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/colloid_0",
+     "position": [
+      -0.0,
+      0.0,
+      0.3183
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
+     "position": [
+      -0.045,
+      0.0013,
+      0.9093
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "갑상샘호르몬",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pituitary_axis.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pituitary_axis.7",
+   "name_ko": "갑상샘호르몬 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
+     "position": [
+      -0.045,
+      0.0013,
+      0.9093
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/anterior_lobe",
+     "position": [
+      -0.5667,
+      0.0,
+      0.63
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pituitary_axis.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pituitary_axis.8",
+   "name_ko": "감소 → 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/anterior_lobe",
+     "position": [
+      -0.5667,
+      0.0,
+      0.63
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-pituitary/secondary_capillaries",
+     "position": [
+      -0.56667,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pituitary_axis.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

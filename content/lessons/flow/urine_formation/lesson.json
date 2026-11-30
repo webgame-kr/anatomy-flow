@@ -1,0 +1,493 @@
+{
+ "version": 2,
+ "id": "mx.urine_formation",
+ "content_version": "1.0.0",
+ "title": "소변 생성: 여과·재흡수·분비에서 요관까지",
+ "system": "비뇨기계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/urine_formation/scene.json",
+  "animations": "content/lessons/flow/urine_formation/animations.json"
+ },
+ "actor_id": "act.urine_formation",
+ "start": "n.urine_formation.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "fluid": "혈장",
+  "net": "-"
+ },
+ "variable_labels": {
+  "fluid": "지금 액체",
+  "net": "여과압"
+ },
+ "mechanism_id": "mx.E_urine_formation",
+ "objectives": [
+  "여과액이 사구체에서 만들어져 세관을 지나며 바뀌고 콩팥깔때기로 나가는 순서를 설명한다."
+ ],
+ "subjects": [
+  "해부학",
+  "생리학",
+  "성인간호학"
+ ],
+ "limits": "여과율·농도를 계산하지 않는다(교재 예시 압력만 설명). HRA 콩팥과 네프론 모형은 크기·좌표가 이어져 있지 않다.",
+ "required_models": [
+  "fu.renal_corpuscle",
+  "fu.nephron",
+  "fu.kidney_hra"
+ ],
+ "evidence_refs": [
+  "R.AS1 p146, p148",
+  "R.AS1 p148",
+  "R.AS1 p148–149",
+  "R.U p2",
+  "R.U p21",
+  "R.U p8",
+  "R.U p8–11"
+ ],
+ "verification_note": "학습 목표: 여과액이 사구체에서 만들어져 세관을 지나며 바뀌고 콩팥깔때기로 나가는 순서를 설명한다. 제한: 여과율·농도를 계산하지 않는다(교재 예시 압력만 설명). HRA 콩팥과 네프론 모형은 크기·좌표가 이어져 있지 않다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.AS1 p146, p148, R.AS1 p148, R.AS1 p148–149, R.U p2, R.U p21, R.U p8, R.U p8–11",
+ "nodes": [
+  {
+   "node_id": "n.urine_formation.1",
+   "name_ko": "들세동맥",
+   "name_en": "afferent arteriole",
+   "accepted_answers": [
+    "들세동맥",
+    "수입소동맥",
+    "수입세동맥",
+    "afferent arteriole"
+   ],
+   "prompt": "혈액이 사구체로 들어오는 혈관은?",
+   "reason_prompt": "사구체 앞의 세동맥은?",
+   "explanation": "들세동맥의 높은 압력과 날세동맥의 높은 저항이 사구체 압력을 유지한다.",
+   "hint": "들어오는",
+   "anatomical_id": "fu.renal_corpuscle.afferent",
+   "checkpoint_id": "cp.urine_formation.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p148",
+     "R.U p8"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.urine_formation.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.urine_formation.2",
+   "name_ko": "사구체",
+   "name_en": "glomerulus",
+   "accepted_answers": [
+    "사구체",
+    "토리",
+    "glomerulus"
+   ],
+   "prompt": "여과가 일어나는 모세혈관 덩어리는?",
+   "reason_prompt": "모세혈관압이 다른 모세혈관보다 높은 여과 장소는?",
+   "explanation": "교재 예시에서 사구체 모세혈관압은 45 mmHg로 다른 모세혈관(15~20)보다 높다.",
+   "hint": "실타래",
+   "anatomical_id": "fu.renal_corpuscle.glomerulus",
+   "checkpoint_id": "cp.urine_formation.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p148"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urine_formation.3",
+   "name_ko": "10",
+   "name_en": "10 mmhg",
+   "accepted_answers": [
+    "10",
+    "10mmhg",
+    "10 mmhg",
+    "십"
+   ],
+   "prompt": "[계산] 사구체압 45, 교질삼투압 25, 보우만주머니압 10 mmHg일 때 순여과압은 몇 mmHg?",
+   "reason_prompt": "[계산] 밀어내는 힘에서 붙잡는 두 힘을 빼면?",
+   "explanation": "45 − (25 + 10) = 10 mmHg. 교재 그림의 예시 값이다.",
+   "hint": "45 − 25 − 10",
+   "anatomical_id": "fu.renal_corpuscle.bowman_space",
+   "checkpoint_id": "cp.urine_formation.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p148"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "net",
+     "value": "10 mmHg(교재 예시)"
+    },
+    {
+     "type": "set_variable",
+     "var": "fluid",
+     "value": "여과액"
+    }
+   ]
+  },
+  {
+   "node_id": "n.urine_formation.4",
+   "name_ko": "토리쪽곱슬세관",
+   "name_en": "proximal tubule",
+   "accepted_answers": [
+    "토리쪽곱슬세관",
+    "근위곱슬세관",
+    "근위세뇨관",
+    "토리쪽세관",
+    "근위세관",
+    "proximal convoluted tubule",
+    "proximal tubule"
+   ],
+   "prompt": "여과액의 약 65%를 다시 흡수하는 세관은?",
+   "reason_prompt": "재흡수가 가장 많은 부위는?",
+   "explanation": "토리쪽곱슬세관에서 총여과액의 약 65%가 재흡수된다. 포도당·아미노산도 여기서 재흡수된다.",
+   "hint": "사구체에 가까운",
+   "anatomical_id": "fu.nephron.pct_0",
+   "checkpoint_id": "cp.urine_formation.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p148–149",
+     "R.U p8–11"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urine_formation.5",
+   "name_ko": "헨레고리",
+   "name_en": "loop of henle",
+   "accepted_answers": [
+    "헨레고리",
+    "헨레 고리",
+    "콩팥세관고리",
+    "헨레루프",
+    "loop of henle"
+   ],
+   "prompt": "속질로 내려갔다 올라오며 물과 염분을 따로 재흡수하는 부분은?",
+   "reason_prompt": "내림다리는 물, 오름다리는 Na⁺·Cl⁻을 재흡수하는 구조는?",
+   "explanation": "내림가는다리는 물, 오름다리는 Na⁺·Cl⁻을 재흡수한다.",
+   "hint": "U자 모양",
+   "anatomical_id": "fu.nephron.turn_1",
+   "checkpoint_id": "cp.urine_formation.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p148–149"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urine_formation.6",
+   "name_ko": "알도스테론",
+   "name_en": "aldosterone",
+   "accepted_answers": [
+    "알도스테론",
+    "aldosterone"
+   ],
+   "prompt": "먼쪽세관·집합관에서 Na⁺ 재흡수와 K⁺ 배설을 늘리는 호르몬은?",
+   "reason_prompt": "RAAS의 마지막 호르몬으로 Na⁺을 붙잡는 것은?",
+   "explanation": "알도스테론은 Na⁺을 재흡수하고 K⁺을 배출하게 한다.",
+   "hint": "부신겉질 호르몬",
+   "anatomical_id": "fu.nephron.dct_1",
+   "checkpoint_id": "cp.urine_formation.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p148"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urine_formation.7",
+   "name_ko": "항이뇨호르몬",
+   "name_en": "antidiuretic hormone",
+   "accepted_answers": [
+    "항이뇨호르몬",
+    "adh",
+    "바소프레신",
+    "vasopressin",
+    "antidiuretic hormone"
+   ],
+   "prompt": "집합관의 물 재흡수를 늘려 소변을 진하게 하는 호르몬은?",
+   "reason_prompt": "뇌하수체 뒤엽에서 나와 집합관에 작용하는 호르몬은?",
+   "explanation": "ADH가 있으면 집합관에서 물이 더 많이 재흡수된다.",
+   "hint": "이뇨를 막는",
+   "anatomical_id": "fu.nephron.collecting_duct",
+   "checkpoint_id": "cp.urine_formation.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p146, p148",
+     "R.U p21"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "fluid",
+     "value": "농축된 소변"
+    }
+   ]
+  },
+  {
+   "node_id": "n.urine_formation.8",
+   "name_ko": "콩팥유두",
+   "name_en": "renal papilla",
+   "accepted_answers": [
+    "콩팥유두",
+    "신장유두",
+    "신유두",
+    "renal papilla"
+   ],
+   "prompt": "집합관의 소변이 흘러나오는, 피라미드의 끝은?",
+   "reason_prompt": "작은콩팥잔이 감싸는 피라미드 끝은?",
+   "explanation": "소변은 콩팥유두에서 작은콩팥잔으로 떨어진다.",
+   "hint": "피라미드의 뾰족한 끝",
+   "anatomical_id": "fu.kidney_hra.papilla_e",
+   "checkpoint_id": "cp.urine_formation.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.U p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urine_formation.9",
+   "name_ko": "작은콩팥잔",
+   "name_en": "minor calyx",
+   "accepted_answers": [
+    "작은콩팥잔",
+    "소신배",
+    "작은술잔",
+    "minor calyx"
+   ],
+   "prompt": "유두를 감싸 소변을 처음 받는 술잔 모양 구조는?",
+   "reason_prompt": "큰콩팥잔으로 모이기 전 단계는?",
+   "explanation": "작은콩팥잔 → 큰콩팥잔 → 콩팥깔때기 순으로 모인다.",
+   "hint": "작은 잔",
+   "anatomical_id": "fu.kidney_hra.minor_calyx",
+   "checkpoint_id": "cp.urine_formation.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.U p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urine_formation.10",
+   "name_ko": "콩팥깔때기",
+   "name_en": "renal pelvis",
+   "accepted_answers": [
+    "콩팥깔때기",
+    "신우",
+    "renal pelvis"
+   ],
+   "prompt": "콩팥잔이 모여 요관으로 이어지는 깔때기는?",
+   "reason_prompt": "요관 바로 앞의 공간은?",
+   "explanation": "콩팥깔때기에서 요관으로 이어진다.",
+   "hint": "깔때기",
+   "anatomical_id": "fu.kidney_hra.pelvis",
+   "checkpoint_id": "cp.urine_formation.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.U p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urine_formation.11",
+   "name_ko": "요관",
+   "name_en": "ureter",
+   "accepted_answers": [
+    "요관",
+    "ureter"
+   ],
+   "prompt": "콩팥깔때기에서 방광으로 소변을 나르는 관은?",
+   "reason_prompt": "연동운동으로 소변을 방광에 보내는 관은?",
+   "explanation": "요관을 지나 방광에 모인다.",
+   "hint": "방광으로 가는 관",
+   "anatomical_id": "fu.kidney_hra.ureter",
+   "checkpoint_id": "cp.urine_formation.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.U p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "fluid",
+     "value": "소변"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.urine_formation.1",
+   "source_node": "n.urine_formation.1",
+   "target_node": "n.urine_formation.2",
+   "path_id": "p.urine_formation.1",
+   "checkpoint_id": "cp.urine_formation.2",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.2"
+  },
+  {
+   "edge_id": "e.urine_formation.2",
+   "source_node": "n.urine_formation.2",
+   "target_node": "n.urine_formation.3",
+   "path_id": "p.urine_formation.2",
+   "checkpoint_id": "cp.urine_formation.3",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.3"
+  },
+  {
+   "edge_id": "e.urine_formation.3",
+   "source_node": "n.urine_formation.3",
+   "target_node": "n.urine_formation.4",
+   "path_id": "p.urine_formation.3",
+   "checkpoint_id": "cp.urine_formation.4",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.4"
+  },
+  {
+   "edge_id": "e.urine_formation.4",
+   "source_node": "n.urine_formation.4",
+   "target_node": "n.urine_formation.5",
+   "path_id": "p.urine_formation.4",
+   "checkpoint_id": "cp.urine_formation.5",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.5"
+  },
+  {
+   "edge_id": "e.urine_formation.5",
+   "source_node": "n.urine_formation.5",
+   "target_node": "n.urine_formation.6",
+   "path_id": "p.urine_formation.5",
+   "checkpoint_id": "cp.urine_formation.6",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.6"
+  },
+  {
+   "edge_id": "e.urine_formation.6",
+   "source_node": "n.urine_formation.6",
+   "target_node": "n.urine_formation.7",
+   "path_id": "p.urine_formation.6",
+   "checkpoint_id": "cp.urine_formation.7",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.7"
+  },
+  {
+   "edge_id": "e.urine_formation.7",
+   "source_node": "n.urine_formation.7",
+   "target_node": "n.urine_formation.8",
+   "path_id": "p.urine_formation.7",
+   "checkpoint_id": "cp.urine_formation.8",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.8"
+  },
+  {
+   "edge_id": "e.urine_formation.8",
+   "source_node": "n.urine_formation.8",
+   "target_node": "n.urine_formation.9",
+   "path_id": "p.urine_formation.8",
+   "checkpoint_id": "cp.urine_formation.9",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.9"
+  },
+  {
+   "edge_id": "e.urine_formation.9",
+   "source_node": "n.urine_formation.9",
+   "target_node": "n.urine_formation.10",
+   "path_id": "p.urine_formation.9",
+   "checkpoint_id": "cp.urine_formation.10",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.10"
+  },
+  {
+   "edge_id": "e.urine_formation.10",
+   "source_node": "n.urine_formation.10",
+   "target_node": "n.urine_formation.11",
+   "path_id": "p.urine_formation.10",
+   "checkpoint_id": "cp.urine_formation.11",
+   "duration": 1500,
+   "timeline_id": "tl.urine_formation.11"
+  }
+ ],
+ "complete": {
+  "node": "n.urine_formation.11"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

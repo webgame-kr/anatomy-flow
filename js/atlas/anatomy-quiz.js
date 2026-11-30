@@ -4,7 +4,8 @@
 import { SYSTEM_KO } from './atlas-search.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const TYPE_KO = { identify: '이름 쓰기', locate: '3D에서 찾기', choice: '이름 고르기', relation: '연결 관계', sequence: '이동 순서', function: '기능', pathology: '정상·병태' };
+const LEVEL_KO = { 1: '기초', 2: '중급', 3: '고급' };
+const TYPE_KO = { identify: '이름 쓰기', locate: '3D에서 찾기', choice: '이름 고르기', term: '영어 → 한글', system: '계통 구분', mechanism: '기전·임상 추론', relation: '연결 관계', sequence: '이동 순서', function: '기능', pathology: '정상·병태' };
 const REGION_KO = { head_neck: '머리·목', thorax: '가슴', abdomen: '배', pelvis: '골반', upper_limb: '팔', lower_limb: '다리' };
 
 export function createAnatomyQuiz({ E, state, learning, infoPanel, root, banner, renderInfo, renderLayers, log }) {
@@ -47,11 +48,12 @@ export function createAnatomyQuiz({ E, state, learning, infoPanel, root, banner,
         <optgroup label="계통">${systems.map((s) => `<option value="system:${s}">${esc(SYSTEM_KO[s] || s)}</option>`).join('')}</optgroup>
         <optgroup label="영역">${Object.entries(REGION_KO).map(([k, v]) => `<option value="region:${k}">${v}</option>`).join('')}</optgroup>
         <optgroup label="내 목록"><option value="fav" ${favs ? '' : 'disabled'}>즐겨찾기 (${favs})</option><option value="wrong" ${wrong ? '' : 'disabled'}>오답 구조 (${wrong})</option></optgroup></select></label>`}
+      <label>난이도 <select class="qz-lv"><option value="0">전체</option><option value="1">1 기초 — 대표 장기·계통·용어</option><option value="2">2 중급 — 세부 구조·혈관·신경·흐름·기능</option><option value="3">3 고급 — 긴 경로·기전 예측·병태·임상</option></select></label>
       <fieldset><legend>문제 유형</legend><div class="grid2">${Object.entries(TYPE_KO).map(([k, v]) => `<label class="chk"><input type="checkbox" value="${k}" checked> ${v}</label>`).join('')}</div></fieldset>
       <div class="row"><label>문제 수 <select class="qz-n"><option>5</option><option selected>10</option><option>20</option></select></label><button type="button" class="qz-go primary">시작</button></div>
       <p class="qz-msg note" role="status"></p>
       ${last.length ? `<p class="note">최근 결과: ${last.map((q) => `${q.right}/${q.total}`).join(' · ')}</p>` : ''}
-      <p class="note">한글 이름이 확정된 구조 ${learning.quiz.structures.length}개와 교재·강의 관계로 만든 문제입니다. 모델이 없는 구조는 3D 찾기 문제에 쓰지 않습니다.</p>`;
+      <p class="note">한글 이름의 근거가 있는 구조 ${learning.quiz.structures.length}개, 교재·강의 관계, 학습 기전으로 만든 문제입니다. 모델이 없는 구조는 3D 찾기 문제에 쓰지 않습니다.</p>`;
     root.querySelector('.qz-x').addEventListener('click', close);
     root.querySelector('.qz-go').addEventListener('click', start);
     const side = root.closest('.ex-side');
@@ -78,7 +80,7 @@ export function createAnatomyQuiz({ E, state, learning, infoPanel, root, banner,
     try {
       const scope = scopeOf();
       await ready();
-      const r = await E.client.call('anatomy_quiz.make', { scope, types, count: n });
+      const r = await E.client.call('anatomy_quiz.make', { scope, types, count: n, level: Number(root.querySelector('.qz-lv').value) });
       if (my !== session) return;
       if (!r.ok) { msg.textContent = r.message; return; }
       if (E.exploded) E.exploded.restore();
@@ -96,8 +98,8 @@ export function createAnatomyQuiz({ E, state, learning, infoPanel, root, banner,
     unlight();
     E.manager.select(null);
     banner(q.type === 'locate' ? q.text : null);
-    const needsType = q.type === 'identify' || q.type === 'sequence';
-    root.innerHTML = `<h3><span>${TYPE_KO[q.type]}</span> <button type="button" class="qz-x" aria-label="퀴즈 그만두기">그만두기</button></h3><p class="progress">${q.index} / ${q.total}</p><p class="q">${esc(q.text)}</p>
+    const needsType = ['identify', 'sequence', 'term', 'mechanism'].includes(q.type);
+    root.innerHTML = `<h3><span>${TYPE_KO[q.type]} · ${LEVEL_KO[q.difficulty] || ''}</span> <button type="button" class="qz-x" aria-label="퀴즈 그만두기">그만두기</button></h3><p class="progress">${q.index} / ${q.total}</p><p class="q">${esc(q.text)}</p>
       ${needsType ? '<form class="qz-f"><input type="text" autocomplete="off" aria-label="정답 입력"><div class="row"><button class="primary" type="submit">제출</button><button type="button" class="qz-skip">모르겠음</button></div></form>' : ''}
       ${q.choices ? `<div class="choices">${q.choices.map((c) => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
       ${q.type === 'locate' ? '<p class="note">클릭(탭)하면 바로 제출됩니다. 카메라를 돌려 찾아보세요. 3D 선택이 어려우면 왼쪽 "계통" 목록에서 고를 수 있습니다.</p><div class="row"><button type="button" class="qz-skip">모르겠음</button></div>' : ''}
@@ -162,6 +164,7 @@ export function createAnatomyQuiz({ E, state, learning, infoPanel, root, banner,
     await cleanup();
     root.innerHTML = `<h3>결과 <button type="button" class="qz-x" aria-label="퀴즈 닫기">✕</button></h3><p class="q">${s.right} / ${s.total} (${s.rate}%)</p>
       <ul class="plain-list">${Object.entries(s.by_type).map(([k, v]) => `<li>${TYPE_KO[k]}: ${v.right}/${v.total}</li>`).join('')}</ul>
+      <ul class="plain-list">${Object.entries(s.by_level || {}).map(([k, v]) => `<li>난이도 ${LEVEL_KO[k]}: ${v.right}/${v.total}</li>`).join('')}</ul>
       ${s.wrong.length ? `<h4>다시 볼 것</h4><ul class="plain-list">${s.wrong.map((w) => `<li><button class="go" type="button" data-id="${esc(w.target)}">${esc(w.name)}</button></li>`).join('')}</ul>` : '<p>모두 맞혔습니다.</p>'}
       <div class="row"><button type="button" class="qz-again primary">다시 풀기</button></div><p class="note">${saved ? '이 기기에 저장했습니다(서버 저장 없음).' : '저장 공간을 쓸 수 없어 이번 결과는 저장하지 못했습니다.'}</p>`;
     root.querySelector('.qz-x').addEventListener('click', close);

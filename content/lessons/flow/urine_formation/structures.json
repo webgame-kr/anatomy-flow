@@ -1,0 +1,3045 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.renal_corpuscle",
+   "name_ko": "콩팥소체·사구체곁장치",
+   "name_en": "renal corpuscle and juxtaglomerular apparatus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_corpuscle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:glomerulus",
+   "layer_groups": [
+    "fu.renal_corpuscle:glomerulus",
+    "fu.renal_corpuscle:capsule",
+    "fu.renal_corpuscle:vessels",
+    "fu.renal_corpuscle:tubules",
+    "fu.renal_corpuscle:jga",
+    "fu.renal_corpuscle:podocytes"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.renal_corpuscle.glomerulus",
+    "fu.renal_corpuscle.mesangial_cells",
+    "fu.renal_corpuscle.bowman_capsule",
+    "fu.renal_corpuscle.bowman_space",
+    "fu.renal_corpuscle.afferent",
+    "fu.renal_corpuscle.efferent",
+    "fu.renal_corpuscle.pct_start",
+    "fu.renal_corpuscle.distal_tubule",
+    "fu.renal_corpuscle.macula_densa",
+    "fu.renal_corpuscle.jg_cells",
+    "fu.renal_corpuscle.extraglomerular_mesangial",
+    "fu.renal_corpuscle.cells_podocyte"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "glomerular_capillaries"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "mesangial_cells"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "bowman_capsule_parietal"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "bowman_space"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "afferent_arteriole"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "efferent_arteriole"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "proximal_tubule_start"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "distal_tubule_macula"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "macula_densa"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "juxtaglomerular_cells"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "extraglomerular_mesangial_cells"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytecell_body"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocyteprimary_processes"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytepedicels"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytenucleus"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytenucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 14468,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 12
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.glomerulus",
+   "name_ko": "사구체(토리): 모세혈관 고리",
+   "name_en": "glomerulus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:glomerulus",
+   "layer_groups": [
+    "fu.renal_corpuscle:glomerulus"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "glomerular_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4648,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.mesangial_cells",
+   "name_ko": "혈관사이세포(사구체 안, 모세혈관 고리 사이)",
+   "name_en": "mesangial cells",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.mesangial_cell",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:glomerulus",
+   "layer_groups": [
+    "fu.renal_corpuscle:glomerulus"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "mesangial_cells"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 896,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.bowman_capsule",
+   "name_ko": "보우만주머니 벽층(앞쪽 잘라냄)",
+   "name_en": "bowman capsule",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:capsule",
+   "layer_groups": [
+    "fu.renal_corpuscle:capsule"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "bowman_capsule_parietal"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 792,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.bowman_space",
+   "name_ko": "보우만공간(주머니공간, 여과액)",
+   "name_en": "bowman space",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:capsule",
+   "layer_groups": [
+    "fu.renal_corpuscle:capsule"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "bowman_space"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 528,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.afferent",
+   "name_ko": "수입소동맥(들세동맥)",
+   "name_en": "afferent",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_afferent_arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:vessels",
+   "layer_groups": [
+    "fu.renal_corpuscle:vessels"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "afferent_arteriole"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 44,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.efferent",
+   "name_ko": "수출소동맥(날세동맥)",
+   "name_en": "efferent",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_efferent_arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:vessels",
+   "layer_groups": [
+    "fu.renal_corpuscle:vessels"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "efferent_arteriole"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 44,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.pct_start",
+   "name_ko": "토리쪽세관(근위세관) 시작",
+   "name_en": "pct start",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.proximal_convoluted_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:tubules",
+   "layer_groups": [
+    "fu.renal_corpuscle:tubules"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "proximal_tubule_start"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.distal_tubule",
+   "name_ko": "먼쪽세관(원위세관, 혈관극에 닿음)",
+   "name_en": "distal tubule",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.distal_convoluted_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:tubules",
+   "layer_groups": [
+    "fu.renal_corpuscle:tubules"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "distal_tubule_macula"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.macula_densa",
+   "name_ko": "치밀반점(Na⁺ 농도 감지)",
+   "name_en": "macula densa",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.macula_densa",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:jga",
+   "layer_groups": [
+    "fu.renal_corpuscle:jga"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "macula_densa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 224,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.jg_cells",
+   "name_ko": "토리곁세포(사구체곁세포, renin 분비)",
+   "name_en": "jg cells",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:jga",
+   "layer_groups": [
+    "fu.renal_corpuscle:jga"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "juxtaglomerular_cells"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 600,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.extraglomerular_mesangial",
+   "name_ko": "토리밖혈관사이세포(치밀반점 신호 전달)",
+   "name_en": "extraglomerular mesangial",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.extraglomerular_mesangial_cell",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:jga",
+   "layer_groups": [
+    "fu.renal_corpuscle:jga"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "extraglomerular_mesangial_cells"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.renal_corpuscle.cells_podocyte",
+   "name_ko": "발세포(장층 상피, 모세혈관을 감쌈)",
+   "name_en": "podocyte (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.renal_corpuscle:podocytes",
+   "layer_groups": [
+    "fu.renal_corpuscle:podocytes"
+   ],
+   "parent_id": "fu.renal_corpuscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytecell_body"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocyteprimary_processes"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytepedicels"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytenucleus"
+    },
+    {
+     "asset_id": "micro-fu-renal-corpuscle",
+     "node": "arrfurenal_corpusclepodocytenucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-renal-corpuscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5964,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 22개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.podocyte"
+  },
+  {
+   "anatomical_id": "fu.nephron",
+   "name_ko": "콩팥단위(네프론, 피질·수질옆 비교)",
+   "name_en": "nephron",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nephron",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0",
+    "fu.nephron:vessels",
+    "fu.nephron:nephron1",
+    "fu.nephron:collecting",
+    "fu.nephron:reference"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.nephron.corpuscle_0",
+    "fu.nephron.pct_0",
+    "fu.nephron.pst_0",
+    "fu.nephron.dtl_0",
+    "fu.nephron.turn_0",
+    "fu.nephron.tal_0",
+    "fu.nephron.dct_0",
+    "fu.nephron.cnt_0",
+    "fu.nephron.peritubular_capillaries",
+    "fu.nephron.afferent_0",
+    "fu.nephron.efferent_0",
+    "fu.nephron.corpuscle_1",
+    "fu.nephron.pct_1",
+    "fu.nephron.pst_1",
+    "fu.nephron.dtl_1",
+    "fu.nephron.turn_1",
+    "fu.nephron.atl_1",
+    "fu.nephron.tal_1",
+    "fu.nephron.dct_1",
+    "fu.nephron.cnt_1",
+    "fu.nephron.vasa_recta",
+    "fu.nephron.afferent_1",
+    "fu.nephron.efferent_1",
+    "fu.nephron.collecting_duct",
+    "fu.nephron.corticomedullary_boundary"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "renal_corpuscle_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_convoluted_tubule_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_straight_tubule_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "descending_thin_limb_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "loop_turn_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "thick_ascending_limb_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "distal_convoluted_tubule_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "connecting_tubule_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "peritubular_capillaries"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "afferent_arteriole_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "efferent_arteriole_0"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "renal_corpuscle_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_convoluted_tubule_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_straight_tubule_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "descending_thin_limb_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "loop_turn_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "ascending_thin_limb_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "thick_ascending_limb_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "distal_convoluted_tubule_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "connecting_tubule_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "vasa_recta"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "afferent_arteriole_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "efferent_arteriole_1"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "collecting_duct"
+    },
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "cortex_medulla_boundary"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 7916,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 25
+  },
+  {
+   "anatomical_id": "fu.nephron.corpuscle_0",
+   "name_ko": "피질네프론: 콩팥소체",
+   "name_en": "corpuscle 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_corpuscle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "renal_corpuscle_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 528,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.pct_0",
+   "name_ko": "피질네프론: 토리쪽곱슬세관",
+   "name_en": "pct 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.proximal_convoluted_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_convoluted_tubule_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.pst_0",
+   "name_ko": "피질네프론: 토리쪽곧은세관",
+   "name_en": "pst 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.proximal_straight_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_straight_tubule_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.dtl_0",
+   "name_ko": "피질네프론: 내림가는다리(물 투과)",
+   "name_en": "dtl 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.descending_thin_limb",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "descending_thin_limb_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.turn_0",
+   "name_ko": "피질네프론: 헨레고리 굽이",
+   "name_en": "turn 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.loop_of_henle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "loop_turn_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.tal_0",
+   "name_ko": "피질네프론: 굵은오름다리(Na⁺·Cl⁻ 투과, 물 불투과)",
+   "name_en": "tal 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.thick_ascending_limb_of_loop_of_henle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "thick_ascending_limb_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.dct_0",
+   "name_ko": "피질네프론: 먼쪽곱슬세관(치밀반점이 콩팥소체에 닿음)",
+   "name_en": "dct 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.distal_convoluted_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "distal_convoluted_tubule_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.cnt_0",
+   "name_ko": "피질네프론: 연결세관",
+   "name_en": "cnt 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_connecting_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron0",
+   "layer_groups": [
+    "fu.nephron:nephron0"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "connecting_tubule_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.peritubular_capillaries",
+   "name_ko": "세관주위모세혈관그물(재흡수·분비)",
+   "name_en": "peritubular capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.peritubular_capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:vessels",
+   "layer_groups": [
+    "fu.nephron:vessels"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "peritubular_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.afferent_0",
+   "name_ko": "피질네프론: 수입소동맥",
+   "name_en": "afferent 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_afferent_arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:vessels",
+   "layer_groups": [
+    "fu.nephron:vessels"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "afferent_arteriole_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.efferent_0",
+   "name_ko": "피질네프론: 수출소동맥",
+   "name_en": "efferent 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_efferent_arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:vessels",
+   "layer_groups": [
+    "fu.nephron:vessels"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "efferent_arteriole_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.corpuscle_1",
+   "name_ko": "수질옆네프론: 콩팥소체",
+   "name_en": "corpuscle 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_corpuscle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "renal_corpuscle_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 528,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.pct_1",
+   "name_ko": "수질옆네프론: 토리쪽곱슬세관",
+   "name_en": "pct 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.proximal_convoluted_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_convoluted_tubule_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.pst_1",
+   "name_ko": "수질옆네프론: 토리쪽곧은세관",
+   "name_en": "pst 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.proximal_straight_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "proximal_straight_tubule_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.dtl_1",
+   "name_ko": "수질옆네프론: 내림가는다리(물 투과)",
+   "name_en": "dtl 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.descending_thin_limb",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "descending_thin_limb_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.turn_1",
+   "name_ko": "수질옆네프론: 헨레고리 굽이",
+   "name_en": "turn 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.loop_of_henle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "loop_turn_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.atl_1",
+   "name_ko": "수질옆네프론: 오름가는다리(긴 고리만)",
+   "name_en": "atl 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.loop_of_henle_ascending_limb_thin_segment",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "ascending_thin_limb_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.tal_1",
+   "name_ko": "수질옆네프론: 굵은오름다리(Na⁺·Cl⁻ 투과, 물 불투과)",
+   "name_en": "tal 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.thick_ascending_limb_of_loop_of_henle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "thick_ascending_limb_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.dct_1",
+   "name_ko": "수질옆네프론: 먼쪽곱슬세관(치밀반점이 콩팥소체에 닿음)",
+   "name_en": "dct 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.distal_convoluted_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "distal_convoluted_tubule_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.cnt_1",
+   "name_ko": "수질옆네프론: 연결세관",
+   "name_en": "cnt 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_connecting_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:nephron1",
+   "layer_groups": [
+    "fu.nephron:nephron1"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "connecting_tubule_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.vasa_recta",
+   "name_ko": "곧은혈관(대항류교환계)",
+   "name_en": "vasa recta",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.vasa_recta",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:vessels",
+   "layer_groups": [
+    "fu.nephron:vessels"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "vasa_recta"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 196,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.afferent_1",
+   "name_ko": "수질옆네프론: 수입소동맥",
+   "name_en": "afferent 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_afferent_arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:vessels",
+   "layer_groups": [
+    "fu.nephron:vessels"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "afferent_arteriole_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.efferent_1",
+   "name_ko": "수질옆네프론: 수출소동맥",
+   "name_en": "efferent 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_efferent_arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:vessels",
+   "layer_groups": [
+    "fu.nephron:vessels"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "efferent_arteriole_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.collecting_duct",
+   "name_ko": "집합관(피질 → 바깥수질 → 속수질)",
+   "name_en": "collecting duct",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.collecting_duct_of_renal_tubule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:collecting",
+   "layer_groups": [
+    "fu.nephron:collecting"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "collecting_duct"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nephron.corticomedullary_boundary",
+   "name_ko": "피질·수질 경계(표시면)",
+   "name_en": "corticomedullary boundary",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nephron:reference",
+   "layer_groups": [
+    "fu.nephron:reference"
+   ],
+   "parent_id": "fu.nephron",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nephron",
+     "node": "cortex_medulla_boundary"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nephron"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 96,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra",
+   "name_ko": "콩팥 내부(실제 영상 기반, HRA)",
+   "name_en": "left kidney internal structure (HRA)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "reg.left_kidney",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_hilum",
+   "layer_groups": [
+    "fu.kidney_hra:renal_hilum",
+    "fu.kidney_hra:renal_capsule_layer",
+    "fu.kidney_hra:renal_cortex_layer",
+    "fu.kidney_hra:renal_medulla_layer",
+    "fu.kidney_hra:renal_collecting"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.kidney_hra.hilum",
+    "fu.kidney_hra.capsule",
+    "fu.kidney_hra.cortex",
+    "fu.kidney_hra.column",
+    "fu.kidney_hra.papilla_a",
+    "fu.kidney_hra.papilla_b",
+    "fu.kidney_hra.papilla_c",
+    "fu.kidney_hra.papilla_d",
+    "fu.kidney_hra.papilla_e",
+    "fu.kidney_hra.papilla_f",
+    "fu.kidney_hra.papilla_g",
+    "fu.kidney_hra.papilla_h",
+    "fu.kidney_hra.papilla_i",
+    "fu.kidney_hra.papilla_j",
+    "fu.kidney_hra.papilla_k",
+    "fu.kidney_hra.pyramid_a",
+    "fu.kidney_hra.pyramid_b",
+    "fu.kidney_hra.pyramid_c",
+    "fu.kidney_hra.pyramid_d",
+    "fu.kidney_hra.pyramid_e",
+    "fu.kidney_hra.pyramid_f",
+    "fu.kidney_hra.pyramid_g",
+    "fu.kidney_hra.pyramid_h",
+    "fu.kidney_hra.pyramid_i",
+    "fu.kidney_hra.pyramid_j",
+    "fu.kidney_hra.pyramid_k",
+    "fu.kidney_hra.ureter",
+    "fu.kidney_hra.major_calyx",
+    "fu.kidney_hra.minor_calyx",
+    "fu.kidney_hra.pelvis"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "hilum"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "capsule"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "cortex"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "column"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_a"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_b"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_c"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_d"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_e"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_f"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_g"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_h"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_i"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_j"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_k"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_a"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_b"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_c"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_d"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_e"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_f"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_g"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_h"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_i"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_j"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_k"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "ureter"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "major_calyx"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "minor_calyx"
+    },
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pelvis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 109750,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "실제 영상 기반 참조 장기(HRA, CC BY 4.0) · 전신 Atlas와 다른 사람의 모델(좌표 정합 안 함, 독립 장면) · 여성 Visible Human 왼콩팥. 전신 Atlas(BodyParts3D 남성) 콩팥과 다른 사람의 모델이라 좌표를 맞추지 않았다. 혈관·네프론은 들어 있지 않다(콩팥 세로 단면 개념 모델 참조)",
+   "leaf_count": 30
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.hilum",
+   "name_ko": "콩팥문(신장문)",
+   "name_en": "hilum of kidney",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_hilum",
+   "layer_groups": [
+    "fu.kidney_hra:renal_hilum"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "hilum"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5927,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.capsule",
+   "name_ko": "콩팥피막(신장피막)",
+   "name_en": "renal capsule",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_capsule_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_capsule_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "capsule"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 10850,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.cortex",
+   "name_ko": "콩팥겉질(신피질)",
+   "name_en": "cortex of kidney",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_cortex_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_cortex_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "cortex"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 13782,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.column",
+   "name_ko": "콩팥기둥(신장기둥)",
+   "name_en": "renal column",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_cortex_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_cortex_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "column"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 26115,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_a",
+   "name_ko": "콩팥유두 1",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_a"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 70,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_b",
+   "name_ko": "콩팥유두 2",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_b"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 50,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_c",
+   "name_ko": "콩팥유두 3",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_c"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 42,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_d",
+   "name_ko": "콩팥유두 4",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_d"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 78,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_e",
+   "name_ko": "콩팥유두 5",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_e"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 66,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_f",
+   "name_ko": "콩팥유두 6",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 72,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_g",
+   "name_ko": "콩팥유두 7",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_g"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 50,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_h",
+   "name_ko": "콩팥유두 8",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_h"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_i",
+   "name_ko": "콩팥유두 9",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_i"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 62,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_j",
+   "name_ko": "콩팥유두 10",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_j"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 86,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.papilla_k",
+   "name_ko": "콩팥유두 11",
+   "name_en": "renal papilla",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "papilla_k"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 102,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_a",
+   "name_ko": "콩팥피라미드(속질) 1",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_a"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2782,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_b",
+   "name_ko": "콩팥피라미드(속질) 2",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_b"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1008,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_c",
+   "name_ko": "콩팥피라미드(속질) 3",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_c"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 668,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_d",
+   "name_ko": "콩팥피라미드(속질) 4",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_d"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1462,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_e",
+   "name_ko": "콩팥피라미드(속질) 5",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_e"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1334,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_f",
+   "name_ko": "콩팥피라미드(속질) 6",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1730,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_g",
+   "name_ko": "콩팥피라미드(속질) 7",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_g"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2724,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_h",
+   "name_ko": "콩팥피라미드(속질) 8",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_h"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 718,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_i",
+   "name_ko": "콩팥피라미드(속질) 9",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_i"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1266,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_j",
+   "name_ko": "콩팥피라미드(속질) 10",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_j"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1292,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pyramid_k",
+   "name_ko": "콩팥피라미드(속질) 11",
+   "name_en": "renal pyramid",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_medulla_layer",
+   "layer_groups": [
+    "fu.kidney_hra:renal_medulla_layer"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pyramid_k"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1128,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.ureter",
+   "name_ko": "왼요관",
+   "name_en": "left ureter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_collecting",
+   "layer_groups": [
+    "fu.kidney_hra:renal_collecting"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "ureter"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 14944,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.major_calyx",
+   "name_ko": "큰콩팥잔(대신배)",
+   "name_en": "major calyx",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_collecting",
+   "layer_groups": [
+    "fu.kidney_hra:renal_collecting"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "major_calyx"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4552,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.minor_calyx",
+   "name_ko": "작은콩팥잔(소신배)",
+   "name_en": "minor calyx",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_collecting",
+   "layer_groups": [
+    "fu.kidney_hra:renal_collecting"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "minor_calyx"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 13524,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.kidney_hra.pelvis",
+   "name_ko": "콩팥깔때기(신우)",
+   "name_en": "renal pelvis",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.kidney_hra:renal_collecting",
+   "layer_groups": [
+    "fu.kidney_hra:renal_collecting"
+   ],
+   "parent_id": "fu.kidney_hra",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-kidney-hra",
+     "node": "pelvis"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-kidney-hra"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3206,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+   "license": "",
+   "verification_status": "IMAGING_DERIVED · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

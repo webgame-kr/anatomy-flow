@@ -1,0 +1,182 @@
+{
+ "scene_id": "micro:fu.bladder_section",
+ "scene_name": "방광 내부(벽 층·방광삼각·조임근) — urinary bladder, opened",
+ "level": "ORGAN_PART",
+ "anatomical_system": "urinary",
+ "description": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화; 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면; 교육용 개념 모델. 근거: 배뇨요구 강의 p4(바닥의 세 구멍과 방광삼각, 배뇨근 신전수용체), 교재 그림 19-6·19-8. 용량·압력 수치는 넣지 않았다. 남성 요도는 레이어에서 켠다",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율 따로)"
+ },
+ "object_mapping": "content/anatomy/micro/scenes/fu.bladder_section.structures.json",
+ "anchors": "content/anatomy/micro/scenes/fu.bladder_section.anchors.json",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "ui": {
+  "tree": "lazy",
+  "region_folders": false,
+  "fit_on_start": true,
+  "micro": true
+ },
+ "micro": {
+  "id": "fu.bladder_section",
+  "level": "ORGAN_PART",
+  "scale_note": "독립 확대 장면 · 1 장면 m = 실제 100000 µm",
+  "model_origin": "PROCEDURAL_CONCEPTUAL",
+  "verification": "EXPERT_REVIEW_PENDING",
+  "magnification_note": "실제 장기 내부 위치에 맞춰 놓은 것이 아니라 따로 확대한 장면이다."
+ },
+ "assets": [
+  {
+   "asset_id": "micro-fu-bladder-section",
+   "url": "assets/anatomy/micro/functional-units/fu.bladder_section.glb",
+   "load": "lazy",
+   "layers": [
+    "bladder_wall",
+    "bladder_inside",
+    "ureters",
+    "sphincters",
+    "female",
+    "male",
+    "bladder_lumen"
+   ],
+   "bytes": 99536,
+   "triangles": 30716
+  }
+ ],
+ "layers": [
+  {
+   "id": "bladder_wall",
+   "name_ko": "방광벽 층",
+   "groups": [
+    "bladder_wall"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 5
+  },
+  {
+   "id": "bladder_inside",
+   "name_ko": "방광삼각·구멍",
+   "groups": [
+    "bladder_inside"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 4
+  },
+  {
+   "id": "ureters",
+   "name_ko": "요관",
+   "groups": [
+    "ureters"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 2
+  },
+  {
+   "id": "sphincters",
+   "name_ko": "조임근",
+   "groups": [
+    "sphincters"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  },
+  {
+   "id": "female",
+   "name_ko": "여성 요도",
+   "groups": [
+    "female"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "male",
+   "name_ko": "남성 요도·전립샘",
+   "groups": [
+    "male"
+   ],
+   "visible": false,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 3
+  },
+  {
+   "id": "bladder_lumen",
+   "name_ko": "내강(표시)",
+   "groups": [
+    "bladder_lumen"
+   ],
+   "visible": true,
+   "opacity": 1.0,
+   "system": null,
+   "structures": 1
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.6,
+   3.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "iso"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "selected",
+  "major": []
+ }
+}

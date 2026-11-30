@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.atherosclerosis",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.atherosclerosis.1",
+   "name_ko": "내피 → 단핵구",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/a_endothelium_damage",
+     "position": [
+      0.0,
+      1.7511,
+      -0.249
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/a_injuryintima",
+     "position": [
+      0.0,
+      1.9,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.atherosclerosis.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "단핵구",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.atherosclerosis.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.atherosclerosis.2",
+   "name_ko": "단핵구 → 지질",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/a_injuryintima",
+     "position": [
+      0.0,
+      1.9,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/a_lipid_entry",
+     "position": [
+      -0.0007,
+      1.7551,
+      -0.2424
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "지질",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.atherosclerosis.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.atherosclerosis.3",
+   "name_ko": "지질 → 거품세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/a_lipid_entry",
+     "position": [
+      -0.0007,
+      1.7551,
+      -0.2424
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/b_lipid_streak",
+     "position": [
+      0.0,
+      0.4882,
+      -0.2147
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "거품세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.atherosclerosis.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.atherosclerosis.4",
+   "name_ko": "거품세포 → 민무늬근육세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/b_lipid_streak",
+     "position": [
+      0.0,
+      0.4882,
+      -0.2147
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/b_fatty_streakmedia",
+     "position": [
+      0.0,
+      0.6333,
+      0.308
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "민무늬근육세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.atherosclerosis.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.atherosclerosis.5",
+   "name_ko": "민무늬근육세포 → 콜라겐",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/b_fatty_streakmedia",
+     "position": [
+      0.0,
+      0.6333,
+      0.308
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/c_fibrous_cap",
+     "position": [
+      -0.1928,
+      -0.7632,
+      -0.1187
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "콜라겐",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.atherosclerosis.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.atherosclerosis.6",
+   "name_ko": "콜라겐 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/c_fibrous_cap",
+     "position": [
+      -0.1928,
+      -0.7632,
+      -0.1187
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/c_fibrous_plaqueintima",
+     "position": [
+      0.0,
+      -0.63333,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.atherosclerosis.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.atherosclerosis.7",
+   "name_ko": "감소 → 파열",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/c_fibrous_plaqueintima",
+     "position": [
+      0.0,
+      -0.63333,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/d_thin_cap",
+     "position": [
+      -0.1744,
+      -2.0291,
+      -0.1123
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "파열",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.atherosclerosis.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.atherosclerosis.8",
+   "name_ko": "파열 → 혈전",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/d_thin_cap",
+     "position": [
+      -0.1744,
+      -2.0291,
+      -0.1123
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-atherosclerosis-stages/d_thrombus",
+     "position": [
+      0.1582,
+      -1.9312,
+      0.0306
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.atherosclerosis.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "혈전",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "scene_id": "flow:mx.growth_plate",
+ "scene_name": "성장판: 연골내 골화의 다섯 영역",
+ "title_ko": "성장판: 연골내 골화의 다섯 영역",
+ "anatomical_system": "multiple",
+ "description": "성장판의 다섯 영역에서 연골세포가 바뀌어 뼈로 대체되는 순서를 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/growth_plate/structures.json",
+ "anchors": "content/lessons/flow/growth_plate/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/growth_plate/paths.json",
+  "actors": "content/lessons/flow/growth_plate/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.1,
+  0.06,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-fu-growth-plate",
+   "url": "assets/anatomy/micro/functional-units/fu.growth_plate.glb",
+   "load": "initial",
+   "layers": [
+    "fu.growth_plate:gp_zones",
+    "fu.growth_plate:gp_bone",
+    "fu.growth_plate:gp_cells",
+    "fu.growth_plate:gp_vessels",
+    "fu.growth_plate:gp_bonecells",
+    "fu.growth_plate:gp_adult"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.0,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "fu.growth_plate:gp_zones",
+   "name_ko": "영역(바탕질)",
+   "groups": [
+    "fu.growth_plate:gp_zones"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.growth_plate:gp_bone",
+   "name_ko": "뼈(골단·골간단)",
+   "groups": [
+    "fu.growth_plate:gp_bone"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.growth_plate:gp_cells",
+   "name_ko": "연골세포",
+   "groups": [
+    "fu.growth_plate:gp_cells"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.growth_plate:gp_vessels",
+   "name_ko": "혈관",
+   "groups": [
+    "fu.growth_plate:gp_vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.growth_plate:gp_bonecells",
+   "name_ko": "뼈모·뼈파괴세포",
+   "groups": [
+    "fu.growth_plate:gp_bonecells"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.growth_plate:gp_adult",
+   "name_ko": "성인(닫힌 성장판)",
+   "groups": [
+    "fu.growth_plate:gp_adult"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   3.1
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

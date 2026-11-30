@@ -1,0 +1,866 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.bladder_section",
+   "name_ko": "방광 내부(벽 층·방광삼각·조임근)",
+   "name_en": "urinary bladder, opened",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.urinary_bladder",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall",
+    "fu.bladder_section:bladder_inside",
+    "fu.bladder_section:ureters",
+    "fu.bladder_section:sphincters",
+    "fu.bladder_section:female",
+    "fu.bladder_section:male",
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.bladder_section.adventitia",
+    "fu.bladder_section.detrusor",
+    "fu.bladder_section.submucosa",
+    "fu.bladder_section.mucosa",
+    "fu.bladder_section.trigone",
+    "fu.bladder_section.ureteral_orifice_l",
+    "fu.bladder_section.ureter_l",
+    "fu.bladder_section.ureteral_orifice_r",
+    "fu.bladder_section.ureter_r",
+    "fu.bladder_section.internal_orifice",
+    "fu.bladder_section.neck",
+    "fu.bladder_section.internal_sphincter",
+    "fu.bladder_section.urethra_f",
+    "fu.bladder_section.external_sphincter_f",
+    "fu.bladder_section.external_orifice_f",
+    "fu.bladder_section.urethra_m",
+    "fu.bladder_section.prostate",
+    "fu.bladder_section.external_sphincter_m",
+    "fu.bladder_section.lumen"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "adventitia"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "detrusor"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "submucosa"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "mucosa"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "trigone"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_l"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_l"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_r"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_r"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_orifice"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "neck"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_sphincter"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_orifice_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_m"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "prostate"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_m"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 30716,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면 · 교육용 개념 모델. 근거: 배뇨요구 강의 p4(바닥의 세 구멍과 방광삼각, 배뇨근 신전수용체), 교재 그림 19-6·19-8. 용량·압력 수치는 넣지 않았다. 남성 요도는 레이어에서 켠다",
+   "leaf_count": 19
+  },
+  {
+   "anatomical_id": "fu.bladder_section.adventitia",
+   "name_ko": "바깥막(장막·외막)",
+   "name_en": "serosa of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "adventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.detrusor",
+   "name_ko": "배뇨근(민무늬근육)",
+   "name_en": "detrusor muscle",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "detrusor"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.submucosa",
+   "name_ko": "점막밑층",
+   "name_en": "submucosa",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "submucosa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.mucosa",
+   "name_ko": "방광점막(이행상피)",
+   "name_en": "mucosa of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "mucosa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.trigone",
+   "name_ko": "방광삼각",
+   "name_en": "trigone of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "trigone"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 320,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureteral_orifice_l",
+   "name_ko": "왼요관구멍",
+   "name_en": "ureteral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_l"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureter_l",
+   "name_ko": "왼요관(방광벽을 비스듬히 지남)",
+   "name_en": "ureter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:ureters",
+   "layer_groups": [
+    "fu.bladder_section:ureters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_l"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureteral_orifice_r",
+   "name_ko": "오른요관구멍",
+   "name_en": "ureteral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_r"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureter_r",
+   "name_ko": "오른요관(방광벽을 비스듬히 지남)",
+   "name_en": "ureter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:ureters",
+   "layer_groups": [
+    "fu.bladder_section:ureters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_r"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.internal_orifice",
+   "name_ko": "속요도구멍(내요도구)",
+   "name_en": "internal urethral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_orifice"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.neck",
+   "name_ko": "방광목",
+   "name_en": "neck of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "neck"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 368,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.internal_sphincter",
+   "name_ko": "속요도조임근(민무늬근육)",
+   "name_en": "internal urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:sphincters",
+   "layer_groups": [
+    "fu.bladder_section:sphincters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_sphincter"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.urethra_f",
+   "name_ko": "요도(여성)",
+   "name_en": "female urethra",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1112,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_sphincter_f",
+   "name_ko": "바깥요도조임근(뼈대근육, 여성)",
+   "name_en": "external urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_orifice_f",
+   "name_ko": "바깥요도구멍(여성)",
+   "name_en": "external urethral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_orifice_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.urethra_m",
+   "name_ko": "요도(남성: 전립샘·막·해면체 부분)",
+   "name_en": "male urethra",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_m"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2496,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.prostate",
+   "name_ko": "전립샘",
+   "name_en": "prostate gland",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "prostate"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 492,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_sphincter_m",
+   "name_ko": "바깥요도조임근(뼈대근육, 남성)",
+   "name_en": "external urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_m"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.lumen",
+   "name_ko": "방광 내강(속 공간 표시)",
+   "name_en": "lumen of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_lumen",
+   "layer_groups": [
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3072,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

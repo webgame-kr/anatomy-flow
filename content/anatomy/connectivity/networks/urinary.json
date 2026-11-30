@@ -97,7 +97,8 @@
    "laterality": "BILATERAL",
    "level": "ORGAN",
    "micro": [
-    "fu.kidney_section"
+    "fu.kidney_section",
+    "fu.kidney_hra"
    ]
   },
   {
@@ -270,7 +271,11 @@
    "laterality": "UNKNOWN",
    "level": "ORGAN",
    "micro": [
-    "tis.transitional"
+    "tis.transitional",
+    "fu.female_pelvis_hra",
+    "fu.bladder_female_hra",
+    "fu.bladder_male_hra",
+    "fu.bladder_section"
    ]
   }
  ],
@@ -816,6 +821,10 @@
    "blocking_conditions": [],
    "scale_transition": {
     "micro_scenes": [
+     "fu.bladder_female_hra",
+     "fu.bladder_male_hra",
+     "fu.bladder_section",
+     "fu.female_pelvis_hra",
      "tis.transitional"
     ],
     "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
@@ -855,6 +864,10 @@
    "blocking_conditions": [],
    "scale_transition": {
     "micro_scenes": [
+     "fu.bladder_female_hra",
+     "fu.bladder_male_hra",
+     "fu.bladder_section",
+     "fu.female_pelvis_hra",
      "tis.transitional"
     ],
     "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
@@ -966,6 +979,10 @@
    "blocking_conditions": [],
    "scale_transition": {
     "micro_scenes": [
+     "fu.bladder_female_hra",
+     "fu.bladder_male_hra",
+     "fu.bladder_section",
+     "fu.female_pelvis_hra",
      "tis.transitional"
     ],
     "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
@@ -998,6 +1015,7 @@
    "blocking_conditions": [],
    "scale_transition": {
     "micro_scenes": [
+     "fu.kidney_hra",
      "fu.kidney_section"
     ],
     "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"
@@ -1030,6 +1048,7 @@
    "blocking_conditions": [],
    "scale_transition": {
     "micro_scenes": [
+     "fu.kidney_hra",
      "fu.kidney_section"
     ],
     "kind": "INDEPENDENT_MICRO_SCENE(공간 정합 아님)"

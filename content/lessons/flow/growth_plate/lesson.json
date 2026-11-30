@@ -1,0 +1,372 @@
+{
+ "version": 2,
+ "id": "mx.growth_plate",
+ "content_version": "1.0.0",
+ "title": "성장판: 연골내 골화의 다섯 영역",
+ "system": "골격계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/growth_plate/scene.json",
+  "animations": "content/lessons/flow/growth_plate/animations.json"
+ },
+ "actor_id": "act.growth_plate",
+ "start": "n.growth_plate.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "cell": "작고 흩어짐",
+  "state": "성장기"
+ },
+ "variable_labels": {
+  "cell": "연골세포 모양",
+  "state": "성장판"
+ },
+ "mechanism_id": "mx.O_growth_plate",
+ "objectives": [
+  "성장판의 다섯 영역에서 연골세포가 바뀌어 뼈로 대체되는 순서를 설명한다."
+ ],
+ "subjects": [
+  "해부학"
+ ],
+ "limits": "사용자 자료에서 성장판의 영역 구분을 찾지 못해 일반 조직학을 바탕으로 했다(교재 근거 없음). 성장 속도·호르몬 양을 계산하지 않는다.",
+ "required_models": [
+  "fu.growth_plate"
+ ],
+ "evidence_refs": [],
+ "verification_note": "학습 목표: 성장판의 다섯 영역에서 연골세포가 바뀌어 뼈로 대체되는 순서를 설명한다. 제한: 사용자 자료에서 성장판의 영역 구분을 찾지 못해 일반 조직학을 바탕으로 했다(교재 근거 없음). 성장 속도·호르몬 양을 계산하지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: 교재 근거 없음(일반 조직학)",
+ "nodes": [
+  {
+   "node_id": "n.growth_plate.1",
+   "name_ko": "골단",
+   "name_en": "epiphysis",
+   "accepted_answers": [
+    "골단",
+    "뼈끝",
+    "epiphysis"
+   ],
+   "prompt": "긴뼈의 끝부분 이름은?",
+   "reason_prompt": "성장판 위쪽(관절 쪽) 뼈 부분은?",
+   "explanation": "성장판은 골단과 골간단 사이에 있다.",
+   "hint": "뼈의 끝",
+   "anatomical_id": "fu.growth_plate.epiphysis",
+   "checkpoint_id": "cp.growth_plate.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.growth_plate.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.growth_plate.2",
+   "name_ko": "휴지 영역",
+   "name_en": "resting zone",
+   "accepted_answers": [
+    "휴지 영역",
+    "휴지영역",
+    "휴지대",
+    "휴지",
+    "저장대",
+    "resting zone"
+   ],
+   "prompt": "골단에 가장 가깝고 작은 연골세포가 흩어져 있는 영역은?",
+   "reason_prompt": "연골세포를 저장하는 첫 영역은?",
+   "explanation": "휴지 영역의 연골세포는 작고 흩어져 있다.",
+   "hint": "쉬고 있는",
+   "anatomical_id": "fu.growth_plate.chondro_resting",
+   "checkpoint_id": "cp.growth_plate.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.growth_plate.3",
+   "name_ko": "증식 영역",
+   "name_en": "proliferative zone",
+   "accepted_answers": [
+    "증식 영역",
+    "증식영역",
+    "증식대",
+    "증식",
+    "proliferative zone"
+   ],
+   "prompt": "납작한 연골세포가 기둥처럼 쌓여 나뉘는 영역은?",
+   "reason_prompt": "세포 수가 늘어 길이 성장을 이끄는 영역은?",
+   "explanation": "증식 영역에서 세포가 나뉘어 기둥을 이룬다.",
+   "hint": "늘어나는",
+   "anatomical_id": "fu.growth_plate.chondro_proliferative",
+   "checkpoint_id": "cp.growth_plate.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "cell",
+     "value": "납작, 기둥 배열"
+    }
+   ]
+  },
+  {
+   "node_id": "n.growth_plate.4",
+   "name_ko": "비대 영역",
+   "name_en": "hypertrophic zone",
+   "accepted_answers": [
+    "비대 영역",
+    "비대영역",
+    "비대대",
+    "비대",
+    "hypertrophic zone"
+   ],
+   "prompt": "연골세포가 커지는 영역은?",
+   "reason_prompt": "세포 부피가 늘어나는 영역은?",
+   "explanation": "아래로 갈수록 세포가 커진다.",
+   "hint": "커지는",
+   "anatomical_id": "fu.growth_plate.chondro_hypertrophic",
+   "checkpoint_id": "cp.growth_plate.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "cell",
+     "value": "커짐"
+    }
+   ]
+  },
+  {
+   "node_id": "n.growth_plate.5",
+   "name_ko": "석회화 영역",
+   "name_en": "calcification zone",
+   "accepted_answers": [
+    "석회화 영역",
+    "석회화영역",
+    "석회화대",
+    "석회화",
+    "calcification zone"
+   ],
+   "prompt": "바탕질이 굳고 연골세포가 퇴화하는 영역은?",
+   "reason_prompt": "바탕질에 무기질이 쌓이는 영역은?",
+   "explanation": "바탕질이 석회화되면 연골세포가 퇴화한다.",
+   "hint": "굳는",
+   "anatomical_id": "fu.growth_plate.chondro_calcified",
+   "checkpoint_id": "cp.growth_plate.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "cell",
+     "value": "퇴화"
+    }
+   ]
+  },
+  {
+   "node_id": "n.growth_plate.6",
+   "name_ko": "혈관",
+   "name_en": "blood vessel",
+   "accepted_answers": [
+    "혈관",
+    "혈관 침입",
+    "모세혈관",
+    "blood vessel"
+   ],
+   "prompt": "골간단 쪽에서 석회화 영역으로 들어오는 것은?",
+   "reason_prompt": "뼈모세포를 데려오는 통로는?",
+   "explanation": "혈관이 침입하며 뼈를 만드는 세포가 들어온다.",
+   "hint": "피가 흐르는 관",
+   "anatomical_id": "fu.growth_plate.vascular_invasion",
+   "checkpoint_id": "cp.growth_plate.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.growth_plate.7",
+   "name_ko": "뼈모세포",
+   "name_en": "osteoblast",
+   "accepted_answers": [
+    "뼈모세포",
+    "조골세포",
+    "골모세포",
+    "osteoblast"
+   ],
+   "prompt": "석회화된 연골 위에 뼈바탕질을 만드는 세포는?",
+   "reason_prompt": "골화를 일으키는 세포는?",
+   "explanation": "뼈모세포가 뼈바탕질을 만든다. 뼈파괴세포는 낡은 조직을 흡수한다.",
+   "hint": "뼈를 만드는",
+   "anatomical_id": "fu.growth_plate.metaphysis",
+   "checkpoint_id": "cp.growth_plate.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.growth_plate.8",
+   "name_ko": "뼈끝선",
+   "name_en": "epiphyseal line",
+   "accepted_answers": [
+    "뼈끝선",
+    "골단선",
+    "epiphyseal line"
+   ],
+   "prompt": "성장이 끝나 성장판이 닫힌 성인 뼈에 남는 선은?",
+   "reason_prompt": "성인 뼈에서 성장판 자리에 보이는 것은?",
+   "explanation": "성인은 활성 성장판이 없고 뼈끝선만 남는다.",
+   "hint": "선",
+   "anatomical_id": "fu.growth_plate.epiphyseal_line",
+   "checkpoint_id": "cp.growth_plate.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "state",
+     "value": "닫힘(성인)"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.growth_plate.1",
+   "source_node": "n.growth_plate.1",
+   "target_node": "n.growth_plate.2",
+   "path_id": "p.growth_plate.1",
+   "checkpoint_id": "cp.growth_plate.2",
+   "duration": 1500,
+   "timeline_id": "tl.growth_plate.2"
+  },
+  {
+   "edge_id": "e.growth_plate.2",
+   "source_node": "n.growth_plate.2",
+   "target_node": "n.growth_plate.3",
+   "path_id": "p.growth_plate.2",
+   "checkpoint_id": "cp.growth_plate.3",
+   "duration": 1500,
+   "timeline_id": "tl.growth_plate.3"
+  },
+  {
+   "edge_id": "e.growth_plate.3",
+   "source_node": "n.growth_plate.3",
+   "target_node": "n.growth_plate.4",
+   "path_id": "p.growth_plate.3",
+   "checkpoint_id": "cp.growth_plate.4",
+   "duration": 1500,
+   "timeline_id": "tl.growth_plate.4"
+  },
+  {
+   "edge_id": "e.growth_plate.4",
+   "source_node": "n.growth_plate.4",
+   "target_node": "n.growth_plate.5",
+   "path_id": "p.growth_plate.4",
+   "checkpoint_id": "cp.growth_plate.5",
+   "duration": 1500,
+   "timeline_id": "tl.growth_plate.5"
+  },
+  {
+   "edge_id": "e.growth_plate.5",
+   "source_node": "n.growth_plate.5",
+   "target_node": "n.growth_plate.6",
+   "path_id": "p.growth_plate.5",
+   "checkpoint_id": "cp.growth_plate.6",
+   "duration": 1500,
+   "timeline_id": "tl.growth_plate.6"
+  },
+  {
+   "edge_id": "e.growth_plate.6",
+   "source_node": "n.growth_plate.6",
+   "target_node": "n.growth_plate.7",
+   "path_id": "p.growth_plate.6",
+   "checkpoint_id": "cp.growth_plate.7",
+   "duration": 1500,
+   "timeline_id": "tl.growth_plate.7"
+  },
+  {
+   "edge_id": "e.growth_plate.7",
+   "source_node": "n.growth_plate.7",
+   "target_node": "n.growth_plate.8",
+   "path_id": "p.growth_plate.7",
+   "checkpoint_id": "cp.growth_plate.8",
+   "duration": 1500,
+   "timeline_id": "tl.growth_plate.8"
+  }
+ ],
+ "complete": {
+  "node": "n.growth_plate.8"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

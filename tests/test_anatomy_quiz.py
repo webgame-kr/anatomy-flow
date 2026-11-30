@@ -93,7 +93,35 @@ names = [x['name_ko'] for x in BANK['structures']]
 check('식별 문제: 같은 이름 구조 없음', len(names) == len(set(names)))
 atlas = {x['anatomical_id']: x for x in json.load(open(os.path.join(ROOT, 'content', 'anatomy', 'atlas', 'structures.json'), encoding='utf-8'))['structures']}
 check('식별·위치 문제 구조는 모두 실제 3D 모델이 있음', all(atlas[x['id']]['objects'] for x in BANK['structures']))
-check('한글 이름이 확정된 구조만', all(atlas[x['id']]['name_ko_status'] != 'TRANSLATION_NEEDED' for x in BANK['structures']))
+terms = json.load(open(os.path.join(ROOT, 'content', 'anatomy', 'terminology', 'atlas-terms.json'), encoding='utf-8'))
+CONF = terms['confirmed_statuses']
+check('한글 이름에 근거가 있는 구조만(기존 등록 또는 용어 근거 확인)', all(atlas[x['id']]['name_ko_status'] != 'TRANSLATION_NEEDED' or (set(terms['terms'][x['id']]['st']) & set(CONF) and x['name_ko'] in terms['terms'][x['id']]['cf']) for x in BANK['structures']))
+# STEP 05-G 난이도
+check('모든 문제에 난이도(1~3)', all(q.get('difficulty') in (1, 2, 3) for k in ('structures', 'relations', 'sequences', 'functions', 'pathology', 'mechanisms') for q in BANK[k]))
+for lv in (1, 2, 3):
+    r = Q.make({'scope': {'kind': 'all'}, 'types': Q.TYPES, 'count': 20, 'seed': lv, 'level': lv})
+    lv_ok = r['ok'] and all(q['difficulty'] == lv for q in Q.QUIZ)
+    check('난이도 {} 문제만 출제'.format(lv), lv_ok)
+    check('난이도 {} 화면 문제에 정답이 없음'.format(lv), 'answers' not in r['question'] and 'name' not in r['question'] and 'explain' not in r['question'])
+    check('난이도 {} 문제가 서로 다른 유형'.format(lv), len({q['type'] for q in Q.QUIZ}) >= 3)
+check('잘못된 난이도 거절', not Q.make({'level': 9})['ok'])
+left = [x for x in BANK['structures'] if x['name_en'].lower().startswith('left ')]
+right = [x for x in BANK['structures'] if x['name_en'].lower().startswith('right ')]
+import re as _re
+check('왼쪽 구조의 정답에 오른쪽·쪽 없는 한글 이름 없음', len(left) > 50 and all(a.startswith(('왼', '좌')) for x in left for a in x['answers'] if _re.search('[가-힣]', a)))
+check('오른쪽 구조의 정답에 왼쪽·쪽 없는 한글 이름 없음', len(right) > 50 and all(a.startswith(('오른', '우')) for x in right for a in x['answers'] if _re.search('[가-힣]', a)))
+Q.make({'scope': {'kind': 'all'}, 'types': ['term'], 'count': 5, 'seed': 3})
+q0 = Q.QUIZ[0]
+en0 = Q.BY_ID[q0['target']]['name_en']
+check('용어 문제: 영어 이름은 정답이 아님', Q.answer(en0)['correct'] is False)
+check('용어 문제: 동의어도 정답', Q.answer(Q.QUIZ[1]['answers'][-1])['correct'] is True)
+for a, b in (('콩팥', '신장'), ('넙다리뼈', '대퇴골'), ('가로막', '횡격막'), ('이자', '췌장')):
+    f = [x for x in BANK['structures'] if a in x['answers'] or b in x['answers']]
+    check('동의어 {}/{} 같은 구조{}'.format(a, b, '' if f else ' (이 장면에 구조 없음, 생략)'), not f or any(a in x['answers'] and b in x['answers'] for x in f))
+Q.make({'scope': {'kind': 'all'}, 'types': ['mechanism'], 'count': 10, 'seed': 5, 'level': 3})
+check('기전 문제 근거 있음', all(q['evidence'] for q in Q.QUIZ))
+r = Q.answer('틀린 답')
+check('결과에 난이도별 성적', 'by_level' in Q.summary())
 check('관계 문제: 같은 질문에 정답 하나', len({r['q'] for r in BANK['relations']}) == len(BANK['relations']))
 check('관계·순서 문제: 교재·강의 근거 있음', all(r['evidence'] for r in BANK['relations']) and all(x['evidence'] for x in BANK['sequences']))
 check('갈래가 여럿인 자리(폐동맥줄기·배대동맥·대동맥활 다음)는 묻지 않음',

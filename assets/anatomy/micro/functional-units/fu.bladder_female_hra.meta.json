@@ -1,0 +1,59 @@
+{
+ "asset_id": "micro-fu-bladder-female-hra",
+ "micro_id": "fu.bladder_female_hra",
+ "file": "assets/anatomy/micro/functional-units/fu.bladder_female_hra.glb",
+ "sha256": "d07a076afde6b76e17d7186ff644390fbbca30f12d90316184ebbd7c82b96d61",
+ "level": "ORGAN_PART",
+ "model_origin": "IMAGING_DERIVED",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "HuBMAP Human Reference Atlas 참조 장기(Visible Human, CC BY 4.0)",
+ "license": "CC-BY-4.0 (HRA)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 50000 µm",
+ "generator": {
+  "seed": 1303,
+  "factory_version": "05c-1",
+  "params": {
+   "builder": "bladder_female_hra",
+   "um_per_m": 50000,
+   "seed": 1303
+  }
+ },
+ "components": [
+  {
+   "id": "fu.bladder_female_hra.base",
+   "nodes": [
+    "base"
+   ]
+  },
+  {
+   "id": "fu.bladder_female_hra.dome",
+   "nodes": [
+    "dome"
+   ]
+  },
+  {
+   "id": "fu.bladder_female_hra.trigone",
+   "nodes": [
+    "trigone"
+   ]
+  },
+  {
+   "id": "fu.bladder_female_hra.orifice_l",
+   "nodes": [
+    "orifice_l"
+   ]
+  },
+  {
+   "id": "fu.bladder_female_hra.orifice_r",
+   "nodes": [
+    "orifice_r"
+   ]
+  },
+  {
+   "id": "fu.bladder_female_hra.neck",
+   "nodes": [
+    "neck"
+   ]
+  }
+ ]
+}

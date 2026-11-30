@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.glucose_absorption",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.glucose_absorption.1",
+   "name_ko": "들문 → 날문조임근",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/cardia",
+     "position": [
+      0.09,
+      0.98,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/reg_pylorus",
+     "position": [
+      -0.62,
+      0.3,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.glucose_absorption.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "날문조임근",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.glucose_absorption.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.glucose_absorption.2",
+   "name_ko": "날문조임근 → 이자 아밀라아제",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/reg_pylorus",
+     "position": [
+      -0.62,
+      0.3,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/intestinal_lumen",
+     "position": [
+      0.0,
+      3.8667,
+      0.4667
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "이자 아밀라아제",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.glucose_absorption.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.glucose_absorption.3",
+   "name_ko": "이자 아밀라아제 → 솔가장자리",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/intestinal_lumen",
+     "position": [
+      0.0,
+      3.8667,
+      0.4667
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/villus_lamina_propria_0",
+     "position": [
+      -0.53333,
+      2.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "솔가장자리",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.glucose_absorption.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.glucose_absorption.4",
+   "name_ko": "솔가장자리 → 공동수송",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/villus_lamina_propria_0",
+     "position": [
+      -0.53333,
+      2.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/sglt1",
+     "position": [
+      -4.4697,
+      0.0097,
+      0.3303
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "공동수송",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.glucose_absorption.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.glucose_absorption.5",
+   "name_ko": "공동수송 → 촉진확산",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/sglt1",
+     "position": [
+      -4.4697,
+      0.0097,
+      0.3303
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.3169,
+      -0.0286,
+      0.3622
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "촉진확산",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.glucose_absorption.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.glucose_absorption.6",
+   "name_ko": "촉진확산 → 모세혈관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/glut1",
+     "position": [
+      -2.3169,
+      -0.0286,
+      0.3622
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/villus_capillary_network_0",
+     "position": [
+      -0.9333,
+      1.5002,
+      0.183
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "모세혈관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.glucose_absorption.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.glucose_absorption.7",
+   "name_ko": "모세혈관 → 간문맥",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/villus_capillary_network_0",
+     "position": [
+      -0.9333,
+      1.5002,
+      0.183
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/interlobular_veins",
+     "position": [
+      0.0,
+      0.0,
+      1.071
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "간문맥",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.glucose_absorption.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.glucose_absorption.8",
+   "name_ko": "간문맥 → 글리코겐",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/interlobular_veins",
+     "position": [
+      0.0,
+      0.0,
+      1.071
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/central_vein",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.glucose_absorption.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "글리코겐",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

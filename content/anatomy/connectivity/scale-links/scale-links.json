@@ -127,6 +127,15 @@
    "scene_url": "explorer.html?scene=micro&id=fu.gastric_gland"
   },
   {
+   "from": "ana.stomach",
+   "from_name_ko": "위",
+   "to": "fu.stomach_section",
+   "to_name_ko": "위 내부(부위·위주름·벽 층)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.stomach_section"
+  },
+  {
    "from": "ana.duodenum",
    "from_name_ko": "샘창자",
    "to": "fu.gi_wall",
@@ -242,6 +251,42 @@
    "to_level": "TISSUE",
    "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
    "scene_url": "explorer.html?scene=micro&id=tis.transitional"
+  },
+  {
+   "from": "ana.urinary_bladder",
+   "from_name_ko": "방광",
+   "to": "fu.female_pelvis_hra",
+   "to_name_ko": "여성 골반 장기(실제 영상 기반, HRA)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.female_pelvis_hra"
+  },
+  {
+   "from": "ana.urinary_bladder",
+   "from_name_ko": "방광",
+   "to": "fu.bladder_female_hra",
+   "to_name_ko": "방광(여성, 실제 영상 기반, HRA)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.bladder_female_hra"
+  },
+  {
+   "from": "ana.urinary_bladder",
+   "from_name_ko": "방광",
+   "to": "fu.bladder_male_hra",
+   "to_name_ko": "방광(남성, 실제 영상 기반, HRA)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.bladder_male_hra"
+  },
+  {
+   "from": "ana.urinary_bladder",
+   "from_name_ko": "방광",
+   "to": "fu.bladder_section",
+   "to_name_ko": "방광 내부(벽 층·방광삼각·조임근)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.bladder_section"
   },
   {
    "from": "ana.lymphatic_capillary",
@@ -532,6 +577,15 @@
    "scene_url": "explorer.html?scene=micro&id=fu.articular_cartilage"
   },
   {
+   "from": "ana.femur",
+   "from_name_ko": "넙다리뼈",
+   "to": "fu.growth_plate",
+   "to_name_ko": "성장판(성장기 뼈) · 닫힌 성장판 비교",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.growth_plate"
+  },
+  {
    "from": "ana.right_testis",
    "from_name_ko": "right testis",
    "to": "fu.seminiferous_tubule",
@@ -568,6 +622,15 @@
    "scene_url": "explorer.html?scene=micro&id=fu.vessel_walls"
   },
   {
+   "from": "ana.tibia",
+   "from_name_ko": "정강뼈",
+   "to": "fu.growth_plate",
+   "to_name_ko": "성장판(성장기 뼈) · 닫힌 성장판 비교",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.growth_plate"
+  },
+  {
    "from": "ana.kidney",
    "from_name_ko": "콩팥",
    "to": "fu.kidney_section",
@@ -577,6 +640,15 @@
    "scene_url": "explorer.html?scene=micro&id=fu.kidney_section"
   },
   {
+   "from": "ana.kidney",
+   "from_name_ko": "콩팥",
+   "to": "fu.kidney_hra",
+   "to_name_ko": "콩팥 내부(실제 영상 기반, HRA)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.kidney_hra"
+  },
+  {
    "from": "reg.right_kidney",
    "from_name_ko": "오른콩팥",
    "to": "fu.nephron",
@@ -595,6 +667,15 @@
    "scene_url": "explorer.html?scene=micro&id=fu.kidney_section"
   },
   {
+   "from": "reg.right_kidney",
+   "from_name_ko": "오른콩팥",
+   "to": "fu.kidney_hra",
+   "to_name_ko": "콩팥 내부(실제 영상 기반, HRA)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.kidney_hra"
+  },
+  {
    "from": "reg.left_kidney",
    "from_name_ko": "왼콩팥",
    "to": "fu.nephron",
@@ -611,6 +692,15 @@
    "to_level": "ORGAN_PART",
    "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
    "scene_url": "explorer.html?scene=micro&id=fu.kidney_section"
+  },
+  {
+   "from": "reg.left_kidney",
+   "from_name_ko": "왼콩팥",
+   "to": "fu.kidney_hra",
+   "to_name_ko": "콩팥 내부(실제 영상 기반, HRA)",
+   "to_level": "ORGAN_PART",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.kidney_hra"
   },
   {
    "from": "ana.median_nerve",
@@ -701,6 +791,15 @@
    "to_level": "FUNCTIONAL_UNIT",
    "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
    "scene_url": "explorer.html?scene=micro&id=fu.bronchiole_wall"
+  },
+  {
+   "from": "ana.cochlear_nerve",
+   "from_name_ko": "cochlear nerve",
+   "to": "fu.organ_of_corti",
+   "to_name_ko": "코르티기관(나선기관)",
+   "to_level": "FUNCTIONAL_UNIT",
+   "registration": "INDEPENDENT_SCENE(교육용 독립 장면 — 실제 공간 정합 아님)",
+   "scene_url": "explorer.html?scene=micro&id=fu.organ_of_corti"
   },
   {
    "from": "ana.pituitary_gland",

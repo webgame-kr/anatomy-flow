@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.wound_healing",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.wound_healing.1",
+   "name_ko": "혈소판 → 섬유소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/fibrin_clot",
+     "position": [
+      -1.125,
+      1.25,
+      0.21
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/inflammation_dermis",
+     "position": [
+      -1.125,
+      1.075,
+      -0.0563
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.wound_healing.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "섬유소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.wound_healing.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.wound_healing.2",
+   "name_ko": "섬유소 → 호중구",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/inflammation_dermis",
+     "position": [
+      -1.125,
+      1.075,
+      -0.0563
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/inflammation_epidermis",
+     "position": [
+      -1.125,
+      1.6,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "호중구",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.wound_healing.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.wound_healing.3",
+   "name_ko": "호중구 → 대식세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/inflammation_epidermis",
+     "position": [
+      -1.125,
+      1.6,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/inflammation_hypodermis",
+     "position": [
+      -1.125,
+      0.375,
+      -0.0563
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "대식세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.wound_healing.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.wound_healing.4",
+   "name_ko": "대식세포 → 섬유아세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/inflammation_hypodermis",
+     "position": [
+      -1.125,
+      0.375,
+      -0.0563
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/formation_epidermis",
+     "position": [
+      0.0,
+      1.6,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "섬유아세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.wound_healing.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.wound_healing.5",
+   "name_ko": "섬유아세포 → 육아조직",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/formation_epidermis",
+     "position": [
+      0.0,
+      1.6,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/granulation_tissue",
+     "position": [
+      0.0,
+      1.2,
+      0.2275
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "육아조직",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.wound_healing.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.wound_healing.6",
+   "name_ko": "육아조직 → 상피세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/granulation_tissue",
+     "position": [
+      0.0,
+      1.2,
+      0.2275
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/migrating_epithelium",
+     "position": [
+      0.0,
+      1.535,
+      0.2625
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "상피세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.wound_healing.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.wound_healing.7",
+   "name_ko": "상피세포 → 교원섬유",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/migrating_epithelium",
+     "position": [
+      0.0,
+      1.535,
+      0.2625
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/collagen_realigned",
+     "position": [
+      1.125,
+      1.175,
+      0.1102
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "교원섬유",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.wound_healing.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.wound_healing.8",
+   "name_ko": "교원섬유 → 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/collagen_realigned",
+     "position": [
+      1.125,
+      1.175,
+      0.1102
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-wound-healing-stages/contracted_scar",
+     "position": [
+      1.125,
+      1.54,
+      0.1225
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.wound_healing.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

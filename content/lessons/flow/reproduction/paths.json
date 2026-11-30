@@ -1,0 +1,633 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.reproduction",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.reproduction.1",
+   "name_ko": "정조세포 → 내강",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-seminiferous-tubule/tubule_wall_basement",
+     "position": [
+      0.0,
+      0.0,
+      0.6417
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-seminiferous-tubule/tubule_wall_basement",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.reproduction.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "내강",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.2",
+   "name_ko": "내강 → 부고환",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-seminiferous-tubule/tubule_wall_basement",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-seminiferous-tubule/interstitial_capillaries",
+     "position": [
+      0.0,
+      -0.1304,
+      0.5429
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "부고환",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.3",
+   "name_ko": "부고환 → 원시난포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-seminiferous-tubule/interstitial_capillaries",
+     "position": [
+      0.0,
+      -0.1304,
+      0.5429
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/primordial",
+     "position": [
+      -0.6785,
+      0.181,
+      -0.0028
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "원시난포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.4",
+   "name_ko": "원시난포 → FSH",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/primordial",
+     "position": [
+      -0.6785,
+      0.181,
+      -0.0028
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-ovarian-follicles/antrum_tertiary",
+     "position": [
+      0.76,
+      0.0,
+      0.385
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "FSH",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.5",
+   "name_ko": "FSH → 에스트로겐",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-ovarian-follicles/antrum_tertiary",
+     "position": [
+      0.76,
+      0.0,
+      0.385
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-ovarian-follicles/zona_pellucida_tertiary",
+     "position": [
+      0.21,
+      0.0,
+      0.0959
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "에스트로겐",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.6",
+   "name_ko": "에스트로겐 → 배란",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-ovarian-follicles/zona_pellucida_tertiary",
+     "position": [
+      0.21,
+      0.0,
+      0.0959
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/tertiary",
+     "position": [
+      -0.485,
+      0.22,
+      0.025
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "배란",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.7",
+   "name_ko": "배란 → 황체",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/tertiary",
+     "position": [
+      -0.485,
+      0.22,
+      0.025
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/corpus_luteum",
+     "position": [
+      -0.475,
+      0.105,
+      0.0154
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "황체",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.8",
+   "name_ko": "황체 → 자궁관술",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/corpus_luteum",
+     "position": [
+      -0.475,
+      0.105,
+      0.0154
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/fimbriae_r",
+     "position": [
+      -0.83,
+      0.26,
+      -0.03
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "자궁관술",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.9",
+   "name_ko": "자궁관술 → 자궁관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/fimbriae_r",
+     "position": [
+      -0.83,
+      0.26,
+      -0.03
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/ampulla_r",
+     "position": [
+      -0.65815,
+      0.4163,
+      -0.01667
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "자궁관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.10",
+   "name_ko": "자궁관 → 자궁관잘록",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/ampulla_r",
+     "position": [
+      -0.65815,
+      0.4163,
+      -0.01667
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/intramural_r",
+     "position": [
+      -0.14889,
+      0.26926,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "자궁관잘록",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.11",
+   "name_ko": "자궁관잘록 → 자궁속막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/intramural_r",
+     "position": [
+      -0.14889,
+      0.26926,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/endometrium",
+     "position": [
+      0.0,
+      0.18,
+      -0.03
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "자궁속막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.12",
+   "name_ko": "자궁속막 → 융모",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/endometrium",
+     "position": [
+      0.0,
+      0.18,
+      -0.03
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-placental-villus/chorionic_villi_trophoblast",
+     "position": [
+      0.0,
+      0.3237,
+      0.4092
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "융모",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.13",
+   "name_ko": "융모 → IGG",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-placental-villus/chorionic_villi_trophoblast",
+     "position": [
+      0.0,
+      0.3237,
+      0.4092
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-placental-villus/chorionic_villi_trophoblast",
+     "position": [
+      0.375,
+      0.3,
+      -0.275
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "IGG",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.reproduction.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.reproduction.14",
+   "name_ko": "IGG → 불임",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-placental-villus/chorionic_villi_trophoblast",
+     "position": [
+      0.375,
+      0.3,
+      -0.275
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-uterus-section/endometrium",
+     "position": [
+      0.0,
+      0.18,
+      -0.03
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.reproduction.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "불임",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

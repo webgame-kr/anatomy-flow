@@ -1,0 +1,683 @@
+{
+ "version": 2,
+ "id": "mx.reproduction",
+ "content_version": "1.0.0",
+ "title": "생식세포의 이동과 태반 교환",
+ "system": "생식계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/reproduction/scene.json",
+  "animations": "content/lessons/flow/reproduction/animations.json"
+ },
+ "actor_id": "act.reproduction",
+ "start": "n.reproduction.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "phase": "-",
+  "hormone": "-",
+  "place": "정세관"
+ },
+ "variable_labels": {
+  "phase": "난소주기",
+  "hormone": "주도 호르몬",
+  "place": "지금 위치"
+ },
+ "mechanism_id": "mx.Q_reproductive",
+ "objectives": [
+  "정자의 발달 방향, 난포 발달과 배란, 난자가 자궁관을 지나 착상하는 순서, 태반에서의 물질 교환을 설명한다."
+ ],
+ "subjects": [
+  "해부학",
+  "생리학",
+  "건강사정"
+ ],
+ "limits": "날짜·호르몬 농도를 계산하지 않는다. 정자가 부고환·정관을 지나는 구간은 이 장면에 모델이 없어 글로만 설명한다. 태반은 임신 상태 모형으로 비임신 모형과 구분한다.",
+ "required_models": [
+  "fu.seminiferous_tubule",
+  "fu.ovarian_follicles",
+  "fu.uterus_section",
+  "fu.placental_villus"
+ ],
+ "evidence_refs": [
+  "R.A19 p11",
+  "R.A19 p11, p15",
+  "R.A19 p12",
+  "R.A19 p15",
+  "R.A19 p2",
+  "R.A19 p3",
+  "R.A19 p9, p12",
+  "R.AG p68–69",
+  "R.E p15",
+  "R.ER p7",
+  "R.HA11 p39"
+ ],
+ "verification_note": "학습 목표: 정자의 발달 방향, 난포 발달과 배란, 난자가 자궁관을 지나 착상하는 순서, 태반에서의 물질 교환을 설명한다. 제한: 날짜·호르몬 농도를 계산하지 않는다. 정자가 부고환·정관을 지나는 구간은 이 장면에 모델이 없어 글로만 설명한다. 태반은 임신 상태 모형으로 비임신 모형과 구분한다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.A19 p11, R.A19 p11, p15, R.A19 p12, R.A19 p15, R.A19 p2, R.A19 p3, R.A19 p9, p12, R.AG p68–69, R.E p15, R.ER p7, R.HA11 p39",
+ "nodes": [
+  {
+   "node_id": "n.reproduction.1",
+   "name_ko": "정조세포",
+   "name_en": "spermatogonium",
+   "accepted_answers": [
+    "정조세포",
+    "정원세포",
+    "spermatogonium"
+   ],
+   "prompt": "정세관의 바깥(바닥막) 쪽에서 유사분열로 늘어나는 세포는?",
+   "reason_prompt": "정자발생의 출발 세포는?",
+   "explanation": "정조세포는 바깥에서 안쪽으로 갈수록 정모세포 → 정자세포 → 정자로 발달한다.",
+   "hint": "가장 바깥",
+   "anatomical_id": "fu.seminiferous_tubule.basement",
+   "checkpoint_id": "cp.reproduction.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.ER p7",
+     "R.A19 p3"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.reproduction.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.2",
+   "name_ko": "내강",
+   "name_en": "lumen",
+   "accepted_answers": [
+    "내강",
+    "안쪽",
+    "가운데",
+    "정세관 내강",
+    "lumen"
+   ],
+   "prompt": "[방향] 정자는 정세관의 어느 쪽으로 갈수록 성숙할까?",
+   "reason_prompt": "[방향] 완성된 정자가 나오는 곳은?",
+   "explanation": "바깥쪽에서 중심(내강)으로 갈수록 발달 단계가 진행된다.",
+   "hint": "바깥의 반대",
+   "anatomical_id": "fu.seminiferous_tubule.basement",
+   "checkpoint_id": "cp.reproduction.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.ER p7"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "정세관 내강"
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.3",
+   "name_ko": "부고환",
+   "name_en": "epididymis",
+   "accepted_answers": [
+    "부고환",
+    "epididymis"
+   ],
+   "prompt": "고환에서 나온 정자를 저장하는 곳은?",
+   "reason_prompt": "정세관 다음에 정자가 머무는 곳은?",
+   "explanation": "생성된 정자는 부고환에 저장된 뒤 정관으로 이동한다.",
+   "hint": "고환에 붙은",
+   "anatomical_id": "fu.seminiferous_tubule.capillaries",
+   "checkpoint_id": "cp.reproduction.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.ER p7",
+     "R.A19 p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.reproduction.4",
+   "name_ko": "원시난포",
+   "name_en": "primordial follicle",
+   "accepted_answers": [
+    "원시난포",
+    "primordial follicle"
+   ],
+   "prompt": "출생 때부터 있는, 납작한 세포로 둘러싸인 첫 단계 난포는?",
+   "reason_prompt": "난포 발달의 출발점은?",
+   "explanation": "원시난포 → 일차 → 이차 → 삼차난포로 발달한다.",
+   "hint": "가장 처음",
+   "anatomical_id": "fu.uterus_section.primordial",
+   "checkpoint_id": "cp.reproduction.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p11"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "phase",
+     "value": "난포기"
+    },
+    {
+     "type": "set_variable",
+     "var": "hormone",
+     "value": "에스트로겐"
+    },
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "난소"
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.5",
+   "name_ko": "FSH",
+   "name_en": "follicle stimulating hormone",
+   "accepted_answers": [
+    "fsh",
+    "난포자극호르몬",
+    "follicle stimulating hormone"
+   ],
+   "prompt": "난포 발달을 자극하는 뇌하수체 앞엽 호르몬(약어)은?",
+   "reason_prompt": "GnRH의 자극으로 나오는, 난포를 키우는 호르몬은?",
+   "explanation": "GnRH의 자극으로 앞엽에서 FSH와 LH가 나온다.",
+   "hint": "F-S-H",
+   "anatomical_id": "fu.ovarian_follicles.antrum_tertiary",
+   "checkpoint_id": "cp.reproduction.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p15",
+     "R.E p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.reproduction.6",
+   "name_ko": "에스트로겐",
+   "name_en": "estrogen",
+   "accepted_answers": [
+    "에스트로겐",
+    "estrogen"
+   ],
+   "prompt": "난포기를 주도하는 난소 호르몬은?",
+   "reason_prompt": "이차난포 이후 난포가 분비하는 호르몬은?",
+   "explanation": "난포기는 에스트로겐이 주도한다.",
+   "hint": "난포 호르몬",
+   "anatomical_id": "fu.ovarian_follicles.zona_tertiary",
+   "checkpoint_id": "cp.reproduction.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.reproduction.7",
+   "name_ko": "배란",
+   "name_en": "ovulation",
+   "accepted_answers": [
+    "배란",
+    "ovulation"
+   ],
+   "prompt": "삼차난포 벽이 터져 이차난모세포가 나오는 사건은?",
+   "reason_prompt": "난포기와 황체기의 경계 사건은?",
+   "explanation": "삼차난포가 터져 난자가 나온다.",
+   "hint": "난자가 나옴",
+   "anatomical_id": "fu.uterus_section.tertiary",
+   "checkpoint_id": "cp.reproduction.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p11"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "phase",
+     "value": "배란"
+    },
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "난소 밖(난자)"
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.8",
+   "name_ko": "황체",
+   "name_en": "corpus luteum",
+   "accepted_answers": [
+    "황체",
+    "corpus luteum"
+   ],
+   "prompt": "배란 뒤 남은 난포가 바뀌어 프로게스테론을 분비하는 구조는?",
+   "reason_prompt": "황체기를 주도하는 구조는?",
+   "explanation": "황체가 프로게스테론을 분비한다. 퇴화하면 백체가 된다.",
+   "hint": "노란 몸",
+   "anatomical_id": "fu.uterus_section.corpus_luteum",
+   "checkpoint_id": "cp.reproduction.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p11, p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "phase",
+     "value": "황체기"
+    },
+    {
+     "type": "set_variable",
+     "var": "hormone",
+     "value": "프로게스테론"
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.9",
+   "name_ko": "자궁관술",
+   "name_en": "fimbria",
+   "accepted_answers": [
+    "자궁관술",
+    "난관채",
+    "fimbriae",
+    "fimbria"
+   ],
+   "prompt": "배란된 난자를 받아들이는 손가락 모양 구조는?",
+   "reason_prompt": "자궁관깔때기 끝의 돌기는?",
+   "explanation": "자궁관술이 난자를 자궁관으로 들인다.",
+   "hint": "손가락 모양",
+   "anatomical_id": "fu.uterus_section.fimbriae_r",
+   "checkpoint_id": "cp.reproduction.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p9, p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "자궁관"
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.10",
+   "name_ko": "자궁관",
+   "name_en": "ampulla",
+   "accepted_answers": [
+    "자궁관",
+    "난관",
+    "자궁관팽대",
+    "uterine tube",
+    "fallopian tube",
+    "ampulla"
+   ],
+   "prompt": "난자와 정자가 만나 수정이 이루어지는 곳은?",
+   "reason_prompt": "수정이 일어나는 기관은?",
+   "explanation": "자궁관에서 수정이 이루어진다. 모형에서는 팽대 부분에 표시했다.",
+   "hint": "자궁의 양옆 관",
+   "anatomical_id": "fu.uterus_section.ampulla_r",
+   "checkpoint_id": "cp.reproduction.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [
+     "R.HA11 p39"
+    ],
+    "unconfirmed": [
+     "팽대 부위라는 위치는 일반 생리학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.reproduction.11",
+   "name_ko": "자궁관잘록",
+   "name_en": "isthmus",
+   "accepted_answers": [
+    "자궁관잘록",
+    "협부",
+    "자궁관 잘록",
+    "isthmus"
+   ],
+   "prompt": "팽대와 자궁 사이의 좁은 자궁관 부분은?",
+   "reason_prompt": "자궁에 가까운 좁은 부분은?",
+   "explanation": "자궁관깔때기 → 팽대 → 잘록을 지나 자궁에 이른다.",
+   "hint": "잘록한 곳",
+   "anatomical_id": "fu.uterus_section.isthmus_r",
+   "checkpoint_id": "cp.reproduction.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.reproduction.12",
+   "name_ko": "자궁속막",
+   "name_en": "endometrium",
+   "accepted_answers": [
+    "자궁속막",
+    "자궁내막",
+    "endometrium"
+   ],
+   "prompt": "수정란이 착상하는 자궁벽의 층은?",
+   "reason_prompt": "자궁벽 세 층 가운데 가장 안쪽 층은?",
+   "explanation": "자궁바깥막·자궁근육층·자궁속막 가운데 속막에 착상한다.",
+   "hint": "가장 안쪽",
+   "anatomical_id": "fu.uterus_section.endometrium",
+   "checkpoint_id": "cp.reproduction.12",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [
+     "R.A19 p12"
+    ],
+    "unconfirmed": [
+     "착상은 일반 생리학(강의 R.E p60에 낱말)"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "자궁속막"
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.13",
+   "name_ko": "융모",
+   "name_en": "chorionic villus",
+   "accepted_answers": [
+    "융모",
+    "태반융모",
+    "융모막융모",
+    "villus",
+    "chorionic villus"
+   ],
+   "prompt": "[임신] 모체 혈액에 잠겨 태아 혈관을 담고 있는 태반의 돌기는?",
+   "reason_prompt": "[임신] 모체 혈액과 태아 혈액 사이 교환이 일어나는 구조는?",
+   "explanation": "융모 속 태아 모세혈관과 융모사이공간의 모체 혈액 사이에서 교환이 일어난다.",
+   "hint": "손가락 모양 돌기",
+   "anatomical_id": "fu.placental_villus.villi_trophoblast",
+   "checkpoint_id": "cp.reproduction.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "태반 구조는 일반 조직학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "태반(임신 상태)"
+    }
+   ]
+  },
+  {
+   "node_id": "n.reproduction.14",
+   "name_ko": "IGG",
+   "name_en": "igg",
+   "accepted_answers": [
+    "igg",
+    "면역글로불린g",
+    "아이지지"
+   ],
+   "prompt": "[임신] 유일하게 태반을 통과하는 항체는?",
+   "reason_prompt": "[임신] 태아가 모체에서 받는 자연적 수동면역의 항체는?",
+   "explanation": "IgG만 태반을 통과해 태아에게 자연적 수동면역을 준다.",
+   "hint": "Ig-",
+   "anatomical_id": "fu.placental_villus.fetal_capillaries",
+   "checkpoint_id": "cp.reproduction.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p68–69"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.reproduction.15",
+   "name_ko": "불임",
+   "name_en": "infertility",
+   "accepted_answers": [
+    "불임",
+    "임신 불가능",
+    "임신불가능",
+    "임신이 되지 않는다",
+    "infertility"
+   ],
+   "prompt": "[임상 예측] 난소주기와 자궁주기가 조화롭지 않으면 생기는 결과는?",
+   "reason_prompt": "[임상 예측] 자궁이 준비되지 않았거나 배란이 없으면?",
+   "explanation": "두 주기의 박자가 맞지 않으면 임신이 되지 않아 불임이 될 수 있다.",
+   "hint": "임신이 되지 않음",
+   "anatomical_id": "fu.uterus_section.endometrium",
+   "checkpoint_id": "cp.reproduction.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.reproduction.1",
+   "source_node": "n.reproduction.1",
+   "target_node": "n.reproduction.2",
+   "path_id": "p.reproduction.1",
+   "checkpoint_id": "cp.reproduction.2",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.2"
+  },
+  {
+   "edge_id": "e.reproduction.2",
+   "source_node": "n.reproduction.2",
+   "target_node": "n.reproduction.3",
+   "path_id": "p.reproduction.2",
+   "checkpoint_id": "cp.reproduction.3",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.3"
+  },
+  {
+   "edge_id": "e.reproduction.3",
+   "source_node": "n.reproduction.3",
+   "target_node": "n.reproduction.4",
+   "path_id": "p.reproduction.3",
+   "checkpoint_id": "cp.reproduction.4",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.4"
+  },
+  {
+   "edge_id": "e.reproduction.4",
+   "source_node": "n.reproduction.4",
+   "target_node": "n.reproduction.5",
+   "path_id": "p.reproduction.4",
+   "checkpoint_id": "cp.reproduction.5",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.5"
+  },
+  {
+   "edge_id": "e.reproduction.5",
+   "source_node": "n.reproduction.5",
+   "target_node": "n.reproduction.6",
+   "path_id": "p.reproduction.5",
+   "checkpoint_id": "cp.reproduction.6",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.6"
+  },
+  {
+   "edge_id": "e.reproduction.6",
+   "source_node": "n.reproduction.6",
+   "target_node": "n.reproduction.7",
+   "path_id": "p.reproduction.6",
+   "checkpoint_id": "cp.reproduction.7",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.7"
+  },
+  {
+   "edge_id": "e.reproduction.7",
+   "source_node": "n.reproduction.7",
+   "target_node": "n.reproduction.8",
+   "path_id": "p.reproduction.7",
+   "checkpoint_id": "cp.reproduction.8",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.8"
+  },
+  {
+   "edge_id": "e.reproduction.8",
+   "source_node": "n.reproduction.8",
+   "target_node": "n.reproduction.9",
+   "path_id": "p.reproduction.8",
+   "checkpoint_id": "cp.reproduction.9",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.9"
+  },
+  {
+   "edge_id": "e.reproduction.9",
+   "source_node": "n.reproduction.9",
+   "target_node": "n.reproduction.10",
+   "path_id": "p.reproduction.9",
+   "checkpoint_id": "cp.reproduction.10",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.10"
+  },
+  {
+   "edge_id": "e.reproduction.10",
+   "source_node": "n.reproduction.10",
+   "target_node": "n.reproduction.11",
+   "path_id": "p.reproduction.10",
+   "checkpoint_id": "cp.reproduction.11",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.11"
+  },
+  {
+   "edge_id": "e.reproduction.11",
+   "source_node": "n.reproduction.11",
+   "target_node": "n.reproduction.12",
+   "path_id": "p.reproduction.11",
+   "checkpoint_id": "cp.reproduction.12",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.12"
+  },
+  {
+   "edge_id": "e.reproduction.12",
+   "source_node": "n.reproduction.12",
+   "target_node": "n.reproduction.13",
+   "path_id": "p.reproduction.12",
+   "checkpoint_id": "cp.reproduction.13",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.13"
+  },
+  {
+   "edge_id": "e.reproduction.13",
+   "source_node": "n.reproduction.13",
+   "target_node": "n.reproduction.14",
+   "path_id": "p.reproduction.13",
+   "checkpoint_id": "cp.reproduction.14",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.14"
+  },
+  {
+   "edge_id": "e.reproduction.14",
+   "source_node": "n.reproduction.14",
+   "target_node": "n.reproduction.15",
+   "path_id": "p.reproduction.14",
+   "checkpoint_id": "cp.reproduction.15",
+   "duration": 1500,
+   "timeline_id": "tl.reproduction.15"
+  }
+ ],
+ "complete": {
+  "node": "n.reproduction.15"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

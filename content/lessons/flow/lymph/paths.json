@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.lymph",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.lymph.1",
+   "name_ko": "림프모세혈관 → 림프",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-capillary/lymph_capillary",
+     "position": [
+      -1.2,
+      0.3,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-capillary/endothelial_flap_valves",
+     "position": [
+      -0.475,
+      0.17,
+      0.049
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.lymph.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "림프",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.lymph.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.lymph.2",
+   "name_ko": "림프 → 판막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-capillary/endothelial_flap_valves",
+     "position": [
+      -0.475,
+      0.17,
+      0.049
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-capillary/collecting_vessel_valve",
+     "position": [
+      1.4,
+      0.03,
+      0.119
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "판막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.lymph.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.lymph.3",
+   "name_ko": "판막 → 들림프관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-capillary/collecting_vessel_valve",
+     "position": [
+      1.4,
+      0.03,
+      0.119
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/afferent_lymphatic_vessels",
+     "position": [
+      1.50124,
+      0.4887,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "들림프관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.lymph.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.lymph.4",
+   "name_ko": "들림프관 → b세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/afferent_lymphatic_vessels",
+     "position": [
+      1.50124,
+      0.4887,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/lymphoid_follicles_cortex",
+     "position": [
+      -0.0095,
+      0.3298,
+      0.14
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "b세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.lymph.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.lymph.5",
+   "name_ko": "b세포 → 큰포식세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/lymphoid_follicles_cortex",
+     "position": [
+      -0.0095,
+      0.3298,
+      0.14
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/medullary_cords",
+     "position": [
+      0.0182,
+      -0.4171,
+      0.0578
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "큰포식세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.lymph.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.lymph.6",
+   "name_ko": "큰포식세포 → 날림프관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/medullary_cords",
+     "position": [
+      0.0182,
+      -0.4171,
+      0.0578
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/efferent_lymphatic_vessel",
+     "position": [
+      0.0,
+      -1.21429,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "날림프관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.lymph.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.lymph.7",
+   "name_ko": "날림프관 → 가슴림프관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/efferent_lymphatic_vessel",
+     "position": [
+      0.0,
+      -1.21429,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/efferent_lymphatic_vessel",
+     "position": [
+      0.0,
+      -0.9429,
+      0.035
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "가슴림프관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.lymph.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.lymph.8",
+   "name_ko": "가슴림프관 → 왼빗장밑정맥",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/efferent_lymphatic_vessel",
+     "position": [
+      0.0,
+      -0.9429,
+      0.035
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-lymph-node/efferent_lymphatic_vessel",
+     "position": [
+      0.0,
+      -1.21429,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.lymph.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "왼빗장밑정맥",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "scene_id": "flow:mx.glucose_absorption",
+ "scene_name": "포도당의 소화·흡수: 위에서 간까지",
+ "title_ko": "포도당의 소화·흡수: 위에서 간까지",
+ "anatomical_system": "multiple",
+ "description": "탄수화물이 단당류가 되어 창자융모 상피를 지나 간문맥으로 들어가는 순서와 운반 방식을 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/glucose_absorption/structures.json",
+ "anchors": "content/lessons/flow/glucose_absorption/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/glucose_absorption/paths.json",
+  "actors": "content/lessons/flow/glucose_absorption/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(직접 제작) + NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-fu-stomach-section",
+   "url": "assets/anatomy/micro/functional-units/fu.stomach_section.glb",
+   "load": "initial",
+   "layers": [
+    "fu.stomach_section:stomach_wall_layers",
+    "fu.stomach_section:stomach_regions",
+    "fu.stomach_section:stomach_mucosa",
+    "fu.stomach_section:stomach_tubes",
+    "fu.stomach_section:stomach_lumen"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-villus",
+   "url": "assets/anatomy/micro/functional-units/fu.villus.glb",
+   "load": "initial",
+   "layers": [
+    "fu.villus:core",
+    "fu.villus:vessels",
+    "fu.villus:nerves",
+    "fu.villus:epithelium"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mem-plasma-membrane-transport",
+   "url": "assets/anatomy/micro/membranes/mem.plasma_membrane_transport.glb",
+   "load": "initial",
+   "layers": [
+    "mem.plasma_membrane_transport:bilayer",
+    "mem.plasma_membrane_transport:proteins",
+    "mem.plasma_membrane_transport:arrows",
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-hepatic-lobule",
+   "url": "assets/anatomy/micro/functional-units/fu.hepatic_lobule.glb",
+   "load": "initial",
+   "layers": [
+    "fu.hepatic_lobule:vessels",
+    "fu.hepatic_lobule:bile",
+    "fu.hepatic_lobule:structure",
+    "fu.hepatic_lobule:cells"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.175,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "fu.stomach_section:stomach_wall_layers",
+   "name_ko": "위벽 층",
+   "groups": [
+    "fu.stomach_section:stomach_wall_layers"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.stomach_section:stomach_regions",
+   "name_ko": "위 부위(바깥면)",
+   "groups": [
+    "fu.stomach_section:stomach_regions"
+   ],
+   "visible": true,
+   "opacity": 0.92
+  },
+  {
+   "id": "fu.stomach_section:stomach_mucosa",
+   "name_ko": "위주름·위샘 입구",
+   "groups": [
+    "fu.stomach_section:stomach_mucosa"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.stomach_section:stomach_tubes",
+   "name_ko": "식도·샘창자",
+   "groups": [
+    "fu.stomach_section:stomach_tubes"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.stomach_section:stomach_lumen",
+   "name_ko": "내강(표시)",
+   "groups": [
+    "fu.stomach_section:stomach_lumen"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:core",
+   "name_ko": "창자융모 속·창자샘",
+   "groups": [
+    "fu.villus:core"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "fu.villus:vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:nerves",
+   "name_ko": "신경얼기",
+   "groups": [
+    "fu.villus:nerves"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:epithelium",
+   "name_ko": "상피",
+   "groups": [
+    "fu.villus:epithelium"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mem.plasma_membrane_transport:bilayer",
+   "name_ko": "인지질 이중층",
+   "groups": [
+    "mem.plasma_membrane_transport:bilayer"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mem.plasma_membrane_transport:proteins",
+   "name_ko": "막단백질(PDB 구조)",
+   "groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mem.plasma_membrane_transport:arrows",
+   "name_ko": "이동 방향(교육용 화살표)",
+   "groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mem.plasma_membrane_transport:ions",
+   "name_ko": "이온(표시용 구)",
+   "groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.hepatic_lobule:vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "fu.hepatic_lobule:vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.hepatic_lobule:bile",
+   "name_ko": "bile",
+   "groups": [
+    "fu.hepatic_lobule:bile"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.hepatic_lobule:structure",
+   "name_ko": "구조",
+   "groups": [
+    "fu.hepatic_lobule:structure"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.hepatic_lobule:cells",
+   "name_ko": "세포",
+   "groups": [
+    "fu.hepatic_lobule:cells"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   6.4
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

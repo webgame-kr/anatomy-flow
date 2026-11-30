@@ -1,0 +1,467 @@
+{
+ "version": 2,
+ "id": "mx.muscle_contraction",
+ "content_version": "1.0.0",
+ "title": "골격근 수축: 신경 신호에서 필라멘트 미끄러짐까지",
+ "system": "근육계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/muscle_contraction/scene.json",
+  "animations": "content/lessons/flow/muscle_contraction/animations.json"
+ },
+ "actor_id": "act.muscle_contraction",
+ "start": "n.muscle_contraction.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "ach": "소포 안",
+  "ca": "근형질세망 안",
+  "length": "이완"
+ },
+ "variable_labels": {
+  "ach": "아세틸콜린",
+  "ca": "Ca²⁺",
+  "length": "근절"
+ },
+ "mechanism_id": "mx.I_muscle_contraction",
+ "objectives": [
+  "운동신경 신호가 근육섬유의 칼슘 변화와 필라멘트 미끄러짐으로 바뀌는 순서를 설명한다."
+ ],
+ "subjects": [
+  "해부학",
+  "생리학",
+  "성인간호학"
+ ],
+ "limits": "가교 순환의 낱낱의 단계는 모델·자료가 없어 나타내지 않는다. 힘과 길이를 계산하지 않는다.",
+ "required_models": [
+  "fu.nmj",
+  "fu.sarcomere"
+ ],
+ "evidence_refs": [
+  "R.AS1 p297",
+  "R.AS1 p297–298",
+  "R.AS1 p298",
+  "R.N2 p24–25"
+ ],
+ "verification_note": "학습 목표: 운동신경 신호가 근육섬유의 칼슘 변화와 필라멘트 미끄러짐으로 바뀌는 순서를 설명한다. 제한: 가교 순환의 낱낱의 단계는 모델·자료가 없어 나타내지 않는다. 힘과 길이를 계산하지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.AS1 p297, R.AS1 p297–298, R.AS1 p298, R.N2 p24–25",
+ "nodes": [
+  {
+   "node_id": "n.muscle_contraction.1",
+   "name_ko": "운동신경세포",
+   "name_en": "motor neuron",
+   "accepted_answers": [
+    "운동신경세포",
+    "운동신경원",
+    "운동뉴런",
+    "운동신경",
+    "motor neuron"
+   ],
+   "prompt": "골격근섬유를 자극하는 신경세포는?",
+   "reason_prompt": "근수축의 시작 신호를 보내는 세포는?",
+   "explanation": "운동신경세포가 근육섬유를 자극하면서 수축이 시작된다.",
+   "hint": "움직임 명령",
+   "anatomical_id": "fu.nmj.motor_axon",
+   "checkpoint_id": "cp.muscle_contraction.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p298"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.muscle_contraction.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.muscle_contraction.2",
+   "name_ko": "소포",
+   "name_en": "synaptic vesicle",
+   "accepted_answers": [
+    "소포",
+    "시냅스소포",
+    "연접소포",
+    "찬물집",
+    "vesicle",
+    "synaptic vesicle"
+   ],
+   "prompt": "축삭말단에서 신경전달물질을 담고 있다가 내보내는 구조는?",
+   "reason_prompt": "신호가 말단에 도달하면 방출되는 주머니는?",
+   "explanation": "신호가 말단에 이르면 소포가 내용물을 방출한다.",
+   "hint": "작은 주머니",
+   "anatomical_id": "fu.nmj.terminal_boutons",
+   "checkpoint_id": "cp.muscle_contraction.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p298"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.muscle_contraction.3",
+   "name_ko": "아세틸콜린",
+   "name_en": "acetylcholine",
+   "accepted_answers": [
+    "아세틸콜린",
+    "ach",
+    "acetylcholine"
+   ],
+   "prompt": "소포에서 나와 근육세포막에 작용하는 신경전달물질은?",
+   "reason_prompt": "콜린에스터분해효소가 분해하는 물질은?",
+   "explanation": "아세틸콜린이 근육세포의 투과성을 높인다.",
+   "hint": "ACh",
+   "anatomical_id": "fu.nmj.terminal_boutons",
+   "checkpoint_id": "cp.muscle_contraction.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p298",
+     "R.N2 p24–25"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "ach",
+     "value": "방출됨"
+    }
+   ]
+  },
+  {
+   "node_id": "n.muscle_contraction.4",
+   "name_ko": "운동종판",
+   "name_en": "end plate",
+   "accepted_answers": [
+    "운동종판",
+    "종판",
+    "motor end plate",
+    "end plate"
+   ],
+   "prompt": "아세틸콜린 수용체가 모여 있는 근육막의 주름진 부위는?",
+   "reason_prompt": "신경근접합부의 근육 쪽은?",
+   "explanation": "운동종판의 접합 주름에 수용체가 있다.",
+   "hint": "근육 쪽 판",
+   "anatomical_id": "fu.nmj.junctional_folds",
+   "checkpoint_id": "cp.muscle_contraction.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "종판 이름은 일반 생리학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.muscle_contraction.5",
+   "name_ko": "칼슘",
+   "name_en": "calcium",
+   "accepted_answers": [
+    "칼슘",
+    "칼슘이온",
+    "ca",
+    "ca2+",
+    "calcium"
+   ],
+   "prompt": "근육잔섬유의 구조 변화를 일으켜 수축을 시작하게 하는 이온은?",
+   "reason_prompt": "근형질세망에서 나오는 이온은?",
+   "explanation": "칼슘이온이 늘어나면 근육잔섬유의 구조가 바뀐다.",
+   "hint": "Ca",
+   "anatomical_id": "fu.sarcomere.sarcoplasmic_reticulum",
+   "checkpoint_id": "cp.muscle_contraction.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [
+     "R.AS1 p298"
+    ],
+    "unconfirmed": [
+     "방출 장소(근형질세망)는 일반 생리학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "ca",
+     "value": "세포질로 방출"
+    }
+   ]
+  },
+  {
+   "node_id": "n.muscle_contraction.6",
+   "name_ko": "액틴",
+   "name_en": "actin",
+   "accepted_answers": [
+    "액틴",
+    "actin"
+   ],
+   "prompt": "밝은 띠를 이루는 가는 필라멘트의 단백질은?",
+   "reason_prompt": "트로포마이오신·트로포닌과 함께 가는필라멘트를 이루는 것은?",
+   "explanation": "어두운 띠는 마이오신, 밝은 띠는 액틴이다.",
+   "hint": "가는 필라멘트",
+   "anatomical_id": "fu.sarcomere.thin_1_1",
+   "checkpoint_id": "cp.muscle_contraction.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p297"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.muscle_contraction.7",
+   "name_ko": "마이오신",
+   "name_en": "myosin",
+   "accepted_answers": [
+    "마이오신",
+    "미오신",
+    "myosin"
+   ],
+   "prompt": "어두운 띠를 이루는 굵은 필라멘트의 단백질은?",
+   "reason_prompt": "액틴을 당기는 굵은필라멘트 단백질은?",
+   "explanation": "굵은필라멘트(마이오신)와 가는필라멘트(액틴)가 서로 미끄러진다.",
+   "hint": "굵은 필라멘트",
+   "anatomical_id": "fu.sarcomere.thick_1",
+   "checkpoint_id": "cp.muscle_contraction.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p297–298"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.muscle_contraction.8",
+   "name_ko": "ATP",
+   "name_en": "atp",
+   "accepted_answers": [
+    "atp",
+    "에이티피",
+    "아데노신삼인산"
+   ],
+   "prompt": "필라멘트가 움직일 때 ADP로 바뀌며 에너지를 주는 물질은?",
+   "reason_prompt": "수축 에너지원은?",
+   "explanation": "ATP가 ADP로 바뀌며 수축에 필요한 에너지를 낸다.",
+   "hint": "세포의 에너지",
+   "anatomical_id": "fu.sarcomere.mline_1",
+   "checkpoint_id": "cp.muscle_contraction.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p298"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.muscle_contraction.9",
+   "name_ko": "짧아진다",
+   "name_en": "shortens",
+   "accepted_answers": [
+    "짧아진다",
+    "짧아짐",
+    "감소",
+    "줄어든다",
+    "shortens"
+   ],
+   "prompt": "[방향 예측] 필라멘트가 서로 미끄러져 들어가면 근절의 길이는?",
+   "reason_prompt": "[방향 예측] 필라멘트 자체 길이는 그대로일 때 근절은?",
+   "explanation": "필라멘트 길이는 그대로이고 겹치는 부분이 늘어 근절이 짧아진다.",
+   "hint": "겹침이 늘면",
+   "anatomical_id": "fu.sarcomere.zline_2",
+   "checkpoint_id": "cp.muscle_contraction.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p298"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "length",
+     "value": "짧아짐"
+    }
+   ]
+  },
+  {
+   "node_id": "n.muscle_contraction.10",
+   "name_ko": "콜린에스터분해효소",
+   "name_en": "acetylcholinesterase",
+   "accepted_answers": [
+    "콜린에스터분해효소",
+    "콜린에스테라아제",
+    "아세틸콜린에스터분해효소",
+    "cholinesterase",
+    "acetylcholinesterase"
+   ],
+   "prompt": "아세틸콜린을 분해해 근육을 이완시키는 효소는?",
+   "reason_prompt": "수축을 끝내는 효소는?",
+   "explanation": "아세틸콜린이 분해되면 근육은 이완되어 휴식상태로 돌아간다.",
+   "hint": "-esterase",
+   "anatomical_id": "fu.sarcomere.sarcoplasmic_reticulum",
+   "checkpoint_id": "cp.muscle_contraction.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p298"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "ach",
+     "value": "분해됨"
+    },
+    {
+     "type": "set_variable",
+     "var": "ca",
+     "value": "되돌아감"
+    },
+    {
+     "type": "set_variable",
+     "var": "length",
+     "value": "이완"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.muscle_contraction.1",
+   "source_node": "n.muscle_contraction.1",
+   "target_node": "n.muscle_contraction.2",
+   "path_id": "p.muscle_contraction.1",
+   "checkpoint_id": "cp.muscle_contraction.2",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.2"
+  },
+  {
+   "edge_id": "e.muscle_contraction.2",
+   "source_node": "n.muscle_contraction.2",
+   "target_node": "n.muscle_contraction.3",
+   "path_id": "p.muscle_contraction.2",
+   "checkpoint_id": "cp.muscle_contraction.3",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.3"
+  },
+  {
+   "edge_id": "e.muscle_contraction.3",
+   "source_node": "n.muscle_contraction.3",
+   "target_node": "n.muscle_contraction.4",
+   "path_id": "p.muscle_contraction.3",
+   "checkpoint_id": "cp.muscle_contraction.4",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.4"
+  },
+  {
+   "edge_id": "e.muscle_contraction.4",
+   "source_node": "n.muscle_contraction.4",
+   "target_node": "n.muscle_contraction.5",
+   "path_id": "p.muscle_contraction.4",
+   "checkpoint_id": "cp.muscle_contraction.5",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.5"
+  },
+  {
+   "edge_id": "e.muscle_contraction.5",
+   "source_node": "n.muscle_contraction.5",
+   "target_node": "n.muscle_contraction.6",
+   "path_id": "p.muscle_contraction.5",
+   "checkpoint_id": "cp.muscle_contraction.6",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.6"
+  },
+  {
+   "edge_id": "e.muscle_contraction.6",
+   "source_node": "n.muscle_contraction.6",
+   "target_node": "n.muscle_contraction.7",
+   "path_id": "p.muscle_contraction.6",
+   "checkpoint_id": "cp.muscle_contraction.7",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.7"
+  },
+  {
+   "edge_id": "e.muscle_contraction.7",
+   "source_node": "n.muscle_contraction.7",
+   "target_node": "n.muscle_contraction.8",
+   "path_id": "p.muscle_contraction.7",
+   "checkpoint_id": "cp.muscle_contraction.8",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.8"
+  },
+  {
+   "edge_id": "e.muscle_contraction.8",
+   "source_node": "n.muscle_contraction.8",
+   "target_node": "n.muscle_contraction.9",
+   "path_id": "p.muscle_contraction.8",
+   "checkpoint_id": "cp.muscle_contraction.9",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.9"
+  },
+  {
+   "edge_id": "e.muscle_contraction.9",
+   "source_node": "n.muscle_contraction.9",
+   "target_node": "n.muscle_contraction.10",
+   "path_id": "p.muscle_contraction.9",
+   "checkpoint_id": "cp.muscle_contraction.10",
+   "duration": 1500,
+   "timeline_id": "tl.muscle_contraction.10"
+  }
+ ],
+ "complete": {
+  "node": "n.muscle_contraction.10"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

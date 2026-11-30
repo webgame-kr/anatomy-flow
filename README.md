@@ -27,7 +27,7 @@
 - **STEP 05-C:** 미세 구조 라이브러리 — 조직 19·기능 단위 29·세포 56·세포소기관 9·막 1·분자 38(PDB 실험 구조 20, CCD 18), GLB 152개 15 MB, Tissue Assembly System, Explorer `?scene=micro`, Sandbox 시험 장면 MTA~MTG (`docs/development/STEP_05C_REPORT.md`)
 - **STEP 05-C+:** 교재·강의자료 기반 의학 검증 — 자료 92개 쪽 단위 색인, 교재·강의 대조로 미세 모델 수정·추가(173개), 근거 레지스트리·감사표·충돌 보고, `coverage.html` 교재 검증 지표 (`docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`)
 - **STEP 05-D:** 해부 연결망 — 관계 2,244(교재·강의 239 + Uberon 2,005), Port·Gate·교환 인터페이스, Python Route Finder(`?route=`), Path Composer(Actor 이동), 기전 준비도 검사(시범 A~Q), 연결망 편집기 `network-editor.html` (`docs/development/STEP_05D_REPORT.md`)
-- **다음 단계:** STEP 05-E~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 06 FLOW Studio → STEP 07~10 콘텐츠·UI·정식 배포
+- **다음 단계:** STEP 05-E~F 전신 해부학(DB, 11개 계통 모델, 조직·세포·분자, 관계 데이터, Atlas, 그래픽) → STEP 05-G(한글화·누락 모델·콘텐츠) → STEP 06 경량 콘텐츠 공장(FLOW Studio 취소) → STEP 07~10 콘텐츠·UI·정식 배포
 
 3D 해부학 모델 출처: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형 내역은 `assets/licenses/bodyparts3d.md`)
 
@@ -596,3 +596,10 @@ docs/              development/, references/ (기존 ARCHITECTURE.md는 그대�
 - 시각 데이터 만들기: `python tools/visual/make_visual_data.py` · 보고 자료: `python tools/visual/make_visual_reports.py`
 - Atlas 설정의 "시각 표현"·"그래픽 품질", 도구 막대의 "움직임" · 개선 전 화면: `?visual=off`
 - 시험: `tests/visual-scenarios.js` · 보고서: `docs/development/STEP_05F_REPORT.md`
+
+## STEP 05-G 한글화·누락 모델·학습 콘텐츠
+
+- 용어: `python tools/anatomy/make_terminology.py` (자료 글자 인식은 비공개 폴더에서 `python tools/references/ocr_all.py`). Atlas 설정의 "용어"에서 교재·표준·임상·한영·영어를 고른다. 이름 뒤 †는 검토 대기다.
+- 학습 콘텐츠: `tools/content/flow_lessons_src.py`를 고치고 `python tools/content/make_flow_lessons.py` → `python tools/anatomy/make_atlas_learning.py`.
+- 시험: `tests/g-scenarios.js`(T1~T5), `tests/lesson-bot.js`(수업 완주), `python tests/test_anatomy_quiz.py`. 집계: `python tools/anatomy/make_g_reports.py`.
+- 보고서: `docs/development/STEP_05G_REPORT.md`

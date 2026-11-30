@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.micturition",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.micturition.1",
+   "name_ko": "요관구멍 → 신전수용체",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/ureteral_orifice_r",
+     "position": [
+      -0.20695,
+      -0.162,
+      -0.22984
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/detrusor",
+     "position": [
+      0.378,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.micturition.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "신전수용체",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.micturition.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.micturition.2",
+   "name_ko": "신전수용체 → 엉치척수",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/detrusor",
+     "position": [
+      0.378,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/adventitia",
+     "position": [
+      0.0,
+      0.0,
+      0.0878
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "엉치척수",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.micturition.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.micturition.3",
+   "name_ko": "엉치척수 → 부교감신경",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/adventitia",
+     "position": [
+      0.0,
+      0.0,
+      0.0878
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/detrusor",
+     "position": [
+      0.0,
+      0.0,
+      0.0862
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "부교감신경",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.micturition.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.micturition.4",
+   "name_ko": "부교감신경 → 수축",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/detrusor",
+     "position": [
+      0.0,
+      0.0,
+      0.0862
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/lumen",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "수축",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.micturition.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.micturition.5",
+   "name_ko": "수축 → 이완",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/lumen",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/internal_sphincter",
+     "position": [
+      0.0,
+      -0.465,
+      0.0658
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "이완",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.micturition.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.micturition.6",
+   "name_ko": "이완 → 바깥요도조임근",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/internal_sphincter",
+     "position": [
+      0.0,
+      -0.465,
+      0.0658
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_sphincter_f",
+     "position": [
+      0.0,
+      -0.71,
+      0.0838
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "바깥요도조임근",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.micturition.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.micturition.7",
+   "name_ko": "바깥요도조임근 → 요도",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_sphincter_f",
+     "position": [
+      0.0,
+      -0.71,
+      0.0838
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_orifice_f",
+     "position": [
+      0.0,
+      -0.82,
+      0.0694
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "요도",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.micturition.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.micturition.8",
+   "name_ko": "요도 → 자동방광",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_orifice_f",
+     "position": [
+      0.0,
+      -0.82,
+      0.0694
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/lumen",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.micturition.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "자동방광",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

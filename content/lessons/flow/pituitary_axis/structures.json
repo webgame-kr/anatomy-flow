@@ -1,0 +1,1357 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.pituitary",
+   "name_ko": "시상하부–뇌하수체(앞엽·뒤엽·문맥)",
+   "name_en": "hypothalamus–pituitary",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.pituitary_gland",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:lobes",
+   "layer_groups": [
+    "fu.pituitary:lobes",
+    "fu.pituitary:hypothalamus",
+    "fu.pituitary:portal",
+    "fu.pituitary:cells"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.pituitary.anterior_lobe",
+    "fu.pituitary.posterior_lobe",
+    "fu.pituitary.intermediate_lobe",
+    "fu.pituitary.infundibulum",
+    "fu.pituitary.hypothalamus",
+    "fu.pituitary.neurosecretory_cells",
+    "fu.pituitary.hypothalamo_hypophyseal_tract",
+    "fu.pituitary.primary_capillaries",
+    "fu.pituitary.portal_veins",
+    "fu.pituitary.secondary_capillaries",
+    "fu.pituitary.cells_acidophil",
+    "fu.pituitary.cells_basophil"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "anterior_lobe"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "posterior_lobe"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "intermediate_lobe"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "infundibulum"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "hypothalamus_floor"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "neurosecretory_cell_bodies"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "hypothalamo_hypophyseal_tract"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "primary_capillaries"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "hypophyseal_portal_veins"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "secondary_capillaries"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilmembrane"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilnucleus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilgranules"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilmembrane"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilnucleus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 17324,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면 · 근거: 내분비생리 강의 p10–13, p19. 크기는 교육용 축소",
+   "leaf_count": 12
+  },
+  {
+   "anatomical_id": "fu.pituitary.anterior_lobe",
+   "name_ko": "앞엽(전엽, 선하수체)",
+   "name_en": "anterior lobe",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.adenohypophysis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:lobes",
+   "layer_groups": [
+    "fu.pituitary:lobes"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "anterior_lobe"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 840,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.posterior_lobe",
+   "name_ko": "뒤엽(후엽, 신경하수체)",
+   "name_en": "posterior lobe",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.neurohypophysis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:lobes",
+   "layer_groups": [
+    "fu.pituitary:lobes"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "posterior_lobe"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.intermediate_lobe",
+   "name_ko": "중간엽",
+   "name_en": "intermediate lobe",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.pars_intermedia_of_adenohypophysis",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:lobes",
+   "layer_groups": [
+    "fu.pituitary:lobes"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "intermediate_lobe"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 224,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.infundibulum",
+   "name_ko": "누두(뇌하수체줄기)",
+   "name_en": "infundibulum",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.pituitary_stalk",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:lobes",
+   "layer_groups": [
+    "fu.pituitary:lobes"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "infundibulum"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 76,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.hypothalamus",
+   "name_ko": "시상하부(바닥 일부)",
+   "name_en": "hypothalamus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.hypothalamus",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:hypothalamus",
+   "layer_groups": [
+    "fu.pituitary:hypothalamus"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "hypothalamus_floor"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 432,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.neurosecretory_cells",
+   "name_ko": "실방핵·시삭상핵 신경세포체(ADH·옥시토신 생산)",
+   "name_en": "neurosecretory cells",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:hypothalamus",
+   "layer_groups": [
+    "fu.pituitary:hypothalamus"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "neurosecretory_cell_bodies"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 640,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.hypothalamo_hypophyseal_tract",
+   "name_ko": "시상하부–뇌하수체 신경로(축삭 → 뒤엽)",
+   "name_en": "hypothalamo hypophyseal tract",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:hypothalamus",
+   "layer_groups": [
+    "fu.pituitary:hypothalamus"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "hypothalamo_hypophyseal_tract"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1428,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.primary_capillaries",
+   "name_ko": "1차 모세혈관(방출호르몬이 들어감)",
+   "name_en": "primary capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:portal",
+   "layer_groups": [
+    "fu.pituitary:portal"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "primary_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2640,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.portal_veins",
+   "name_ko": "시상하부–하수체 문맥(세정맥)",
+   "name_en": "portal veins",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:portal",
+   "layer_groups": [
+    "fu.pituitary:portal"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "hypophyseal_portal_veins"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 612,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.secondary_capillaries",
+   "name_ko": "2차 모세혈관(앞엽 호르몬이 혈액으로)",
+   "name_en": "secondary capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:portal",
+   "layer_groups": [
+    "fu.pituitary:portal"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "secondary_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4400,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.pituitary.cells_acidophil",
+   "name_ko": "앞엽 호산성세포(알파·엡실론: GH·PRL)",
+   "name_en": "anterior pituitary acidophil (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:cells",
+   "layer_groups": [
+    "fu.pituitary:cells"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilmembrane"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilnucleus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitaryacidophilgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2704,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.pituitary_acidophil"
+  },
+  {
+   "anatomical_id": "fu.pituitary.cells_basophil",
+   "name_ko": "앞엽 호염기성세포(베타·감마·델타: TSH·ACTH·FSH·LH)",
+   "name_en": "anterior pituitary basophil (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.pituitary:cells",
+   "layer_groups": [
+    "fu.pituitary:cells"
+   ],
+   "parent_id": "fu.pituitary",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilmembrane"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilnucleus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-pituitary",
+     "node": "arrfupituitarybasophilgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-pituitary"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2704,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.pituitary_basophil"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles",
+   "name_ko": "갑상샘소포",
+   "name_en": "thyroid follicles",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles",
+    "fu.thyroid_follicles:cells",
+    "fu.thyroid_follicles:vessels"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.thyroid_follicles.cells_fc0",
+    "fu.thyroid_follicles.colloid_0",
+    "fu.thyroid_follicles.cells_fc1",
+    "fu.thyroid_follicles.colloid_1",
+    "fu.thyroid_follicles.cells_fc2",
+    "fu.thyroid_follicles.colloid_2",
+    "fu.thyroid_follicles.cells_fc3",
+    "fu.thyroid_follicles.colloid_3",
+    "fu.thyroid_follicles.cells_fc4",
+    "fu.thyroid_follicles.colloid_4",
+    "fu.thyroid_follicles.cells_parafollicular",
+    "fu.thyroid_follicles.capillaries"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_0"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_1"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_2"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_3"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_4"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularmembrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "thyroid_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20284,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 12
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc0",
+   "name_ko": "갑상샘소포세포",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_0",
+   "name_ko": "콜로이드(티로글로불린 저장)",
+   "name_en": "colloid 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc1",
+   "name_ko": "갑상샘소포세포 (2)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_1",
+   "name_ko": "콜로이드 2",
+   "name_en": "colloid 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc2",
+   "name_ko": "갑상샘소포세포 (3)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_2",
+   "name_ko": "콜로이드 3",
+   "name_en": "colloid 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc3",
+   "name_ko": "갑상샘소포세포 (4)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_3",
+   "name_ko": "콜로이드 4",
+   "name_en": "colloid 3",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_3"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc4",
+   "name_ko": "갑상샘소포세포 (5)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_4",
+   "name_ko": "콜로이드 5",
+   "name_en": "colloid 4",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_4"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_parafollicular",
+   "name_ko": "소포곁세포(C세포, 칼시토닌)",
+   "name_en": "parafollicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:cells",
+   "layer_groups": [
+    "fu.thyroid_follicles:cells"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularmembrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1904,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 3개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.parafollicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.capillaries",
+   "name_ko": "모세혈관",
+   "name_en": "capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:vessels",
+   "layer_groups": [
+    "fu.thyroid_follicles:vessels"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "thyroid_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4400,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "version": 2,
+ "id": "mx.insulin",
+ "content_version": "1.0.0",
+ "title": "인슐린 작용: 베타세포에서 표적세포까지",
+ "system": "내분비계",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/insulin/scene.json",
+  "animations": "content/lessons/flow/insulin/animations.json"
+ },
+ "actor_id": "act.insulin",
+ "start": "n.insulin.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "glucose": "식후 상승",
+  "insulin": "낮음",
+  "glucagon": "-"
+ },
+ "variable_labels": {
+  "glucose": "혈당",
+  "insulin": "인슐린",
+  "glucagon": "글루카곤"
+ },
+ "mechanism_id": "mx.D_insulin",
+ "objectives": [
+  "혈당이 오를 때 인슐린이 분비되어 표적세포의 수용체에 작용하고 혈당을 낮추는 되먹임을 설명한다."
+ ],
+ "subjects": [
+  "생리학",
+  "약리학",
+  "성인간호학"
+ ],
+ "limits": "호르몬 농도·혈당 수치를 계산하지 않는다. 막 모형의 수용체·운반체는 예시 배치이며 GLUT4 이동은 나타내지 않는다.",
+ "required_models": [
+  "fu.pancreas_islet",
+  "cell.pancreatic_beta",
+  "mem.plasma_membrane_transport"
+ ],
+ "evidence_refs": [
+  "R.AS2 p166",
+  "R.AS2 p181",
+  "R.P5 p37–39",
+  "R.P5 p38",
+  "R.P5 p39"
+ ],
+ "verification_note": "학습 목표: 혈당이 오를 때 인슐린이 분비되어 표적세포의 수용체에 작용하고 혈당을 낮추는 되먹임을 설명한다. 제한: 호르몬 농도·혈당 수치를 계산하지 않는다. 막 모형의 수용체·운반체는 예시 배치이며 GLUT4 이동은 나타내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.AS2 p166, R.AS2 p181, R.P5 p37–39, R.P5 p38, R.P5 p39",
+ "nodes": [
+  {
+   "node_id": "n.insulin.1",
+   "name_ko": "이자섬",
+   "name_en": "pancreatic islet",
+   "accepted_answers": [
+    "이자섬",
+    "췌장섬",
+    "랑게르한스섬",
+    "랑게르한스 섬",
+    "islet of langerhans",
+    "pancreatic islet"
+   ],
+   "prompt": "이자에서 호르몬을 분비하는 내분비 세포 무리는?",
+   "reason_prompt": "외분비 샘꽈리 사이에 있는 이자의 내분비 부분은?",
+   "explanation": "베타세포는 인슐린, 알파세포는 글루카곤을 분비한다.",
+   "hint": "섬",
+   "anatomical_id": "fu.pancreas_islet.islet_capsule",
+   "checkpoint_id": "cp.insulin.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p39",
+     "R.AS2 p166"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.insulin.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.insulin.2",
+   "name_ko": "베타세포",
+   "name_en": "beta cells",
+   "accepted_answers": [
+    "베타세포",
+    "베타 세포",
+    "β세포",
+    "beta cell",
+    "beta cells"
+   ],
+   "prompt": "혈당이 오르면 인슐린을 분비하는 세포는?",
+   "reason_prompt": "1형 당뇨병에서 파괴되는 세포는?",
+   "explanation": "1형 당뇨병의 주된 장애는 자가면역에 의한 베타세포 파괴다.",
+   "hint": "알파가 아닌",
+   "anatomical_id": "cell.pancreatic_beta.membrane",
+   "checkpoint_id": "cp.insulin.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p37–39"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.insulin.3",
+   "name_ko": "프로인슐린",
+   "name_en": "proinsulin",
+   "accepted_answers": [
+    "프로인슐린",
+    "proinsulin"
+   ],
+   "prompt": "인슐린의 전구체 이름은? (C-펩타이드가 떨어져 나온다)",
+   "reason_prompt": "C-펩타이드와 인슐린으로 나뉘는 물질은?",
+   "explanation": "프로인슐린에서 C-펩타이드가 떨어지면 활성 인슐린이 된다. C-펩타이드 농도로 분비량을 추정한다.",
+   "hint": "pro-",
+   "anatomical_id": "cell.pancreatic_beta.golgi",
+   "checkpoint_id": "cp.insulin.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p39",
+     "R.AS2 p166"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.insulin.4",
+   "name_ko": "세포외배출",
+   "name_en": "exocytosis",
+   "accepted_answers": [
+    "세포외배출",
+    "세포외유출",
+    "외포작용",
+    "exocytosis"
+   ],
+   "prompt": "인슐린 과립이 세포막과 합쳐져 내용물을 내보내는 방식은?",
+   "reason_prompt": "분비과립이 세포 밖으로 나가는 방식은?",
+   "explanation": "분비과립이 막과 융합해 인슐린을 내보낸다.",
+   "hint": "세포 밖으로",
+   "anatomical_id": "cell.pancreatic_beta.granules",
+   "checkpoint_id": "cp.insulin.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [],
+    "unconfirmed": [
+     "분비 방식은 일반 세포생물학"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.insulin.5",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "커진다",
+    "increase"
+   ],
+   "prompt": "[방향 예측] 식후 혈당이 오르면 인슐린 분비는?",
+   "reason_prompt": "[방향 예측] 혈당을 낮추려면 인슐린 분비는?",
+   "explanation": "혈당이 오르면 인슐린 분비가 늘어 섬 모세혈관으로 들어간다.",
+   "hint": "되먹임",
+   "anatomical_id": "fu.pancreas_islet.islet_capillaries",
+   "checkpoint_id": "cp.insulin.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS2 p181"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "insulin",
+     "value": "증가"
+    }
+   ]
+  },
+  {
+   "node_id": "n.insulin.6",
+   "name_ko": "수용체",
+   "name_en": "receptor",
+   "accepted_answers": [
+    "수용체",
+    "인슐린 수용체",
+    "인슐린수용체",
+    "insulin receptor",
+    "receptor"
+   ],
+   "prompt": "인슐린이 표적세포에서 결합하는 막단백질은?",
+   "reason_prompt": "인슐린이 있어도 이것이 반응하지 않으면 인슐린 저항성이 생긴다. 무엇일까?",
+   "explanation": "활성 인슐린은 지방조직·근육 같은 표적세포의 수용체에 붙는다.",
+   "hint": "열쇠와 자물쇠",
+   "anatomical_id": "mem.plasma_membrane_transport.phospholipids",
+   "checkpoint_id": "cp.insulin.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS2 p166",
+     "R.P5 p38"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.insulin.7",
+   "name_ko": "포도당",
+   "name_en": "glucose",
+   "accepted_answers": [
+    "포도당",
+    "글루코스",
+    "당",
+    "glucose"
+   ],
+   "prompt": "인슐린이 수용체에 붙으면 세포막을 지나 세포 안으로 운반되는 물질은?",
+   "reason_prompt": "인슐린의 작용으로 혈액에서 세포로 옮겨지는 연료는?",
+   "explanation": "포도당이 세포 안으로 운반되어 에너지로 쓰이거나 글리코겐·지방으로 저장된다.",
+   "hint": "혈당",
+   "anatomical_id": "mem.plasma_membrane_transport.glut1",
+   "checkpoint_id": "cp.insulin.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS2 p166"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "glucose",
+     "value": "세포로 이동"
+    }
+   ]
+  },
+  {
+   "node_id": "n.insulin.8",
+   "name_ko": "감소",
+   "name_en": "decrease",
+   "accepted_answers": [
+    "감소",
+    "감소한다",
+    "줄어든다",
+    "하강",
+    "떨어진다",
+    "낮아진다",
+    "작아진다",
+    "decrease"
+   ],
+   "prompt": "[방향 예측] 그 결과 혈당은?",
+   "reason_prompt": "[방향 예측] 되먹임의 결과 혈당은?",
+   "explanation": "혈당이 낮아지면 인슐린 분비 자극도 줄어든다(음성 되먹임).",
+   "hint": "조절 결과",
+   "anatomical_id": "mem.plasma_membrane_transport.phospholipids",
+   "checkpoint_id": "cp.insulin.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS2 p166"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "glucose",
+     "value": "감소"
+    },
+    {
+     "type": "set_variable",
+     "var": "insulin",
+     "value": "감소"
+    }
+   ]
+  },
+  {
+   "node_id": "n.insulin.9",
+   "name_ko": "글루카곤",
+   "name_en": "glucagon",
+   "accepted_answers": [
+    "글루카곤",
+    "glucagon"
+   ],
+   "prompt": "저혈당이 되면 알파세포가 분비해 글리코겐 분해·포도당신생성을 늘리는 호르몬은?",
+   "reason_prompt": "인슐린과 반대로 혈당을 올리는 이자 호르몬은?",
+   "explanation": "글루카곤은 주로 간에서 글리코겐분해·포도당신생성을 촉진한다.",
+   "hint": "알파세포",
+   "anatomical_id": "fu.pancreas_islet.islet_capillaries",
+   "checkpoint_id": "cp.insulin.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS2 p166"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "glucagon",
+     "value": "증가"
+    },
+    {
+     "type": "set_variable",
+     "var": "glucose",
+     "value": "회복 방향"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.insulin.1",
+   "source_node": "n.insulin.1",
+   "target_node": "n.insulin.2",
+   "path_id": "p.insulin.1",
+   "checkpoint_id": "cp.insulin.2",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.2"
+  },
+  {
+   "edge_id": "e.insulin.2",
+   "source_node": "n.insulin.2",
+   "target_node": "n.insulin.3",
+   "path_id": "p.insulin.2",
+   "checkpoint_id": "cp.insulin.3",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.3"
+  },
+  {
+   "edge_id": "e.insulin.3",
+   "source_node": "n.insulin.3",
+   "target_node": "n.insulin.4",
+   "path_id": "p.insulin.3",
+   "checkpoint_id": "cp.insulin.4",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.4"
+  },
+  {
+   "edge_id": "e.insulin.4",
+   "source_node": "n.insulin.4",
+   "target_node": "n.insulin.5",
+   "path_id": "p.insulin.4",
+   "checkpoint_id": "cp.insulin.5",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.5"
+  },
+  {
+   "edge_id": "e.insulin.5",
+   "source_node": "n.insulin.5",
+   "target_node": "n.insulin.6",
+   "path_id": "p.insulin.5",
+   "checkpoint_id": "cp.insulin.6",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.6"
+  },
+  {
+   "edge_id": "e.insulin.6",
+   "source_node": "n.insulin.6",
+   "target_node": "n.insulin.7",
+   "path_id": "p.insulin.6",
+   "checkpoint_id": "cp.insulin.7",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.7"
+  },
+  {
+   "edge_id": "e.insulin.7",
+   "source_node": "n.insulin.7",
+   "target_node": "n.insulin.8",
+   "path_id": "p.insulin.7",
+   "checkpoint_id": "cp.insulin.8",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.8"
+  },
+  {
+   "edge_id": "e.insulin.8",
+   "source_node": "n.insulin.8",
+   "target_node": "n.insulin.9",
+   "path_id": "p.insulin.8",
+   "checkpoint_id": "cp.insulin.9",
+   "duration": 1500,
+   "timeline_id": "tl.insulin.9"
+  }
+ ],
+ "complete": {
+  "node": "n.insulin.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}
