@@ -40,7 +40,7 @@
 | STEP 05-F | 3D 그래픽 품질 개선 | 완료(조직 재질·조명·AO·단면 마개·Preset·움직임 시연, 뒤집힌 면 184개 수정, 콩팥 단면. 실기기·전문가 검토 없음) |
 | STEP 05-G | 한글화·누락 모델·기능 공백 해소 | 완료. 21개 기전 모두 수업 있음(실행 가능 18, 부분 3) |
 | ~~STEP 06 FLOW Studio~~ | 취소(사용자 결정 2026-11-30) | 시각적 콘텐츠 편집기를 만들지 않는다 |
-| STEP 06 | Lightweight FLOW Content Factory | 05-G에서 대부분 구현(`tools/content/make_flow_lessons.py`) → 남은 것만 축소 진행 |
+| STEP 06 | Lightweight FLOW Content Factory | 완료. 문제 종류·병렬 갈래·검사·자동 등록을 더하고 새 콘텐츠 3개로 확인(콘텐츠 24개). 엔진 작업은 여기서 끝내고 STEP 07로 넘어간다 |
 | STEP 07 | 첫 번째 완성형 학습 콘텐츠 | 계획 |
 | STEP 08 | 간호학 콘텐츠 확장 | 계획 |
 | STEP 09 | UI/UX 및 학습 기능 | 계획 |

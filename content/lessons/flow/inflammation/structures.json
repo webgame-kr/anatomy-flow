@@ -1,0 +1,1196 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "cell.mast_cell",
+   "name_ko": "비만세포",
+   "name_en": "mast cell",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.mast_cell",
+   "anatomical_system": "lymphatic_immune",
+   "anatomical_group": "cell.mast_cell:surface",
+   "layer_groups": [
+    "cell.mast_cell:nucleus",
+    "cell.mast_cell:organelles",
+    "cell.mast_cell:specialized",
+    "cell.mast_cell:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.mast_cell.membrane",
+    "cell.mast_cell.nucleus",
+    "cell.mast_cell.nucleolus",
+    "cell.mast_cell.mitochondria",
+    "cell.mast_cell.granules"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellmembrane"
+    },
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellnucleus"
+    },
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellnucleolus"
+    },
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellmitochondria"
+    },
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-mast_cell"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4184,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 5,
+   "notes": "히스타민 과립이 가득"
+  },
+  {
+   "anatomical_id": "cell.mast_cell.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.mast_cell:surface",
+   "layer_groups": [
+    "cell.mast_cell:surface"
+   ],
+   "parent_id": "cell.mast_cell",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellmembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-mast_cell"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 840,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.mast_cell.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.mast_cell:nucleus",
+   "layer_groups": [
+    "cell.mast_cell:nucleus"
+   ],
+   "parent_id": "cell.mast_cell",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellnucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-mast_cell"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.mast_cell.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "cell.mast_cell:nucleus",
+   "layer_groups": [
+    "cell.mast_cell:nucleus"
+   ],
+   "parent_id": "cell.mast_cell",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellnucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-mast_cell"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.mast_cell.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.mast_cell:organelles",
+   "layer_groups": [
+    "cell.mast_cell:organelles"
+   ],
+   "parent_id": "cell.mast_cell",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellmitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-mast_cell"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 480,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.mast_cell.granules",
+   "name_ko": "히스타민 과립",
+   "name_en": "granules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.mast_cell:specialized",
+   "layer_groups": [
+    "cell.mast_cell:specialized"
+   ],
+   "parent_id": "cell.mast_cell",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-mast_cell",
+     "node": "cellmast_cellgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-mast_cell"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types",
+   "name_ko": "모세혈관 3형(연속·창·굴)",
+   "name_en": "capillary types",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:continuous",
+   "layer_groups": [
+    "fu.capillary_types:continuous",
+    "fu.capillary_types:fenestrated",
+    "fu.capillary_types:sinusoid",
+    "fu.capillary_types:blood"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.capillary_types.continuous_endothelium",
+    "fu.capillary_types.continuous_basement",
+    "fu.capillary_types.fenestrated_endothelium",
+    "fu.capillary_types.fenestrated_fenestrae",
+    "fu.capillary_types.fenestrated_basement",
+    "fu.capillary_types.sinusoid_endothelium",
+    "fu.capillary_types.sinusoid_basement",
+    "fu.capillary_types.cells_rbc"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "continuous_wall"
+    },
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "continuous_bm"
+    },
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "fenestrated_wall"
+    },
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "fenestrated_fenestrae"
+    },
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "fenestrated_bm"
+    },
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "sinusoid_wall"
+    },
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "sinusoid_bm"
+    },
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "arrfucapillary_typesrbccell_body"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5810,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 8
+  },
+  {
+   "anatomical_id": "fu.capillary_types.continuous_endothelium",
+   "name_ko": "연속모세혈관(근육·뇌 등): 내피",
+   "name_en": "continuous endothelium",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.endothelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:continuous",
+   "layer_groups": [
+    "fu.capillary_types:continuous"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "continuous_wall"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types.continuous_basement",
+   "name_ko": "연속모세혈관(근육·뇌 등): 바닥막",
+   "name_en": "continuous basement",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.basement_membrane",
+   "go_id": "GO:0005604",
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:continuous",
+   "layer_groups": [
+    "fu.capillary_types:continuous"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "continuous_bm"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types.fenestrated_endothelium",
+   "name_ko": "창모세혈관(콩팥·장·내분비샘): 내피",
+   "name_en": "fenestrated endothelium",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.endothelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:fenestrated",
+   "layer_groups": [
+    "fu.capillary_types:fenestrated"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "fenestrated_wall"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types.fenestrated_fenestrae",
+   "name_ko": "창모세혈관(콩팥·장·내분비샘): 창(구멍)",
+   "name_en": "fenestrated fenestrae",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:fenestrated",
+   "layer_groups": [
+    "fu.capillary_types:fenestrated"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "fenestrated_fenestrae"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2880,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types.fenestrated_basement",
+   "name_ko": "창모세혈관(콩팥·장·내분비샘): 바닥막",
+   "name_en": "fenestrated basement",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.basement_membrane",
+   "go_id": "GO:0005604",
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:fenestrated",
+   "layer_groups": [
+    "fu.capillary_types:fenestrated"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "fenestrated_bm"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types.sinusoid_endothelium",
+   "name_ko": "굴모세혈관(간·비장·골수): 내피",
+   "name_en": "sinusoid endothelium",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.endothelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:sinusoid",
+   "layer_groups": [
+    "fu.capillary_types:sinusoid"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "sinusoid_wall"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 50,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types.sinusoid_basement",
+   "name_ko": "굴모세혈관(간·비장·골수): 바닥막 (끊김)",
+   "name_en": "sinusoid basement",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.basement_membrane",
+   "go_id": "GO:0005604",
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:sinusoid",
+   "layer_groups": [
+    "fu.capillary_types:sinusoid"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "sinusoid_bm"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.capillary_types.cells_rbc",
+   "name_ko": "적혈구",
+   "name_en": "erythrocyte (red blood cell) (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.capillary_types:blood",
+   "layer_groups": [
+    "fu.capillary_types:blood"
+   ],
+   "parent_id": "fu.capillary_types",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-capillary-types",
+     "node": "arrfucapillary_typesrbccell_body"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-capillary-types"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2560,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 6개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.erythrocyte"
+  },
+  {
+   "anatomical_id": "cell.neutrophil",
+   "name_ko": "호중구",
+   "name_en": "neutrophil",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.neutrophil",
+   "anatomical_system": "lymphatic_immune",
+   "anatomical_group": "cell.neutrophil:surface",
+   "layer_groups": [
+    "cell.neutrophil:nucleus",
+    "cell.neutrophil:organelles",
+    "cell.neutrophil:specialized",
+    "cell.neutrophil:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.neutrophil.membrane",
+    "cell.neutrophil.nucleus",
+    "cell.neutrophil.mitochondria",
+    "cell.neutrophil.lysosomes",
+    "cell.neutrophil.granules"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilmembrane"
+    },
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilnucleus"
+    },
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilmitochondria"
+    },
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophillysosomes"
+    },
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-neutrophil"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3876,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 5,
+   "notes": "3~5엽 분엽핵 · 옅은 특수과립"
+  },
+  {
+   "anatomical_id": "cell.neutrophil.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.neutrophil:surface",
+   "layer_groups": [
+    "cell.neutrophil:surface"
+   ],
+   "parent_id": "cell.neutrophil",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilmembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-neutrophil"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 840,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.neutrophil.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.neutrophil:nucleus",
+   "layer_groups": [
+    "cell.neutrophil:nucleus"
+   ],
+   "parent_id": "cell.neutrophil",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilnucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-neutrophil"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1236,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.neutrophil.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.neutrophil:organelles",
+   "layer_groups": [
+    "cell.neutrophil:organelles"
+   ],
+   "parent_id": "cell.neutrophil",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilmitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-neutrophil"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 480,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.neutrophil.lysosomes",
+   "name_ko": "리소좀",
+   "name_en": "lysosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lysosome",
+   "go_id": "GO:0005764",
+   "anatomical_system": null,
+   "anatomical_group": "cell.neutrophil:organelles",
+   "layer_groups": [
+    "cell.neutrophil:organelles"
+   ],
+   "parent_id": "cell.neutrophil",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophillysosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-neutrophil"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 120,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.neutrophil.granules",
+   "name_ko": "특수과립",
+   "name_en": "granules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.neutrophil:specialized",
+   "layer_groups": [
+    "cell.neutrophil:specialized"
+   ],
+   "parent_id": "cell.neutrophil",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-neutrophil",
+     "node": "cellneutrophilgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-neutrophil"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.macrophage",
+   "name_ko": "대식세포",
+   "name_en": "macrophage",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.macrophage",
+   "anatomical_system": "lymphatic_immune",
+   "anatomical_group": "cell.macrophage:surface",
+   "layer_groups": [
+    "cell.macrophage:nucleus",
+    "cell.macrophage:organelles",
+    "cell.macrophage:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.macrophage.membrane",
+    "cell.macrophage.nucleus",
+    "cell.macrophage.nucleolus",
+    "cell.macrophage.mitochondria",
+    "cell.macrophage.lysosomes",
+    "cell.macrophage.vesicles"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagemembrane"
+    },
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagenucleus"
+    },
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagenucleolus"
+    },
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagemitochondria"
+    },
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagelysosomes"
+    },
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagevesicles"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-macrophage"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5468,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 6,
+   "notes": "위족 · 많은 리소좀·식포"
+  },
+  {
+   "anatomical_id": "cell.macrophage.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.macrophage:surface",
+   "layer_groups": [
+    "cell.macrophage:surface"
+   ],
+   "parent_id": "cell.macrophage",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagemembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-macrophage"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2064,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.macrophage.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.macrophage:nucleus",
+   "layer_groups": [
+    "cell.macrophage:nucleus"
+   ],
+   "parent_id": "cell.macrophage",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagenucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-macrophage"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.macrophage.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "cell.macrophage:nucleus",
+   "layer_groups": [
+    "cell.macrophage:nucleus"
+   ],
+   "parent_id": "cell.macrophage",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagenucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-macrophage"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.macrophage.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.macrophage:organelles",
+   "layer_groups": [
+    "cell.macrophage:organelles"
+   ],
+   "parent_id": "cell.macrophage",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagemitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-macrophage"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.macrophage.lysosomes",
+   "name_ko": "리소좀",
+   "name_en": "lysosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lysosome",
+   "go_id": "GO:0005764",
+   "anatomical_system": null,
+   "anatomical_group": "cell.macrophage:organelles",
+   "layer_groups": [
+    "cell.macrophage:organelles"
+   ],
+   "parent_id": "cell.macrophage",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagelysosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-macrophage"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 600,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.macrophage.vesicles",
+   "name_ko": "소포",
+   "name_en": "vesicles",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.macrophage:organelles",
+   "layer_groups": [
+    "cell.macrophage:organelles"
+   ],
+   "parent_id": "cell.macrophage",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-macrophage",
+     "node": "cellmacrophagevesicles"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-macrophage"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 300,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

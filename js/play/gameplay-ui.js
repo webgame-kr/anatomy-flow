@@ -1,6 +1,8 @@
 // Play 화면 그리기 (STEP 03-D): 진행 패널, 학습 정보, 문제·피드백, 오버레이
 // 표시할 이름은 모두 learning-mode 정책(canShowName)을 거친다 → 암기·추론 모드에서 정답이 새지 않게.
 
+import { createQuestionPanel, choiceReasons } from './question-panel.js';
+
 const $ = (id) => document.getElementById(id);
 const STATUS_KO = {
   APPROXIMATE: '근사 경로', PENDING: '모델·경로 없음', CONCEPT: '개념', TEST: '테스트', VERIFIED: '검증됨',
@@ -24,6 +26,7 @@ const VAR_LABEL = {
 export function createGameplayUi({ game, mode, session, engine, isLocked = () => false }) {
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const nid = (n) => n.node_id || n.id;
+  const panel = createQuestionPanel({ host: $('q-panel'), game, engine, mode });
   const nameOf = (n) => n.name_ko || n.ko;
 
   function badge(status) {
@@ -38,10 +41,11 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     const out = new Set();
     const byFrom = new Map();
     for (const e of lesson.edges) { const f = e.source_node || e.from; if (!byFrom.has(f)) byFrom.set(f, []); byFrom.get(f).push(e.target_node || e.to); }
+    const open = new Set(view.candidates.map((c) => c.node));
     for (const [f, tos] of byFrom) {
       if (!done.has(f) || tos.length < 2) continue;
       if (!tos.some((t) => done.has(t))) continue;
-      for (const t of tos) if (!done.has(t)) out.add(t);
+      for (const t of tos) if (!done.has(t) && !open.has(t)) out.add(t);   // 아직 할 수 있는 병렬 갈래는 건너뛴 것이 아니다
     }
     return out;
   }
@@ -114,8 +118,8 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     const box = $('q-lines');
     box.innerHTML = '';
     $('q-title').textContent = '';
-    if (!v) return;
-    if (game.state === 'completed') { $('q-title').textContent = '학습을 마쳤습니다.'; return; }
+    if (!v) { panel.clear(); return; }
+    if (game.state === 'completed') { panel.clear(); $('q-title').textContent = '학습을 마쳤습니다.'; return; }
     const q = mode.question(v, v.candidates);
     $('q-title').textContent = q.title;
     const hints = new Map((game.hints || []).map((h) => [h.node, h.hint]));
@@ -127,6 +131,7 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
       if (hints.has(line.node)) li.appendChild(el('span', 'hint', `힌트: ${hints.get(line.node)}`));
       box.appendChild(li);
     }
+    panel.render(v.candidates);
   }
 
   function renderExplain() {
@@ -135,8 +140,11 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     box.hidden = !n;
     if (!n) return;
     box.innerHTML = '';
-    box.append(el('h3', '', `${nameOf(n)} · ${n.name_en || n.en || ''}`));
+    const en = n.name_en || n.en || '';
+    box.append(el('h3', '', en && en !== nameOf(n) ? `${nameOf(n)} · ${en}` : nameOf(n)));
     if (n.explanation) box.append(el('p', '', n.explanation));
+    const why = choiceReasons(n.question);
+    if (why.length) { const ul = el('ul', 'q-why'); for (const w of why) ul.append(el('li', w.correct ? 'ok' : '', `${w.correct ? '○' : '×'} ${w.text} — ${w.why}`)); box.append(ul); }
     const st = el('p', 'note');
     st.append('3D 상태: ', badge(n.verification_status));
     box.append(st);

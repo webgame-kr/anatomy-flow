@@ -37,8 +37,38 @@ export async function run({ speed = 4, full = true, maxSteps = 60 } = {}) {
     if (snap() === s0 && waiting()) out.wrongOk += 1; else fail(`${k + 1}단계 오답 뒤 상태가 바뀜`);
     const a = engine.kit.actors.get(game.lesson.actor_id);
     const p0 = a ? a.object3D.position.clone() : null;
-    const j = k % (node.accepted_answers || node.answers).length;      // 동의어도 번갈아 시험
-    await type((node.accepted_answers || node.answers)[j]);
+    const q = node.question;
+    const list = node.accepted_answers || node.answers;
+    if (q && q.input !== 'typing' && (game.view.candidates || []).length === 1) {
+      // STEP 06: 실제 문제판 버튼(선택·여러 개·순서)과 3D 구조 선택으로 답한다
+      out.panel = out.panel || {};
+      const btn = (text) => [...$('q-panel').querySelectorAll('button.opt')].find((b) => b.textContent.replace(/^\d+[).] /, '') === text);
+      const go = () => [...$('q-panel').querySelectorAll('button.go')][0].click();
+      const wrongChoice = q.input === 'choice' && q.choices.find((c) => !c.correct);
+      if (wrongChoice) {
+        btn(wrongChoice.text).click();
+        await sleep(60); await until(() => waiting(), 8000);
+        if (snap() !== s0 || !game.feedback.text.includes(wrongChoice.why)) fail(`${k + 1}단계 틀린 선택지의 까닭이 나오지 않음`);
+      }
+      if (q.input === 'choice') btn(q.choices.find((c) => c.correct).text).click();
+      if (q.input === 'multi') { for (const c of q.choices.filter((x) => x.correct)) btn(c.text).click(); go(); }
+      if (q.input === 'order') {
+        [...q.items].reverse().forEach((t) => btn(t).click()); go();
+        await sleep(60); await until(() => waiting(), 8000);
+        if (snap() !== s0) fail(`${k + 1}단계 거꾸로 낸 순서를 맞다고 함`);
+        [...$('q-panel').querySelectorAll('button.go')][1].click();
+        q.items.forEach((t) => btn(t).click()); go();
+      }
+      if (q.input === 'pick') {
+        const oidOf = (sid) => engine.anatomy.objectIdsOf(sid).find((o) => engine.anatomy.structureForObject(o) === sid);
+        const bad = Object.keys(q.wrong || {})[0];
+        if (bad) { engine.selection.select(oidOf(bad)); await sleep(60); await until(() => waiting(), 8000); if (snap() !== s0 || !game.feedback.text.includes(q.wrong[bad])) fail(`${k + 1}단계 틀린 구조의 설명이 나오지 않음: ${game.feedback.text}`); }
+        engine.selection.select(oidOf(node.anatomical_id));
+      }
+      out.panel[q.input] = (out.panel[q.input] || 0) + 1;
+    } else {
+      await type(list[k % list.length]);      // 동의어도 번갈아 시험
+    }
     await sleep(30);
     if (full && !paused && k === 2 && await until(() => game.state === 'transitioning', 1500)) {
       game.pause(); await sleep(250);

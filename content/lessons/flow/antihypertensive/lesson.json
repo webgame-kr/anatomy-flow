@@ -1,0 +1,1127 @@
+{
+ "version": 2,
+ "id": "rx.antihypertensive",
+ "content_version": "1.0.0",
+ "title": "항고혈압제 작용: 심장·혈관·콩팥에서",
+ "system": "약리",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/antihypertensive/scene.json",
+  "animations": "content/lessons/flow/antihypertensive/animations.json"
+ },
+ "actor_id": "act.antihypertensive",
+ "start": "n.antihypertensive.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "drug": "없음"
+ },
+ "variable_labels": {
+  "drug": "지금 약물 계열"
+ },
+ "mechanism_id": "rx.antihypertensive",
+ "objectives": [
+  "계열별 작용 부위와 혈압이 변하는 경로, 반사 반응과 부작용을 인과로 설명한다."
+ ],
+ "subjects": [
+  "약리학",
+  "생리학",
+  "성인간호학"
+ ],
+ "limits": "약물마다 기준 상태에서 다시 시작하는 교육용 방향 모델이다. 용량·농도·실제 혈압 수치를 계산하지 않는다. 혈관을 넓히는 약에서 모델이 평균동맥압을 \"방향 혼합\"으로 두는 것은 저항 감소와 박출량 증가가 함께 일어나기 때문이며, 자료의 최종 결과(혈압 하강)는 설명에 따로 적었다. 1차 선택약 순위는 자료와 최신 지침이 달라 문제로 내지 않는다.",
+ "required_models": [
+  "tis.cardiac_muscle",
+  "fu.vessel_walls",
+  "fu.nephron",
+  "mol.ace"
+ ],
+ "evidence_refs": [
+  "R.AS1 p51",
+  "R.AS1 p52",
+  "R.P9 p15",
+  "R.P9 p16",
+  "R.P9 p18",
+  "R.P9 p19",
+  "R.P9 p22",
+  "R.P9 p24",
+  "R.P9 p26",
+  "R.P9 p28",
+  "R.P9 p31",
+  "R.P9 p33",
+  "R.P9 p4",
+  "R.PA p2"
+ ],
+ "verification_note": "학습 목표: 계열별 작용 부위와 혈압이 변하는 경로, 반사 반응과 부작용을 인과로 설명한다. 제한: 약물마다 기준 상태에서 다시 시작하는 교육용 방향 모델이다. 용량·농도·실제 혈압 수치를 계산하지 않는다. 혈관을 넓히는 약에서 모델이 평균동맥압을 \"방향 혼합\"으로 두는 것은 저항 감소와 박출량 증가가 함께 일어나기 때문이며, 자료의 최종 결과(혈압 하강)는 설명에 따로 적었다. 1차 선택약 순위는 자료와 최신 지침이 달라 문제로 내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.AS1 p51, R.AS1 p52, R.P9 p15, R.P9 p16, R.P9 p18, R.P9 p19, R.P9 p22, R.P9 p24, R.P9 p26, R.P9 p28, R.P9 p31, R.P9 p33, R.P9 p4, R.PA p2",
+ "nodes": [
+  {
+   "node_id": "n.antihypertensive.1",
+   "name_ko": "혈압의 기본변수",
+   "name_en": "혈압의 기본변수",
+   "accepted_answers": [
+    "심박출량 | 혈액량 | 혈류에 대한 저항",
+    "혈압의 기본변수"
+   ],
+   "prompt": "혈압을 정하는 기본변수를 모두 고르세요.",
+   "reason_prompt": "항고혈압제가 노릴 수 있는 세 가지 변수는?",
+   "explanation": "심박출량·혈액량·혈류 저항이 혈압을 정한다. 항고혈압제는 이 중 하나 이상을 낮춘다.",
+   "hint": "셋",
+   "anatomical_id": "fu.vessel_walls.arteriole_media",
+   "checkpoint_id": "cp.antihypertensive.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p4"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.antihypertensive.1"
+     }
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "심박출량",
+      "correct": true,
+      "why": "많이 내보낼수록 혈압이 오른다."
+     },
+     {
+      "text": "혈액량",
+      "correct": true,
+      "why": "차 있는 양이 많을수록 오른다."
+     },
+     {
+      "text": "혈류에 대한 저항",
+      "correct": true,
+      "why": "세동맥이 좁을수록 오른다."
+     },
+     {
+      "text": "체온",
+      "correct": false,
+      "why": "기본변수가 아니다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.2",
+   "name_ko": "감소",
+   "name_en": "decrease",
+   "accepted_answers": [
+    "감소",
+    "감소한다",
+    "줄어든다",
+    "하강",
+    "내려간다",
+    "낮아진다",
+    "느려진다",
+    "decrease"
+   ],
+   "prompt": "[방향 예측] β₁ 수용체를 막으면 심박수는?",
+   "reason_prompt": "[방향 예측] 교감신경의 심장 자극을 막았을 때 심박수는?",
+   "explanation": "β차단제는 심장 β₁ 수용체를 막아 심박수와 수축력을 낮춘다. 심박출량이 줄어 혈압이 내려가는 방향이다.",
+   "hint": "교감신경의 반대",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.antihypertensive.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p18",
+     "R.PA p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "β차단제(심장)"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.3",
+   "name_ko": "레닌",
+   "name_en": "renin",
+   "accepted_answers": [
+    "레닌",
+    "renin"
+   ],
+   "prompt": "β차단제가 콩팥 β₁ 수용체도 막으면 분비가 줄어드는 효소는?",
+   "reason_prompt": "β차단제가 RAAS에도 영향을 주는 길의 첫 물질은?",
+   "explanation": "콩팥의 β₁ 수용체는 레닌 분비를 일으킨다. 막으면 레닌이 줄어 이후 단계도 줄어든다.",
+   "hint": "RAAS의 시작",
+   "anatomical_id": "fu.nephron.afferent_0",
+   "checkpoint_id": "cp.antihypertensive.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.PA p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "β차단제(콩팥)"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "structure"
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.4",
+   "name_ko": "안지오텐신 I이 II로 바뀌는 단계",
+   "name_en": "안지오텐신 I이 II로 바뀌는 단계",
+   "accepted_answers": [
+    "안지오텐신 I → 안지오텐신 II",
+    "안지오텐신 I이 II로 바뀌는 단계"
+   ],
+   "prompt": "ACE 억제제가 막는 단계는?",
+   "reason_prompt": "이 분자를 억제하면 멈추는 변환은?",
+   "explanation": "ACE 억제제는 안지오텐신 I이 II로 바뀌는 것을 막아 안지오텐신 II를 낮춘다.",
+   "hint": "전환효소",
+   "anatomical_id": "mol.ace.ribbon_A",
+   "checkpoint_id": "cp.antihypertensive.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p22",
+     "R.P9 p19"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "ACE 억제제"
+    },
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "required": false,
+     "command": {
+      "target": "micro-mol-ace/molaceribbona",
+      "duration": 400,
+      "action": "camera_focus"
+     },
+     "event": "FOCUS_STRUCTURE",
+     "event_id": "ev.antihypertensive.4.1",
+     "target_id": "micro-mol-ace/molaceribbona",
+     "blocking": false,
+     "completion_condition": "fire_and_forget",
+     "failure": "log_and_continue",
+     "source_reference_ids": [
+      "R.P9 p22",
+      "R.P9 p19"
+     ]
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "안지오텐신 I → 안지오텐신 II",
+      "correct": true,
+      "why": "전환효소(ACE)가 하는 일이다."
+     },
+     {
+      "text": "안지오텐시노겐 → 안지오텐신 I",
+      "correct": false,
+      "why": "레닌이 하는 일이다."
+     },
+     {
+      "text": "알도스테론의 수용체 결합",
+      "correct": false,
+      "why": "알도스테론 길항제가 막는다."
+     },
+     {
+      "text": "안지오텐신 II의 AT₁ 결합",
+      "correct": false,
+      "why": "ARB가 막는다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.5",
+   "name_ko": "브라디키닌 증가",
+   "name_en": "브라디키닌 증가",
+   "accepted_answers": [
+    "브라디키닌이 분해되지 않고 늘어난다",
+    "브라디키닌 증가"
+   ],
+   "prompt": "[원인 추론] ACE 억제제를 먹고 마른기침이 생기는 까닭은?",
+   "reason_prompt": "[원인 추론] ACE가 억제되면 함께 쌓이는 물질과 증상은?",
+   "explanation": "같은 효소가 브라디키닌을 분해하므로, 억제하면 브라디키닌이 늘어 마른기침·혈관부종이 생길 수 있다.",
+   "hint": "분해가 안 된다",
+   "anatomical_id": "mol.ace.ligands",
+   "checkpoint_id": "cp.antihypertensive.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [
+     "R.P9 p22"
+    ],
+    "unconfirmed": [
+     "자료는 브라디키닌 증가와 기침을 같은 쪽에 적으며, 둘의 직접 인과는 일반 약리로 설명함"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "브라디키닌이 분해되지 않고 늘어난다",
+      "correct": true,
+      "why": "ACE(키나아제 II)가 억제되어 쌓인다."
+     },
+     {
+      "text": "칼륨이 낮아진다",
+      "correct": false,
+      "why": "ACE 억제제는 고칼륨혈증 쪽이다."
+     },
+     {
+      "text": "기관지 β₂ 수용체가 막힌다",
+      "correct": false,
+      "why": "비선택 β차단제에서 생각할 일이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.6",
+   "name_ko": "at1 수용체",
+   "name_en": "at1 receptor",
+   "accepted_answers": [
+    "at1 수용체",
+    "at1수용체",
+    "at1",
+    "안지오텐신 수용체",
+    "at1 receptor"
+   ],
+   "prompt": "ARB가 안지오텐신 II의 결합을 막는 수용체는? (영문·숫자)",
+   "reason_prompt": "마른기침 없이 안지오텐신 II의 작용을 막으려면 어느 수용체를 막을까요?",
+   "explanation": "ARB는 AT₁ 수용체를 막아 혈관을 넓힌다. 브라디키닌을 늘리지 않아 마른기침이 나타나지 않는다.",
+   "hint": "angiotensin 1형",
+   "anatomical_id": "fu.vessel_walls.arteriole_media",
+   "checkpoint_id": "cp.antihypertensive.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p24"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "ARB"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "type_en"
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.7",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "빨라진다",
+    "increase"
+   ],
+   "prompt": "[방향 예측] 알도스테론 길항제(spironolactone)를 쓰면 혈중 칼륨은?",
+   "reason_prompt": "[방향 예측] 나트륨은 나가고 칼륨은 남는다면 혈중 칼륨은?",
+   "explanation": "알도스테론 수용체를 막으면 나트륨·물은 배설되고 칼륨은 남아 고칼륨혈증이 생길 수 있다.",
+   "hint": "칼륨이 남는다",
+   "anatomical_id": "fu.nephron.collecting_duct",
+   "checkpoint_id": "cp.antihypertensive.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p26",
+     "R.P9 p16"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "알도스테론 길항제"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.8",
+   "name_ko": "먼쪽세관",
+   "name_en": "distal convoluted tubule",
+   "accepted_answers": [
+    "먼쪽세관",
+    "원위세뇨관",
+    "먼쪽곱슬세관",
+    "원위곡세뇨관",
+    "distal tubule",
+    "distal convoluted tubule",
+    "fu.nephron.dct_0"
+   ],
+   "prompt": "[구조 찾기] thiazide가 Na⁺ 재흡수를 막는 세관을 3D에서 누르거나 이름을 쓰세요.",
+   "reason_prompt": "[구조 찾기] thiazide의 작용 부위는?",
+   "explanation": "thiazide는 먼쪽(원위)세관에서 Na⁺ 재흡수를 억제해 나트륨과 물의 배설을 늘린다.",
+   "hint": "헨레고리 다음",
+   "anatomical_id": "fu.nephron.dct_0",
+   "checkpoint_id": "cp.antihypertensive.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "thiazide 이뇨제"
+    }
+   ],
+   "question": {
+    "input": "pick",
+    "kind": "structure",
+    "wrong": {
+     "fu.nephron.tal_0": "굵은오름다리다. 고리(loop) 이뇨제의 부위다.",
+     "fu.nephron.pct_0": "토리쪽세관이다.",
+     "fu.nephron.collecting_duct": "집합관이다. 칼륨보존 이뇨제의 부위에 든다."
+    }
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.9",
+   "name_ko": "헨레고리",
+   "name_en": "thick ascending limb",
+   "accepted_answers": [
+    "헨레고리",
+    "헨레고리 오름다리",
+    "굵은오름다리",
+    "헨레고리상행각",
+    "상행각",
+    "loop of henle",
+    "thick ascending limb"
+   ],
+   "prompt": "furosemide 같은 고리(loop) 이뇨제가 작용하는 콩팥단위의 부위는?",
+   "reason_prompt": "thiazide보다 강하고 짧게 작용하는 이뇨제의 작용 부위는?",
+   "explanation": "고리 이뇨제는 헨레고리 오름다리에서 나트륨·물의 재흡수를 억제한다.",
+   "hint": "이름에 있다",
+   "anatomical_id": "fu.nephron.tal_0",
+   "checkpoint_id": "cp.antihypertensive.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AS1 p52",
+     "R.P9 p16"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "고리 이뇨제"
+    }
+   ]
+  },
+  {
+   "node_id": "n.antihypertensive.10",
+   "name_ko": "칼슘통로",
+   "name_en": "calcium channel",
+   "accepted_answers": [
+    "칼슘통로",
+    "칼슘 통로",
+    "칼슘이온통로",
+    "칼슘이온 통로",
+    "calcium channel"
+   ],
+   "prompt": "amlodipine·nifedipine이 혈관 민무늬근육에서 막는 통로는?",
+   "reason_prompt": "세동맥의 민무늬근육이 수축하지 못하게 하려면 어느 통로를 막을까요?",
+   "explanation": "칼슘 통로를 막으면 세동맥 민무늬근육이 이완해 저항이 낮아진다.",
+   "hint": "Ca²⁺",
+   "anatomical_id": "fu.vessel_walls.arteriole_media",
+   "checkpoint_id": "cp.antihypertensive.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p28",
+     "R.AS1 p52"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "칼슘통로차단제"
+    }
+   ]
+  },
+  {
+   "node_id": "n.antihypertensive.11",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "빨라진다",
+    "increase"
+   ],
+   "prompt": "[되먹임 예측] nifedipine으로 혈압이 떨어지면 심박수는?",
+   "reason_prompt": "[되먹임 예측] 혈압이 떨어져 압력수용체 반사가 켜지면 심박수는?",
+   "explanation": "압력수용체 반사로 교감신경이 켜져 심박수가 오른다(반사성 빈맥). nifedipine은 심장을 거의 억제하지 않아 상쇄되지 않는다.",
+   "hint": "반사",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.antihypertensive.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p33"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "nifedipine + 압력수용체 반사"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.12",
+   "name_ko": "심장 억제가 반사를 상쇄",
+   "name_en": "심장 억제가 반사를 상쇄",
+   "accepted_answers": [
+    "심장도 직접 억제해 반사성 자극과 상쇄된다",
+    "심장 억제가 반사를 상쇄"
+   ],
+   "prompt": "[비교] verapamil에서는 nifedipine과 달리 심박수가 크게 달라지지 않는 까닭은?",
+   "reason_prompt": "[비교] 두 약은 모두 혈압을 낮춘다. 심박수가 다른 까닭은?",
+   "explanation": "verapamil은 심장의 칼슘 통로도 막는다. 직접 억제와 반사성 자극이 서로 상쇄된다.",
+   "hint": "직접 작용과 반사 작용",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.antihypertensive.12",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p31",
+     "R.P9 p33"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "verapamil"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "심장도 직접 억제해 반사성 자극과 상쇄된다",
+      "correct": true,
+      "why": "직접 작용과 간접 작용이 상쇄된다."
+     },
+     {
+      "text": "압력수용체 반사가 일어나지 않는다",
+      "correct": false,
+      "why": "반사는 일어난다. 상쇄될 뿐이다."
+     },
+     {
+      "text": "혈관을 넓히지 않는다",
+      "correct": false,
+      "why": "말초 세동맥도 넓힌다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.13",
+   "name_ko": "고칼륨혈증 주의 약물",
+   "name_en": "고칼륨혈증 주의 약물",
+   "accepted_answers": [
+    "ACE 억제제 | ARB | 알도스테론 길항제",
+    "고칼륨혈증 주의 약물"
+   ],
+   "prompt": "고칼륨혈증을 살펴야 하는 약을 모두 고르세요.",
+   "reason_prompt": "콩팥에서 칼륨이 남는 쪽으로 작용하는 약은?",
+   "explanation": "ACE 억제제·ARB·알도스테론 길항제는 칼륨이 오르는 쪽, thiazide·고리 이뇨제는 내려가는 쪽이다.",
+   "hint": "알도스테론이 약해지면",
+   "anatomical_id": "fu.nephron.collecting_duct",
+   "checkpoint_id": "cp.antihypertensive.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p22",
+     "R.P9 p26",
+     "R.AS1 p51"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "multi",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "ACE 억제제",
+      "correct": true,
+      "why": "알도스테론이 줄어 칼륨이 남는다."
+     },
+     {
+      "text": "ARB",
+      "correct": true,
+      "why": "부작용에 고칼륨혈증이 있다."
+     },
+     {
+      "text": "알도스테론 길항제",
+      "correct": true,
+      "why": "칼륨이 정체된다."
+     },
+     {
+      "text": "thiazide 이뇨제",
+      "correct": false,
+      "why": "저칼륨혈증을 살핀다."
+     },
+     {
+      "text": "고리 이뇨제",
+      "correct": false,
+      "why": "저칼륨혈증과 이독성을 살핀다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antihypertensive.14",
+   "name_ko": "잘못된 복약 설명",
+   "name_en": "잘못된 복약 설명",
+   "accepted_answers": [
+    "혈압이 좋아지면 β차단제를 스스로 바로 끊어도 된다고 설명한다",
+    "잘못된 복약 설명"
+   ],
+   "prompt": "[잘못된 수행 찾기] 환자 교육에서 잘못된 것은?",
+   "reason_prompt": "[잘못된 수행 찾기] 반동을 일으킬 수 있는 설명은?",
+   "explanation": "β차단제는 갑자기 끊지 않고 의료진과 상의해 서서히 줄인다(자료는 2–3주에 걸쳐 감량).",
+   "hint": "갑자기",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.antihypertensive.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p18",
+     "R.P9 p22",
+     "R.AS1 p52"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "복약 교육"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "혈압이 좋아지면 β차단제를 스스로 바로 끊어도 된다고 설명한다",
+      "correct": true,
+      "why": "잘못이다. 점차 줄여야 한다."
+     },
+     {
+      "text": "ACE 억제제를 먹고 마른기침이 계속되면 알리라고 한다",
+      "correct": false,
+      "why": "맞는 설명이다."
+     },
+     {
+      "text": "이뇨제를 먹는 동안 근육 무력감·불규칙한 맥박을 살피라고 한다",
+      "correct": false,
+      "why": "맞는 설명이다. 저칼륨혈증을 찾는다."
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.antihypertensive.1",
+   "source_node": "n.antihypertensive.1",
+   "target_node": "n.antihypertensive.2",
+   "path_id": "p.antihypertensive.1",
+   "checkpoint_id": "cp.antihypertensive.2",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.2",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "beta1_heart",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "ans",
+       "core"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "heart_rate",
+    "contractility",
+    "cardiac_output",
+    "mean_arterial_pressure"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.2",
+   "source_node": "n.antihypertensive.2",
+   "target_node": "n.antihypertensive.3",
+   "path_id": "p.antihypertensive.2",
+   "checkpoint_id": "cp.antihypertensive.3",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.3",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "beta1_jg",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "ans_renal"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "renin_activity"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.3",
+   "source_node": "n.antihypertensive.3",
+   "target_node": "n.antihypertensive.4",
+   "path_id": "p.antihypertensive.3",
+   "checkpoint_id": "cp.antihypertensive.4",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.4",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "ace_activity",
+        "delta": -1
+       },
+       {
+        "var": "angiotensin_ii",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "raas"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "angiotensin_ii",
+    "aldosterone",
+    "systemic_vascular_resistance"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.4",
+   "source_node": "n.antihypertensive.4",
+   "target_node": "n.antihypertensive.5",
+   "path_id": "p.antihypertensive.4",
+   "checkpoint_id": "cp.antihypertensive.5",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.5"
+  },
+  {
+   "edge_id": "e.antihypertensive.5",
+   "source_node": "n.antihypertensive.5",
+   "target_node": "n.antihypertensive.6",
+   "path_id": "p.antihypertensive.5",
+   "checkpoint_id": "cp.antihypertensive.6",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.6",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "at1_vessel",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "raas"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "systemic_vascular_resistance"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.6",
+   "source_node": "n.antihypertensive.6",
+   "target_node": "n.antihypertensive.7",
+   "path_id": "p.antihypertensive.6",
+   "checkpoint_id": "cp.antihypertensive.7",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.7",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "mr_tubule",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "raas",
+       "core"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "sodium_reabsorption",
+    "blood_volume",
+    "mean_arterial_pressure"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.7",
+   "source_node": "n.antihypertensive.7",
+   "target_node": "n.antihypertensive.8",
+   "path_id": "p.antihypertensive.7",
+   "checkpoint_id": "cp.antihypertensive.8",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.8",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "sodium_reabsorption",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "raas",
+       "core"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "sodium_reabsorption",
+    "blood_volume",
+    "mean_arterial_pressure"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.8",
+   "source_node": "n.antihypertensive.8",
+   "target_node": "n.antihypertensive.9",
+   "path_id": "p.antihypertensive.8",
+   "checkpoint_id": "cp.antihypertensive.9",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.9",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "sodium_reabsorption",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "raas",
+       "core"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "sodium_reabsorption",
+    "blood_volume"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.9",
+   "source_node": "n.antihypertensive.9",
+   "target_node": "n.antihypertensive.10",
+   "path_id": "p.antihypertensive.9",
+   "checkpoint_id": "cp.antihypertensive.10",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.10",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "systemic_vascular_resistance",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "raas"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "systemic_vascular_resistance"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.10",
+   "source_node": "n.antihypertensive.10",
+   "target_node": "n.antihypertensive.11",
+   "path_id": "p.antihypertensive.10",
+   "checkpoint_id": "cp.antihypertensive.11",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.11",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "mean_arterial_pressure",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "baroreflex",
+       "ans"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "heart_rate",
+    "contractility",
+    "systemic_vascular_resistance"
+   ]
+  },
+  {
+   "edge_id": "e.antihypertensive.11",
+   "source_node": "n.antihypertensive.11",
+   "target_node": "n.antihypertensive.12",
+   "path_id": "p.antihypertensive.11",
+   "checkpoint_id": "cp.antihypertensive.12",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.12"
+  },
+  {
+   "edge_id": "e.antihypertensive.12",
+   "source_node": "n.antihypertensive.12",
+   "target_node": "n.antihypertensive.13",
+   "path_id": "p.antihypertensive.12",
+   "checkpoint_id": "cp.antihypertensive.13",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.13"
+  },
+  {
+   "edge_id": "e.antihypertensive.13",
+   "source_node": "n.antihypertensive.13",
+   "target_node": "n.antihypertensive.14",
+   "path_id": "p.antihypertensive.13",
+   "checkpoint_id": "cp.antihypertensive.14",
+   "duration": 1500,
+   "timeline_id": "tl.antihypertensive.14"
+  }
+ ],
+ "complete": {
+  "node": "n.antihypertensive.14"
+ },
+ "generator": "tools/content/make_flow_lessons.py",
+ "physiology": {
+  "model": "content/physiology/cardiovascular-model.json",
+  "visual_bindings": false,
+  "context": "mechanism",
+  "scenario": "sc.baseline",
+  "monitor": [
+   "heart_rate",
+   "contractility",
+   "cardiac_output",
+   "systemic_vascular_resistance",
+   "mean_arterial_pressure",
+   "renin_activity",
+   "angiotensin_ii",
+   "aldosterone",
+   "sodium_reabsorption",
+   "blood_volume"
+  ],
+  "graph": [
+   "mean_arterial_pressure",
+   "heart_rate",
+   "systemic_vascular_resistance",
+   "blood_volume"
+  ],
+  "observe": {
+   "scenarios": [
+    "sc.baseline",
+    "sc.bp_drop"
+   ],
+   "loops": [
+    "fb.baroreflex",
+    "fb.raas"
+   ]
+  },
+  "mechanism_note": "약물마다 기준 상태로 되돌린 뒤 작용 부위 하나만 바꿉니다."
+ }
+}

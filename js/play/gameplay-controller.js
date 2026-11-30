@@ -4,6 +4,7 @@
 // - 비동기 안전: 모든 Python 응답과 이동 결과는 보낸 때의 세션 번호를 확인한 뒤 반영한다.
 //   재시작·콘텐츠 변경은 세션 번호를 올리고 motion.cancelAll()로 진행 중인 이동을 끝낸다.
 
+import { whyOf } from './question-panel.js';
 import { createStateMachine } from './gameplay-state.js';
 
 const STALE = Symbol('stale');
@@ -46,6 +47,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     return r;
   }
 
+  const anatomyHas = (id) => engine.kind === 'anatomy' && engine.anatomy.has(String(id).trim());
   const nodeOf = (id) => (lesson ? (lesson.nodes || []).find((n) => (n.node_id || n.id) === id) : null);
   const actorId = () => (lesson && lesson.actor_id) || '';
 
@@ -77,6 +79,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
         const res = await fetch(lesson.physiology.model, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`생리 모델 파일 (${res.status})`);
         physModel = await res.json();
+        if (lesson.physiology.visual_bindings === false) physModel.visual_bindings = [];   // STEP 06: 개념 장면이 아닌 곳에서 생리 모델만 다시 쓴다
       } catch (err) {
         return fatal(`생리 모델 오류: ${err.message}`);
       }
@@ -241,6 +244,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (!sm.can('submit')) { log(`지금은 제출할 수 없습니다 (${sm.state})`, 'warn'); return null; }
     const value = String(text ?? '').normalize('NFC');
     if (!value.trim()) { feedback = { kind: 'info', text: '용어를 입력하세요.' }; emit('view'); return 'empty'; }
+    const asked = (view ? view.candidates : []).filter((c) => c.question);   // STEP 06: 선택 문제면 고른 답의 까닭을 보여 준다
     sm.to('checking', 'submit');
     let r;
     try {
@@ -255,7 +259,10 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     view = r.view;
     if (r.physiology) physiology = r.physiology;
     if (r.result === 'wrong') {
-      feedback = { kind: 'wrong', text: `"${value.trim()}"은(는) 정답이 아닙니다. 현재 위치에서 다시 입력하세요.` };
+      const why = whyOf(asked, value);
+      const pickQ = asked.some((c) => c.question.input === 'pick' && anatomyHas(value));
+      const shown = pickQ ? '고른 구조' : `"${value.trim()}"`;
+      feedback = { kind: 'wrong', text: `${shown}은(는) 정답이 아닙니다.${why ? ` ${why}` : ' 현재 위치에서 다시 입력하세요.'}` };
       sm.to(nextWaitState(), 'wrong');
       emit('view', { wrong: true });
       return 'wrong';
@@ -391,7 +398,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   // 다음 위치 안내(강조)와 라벨 정책
   function applyPresentation() {
     if (!view) return;
-    const nextIds = view.candidates.map((c) => c.anatomical_id).filter(Boolean);
+    const nextIds = view.candidates.filter((c) => mode.id === 'guide' || !(c.question && c.question.input === 'pick')).map((c) => c.anatomical_id).filter(Boolean);
     engine.highlightStructures(mode.highlightNext() && sm.state !== 'completed' ? nextIds : []);
   }
 

@@ -6,6 +6,7 @@ import { createGameplayController } from './gameplay-controller.js';
 import { createGameplayUi } from './gameplay-ui.js';
 import { createCyclePanel } from './cycle-panel.js';
 import { createPhysiologyMonitor } from '../physiology/physiology-monitor.js';
+import { expandNumbers } from './question-panel.js';
 import { createLearningMode, MODES } from './learning-mode.js';
 import { createSessionManager } from './session-manager.js';
 import { setupTyping } from '../shared/typing-input.js';
@@ -62,7 +63,7 @@ async function boot() {
   const typing = setupTyping(input, $('btn-submit'), {
     onSubmit: async (value) => {
       if (cycle.observing || physio.locked) return;
-      const r = await game.submit(value);
+      const r = await game.submit(expandNumbers(game.view && game.view.candidates, value, game.lesson ? game.lesson.id : ''));
       if (r === 'wrong') {
         const box = document.querySelector('.pl-typing');
         box.classList.remove('shake');
@@ -170,7 +171,9 @@ async function boot() {
     const s = sid ? engine.anatomy.get(sid) : null;
     tip.hidden = !s;
     if (!s) return;
-    tip.textContent = canShowStructure(sid) ? `${s.name_ko} · ${s.name_en}` : '? ? ? (아직 배우지 않은 구조)';
+    // 구조 찾기 문제 중에는 다른 구조 이름도 숨긴다(지워 가며 맞히지 않게)
+    const picking = mode.id !== 'guide' && game.view && game.view.candidates.some((c) => c.question && c.question.input === 'pick');
+    tip.textContent = canShowStructure(sid) && !picking ? `${s.name_ko} · ${s.name_en}` : '? ? ? (아직 배우지 않은 구조)';
   });
 
   // 학습 노드가 가리키는 구조와 그 하위 구조는 정책에 따라 숨긴다
@@ -191,7 +194,9 @@ async function boot() {
   }
   function applyLabels() {
     if (!engine.labels || !game.lesson) return;
-    const ids = game.lesson.nodes.map((n) => n.anatomical_id).filter((id) => id && canShowStructure(id));
+    // 구조 찾기 문제 중에는 이름표를 모두 숨긴다(가이드 제외)
+    const picking = mode.id !== 'guide' && game.view && game.state !== 'completed' && game.view.candidates.some((c) => c.question && c.question.input === 'pick');
+    const ids = picking ? [] : game.lesson.nodes.map((n) => n.anatomical_id).filter((id) => id && canShowStructure(id));
     engine.labels.setMajor([...new Set(ids)]);
     engine.labels.setScope('major');
   }
@@ -246,16 +251,42 @@ async function boot() {
   // 콘텐츠 목록
   const index = await (await fetch(LESSONS_URL, { cache: 'no-cache' })).json();
   const sel = $('sel-lesson');
-  for (const l of index.lessons) {
-    const o = document.createElement('option');
-    o.value = l.url;
-    o.textContent = `${l.system} · ${l.title}`;
-    sel.appendChild(o);
+  // STEP 06: 목록·거르기는 index.json(자동 등록)만 본다. 검사·완주를 통과하지 못한 콘텐츠는 보이지 않는다(주소로 직접 열 때는 예외)
+  const FLOW_KO = { ROUTE_FLOW: '이동 경로', CAUSAL_FLOW: '원인과 결과', STATE_FLOW: '상태 변화', MOLECULAR_FLOW: '분자·수용체', PARALLEL_FLOW: '동시에 일어나는 반응', FEEDBACK_FLOW: '되먹임', PATHOLOGY_FLOW: '병태', CLINICAL_FLOW: '간호술기', INTERACTIVE_SIMULATION: '상태 실험' };
+  const DIFF_KO = { 1: '기초', 2: '기전', 3: '통합·임상' };
+  const shown = (l) => l.playable !== false || l.id === params.get('lesson');
+  const flt = { subject: $('flt-subject'), flow: $('flt-flow'), diff: $('flt-diff') };
+  const fill = (el, rows) => { for (const [v, t] of [['', '전체'], ...rows]) { const o = document.createElement('option'); o.value = v; o.textContent = t; el.appendChild(o); } };
+  fill(flt.subject, [...new Set(index.lessons.filter(shown).flatMap((l) => l.subjects || []))].sort().map((x) => [x, x]));
+  fill(flt.flow, Object.entries(FLOW_KO).filter(([k]) => index.lessons.some((l) => shown(l) && (l.flow_types || []).includes(k))));
+  fill(flt.diff, Object.entries(DIFF_KO));
+  const match = (l) => (!flt.subject.value || (l.subjects || []).includes(flt.subject.value)) && (!flt.flow.value || (l.flow_types || []).includes(flt.flow.value)) && (!flt.diff.value || String(l.difficulty) === flt.diff.value);
+  function listLessons() {
+    const keep = sel.value;
+    const list = index.lessons.filter((l) => shown(l) && match(l));
+    sel.innerHTML = '';
+    for (const l of list) {
+      const o = document.createElement('option');
+      o.value = l.url;
+      o.textContent = `${l.system} · ${l.title}`;
+      sel.appendChild(o);
+    }
+    if (!list.length) { const o = document.createElement('option'); o.textContent = '조건에 맞는 콘텐츠가 없습니다'; o.value = ''; sel.appendChild(o); }
+    sel.value = list.some((l) => l.url === keep) ? keep : sel.options[0].value;
+    return keep !== sel.value;
   }
+  function lessonInfo() {
+    const l = index.lessons.find((x) => x.url === sel.value);
+    const before = l ? (l.prerequisites || []).map((id) => (index.lessons.find((x) => x.id === id) || {}).title).filter(Boolean) : [];
+    $('lesson-info').textContent = !l || !l.flow_types ? '' : `${l.flow_types.map((f) => FLOW_KO[f]).join(' · ')} · 문제 ${l.questions}개(자료 근거 ${l.evidence.sourced}개)${l.status === 'PARTIALLY_PLAYABLE' ? ' · 자료 근거가 절반보다 적음' : ''}${before.length ? ` · 먼저 보면 좋은 학습: ${before.join(', ')}` : ''}`;
+  }
+  listLessons();
+  for (const el of Object.values(flt)) el.addEventListener('change', async () => { if (listLessons()) sel.dispatchEvent(new Event('change')); });
   const want = params.get('lesson');
   const pick = index.lessons.find((l) => l.id === want) || index.lessons[0];
   sel.value = pick.url;
-  sel.addEventListener('change', async () => { $('btn-start').disabled = true; await game.loadLesson(sel.value); });
+  lessonInfo();
+  sel.addEventListener('change', async () => { $('btn-start').disabled = true; lessonInfo(); if (sel.value) await game.loadLesson(sel.value); });
 
   // 모바일 키보드: 보이는 영역 높이에 맞춰 입력창이 가려지지 않게
   if (window.visualViewport) {

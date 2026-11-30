@@ -1,166 +1,1085 @@
 {
- "version": 1,
+ "version": 2,
+ "generated_by": "tools/content/content_factory.py register",
  "lessons": [
   {
    "id": "cv.blood_circulation",
    "url": "content/lessons/cardiovascular/blood-circulation.json",
    "system": "심혈관계",
    "title": "혈액순환: 정맥 환류에서 체순환까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "0.2.0",
+   "subjects": [
+    "해부학",
+    "생리학"
+   ],
+   "chapter": "순환",
+   "mechanism_ids": [
+    "mx.A_circulation"
+   ],
+   "difficulty": 1,
+   "flow_types": [
+    "ROUTE_FLOW"
+   ],
+   "visual_level": "MULTISCALE_INTERACTIVE",
+   "models": [
+    "bp3d-cv-heart",
+    "bp3d-cv-aorta",
+    "bp3d-cv-vena-cava",
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "question_types": {
+    "typing": 16
+   },
+   "questions": 16,
+   "evidence": {
+    "sourced": 16,
+    "total": 16
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "cv.cardiac_cycle",
    "url": "content/lessons/cardiac-cycle/cardiac-cycle.json",
    "system": "심혈관계",
-   "title": "심장주기: 판막과 심실의 다섯 단계 (개념 모델)",
-   "kind": "anatomy"
+   "title": "심장주기: 판막과 심실의 다섯 단계",
+   "kind": "anatomy",
+   "version": "0.1.0",
+   "subjects": [
+    "생리학"
+   ],
+   "chapter": "순환",
+   "mechanism_ids": [
+    "cv.cardiac_cycle"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "STATE_FLOW",
+    "PARALLEL_FLOW"
+   ],
+   "visual_level": "CONCEPTUAL_3D",
+   "models": [
+    "bp3d-cv-heart",
+    "bp3d-cv-aorta",
+    "bp3d-cv-vena-cava",
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "question_types": {
+    "typing": 6
+   },
+   "questions": 6,
+   "evidence": {
+    "sourced": 6,
+    "total": 6
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "FIGURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "cv.blood_circulation"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "cv.hemodynamics",
    "url": "content/lessons/hemodynamics/hemodynamics.json",
    "system": "심혈관계",
-   "title": "혈압과 심박출량: 계산과 방향 예측 (생리 상태)",
-   "kind": "anatomy"
+   "title": "혈압과 심박출량: 계산과 방향 예측 (생리 상태 엔진)",
+   "kind": "anatomy",
+   "version": "0.1.0",
+   "subjects": [
+    "생리학",
+    "성인간호학"
+   ],
+   "chapter": "혈압",
+   "mechanism_ids": [
+    "cv.hemodynamics"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "INTERACTIVE_SIMULATION"
+   ],
+   "visual_level": "STATE_INTERACTIVE",
+   "models": [
+    "bp3d-cv-heart",
+    "bp3d-cv-aorta",
+    "bp3d-cv-vena-cava",
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "question_types": {
+    "typing": 13
+   },
+   "questions": 13,
+   "evidence": {
+    "sourced": 13,
+    "total": 13
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "FIGURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "cv.cardiac_cycle"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "cv.baroreflex",
    "url": "content/lessons/baroreceptor-reflex/baroreceptor-reflex.json",
    "system": "심혈관계",
-   "title": "압력수용체 반사 (생리 상태)",
-   "kind": "anatomy"
+   "title": "압력수용체 반사: 혈압 감소와 증가 (생리 상태 엔진)",
+   "kind": "anatomy",
+   "version": "0.1.0",
+   "subjects": [
+    "생리학"
+   ],
+   "chapter": "혈압",
+   "mechanism_ids": [
+    "cv.baroreflex"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "FEEDBACK_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "STATE_INTERACTIVE",
+   "models": [
+    "bp3d-cv-heart",
+    "bp3d-cv-aorta",
+    "bp3d-cv-vena-cava",
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "question_types": {
+    "typing": 10
+   },
+   "questions": 10,
+   "evidence": {
+    "sourced": 10,
+    "total": 10
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "cv.hemodynamics"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "cv.raas",
    "url": "content/lessons/raas/raas.json",
-   "system": "심혈관계·비뇨계",
-   "title": "RAAS: 레닌-안지오텐신-알도스테론 (생리 상태)",
-   "kind": "anatomy"
+   "system": "심혈관계",
+   "title": "RAAS: 레닌 → 안지오텐신 → 알도스테론·ADH (생리 상태 엔진)",
+   "kind": "anatomy",
+   "version": "0.1.0",
+   "subjects": [
+    "생리학",
+    "약리학"
+   ],
+   "chapter": "혈압",
+   "mechanism_ids": [
+    "mx.F_raas"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "FEEDBACK_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "STATE_INTERACTIVE",
+   "models": [
+    "bp3d-cv-heart",
+    "bp3d-cv-aorta",
+    "bp3d-cv-vena-cava",
+    "bp3d-cv-pulmonary-vessels"
+   ],
+   "question_types": {
+    "typing": 10
+   },
+   "questions": 10,
+   "evidence": {
+    "sourced": 10,
+    "total": 10
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "cv.hemodynamics"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.gas_exchange",
    "url": "content/lessons/flow/gas_exchange/lesson.json",
    "system": "호흡기계",
    "title": "폐환기와 기체 교환: 공기에서 혈액까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학",
+    "건강사정",
+    "성인간호학"
+   ],
+   "chapter": "호흡",
+   "mechanism_ids": [
+    "mx.B_gas_exchange"
+   ],
+   "difficulty": 1,
+   "flow_types": [
+    "ROUTE_FLOW",
+    "STATE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.alveolar_acinus",
+    "fu.respiratory_membrane"
+   ],
+   "question_types": {
+    "typing": 10
+   },
+   "questions": 10,
+   "evidence": {
+    "sourced": 10,
+    "total": 10
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.glucose_absorption",
    "url": "content/lessons/flow/glucose_absorption/lesson.json",
    "system": "소화기계",
    "title": "포도당의 소화·흡수: 위에서 간까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학"
+   ],
+   "chapter": "소화",
+   "mechanism_ids": [
+    "mx.C_glucose_absorption"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "ROUTE_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.stomach_section",
+    "fu.villus",
+    "mem.plasma_membrane_transport",
+    "fu.hepatic_lobule"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 9,
+    "total": 9
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.insulin",
    "url": "content/lessons/flow/insulin/lesson.json",
    "system": "내분비계",
    "title": "인슐린 작용: 베타세포에서 표적세포까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "생리학",
+    "약리학",
+    "성인간호학"
+   ],
+   "chapter": "내분비",
+   "mechanism_ids": [
+    "mx.D_insulin"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.pancreas_islet",
+    "cell.pancreatic_beta",
+    "mem.plasma_membrane_transport"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 8,
+    "total": 9
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "mx.glucose_absorption"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.urine_formation",
    "url": "content/lessons/flow/urine_formation/lesson.json",
    "system": "비뇨기계",
    "title": "소변 생성: 여과·재흡수·분비에서 요관까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학",
+    "성인간호학"
+   ],
+   "chapter": "비뇨",
+   "mechanism_ids": [
+    "mx.E_urine_formation"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "ROUTE_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.renal_corpuscle",
+    "fu.nephron",
+    "fu.kidney_hra"
+   ],
+   "question_types": {
+    "typing": 11
+   },
+   "questions": 11,
+   "evidence": {
+    "sourced": 11,
+    "total": 11
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.micturition",
    "url": "content/lessons/flow/micturition/lesson.json",
    "system": "비뇨기계",
    "title": "배뇨 반사: 저장에서 배출까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "생리학",
+    "기본간호학"
+   ],
+   "chapter": "비뇨",
+   "mechanism_ids": [
+    "mx.G_micturition"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "STATE_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.bladder_section"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 9,
+    "total": 9
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "mx.urine_formation"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.lymph",
    "url": "content/lessons/flow/lymph/lesson.json",
    "system": "림프·면역계",
    "title": "림프순환: 조직액에서 정맥까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학",
+    "미생물학"
+   ],
+   "chapter": "림프·면역",
+   "mechanism_ids": [
+    "mx.H_lymph"
+   ],
+   "difficulty": 1,
+   "flow_types": [
+    "ROUTE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.lymph_capillary",
+    "fu.lymph_node"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 4,
+    "total": 9
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PARTIALLY_PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.muscle_contraction",
    "url": "content/lessons/flow/muscle_contraction/lesson.json",
    "system": "근육계",
    "title": "골격근 수축: 신경 신호에서 필라멘트 미끄러짐까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학",
+    "성인간호학"
+   ],
+   "chapter": "근육",
+   "mechanism_ids": [
+    "mx.I_muscle_contraction"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.nmj",
+    "fu.sarcomere"
+   ],
+   "question_types": {
+    "typing": 10
+   },
+   "questions": 10,
+   "evidence": {
+    "sourced": 9,
+    "total": 10
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.wound_healing",
    "url": "content/lessons/flow/wound_healing/lesson.json",
    "system": "외피계",
    "title": "상처 치유: 응고·염증에서 성숙까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "기본간호학",
+    "미생물학"
+   ],
+   "chapter": "상처",
+   "mechanism_ids": [
+    "mx.J_wound_healing"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "STATE_FLOW",
+    "PATHOLOGY_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.wound_healing_stages"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 9,
+    "total": 9
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.atherosclerosis",
    "url": "content/lessons/flow/atherosclerosis/lesson.json",
    "system": "심혈관계",
    "title": "죽상경화: 정상 동맥에서 복합 병변까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "병태생리",
+    "약리학"
+   ],
+   "chapter": "순환",
+   "mechanism_ids": [
+    "mx.K_atherosclerosis"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "PATHOLOGY_FLOW",
+    "STATE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.atherosclerosis_stages"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 9,
+    "total": 9
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "cv.blood_circulation"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.hearing",
    "url": "content/lessons/flow/hearing/lesson.json",
    "system": "신경계·감각",
    "title": "청각 전달: 바닥막 진동에서 달팽이신경까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학",
+    "건강사정"
+   ],
+   "chapter": "감각",
+   "mechanism_ids": [
+    "mx.R_hearing"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "ROUTE_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.organ_of_corti"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 9,
+    "total": 9
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.vision_balance",
    "url": "content/lessons/flow/vision_balance/lesson.json",
    "system": "신경계·감각",
    "title": "감각 전달: 망막의 시각과 안뜰의 평형",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학"
+   ],
+   "chapter": "감각",
+   "mechanism_ids": [
+    "mx.L_sensory"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "ROUTE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.retina",
+    "fu.vestibular_macula"
+   ],
+   "question_types": {
+    "typing": 11
+   },
+   "questions": 11,
+   "evidence": {
+    "sourced": 11,
+    "total": 11
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.bbb",
    "url": "content/lessons/flow/bbb/lesson.json",
    "system": "신경계·감각",
    "title": "혈액뇌장벽: 막히는 길과 지나는 길",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "약리학"
+   ],
+   "chapter": "신경",
+   "mechanism_ids": [
+    "mx.M_bbb"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "MOLECULAR_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.blood_brain_barrier"
+   ],
+   "question_types": {
+    "typing": 8
+   },
+   "questions": 8,
+   "evidence": {
+    "sourced": 7,
+    "total": 8
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.endocytosis",
    "url": "content/lessons/flow/endocytosis/lesson.json",
    "system": "세포",
    "title": "세포내이입과 분해: 막에서 리소좀까지",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "생리학",
+    "미생물학"
+   ],
+   "chapter": "세포",
+   "mechanism_ids": [
+    "mx.N_endocytosis"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "ROUTE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "org.vesicle_traffic",
+    "org.lysosome_peroxisome"
+   ],
+   "question_types": {
+    "typing": 7
+   },
+   "questions": 7,
+   "evidence": {
+    "sourced": 3,
+    "total": 7
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PARTIALLY_PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.growth_plate",
    "url": "content/lessons/flow/growth_plate/lesson.json",
    "system": "골격계",
    "title": "성장판: 연골내 골화의 다섯 영역",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학"
+   ],
+   "chapter": "골격",
+   "mechanism_ids": [
+    "mx.O_growth_plate"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "STATE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.growth_plate"
+   ],
+   "question_types": {
+    "typing": 8
+   },
+   "questions": 8,
+   "evidence": {
+    "sourced": 0,
+    "total": 8
+   },
+   "verification_status": [
+    "SOURCE_INSUFFICIENT",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PARTIALLY_PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.pituitary_axis",
    "url": "content/lessons/flow/pituitary_axis/lesson.json",
    "system": "내분비계",
    "title": "뇌하수체 축: 시상하부에서 갑상샘까지의 되먹임",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "생리학",
+    "성인간호학"
+   ],
+   "chapter": "내분비",
+   "mechanism_ids": [
+    "mx.P_pituitary_axis"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "FEEDBACK_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.pituitary",
+    "fu.thyroid_follicles"
+   ],
+   "question_types": {
+    "typing": 9
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 8,
+    "total": 9
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "mx.reproduction",
    "url": "content/lessons/flow/reproduction/lesson.json",
    "system": "생식계",
    "title": "생식세포의 이동과 태반 교환",
-   "kind": "anatomy"
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "해부학",
+    "생리학",
+    "건강사정"
+   ],
+   "chapter": "생식",
+   "mechanism_ids": [
+    "mx.Q_reproductive"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "ROUTE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.seminiferous_tubule",
+    "fu.ovarian_follicles",
+    "fu.uterus_section",
+    "fu.placental_villus"
+   ],
+   "question_types": {
+    "typing": 15
+   },
+   "questions": 15,
+   "evidence": {
+    "sourced": 14,
+    "total": 15
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
-   "id": "test.sequential",
-   "url": "content/lessons/test/sequential.json",
-   "system": "테스트",
-   "title": "[개념 장면] 기본 진행 테스트",
-   "kind": "concept"
+   "id": "cl.urinary_catheter",
+   "url": "content/lessons/flow/urinary_catheter/lesson.json",
+   "system": "간호술기",
+   "title": "여성 유치도뇨: 해부에서 삽입·관리까지",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "기본간호학",
+    "해부학"
+   ],
+   "chapter": "배뇨 간호",
+   "mechanism_ids": [
+    "cl.urinary_catheter"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "CLINICAL_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.female_sagittal",
+    "fu.bladder_section"
+   ],
+   "question_types": {
+    "choice": 1,
+    "cause": 1,
+    "typing": 5,
+    "structure": 1,
+    "nursing_order": 3,
+    "rationale": 2,
+    "find_error": 2,
+    "result": 2
+   },
+   "questions": 17,
+   "evidence": {
+    "sourced": 17,
+    "total": 17
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "mx.micturition"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.antihypertensive",
+   "url": "content/lessons/flow/antihypertensive/lesson.json",
+   "system": "약리",
+   "title": "항고혈압제 작용: 심장·혈관·콩팥에서",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "생리학",
+    "성인간호학"
+   ],
+   "chapter": "혈압",
+   "mechanism_ids": [
+    "rx.antihypertensive"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW",
+    "INTERACTIVE_SIMULATION"
+   ],
+   "visual_level": "STATE_INTERACTIVE",
+   "models": [
+    "tis.cardiac_muscle",
+    "fu.vessel_walls",
+    "fu.nephron",
+    "mol.ace"
+   ],
+   "question_types": {
+    "choice": 2,
+    "direction": 3,
+    "structure": 2,
+    "cause": 1,
+    "type_en": 1,
+    "typing": 2,
+    "compare": 2,
+    "find_error": 1
+   },
+   "questions": 14,
+   "evidence": {
+    "sourced": 14,
+    "total": 14
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "LECTURE_CHECKED",
+    "PHYSIOLOGY_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "cv.hemodynamics",
+    "cv.raas"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "mx.inflammation",
+   "url": "content/lessons/flow/inflammation/lesson.json",
+   "system": "면역·병태",
+   "title": "염증 반응: 혈관반응과 세포반응이 함께",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "성인간호학",
+    "미생물학",
+    "병태생리학"
+   ],
+   "chapter": "상처",
+   "mechanism_ids": [
+    "mx.inflammation"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "PARALLEL_FLOW",
+    "PATHOLOGY_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "cell.mast_cell",
+    "fu.capillary_types",
+    "cell.neutrophil",
+    "cell.macrophage"
+   ],
+   "question_types": {
+    "typing": 6,
+    "order": 1,
+    "choice": 1,
+    "compare": 1
+   },
+   "questions": 9,
+   "evidence": {
+    "sourced": 9,
+    "total": 9
+   },
+   "verification_status": [
+    "TEXTBOOK_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
+   "status": "PLAYABLE",
+   "playable": true
   },
   {
    "id": "test.branch_cycle",
    "url": "content/lessons/test/branch-cycle.json",
    "system": "테스트",
    "title": "[개념 장면] 분기·순환 기능 테스트",
-   "kind": "concept"
+   "kind": "concept",
+   "status": "TEST",
+   "playable": true
+  },
+  {
+   "id": "test.sequential",
+   "url": "content/lessons/test/sequential.json",
+   "system": "테스트",
+   "title": "[개념 장면] 기본 진행 테스트",
+   "kind": "concept",
+   "status": "TEST",
+   "playable": true
   }
  ]
 }

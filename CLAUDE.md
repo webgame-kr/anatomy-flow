@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 05-G(한글화·누락 모델·콘텐츠)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 06(경량 콘텐츠 공장)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -481,3 +481,32 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **단면 마개:** `section-caps.js`(실제 교차선). 열린 윤곽은 채우지 않고, 속 빈 구조(hollow)는 어두운 색이다. 레지스트리에 등록하지 않는다.
 - **PLAYABLE 판정:** `tests/lesson-bot.js` 완주 + 문제 절반 이상에 자료 근거. 실행 결과가 없으면 올리지 않는다(`make_g_reports.py`).
 - **다시 만들기 순서:** micro_build → make_micro_scenes → make_micro_catalog → make_asset_manifest → make_flow_lessons → make_terminology → make_connectivity → … → make_atlas_learning → atlas_coverage → make_g_reports.
+
+## 경량 콘텐츠 공장 (STEP 06, 2026-11-30)
+- **새 콘텐츠 절차 17단계 (항상 지킨다):**
+  1. 요청을 과목·단원·목표로 정리
+  2. 이미 있는 콘텐츠인지 확인
+  3. 교재·강의 원본 쪽 열기
+  4. 사실·순서에 별칭 + 쪽 붙이기
+  5. 자료 충돌 기록(정답에서 제외)
+  6. flow_type 선택
+  7. 모델 찾기(`resolve`)
+  8. 경로 확인(`route`, 없으면 부족 항목으로 기록)
+  9. 상태 변수·규칙 다시 쓰기
+  10. 틀(`template`) → `tools/content/flow_lessons_06.py`
+  11. 문제 종류와 선택지 까닭
+  12. fx·ev·par·ops
+  13. `lesson_meta.json` 분류와 한계
+  14. `make_flow_lessons.py`(만들기 + 검사 + 등록)
+  15. Python 시험
+  16. 브라우저 완주 + 화면 눈으로 확인 → `register --results`
+  17. 보고서·부족 항목 기록(커밋·푸시는 사용자가 말할 때만)
+- **도구:** `tools/content/content_factory.py`(template·resolve·route·validate·evidence·register·jobs). 화면 편집기를 만들지 않는다.
+- **목록:** `content/lessons/index.json`·`runs.json`은 `register`가 만든다. 직접 고치지 않는다. 검사 오류·미실행·내용이 바뀐 콘텐츠는 자동으로 비공개다. 새 콘텐츠 때문에 HTML을 고치지 않는다.
+- **문제 종류:** 노드 `question{input, kind}`. 판정은 Python 허용 정답 비교 하나뿐이다. `js/play/question-panel.js`는 고른 것을 글자로 바꾸기만 한다. 선택지마다 `why`가 있어야 한다. 구조 찾기 중에는 이름표·Hover·강조로 정답이 새지 않게 한다.
+- **병렬:** 생성기 `par` → Edge `condition` + 합류 노드 `requires`. 새 엔진을 만들지 않는다.
+- **생리 모델 재사용:** 미세 장면에서는 `physiology.visual_bindings: false`. 약물마다 `scenario_start`로 기준 상태에서 다시 시작한다. 모델이 낸 "방향 혼합"을 임의로 고치지 않는다.
+- **임상 술기:** `clinical` 10개 칸이 모두 있어야 한다. 순서가 정해진 단계만 순서 문제로 낸다. 자료와 최신 지침이 다르면 `evidence_src.json` conflicts에 적고 정답으로 쓰지 않는다.
+- **Python Worker:** `py-client.start()`는 준비된 Worker를 다시 쓴다. 콘텐츠를 열 때마다 새로 만들지 않는다.
+- **보고서:** `tools/content/make_factory_reports.py`(MECHANISM_CONTENT_COVERAGE·CONTENT_VALIDATION·CONTENT_REUSE·FLOW_TYPE_SUPPORT_MATRIX).
+- **테스트:** `python tests/test_question_types.py`(34), `python tests/test_content_factory.py`(57), `tests/lesson-bot.js` 전체, `tests/event-scenarios.js` run(24)·chain(3).

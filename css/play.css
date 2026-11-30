@@ -154,3 +154,19 @@ body.play { background: var(--bg); }
 .ph-err { color: #b3261e; font-size: 11px; margin: 3px 0; }
 .ph-steps { margin: 4px 0; padding-left: 18px; font-size: 11px; max-height: 120px; overflow: auto; }
 @media (max-width: 720px) { .ph-panel { top: 4px; bottom: auto; left: 4px; width: calc(100% - 8px); max-height: 45%; } .ph-exp { grid-template-columns: 1fr; } }
+
+/* STEP 06: 선택·순서·구조 찾기 문제 */
+.q-panel { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; max-height: 34vh; overflow-y: auto; }
+.q-panel button { min-height: 40px; text-align: left; padding: 6px 10px; font-size: 13.5px; line-height: 1.35; white-space: normal; }
+.q-panel .opt { flex: 1 1 220px; }
+.q-panel .opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.q-panel .picked { flex-basis: 100%; font-size: 13px; color: var(--muted); min-height: 1.3em; }
+.q-panel .go { flex: 0 0 auto; }
+.q-why { margin: 6px 0; padding-left: 4px; list-style: none; font-size: 13px; line-height: 1.45; }
+.q-why li { margin: 3px 0; }
+.q-why li.ok { color: var(--ok); }
+.pl-actions [hidden] { display: none; }
+.filters { gap: 8px; flex-wrap: wrap; }
+.filters .field { flex: 1 1 110px; min-width: 0; }
+.filters select { width: 100%; }
+#sel-lesson { max-width: 100%; }

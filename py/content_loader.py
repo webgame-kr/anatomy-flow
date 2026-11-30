@@ -361,7 +361,82 @@ def validate(content):
     return result
 
 
+# STEP 06: 문제 종류. input = 답을 넣는 방법, kind = 무엇을 묻는지(표시용)
+Q_INPUTS = ('typing', 'choice', 'multi', 'order', 'pick')
+Q_KINDS = ('type_ko', 'type_en', 'structure', 'choice', 'multi', 'order', 'cause', 'result', 'direction',
+           'compare', 'nursing_order', 'find_error', 'rationale', 'calculation')
+
+
+def question_answer(question):
+    # 선택·순서 문제의 정답 글자 (타이핑 판정과 같은 방식으로 비교한다). 고를 수 없으면 ''
+    kind = question.get('input')
+    parts = []
+    if kind == 'choice' or kind == 'multi':
+        for one in question.get('choices', []):
+            if type(one) == dict and one.get('correct') == True:
+                parts.append(str(one.get('text')))
+        return ' | '.join(parts)
+    if kind == 'order':
+        for one in question.get('items', []):
+            parts.append(str(one))
+        return ' > '.join(parts)
+    return ''
+
+
+def check_question(node, where, errors):
+    question = node['question']
+    if type(question) != dict or question.get('input') not in Q_INPUTS:
+        errors.append('{}: question.input은 {} 중 하나'.format(where, ', '.join(Q_INPUTS)))
+        return
+    if question.get('kind') not in Q_KINDS:
+        errors.append('{}: 알 수 없는 문제 종류 "{}"'.format(where, question.get('kind')))
+    kind = question['input']
+    if kind == 'choice' or kind == 'multi':
+        choices = question.get('choices')
+        if type(choices) != list or len(choices) < 2:
+            errors.append('{}: 선택지가 2개 이상 필요합니다.'.format(where))
+            return
+        count = 0
+        seen = set()
+        for one in choices:
+            if type(one) != dict or not is_text(one.get('text')) or not is_text(one.get('why')):
+                errors.append('{}: 선택지마다 text와 why(맞거나 틀린 까닭)가 필요합니다.'.format(where))
+                return
+            if one['text'] in seen:
+                errors.append('{}: 선택지 "{}"가 중복됩니다.'.format(where, one['text']))
+            seen.add(one['text'])
+            if '|' in one['text'] or '>' in one['text']:
+                errors.append('{}: 선택지에 | 와 > 를 쓸 수 없습니다.'.format(where))
+            if one.get('correct') == True:
+                count += 1
+        if kind == 'choice' and count != 1:
+            errors.append('{}: 하나를 고르는 문제의 정답이 {}개입니다.'.format(where, count))
+        if kind == 'multi' and count < 1:
+            errors.append('{}: 정답이 없습니다.'.format(where))
+    if kind == 'order':
+        items = question.get('items')
+        if type(items) != list or len(items) < 2:
+            errors.append('{}: 순서 문제는 항목이 2개 이상 필요합니다.'.format(where))
+            return
+        seen = set()
+        for one in items:
+            if not is_text(one) or '>' in one or '|' in one:
+                errors.append('{}: 순서 항목이 올바르지 않습니다.'.format(where))
+                return
+            if one in seen:
+                errors.append('{}: 순서 항목 "{}"가 중복됩니다.'.format(where, one))
+            seen.add(one)
+    if kind == 'pick':
+        if not is_text(node.get('anatomical_id')) or node['anatomical_id'] not in node['answers']:
+            errors.append('{}: 구조 찾기 문제의 허용 정답에 anatomical_id가 있어야 합니다.'.format(where))
+    answer = question_answer(question)
+    if answer != '' and answer not in node['answers']:
+        errors.append('{}: 허용 정답에 "{}"가 있어야 합니다.'.format(where, answer))
+
+
 def check_node3d(node, where, errors, warnings):
+    if 'question' in node and type(node.get('answers')) == list:
+        check_question(node, where, errors)
     # 3D 노드 필드 검사 (ID가 실제 모델·Anchor·경로에 있는지는 JS가 검사한다)
     for key in ['anatomical_id', 'anchor_id', 'checkpoint_id', 'scene_id', 'prompt', 'explanation', 'hint']:
         if key in node and node[key] != None and not is_text(node[key]):

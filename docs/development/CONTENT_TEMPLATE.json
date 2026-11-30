@@ -1,0 +1,139 @@
+{
+ "note": "tools/content/flow_lessons_06.py에 옮겨 쓰는 틀이다. 실행 코드·비공개 경로·지어낸 쪽 번호를 넣지 않는다.",
+ "lesson": {
+  "id": "mx.example",
+  "mech": "mx.example",
+  "title": "제목",
+  "system": "계통",
+  "subjects": [
+   "과목"
+  ],
+  "actor": "marker",
+  "models": [
+   "fu.nephron"
+  ],
+  "goal": "학습 목표",
+  "vars": {
+   "state": "처음"
+  },
+  "labels": {
+   "state": "상태"
+  },
+  "limits": "한계",
+  "physiology": null,
+  "clinical": null,
+  "steps": [
+   {
+    "a": "정답|동의어|english",
+    "q": "질문",
+    "r": "추론 질문",
+    "e": "설명",
+    "h": "힌트",
+    "t": "fu.nephron.pct_0",
+    "ref": [
+     "R.K p1"
+    ],
+    "u": [],
+    "v": {
+     "state": "다음"
+    },
+    "fx": [
+     [
+      "pulse",
+      "fu.nephron.pct_0"
+     ]
+    ],
+    "par": null,
+    "ops": null,
+    "hide": null,
+    "ev": [
+     {
+      "event": "FOCUS_STRUCTURE",
+      "target": "fu.nephron.pct_0"
+     }
+    ],
+    "question": {
+     "input": "choice",
+     "kind": "cause",
+     "choices": [
+      {
+       "text": "맞는 답",
+       "correct": true,
+       "why": "맞는 까닭"
+      },
+      {
+       "text": "틀린 답",
+       "correct": false,
+       "why": "틀린 까닭"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "meta": {
+  "chapter": "단원",
+  "flow_types": [
+   "CAUSAL_FLOW"
+  ],
+  "difficulty": 2,
+  "prerequisites": [],
+  "visual": "ANIMATED_3D"
+ },
+ "allowed": {
+  "flow_types": [
+   "ROUTE_FLOW",
+   "CAUSAL_FLOW",
+   "STATE_FLOW",
+   "MOLECULAR_FLOW",
+   "PARALLEL_FLOW",
+   "FEEDBACK_FLOW",
+   "PATHOLOGY_FLOW",
+   "CLINICAL_FLOW",
+   "INTERACTIVE_SIMULATION"
+  ],
+  "visual": [
+   "TEXT_ONLY",
+   "STRUCTURE_VIEW",
+   "CONCEPTUAL_3D",
+   "ANIMATED_3D",
+   "STATE_INTERACTIVE",
+   "MULTISCALE_INTERACTIVE"
+  ],
+  "question.input": [
+   "typing",
+   "choice",
+   "multi",
+   "order",
+   "pick"
+  ],
+  "question.kind": [
+   "type_ko",
+   "type_en",
+   "structure",
+   "choice",
+   "multi",
+   "order",
+   "cause",
+   "result",
+   "direction",
+   "compare",
+   "nursing_order",
+   "find_error",
+   "rationale",
+   "calculation"
+  ],
+  "clinical": [
+   "purpose",
+   "contraindications",
+   "cautions",
+   "supplies",
+   "anatomy",
+   "ordered_steps",
+   "flexible_steps",
+   "assessment",
+   "safety_checks",
+   "end_condition"
+  ]
+ }
+}

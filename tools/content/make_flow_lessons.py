@@ -12,6 +12,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import flow_lessons_src as SRC  # noqa: E402
+import flow_lessons_06 as SRC06  # noqa: E402
+from event_map import compile_scene_event  # noqa: E402
 
 MIC = os.path.join(ROOT, 'content', 'anatomy', 'micro', 'scenes')
 OUT = os.path.join(ROOT, 'content', 'lessons', 'flow')
@@ -24,6 +26,16 @@ REF_LABEL = {'R.AT': '성인간호학 교재(스캔, 호흡·순환)', 'R.AS1': 
 errors = []
 # 엔진 레지스트리는 객체 ID를 소문자로 만든다
 reg = lambda o: o['asset_id'] + '/' + o['node'].lower()
+
+
+LESSONS = SRC.LESSONS + SRC06.LESSONS
+
+
+def question_answer(q):
+    # py/content_loader.question_answer와 같은 규칙
+    if q['input'] in ('choice', 'multi'):
+        return ' | '.join(c['text'] for c in q['choices'] if c.get('correct'))
+    return ' > '.join(q['items']) if q['input'] == 'order' else ''
 
 
 def jd(path, obj):
@@ -73,10 +85,29 @@ class Model:
         return sid if sid in self.by else None
 
 
+def name_of(st):
+    a = st['a'].split('|')[0].strip()
+    return a.upper() if a.isascii() and a.isalpha() else a
+
+
+def sources(steps, k):
+    """k번째 단계로 들어오는 앞 단계 목록 [(번호, 조건)]. 병렬 갈래(par)는 어느 쪽부터 해도 되고, 합류 노드는 모두 끝나야 열린다."""
+    me = steps[k].get('par')
+    if not me:
+        prev = steps[k - 1].get('par')
+        if not prev:
+            return [(k - 1, None)]
+        return [(i, None) for i, s in enumerate(steps[:k]) if s.get('par') == prev]
+    mine = [i for i, s in enumerate(steps) if s.get('par') == me]
+    before = mine[0] - 1
+    todo = {'var': f'_done{k + 1}', 'op': '==', 'value': '전'}
+    return [(before, None)] + [(i, todo) for i in mine if i != k]
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     built = []
-    for L in SRC.LESSONS:
+    for L in LESSONS:
         lid = L['id']
         key = lid.split('.')[1]
         D = os.path.join(OUT, key)
@@ -179,6 +210,23 @@ def main():
             node = {'node_id': nid, 'name_ko': ans[0].upper() if ans[0].isascii() and ans[0].isalpha() else ans[0], 'name_en': next((x for x in reversed(ans) if re.match(r'^[a-z0-9 \-+]+$', x)), ans[0]), 'accepted_answers': ans, 'prompt': st['q'], 'reason_prompt': st.get('r') or st['q'], 'explanation': st['e'], 'hint': st['h'],
                     'anatomical_id': r[2], 'checkpoint_id': f'cp.{key}.{k + 1}', 'verification_status': 'CONCEPTUAL', 'revisit': 'review',
                     'lecture_check': {'status': 'PARTIAL' if st.get('u') else 'MATCH', 'refs': st['ref'], 'unconfirmed': st.get('u') or [], 'date': DATE}, 'events': ev}
+            qd = st.get('question')
+            if qd:
+                node['question'] = qd
+                qa = question_answer(qd)
+                if qa and qa not in ans:
+                    node['accepted_answers'] = [qa] + ans
+                if qd['input'] == 'pick':
+                    node['accepted_answers'] = ans + [r[2]]
+            for j, one in enumerate(st.get('ev') or []):
+                for q in ([one['target']] if one['target'] in models else nodes_of(one['target'])[:6]):
+                    ce, bad = compile_scene_event({**one, 'target': q}, f'ev.{key}.{k + 1}.{j + 1}', st['ref'])
+                    if bad:
+                        errors.append(f'{lid} {k}: {bad}')
+                    else:
+                        ev.append(ce)
+            if st.get('par'):
+                ev.append({'type': 'set_variable', 'var': f'_done{k + 1}', 'value': '끝'})
             nodes.append(node)
             # 애니메이션(도착 때): 실제 모델 노드에 적용
             ids = []
@@ -214,21 +262,44 @@ def main():
                 node['events'].append({'type': 'scene', 'mode': 'parallel', 'command': {'action': 'timeline_play', 'target': f'tl.{key}.1'}})
             else:
                 p0 = steps[k - 1][1]
-                path = {'path_id': f'p.{key}.{k}', 'name_ko': f'{nodes[k - 1]["name_ko"]} → {node["name_ko"]}', 'curve_type': 'catmull_rom', 'points': [pt(p0)] + [pt(x) for x in [resolve(v) for v in st.get('via', [])] if x] + [pt(r)], 'default_speed': 0.5,
-                        'checkpoints': ([{'checkpoint_id': f'cp.{key}.1', 'path_progress': 0, 'stop_on_arrival': False, 'label': '시작', 'event_ids': [], 'verification_status': 'CONCEPTUAL'}] if k == 1 else []) + [{'checkpoint_id': f'cp.{key}.{k + 1}', 'path_progress': 1, 'stop_on_arrival': True, 'label': node['name_ko'], 'event_ids': [], 'verification_status': 'CONCEPTUAL'}],
-                        'verification_status': 'CONCEPTUAL', 'method': 'anchors (교육용 순서선)', 'notes': '모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.'}
-                if p0[0] == r[0] and p0[1] == r[1]:      # 같은 자리: 길이가 0이 되지 않게 조금 옮긴다
-                    path['points'][-1] = {**path['points'][-1], 'position': [r[1][0] + 0.02, r[1][1] + 0.02, r[1][2]]}
-                if k < len(steps) - 1:
-                    path['links'] = [{'to': f'p.{key}.{k + 1}'}]
-                paths.append(path)
-                edges.append({'edge_id': f'e.{key}.{k}', 'source_node': nodes[k - 1]['node_id'], 'target_node': nid, 'path_id': path['path_id'], 'checkpoint_id': f'cp.{key}.{k + 1}', 'duration': 1500, 'timeline_id': f'tl.{key}.{k + 1}'})
+                for a, cond in sources(L['steps'], k):
+                    pa = steps[a][1]
+                    main = a == k - 1
+                    pid = f'p.{key}.{k}' if main else f'p.{key}.{a + 1}to{k + 1}'
+                    cid = f'cp.{key}.{k + 1}' if main else f'cp.{key}.{k + 1}.{a + 1}'
+                    path = {'path_id': pid, 'name_ko': f'{name_of(steps[a][0])} → {node["name_ko"]}', 'curve_type': 'catmull_rom', 'points': [pt(pa)] + [pt(x) for x in [resolve(v) for v in st.get('via', [])] if x] + [pt(r)], 'default_speed': 0.5,
+                            'checkpoints': ([{'checkpoint_id': f'cp.{key}.1', 'path_progress': 0, 'stop_on_arrival': False, 'label': '시작', 'event_ids': [], 'verification_status': 'CONCEPTUAL'}] if k == 1 else []) + [{'checkpoint_id': cid, 'path_progress': 1, 'stop_on_arrival': True, 'label': node['name_ko'], 'event_ids': [], 'verification_status': 'CONCEPTUAL'}],
+                            'verification_status': 'CONCEPTUAL', 'method': 'anchors (교육용 순서선)', 'notes': '모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.'}
+                    if pa[0] == r[0] and pa[1] == r[1]:      # 같은 자리: 길이가 0이 되지 않게 조금 옮긴다
+                        path['points'][-1] = {**path['points'][-1], 'position': [r[1][0] + 0.02, r[1][1] + 0.02, r[1][2]]}
+                    if main and k < len(steps) - 1 and not st.get('par') and not L['steps'][k + 1].get('par'):
+                        path['links'] = [{'to': f'p.{key}.{k + 1}'}]
+                    paths.append(path)
+                    edge = {'edge_id': f'e.{key}.{k}' if main else f'e.{key}.{a + 1}to{k + 1}', 'source_node': f'n.{key}.{a + 1}', 'target_node': nid, 'path_id': pid, 'checkpoint_id': cid, 'duration': 1500, 'timeline_id': f'tl.{key}.{k + 1}'}
+                    if cond:
+                        edge['condition'] = cond
+                    if st.get('ops'):
+                        edge['physiology'] = {'ops': st['ops']}
+                    if st.get('hide'):
+                        edge['physiology_hide'] = st['hide']
+                    edges.append(edge)
+                need = [x for x, o in enumerate(L['steps'][:k]) if o.get('par') and not (st.get('par') == o['par'])]
+                if need and not st.get('par') and L['steps'][k - 1].get('par'):
+                    node['requires'] = [f'n.{key}.{x + 1}' for x in need if L['steps'][x]['par'] == L['steps'][k - 1]['par']]
+        L = {**L, 'vars': dict(L['vars']), 'labels': dict(L['labels'])}
+        for k, st in enumerate(L['steps']):
+            if st.get('par'):
+                L['vars'][f'_done{k + 1}'] = '전'
+                L['labels'][f'_done{k + 1}'] = f'병렬 갈래 {sum(1 for x in L["steps"][:k + 1] if x.get("par"))}'
         refs = sorted({x for st in L['steps'] for x in st['ref']})
         lesson = {'version': 2, 'id': lid, 'content_version': '1.0.0', 'title': L['title'], 'system': L['system'], 'scene': {'type': 'anatomy', 'url': f'{base}/scene.json', 'animations': f'{base}/animations.json'}, 'actor_id': actor, 'start': nodes[0]['node_id'],
                   'max_steps': 60, 'options': {'ignore_spaces': True}, 'variables': L['vars'], 'variable_labels': L['labels'], 'mechanism_id': L['mech'], 'objectives': [L['goal']], 'subjects': L['subjects'], 'limits': L['limits'],
                   'required_models': order, 'evidence_refs': refs, 'verification_note': f'학습 목표: {L["goal"]} 제한: {L["limits"]} 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.',
                   'lecture_check_note': 'lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).', 'source': '직접 작성. 대조 자료: ' + (', '.join(refs) or '교재 근거 없음(일반 조직학)'),
                   'nodes': nodes, 'edges': edges, 'complete': {'node': nodes[-1]['node_id']}, 'generator': 'tools/content/make_flow_lessons.py'}
+        for f in ('physiology', 'clinical'):
+            if L.get(f):
+                lesson[f] = L[f]
         jd(os.path.join(D, 'scene.json'), scene)
         jd(os.path.join(D, 'structures.json'), {'system': 'flow', 'generated_by': 'tools/content/make_flow_lessons.py', 'structures': structs})
         jd(os.path.join(D, 'anchors.json'), {'note': '학습 장면 Anchor 없음(경로 점은 object_local)', 'anchors': []})
@@ -243,15 +314,11 @@ def main():
         for e in dict.fromkeys(errors):
             print('  ', e)
         raise SystemExit(1)
-    p = os.path.join(ROOT, 'content', 'lessons', 'index.json')
-    ix = jl(p)
-    ids = {l['id'] for l in SRC.LESSONS}
-    ix['lessons'] = [x for x in ix['lessons'] if x['id'] not in ids]
-    at = next((i for i, x in enumerate(ix['lessons']) if x['id'].startswith('test.')), len(ix['lessons']))
-    new = [{'id': l['id'], 'url': f"content/lessons/flow/{l['id'].split('.')[1]}/lesson.json", 'system': l['system'], 'title': l['title'], 'kind': 'anatomy'} for l in SRC.LESSONS]
-    tests = [x for x in ix['lessons'] if x['id'].startswith('test.')]
-    ix['lessons'] = [x for x in ix['lessons'] if not x['id'].startswith('test.')] + new + tests
-    jd(p, ix)
+    import content_factory
+    rep = content_factory.register()      # 목록 자동 등록(검사 오류·미실행 콘텐츠는 공개하지 않음)
+    bad = [(i, E) for i, E, _, _ in rep if E]
+    for i, E in bad:
+        print('검사 오류', i, E[:5])
     print('만든 콘텐츠', len(built), '문제', sum(b[1] for b in built), built)
 
 

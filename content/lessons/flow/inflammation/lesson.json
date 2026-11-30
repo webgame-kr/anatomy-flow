@@ -1,0 +1,598 @@
+{
+ "version": 2,
+ "id": "mx.inflammation",
+ "content_version": "1.0.0",
+ "title": "염증 반응: 혈관반응과 세포반응이 함께",
+ "system": "면역·병태",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/inflammation/scene.json",
+  "animations": "content/lessons/flow/inflammation/animations.json"
+ },
+ "actor_id": "act.inflammation",
+ "start": "n.inflammation.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "vessel": "일시 수축",
+  "fluid": "혈관 안",
+  "cell": "혈관 안",
+  "_done2": "전",
+  "_done3": "전",
+  "_done4": "전"
+ },
+ "variable_labels": {
+  "vessel": "미세혈관",
+  "fluid": "장액·혈장단백",
+  "cell": "백혈구",
+  "_done2": "병렬 갈래 1",
+  "_done3": "병렬 갈래 2",
+  "_done4": "병렬 갈래 3"
+ },
+ "mechanism_id": "mx.inflammation",
+ "objectives": [
+  "손상 뒤 혈관반응과 세포반응이 나란히 일어나 포식작용으로 모이는 과정을 설명한다."
+ ],
+ "subjects": [
+  "성인간호학",
+  "미생물학",
+  "병태생리학"
+ ],
+ "limits": "세포 수·시간을 계산하지 않는다. 두 갈래는 실제로 함께 일어나며, 학습에서는 어느 쪽부터 풀어도 된다. 연속모세혈관 모형은 정상 구조이며 손상된 혈관을 따로 만든 것이 아니다.",
+ "required_models": [
+  "cell.mast_cell",
+  "fu.capillary_types",
+  "cell.neutrophil",
+  "cell.macrophage"
+ ],
+ "evidence_refs": [
+  "R.AG p63",
+  "R.AG p64",
+  "R.AG p65"
+ ],
+ "verification_note": "학습 목표: 손상 뒤 혈관반응과 세포반응이 나란히 일어나 포식작용으로 모이는 과정을 설명한다. 제한: 세포 수·시간을 계산하지 않는다. 두 갈래는 실제로 함께 일어나며, 학습에서는 어느 쪽부터 풀어도 된다. 연속모세혈관 모형은 정상 구조이며 손상된 혈관을 따로 만든 것이 아니다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.AG p63, R.AG p64, R.AG p65",
+ "nodes": [
+  {
+   "node_id": "n.inflammation.1",
+   "name_ko": "히스타민",
+   "name_en": "histamine",
+   "accepted_answers": [
+    "히스타민",
+    "histamine"
+   ],
+   "prompt": "조직이 손상되면 비만세포의 과립에서 나와 혈관을 넓히는 물질은?",
+   "reason_prompt": "혈관이 잠깐 수축한 뒤 넓어지게 하는 대표 화학매개물질은?",
+   "explanation": "손상 뒤 히스타민·키닌·세로토닌·프로스타글랜딘이 방출되어 국소 혈관이 넓어진다.",
+   "hint": "비만세포 과립",
+   "anatomical_id": "cell.mast_cell.granules",
+   "checkpoint_id": "cp.inflammation.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p63"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.inflammation.1"
+     }
+    }
+   ]
+  },
+  {
+   "node_id": "n.inflammation.2",
+   "name_ko": "혈관확장",
+   "name_en": "vasodilation",
+   "accepted_answers": [
+    "혈관확장",
+    "혈관 확장",
+    "확장",
+    "vasodilation"
+   ],
+   "prompt": "[갈래: 혈관] 발적과 열감을 만드는 미세혈관의 변화는?",
+   "reason_prompt": "[갈래: 혈관] 혈류가 늘어 붉고 뜨거워지는 까닭은?",
+   "explanation": "세동맥에서 모세혈관·세정맥까지 넓어져 혈류량이 늘면 발적·열감이 나타난다.",
+   "hint": "넓어진다",
+   "anatomical_id": "fu.capillary_types.continuous_endothelium",
+   "checkpoint_id": "cp.inflammation.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p63",
+     "R.AG p65"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "vessel",
+     "value": "확장"
+    },
+    {
+     "type": "set_variable",
+     "var": "_done2",
+     "value": "끝"
+    }
+   ]
+  },
+  {
+   "node_id": "n.inflammation.3",
+   "name_ko": "투과성 증가",
+   "name_en": "permeability",
+   "accepted_answers": [
+    "투과성 증가",
+    "모세혈관 투과성 증가",
+    "모세혈관투과성증가",
+    "투과성",
+    "투과성이 증가",
+    "permeability"
+   ],
+   "prompt": "[갈래: 혈관] 삼출액과 부종을 만드는 모세혈관의 변화는?",
+   "reason_prompt": "[갈래: 혈관] 혈장단백질이 조직으로 빠져나가게 하는 변화는?",
+   "explanation": "모세혈관 투과성이 커져 장액과 혈장단백질이 빠져나가 삼출액·부종이 생긴다.",
+   "hint": "새어 나간다",
+   "anatomical_id": "fu.capillary_types.continuous_basement",
+   "checkpoint_id": "cp.inflammation.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p63"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "fluid",
+     "value": "조직으로 빠져나감"
+    },
+    {
+     "type": "set_variable",
+     "var": "_done3",
+     "value": "끝"
+    }
+   ]
+  },
+  {
+   "node_id": "n.inflammation.4",
+   "name_ko": "중성구",
+   "name_en": "neutrophil",
+   "accepted_answers": [
+    "중성구",
+    "호중구",
+    "neutrophil"
+   ],
+   "prompt": "[갈래: 세포] 염증 부위에 가장 빨리 모이는 백혈구는?",
+   "reason_prompt": "[갈래: 세포] 세균을 포식하고 수명이 짧은 백혈구는?",
+   "explanation": "중성구가 화학쏠림으로 가장 먼저 모여 세균과 괴사물질을 포식한다.",
+   "hint": "가장 먼저",
+   "anatomical_id": "cell.neutrophil.nucleus",
+   "checkpoint_id": "cp.inflammation.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p63"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "cell",
+     "value": "조직으로 이동"
+    },
+    {
+     "type": "set_variable",
+     "var": "_done4",
+     "value": "끝"
+    }
+   ]
+  },
+  {
+   "node_id": "n.inflammation.5",
+   "name_ko": "포식작용",
+   "name_en": "phagocytosis",
+   "accepted_answers": [
+    "포식작용",
+    "식세포작용",
+    "식균작용",
+    "포식",
+    "phagocytosis"
+   ],
+   "prompt": "[합류] 두 갈래가 모여, 백혈구가 침입자를 삼켜 분해하는 과정은?",
+   "reason_prompt": "[합류] 혈류가 느려지고 투과성이 커져 나온 백혈구가 하는 일은?",
+   "explanation": "혈관반응으로 길이 열리고 세포반응으로 모인 백혈구가 침입자를 삼켜 효소로 분해한다. 앞의 세 갈래가 모두 끝나야 열린다.",
+   "hint": "삼킨다",
+   "anatomical_id": "cell.macrophage.vesicles",
+   "checkpoint_id": "cp.inflammation.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p64"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "requires": [
+    "n.inflammation.2",
+    "n.inflammation.3",
+    "n.inflammation.4"
+   ]
+  },
+  {
+   "node_id": "n.inflammation.6",
+   "name_ko": "포식 순서",
+   "name_en": "포식 순서",
+   "accepted_answers": [
+    "화학쏠림물질에 끌려온다 > 옵소닌이 붙은 표적에 달라붙는다 > 표적을 둘러싸 삼킨다 > 포식소체에서 분해한다",
+    "포식 순서"
+   ],
+   "prompt": "포식작용의 순서대로 누르세요.",
+   "reason_prompt": "포식세포가 표적을 분해하기까지의 순서는?",
+   "explanation": "화학쏠림물질에 끌려와 옵소닌이 붙은 표적에 달라붙고, 둘러싸 공포를 만든 뒤 포식소체로 분해한다.",
+   "hint": "끌림 → 부착 → 섭취",
+   "anatomical_id": "cell.macrophage.lysosomes",
+   "checkpoint_id": "cp.inflammation.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p64"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "order",
+    "kind": "order",
+    "items": [
+     "화학쏠림물질에 끌려온다",
+     "옵소닌이 붙은 표적에 달라붙는다",
+     "표적을 둘러싸 삼킨다",
+     "포식소체에서 분해한다"
+    ],
+    "why": [
+     "손상 조직과 혈관에서 나온 물질이 끌어당긴다.",
+     "옵소닌이 부착을 돕는다.",
+     "막으로 감싸 공포를 만든다.",
+     "효소로 분해한다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.inflammation.7",
+   "name_ko": "염증의 국소반응",
+   "name_en": "염증의 국소반응",
+   "accepted_answers": [
+    "발적 | 부기 | 통증",
+    "염증의 국소반응"
+   ],
+   "prompt": "염증의 국소반응을 모두 고르세요.",
+   "reason_prompt": "다친 곳에서 바로 볼 수 있는 반응은?",
+   "explanation": "발적·열감·통증·부기·기능상실이 국소반응이다. 발열은 사이토카인에 의한 전신반응이다.",
+   "hint": "그 자리에서",
+   "anatomical_id": "fu.capillary_types.continuous_endothelium",
+   "checkpoint_id": "cp.inflammation.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p65"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "발적",
+      "correct": true,
+      "why": "혈관이 넓어져 생긴다."
+     },
+     {
+      "text": "부기",
+      "correct": true,
+      "why": "삼출물이 사이질 공간으로 나와 생긴다."
+     },
+     {
+      "text": "통증",
+      "correct": true,
+      "why": "화학물질과 압력이 신경을 자극한다."
+     },
+     {
+      "text": "발열",
+      "correct": false,
+      "why": "인터루킨 등 사이토카인에 의한 전신반응이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.inflammation.8",
+   "name_ko": "고름",
+   "name_en": "pus",
+   "accepted_answers": [
+    "고름",
+    "농",
+    "고름집",
+    "pus"
+   ],
+   "prompt": "죽은 중성구, 소화된 세균과 잔해가 섞여 쌓인 것은?",
+   "reason_prompt": "고름성 삼출물의 정체는?",
+   "explanation": "죽은 중성구·세균·조직 잔해가 섞인 것이 고름이다.",
+   "hint": "pus",
+   "anatomical_id": "cell.neutrophil.granules",
+   "checkpoint_id": "cp.inflammation.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p63",
+     "R.AG p65"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.inflammation.9",
+   "name_ko": "흉터를 남기는 회복",
+   "name_en": "흉터를 남기는 회복",
+   "accepted_answers": [
+    "결합조직으로 바뀌어 흉터가 남는다(회복)",
+    "흉터를 남기는 회복"
+   ],
+   "prompt": "[비교] 심장근육처럼 재생하지 않는 조직이 다치면?",
+   "reason_prompt": "[비교] 재생과 회복 가운데 결합조직으로 바뀌는 것은?",
+   "explanation": "재생은 같은 세포로, 회복은 결합조직으로 바뀌어 흉터를 남긴다. 심장근육·신경세포는 재생하지 않는다.",
+   "hint": "결합조직",
+   "anatomical_id": "cell.macrophage.nucleus",
+   "checkpoint_id": "cp.inflammation.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.AG p65"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "결합조직으로 바뀌어 흉터가 남는다(회복)",
+      "correct": true,
+      "why": "분열하지 않는 세포는 결합조직으로 대체된다."
+     },
+     {
+      "text": "똑같은 세포로 다시 채워진다(재생)",
+      "correct": false,
+      "why": "상피처럼 분열하는 조직에서 일어난다."
+     },
+     {
+      "text": "아무 변화가 없다",
+      "correct": false,
+      "why": "상실된 조직은 결합조직으로 채워진다."
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.inflammation.1",
+   "source_node": "n.inflammation.1",
+   "target_node": "n.inflammation.2",
+   "path_id": "p.inflammation.1",
+   "checkpoint_id": "cp.inflammation.2",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.2"
+  },
+  {
+   "edge_id": "e.inflammation.3to2",
+   "source_node": "n.inflammation.3",
+   "target_node": "n.inflammation.2",
+   "path_id": "p.inflammation.3to2",
+   "checkpoint_id": "cp.inflammation.2.3",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.2",
+   "condition": {
+    "var": "_done2",
+    "op": "==",
+    "value": "전"
+   }
+  },
+  {
+   "edge_id": "e.inflammation.4to2",
+   "source_node": "n.inflammation.4",
+   "target_node": "n.inflammation.2",
+   "path_id": "p.inflammation.4to2",
+   "checkpoint_id": "cp.inflammation.2.4",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.2",
+   "condition": {
+    "var": "_done2",
+    "op": "==",
+    "value": "전"
+   }
+  },
+  {
+   "edge_id": "e.inflammation.1to3",
+   "source_node": "n.inflammation.1",
+   "target_node": "n.inflammation.3",
+   "path_id": "p.inflammation.1to3",
+   "checkpoint_id": "cp.inflammation.3.1",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.3"
+  },
+  {
+   "edge_id": "e.inflammation.2",
+   "source_node": "n.inflammation.2",
+   "target_node": "n.inflammation.3",
+   "path_id": "p.inflammation.2",
+   "checkpoint_id": "cp.inflammation.3",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.3",
+   "condition": {
+    "var": "_done3",
+    "op": "==",
+    "value": "전"
+   }
+  },
+  {
+   "edge_id": "e.inflammation.4to3",
+   "source_node": "n.inflammation.4",
+   "target_node": "n.inflammation.3",
+   "path_id": "p.inflammation.4to3",
+   "checkpoint_id": "cp.inflammation.3.4",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.3",
+   "condition": {
+    "var": "_done3",
+    "op": "==",
+    "value": "전"
+   }
+  },
+  {
+   "edge_id": "e.inflammation.1to4",
+   "source_node": "n.inflammation.1",
+   "target_node": "n.inflammation.4",
+   "path_id": "p.inflammation.1to4",
+   "checkpoint_id": "cp.inflammation.4.1",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.4"
+  },
+  {
+   "edge_id": "e.inflammation.2to4",
+   "source_node": "n.inflammation.2",
+   "target_node": "n.inflammation.4",
+   "path_id": "p.inflammation.2to4",
+   "checkpoint_id": "cp.inflammation.4.2",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.4",
+   "condition": {
+    "var": "_done4",
+    "op": "==",
+    "value": "전"
+   }
+  },
+  {
+   "edge_id": "e.inflammation.3",
+   "source_node": "n.inflammation.3",
+   "target_node": "n.inflammation.4",
+   "path_id": "p.inflammation.3",
+   "checkpoint_id": "cp.inflammation.4",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.4",
+   "condition": {
+    "var": "_done4",
+    "op": "==",
+    "value": "전"
+   }
+  },
+  {
+   "edge_id": "e.inflammation.2to5",
+   "source_node": "n.inflammation.2",
+   "target_node": "n.inflammation.5",
+   "path_id": "p.inflammation.2to5",
+   "checkpoint_id": "cp.inflammation.5.2",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.5"
+  },
+  {
+   "edge_id": "e.inflammation.3to5",
+   "source_node": "n.inflammation.3",
+   "target_node": "n.inflammation.5",
+   "path_id": "p.inflammation.3to5",
+   "checkpoint_id": "cp.inflammation.5.3",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.5"
+  },
+  {
+   "edge_id": "e.inflammation.4",
+   "source_node": "n.inflammation.4",
+   "target_node": "n.inflammation.5",
+   "path_id": "p.inflammation.4",
+   "checkpoint_id": "cp.inflammation.5",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.5"
+  },
+  {
+   "edge_id": "e.inflammation.5",
+   "source_node": "n.inflammation.5",
+   "target_node": "n.inflammation.6",
+   "path_id": "p.inflammation.5",
+   "checkpoint_id": "cp.inflammation.6",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.6"
+  },
+  {
+   "edge_id": "e.inflammation.6",
+   "source_node": "n.inflammation.6",
+   "target_node": "n.inflammation.7",
+   "path_id": "p.inflammation.6",
+   "checkpoint_id": "cp.inflammation.7",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.7"
+  },
+  {
+   "edge_id": "e.inflammation.7",
+   "source_node": "n.inflammation.7",
+   "target_node": "n.inflammation.8",
+   "path_id": "p.inflammation.7",
+   "checkpoint_id": "cp.inflammation.8",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.8"
+  },
+  {
+   "edge_id": "e.inflammation.8",
+   "source_node": "n.inflammation.8",
+   "target_node": "n.inflammation.9",
+   "path_id": "p.inflammation.8",
+   "checkpoint_id": "cp.inflammation.9",
+   "duration": 1500,
+   "timeline_id": "tl.inflammation.9"
+  }
+ ],
+ "complete": {
+  "node": "n.inflammation.9"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

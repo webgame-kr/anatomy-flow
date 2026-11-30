@@ -1,0 +1,304 @@
+{
+ "scene_id": "flow:rx.antihypertensive",
+ "scene_name": "항고혈압제 작용: 심장·혈관·콩팥에서",
+ "title_ko": "항고혈압제 작용: 심장·혈관·콩팥에서",
+ "anatomical_system": "multiple",
+ "description": "계열별 작용 부위와 혈압이 변하는 경로, 반사 반응과 부작용을 인과로 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/antihypertensive/structures.json",
+ "anchors": "content/lessons/flow/antihypertensive/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/antihypertensive/paths.json",
+  "actors": "content/lessons/flow/antihypertensive/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(직접 제작) + RCSB PDB 1O8A (mmCIF, CC0)",
+ "license": "CC-BY-4.0 (프로젝트 제작) + CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전. · 분자 구조: RCSB PDB (rcsb.org, CC0) — PDB 1O8A 원저자 구조. Berman et al. (2000) Nucleic Acids Res. 28:235. 표면은 원자 반지름 기반 근사. 색은 교육용.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-tis-cardiac-muscle",
+   "url": "assets/anatomy/micro/tissues/tis.cardiac_muscle.glb",
+   "load": "initial",
+   "layers": [
+    "tis.cardiac_muscle:cells",
+    "tis.cardiac_muscle:vessels"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-vessel-walls",
+   "url": "assets/anatomy/micro/functional-units/fu.vessel_walls.glb",
+   "load": "initial",
+   "layers": [
+    "fu.vessel_walls:artery",
+    "fu.vessel_walls:vein",
+    "fu.vessel_walls:arteriole",
+    "fu.vessel_walls:venule"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-nephron",
+   "url": "assets/anatomy/micro/functional-units/fu.nephron.glb",
+   "load": "initial",
+   "layers": [
+    "fu.nephron:nephron0",
+    "fu.nephron:vessels",
+    "fu.nephron:nephron1",
+    "fu.nephron:collecting",
+    "fu.nephron:reference"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mol-ace",
+   "url": "assets/anatomy/micro/molecules/mol.ace.glb",
+   "load": "initial",
+   "layers": [
+    "mol.ace:ribbon",
+    "mol.ace:spacefill",
+    "mol.ace:ligands",
+    "mol.ace:surface"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.175,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "tis.cardiac_muscle:cells",
+   "name_ko": "세포",
+   "groups": [
+    "tis.cardiac_muscle:cells"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "tis.cardiac_muscle:vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "tis.cardiac_muscle:vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:artery",
+   "name_ko": "근육형 동맥",
+   "groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:vein",
+   "name_ko": "정맥",
+   "groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:arteriole",
+   "name_ko": "세동맥",
+   "groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:venule",
+   "name_ko": "세정맥",
+   "groups": [
+    "fu.vessel_walls:venule"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.nephron:nephron0",
+   "name_ko": "피질네프론",
+   "groups": [
+    "fu.nephron:nephron0"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.nephron:vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "fu.nephron:vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.nephron:nephron1",
+   "name_ko": "수질옆네프론",
+   "groups": [
+    "fu.nephron:nephron1"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.nephron:collecting",
+   "name_ko": "집합관",
+   "groups": [
+    "fu.nephron:collecting"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.nephron:reference",
+   "name_ko": "기준면",
+   "groups": [
+    "fu.nephron:reference"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.ace:ribbon",
+   "name_ko": "주사슬(리본)",
+   "groups": [
+    "mol.ace:ribbon"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.ace:spacefill",
+   "name_ko": "원자(공간 채움)",
+   "groups": [
+    "mol.ace:spacefill"
+   ],
+   "visible": false,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.ace:ligands",
+   "name_ko": "결합 분자",
+   "groups": [
+    "mol.ace:ligands"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.ace:surface",
+   "name_ko": "분자 표면(근사)",
+   "groups": [
+    "mol.ace:surface"
+   ],
+   "visible": true,
+   "opacity": 0.5
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   6.4
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

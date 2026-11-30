@@ -1,0 +1,682 @@
+{
+ "version": 1,
+ "scene_id": "flow:mx.inflammation",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.inflammation.1",
+   "name_ko": "히스타민 → 혈관확장",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellgranules",
+     "position": [
+      0.0374,
+      -0.011,
+      0.3615
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.inflammation.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "혈관확장",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.3to2",
+   "name_ko": "투과성 증가 → 혈관확장",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.inflammation.2.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "혈관확장",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.4to2",
+   "name_ko": "중성구 → 혈관확장",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.inflammation.2.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "혈관확장",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.1to3",
+   "name_ko": "히스타민 → 투과성 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellgranules",
+     "position": [
+      0.0374,
+      -0.011,
+      0.3615
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.3.1",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "투과성 증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.2",
+   "name_ko": "혈관확장 → 투과성 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "투과성 증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.4to3",
+   "name_ko": "중성구 → 투과성 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.3.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "투과성 증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.1to4",
+   "name_ko": "히스타민 → 중성구",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellgranules",
+     "position": [
+      0.0374,
+      -0.011,
+      0.3615
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.4.1",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "중성구",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.2to4",
+   "name_ko": "혈관확장 → 중성구",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.4.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "중성구",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.3",
+   "name_ko": "투과성 증가 → 중성구",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "중성구",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.2to5",
+   "name_ko": "혈관확장 → 포식작용",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagevesicles",
+     "position": [
+      -0.0999,
+      -0.0628,
+      0.3678
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.5.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "포식작용",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.3to5",
+   "name_ko": "투과성 증가 → 포식작용",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagevesicles",
+     "position": [
+      -0.0999,
+      -0.0628,
+      0.3678
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.5.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "포식작용",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  },
+  {
+   "path_id": "p.inflammation.4",
+   "name_ko": "중성구 → 포식작용",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagevesicles",
+     "position": [
+      -0.0999,
+      -0.0628,
+      0.3678
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "포식작용",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.inflammation.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.inflammation.5",
+   "name_ko": "포식작용 → 포식 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagevesicles",
+     "position": [
+      -0.0999,
+      -0.0628,
+      0.3678
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagelysosomes",
+     "position": [
+      -0.0301,
+      -0.0468,
+      0.4617
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "포식 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.inflammation.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.inflammation.6",
+   "name_ko": "포식 순서 → 염증의 국소반응",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagelysosomes",
+     "position": [
+      -0.0301,
+      -0.0468,
+      0.4617
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "염증의 국소반응",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.inflammation.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.inflammation.7",
+   "name_ko": "염증의 국소반응 → 고름",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilgranules",
+     "position": [
+      -0.0186,
+      -0.0032,
+      0.2797
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "고름",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.inflammation.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.inflammation.8",
+   "name_ko": "고름 → 흉터를 남기는 회복",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilgranules",
+     "position": [
+      -0.0186,
+      -0.0032,
+      0.2797
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagenucleus",
+     "position": [
+      0.21,
+      0.0,
+      0.1646
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.inflammation.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "흉터를 남기는 회복",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

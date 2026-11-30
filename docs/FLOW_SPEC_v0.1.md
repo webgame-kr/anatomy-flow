@@ -636,3 +636,10 @@ URL: `?preset=realistic|educational|section|flow|microscopic|molecular|pathology
 - 수업 추가 필드: `mechanism_id, objectives, subjects, limits, required_models, evidence_refs`. 기존 수업에는 없어도 된다.
 - 퀴즈 문제: `difficulty` 1~3, 유형 `term`·`system`·`mechanism` 추가, `make({level})`.
 - URL: `?term=both|textbook|standard|clinical|english`.
+
+## 15. 문제 종류·병렬·등록 (STEP 06)
+- 노드 `question`: `input`(typing·choice·multi·order·pick), `kind`, `choices[{text, correct, why}]`, `items`, `why`, `wrong`. 허용 정답은 choice = 맞는 글자, multi = ` | `, order = ` > `로 이은 글자, pick = anatomical_id. 어긋나면 콘텐츠를 불러오지 않는다.
+- 병렬: 갈래끼리 잇는 Edge의 `condition`(아직 안 한 갈래) + 합류 노드 `requires`.
+- `physiology.visual_bindings: false`: 생리 계산만 쓰고 시각 바인딩은 뺀다.
+- 목록 `content/lessons/index.json`(version 2)은 `content_factory.py register`가 만든다. `playable: false`는 목록에 나오지 않는다.
+- 자세한 규격은 `docs/development/FLOW_CONTENT_SPEC.md`.

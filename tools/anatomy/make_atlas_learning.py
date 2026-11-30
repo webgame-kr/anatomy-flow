@@ -274,6 +274,8 @@ def main():
             hard = any(x in n['reason_prompt'] for x in ('예측', '임상', '판단', '계산'))
             if not n['lecture_check']['refs']:
                 continue                   # 자료 근거가 없는 질문은 퀴즈에 쓰지 않는다
+            if (n.get('question') or {}).get('input', 'typing') != 'typing':
+                continue                   # STEP 06 선택·순서·구조 찾기 문제는 타이핑 퀴즈로 옮기지 않는다
             mech_q.append({'id': n['node_id'], 'lesson': le['id'], 'title': le['title'], 'q': n['reason_prompt'] if not hard else n['prompt'], 'a': n['accepted_answers'][0], 'answers': n['accepted_answers'], 'explain': n['explanation'],
                            'difficulty': 3 if hard else 2, 'evidence': [{'alias': r.split(' ')[0], 'page': ' '.join(r.split(' ')[1:])} for r in n['lecture_check']['refs']][:2]})
     for f in src['quiz_function']:

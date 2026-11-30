@@ -11,6 +11,14 @@ export const MODES = {
   reasoning: { id: 'reasoning', name_ko: '기전 추론', desc: '원인과 결과를 잇는 질문에 답합니다. 정답 뒤에 설명을 봅니다.' },
 };
 
+// STEP 06: 선택·순서 문제의 정답 문구 (가이드·정답 보기에서만 쓴다)
+export function answerText(q) {
+  if (!q) return '';
+  if (q.input === 'choice' || q.input === 'multi') return q.choices.filter((c) => c.correct).map((c) => c.text).join(', ');
+  if (q.input === 'order') return q.items.join(' → ');
+  return '';
+}
+
 export function createLearningMode(id = 'guide') {
   let mode = MODES[id] ? id : 'guide';
   const revealed = new Set();   // 이번 문제에서 정답 보기를 누른 노드
@@ -45,7 +53,8 @@ export function createLearningMode(id = 'guide') {
         lines.push({
           node: c.node,
           text: ask || (show ? `${c.ko}` : '다음 구조의 이름은?'),
-          answer: show ? `${c.ko}${c.en ? ` · ${c.en}` : ''}` : '',
+          answer: show ? (answerText(c.question) || `${c.ko}${c.en && c.en !== c.ko ? ` · ${c.en}` : ''}`) : '',
+          question: c.question || null,
           status: c.verification_status,
           seen: c.seen,
         });

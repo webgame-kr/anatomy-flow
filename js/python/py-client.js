@@ -13,7 +13,7 @@ const PY_FILES = ['sandbox3d.py', 'scene_commands.py', 'motion_link.py',
   // STEP 05-E 해부학 퀴즈 (typing_engine 다음)
   'anatomy_quiz.py'];
 // Worker 파일이 바뀌면 올린다 (브라우저·Pages 캐시에 남은 이전 Worker를 쓰지 않도록)
-const WORKER_VERSION = '05e-1';
+const WORKER_VERSION = '06-1';
 const INIT_TIMEOUT_MS = 90000;
 const CALL_TIMEOUT_MS = 10000;
 
@@ -29,7 +29,17 @@ export function createPythonClient({ onStatus, simulateFailure = false } = {}) {
     if (onStatus) onStatus(next, text);
   }
 
+  // STEP 06: 이미 준비됐거나 준비 중이면 새 Worker를 만들지 않는다(콘텐츠를 바꿀 때마다 Worker가 쌓이던 문제). 오류 뒤에는 이전 Worker를 끝내고 다시 만든다
+  let starting = null;
   function start() {
+    if (state === 'ready') return Promise.resolve(info);
+    if (starting) return starting;
+    if (worker) { worker.terminate(); worker = null; }
+    starting = launch().finally(() => { starting = null; });
+    return starting;
+  }
+
+  function launch() {
     return new Promise((resolve, reject) => {
       if (location.protocol === 'file:') {
         const err = { kind: 'file', detail: 'file:// 에서는 Worker와 fetch를 쓸 수 없습니다.' };

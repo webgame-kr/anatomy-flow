@@ -88,6 +88,7 @@
     <section class="pl-typing" aria-label="입력">
       <div id="q-title" class="q-title"></div>
       <ul id="q-lines" class="q-lines"></ul>
+      <div id="q-panel" class="q-panel" hidden></div>
       <div class="q-row">
         <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="용어 입력 (한글 또는 영문)" aria-label="용어 입력" disabled>
         <button id="btn-submit" type="button" class="primary" disabled>제출</button>
@@ -103,7 +104,13 @@
   <div id="ov-start" class="overlay">
     <div class="card">
       <h1>NURSE FLOW 3D <span class="muted">Play</span></h1>
+      <div class="row filters">
+        <label class="field">과목 <select id="flt-subject"></select></label>
+        <label class="field">학습 방식 <select id="flt-flow"></select></label>
+        <label class="field">난이도 <select id="flt-diff"></select></label>
+      </div>
       <label class="field">학습 콘텐츠 <select id="sel-lesson"></select></label>
+      <p class="note" id="lesson-info"></p>
       <fieldset class="modes" id="sel-mode"></fieldset>
       <p class="note" id="start-note">콘텐츠를 불러오는 중…</p>
       <div class="row btns"><button id="btn-start" type="button" class="primary" disabled>학습 시작</button></div>

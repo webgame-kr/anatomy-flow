@@ -35,5 +35,5 @@ for (const [k, v] of [['관찰한 구조', `${Object.keys(st.data.viewed).length
   $('hm-stats').firstChild.append(dt, dd);
 }
 fetch('content/lessons/index.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
-  links($('hm-lessons'), d.lessons.filter((l) => !l.id.startsWith('test.')).map((l) => [l.title, `play.html?lesson=${encodeURIComponent(l.id)}`, l.system]), '학습 콘텐츠가 없습니다.');
+  links($('hm-lessons'), d.lessons.filter((l) => !l.id.startsWith('test.') && l.playable !== false).map((l) => [l.title, `play.html?lesson=${encodeURIComponent(l.id)}`, l.system]), '학습 콘텐츠가 없습니다.');
 }).catch(() => links($('hm-lessons'), [], '학습 목록을 불러오지 못했습니다. 새로고침해 주세요.'));

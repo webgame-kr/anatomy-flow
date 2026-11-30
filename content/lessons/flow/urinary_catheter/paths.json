@@ -1,0 +1,721 @@
+{
+ "version": 1,
+ "scene_id": "flow:cl.urinary_catheter",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.urinary_catheter.1",
+   "name_ko": "소변 배출과 관찰 → 요도 손상 의심",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/lumen",
+     "position": [
+      0.0,
+      0.0,
+      0.2434
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/urethra",
+     "position": [
+      -0.128,
+      -0.1696,
+      -0.0052
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.urinary_catheter.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "요도 손상 의심",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.2",
+   "name_ko": "요도 손상 의심 → 고무 알레르기",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/urethra",
+     "position": [
+      -0.128,
+      -0.1696,
+      -0.0052
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_majus",
+     "position": [
+      -0.136,
+      -0.329,
+      0.0158
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "고무 알레르기",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.3",
+   "name_ko": "고무 알레르기 → 요도",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_majus",
+     "position": [
+      -0.136,
+      -0.329,
+      0.0158
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/urethra",
+     "position": [
+      -0.128,
+      -0.1696,
+      -0.0052
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "요도",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.4",
+   "name_ko": "요도 → 무균 준비 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/urethra",
+     "position": [
+      -0.128,
+      -0.1696,
+      -0.0052
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_majus",
+     "position": [
+      -0.136,
+      -0.329,
+      0.0158
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "무균 준비 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.5",
+   "name_ko": "무균 준비 순서 → 오염",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_majus",
+     "position": [
+      -0.136,
+      -0.329,
+      0.0158
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_majus",
+     "position": [
+      -0.116,
+      -0.309,
+      0.0158
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "오염",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.6",
+   "name_ko": "오염 → 외음부 소독 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_majus",
+     "position": [
+      -0.136,
+      -0.329,
+      0.0158
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_minus",
+     "position": [
+      -0.1498,
+      -0.2863,
+      0.0283
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "외음부 소독 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.7",
+   "name_ko": "외음부 소독 순서 → 요도점막 자극 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/labium_minus",
+     "position": [
+      -0.1498,
+      -0.2863,
+      0.0283
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/urethra",
+     "position": [
+      -0.128,
+      -0.1696,
+      -0.0052
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "요도점막 자극 감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.8",
+   "name_ko": "요도점막 자극 감소 → 심호흡",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/urethra",
+     "position": [
+      -0.128,
+      -0.1696,
+      -0.0052
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_sphincter_f",
+     "position": [
+      0.0,
+      -0.71,
+      0.0838
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "심호흡",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.9",
+   "name_ko": "심호흡 → 멸균 도뇨관으로 바꾼다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_sphincter_f",
+     "position": [
+      0.0,
+      -0.71,
+      0.0838
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/vagina",
+     "position": [
+      0.0128,
+      -0.1278,
+      -0.0068
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "멸균 도뇨관으로 바꾼다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.10",
+   "name_ko": "멸균 도뇨관으로 바꾼다 → 소변이 나온다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-female-sagittal/vagina",
+     "position": [
+      0.0128,
+      -0.1278,
+      -0.0068
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/internal_orifice",
+     "position": [
+      0.0,
+      -0.45,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "소변이 나온다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.11",
+   "name_ko": "소변이 나온다 → 더 넣은 뒤 풍선을 부풀린다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/internal_orifice",
+     "position": [
+      0.0,
+      -0.45,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/lumen",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "더 넣은 뒤 풍선을 부풀린다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.12",
+   "name_ko": "더 넣은 뒤 풍선을 부풀린다 → 삽입 뒤 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/lumen",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/neck",
+     "position": [
+      0.0,
+      -0.44,
+      0.0262
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "삽입 뒤 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.13",
+   "name_ko": "삽입 뒤 순서 → 소변 역류",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/neck",
+     "position": [
+      0.0,
+      -0.44,
+      0.0262
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/detrusor",
+     "position": [
+      0.378,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "소변 역류",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.14",
+   "name_ko": "소변 역류 → 잘못된 관리 찾기",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/detrusor",
+     "position": [
+      0.378,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_orifice_f",
+     "position": [
+      0.0,
+      -0.82,
+      0.0694
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "잘못된 관리 찾기",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.15"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.15",
+   "name_ko": "잘못된 관리 찾기 → 요로감염",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/external_orifice_f",
+     "position": [
+      0.0,
+      -0.82,
+      0.0694
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/mucosa",
+     "position": [
+      0.0,
+      0.0,
+      0.0769
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.16",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "요로감염",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.urinary_catheter.16"
+    }
+   ]
+  },
+  {
+   "path_id": "p.urinary_catheter.16",
+   "name_ko": "요로감염 → 자가배뇨 확인",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/mucosa",
+     "position": [
+      0.0,
+      0.0,
+      0.0769
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/internal_orifice",
+     "position": [
+      0.0,
+      -0.45,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.urinary_catheter.17",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "자가배뇨 확인",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

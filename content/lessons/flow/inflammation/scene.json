@@ -1,0 +1,304 @@
+{
+ "scene_id": "flow:mx.inflammation",
+ "scene_name": "염증 반응: 혈관반응과 세포반응이 함께",
+ "title_ko": "염증 반응: 혈관반응과 세포반응이 함께",
+ "anatomical_system": "multiple",
+ "description": "손상 뒤 혈관반응과 세포반응이 나란히 일어나 포식작용으로 모이는 과정을 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/inflammation/structures.json",
+ "anchors": "content/lessons/flow/inflammation/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/inflammation/paths.json",
+  "actors": "content/lessons/flow/inflammation/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록) + NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-cell-mast_cell",
+   "url": "assets/anatomy/micro/cells/cell.mast_cell.glb",
+   "load": "initial",
+   "layers": [
+    "cell.mast_cell:surface",
+    "cell.mast_cell:nucleus",
+    "cell.mast_cell:organelles",
+    "cell.mast_cell:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-capillary-types",
+   "url": "assets/anatomy/micro/functional-units/fu.capillary_types.glb",
+   "load": "initial",
+   "layers": [
+    "fu.capillary_types:continuous",
+    "fu.capillary_types:fenestrated",
+    "fu.capillary_types:sinusoid",
+    "fu.capillary_types:blood"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-neutrophil",
+   "url": "assets/anatomy/micro/cells/cell.neutrophil.glb",
+   "load": "initial",
+   "layers": [
+    "cell.neutrophil:surface",
+    "cell.neutrophil:nucleus",
+    "cell.neutrophil:organelles",
+    "cell.neutrophil:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-macrophage",
+   "url": "assets/anatomy/micro/cells/cell.macrophage.glb",
+   "load": "initial",
+   "layers": [
+    "cell.macrophage:surface",
+    "cell.macrophage:nucleus",
+    "cell.macrophage:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.175,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "cell.mast_cell:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.mast_cell:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.mast_cell:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.mast_cell:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.mast_cell:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.capillary_types:continuous",
+   "name_ko": "연속모세혈관",
+   "groups": [
+    "fu.capillary_types:continuous"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.capillary_types:fenestrated",
+   "name_ko": "창모세혈관",
+   "groups": [
+    "fu.capillary_types:fenestrated"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.capillary_types:sinusoid",
+   "name_ko": "굴모세혈관",
+   "groups": [
+    "fu.capillary_types:sinusoid"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.capillary_types:blood",
+   "name_ko": "혈액",
+   "groups": [
+    "fu.capillary_types:blood"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.neutrophil:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.neutrophil:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.neutrophil:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.neutrophil:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.neutrophil:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.neutrophil:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.neutrophil:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.neutrophil:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.macrophage:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.macrophage:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.macrophage:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.macrophage:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.macrophage:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.macrophage:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   6.4
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

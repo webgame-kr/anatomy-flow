@@ -12,6 +12,8 @@ jl = lambda p: json.load(open(p, encoding='utf-8'))
 
 
 def w(name, text):
+    if name in ('MECHANISM_CONTENT_COVERAGE.md', 'CONTENT_VALIDATION_REPORT.md'):
+        return      # STEP 06부터 tools/content/make_factory_reports.py가 만든다
     open(os.path.join(D, name), 'w', encoding='utf-8', newline='\n').write(text.rstrip() + '\n')
 
 

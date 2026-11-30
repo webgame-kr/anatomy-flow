@@ -1,0 +1,1035 @@
+{
+ "version": 2,
+ "id": "cl.urinary_catheter",
+ "content_version": "1.0.0",
+ "title": "여성 유치도뇨: 해부에서 삽입·관리까지",
+ "system": "간호술기",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/urinary_catheter/scene.json",
+  "animations": "content/lessons/flow/urinary_catheter/animations.json"
+ },
+ "actor_id": "act.urinary_catheter",
+ "start": "n.urinary_catheter.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "place": "바깥",
+  "sterile": "유지",
+  "balloon": "비어 있음"
+ },
+ "variable_labels": {
+  "place": "도뇨관 끝",
+  "sterile": "무균 상태",
+  "balloon": "풍선"
+ },
+ "mechanism_id": "cl.urinary_catheter",
+ "objectives": [
+  "유치도뇨의 목적·금기·해부·순서·까닭·잘못했을 때의 결과·관리를 설명하고 순서를 정한다."
+ ],
+ "subjects": [
+  "기본간호학",
+  "해부학"
+ ],
+ "limits": "교재 절차의 학습용 요약이다. 실제 수행은 기관 지침과 최신 감염관리 지침을 따른다. 손·도구·환자 모델이 없어 구조와 위치만 보여 준다. 풍선 주입량과 도뇨관 굵기는 문제로 내지 않는다(자료 안에서 값이 다름).",
+ "required_models": [
+  "fu.female_sagittal",
+  "fu.bladder_section"
+ ],
+ "evidence_refs": [
+  "R.A19 p9",
+  "R.F2 p83",
+  "R.F2 p84",
+  "R.F2 p85",
+  "R.F2 p86",
+  "R.F2 p87",
+  "R.F2 p89",
+  "R.F2 p91"
+ ],
+ "verification_note": "학습 목표: 유치도뇨의 목적·금기·해부·순서·까닭·잘못했을 때의 결과·관리를 설명하고 순서를 정한다. 제한: 교재 절차의 학습용 요약이다. 실제 수행은 기관 지침과 최신 감염관리 지침을 따른다. 손·도구·환자 모델이 없어 구조와 위치만 보여 준다. 풍선 주입량과 도뇨관 굵기는 문제로 내지 않는다(자료 안에서 값이 다름). 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.A19 p9, R.F2 p83, R.F2 p84, R.F2 p85, R.F2 p86, R.F2 p87, R.F2 p89, R.F2 p91",
+ "nodes": [
+  {
+   "node_id": "n.urinary_catheter.1",
+   "name_ko": "소변 배출과 관찰",
+   "name_en": "소변 배출과 관찰",
+   "accepted_answers": [
+    "소변이 나오지 않는 대상자의 방광을 계속 비운다 | 중환자의 시간당 소변량을 정확히 잰다",
+    "소변 배출과 관찰"
+   ],
+   "prompt": "유치도뇨를 하는 까닭으로 맞는 것을 모두 고르세요.",
+   "reason_prompt": "계속 배뇨를 돕거나 소변을 관찰해야 하는 상황은?",
+   "explanation": "소변을 계속 빼내거나 시간당 소변량을 봐야 할 때, 수술 때 방광을 비워 둘 때 유치도뇨를 한다. 편의를 위해 넣지 않는다.",
+   "hint": "계속·관찰",
+   "anatomical_id": "fu.bladder_section.lumen",
+   "checkpoint_id": "cp.urinary_catheter.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p86"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.urinary_catheter.1"
+     }
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "소변이 나오지 않는 대상자의 방광을 계속 비운다",
+      "correct": true,
+      "why": "요정체에서 방광을 비우는 것이 목적 중 하나다."
+     },
+     {
+      "text": "중환자의 시간당 소변량을 정확히 잰다",
+      "correct": true,
+      "why": "소변량을 계속 재야 할 때 쓴다."
+     },
+     {
+      "text": "간호사가 기저귀를 갈기 번거로울 때 쓴다",
+      "correct": false,
+      "why": "편의는 목적이 아니다. 오래 둘수록 감염 위험이 커진다."
+     },
+     {
+      "text": "요도 손상이 의심될 때 먼저 넣어 확인한다",
+      "correct": false,
+      "why": "요도 손상이 의심되면 넣지 않는다(금기)."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.2",
+   "name_ko": "요도 손상 의심",
+   "name_en": "요도 손상 의심",
+   "accepted_answers": [
+    "골반을 다친 뒤 외요도구에 피가 보인다",
+    "요도 손상 의심"
+   ],
+   "prompt": "도뇨관을 넣지 않고 먼저 보고해야 하는 상황은?",
+   "reason_prompt": "도뇨관이 손상을 더 키울 수 있는 상황은?",
+   "explanation": "요도 손상이 의심되거나 외요도구에 피가 보이면 넣지 않고 의사에게 알린다.",
+   "hint": "피가 보인다",
+   "anatomical_id": "fu.female_sagittal.urethra",
+   "checkpoint_id": "cp.urinary_catheter.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p83"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "골반을 다친 뒤 외요도구에 피가 보인다",
+      "correct": true,
+      "why": "요도 손상이 의심되므로 금기다."
+     },
+     {
+      "text": "스스로 소변을 보지 못해 방광이 팽창했다",
+      "correct": false,
+      "why": "금기가 아니라 도뇨를 생각하는 상황이다."
+     },
+     {
+      "text": "수술 중 소변량을 재야 한다",
+      "correct": false,
+      "why": "유치도뇨의 목적에 든다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.3",
+   "name_ko": "고무 알레르기",
+   "name_en": "latex allergy",
+   "accepted_answers": [
+    "고무 알레르기",
+    "라텍스 알레르기",
+    "고무알러지",
+    "라텍스알러지",
+    "latex allergy"
+   ],
+   "prompt": "삽입 전에 도뇨관 재질 때문에 꼭 물어봐야 할 것은?",
+   "reason_prompt": "고무 도뇨관이 위험할 수 있는 대상자의 특성은?",
+   "explanation": "고무 제품에 알레르기가 있는지 확인하고 재질을 고른다.",
+   "hint": "재질",
+   "anatomical_id": "fu.female_sagittal.labium_majus",
+   "checkpoint_id": "cp.urinary_catheter.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p83"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urinary_catheter.4",
+   "name_ko": "요도",
+   "name_en": "urethra",
+   "accepted_answers": [
+    "요도",
+    "urethra",
+    "fu.female_sagittal.urethra"
+   ],
+   "prompt": "[구조 찾기] 도뇨관이 지나가야 하는 관을 3D에서 누르세요.",
+   "reason_prompt": "[구조 찾기] 방광목에서 몸 밖으로 이어지는 관은?",
+   "explanation": "여성 요도는 질 앞쪽에 있고 짧다.",
+   "hint": "질의 앞쪽",
+   "anatomical_id": "fu.female_sagittal.urethra",
+   "checkpoint_id": "cp.urinary_catheter.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.A19 p9",
+     "R.F2 p85"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "required": false,
+     "command": {
+      "target": "micro-fu-female-sagittal/urethra",
+      "duration": 400,
+      "action": "camera_focus"
+     },
+     "event": "FOCUS_STRUCTURE",
+     "event_id": "ev.urinary_catheter.4.1",
+     "target_id": "micro-fu-female-sagittal/urethra",
+     "blocking": false,
+     "completion_condition": "fire_and_forget",
+     "failure": "log_and_continue",
+     "source_reference_ids": [
+      "R.A19 p9",
+      "R.F2 p85"
+     ]
+    }
+   ],
+   "question": {
+    "input": "pick",
+    "kind": "structure",
+    "wrong": {
+     "fu.female_sagittal.vagina": "질이다. 요도는 그 앞쪽에 있다.",
+     "fu.female_sagittal.rectum": "곧창자다. 가장 뒤쪽에 있다."
+    }
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.5",
+   "name_ko": "무균 준비 순서",
+   "name_en": "무균 준비 순서",
+   "accepted_answers": [
+    "손을 씻고 대상자를 확인한다 > 목적을 설명하고 사생활을 보호한다 > 배횡와위로 눕히고 세트를 연다 > 멸균장갑을 끼고 공포를 덮는다",
+    "무균 준비 순서"
+   ],
+   "prompt": "[술기 순서] 삽입 전 준비를 순서대로 누르세요.",
+   "reason_prompt": "[술기 순서] 세트를 연 뒤 무균 영역을 만드는 순서는?",
+   "explanation": "손을 씻고 대상자를 확인해 설명한 다음 세트를 연다. 멸균장갑을 낀 뒤에 멸균 공포를 덮는다.",
+   "hint": "확인이 먼저, 멸균장갑은 세트를 연 뒤",
+   "anatomical_id": "fu.female_sagittal.labium_majus",
+   "checkpoint_id": "cp.urinary_catheter.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p85",
+     "R.F2 p87"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "sterile",
+     "value": "준비됨"
+    }
+   ],
+   "question": {
+    "input": "order",
+    "kind": "nursing_order",
+    "items": [
+     "손을 씻고 대상자를 확인한다",
+     "목적을 설명하고 사생활을 보호한다",
+     "배횡와위로 눕히고 세트를 연다",
+     "멸균장갑을 끼고 공포를 덮는다"
+    ],
+    "why": [
+     "다른 사람에게 하는 실수와 교차감염을 막는다.",
+     "협조를 얻고 불안을 줄인다.",
+     "외요도구를 볼 수 있는 자세를 만든다.",
+     "멸균 영역을 만든 뒤에는 멸균 물품만 닿게 한다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.6",
+   "name_ko": "오염",
+   "name_en": "contaminated",
+   "accepted_answers": [
+    "오염",
+    "오염된 손",
+    "오염되었다",
+    "오염됨",
+    "contaminated"
+   ],
+   "prompt": "음순을 벌린 손은 그때부터 어떤 상태로 봐야 할까요? (무균/오염)",
+   "reason_prompt": "음순을 벌린 손으로 멸균 물품을 만지면 안 되는 까닭은? 그 손의 상태는?",
+   "explanation": "음순을 벌린 손은 오염된 것으로 보고, 놓지 않은 채 다른 손으로만 멸균 물품을 다룬다.",
+   "hint": "무균의 반대",
+   "anatomical_id": "fu.female_sagittal.labium_majus",
+   "checkpoint_id": "cp.urinary_catheter.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p85"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "sterile",
+     "value": "한 손만 무균"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "rationale"
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.7",
+   "name_ko": "외음부 소독 순서",
+   "name_en": "외음부 소독 순서",
+   "accepted_answers": [
+    "양쪽 대음순 > 양쪽 소음순 > 요도",
+    "외음부 소독 순서"
+   ],
+   "prompt": "[술기 순서] 외음부를 닦는 순서대로 누르세요.",
+   "reason_prompt": "[술기 순서] 세균을 요도 쪽으로 옮기지 않는 소독 순서는?",
+   "explanation": "바깥에서 안쪽으로, 위에서 아래로 닦고 한 번 닦을 때마다 새 솜을 쓴다. 요도는 마지막에 깨끗한 솜으로 닦는다.",
+   "hint": "바깥 → 안쪽",
+   "anatomical_id": "fu.female_sagittal.labium_minus",
+   "checkpoint_id": "cp.urinary_catheter.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p85"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "order",
+    "kind": "nursing_order",
+    "items": [
+     "양쪽 대음순",
+     "양쪽 소음순",
+     "요도"
+    ],
+    "why": [
+     "바깥쪽부터 닦는다.",
+     "안쪽으로 들어간다.",
+     "도뇨관이 닿을 곳을 마지막에 닦는다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.8",
+   "name_ko": "요도점막 자극 감소",
+   "name_en": "요도점막 자극 감소",
+   "accepted_answers": [
+    "마찰을 줄여 요도 점막 손상을 막는다",
+    "요도점막 자극 감소"
+   ],
+   "prompt": "도뇨관 끝에 윤활제를 바르는 까닭은?",
+   "reason_prompt": "윤활제가 막아 주는 문제는?",
+   "explanation": "마찰을 줄여 요도 점막의 자극과 손상을 줄인다.",
+   "hint": "마찰",
+   "anatomical_id": "fu.female_sagittal.urethra",
+   "checkpoint_id": "cp.urinary_catheter.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [
+     "R.F2 p85"
+    ],
+    "unconfirmed": [
+     "윤활제의 까닭은 교재 쪽에 짧게 나와 일반 간호 원리로 설명함"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "rationale",
+    "choices": [
+     {
+      "text": "마찰을 줄여 요도 점막 손상을 막는다",
+      "correct": true,
+      "why": "미끄럽게 해 점막이 덜 다친다."
+     },
+     {
+      "text": "도뇨관을 소독한다",
+      "correct": false,
+      "why": "윤활제는 소독제가 아니다. 도뇨관은 이미 멸균되어 있다."
+     },
+     {
+      "text": "풍선이 잘 부풀게 한다",
+      "correct": false,
+      "why": "풍선 팽창과는 관계없다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.9",
+   "name_ko": "심호흡",
+   "name_en": "deep breathing",
+   "accepted_answers": [
+    "심호흡",
+    "입으로 호흡",
+    "입으로 숨쉬기",
+    "호흡",
+    "깊은 호흡",
+    "deep breathing"
+   ],
+   "prompt": "삽입할 때 조임근이 이완되도록 대상자에게 시키는 것은?",
+   "reason_prompt": "힘을 빼고 긴장을 줄이려고 시키는 것은?",
+   "explanation": "입으로 천천히 숨 쉬게 하면 긴장이 줄어 삽입이 쉬워진다.",
+   "hint": "숨",
+   "anatomical_id": "fu.bladder_section.external_sphincter_f",
+   "checkpoint_id": "cp.urinary_catheter.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p85"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urinary_catheter.10",
+   "name_ko": "멸균 도뇨관으로 바꾼다",
+   "name_en": "멸균 도뇨관으로 바꾼다",
+   "accepted_answers": [
+    "새 멸균 도뇨관으로 바꾸어 다시 삽입한다",
+    "멸균 도뇨관으로 바꾼다"
+   ],
+   "prompt": "[잘못한 수행] 도뇨관이 질로 들어갔습니다. 어떻게 할까요?",
+   "reason_prompt": "[잘못한 수행] 질에 들어간 도뇨관을 다시 쓰면 생길 일을 생각해 고르세요.",
+   "explanation": "질에 들어간 도뇨관은 오염되었다. 빼고 새 멸균 도뇨관으로 다시 한다. 그대로 요도에 넣으면 세균이 방광으로 들어갈 수 있다.",
+   "hint": "이미 오염되었다",
+   "anatomical_id": "fu.female_sagittal.vagina",
+   "checkpoint_id": "cp.urinary_catheter.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p87"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "sterile",
+     "value": "다시 확보"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "새 멸균 도뇨관으로 바꾸어 다시 삽입한다",
+      "correct": true,
+      "why": "오염된 도뇨관을 요도에 넣지 않는다."
+     },
+     {
+      "text": "그 도뇨관을 빼서 바로 요도에 넣는다",
+      "correct": false,
+      "why": "질에 닿은 도뇨관은 오염되어 요로감염을 일으킬 수 있다."
+     },
+     {
+      "text": "소변이 나올 때까지 더 밀어 넣는다",
+      "correct": false,
+      "why": "질에서는 소변이 나오지 않는다. 손상만 생길 수 있다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.11",
+   "name_ko": "소변이 나온다",
+   "name_en": "urine",
+   "accepted_answers": [
+    "소변이 나온다",
+    "소변",
+    "소변 배출",
+    "소변이 나옴",
+    "urine"
+   ],
+   "prompt": "도뇨관 끝이 방광에 닿았다는 것을 무엇으로 알까요?",
+   "reason_prompt": "도뇨관이 방광에 이른 것을 보여 주는 관찰은?",
+   "explanation": "소변이 흘러나오면 끝이 방광에 이른 것이다.",
+   "hint": "흘러나온다",
+   "anatomical_id": "fu.bladder_section.neck",
+   "checkpoint_id": "cp.urinary_catheter.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p85",
+     "R.F2 p87"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "방광목 안쪽"
+    }
+   ]
+  },
+  {
+   "node_id": "n.urinary_catheter.12",
+   "name_ko": "더 넣은 뒤 풍선을 부풀린다",
+   "name_en": "더 넣은 뒤 풍선을 부풀린다",
+   "accepted_answers": [
+    "2–4cm 더 넣은 뒤 풍선을 부풀린다",
+    "더 넣은 뒤 풍선을 부풀린다"
+   ],
+   "prompt": "소변이 나왔습니다. 다음에 할 일은?",
+   "reason_prompt": "풍선이 요도에서 부풀지 않게 하려면 먼저 무엇을 해야 할까요?",
+   "explanation": "소변이 나온 뒤 조금 더(2–4cm) 넣어 풍선이 방광 안에 놓이게 하고 증류수를 넣는다. 요도에서 부풀리면 요도가 다친다.",
+   "hint": "풍선의 위치",
+   "anatomical_id": "fu.bladder_section.lumen",
+   "checkpoint_id": "cp.urinary_catheter.12",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p87"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "방광 안"
+    },
+    {
+     "type": "set_variable",
+     "var": "balloon",
+     "value": "방광 안에서 팽창"
+    },
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "required": false,
+     "command": {
+      "target": "micro-fu-bladder-section/internal_orifice",
+      "duration": 400,
+      "action": "highlight",
+      "value": false
+     },
+     "event": "HIGHLIGHT_STRUCTURE",
+     "event_id": "ev.urinary_catheter.12.1",
+     "target_id": "micro-fu-bladder-section/internal_orifice",
+     "blocking": false,
+     "completion_condition": "fire_and_forget",
+     "failure": "log_and_continue",
+     "source_reference_ids": [
+      "R.F2 p87"
+     ]
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "result",
+    "choices": [
+     {
+      "text": "2–4cm 더 넣은 뒤 풍선을 부풀린다",
+      "correct": true,
+      "why": "풍선이 방광 안에 완전히 들어간 뒤 부풀린다."
+     },
+     {
+      "text": "그 자리에서 바로 풍선을 부풀린다",
+      "correct": false,
+      "why": "풍선이 요도에 걸려 요도가 다칠 수 있다."
+     },
+     {
+      "text": "도뇨관을 조금 뺀 뒤 풍선을 부풀린다",
+      "correct": false,
+      "why": "풍선이 요도 안에서 부풀어 손상을 일으킨다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.13",
+   "name_ko": "삽입 뒤 순서",
+   "name_en": "삽입 뒤 순서",
+   "accepted_answers": [
+    "도뇨관을 부드럽게 당겨 걸리는지 확인한다 > 장갑을 벗고 손위생을 한다 > 소변주머니와 이어 넓적다리 안쪽에 고정한다 > 소변주머니를 방광보다 낮게 건다",
+    "삽입 뒤 순서"
+   ],
+   "prompt": "[술기 순서] 풍선을 부풀린 뒤의 순서를 누르세요.",
+   "reason_prompt": "[술기 순서] 빠지지 않는지 확인한 뒤 배액을 유지하는 순서는?",
+   "explanation": "부드럽게 당겨 걸리는지 확인하고, 장갑을 벗고 손위생을 한 뒤 소변주머니와 이어 고정한다. 주머니는 방광보다 낮게 둔다.",
+   "hint": "확인 → 연결·고정 → 낮게",
+   "anatomical_id": "fu.bladder_section.neck",
+   "checkpoint_id": "cp.urinary_catheter.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p87"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "order",
+    "kind": "nursing_order",
+    "items": [
+     "도뇨관을 부드럽게 당겨 걸리는지 확인한다",
+     "장갑을 벗고 손위생을 한다",
+     "소변주머니와 이어 넓적다리 안쪽에 고정한다",
+     "소변주머니를 방광보다 낮게 건다"
+    ],
+    "why": [
+     "풍선이 방광목에 걸려야 빠지지 않는다.",
+     "오염된 장갑으로 다른 물품을 만지지 않는다.",
+     "여성은 넓적다리 안쪽에 고정해 당김을 막는다.",
+     "소변이 거꾸로 흐르지 않는다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.14",
+   "name_ko": "소변 역류",
+   "name_en": "소변 역류",
+   "accepted_answers": [
+    "소변이 방광으로 거꾸로 흘러 감염 위험이 커진다",
+    "소변 역류"
+   ],
+   "prompt": "소변주머니를 방광보다 높게 두면 생기는 일은?",
+   "reason_prompt": "주머니의 높이가 감염과 이어지는 까닭은?",
+   "explanation": "주머니가 높으면 소변이 방광으로 거꾸로 흘러 세균이 들어갈 수 있다.",
+   "hint": "거꾸로",
+   "anatomical_id": "fu.bladder_section.mucosa",
+   "checkpoint_id": "cp.urinary_catheter.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p84",
+     "R.F2 p87"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "result",
+    "choices": [
+     {
+      "text": "소변이 방광으로 거꾸로 흘러 감염 위험이 커진다",
+      "correct": true,
+      "why": "중력 때문에 역류한다."
+     },
+     {
+      "text": "소변이 더 빨리 나온다",
+      "correct": false,
+      "why": "높으면 흐르지 않거나 거꾸로 흐른다."
+     },
+     {
+      "text": "풍선이 저절로 빠진다",
+      "correct": false,
+      "why": "주머니 높이와 풍선은 관계없다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.15",
+   "name_ko": "잘못된 관리 찾기",
+   "name_en": "잘못된 관리 찾기",
+   "accepted_answers": [
+    "소변을 비울 때마다 도뇨관과 배액관을 분리한다 | 소변주머니를 바닥에 내려놓는다",
+    "잘못된 관리 찾기"
+   ],
+   "prompt": "[잘못된 수행 찾기] 폐쇄식 배액을 유지하는 대상자에게 잘못한 것을 모두 고르세요.",
+   "reason_prompt": "[잘못된 수행 찾기] 감염 위험을 키우는 관리는?",
+   "explanation": "배액관을 분리하면 폐쇄식 배액이 깨지고, 주머니가 바닥에 닿으면 오염된다. 관찰·수분 섭취·회음부 간호는 계속한다.",
+   "hint": "열림·오염",
+   "anatomical_id": "fu.bladder_section.external_orifice_f",
+   "checkpoint_id": "cp.urinary_catheter.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p84",
+     "R.F2 p89"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "multi",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "소변을 비울 때마다 도뇨관과 배액관을 분리한다",
+      "correct": true,
+      "why": "잘못이다. 이음새가 열려 세균이 들어간다."
+     },
+     {
+      "text": "소변주머니를 바닥에 내려놓는다",
+      "correct": true,
+      "why": "잘못이다. 주머니와 배출구가 오염된다."
+     },
+     {
+      "text": "배액관이 꼬이지 않았는지 살핀다",
+      "correct": false,
+      "why": "올바른 관리다. 막히면 방광이 팽창한다."
+     },
+     {
+      "text": "회음부 간호를 한다",
+      "correct": false,
+      "why": "올바른 관리다. 교재는 하루 두 번을 제시한다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.urinary_catheter.16",
+   "name_ko": "요로감염",
+   "name_en": "urinary tract infection",
+   "accepted_answers": [
+    "요로감염",
+    "요로 감염",
+    "uti",
+    "urinary tract infection"
+   ],
+   "prompt": "유치도뇨 중 열·혼탁한 소변·아랫배 불편감이 있을 때 먼저 의심할 합병증은?",
+   "reason_prompt": "도뇨관을 오래 둘수록 커지는 위험은?",
+   "explanation": "요로감염 증상을 사정하고, 필요 없어지면 가능한 한 빨리 제거한다.",
+   "hint": "감염",
+   "anatomical_id": "fu.bladder_section.mucosa",
+   "checkpoint_id": "cp.urinary_catheter.16",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p89",
+     "R.F2 p84"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.urinary_catheter.17",
+   "name_ko": "자가배뇨 확인",
+   "name_en": "voiding",
+   "accepted_answers": [
+    "자가배뇨 확인",
+    "자가배뇨",
+    "스스로 배뇨",
+    "자연배뇨",
+    "소변을 보는지",
+    "voiding"
+   ],
+   "prompt": "[종료 조건] 도뇨관을 뺀 뒤 8시간 안에 꼭 확인할 것은?",
+   "reason_prompt": "[종료 조건] 제거 뒤 요정체를 찾으려면 무엇을 확인할까요?",
+   "explanation": "제거 뒤 8시간 안에 스스로 소변을 보지 못하면 의사에게 알린다.",
+   "hint": "스스로",
+   "anatomical_id": "fu.bladder_section.neck",
+   "checkpoint_id": "cp.urinary_catheter.17",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.F2 p91"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "place",
+     "value": "제거됨"
+    },
+    {
+     "type": "set_variable",
+     "var": "balloon",
+     "value": "뺌"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.urinary_catheter.1",
+   "source_node": "n.urinary_catheter.1",
+   "target_node": "n.urinary_catheter.2",
+   "path_id": "p.urinary_catheter.1",
+   "checkpoint_id": "cp.urinary_catheter.2",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.2"
+  },
+  {
+   "edge_id": "e.urinary_catheter.2",
+   "source_node": "n.urinary_catheter.2",
+   "target_node": "n.urinary_catheter.3",
+   "path_id": "p.urinary_catheter.2",
+   "checkpoint_id": "cp.urinary_catheter.3",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.3"
+  },
+  {
+   "edge_id": "e.urinary_catheter.3",
+   "source_node": "n.urinary_catheter.3",
+   "target_node": "n.urinary_catheter.4",
+   "path_id": "p.urinary_catheter.3",
+   "checkpoint_id": "cp.urinary_catheter.4",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.4"
+  },
+  {
+   "edge_id": "e.urinary_catheter.4",
+   "source_node": "n.urinary_catheter.4",
+   "target_node": "n.urinary_catheter.5",
+   "path_id": "p.urinary_catheter.4",
+   "checkpoint_id": "cp.urinary_catheter.5",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.5"
+  },
+  {
+   "edge_id": "e.urinary_catheter.5",
+   "source_node": "n.urinary_catheter.5",
+   "target_node": "n.urinary_catheter.6",
+   "path_id": "p.urinary_catheter.5",
+   "checkpoint_id": "cp.urinary_catheter.6",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.6"
+  },
+  {
+   "edge_id": "e.urinary_catheter.6",
+   "source_node": "n.urinary_catheter.6",
+   "target_node": "n.urinary_catheter.7",
+   "path_id": "p.urinary_catheter.6",
+   "checkpoint_id": "cp.urinary_catheter.7",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.7"
+  },
+  {
+   "edge_id": "e.urinary_catheter.7",
+   "source_node": "n.urinary_catheter.7",
+   "target_node": "n.urinary_catheter.8",
+   "path_id": "p.urinary_catheter.7",
+   "checkpoint_id": "cp.urinary_catheter.8",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.8"
+  },
+  {
+   "edge_id": "e.urinary_catheter.8",
+   "source_node": "n.urinary_catheter.8",
+   "target_node": "n.urinary_catheter.9",
+   "path_id": "p.urinary_catheter.8",
+   "checkpoint_id": "cp.urinary_catheter.9",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.9"
+  },
+  {
+   "edge_id": "e.urinary_catheter.9",
+   "source_node": "n.urinary_catheter.9",
+   "target_node": "n.urinary_catheter.10",
+   "path_id": "p.urinary_catheter.9",
+   "checkpoint_id": "cp.urinary_catheter.10",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.10"
+  },
+  {
+   "edge_id": "e.urinary_catheter.10",
+   "source_node": "n.urinary_catheter.10",
+   "target_node": "n.urinary_catheter.11",
+   "path_id": "p.urinary_catheter.10",
+   "checkpoint_id": "cp.urinary_catheter.11",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.11"
+  },
+  {
+   "edge_id": "e.urinary_catheter.11",
+   "source_node": "n.urinary_catheter.11",
+   "target_node": "n.urinary_catheter.12",
+   "path_id": "p.urinary_catheter.11",
+   "checkpoint_id": "cp.urinary_catheter.12",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.12"
+  },
+  {
+   "edge_id": "e.urinary_catheter.12",
+   "source_node": "n.urinary_catheter.12",
+   "target_node": "n.urinary_catheter.13",
+   "path_id": "p.urinary_catheter.12",
+   "checkpoint_id": "cp.urinary_catheter.13",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.13"
+  },
+  {
+   "edge_id": "e.urinary_catheter.13",
+   "source_node": "n.urinary_catheter.13",
+   "target_node": "n.urinary_catheter.14",
+   "path_id": "p.urinary_catheter.13",
+   "checkpoint_id": "cp.urinary_catheter.14",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.14"
+  },
+  {
+   "edge_id": "e.urinary_catheter.14",
+   "source_node": "n.urinary_catheter.14",
+   "target_node": "n.urinary_catheter.15",
+   "path_id": "p.urinary_catheter.14",
+   "checkpoint_id": "cp.urinary_catheter.15",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.15"
+  },
+  {
+   "edge_id": "e.urinary_catheter.15",
+   "source_node": "n.urinary_catheter.15",
+   "target_node": "n.urinary_catheter.16",
+   "path_id": "p.urinary_catheter.15",
+   "checkpoint_id": "cp.urinary_catheter.16",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.16"
+  },
+  {
+   "edge_id": "e.urinary_catheter.16",
+   "source_node": "n.urinary_catheter.16",
+   "target_node": "n.urinary_catheter.17",
+   "path_id": "p.urinary_catheter.16",
+   "checkpoint_id": "cp.urinary_catheter.17",
+   "duration": 1500,
+   "timeline_id": "tl.urinary_catheter.17"
+  }
+ ],
+ "complete": {
+  "node": "n.urinary_catheter.17"
+ },
+ "generator": "tools/content/make_flow_lessons.py",
+ "clinical": {
+  "purpose": "소변을 계속 배출하고 관찰해야 할 때(교재의 목적 7가지)",
+  "contraindications": [
+   "요도 손상이 의심될 때",
+   "외요도구에 출혈이 있을 때"
+  ],
+  "cautions": [
+   "고무(라텍스) 알레르기 확인",
+   "가능한 한 빨리 제거"
+  ],
+  "supplies": [
+   "유치도뇨 세트",
+   "멸균장갑",
+   "멸균 공포",
+   "소독솜",
+   "윤활제",
+   "증류수와 주사기",
+   "소변주머니",
+   "방수포",
+   "고정 테이프"
+  ],
+  "anatomy": [
+   "외요도구",
+   "질 입구",
+   "요도",
+   "방광목",
+   "방광"
+  ],
+  "ordered_steps": [
+   "무균 준비 → 소독 → 삽입 → 소변 확인 → 더 넣기 → 풍선 → 당겨 확인 → 고정",
+   "소독은 대음순 → 소음순 → 요도, 위에서 아래로"
+  ],
+  "flexible_steps": [
+   "설명·사생활 보호·자세 준비의 세부 순서",
+   "기록과 물품 정리"
+  ],
+  "assessment": [
+   "소변 배출 여부·양·색",
+   "요로감염 증상",
+   "배액관 꼬임"
+  ],
+  "safety_checks": [
+   "대상자 확인",
+   "풍선은 방광 안에서만 팽창",
+   "소변주머니는 방광보다 낮게, 바닥에 닿지 않게"
+  ],
+  "end_condition": "소변 배출 확인, 고정·폐쇄식 배액 유지, 기록"
+ }
+}

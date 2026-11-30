@@ -603,3 +603,10 @@ docs/              development/, references/ (기존 ARCHITECTURE.md는 그대�
 - 학습 콘텐츠: `tools/content/flow_lessons_src.py`를 고치고 `python tools/content/make_flow_lessons.py` → `python tools/anatomy/make_atlas_learning.py`.
 - 시험: `tests/g-scenarios.js`(T1~T5), `tests/lesson-bot.js`(수업 완주), `python tests/test_anatomy_quiz.py`. 집계: `python tools/anatomy/make_g_reports.py`.
 - 보고서: `docs/development/STEP_05G_REPORT.md`
+
+## STEP 06 경량 콘텐츠 공장
+- 새 콘텐츠: 여성 유치도뇨(`play.html?lesson=cl.urinary_catheter`), 항고혈압제(`rx.antihypertensive`), 염증 반응(`mx.inflammation`)
+- 시작 화면에서 과목·학습 방식·난이도로 거를 수 있다. 선택·순서·3D 구조 찾기 문제가 있고, 타이핑은 그대로다.
+- 콘텐츠 만들기: `docs/development/CONTENT_AUTHORING_GUIDE.md`, 규격: `FLOW_CONTENT_SPEC.md`
+- 검사·등록: `python tools/content/content_factory.py validate` / `register --results <결과.json>`
+- 시험: `python tests/test_question_types.py`, `python tests/test_content_factory.py`, play.html 안에서 `tests/lesson-bot.js`·`tests/event-scenarios.js`

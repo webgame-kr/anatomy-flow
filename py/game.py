@@ -279,6 +279,8 @@ def get_view():
                     'checkpoint_id', 'verification_status', 'source']:
             info[key] = node.get(key, '')
         info['revisit'] = node.get('revisit', 'relearn')
+        # STEP 06: 문제 종류 (선택지·순서·구조 찾기). 판정은 그대로 허용 정답 비교다
+        info['question'] = node.get('question')
         # STEP 04-C: 이 문제의 정답과 관련된 생리 변수 (암기·추론 모드에서 제출 전 상태 모니터가 숨긴다)
         info['physiology_hide'] = []
         if cand[0] != None and cand[0] in index['edges']:
