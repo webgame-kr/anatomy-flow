@@ -8,6 +8,7 @@ import { createCyclePanel } from './cycle-panel.js';
 import { createPhysiologyMonitor } from '../physiology/physiology-monitor.js';
 import { expandNumbers } from './question-panel.js';
 import { createLearningMode, MODES } from './learning-mode.js';
+import { createAnswerMask } from './answer-mask.js';
 import { createSessionManager } from './session-manager.js';
 import { setupTyping } from '../shared/typing-input.js';
 import { createJourneyUi } from './journey-ui.js';
@@ -28,7 +29,8 @@ window.addEventListener('unhandledrejection', (e) => { log(`처리되지 않은 
 const gl = checkWebGL();
 if (!gl.ok) {
   $('fatal').hidden = false;
-  $('fatal').innerHTML = `<h2>이 환경에서는 3D 화면을 표시할 수 없습니다</h2><p>${gl.reason}</p>`;
+  $('ov-start').hidden = true; document.body.appendChild($('fatal'));
+  $('fatal').innerHTML = `<h2>이 환경에서는 3D 화면을 표시할 수 없습니다</h2><p>${gl.reason}</p><p>크롬·엣지·사파리 최신 버전에서 열거나, 브라우저 설정에서 그래픽(하드웨어) 가속을 켜 주세요.</p><p class="row btns"><button type="button" onclick="location.reload()">다시 시도</button> <a class="btn" href="index.html#/library">목록으로</a></p>`;
 } else {
   boot().catch((err) => {
     $('fatal').hidden = false;
@@ -38,6 +40,9 @@ if (!gl.ok) {
 
 async function boot() {
   const mode = createLearningMode(params.get('mode') || 'guide');
+  // 바로 시작하는 주소에서는 시작 창을 잠깐 보였다 숨기지 않는다
+  if (['autostart', 'resume'].some((k) => params.get(k) === '1') || params.get('review')) { $('ov-start').hidden = true; document.body.classList.add('booting'); $('pl-status').hidden = false; $('pl-status').textContent = '불러오는 중…'; }
+  const booted = () => document.body.classList.remove('booting');
   const session = createSessionManager();
   const engine = createPlayEngine({
     container: $('viewport'), labelContainer: $('viewport'), log,
@@ -61,6 +66,7 @@ async function boot() {
 
   // ---------- 입력 ----------
   const input = $('answer');
+  const usingPanel = () => { const a = document.activeElement; return !!(a && a.closest && a.closest('#settings, .pl-side, .cc-panel, .overlay, .nf-menu, #nf-eval')); };
   const typing = setupTyping(input, $('btn-submit'), {
     onSubmit: async (value) => {
       if (cycle.observing || physio.locked) return;
@@ -101,10 +107,20 @@ async function boot() {
   $('btn-err-restart').addEventListener('click', () => (game.failure && game.failure.fatal ? location.reload() : game.restart()));
   $('btn-retry').addEventListener('click', () => game.retry());
   $('btn-recover').addEventListener('click', () => game.recover());
-  $('btn-end').addEventListener('click', () => { if (window.confirm('학습을 끝낼까요? 지금까지의 기록을 저장합니다.')) game.end(); });
+  $('btn-end').addEventListener('click', () => { $('ov-end').hidden = false; $('btn-end-no').focus(); });
+  $('btn-end-no').addEventListener('click', () => { $('ov-end').hidden = true; typing.focus(); });
+  $('btn-end-yes').addEventListener('click', () => { $('ov-end').hidden = true; game.end(); });
   $('btn-settings').addEventListener('click', () => { const s = $('settings'); s.hidden = !s.hidden; $('btn-settings').setAttribute('aria-expanded', String(!s.hidden)); });
-  $('tg-flow').addEventListener('click', () => { $('pl-flow').classList.toggle('open'); $('pl-stats').classList.remove('open'); });
-  $('tg-stats').addEventListener('click', () => { $('pl-stats').classList.toggle('open'); $('pl-flow').classList.remove('open'); });
+  // 옆 서랍은 한 번에 하나만 연다. Esc로 닫고 입력창으로 돌아간다
+  const drawer = (id) => { for (const [b, d] of [['tg-flow', 'pl-flow'], ['tg-stats', 'pl-stats']]) { const on = d === id && !$(d).classList.contains('open'); $(d).classList.toggle('open', on); $(b).setAttribute('aria-expanded', String(on)); } };
+  $('tg-flow').addEventListener('click', () => drawer('pl-flow'));
+  $('tg-stats').addEventListener('click', () => drawer('pl-stats'));
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape' || ev.isComposing || ev.keyCode === 229) return;
+    if (!$('ov-end').hidden) { $('ov-end').hidden = true; typing.focus(); return; }
+    if (!$('settings').hidden) { $('btn-settings').click(); typing.focus(); return; }
+    if (document.querySelector('.pl-side.open')) { drawer(null); typing.focus(); }
+  });
 
   // 설정
   const autoLabel = document.createElement('label');
@@ -265,7 +281,7 @@ async function boot() {
     }
     applyLabels();
     ui.renderAll(typing);
-    if (['waiting_input', 'waiting_choice'].includes(game.state) && (kind === 'view' || kind === 'state')) typing.focus();
+    if (['waiting_input', 'waiting_choice'].includes(game.state) && (kind === 'view' || kind === 'state') && !usingPanel()) typing.focus();
   });
   setInterval(() => { if (game.view && !['completed', 'ready', 'loading'].includes(game.state)) ui.renderStats(); }, 1000);
 
@@ -298,6 +314,7 @@ async function boot() {
     if (sid) b('관련 구조 탐색', () => { location.href = `explorer.html?scene=atlas&focus=${encodeURIComponent(sid.anatomical_id)}&mode=ghost`; });
     b('3D 자유 탐색', () => { $('ov-done').hidden = true; });
     b('학습 기록 CSV', () => $('btn-csv').click());
+    b('콘텐츠 목록', () => { location.href = 'index.html#/library'; });
     b('홈으로', () => { location.href = 'index.html#/home'; });
   }
 
@@ -343,7 +360,9 @@ async function boot() {
 
   // 모바일 키보드: 보이는 영역 높이에 맞춰 입력창이 가려지지 않게
   if (window.visualViewport) {
-    const fit = () => { document.body.style.height = `${window.visualViewport.height}px`; };
+    // 화면 전체를 쓰는 3D는 그대로 두고, 입력판만 키보드 위로 올린다
+    const fit = () => { const vv = window.visualViewport; document.body.style.height = `${vv.height}px`; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); document.body.style.setProperty('--kb', `${kb > 60 && vv.scale < 1.05 ? kb : 0}px`); };
+    window.visualViewport.addEventListener('scroll', fit);
     window.visualViewport.addEventListener('resize', fit);
     fit();
   }
@@ -359,21 +378,35 @@ async function boot() {
     $('ov-done').querySelector('.card').appendChild(again);
   }
 
+  // 카메라·표시 설정 기억: 사용자가 바꾼 값만 nurseflow.app.v1.play에 둔다
+  const KEEP = ['opt-camera', 'opt-cine', 'opt-camspeed', 'opt-actorspeed', 'opt-path', 'opt-labels', 'opt-opacity'];
+  const kept = (window.nfApp && window.nfApp.get('play', {})) || {};
+  for (const id of KEEP) {
+    const n = $(id); if (!n) continue;
+    const box = n.type === 'checkbox';
+    if (kept[id] !== undefined && (box || n.tagName !== 'SELECT' || [...n.options].some((o) => o.value === kept[id]))) { if (box) n.checked = !!kept[id]; else n.value = kept[id]; n.dispatchEvent(new Event(n.type === 'range' ? 'input' : 'change', { bubbles: true })); }
+    n.addEventListener('change', (ev) => { if (!ev.isTrusted && !window.__nfKeepAll) return; kept[id] = box ? n.checked : n.value; if (window.nfApp) window.nfApp.set('play', kept); });
+  }
+  // 지금 위치(카메라가 보는 곳)는 아래 글자를 그대로 옮긴다. 모드별 정답 가리기는 그 글자를 만드는 곳에서 한다
+  new MutationObserver(() => { const c = $('cine-crumb').cloneNode(true); for (const s of c.querySelectorAll('small')) s.remove(); $('pl-loc').textContent = c.textContent; }).observe($('cine-crumb'), { childList: true, characterData: true, subtree: true });
+  // 정답 가리기: 해설·제목·이름표처럼 정답이 섞여 나올 수 있는 글자
+  const mask = createAnswerMask({ game, mode, roots: ['viewport', 'pl-lesson', 'pl-loc', 'flow-note', 'flow-list', 'vars-kv', 'stats-kv'].map($).filter(Boolean) });
   // 위 HUD: 나가기(상세로)와 진행
   const hudTop = () => {
     const L = game.lesson; if (!L) return;
+    $('pl-lesson').textContent = L.title.replace(/ \(생리 상태.*?\)$/, '');
     $('pl-back').href = `index.html#/lesson/${encodeURIComponent(L.id)}`;
     const v = game.view; const pct = v ? Math.round((v.progress || 0) * 100) : 0;
     $('pl-prog').style.width = `${pct}%`; $('pl-prog').parentElement.setAttribute('aria-valuenow', String(pct));
     $('pl-count').textContent = v && game.state !== 'ready' ? `${pct}%` : '';
   };
-  game.onChange(hudTop);
+  game.onChange(() => { hudTop(); mask.refresh(); if (['waiting_input', 'waiting_choice', 'transitioning', 'error'].includes(game.state)) booted(); });
   // 움직임 줄이기: 설정 화면(Atlas 설정과 같은 값)
   if ((readAtlas().settings || {}).reducedMotion) { $('opt-reduced').checked = true; game.setOption('reducedMotion', true); }
   mode.all = Object.fromEntries(Object.values(MODES).map((m) => [m.id, m.name_ko]));
   engine.hideMicroLabels = () => mode.id !== 'guide' && game.state !== 'completed';
   const journey = createJourneyUi({ game, engine, mode, session });
-  window.__play = { journey, engine, game, mode, session, logs, typing, cycle, physio };
+  window.__play = { mask, journey, engine, game, mode, session, logs, typing, cycle, physio };
   ui.renderAll(typing);
   await game.loadLesson(pick.url);
   // STEP 07-A 통합: 상세 화면에서 고른 모드·화면으로 바로 시작, 이어서 하기, 오답만 풀기
@@ -383,9 +416,11 @@ async function boot() {
       $('ov-start').hidden = true;
       const ids = params.get('review').split(',').filter(Boolean);
       if (!await journey.startReview(ids, { back: 'index.html#/wrong' })) $('ov-start').hidden = false;
+      booted();
     } else if (params.get('resume') === '1') {
       const p = session.loadProgress(game.lesson.id).find((x) => x.mode === mode.id && (x.version || '') === (game.lesson.content_version || ''));
-      if (p) { setModeRadio(mode.id); setPace($('sel-pace').value); $('ov-start').hidden = true; await game.resumeLesson(p); }
+      if (p) { setModeRadio(mode.id); setPace($('sel-pace').value); $('ov-start').hidden = true; await game.resumeLesson(p); } else $('ov-start').hidden = false;      // 저장된 자리가 없으면 시작 창
+      booted();
     } else if (params.get('autostart') === '1') { setPace($('sel-pace').value); $('ov-start').hidden = true; await game.start(mode.id); }
   }
 }

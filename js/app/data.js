@@ -2,6 +2,7 @@
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const SUBJECTS = ['해부학', '생리학', '기초간호과학', '기본간호학', '성인간호학', '약리학', '병태생리학', '건강사정'];
 export const FLOW_KO = { ROUTE_FLOW: '이동 경로', CAUSAL_FLOW: '원인과 결과', STATE_FLOW: '상태 변화', FEEDBACK_FLOW: '되먹임', MOLECULAR_FLOW: '분자 작용', PARALLEL_FLOW: '함께 일어남', CLINICAL_FLOW: '간호술기', SEQUENCE_FLOW: '순서', SIGNAL_FLOW: '신호' };
+export const SCENE_KO = { body: '실제 전신 모형', models: '전신 + 확대 개념 모형' };
 export const DIFF = { 1: '기초', 2: '보통', 3: '심화' };
 export const MODE_KO = { guide: '가이드', memory: '암기', reasoning: '기전 추론' };
 export const thumb = (id) => `assets/thumbs/${id.replaceAll('.', '_')}.jpg`;
@@ -10,8 +11,12 @@ const jread = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 
 export async function load() {
   const idx = await (await fetch('content/lessons/index.json', { cache: 'no-cache' })).json();
   const lessons = idx.lessons.filter((l) => !l.id.startsWith('test.') && l.playable !== false).map((l) => ({ ...l, short: l.title.replace(/ \(생리 상태.*?\)$/, ''), type: (l.flow_types || []).map((f) => FLOW_KO[f]).filter(Boolean) }));
+  // 장면 종류: 실제 전신 모형에서 진행(anatomy·body) / 전신에서 시작해 확대 개념 모형(models)
+  let cine = {}; try { cine = (await (await fetch('content/cinema/lessons.json', { cache: 'no-cache' })).json()).lessons; } catch (e) { /* 표시 없이 보인다 */ }
+  for (const l of lessons) { const k = (cine[l.id] || {}).kind; l.scene = k === 'anatomy' || k === 'body' ? 'body' : k ? 'models' : ''; }
+  const pending = idx.lessons.filter((l) => !l.id.startsWith('test.') && l.playable === false);
   const byId = new Map(lessons.map((l) => [l.id, l]));
-  return { lessons, byId, terms: null };
+  return { lessons, pending, byId, terms: null };
 }
 export async function loadTerms(data) {
   if (data.terms) return data.terms;
@@ -53,10 +58,10 @@ export function wrongItems() {
 }
 const docs = new Map();
 export async function lessonDoc(l) { if (!docs.has(l.id)) docs.set(l.id, fetch(l.url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })); return docs.get(l.id); }
-export function filter(list, { q = '', subject = '', system = '', type = '', diff = '', done = '' }) {
+export function filter(list, { q = '', subject = '', system = '', chapter = '', type = '', scene = '', diff = '', done = '' }) {
   const n = (s) => String(s).toLowerCase().replace(/\s/g, '');
   const did = new Set(records().filter((r) => r.completion_status === 'completed').map((r) => r.content_id));
-  return list.filter((l) => (!q || n(l.title + l.system + (l.chapter || '')).includes(n(q))) && (!subject || (l.subjects || []).includes(subject)) && (!system || l.system === system) && (!type || l.type.includes(type)) && (!diff || String(l.difficulty) === String(diff)) && (!done || (done === 'y') === did.has(l.id)));
+  return list.filter((l) => (!q || n(l.title + l.system + (l.chapter || '')).includes(n(q))) && (!subject || (l.subjects || []).includes(subject)) && (!system || l.system === system) && (!chapter || l.chapter === chapter) && (!scene || l.scene === scene) && (!type || l.type.includes(type)) && (!diff || String(l.difficulty) === String(diff)) && (!done || (done === 'y') === did.has(l.id)));
 }
 export function playUrl(id, { mode = 'guide', pace = 'full', resume = false, review = null } = {}) {
   const p = new URLSearchParams({ lesson: id });
@@ -67,10 +72,10 @@ export const date = (s) => { const d = new Date(s); return Number.isNaN(d.getTim
 export const dur = (s) => { const n = Math.round(Number(s) || 0); return n >= 3600 ? `${Math.floor(n / 3600)}시간 ${Math.floor((n % 3600) / 60)}분` : n >= 60 ? `${Math.floor(n / 60)}분 ${n % 60}초` : `${n}초`; };
 
 // 전역 검색(Ctrl+K): 기전·구조(확인된 한글, 옛 이름, 영어, 라틴어)
-export function palette(data, { onPick }) {
+export function palette(data, { onPick, hotkey = true }) {
   const box = document.createElement('div');
   box.className = 'nf-pal'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '검색');
-  box.innerHTML = '<div class="in"><input type="search" placeholder="구조·기전·과목 검색 (한글, 영어, 라틴어)" aria-label="검색어" autocomplete="off"><ul role="listbox"></ul><p>↑↓ 이동 · Enter 열기 · Esc 닫기</p></div>';
+  box.innerHTML = '<div class="in"><input type="search" placeholder="구조·기전·화면 찾기 (한글, 영어, 라틴어)" aria-label="검색어" autocomplete="off"><ul role="listbox"></ul><p>↑↓ 이동 · Enter 열기 · Esc 닫기</p></div>';
   document.body.append(box);
   const inp = box.querySelector('input'); const ul = box.querySelector('ul');
   let items = []; let at = 0; let last = null; let idx = null;
@@ -78,23 +83,24 @@ export function palette(data, { onPick }) {
   async function build() {
     await loadTerms(data);
     const fav = new Set(((atlasStore().favorites) || []).map((f) => f.id));
-    idx = [...data.lessons.map((l) => ({ kind: '기전', id: l.id, text: l.short, sub: l.system, keys: [norm(l.short + l.system + (l.subjects || []).join(''))] })),
+    const PAGES = [['홈', 'index.html#/home', 'home'], ['해부학 Atlas 열기', 'explorer.html', 'atlas 3d'], ['기전 학습 목록', 'index.html#/library', 'library'], ['문제 풀이', 'explorer.html?quiz=1', 'quiz'], ['오답 노트', 'index.html#/wrong', 'wrong'], ['학습 기록', 'index.html#/records', 'record'], ['설정', 'index.html#/settings', 'setting 테마 품질']];
+    idx = [...PAGES.map(([text, url, k]) => ({ kind: '이동', url, text, sub: '', keys: [norm(text), norm(k)] })), ...data.lessons.map((l) => ({ kind: '기전', id: l.id, text: l.short, sub: l.system, keys: [norm(l.short + l.system + (l.subjects || []).join(''))] })),
       ...Object.entries(data.terms).map(([id, t]) => ({ kind: fav.has(id) ? '즐겨찾기' : '구조', id, text: t.s || id, sub: (t.la && t.la[0]) || (t.se && t.se[0]) || '', keys: [t.s, t.t, t.c, ...(t.l || []), ...(t.la || []), ...(t.se || []), id.replace(/^[a-z]+\./, '').replaceAll('_', '')].filter(Boolean).map(norm) }))];
   }
   function render() {
     const q = norm(inp.value);
     const score = (x) => Math.min(...x.keys.map((k) => (k === q ? 0 : k.startsWith(q) ? 1 : k.includes(q) ? 2 : 9)));
-    items = !idx ? [] : q ? idx.map((x) => [score(x), x]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].kind === '기전' ? -1 : 0) - (b[1].kind === '기전' ? -1 : 0) || a[1].text.length - b[1].text.length).slice(0, 12).map(([, x]) => x) : idx.filter((x) => x.kind !== '구조').slice(0, 8);
+    items = !idx ? [] : q ? idx.map((x) => [score(x), x]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].kind === '기전' ? -1 : 0) - (b[1].kind === '기전' ? -1 : 0) || a[1].text.length - b[1].text.length).slice(0, 12).map(([, x]) => x) : [...idx.filter((x) => x.kind === '즐겨찾기').slice(0, 4), ...idx.filter((x) => x.kind === '이동')].slice(0, 10);
     at = 0;
-    ul.innerHTML = items.map((x, i) => `<li role="option" aria-selected="${i === 0}" data-i="${i}"><span class="k">${x.kind}</span><b>${esc(x.text)}</b><small>${esc(x.sub)}</small></li>`).join('') || `<li class="none">${idx ? '찾지 못했습니다' : '불러오는 중…'}</li>`;
+    ul.innerHTML = items.map((x, i) => `<li role="option" aria-selected="${i === 0}" data-i="${i}"><span class="k">${x.kind}</span><b>${esc(x.text)}</b><small>${esc(x.sub)}</small></li>`).join('') || `<li class="none">${idx ? '찾는 이름이 없어요. 영어 이름이나 옛 이름으로도 찾을 수 있어요.' : '불러오는 중…'}</li>`;
   }
   const mark = () => [...ul.children].forEach((li, i) => { li.setAttribute('aria-selected', String(i === at)); if (i === at) li.scrollIntoView({ block: 'nearest' }); });
   const close = () => { box.hidden = true; if (last && last.focus) last.focus(); };
   const open = async () => { last = document.activeElement; box.hidden = false; inp.value = ''; render(); inp.focus(); if (!idx) { await build(); render(); } };
-  const pick = (i) => { const x = items[i]; if (!x) return; close(); onPick(x); };
+  const pick = (i) => { const x = items[i]; if (!x) return; close(); if (x.url) { location.href = x.url; return; } onPick(x); };
   inp.addEventListener('input', render);
   box.addEventListener('click', (e) => { if (e.target === box) close(); const li = e.target.closest('li[data-i]'); if (li) pick(Number(li.dataset.i)); });
-  box.addEventListener('keydown', (e) => { if (e.isComposing) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowDown') { at = Math.min(items.length - 1, at + 1); mark(); e.preventDefault(); } else if (e.key === 'ArrowUp') { at = Math.max(0, at - 1); mark(); e.preventDefault(); } else if (e.key === 'Enter') pick(at); else if (e.key === 'Tab') { inp.focus(); e.preventDefault(); } });
-  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (box.hidden) open(); else close(); } });
-  return { open, close };
+  box.addEventListener('keydown', (e) => { if (e.isComposing) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowDown') { at = Math.min(items.length - 1, at + 1); mark(); e.preventDefault(); } else if (e.key === 'ArrowUp') { at = Math.max(0, at - 1); mark(); e.preventDefault(); } else if (e.key === 'Enter') pick(at); else if (e.key === 'Tab') { inp.focus(); e.preventDefault(); } e.stopPropagation(); });
+  if (hotkey) document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (box.hidden) open(); else close(); } });
+  return { open, close, isOpen: () => !box.hidden };
 }

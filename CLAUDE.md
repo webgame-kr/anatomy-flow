@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합: 홈·탐색·상세·결과 C, Atlas A, 학습 B)까지 끝났다. 콘텐츠 확장은 사용자의 플레이 피드백을 받은 뒤에 시작한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합), 07-B(Scientific Immersion 통합 디자인·사용성·평가 설정)까지 끝났다. 콘텐츠 확장은 사용자의 플레이 피드백을 받은 뒤에 시작한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -559,3 +559,15 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **주소:** `play.html`은 `autostart=1`·`resume=1`·`review=`를 받는다. 옛 주소(`play.html?lesson=`, `explorer.html?…`, `index.html?scene=`)를 깨지 않는다.
 - **오답 노트:** 복습에서 맞힌 시각만 `nurseflow.review.v1`에 적는다. 학습 기록은 고치지 않는다. 이어하기는 나가기 전 오답(`wrong_log`)까지 되살린다(Python `set_stats`).
 - **테스트:** `tests/app-scenarios.js` run(37). 화면을 바꾸면 밝게·어둡게·휴대전화 폭을 눈으로 본다.
+
+## 통합 디자인과 사용 경험 기준 (STEP 07-B, 2026-12-01)
+- **콘셉트 Scientific Immersion:** 전문적·과학적·차분함. 카드 반복, 큰 구호, 네온·유리·그라데이션, 의미 없는 통계·배지를 넣지 않는다. 모든 UI에 쓰임이 있어야 한다.
+- **토큰:** 강조색 하나(밝게 #356e60, 어둡게 #a4ccbb). 조직 색과 섞지 않는다. 값은 `css/tokens.css`, 규칙은 `UNIFIED_DESIGN_SYSTEM.md`·`INTERACTION_SPEC.md`·`BRAND_IDENTITY_GUIDE.md`.
+- **핵심 경험은 바꾸지 않는다:** 전신 → 장기 강조 → 주변 투명 → 확대 → 입력 → 반응 → 전신 복귀. 실제 장기를 도형으로 되돌리지 않는다.
+- **학습 화면:** HUD(나가기·제목·위치·진행·일시정지·설정)와 입력판만 늘 보인다. 나머지는 서랍이며 한 번에 하나. 오답 글자를 지우거나 화면을 흔들지 않는다. 설정·서랍을 쓰는 동안 입력창 초점을 빼앗지 않는다.
+- **정답 노출:** 암기·추론에서 글자를 새로 보이면 `js/play/answer-mask.js`의 roots 안에 있는지 확인하고 `ux-scenarios.js` leaks()를 돌린다(누출 0이어야 함).
+- **모형 실패:** Play는 다시 받아 보고 그래도 안 되면 멈춘다. 빈 장면이나 다른 모형으로 시작하지 않는다.
+- **Atlas:** 검색·메뉴로 구조에 갈 때는 `atlas.visit(id)`, 되돌아가기는 `atlas.back()`. 화면 조작은 `js/atlas/atlas-shell.js`.
+- **평가 모드:** `?eval=1`은 `eval.` 저장소를 쓴다(`js/demo-storage.js`). 상태·조작 API는 `js/eval/eval-mode.js`. 판정·정답을 따로 만들지 않는다. 안내·목록·`evaluate.html`·`llms.txt`는 `python tools/evaluation/make_eval.py`로 만든다(직접 고치지 않음). ZIP은 `--pack`(비공개 자료 제외).
+- **외부 평가 결과:** GPT 등의 의견은 근거를 확인한 뒤 반영한다. 전문가 검토로 표시하지 않는다.
+- **테스트:** `tests/ux-scenarios.js` run(64)·leaks, `tests/app-scenarios.js` run(37).

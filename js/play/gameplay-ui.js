@@ -191,6 +191,7 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
       const fatal = game.failure && game.failure.fatal;
       $('btn-retry').hidden = fatal;
       $('btn-recover').hidden = fatal;
+      $('btn-err-restart').textContent = fatal ? '다시 시도' : '처음부터';
     }
     $('pl-mode').textContent = `${mode.info.name_ko} 모드`;
   }

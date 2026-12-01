@@ -8,8 +8,12 @@
     // 예전 Sandbox 주소(index.html?scene=…, ?simulate=…)는 sandbox.html로 넘긴다
     if (/[?&](scene|simulate)=/.test(location.search)) location.replace('sandbox.html' + location.search + location.hash);
   </script>
+  <script src="js/demo-storage.js"></script>
   <script src="js/theme.js"></script>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/app.css">
 </head>

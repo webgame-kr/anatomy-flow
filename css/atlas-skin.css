@@ -1,12 +1,32 @@
-/* Atlas(A — Clinical) 모양: atlas.css 토큰만 바꾸고, 공통 메뉴와 겹치는 것만 정리한다 */
-body.atlas.explorer { --bg: #f0f1ed; --surface: #fafbf8; --surface-2: #eef0ea; --line: #d4d9d2; --text: #293a36; --muted: #5f6f69; --accent: #356e60; --accent-soft: #dbe5df; --viewport-bg: #262f2c; --radius: 4px; font-family: var(--f-sans); }
-:root[data-theme="dark"] body.atlas.explorer { --bg: #171b1f; --surface: #1d2326; --surface-2: #252c2f; --line: #39423f; --text: #e4e8e6; --muted: #9aa8a2; --accent: #8fc4b2; --accent-soft: #25342f; --viewport-bg: #15191a; --label-bg: rgba(30, 38, 36, .95); color: var(--text); }
+/* Atlas 모양(A — Clinical). 색은 tokens.css, 배치·기능은 atlas.css */
+body.atlas.explorer { --bg: var(--c-bg); --surface: var(--c-surface); --surface-2: var(--c-side); --line: var(--c-line); --text: var(--c-text); --muted: var(--c-muted); --accent: var(--c-primary); --accent-soft: var(--c-primary-soft); --viewport-bg: #262b30; --radius: 4px; --lw: 290px; --rw: 340px; font-family: var(--f-sans); color: var(--text); }
+:root[data-theme="dark"] body.atlas.explorer { --viewport-bg: #13181e; --label-bg: rgba(27, 35, 43, .95); }
 :root[data-theme="dark"] body.atlas.explorer :is(button, input, select, .btn) { background-color: var(--surface-2); color: var(--text); border-color: var(--line); }
-:root[data-theme="dark"] body.atlas.explorer :is(.at-toolbar, .tool-panel) button { background-color: transparent; }
+:root[data-theme="dark"] body.atlas.explorer :is(.at-toolbar, .tool-panel, .nf-rail, .nf-menu, .lt-tabs) button { background-color: transparent; }
 :root[data-theme="dark"] body.atlas.explorer #multi-box { background: var(--surface); color: var(--text); }
+body.atlas.explorer input[type=checkbox], body.atlas.explorer input[type=range] { accent-color: var(--c-primary); }
 .at-nav { display: none; }
-.at-top .brand { pointer-events: none; }
-.at-search input { border-radius: 4px; }
+.at-top .brand { display: none; }
+.at-search { max-width: 640px; } .at-search input { border-radius: 4px; }
 .at-toolbar, .at-toolbar button { border-radius: 4px; }
 body.explorer button, body.explorer .btn, body.explorer select { border-radius: 4px; }
-@media (max-width: 860px) { body.explorer.has-rail { padding-bottom: calc(52px + env(safe-area-inset-bottom)); } .at-top .brand { display: none; } }
+body.explorer .ex-side { transition: none; }
+/* 옆 칸 접기·너비 */
+.at-fold, .at-grip { display: none; }
+@media (min-width: 901px) {
+  .ex-work { grid-template-columns: var(--lw) minmax(0, 1fr) var(--rw); }
+  body.left-off .ex-work { grid-template-columns: 0 minmax(0, 1fr) var(--rw); } body.right-off .ex-work { grid-template-columns: var(--lw) minmax(0, 1fr) 0; } body.left-off.right-off .ex-work { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  body.left-off #ex-left, body.right-off #ex-right { visibility: hidden; overflow: hidden; border: 0; padding: 0; min-width: 0; }
+  .at-fold { display: grid; place-items: center; position: absolute; top: 50%; translate: 0 -50%; width: 18px; height: 52px; min-height: 0; padding: 0; z-index: 7; background: var(--c-surface) !important; color: var(--c-muted); border: 1px solid var(--c-line); font-size: 15px; } .at-fold:hover { color: var(--c-text); }
+  .at-fold.left { left: 0; border-radius: 0 4px 4px 0 !important; border-left: 0; } .at-fold.right { right: 0; border-radius: 4px 0 0 4px !important; border-right: 0; }
+  .at-grip { display: block; position: absolute; top: 0; bottom: 0; width: 7px; cursor: col-resize; z-index: 6; touch-action: none; } .at-grip.left { left: -3px; } .at-grip.right { right: -3px; } .at-grip:hover, .at-grip:focus-visible { background: color-mix(in srgb, var(--c-primary) 45%, transparent); outline: none; }
+  body.left-off .at-grip.left, body.right-off .at-grip.right { display: none; }
+}
+.at-back { position: absolute; left: 28px; top: 40px; z-index: 5; background: rgba(16, 21, 27, .72) !important; color: #e7edef !important; border: 1px solid rgba(145, 161, 170, .4) !important; min-height: 34px; padding: 4px 12px; font-size: 13px; } .at-back[hidden] { display: none; }
+.crumbs { left: 28px; }
+@media (max-width: 900px) { .at-back { left: 8px; top: 34px; min-height: 40px; } .crumbs { left: 8px; } }
+@media (max-width: 700px) { body.explorer.has-rail { padding-bottom: calc(52px + env(safe-area-inset-bottom)); } .ex-side { border-radius: 8px 8px 0 0; } }
+.ex-side .lt-tabs button { border-radius: 0; }
+@media (min-width: 701px) and (max-width: 900px) { .ex-side.left { left: 0; } }
+body.atlas .fatal { background: var(--c-bg); color: var(--c-text); z-index: 9; } body.atlas .fatal a { color: var(--c-primary); }
+body.right-off .ex-view:has(.fatal:not([hidden])) .at-fold { display: none; }

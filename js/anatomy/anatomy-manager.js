@@ -87,6 +87,7 @@ export function createAnatomyManager(ctx) {
   }
 
   async function start() {
+    failed.clear();      // 장면을 새로 열면 이전 실패 기록을 지운다
     defaultHidden();
     opacityOf.clear();
     selected = null;

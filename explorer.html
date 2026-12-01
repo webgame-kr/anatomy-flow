@@ -6,7 +6,10 @@
   <title>NURSE FLOW · Anatomy Atlas</title>
   <script src="js/demo-storage.js"></script>
   <script src="js/theme.js"></script>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/explorer.css">
@@ -73,6 +76,7 @@
         <select id="set-quality"><option value="auto">자동</option><option value="low">낮음</option><option value="medium">보통</option><option value="high">높음</option><option value="ultra">최고(그림자)</option></select>
       </label>
       <label class="chk"><input id="set-reduced" type="checkbox"> 움직임 줄이기 (카메라 전환 즉시)</label>
+      <label class="chk"><input id="set-searchghost" type="checkbox" checked> 찾은 구조만 또렷하게 (주변 투명)</label>
       <label class="chk"><input id="set-autorotate" type="checkbox"> 자동 회전</label>
       <label class="chk"><input id="set-seethrough" type="checkbox" checked> 반투명 구조 뒤의 구조를 먼저 선택</label>
       <label class="chk"><input id="set-dev" type="checkbox"> 개발자 모드</label>
@@ -194,7 +198,7 @@
   <script type="module">
     import { mountShell } from './js/app/shell.js';
     // 시안 미리보기(demo)나 다른 화면에 끼워 넣을 때는 메뉴를 만들지 않는다
-    if (window.self === window.top && !/[?&]demo=1/.test(location.search)) mountShell({ current: /[?&]quiz=1/.test(location.search) ? 'quiz' : 'atlas' });
+    if ((window.self === window.top || /[?&]shell=1/.test(location.search)) && !/[?&]demo=1/.test(location.search)) mountShell({ current: /[?&]quiz=1/.test(location.search) ? 'quiz' : 'atlas', onSearch: () => window.__nfx && window.__nfx.shell && window.__nfx.shell.openSearch() });
   </script>
 </body>
 </html>

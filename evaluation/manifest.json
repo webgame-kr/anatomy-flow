@@ -1,0 +1,546 @@
+{
+ "name": "NURSE FLOW 3D",
+ "version": 1,
+ "site": "https://webgame-kr.github.io/anatomy-flow/",
+ "language": "ko",
+ "note": "평가자는 직접 실행한 것만 PASS로 적는다. 코드나 스크린샷만 본 것은 NOT TESTED로 적고 따로 의견을 쓴다.",
+ "scale": {
+  "PASS": "직접 해 보고 기대대로 됨",
+  "PARTIAL": "일부만 됨 또는 불편",
+  "FAIL": "안 되거나 잘못됨",
+  "BLOCKED": "환경 때문에 시험할 수 없음",
+  "NOT TESTED": "해 보지 않음"
+ },
+ "areas": [
+  {
+   "id": "anatomy",
+   "name": "해부학 모형",
+   "question": "실제 전신·장기 모형을 쓰는가. 위치 관계가 맞는가. 개념 모형을 실제처럼 보이지 않는가",
+   "score": "0~5"
+  },
+  {
+   "id": "immersion",
+   "name": "전신 기반 연출",
+   "question": "전신 → 장기 강조 → 주변 투명 → 확대 → 반응 → 전신 복귀가 자연스러운가",
+   "score": "0~5"
+  },
+  {
+   "id": "camera",
+   "name": "카메라",
+   "question": "갑작스러운 방향 전환, 가림, 너무 긴 이동이 없는가. 직접 돌리면 자동 추적이 쉬는가",
+   "score": "0~5"
+  },
+  {
+   "id": "typing",
+   "name": "타이핑",
+   "question": "입력 → 판정 → 이동 → 다음 문제가 끊기지 않는가. 오답 뒤 바로 다시 쓸 수 있는가",
+   "score": "0~5"
+  },
+  {
+   "id": "learning",
+   "name": "학습 설계",
+   "question": "세 모드의 문제·정보량이 실제로 다른가. 해설이 원인과 결과를 설명하는가",
+   "score": "0~5"
+  },
+  {
+   "id": "leak",
+   "name": "정답 노출",
+   "question": "암기·추론 모드에서 제목·이름표·경로·미니맵·접근성 글자에 정답이 없는가",
+   "score": "0~5"
+  },
+  {
+   "id": "terms",
+   "name": "한글 용어",
+   "question": "확정 이름과 검토 대기(†)를 구분하는가. 검색에서 한글·영어·라틴어가 되는가",
+   "score": "0~5"
+  },
+  {
+   "id": "visual",
+   "name": "디자인",
+   "question": "정보 위계, 여백, 글자, 색이 한 앱처럼 일관되는가. 장식이 학습을 방해하지 않는가",
+   "score": "0~5"
+  },
+  {
+   "id": "nav",
+   "name": "탐색",
+   "question": "홈·탐색·상세·학습·결과·오답이 이어지고 돌아올 자리를 잃지 않는가",
+   "score": "0~5"
+  },
+  {
+   "id": "responsive",
+   "name": "반응형",
+   "question": "390·768·1280·1440·1920에서 겹침·넘침이 없는가",
+   "score": "0~5"
+  },
+  {
+   "id": "a11y",
+   "name": "접근성",
+   "question": "키보드만으로 되는가. 초점이 보이는가. 이름·대비·움직임 줄이기",
+   "score": "0~5"
+  },
+  {
+   "id": "error",
+   "name": "오류·빈 상태",
+   "question": "모형 실패·WebGL 없음·검색 없음에서 이유와 다음 행동을 알려 주는가",
+   "score": "0~5"
+  },
+  {
+   "id": "honesty",
+   "name": "정직성",
+   "question": "가짜 기록·점수가 없는가. 교육용 근사·전문가 검토 전을 알리는가",
+   "score": "0~5"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "A",
+   "name": "학습 시작",
+   "url": "index.html?eval=1&reset=1#/home",
+   "steps": [
+    "홈에서 과목 하나를 고른다",
+    "콘텐츠를 열고 모드·화면을 고른다",
+    "학습 시작"
+   ],
+   "expect": [
+    "선택 상자를 다시 거치지 않고 바로 시작",
+    "왼쪽 위 화살표로 상세로 나감",
+    "목록으로 돌아오면 고른 과목이 남음"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "해부학 탐색",
+   "url": "explorer.html?eval=1&panel=1",
+   "steps": [
+    "콩팥을 검색해 고른다",
+    "확대와 주변 투명을 본다",
+    "정보 칸의 하위 구조·미세 구조를 연다",
+    "← 이전 위치"
+   ],
+   "expect": [
+    "실제 콩팥 모형 선택",
+    "주변 구조가 투명해짐",
+    "처음 카메라로 복귀",
+    "오른쪽 클릭 메뉴"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "몰입형 기전",
+   "url": "play.html?eval=1&lesson=cv.raas&mode=guide&pace=full&autostart=1",
+   "steps": [
+    "시작 카메라를 본다",
+    "정답을 입력한다",
+    "오답을 입력한다"
+   ],
+   "expect": [
+    "전신에서 콩팥의 실제 위치로 이동",
+    "구·원통으로 만든 장기가 없음",
+    "오답 글자가 사라지지 않음"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "혈액순환",
+   "url": "play.html?eval=1&lesson=cv.blood_circulation&mode=guide&pace=full&autostart=1",
+   "steps": [
+    "끝까지 진행한다(콘솔에서 await nfEval.finish())"
+   ],
+   "expect": [
+    "심장·폐·온몸으로 물질이 이동",
+    "모세혈관은 개념 장면이라고 표시",
+    "끝나면 전신"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "복습",
+   "url": "play.html?eval=1&reset=1&lesson=mx.lymph&mode=guide&pace=simple&autostart=1",
+   "steps": [
+    "한 번 틀리고 끝까지 푼다",
+    "오답만 다시 풀기",
+    "오답 노트"
+   ],
+   "expect": [
+    "결과 숫자가 실제 풀이와 같음",
+    "맞힌 문제는 오답 노트에서 빠짐"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "휴대전화",
+   "url": "index.html?eval=1#/library",
+   "steps": [
+    "화면 폭을 390으로 줄인다",
+    "콘텐츠를 열어 학습을 끝낸다"
+   ],
+   "expect": [
+    "아래 메뉴",
+    "위 HUD가 겹치지 않음",
+    "입력판이 키보드에 가리지 않음(실기기에서만 확인 가능)"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "설정",
+   "url": "index.html?eval=1&reset=1#/settings",
+   "steps": [
+    "어둡게·품질·움직임 줄이기를 바꾼다",
+    "Atlas와 학습 화면을 연다"
+   ],
+   "expect": [
+    "값이 유지됨"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "정답 노출",
+   "url": "play.html?eval=1&lesson=cv.raas&mode=memory&pace=simple&autostart=1",
+   "steps": [
+    "문제마다 화면 글자를 살핀다(콘솔에서 nfEval.leaks())"
+   ],
+   "expect": [
+    "빈 목록"
+   ]
+  },
+  {
+   "id": "I",
+   "name": "오류: 3D 없음",
+   "url": "play.html?eval=1&nowebgl=1&lesson=cv.raas",
+   "steps": [
+    "화면을 본다"
+   ],
+   "expect": [
+    "이유와 다시 하는 방법",
+    "가짜 모형으로 대체하지 않음"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "오류: 모형 내려받기 실패",
+   "url": "explorer.html?eval=1&fail=models",
+   "steps": [
+    "화면을 본다"
+   ],
+   "expect": [
+    "불러오지 못한 수와 다시 시도"
+   ]
+  }
+ ],
+ "params": {
+  "eval=1": "평가 모드. 기록이 실제 학습과 분리되고 오른쪽 위에 상태 상자와 window.nfEval이 생긴다. 이 탭에서 이어지며 eval=0으로 끈다",
+  "panel=1": "상태 상자를 펼친 채",
+  "reset=1": "평가 기록 비우기",
+  "answers=1": "상태에 정답 포함(노출 검사를 할 때는 쓰지 않는다)",
+  "quality=low": "3D 품질 낮음(느린 환경)",
+  "nowebgl=1": "WebGL이 없는 환경 흉내",
+  "fail=models": "3D 모형 내려받기 실패 흉내",
+  "mode=guide|memory|reasoning": "학습 모드",
+  "pace=full|simple|free": "화면 방식",
+  "autostart=1": "바로 시작",
+  "finish=1": "정답으로 끝까지 자동 진행(결과 화면 확인용)"
+ },
+ "api": {
+  "await nfEval.start(mode, pace)": "학습 시작",
+  "nfEval.state()": "지금 상태(JSON): 문제·진행률·위치·카메라·오류",
+  "await nfEval.answer(\"글자\")": "실제 입력창으로 제출하고 결과를 기다림",
+  "nfEval.answers()": "지금 문제의 허용 정답",
+  "await nfEval.finish()": "남은 문제를 정답으로 끝까지",
+  "nfEval.hint() / pause() / resume() / speed(1~6)": "힌트·일시정지·배속",
+  "nfEval.leaks()": "화면에 정답이 있는지",
+  "nfEval.find(\"콩팥\") / await nfEval.open(id) / nfEval.back()": "Atlas 찾기·이동·이전 위치",
+  "nfEval.reset()": "평가 기록 비우기"
+ },
+ "known_limitations": [
+  "의학 내용·3D 경로는 전문가 검토를 받지 않았다(EXPERT_REVIEWED 0).",
+  "24개 가운데 5개만 처음부터 끝까지 실제 전신 모형이다. 나머지 19개는 전신에서 시작해 확대 개념 모형(절차 생성)으로 들어간다.",
+  "판막·심근 움직임은 교육용 근사다. 혈압·호르몬은 방향과 단순 계산이며 임상 시뮬레이터가 아니다.",
+  "한글 이름에 †가 있으면 검토 대기 후보다.",
+  "실제 휴대전화, 실제 한글 입력기, 화면 읽기 프로그램은 시험하지 않았다.",
+  "RAAS 장면은 그리기 호출이 약 530회라 휴대전화에서 느릴 수 있다."
+ ],
+ "lessons": [
+  {
+   "id": "cv.blood_circulation",
+   "title": "혈액순환: 온몸에서 심장, 폐, 다시 온몸으로",
+   "system": "심혈관계",
+   "questions": 29,
+   "scene": "REAL_BODY",
+   "evidence_sourced": "29/29",
+   "url": "play.html?eval=1&lesson=cv.blood_circulation&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "cv.cardiac_cycle",
+   "title": "심장주기: 판막과 심실의 다섯 단계",
+   "system": "심혈관계",
+   "questions": 6,
+   "scene": "REAL_BODY",
+   "evidence_sourced": "6/6",
+   "url": "play.html?eval=1&lesson=cv.cardiac_cycle&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "cv.hemodynamics",
+   "title": "혈압과 심박출량: 계산과 방향 예측 (생리 상태 엔진)",
+   "system": "심혈관계",
+   "questions": 13,
+   "scene": "REAL_BODY",
+   "evidence_sourced": "13/13",
+   "url": "play.html?eval=1&lesson=cv.hemodynamics&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "cv.baroreflex",
+   "title": "압력수용체 반사: 혈압 감소와 증가 (생리 상태 엔진)",
+   "system": "심혈관계",
+   "questions": 10,
+   "scene": "REAL_BODY",
+   "evidence_sourced": "10/10",
+   "url": "play.html?eval=1&lesson=cv.baroreflex&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "cv.raas",
+   "title": "RAAS: 레닌 → 안지오텐신 → 알도스테론·ADH (생리 상태 엔진)",
+   "system": "심혈관계",
+   "questions": 10,
+   "scene": "REAL_BODY",
+   "evidence_sourced": "10/10",
+   "url": "play.html?eval=1&lesson=cv.raas&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.gas_exchange",
+   "title": "폐환기와 기체 교환: 공기에서 혈액까지",
+   "system": "호흡기계",
+   "questions": 10,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "10/10",
+   "url": "play.html?eval=1&lesson=mx.gas_exchange&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.glucose_absorption",
+   "title": "포도당의 소화·흡수: 위에서 간까지",
+   "system": "소화기계",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "9/9",
+   "url": "play.html?eval=1&lesson=mx.glucose_absorption&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.insulin",
+   "title": "인슐린 작용: 베타세포에서 표적세포까지",
+   "system": "내분비계",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "8/9",
+   "url": "play.html?eval=1&lesson=mx.insulin&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.urine_formation",
+   "title": "소변 생성: 여과·재흡수·분비에서 요관까지",
+   "system": "비뇨기계",
+   "questions": 11,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "11/11",
+   "url": "play.html?eval=1&lesson=mx.urine_formation&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.micturition",
+   "title": "배뇨 반사: 저장에서 배출까지",
+   "system": "비뇨기계",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "9/9",
+   "url": "play.html?eval=1&lesson=mx.micturition&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.lymph",
+   "title": "림프순환: 조직액에서 정맥까지",
+   "system": "림프·면역계",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "4/9",
+   "url": "play.html?eval=1&lesson=mx.lymph&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.muscle_contraction",
+   "title": "골격근 수축: 신경 신호에서 필라멘트 미끄러짐까지",
+   "system": "근육계",
+   "questions": 10,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "9/10",
+   "url": "play.html?eval=1&lesson=mx.muscle_contraction&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.wound_healing",
+   "title": "상처 치유: 응고·염증에서 성숙까지",
+   "system": "외피계",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "9/9",
+   "url": "play.html?eval=1&lesson=mx.wound_healing&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.atherosclerosis",
+   "title": "죽상경화: 정상 동맥에서 복합 병변까지",
+   "system": "심혈관계",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "9/9",
+   "url": "play.html?eval=1&lesson=mx.atherosclerosis&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.hearing",
+   "title": "청각 전달: 바닥막 진동에서 달팽이신경까지",
+   "system": "신경계·감각",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "9/9",
+   "url": "play.html?eval=1&lesson=mx.hearing&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.vision_balance",
+   "title": "감각 전달: 망막의 시각과 안뜰의 평형",
+   "system": "신경계·감각",
+   "questions": 11,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "11/11",
+   "url": "play.html?eval=1&lesson=mx.vision_balance&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.bbb",
+   "title": "혈액뇌장벽: 막히는 길과 지나는 길",
+   "system": "신경계·감각",
+   "questions": 8,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "7/8",
+   "url": "play.html?eval=1&lesson=mx.bbb&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.endocytosis",
+   "title": "세포내이입과 분해: 막에서 리소좀까지",
+   "system": "세포",
+   "questions": 7,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "3/7",
+   "url": "play.html?eval=1&lesson=mx.endocytosis&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.growth_plate",
+   "title": "성장판: 연골내 골화의 다섯 영역",
+   "system": "골격계",
+   "questions": 8,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "0/8",
+   "url": "play.html?eval=1&lesson=mx.growth_plate&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.pituitary_axis",
+   "title": "뇌하수체 축: 시상하부에서 갑상샘까지의 되먹임",
+   "system": "내분비계",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "8/9",
+   "url": "play.html?eval=1&lesson=mx.pituitary_axis&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.reproduction",
+   "title": "생식세포의 이동과 태반 교환",
+   "system": "생식계",
+   "questions": 15,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "14/15",
+   "url": "play.html?eval=1&lesson=mx.reproduction&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "cl.urinary_catheter",
+   "title": "여성 유치도뇨: 해부에서 삽입·관리까지",
+   "system": "간호술기",
+   "questions": 17,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "17/17",
+   "url": "play.html?eval=1&lesson=cl.urinary_catheter&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "rx.antihypertensive",
+   "title": "항고혈압제 작용: 심장·혈관·콩팥에서",
+   "system": "약리",
+   "questions": 14,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "14/14",
+   "url": "play.html?eval=1&lesson=rx.antihypertensive&mode=guide&pace=simple&autostart=1"
+  },
+  {
+   "id": "mx.inflammation",
+   "title": "염증 반응: 혈관반응과 세포반응이 함께",
+   "system": "면역·병태",
+   "questions": 9,
+   "scene": "BODY_THEN_CONCEPT_MODEL",
+   "evidence_sourced": "9/9",
+   "url": "play.html?eval=1&lesson=mx.inflammation&mode=guide&pace=simple&autostart=1"
+  }
+ ],
+ "screens": [
+  [
+   1920,
+   1080
+  ],
+  [
+   1440,
+   900
+  ],
+  [
+   1280,
+   720
+  ],
+  [
+   768,
+   1024
+  ],
+  [
+   390,
+   844
+  ]
+ ],
+ "result_template": {
+  "evaluator": "",
+  "date": "",
+  "environment": {
+   "browser": "",
+   "webgl": "",
+   "viewport": "",
+   "how": "live | screenshots | code"
+  },
+  "scenarios": [
+   {
+    "id": "A",
+    "result": "PASS|PARTIAL|FAIL|BLOCKED|NOT TESTED",
+    "evidence": "본 것·상태 JSON",
+    "problem": ""
+   }
+  ],
+  "areas": [
+   {
+    "id": "anatomy",
+    "score": null,
+    "why": ""
+   }
+  ],
+  "issues": [
+   {
+    "severity": "critical|major|minor",
+    "where": "URL·화면",
+    "steps": [],
+    "expected": "",
+    "actual": "",
+    "suggestion": ""
+   }
+  ],
+  "medical_concerns": [
+   {
+    "where": "",
+    "statement": "",
+    "concern": "",
+    "source": "교재·지침을 적는다. 근거가 없으면 UNVERIFIED"
+   }
+  ],
+  "top3": []
+ }
+}

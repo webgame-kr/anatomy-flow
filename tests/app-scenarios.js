@@ -35,6 +35,7 @@ export async function run() {
   };
   try {
     KEYS.forEach((k) => localStorage.removeItem(k));
+    sessionStorage.removeItem('nurseflow.library');      // 탐색 조건(탭에서 기억)을 물려받지 않게
     // 1 빈 저장: 가짜 기록이 없다
     await open('/index.html#/home');
     ok('홈이 그려짐', await until(() => app().querySelector('h1') && app().innerText.length > 40, 8000));

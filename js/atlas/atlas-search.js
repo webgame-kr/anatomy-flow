@@ -91,7 +91,7 @@ export function createAtlasSearch({ E, state, learning, input, list, onMechanism
     state.addSearch(input.value);
     list.innerHTML = '';
     input.blur();
-    if (it.kind === 'structure') { E.manager.select(it.id); if (E.anatomy.status(it.id) !== 'MISSING') await E.manager.focus(it.id); return; }
+    if (it.kind === 'structure') { await E.atlas.visit(it.id); return; }
     if (it.kind === 'micro') { location.href = `explorer.html?scene=micro&id=${encodeURIComponent(it.id)}`; return; }
     if (it.kind === 'mechanism') { onMechanism(it.id); return; }
     onConcept(it.rec);

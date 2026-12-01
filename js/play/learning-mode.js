@@ -31,6 +31,7 @@ export function createLearningMode(id = 'guide') {
     get id() { return mode; },
     get info() { return MODES[mode]; },
     resetQuestion() { revealed.clear(); },
+    isRevealed: (id) => revealed.has(id),
     reveal(nodeIds) { for (const n of nodeIds) revealed.add(n); },
 
     // 이 노드의 이름을 보여도 되는가 (라벨, 진행 목록, Hover)

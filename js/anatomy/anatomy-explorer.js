@@ -28,6 +28,7 @@ import { composePaths } from './path-composer.js';
 // STEP 05-E Anatomy Atlas
 import { createAtlasState } from '../atlas/atlas-state.js';
 import { createAtlasUI } from '../atlas/atlas-ui.js';
+import { createAtlasShell } from '../atlas/atlas-shell.js';
 import { createInfoPanel } from '../atlas/info-panel.js';
 import { createAtlasSearch, SYSTEM_KO } from '../atlas/atlas-search.js';
 import { createRouteExplorer } from '../atlas/route-explorer.js';
@@ -91,7 +92,7 @@ function fatal(title, body) {
 // ---------- 엔진 조립 ----------
 const gl = checkWebGL();
 if (!gl.ok) {
-  fatal('이 환경에서는 3D 화면을 표시할 수 없습니다', `${gl.reason}<br>최신 Chrome, Edge, Safari, Firefox에서 하드웨어 가속을 켜고 열어 주세요.`);
+  fatal('이 환경에서는 3D 화면을 표시할 수 없습니다', `${gl.reason}<br>최신 Chrome, Edge, Safari, Firefox에서 하드웨어 가속을 켜고 열어 주세요.<br><br><button type="button" onclick="location.reload()">다시 시도</button> <a href="index.html#/home">홈으로</a>`);
 } else {
   try {
     boot();
@@ -452,6 +453,7 @@ function buildAtlas(e) {
     onQuiz: (o) => e.quiz.open(o), onOrganFocus: (id) => e.atlas.organFocus(id) });
   e.routeUI = createRouteExplorer({ E: e, state: e.state, log, banner: e.atlas.banner });
   e.atlas.setRouteUI(e.routeUI);
+  e.shell = createAtlasShell({ E: e });
   e.demos = createMotionDemos({ E: e, banner: e.atlas.banner, log });
   e.demos.load().catch(() => {});
   if (e.learning) {

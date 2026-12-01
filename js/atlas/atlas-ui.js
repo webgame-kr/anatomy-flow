@@ -472,6 +472,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     for (const r of related) { const rs = anatomy.get(r); if (rs && !anatomy.objectIdsOf(r).length) for (const a of rs.asset_ids) await manager.ensureAsset(a); }
     const keep = [...anatomy.meshesOf(id), ...related.flatMap((r) => anatomy.meshesOf(r))];
     materials.clearIsolation();
+    materials.setGhostOpacity(0.016);      // 가까이서 보면 여러 겹이 겹치므로 더 옅게
     materials.ghostSet(keep, `organ:${id}`);
     for (const r of related) for (const oid of anatomy.objectIdsOf(r)) materials.setHighlight(oid, 'event', true);
     organFocusOn = { id, related };
@@ -482,6 +483,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     if (!organFocusOn) return;
     for (const r of organFocusOn.related) for (const oid of anatomy.objectIdsOf(r)) materials.setHighlight(oid, 'event', false);
     materials.clearGhost();
+    materials.setGhostOpacity(0.045);
     organFocusOn = null;
     banner(null);
   }
@@ -606,6 +608,8 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
   controls.autoRotateSpeed = 0.6;
   controls.autoRotate = !!st.autoRotate && !reducedOn;
   $('set-autorotate').addEventListener('change', (ev) => { state.setSetting('autoRotate', ev.target.checked); controls.autoRotate = ev.target.checked; });
+  $('set-searchghost').checked = st.searchGhost !== false;
+  $('set-searchghost').addEventListener('change', (ev) => state.setSetting('searchGhost', ev.target.checked));
   E.selection.setSeeThrough(0.5);
   $('set-seethrough').addEventListener('change', (ev) => E.selection.setSeeThrough(ev.target.checked ? 0.5 : 0));
 
@@ -622,6 +626,9 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
 
   return {
     tick, renderMulti, compareHtml, pairOf: () => { const c = manager.scene && manager.scene.compare; return c ? pairs.find((k) => k.normal === manager.scene.micro.id && k.pathology === c.def.micro.id) : null; }, renderCrumbs, renderPresets, renderSaved, showTab, organFocus, clearOrganFocus, resetAll, banner, applyPreset, openPanel, pushNav,
+    // STEP 07-B: 검색·메뉴에서 구조로 가기(확대 + 주변 투명), 이전 위치로(투명도까지 되돌림)
+    async visit(id) { if (!anatomy.has(id)) return; manager.select(id); if (anatomy.status(id) === 'MISSING') { banner('이 구조의 3D 모형은 아직 없습니다. 정보만 볼 수 있습니다.', 3000); return; } if (state.data.settings.searchGhost === false) { pushNav(); await manager.focus(id); } else await organFocus(id); },
+    back() { clearOrganFocus(); materials.clearIsolation(); backNav(); },
     setRouteUI(r) { routeUI = r; },
     setHomeDistance() { homeDist = viewport.camera.position.distanceTo(controls.target); },
     // 3D 클릭을 가상 해부가 먼저 쓰는지

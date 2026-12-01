@@ -28,7 +28,7 @@ main.phone iframe { width: 390px; height: min(844px, 100%); border-radius: 8px; 
 <body>
 <header>
   <b>디자인 시안 비교</b>
-  <div class="seg" id="seg-c" role="group" aria-label="시안"><button data-c="clinical">A Clinical Atlas</button><button data-c="immersive">B Immersive Flow</button><button data-c="modern">C Modern Learning</button></div>
+  <div class="seg" id="seg-c" role="group" aria-label="시안"><button data-c="clinical">A Clinical Atlas</button><button data-c="immersive">B Immersive Flow</button><button data-c="modern">C Modern Learning</button><button data-c="unified">D Unified Scientific Immersion</button></div>
   <div class="seg" id="seg-s" role="group" aria-label="화면"><button data-s="home">홈</button><button data-s="library">탐색</button><button data-s="lesson/cv.raas">상세</button><button data-s="atlas">Atlas</button><button data-s="organ/ana.kidney">장기</button><button data-s="flow/cv.raas">학습</button><button data-s="result">결과</button></div>
   <div class="seg" id="seg-d" role="group" aria-label="크기"><button data-d="desk">PC</button><button data-d="phone">스마트폰</button></div>
   <a id="open" target="_blank" rel="noopener">새 탭에서 열기</a>
@@ -42,7 +42,9 @@ try { Object.assign(st, JSON.parse(sessionStorage.getItem('proto.cmp') || '{}'))
 const q = new URLSearchParams(location.search); for (const k of ['c', 's', 'd']) if (q.get(k)) st[k] = q.get(k);
 function apply(reload) {
   for (const [id, k] of [['seg-c', 'c'], ['seg-s', 's'], ['seg-d', 'd']]) for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset[k] === st[k]));
-  const url = `${st.c}/index.html#/${st.s}`;
+  // D = 지금 운영 화면(평가 모드라 실제 기록과 분리된다)
+  const D = { home: '../index.html?eval=1#/home', library: '../index.html?eval=1#/library', 'lesson/cv.raas': '../index.html?eval=1#/lesson/cv.raas', atlas: '../explorer.html?eval=1&shell=1', 'organ/ana.kidney': '../explorer.html?eval=1&shell=1&focus=ana.kidney&mode=ghost', 'flow/cv.raas': '../play.html?eval=1&lesson=cv.raas&mode=guide&pace=full&autostart=1', result: '../play.html?eval=1&lesson=mx.lymph&mode=guide&pace=simple&autostart=1&finish=1' };
+  const url = st.c === 'unified' ? D[st.s] || D.home : `${st.c}/index.html#/${st.s}`;
   $('m').classList.toggle('phone', st.d === 'phone');
   $('open').href = url;
   if (reload) { $('f').src = 'about:blank'; setTimeout(() => { $('f').src = url; }, 30); }

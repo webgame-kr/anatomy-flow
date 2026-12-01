@@ -6,7 +6,10 @@
   <title>NURSE FLOW · Play</title>
   <script src="js/demo-storage.js"></script>
   <script src="js/theme.js"></script>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/explorer.css">
@@ -24,15 +27,15 @@
 <body class="play">
   <header class="pl-top">
     <a id="pl-back" class="pl-back" href="index.html#/library" aria-label="나가기">←</a>
-    <button id="tg-flow" type="button" class="only-mobile" aria-label="진행 패널">진행</button>
+    <button id="tg-flow" type="button" class="only-mobile" aria-label="기전 흐름 패널" aria-expanded="false">흐름</button>
     <div class="brand"><b>NURSE FLOW</b><span id="pl-system">-</span></div>
-    <div class="pl-title"><span id="pl-lesson">-</span><span id="pl-mode" class="pill">-</span><span class="pl-prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100"><i id="pl-prog"></i></span><span id="pl-count" class="pl-count"></span></div>
+    <div class="pl-title"><span id="pl-lesson">-</span><span id="pl-loc" class="pl-loc" aria-hidden="true"></span><span id="pl-mode" class="pill">-</span><span class="pl-prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100"><i id="pl-prog"></i></span><span id="pl-count" class="pl-count"></span></div>
     <div class="pl-actions">
       <button id="btn-pause" type="button" disabled>일시정지</button>
       <button id="btn-settings" type="button" aria-expanded="false">설정</button>
       <a id="btn-atlas" class="btn" href="explorer.html" hidden>← Atlas로 돌아가기</a>
       <button id="btn-end" type="button" disabled>학습 종료</button>
-      <button id="tg-stats" type="button" class="only-mobile" aria-label="학습 정보">정보</button>
+      <button id="tg-stats" type="button" class="only-mobile" aria-label="학습 정보 패널" aria-expanded="false">정보</button>
     </div>
     <div id="settings" class="settings pl-settings" hidden>
       <label>카메라
@@ -129,6 +132,15 @@
     </div>
   </div>
 
+  <!-- 학습 종료 확인 -->
+  <div id="ov-end" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="end-h">
+    <div class="card small">
+      <h2 id="end-h">학습을 끝낼까요?</h2>
+      <p class="note">지금까지의 기록을 저장합니다. 이어서 할 수 있는 자리도 남습니다.</p>
+      <div class="row btns"><button id="btn-end-no" type="button" class="primary">계속하기</button><button id="btn-end-yes" type="button">끝내고 결과 보기</button></div>
+    </div>
+  </div>
+
   <!-- 일시정지 -->
   <div id="ov-pause" class="overlay" hidden>
     <div class="card small">
@@ -143,7 +155,7 @@
     <div class="card small">
       <h2>진행할 수 없습니다</h2>
       <p id="err-text"></p>
-      <div class="row btns" id="err-btns"><button id="btn-retry" type="button" class="primary">이동 다시 시도</button><button id="btn-recover" type="button">마지막 정상 위치로</button><button id="btn-err-restart" type="button">처음부터</button></div>
+      <div class="row btns" id="err-btns"><button id="btn-retry" type="button" class="primary">이동 다시 시도</button><button id="btn-recover" type="button">마지막 정상 위치로</button><button id="btn-err-restart" type="button">처음부터</button><a class="btn" href="index.html#/library">목록으로</a></div>
     </div>
   </div>
 

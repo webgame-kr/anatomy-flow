@@ -40,6 +40,7 @@ export function createAtlasState({ storage = safeStorage() } = {}) {
   const redo = [];
   // 탐색 이력(선택·카메라) — 이전 관찰 위치 복원
   const nav = [];
+  const navFns = new Set();
 
   function load() {
     try {
@@ -113,8 +114,10 @@ export function createAtlasState({ storage = safeStorage() } = {}) {
     get canRedo() { return redo.length > 0; },
     clearHistory() { undo.length = 0; redo.length = 0; },
     // 탐색 이력
-    pushNav(entry) { nav.push(entry); if (nav.length > 30) nav.shift(); },
-    popNav() { return nav.pop() || null; },
+    pushNav(entry) { nav.push(entry); if (nav.length > 30) nav.shift(); for (const f of navFns) f(); },
+    popNav() { const n = nav.pop() || null; for (const f of navFns) f(); return n; },
+    navCount: () => nav.length,
+    onNav(f) { navFns.add(f); },
     get navDepth() { return nav.length; },
     // 계통별 관찰 진행률 — 분모는 "그 계통에서 모델이 있는 구조 수"(호출 쪽이 넘긴다). 모델 확보율과 다르다.
     progress(totalsBySystem) {

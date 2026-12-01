@@ -316,6 +316,9 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     e.anchors.load(anchors);
     e.anchors.setVisible(false);
     const ms = await e.manager.start();
+    // STEP 07-B: 모형을 못 불러오면 한 번 더 받아 보고, 그래도 안 되면 멈춘다(빈 화면이나 다른 모형으로 학습하지 않는다)
+    if (e.manager.failedAssets().length) await e.manager.retryFailed();
+    if (e.manager.failedAssets().length) throw new Error(`3D 모형 ${e.manager.failedAssets().length}개를 내려받지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.`);
     // STEP 06-C: Atlas와 같은 용어 데이터로 이름표를 보인다(정답 판정과는 무관)
     if (!e.terms) { e.terms = createTerminology(); await Promise.race([e.terms.load(), new Promise((r) => setTimeout(r, 3000))]); e.terms.setMode(e.termMode || 'both'); }
     e.terms.apply(e.anatomy);

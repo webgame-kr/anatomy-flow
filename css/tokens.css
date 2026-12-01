@@ -1,28 +1,35 @@
-/* NURSE FLOW 3D 공통 디자인 토큰 (STEP 07-A 통합: 홈·탐색·상세·기록 = C, Atlas = A, 기전 학습 = B)
-   - 화면마다 색 이름을 새로 만들지 않고 여기 값만 쓴다. 다크는 data-theme="dark" 하나로 바꾼다(js/theme.js).
-   - 기전 학습(play.html)은 3D 몰입을 위해 밝기 설정과 관계없이 어두운 값을 쓴다. */
+/* NURSE FLOW 공통 디자인 토큰 (STEP 07-B Scientific Immersion)
+   - 홈·탐색·결과(C), Atlas(A), 기전 학습(B)이 같은 바탕·강조색을 쓴다. 화면마다 색 이름을 새로 만들지 않는다.
+   - 강조색(초록)은 조작에만 쓴다. 조직 색(동맥 빨강·정맥 파랑·신경 노랑)과 섞지 않는다.
+   - 다크는 data-theme="dark" 하나로 바꾼다(js/theme.js). 기전 학습은 3D를 위해 늘 어두운 값(--b-*)이다. */
 :root {
-  --c-bg: #f8f6f1; --c-side: #f0ede6; --c-surface: #ffffff; --c-elevated: #ffffff; --c-line: #dedad0;
-  --c-primary: #476f91; --c-primary-soft: #e6edf3; --c-on-primary: #ffffff;
-  --c-text: #303b40; --c-text-2: #4a565c; --c-muted: #62696d;
-  --c-ok: #2f6b4a; --c-warn: #8a5a14; --c-bad: #a83f38; --c-focus: #b06a1e; --c-media: #22292f;
+  --c-bg: #f5f5f1; --c-side: #ecede7; --c-surface: #ffffff; --c-elevated: #ffffff; --c-line: #d8dad2;
+  --c-primary: #356e60; --c-primary-soft: #e3ece7; --c-on-primary: #ffffff;
+  --c-text: #26332f; --c-text-2: #43514c; --c-muted: #5b6964;
+  --c-ok: #2f6b4a; --c-warn: #85560f; --c-bad: #a83f38; --c-focus: #b06a1e; --c-media: #10151b;
+  --c-scrim: rgba(16, 21, 27, .46);
   --f-sans: "Pretendard Variable", Pretendard, Inter, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-  --t-s: 12.5px; --t-m: 15px; --t-l: 17px; --t-xl: 25px;
+  --t-s: 12.5px; --t-m: 15px; --t-l: 17px; --t-xl: 23px;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px;
-  --r-s: 4px; --r-m: 8px;
-  --m-fast: 140ms; --m-mid: 220ms;
-  --z-panel: 10; --z-hud: 20; --z-nav: 30; --z-dialog: 50;
+  --r-s: 3px; --r-m: 5px;
+  --shadow-pop: 0 6px 22px rgba(16, 21, 27, .16);
+  --m-fast: 120ms; --m-mid: 180ms; --m-slow: 220ms; --ease: cubic-bezier(.2, .7, .3, 1);
+  --z-panel: 10; --z-hud: 20; --z-nav: 30; --z-pop: 40; --z-dialog: 50; --z-toast: 60;
   --rail: 64px; --rail-open: 208px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --c-bg: #171b1f; --c-side: #1d2227; --c-surface: #20262b; --c-elevated: #283037; --c-line: #384149;
-  --c-primary: #8fb3cf; --c-primary-soft: #26333d; --c-on-primary: #10212d;
-  --c-text: #e4e8e9; --c-text-2: #c3cbce; --c-muted: #9aa5aa;
-  --c-ok: #8fd3b1; --c-warn: #e6c27a; --c-bad: #f0a090; --c-focus: #f0b44c; --c-media: #12161a;
+  --c-bg: #10151b; --c-side: #151b22; --c-surface: #1b232b; --c-elevated: #232d36; --c-line: #33404a;
+  --c-primary: #a4ccbb; --c-primary-soft: #22322f; --c-on-primary: #10201a;
+  --c-text: #e7edef; --c-text-2: #c4cfd3; --c-muted: #97a6ae;
+  --c-ok: #8fd3b1; --c-warn: #e6c27a; --c-bad: #f0a090; --c-focus: #f0b44c; --c-media: #0c1116;
+  --c-scrim: rgba(0, 0, 0, .55);
+  --shadow-pop: 0 6px 22px rgba(0, 0, 0, .4);
   color-scheme: dark;
 }
-/* 기전 학습(B) */
+/* 기전 학습 */
 :root {
-  --b-bg: #10151b; --b-side: #191f27; --b-surface: #222c35; --b-line: #35424b; --b-primary: #a4ccbb; --b-on-primary: #10201a; --b-text: #e7edef; --b-muted: #91a1aa; --b-glass: rgba(16, 21, 27, .82);
+  --b-bg: #10151b; --b-side: #171e26; --b-surface: #1b232b; --b-line: #35424b; --b-primary: #a4ccbb; --b-on-primary: #10201a; --b-text: #e7edef; --b-muted: #97a6ae; --b-glass: rgba(16, 21, 27, .86);
 }
+@media (prefers-reduced-motion: reduce) { :root { --m-fast: 0ms; --m-mid: 0ms; --m-slow: 0ms; } }
+:root[data-motion="reduce"] { --m-fast: 0ms; --m-mid: 0ms; --m-slow: 0ms; }

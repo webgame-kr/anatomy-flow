@@ -6,6 +6,7 @@ const I = {
   records: '<path d="M5 20V11m7 9V5m7 15v-6"/>', settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
   find: '<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>', fold: '<path d="M4 5h16v14H4zM10 5v14"/>',
 };
+export const MARK = '<svg class="nf-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 50V24c0-9 11-10 14-1l5 18c3 9 13 8 13-1V14"/><circle cx="32" cy="32" r="6"/></svg>';
 const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 export const NAV = [['home', '홈', 'index.html#/home'], ['atlas', '해부학 Atlas', 'explorer.html'], ['library', '기전 학습', 'index.html#/library'], ['quiz', '문제 풀이', 'explorer.html?quiz=1'], ['wrong', '오답 노트', 'index.html#/wrong'], ['records', '학습 기록', 'index.html#/records'], ['settings', '설정', 'index.html#/settings']];
 const BOTTOM = ['home', 'library', 'atlas', 'wrong', 'records'];
@@ -16,7 +17,7 @@ export function mountShell({ current, onSearch = null }) {
     rail = document.createElement('nav'); rail.id = 'nf-rail'; rail.className = 'nf-rail'; rail.setAttribute('aria-label', '주 메뉴');
     const bottom = document.createElement('nav'); bottom.id = 'nf-bottom'; bottom.className = 'nf-bottom'; bottom.setAttribute('aria-label', '아래 메뉴');
     document.body.prepend(rail); document.body.append(bottom);
-    rail.innerHTML = `<button class="nf-fold" type="button" aria-label="메뉴 펼치기" aria-expanded="false">${svg('fold')}<span>NURSE FLOW 3D</span></button><button class="nf-find" type="button">${svg('find')}<span>검색</span></button>${NAV.map(([k, n, h]) => `<a data-k="${k}" href="${h}" title="${n}">${svg(k)}<span>${n}</span></a>`).join('')}`;
+    rail.innerHTML = `<button class="nf-fold" type="button" aria-label="메뉴 펼치기" aria-expanded="false">${svg('fold')}<span>${MARK}NURSE FLOW</span></button><button class="nf-find" type="button">${svg('find')}<span>검색</span><kbd>Ctrl K</kbd></button>${NAV.map(([k, n, h]) => `<a data-k="${k}" href="${h}" title="${n}">${svg(k)}<span>${n}</span></a>`).join('')}`;
     bottom.innerHTML = BOTTOM.map((k) => { const x = NAV.find((y) => y[0] === k); return `<a data-k="${k}" href="${x[2]}">${svg(k)}<span>${x[1].replace('해부학 ', '').replace('기전 ', '').replace('학습 기록', '기록').replace(' 노트', '')}</span></a>`; }).join('');
     const fold = rail.querySelector('.nf-fold');
     const open = (on) => { document.body.classList.toggle('rail-open', on); fold.setAttribute('aria-expanded', String(on)); fold.setAttribute('aria-label', on ? '메뉴 접기' : '메뉴 펼치기'); window.dispatchEvent(new Event('resize')); };

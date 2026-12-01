@@ -5,6 +5,7 @@
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   function apply() {
     const t = read().theme || 'light';
+    try { const a = JSON.parse(localStorage.getItem('nurseflow.atlas.v1') || '{}'); if (a && a.settings && a.settings.reducedMotion) document.documentElement.dataset.motion = 'reduce'; } catch (e) { /* 없음 */ }
     document.documentElement.dataset.theme = t === 'system' ? (mq.matches ? 'dark' : 'light') : t === 'dark' ? 'dark' : 'light';
   }
   window.nfApp = {
