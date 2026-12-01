@@ -3,7 +3,7 @@
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ANIM = json.load(open(os.path.join(HERE, '..', '..', 'content', 'animations', 'cardiac-concept.json'), encoding='utf-8'))
+ANIM = json.load(open(os.path.join(HERE, '..', '..', 'content', 'animations', 'cardiac-body.json'), encoding='utf-8'))
 PH = {p['phase_key']: p for p in ANIM['phases']}
 ALL_CLOSED = {'valve.tricuspid': 'CLOSED', 'valve.mitral': 'CLOSED', 'valve.pulmonary': 'CLOSED', 'valve.aortic': 'CLOSED'}
 
@@ -77,15 +77,18 @@ for i in range(len(order) - 1):
     edges.append({'edge_id': 'e.' + a.split('.')[-1] + '_' + b.split('.')[-1], 'source_node': a, 'target_node': b, 'transition_type': 'jump',
                   'checkpoint_id': '', 'timeline_id': tl[b], 'duration': 600})
 
-doc = {'version': 2, 'id': 'cv.cardiac_cycle', 'content_version': '0.1.0', 'title': '심장주기: 판막과 심실의 다섯 단계', 'system': 'cardiovascular',
-       'scene': {'type': 'anatomy', 'url': 'content/anatomy/cardiovascular/scene.json', 'animations': 'content/animations/cardiac-concept.json', 'start_scale': 'concept.cardiac'},
+SITE = {'n.cc.filling': 'cv.valve.mitral', 'n.cc.atrial': 'cv.left_atrium', 'n.cc.ivc': 'cv.left_ventricle', 'n.cc.eject': 'cv.valve.aortic', 'n.cc.ivr': 'cv.left_ventricle'}
+for n in nodes:
+    if n['node_id'] in SITE:
+        n['anatomical_id'] = SITE[n['node_id']]
+doc = {'version': 2, 'id': 'cv.cardiac_cycle', 'content_version': '0.2.0', 'title': '심장주기: 판막과 심실의 다섯 단계', 'system': 'cardiovascular',
+       'scene': {'type': 'anatomy', 'url': 'content/anatomy/cardiovascular/scene-flagship.json', 'animations': 'content/animations/cardiac-body.json'},
        'actor_id': 'rbc_01', 'start': 'n.cc.start', 'max_steps': 20, 'options': {'ignore_spaces': True},
        'variables': {'phase': '시작 전', 'atria': '-', 'ventricles': '-', 'av_valves': '-', 'semilunar_valves': '-', 'flow': '-'},
        'variable_labels': {'phase': '심장주기 단계', 'atria': '심방', 'ventricles': '심실', 'av_valves': '방실판막', 'semilunar_valves': '반월판막', 'flow': '혈액 이동'},
        'initial_visual_state': ALL_CLOSED,
-       'verification_note': ('심장주기 개념 모델(CONCEPTUAL)이다. 원본 해부 모델(BodyParts3D)에는 심실 근육 벽·심실중격이 없고 판막 첨판도 움직일 수 없어 직접 만든 단순 형태로 보여 준다. '
-                             '단계 구분과 판막 상태는 강의자료(HA6 p5 그림, 교재 p614)를 따랐지만, 모양·크기·단계 시간은 교육용 값이며 실제 압력·용적·혈류역학 계산이 아니다. '
-                             '실제 모델 보기에서는 판막을 색으로만 표시한다.'),
+       'verification_note': ('심장·혈관은 실제 전신 모형(BodyParts3D)이다. 판막 열림·닫힘은 첨판 경첩 회전, 심실 수축은 벽을 안쪽으로 당기는 교육용 근사다. 심방 수축과 등용적 단계는 모양을 바꾸지 않고 강조로만 보인다. '
+                             '단계 구분과 판막 상태는 강의자료(HA6 p5 그림, 교재 p614)를 따랐지만 단계 시간은 교육용 값이며 실제 압력·용적·혈류역학 계산이 아니다.'),
        'lecture_check_note': 'lecture_check: 쪽 번호와 일치 여부만 적는다. HA6 건강사정 6장, 교재 성인간호학 상권.',
        'source': '직접 작성. 강의자료와 대조: HA6 p5·p17·p19, 교재 p614, 산소화요구 p7. 문장을 옮기지 않았다.',
        'complete': {'node': 'n.cc.ivr'}, 'nodes': nodes, 'edges': edges}

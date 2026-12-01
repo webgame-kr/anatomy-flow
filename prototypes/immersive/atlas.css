@@ -1,0 +1,13 @@
+/* Atlas(explorer.html)에 입히는 시안 B 모양: 3D 전체 화면 + 떠 있는 패널 */
+body.atlas { --bg: #10151b; --surface: #191f27; --surface-2: #222c35; --line: #35424b; --text: #e7edef; --muted: #91a1aa; --accent: #a4ccbb; --accent-soft: #27343a; --viewport-bg: #10151b; --viewport-panel: rgba(25, 31, 39, .9); --viewport-ink: #e7edef; --viewport-line: #35424b; --label-bg: rgba(25, 31, 39, .92); --radius: 4px; color: #e7edef; }
+.at-top .brand, .at-nav { display: none !important; }
+.at-top { position: absolute; left: 12px; top: 64px; width: 290px; border: 1px solid #35424b; border-radius: 6px; min-height: 44px; z-index: 12; background: rgba(25, 31, 39, .92); flex-wrap: wrap; }
+.at-search { flex: 1 1 100%; } .at-search input { border-radius: 4px; color: #e7edef; }
+.at-top button, .at-top .btn { background: #222c35; color: #e7edef; border-color: #35424b; }
+.ex-work { grid-template-columns: 1fr !important; position: relative; }
+#ex-left, #ex-right { position: absolute; top: 172px; bottom: 100px; width: 290px; z-index: 6; background: rgba(25, 31, 39, .92); border: 1px solid #35424b; border-radius: 6px; }
+#ex-left { left: 12px; }
+#ex-right { right: 12px; top: 64px; }
+#ex-left button, #ex-right button, #ex-left input, #ex-right input { background: #222c35; color: #e7edef; border-color: #35424b; }
+.a-label { background: rgba(25, 31, 39, .9) !important; color: #e7edef !important; }
+@media (max-width: 900px) { #ex-left:not(.open), #ex-right:not(.open) { display: none; } .at-top { left: 8px; right: 8px; width: auto; top: 54px; } }

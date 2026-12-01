@@ -18,6 +18,26 @@
 | bp3d-cv-aorta | 5 | cv.blood_circulation, cv.cardiac_cycle, cv.hemodynamics, cv.baroreflex, cv.raas |
 | bp3d-cv-vena-cava | 5 | cv.blood_circulation, cv.cardiac_cycle, cv.hemodynamics, cv.baroreflex, cv.raas |
 | bp3d-cv-pulmonary-vessels | 5 | cv.blood_circulation, cv.cardiac_cycle, cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-cv-systemic-vessels | 5 | cv.blood_circulation, cv.cardiac_cycle, cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-cv-heart-v2-regions | 5 | cv.blood_circulation, cv.cardiac_cycle, cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-cv-heart-v2-valves-rig | 5 | cv.blood_circulation, cv.cardiac_cycle, cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-urinary-whole | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-endocrine-whole | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-digestive-abdomen | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| za-resp-lung-lobes | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-nervous-head-neck-brain-left | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-nervous-head-neck-brain-right1 | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-nervous-head-neck-brain-mid | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| za-nervous-peripheral | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-cardiovascular-abdomen-arteries | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-cardiovascular-abdomen-arteries-composite | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-cardiovascular-abdomen-veins | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| bp3d-cardiovascular-head-neck-arteries | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| micro-fu-renal-corpuscle | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| micro-fu-adrenal-cortex | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| micro-fu-nephron | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| micro-fu-pituitary | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
+| micro-fu-vessel-walls | 3 | cv.hemodynamics, cv.baroreflex, cv.raas |
 | mem.plasma_membrane_transport | 2 | mx.glucose_absorption, mx.insulin |
 | fu.nephron | 2 | mx.urine_formation, rx.antihypertensive |
 | fu.bladder_section | 2 | mx.micturition, cl.urinary_catheter |

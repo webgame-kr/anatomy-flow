@@ -1,0 +1,36 @@
+/* 학습 화면(play.html)에 입히는 시안 C 모양: 3D 옆에 문제 풀이 칸. 한 번에 문제 하나 */
+body.play { --bg: #f8f6f1; --surface: #fff; --line: #dedad0; --text: #303b40; --muted: #666e72; --accent: #476f91; --accent-soft: #e6edf3; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; }
+.pl-top, .pl-side { display: none; }
+.pl-work { grid-template-columns: minmax(0, 1fr) 400px !important; grid-template-rows: minmax(0, 1fr) !important; }
+.pl-view { grid-column: 1 !important; grid-row: 1; margin: 12px 0 12px 12px; border-radius: 8px; overflow: hidden; }
+.pl-typing { grid-column: 2 !important; grid-row: 1; padding: 34px 30px !important; border: 0; background: none; display: flex; flex-direction: column; overflow: auto; }
+.q-lines li { font-size: 20px; line-height: 1.5; font-weight: 600; text-wrap: pretty; }
+.q-lines .ans { display: block; margin: 8px 0 0; font-size: 15px; }
+.q-lines .tip, .q-lines .hint { font-size: 14px; font-weight: 400; margin-top: 8px; }
+.q-row { flex-wrap: wrap; margin-top: 14px; }
+.q-row input { flex: 1 1 100%; border-radius: 8px; padding: 13px 14px; background: #fff; }
+.q-row button { flex: 1; border-radius: 8px; min-height: 44px; }
+.feedback { font-size: 15px; margin-top: 12px; line-height: 1.5; }
+.q-panel { display: grid; gap: 8px; }
+.q-panel button { border-radius: 8px; padding: 11px 14px; text-align: left; }
+.vp-right { right: auto; left: 12px; top: auto; bottom: 30px; width: 330px; max-height: 42%; }
+.vp-right .explain, .st-hud { background: rgba(255, 255, 255, .94); color: #303b40; }
+.vp-right .explain .ex-h { color: #303b40; }
+.vp-right .explain p, .vp-right .explain .note { color: #4a565c; }
+.vp-right .explain .vs, .hud-t { color: #666e72; }
+.hud-i { background: #eee9df; }
+.vp-right .q-why li.ok { color: #2f6b4a; }
+.pl-view canvas.minimap { left: auto; right: 10px; top: 10px; bottom: auto; width: 64px !important; height: 132px !important; }
+.cine-bar { right: 12px; }
+.scale-ind { display: none; }
+.play .credits { left: auto; right: 10px; bottom: 3px; max-width: 40%; }
+@media (max-width: 860px) {
+  .pl-work { grid-template-columns: 1fr !important; grid-template-rows: minmax(0, 1fr) auto !important; }
+  .pl-view { margin: 0; border-radius: 0; }
+  .pl-typing { grid-column: 1 !important; grid-row: 2; padding: 14px 16px 16px !important; }
+  .q-lines li { font-size: 16px; }
+  .q-row { margin-top: 8px; }
+  .q-row input { flex: 1 1 60%; }
+  .vp-right { width: 62%; bottom: 30px; left: 6px; }
+}
+.q-row button { justify-content: center; }

@@ -32,7 +32,7 @@ export function whyOf(candidates, value) {
       const bad = q.choices.filter((x) => picked.includes(x.text) && !x.correct);
       if (bad.length) return bad.map((x) => `${x.text}: ${x.why}`).join(' / ');
       const miss = q.choices.filter((x) => x.correct && !picked.includes(x.text)).length;
-      if (picked.length && miss) return `고른 것은 맞지만 ${miss}개가 빠졌습니다.`;
+      if (picked.length && miss && picked.every((x) => q.choices.some((c) => c.text === x))) return `고른 것은 맞지만 ${miss}개가 빠졌습니다.`;
     }
     if (q.input === 'order' && v.includes('>')) {
       const got = v.split('>').map((s) => s.trim());

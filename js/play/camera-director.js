@@ -5,6 +5,7 @@
 // - 구조 역할: PRIMARY(지금 대상) · SECONDARY(직접 관련) · CONTEXT(위치 파악) · OCCLUDING(앞을 가림) · IRRELEVANT. 보이기만 바꾼다(생리 상태 아님).
 
 import * as THREE from 'three';
+import { createBodyShots } from './body-shots.js';
 
 const URL = 'content/cinema/lessons.json';
 // 무대 세기 [고스트, 실체]. f = 집중 장기, c = 함께 볼 장기, sys = 이 학습의 묶음(혈관 등)
@@ -31,6 +32,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
   let auto = true;              // 자동 카메라(설정)
   let userTook = false;         // 사용자가 직접 돌리는 중
   let token = 0;                // 새 연출·재시작이 올린다: 이전 연출은 멈춘다
+  let nextNode = null;
   let place = null;             // 지금 보는 장기 키
   let shownModel = null;
   let canName = () => true;
@@ -67,10 +69,12 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
       const want = new Set([L.start]);
       for (const n of Object.values(L.nodes || {})) for (const k of [n.focus, n.insert, ...(n.context || [])]) if (k) want.add(k);
       for (const k of Object.values(L.models || {})) want.add(k);
-      const organs = [...want].filter((k) => !(k === 'heart' && L.kind !== 'models'));
+      const owned = new Set(L.kind === 'body' && engine.sceneInfo && engine.sceneInfo.def.body_owned ? engine.sceneInfo.def.body_owned : []);
+      const organs = [...want].filter((k) => k && !owned.has(k) && !(k === 'heart' && L.kind !== 'models'));
+      if (L.kind === 'body') shots.load(L, cfg);
       prepared = (async () => {
         await stage.prepare([...need, ...organs], { low: lowQuality });
-        await stage.prepare(['skeleton', ...(lowQuality ? [] : BASE_ORGANS)], { low: lowQuality });
+        await stage.prepare(['skeleton', ...(lowQuality ? [] : [...BASE_ORGANS, ...(L.kind === 'body' ? ['brain'] : [])].filter((k) => !owned.has(k)))], { low: lowQuality });
       })().catch((err) => log(`전신 무대 준비 실패(학습에는 영향 없음): ${err.message}`, 'warn'));
       // 처음 화면에 필요한 조각만 잠깐 기다린다
       await Promise.race([stage.prepare([...need, ...organs.slice(0, 1)], { low: lowQuality }), sleep(5000)]);
@@ -85,6 +89,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
 
   function reset() {
     token += 1;
+    if (L && L.kind === 'body') shots.clear();
     place = null;
     shownModel = null;
     stage.setPulse(null);
@@ -136,7 +141,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
       for (const id of engine.anatomy.objectIdsOf(s.anatomical_id)) {
         if (prim.has(id)) { w.set(id, 1); continue; }
         if (w.has(id)) continue;
-        if (preset === 'inside') w.set(id, sec.has(id) ? 0.85 : vessel(id) ? 0.3 : 0.5);
+        if (preset === 'inside') w.set(id, sec.has(id) ? 0.85 : /ventricle|wall_lv|wall_rv|septum/.test(id) ? 0.4 : vessel(id) ? 0.22 : 0.5);
         else if (preset === 'organ') w.set(id, sec.has(id) ? 0.95 : 0.7);
         else w.set(id, 1);
       }
@@ -202,12 +207,16 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     if (ui) ui.fade(false, d);
   }
 
+  // STEP 06-C: 실제 전신 연출(이동 경로가 없는 기전)
+  const shots = createBodyShots({ engine, stage, h: { alive, fly, grow, dip, sleep: (ms) => sleep(T(ms)), canDrive, crumb, setMode, emit, fadeObjects, setActors, canName: () => canName(), reduced: () => reduced, study: () => pace === 'study' } });
+
   // ---------- 시작: 전신 → 부위 → 장기 (→ 확대 모형) ----------
   async function intro(firstNode) {
     if (!L) return false;
     const t = ++token;
     const full = pace === 'immersive' && !reduced && auto;
     if (ui) ui.fade(false, reduced ? 0 : 500);
+    if (L.kind === 'body') return shots.intro(firstNode, t, full);
     stage.show(true);
     showModels('');
     setActors(L.kind === 'models' ? false : true);
@@ -289,6 +298,8 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     userTook = false;                  // 다음 단계로 넘어가면 자동 카메라를 다시 잡는다(자유 보기 설정이면 그대로)
     emit('drive', { auto, userTook });
     const c = cfg(node);
+    nextNode = node;
+    if (L.kind === 'body') return shots.beforeMove(node, t);
     if (L.kind === 'models') {
       const m = modelOf(node);
       // 시작 연출이 덜 끝났으면 상세 장면으로 바로
@@ -350,8 +361,58 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     place = B;
   }
 
+  // 이어서 학습·장면으로 돌아가기: 전신을 잠깐 보인 뒤 그 자리로
+  async function restored({ node }) {
+    if (!L) return false;
+    const t = ++token;
+    if (ui) ui.fade(false, 300);
+    if (L.kind === 'body') return shots.restored(node, t);
+    if (L.kind === 'models') {
+      const m = modelOf(node) || Object.keys(L.models)[0];
+      stage.show(false); showModels(m); setActors(true);
+      focusModel(node, m, { duration: 0 });
+      setMode('ORGAN_FOCUS');
+      return true;
+    }
+    if (L.kind === 'anatomy' && engine.scale.current === engine.organSceneId()) stage.show(true);
+    if (!alive(t)) return false;
+    return arrived({ node });
+  }
+  // 미니맵용 위치: 실제 좌표가 있는 구조는 그 중심, 확대 모형·개념 장면은 해당 장기의 중심(안내)
+  function positionOf(node) {
+    if (!L || !node) return null;
+    const c = cfg(node);
+    if (L.kind === 'body') return shots.positionOf(node);
+    if (L.kind === 'anatomy' && node.anatomical_id && engine.anatomy.has(node.anatomical_id) && c.camera_mode !== 'MULTISCALE_TRANSITION') {
+      const cp = node.checkpoint_id && engine.kit.paths.findCheckpoint(node.checkpoint_id);
+      const pt = cp ? engine.kit.paths.pointAt(cp.pathId, cp.cp.distance) : null;
+      if (pt && pt.x < 5) return pt;
+      const b = engine.anatomy.worldBox(node.anatomical_id);
+      return b.isEmpty() ? null : b.getCenter(new THREE.Vector3());
+    }
+    const k = L.kind === 'models' ? L.models[modelOf(node)] : c.insert || c.focus || (L.kind === 'concept' ? L.start : null);
+    if (!k || k === 'body') return null;
+    const b = organBox(k);
+    return b ? b.getCenter(new THREE.Vector3()) : null;
+  }
+  // 결과 화면에서 구조 다시 보기
+  async function lookAt(structureId) {
+    const t = ++token;
+    userTook = false;
+    if (!structureId || !engine.anatomy.has(structureId)) return false;
+    if (L && L.kind === 'body') return shots.lookAt(structureId, t);
+    if (L && L.kind === 'models') { const m = Object.keys(L.models).filter((k) => structureId.startsWith(k)).sort((a, b) => b.length - a.length)[0]; if (!m) return false; stage.show(false); showModels(m); return focusModel({ anatomical_id: structureId }, m, { duration: 900 }); }
+    engine.scale.hideDetail();
+    stage.show(true);
+    levels('organ', null, []);
+    roles({ anatomical_id: structureId, node_id: '' }, 'organ');
+    const b = engine.anatomy.worldBox(structureId);
+    setMode('ORGAN_FOCUS');
+    return b.isEmpty() ? false : fly(grow(b, 1.6), { duration: 1300, dir: SIDE, t });
+  }
+
   const actor = () => engine.kit.actors.list().find((x) => x.actor_id === (lesson && lesson.actor_id)) || engine.kit.actors.list()[0];
-  const followDist = (c) => (c.camera_mode === 'INTERNAL_VIEW' ? 0.075 : 0.14);
+  const followDist = (c) => (c.camera_mode === 'INTERNAL_VIEW' ? 0.075 : c.visibility_preset === 'vascular' ? 0.26 : 0.14);
   const around = (a, s) => new THREE.Box3().setFromCenterAndSize(a.object3D.getWorldPosition(new THREE.Vector3()), new THREE.Vector3(s, s, s).multiplyScalar(0.55));
 
   // 이동 시작: 추적 카메라(대상의 회전을 따라 돌지 않는다)
@@ -370,6 +431,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     if (!L) return false;
     const t = token;
     const c = cfg(node);
+    if (L.kind === 'body') return shots.arrived(node, t);
     if (L.kind === 'models') {
       const m = modelOf(node);
       if (m && !stage.visible) { if (m !== shownModel) showModels(m); focusModel(node, m, { duration: 700 }); }
@@ -378,7 +440,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     }
     const inOrgan = engine.scale.current === engine.organSceneId();
     if (L.kind === 'anatomy' && inOrgan) {
-      crumb(['전신', '가슴', preciseName(node)], '');
+      crumb(['전신', stage.nameOf(c.region) || c.region || '가슴', preciseName(node)], '');
       const preset = c.visibility_preset || 'organ';
       levels(preset, c.focus && c.focus !== 'heart' ? c.focus : null, c.context || []);
       roles(node, preset);
@@ -394,9 +456,12 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
         setMode('INTERNAL_VIEW');
         await fly(around(a, 0.1), { duration: 800, dir: SIDE, t });
       } else if (preset === 'vascular') {
+        // 긴 혈관: 물질이 도착한 곳과 지나온 길이 함께 보이게
         setMode('MECHANISM_OVERVIEW');
-        const b = sb && !sb.isEmpty() ? sb : organBox('heart');
-        await fly(grow(b, 1.25), { duration: 1500, dir: FRONT, t });
+        const b = sb && !sb.isEmpty() ? sb.clone() : organBox('heart');
+        const h = organBox('heart');
+        if (c.wide && h) b.union(h);
+        await fly(grow(b, 1.2), { duration: 1500, dir: FRONT, t });
       } else if (sb && !sb.isEmpty()) {
         setMode('ORGAN_FOCUS');
         await fly(grow(sb, 1.5), { duration: 1100, dir: SIDE, t });
@@ -405,7 +470,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
       return true;
     }
     if (c.insert) { await insertShot(c.insert, t); return true; }
-    if (!inOrgan && L.kind === 'anatomy') { const sp = engine.scale.currentSpec; const b = sp && sp.bounds(); if (b) fly(b, { duration: 900, dir: sp.view_direction ? new THREE.Vector3(...sp.view_direction).normalize() : FRONT, t }); return true; }
+    if (!inOrgan && L.kind === 'anatomy') { const sp = engine.scale.currentSpec; let b = sp && sp.bounds(); const ac = actor(); if (b && ac) { const z = b.getSize(new THREE.Vector3()); b = new THREE.Box3().setFromCenterAndSize(ac.object3D.position.clone().lerp(b.getCenter(new THREE.Vector3()), 0.35), z.multiplyScalar(0.62)); } if (b) fly(b, { duration: 900, dir: sp.view_direction ? new THREE.Vector3(...sp.view_direction).normalize() : FRONT, t }); return true; }
     if (L.kind === 'concept') engine.overview(T(700));
     return true;
   }
@@ -441,8 +506,8 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     setMode('MULTISCALE_TRANSITION');
     camera.stopFollow();
     const a = actor();
-    const c = [...Object.values(L.nodes || {})].find((n) => n.camera_mode === 'MULTISCALE_TRANSITION' && spec.level === 'TISSUE' && (spec.title_ko || '').includes('폐') === (n.focus === 'lungs')) || {};
-    if (spec.level === 'TISSUE') {
+    const c = cfg(nextNode);
+    if (spec.level !== 'ORGAN' && engine.scale.current === engine.organSceneId()) {
       if (c.focus && c.focus !== 'body') levels('region', c.focus, []);
       stage.setRate(6);
       if (a && pace === 'immersive') {
@@ -451,7 +516,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
         if (ob) await fly(grow(ob, 1.55), { duration: 900, t });
         if (!alive(t)) return;
       }
-      if (a) await fly(around(a, 0.03), { duration: 620, dir: SIDE, t });
+      if (a) await fly(around(a, 0.03), { duration: c.focus && c.focus !== 'body' ? 620 : 900, dir: SIDE, t });
       stage.setRate(3.2);
     }
   }
@@ -479,6 +544,8 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     const run = async () => {
       setMode('RETURN_TO_BODY');
       camera.stopFollow();
+      if (L.kind === 'body') { await shots.outro(t); return; }
+      for (const [id, c] of cine) c.t = 1;
       const bb = stage.bodyBox();
       if (!bb) return;
       const inBody = L.kind === 'anatomy' && engine.scale.current === engine.organSceneId();
@@ -513,7 +580,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
   let halo = null;
   function haloTick() {
     const a = L && lesson ? actor() : null;
-    const on = !!a && a.object3D.visible && !['BODY_OVERVIEW', 'RETURN_TO_BODY', 'REGION_APPROACH'].includes(mode) && !(stage.visible && L.kind !== 'anatomy');
+    const on = !!a && a.object3D.visible && L.kind !== 'body' && !['BODY_OVERVIEW', 'RETURN_TO_BODY', 'REGION_APPROACH'].includes(mode) && !(stage.visible && L.kind !== 'anatomy');
     if (!halo) {
       if (!on) return;
       const c = document.createElement('canvas');
@@ -553,7 +620,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
   });
 
   return {
-    load, reset, cover, intro, beforeMove, moveStart, arrived, beforeScale, scaleEntered, outro, tick,
+    load, reset, cover, intro, restored, lookAt, positionOf, beforeMove, moveStart, arrived, beforeScale, scaleEntered, outro, tick,
     // 자유 보기에서 자동 카메라로
     resume(node) { userTook = false; emit('drive', { auto, userTook }); camera.resumeFollow(); if (!camera.followTarget) arrived({ node }); },
     setAuto(on) { auto = on; if (!on) camera.stopFly(); emit('drive', { auto, userTook }); },
@@ -564,6 +631,9 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     onChange(fn) { listeners.add(fn); },
     // 이름표: 전신·접근 장면에서는 숨긴다
     get labelsOff() { return !!L && ['BODY_OVERVIEW', 'REGION_APPROACH', 'RETURN_TO_BODY', 'MECHANISM_OVERVIEW'].includes(mode); },
+    // 실제 전신 연출: 지금 장면의 이름표 대상(정책은 화면 쪽에서 거친다)
+    get bodyLabels() { return L && L.kind === 'body' ? shots.labelIds : null; },
+    get bodyDetail() { return L && L.kind === 'body' ? shots.detail : null; },
     get mode() { return mode; },
     get place() { return place; },
     get active() { return !!L; },

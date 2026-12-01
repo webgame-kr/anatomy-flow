@@ -13,7 +13,7 @@
 | 심장주기 (cv.cardiac_cycle) | cv.cardiac_cycle | 6/6 | 6/6 | PLAYABLE | 정량 생리 규칙 없음(방향 표시만) |
 | 혈압과 심박출량 (cv.hemodynamics) | cv.hemodynamics | 13/13 | 13/13 | PLAYABLE | - |
 | RAAS(생리 상태) (cv.raas) | cv.raas | 10/10 | 10/10 | PLAYABLE | - |
-| 혈액순환(심장 → 신장 포함) (mx.A_circulation) | cv.blood_circulation | 15/16 | 16/16 | PLAYABLE | 정량 생리 규칙 없음(방향 표시만) |
+| 혈액순환(심장 → 신장 포함) (mx.A_circulation) | cv.blood_circulation | 24/29 | 29/29 | PLAYABLE | 정량 생리 규칙 없음(방향 표시만) |
 | 폐환기와 기체 교환 (mx.B_gas_exchange) | mx.gas_exchange | 10/10 | 10/10 | PLAYABLE | 정량 생리 규칙 없음(방향 표시만); 전신 3D 통로 없음(확대 모형 사이 교육용 이동선) |
 | 포도당 소화·흡수 (mx.C_glucose_absorption) | mx.glucose_absorption | 9/9 | 9/9 | PLAYABLE | 정량 생리 규칙 없음(방향 표시만); 전신 3D 통로 없음(확대 모형 사이 교육용 이동선) |
 | 인슐린 작용 (mx.D_insulin) | mx.insulin | 9/9 | 8/9 | PLAYABLE | 정량 생리 규칙 없음(방향 표시만); 전신 3D 통로 없음(확대 모형 사이 교육용 이동선) |

@@ -10,6 +10,8 @@ import record_engine
 content = None      # 불러온 콘텐츠 dict
 index = None        # id 색인
 state = None        # 게임 상태
+base_nodes = []     # 모드를 바꾸기 전 원래 노드
+mode = ''           # 지금 학습 모드 (variants를 고르는 데만 쓴다)
 
 
 def load(data):
@@ -23,12 +25,120 @@ def load(data):
         state = None
         return {'ok': False, 'errors': check['errors'], 'warnings': check['warnings'], 'view': None}
     content = data
+    del base_nodes[:]
+    for node in content['nodes']:
+        base_nodes.append(node)
     index = content_loader.build_index(content)
     state = state_engine.new_state(content)
     state_engine.add_log(state, '콘텐츠 "{}" 불러옴'.format(content['title']))
     for text in check['warnings']:
         state_engine.add_log(state, '[경고] ' + text)
     return {'ok': True, 'errors': [], 'warnings': check['warnings'], 'view': get_view()}
+
+
+def set_mode(name):
+    # 학습 모드에 맞는 문제로 바꾼다 (variants). 구조·경로·순서는 그대로다
+    global content, index, mode
+    if content == None:
+        return
+    mode = name
+    nodes = []
+    for node in base_nodes:
+        one = {}
+        for key in node:
+            one[key] = node[key]
+        variants = node.get('variants')
+        if type(variants) == dict and name in variants:
+            for key in ('question', 'reason_prompt'):
+                if key in one:
+                    del one[key]
+            for key in variants[name]:
+                one[key] = variants[name][key]
+        nodes.append(one)
+    copy = {}
+    for key in content:
+        copy[key] = content[key]
+    copy['nodes'] = nodes
+    content = copy
+    index = content_loader.build_index(content)
+
+
+def path_to(target):
+    # 시작 노드에서 target까지 노드 순서 (조건은 무시, 가장 짧은 길). 갈 수 없으면 []
+    if content == None or target not in index['nodes']:
+        return []
+    if target == content['start']:
+        return [target]
+    before = {content['start']: None}
+    queue = [content['start']]
+    while len(queue) > 0:
+        node_id = queue.pop(0)
+        for edge in content['edges']:
+            if edge['from'] == node_id and edge['to'] not in before:
+                before[edge['to']] = node_id
+                queue.append(edge['to'])
+    if target not in before:
+        return []
+    route = []
+    node_id = target
+    while node_id != None:
+        route.insert(0, node_id)
+        node_id = before[node_id]
+    return route
+
+
+def replay(route):
+    # 정해진 노드 순서를 소리 없이 다시 지나간다 (이어서 학습·장면으로 돌아가기). 통계는 세지 않는다
+    global state
+    if content == None:
+        return {'ok': False, 'reason': '콘텐츠 없음', 'done': 0}
+    state = state_engine.new_state(content)
+    count = 0
+    for node_id in route:
+        found = None
+        for cand in flow_engine.get_candidates(content, index, state):
+            if cand[1] == node_id:
+                found = cand
+        if found == None or state['phase'] != 'ready':
+            return {'ok': False, 'reason': '{}로 갈 수 없음'.format(node_id), 'done': count}
+        if found[0] == None:
+            enter_node(node_id)
+        else:
+            state['phase'] = 'moving'
+            state['moving_edge'] = found[0]
+            state['pending_node'] = node_id
+            arrive(found[0])
+        count += 1
+    return {'ok': True, 'reason': '', 'done': count}
+
+
+STAT_KEYS = ('correct', 'wrong', 'hints', 'first_correct', 'questions')
+
+
+def set_stats(stats):
+    # 저장해 둔 통계를 되살린다. 숫자가 아닌 값은 무시한다
+    if state == None or type(stats) != dict:
+        return
+    for key in STAT_KEYS:
+        value = stats.get(key)
+        if type(value) == int and value >= 0:
+            state[key] = value
+    wrong = stats.get('wrong_nodes')
+    if type(wrong) == dict:
+        for node_id in wrong:
+            if node_id in index['nodes'] and type(wrong[node_id]) == int:
+                state['wrong_nodes'][node_id] = wrong[node_id]
+    # 나가기 전에 쓴 오답 (오답 노트에 남게)
+    log = stats.get('wrong_log')
+    if type(log) == list:
+        for item in log:
+            if type(item) == list and len(item) == 2 and type(item[0]) == list and type(item[1]) == str:
+                known = []
+                for node_id in item[0]:
+                    if node_id in index['nodes']:
+                        known.append(node_id)
+                if len(known) > 0:
+                    state_engine.add_attempt(state, known, item[1], 'wrong')
 
 
 def reset():
@@ -113,6 +223,7 @@ def submit(text):
     cmd['pre_checkpoint'] = edge.get('pre_checkpoint_id', '')
     # STEP 04-B: 이동과 함께 끝까지 기다릴 필수(Blocking) 타임라인
     cmd['timeline'] = edge.get('timeline_id', '')
+    cmd['pre_timeline'] = edge.get('pre_timeline_id', '')
     # STEP 04-C: 생리 상태 변화 (Edge의 physiology.ops). 확정은 이동·필수 애니메이션이 끝난 뒤(lesson.arrived)
     phys = edge.get('physiology')
     if type(phys) == dict:
@@ -264,10 +375,20 @@ def get_view():
                 'hints', 'first_correct', 'questions', 'laps', 'wrong_nodes']:
         view[key] = state[key]
     view['progress'] = progress()
+    view['wrong_log'] = []
+    for item in state['attempts']:
+        if item[2] == 'wrong':
+            view['wrong_log'].append([list(item[0]), item[1]])
     view['first_accuracy'] = record_engine.ratio(state['first_correct'], state['questions'])
     view['log'] = state['log'][-50:]
     view['accuracy'] = record_engine.accuracy(state['correct'], state['wrong'])
 
+    view['mode'] = mode
+    # 지금 노드의 해설·문제 (모드별 문제의 해설을 화면에 보이게)
+    view['here'] = None
+    if state['current'] != None:
+        node = index['nodes'][state['current']]
+        view['here'] = {'node': state['current'], 'explanation': node.get('explanation', ''), 'question': node.get('question')}
     # 다음에 입력할 후보 (힌트와 개발자용 정답 표시)
     view['candidates'] = []
     for cand in flow_engine.get_candidates(content, index, state):

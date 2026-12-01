@@ -1,0 +1,9 @@
+/* Atlas(explorer.html)에 입히는 시안 C 모양: 왼쪽 3D, 오른쪽에 찾기와 설명을 위아래로 */
+body.atlas { --bg: #f8f6f1; --surface: #fff; --surface-2: #f4f1ea; --line: #dedad0; --text: #303b40; --muted: #666e72; --accent: #476f91; --accent-soft: #e6edf3; --viewport-bg: #2a3138; --radius: 8px; }
+.at-top .brand, .at-nav { display: none !important; }
+.at-search input { border-radius: 8px; }
+.ex-work { grid-template-columns: minmax(0, 1fr) 330px !important; grid-template-rows: auto minmax(0, 1fr); }
+#ex-left { grid-column: 2; grid-row: 1; max-height: 36vh; border-left: 1px solid #dedad0; border-right: 0; border-bottom: 1px solid #dedad0; }
+#viewport { grid-column: 1; grid-row: 1 / span 2; }
+#ex-right { grid-column: 2; grid-row: 2; }
+@media (max-width: 900px) { .ex-work { grid-template-columns: 1fr !important; grid-template-rows: 1fr; } #ex-left:not(.open), #ex-right:not(.open) { display: none; } #viewport { grid-row: 1; } }

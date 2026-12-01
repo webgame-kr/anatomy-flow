@@ -10,6 +10,7 @@ import { expandNumbers } from './question-panel.js';
 import { createLearningMode, MODES } from './learning-mode.js';
 import { createSessionManager } from './session-manager.js';
 import { setupTyping } from '../shared/typing-input.js';
+import { createJourneyUi } from './journey-ui.js';
 
 window.__nf3dBooted = true;
 const $ = (id) => document.getElementById(id);
@@ -110,6 +111,17 @@ async function boot() {
   autoLabel.className = 'chk';
   autoLabel.innerHTML = '<input id="opt-auto" type="checkbox"> 정답이면 자동 제출 (한글 조합 중 제외)';
   $('settings').insertBefore(autoLabel, $('settings').querySelector('.row'));
+  // 용어 표시: Atlas 설정(nurseflow.atlas.v1)과 같은 값을 쓴다
+  const ATLAS_KEY = 'nurseflow.atlas.v1';
+  const readAtlas = () => { try { return JSON.parse(localStorage.getItem(ATLAS_KEY) || '{}') || {}; } catch (err) { return {}; } };
+  engine.termMode = (readAtlas().settings || {}).termMode || 'both';
+  $('opt-term').value = engine.termMode;
+  $('opt-term').addEventListener('change', (ev) => {
+    engine.termMode = ev.target.value;
+    if (engine.terms) engine.terms.setMode(engine.termMode);
+    try { const d = readAtlas(); d.settings = { ...(d.settings || {}), termMode: engine.termMode }; localStorage.setItem(ATLAS_KEY, JSON.stringify(d)); } catch (err) { /* 저장 못 해도 됨 */ }
+    if (game.lesson) applyLabels();
+  });
   $('opt-camera').addEventListener('change', (ev) => game.setOption('cameraMode', ev.target.value));
   $('opt-reduced').addEventListener('change', (ev) => game.setOption('reducedMotion', ev.target.checked));
   // STEP 06-B 화면 방식(시작 화면): 이 브라우저에 기억한다
@@ -215,7 +227,8 @@ async function boot() {
     if (engine.director.active && !engine.director.off && game.view) {
       const near = new Set([game.view.current, ...game.view.candidates.map((c) => c.node)]);
       const few = game.lesson.nodes.filter((n) => near.has(n.node_id || n.id) && n.anatomical_id && ids.includes(n.anatomical_id)).map((n) => n.anatomical_id);
-      engine.labels.setMajor(engine.director.labelsOff ? [] : [...new Set(few)]);
+      const bl = engine.director.bodyLabels;
+      engine.labels.setMajor(engine.director.labelsOff ? [] : bl ? (picking ? [] : bl.filter((id) => canShowStructure(id))) : [...new Set(few)]);
       engine.labels.setScope('major');
       return;
     }
@@ -228,6 +241,7 @@ async function boot() {
   engine.director.onChange((kind, d) => {
     const bar = $('cine-bar');
     if (kind === 'mode') { applyLabels(); $('scale-ind').classList.toggle('off', ['BODY_OVERVIEW', 'REGION_APPROACH', 'RETURN_TO_BODY', 'PATH_FOLLOW'].includes(d.mode)); }
+    if (kind === 'labels') applyLabels();
     if (kind === 'crumb') { bar.hidden = !engine.director.active; $('cine-crumb').textContent = d.list.join(' ▸ '); $('cine-crumb').title = d.note || ''; if (d.note) { const s = document.createElement('small'); s.textContent = d.note; $('cine-crumb').appendChild(s); } $('cine-crumb').classList.toggle('noted', !!d.note); }
     if (kind === 'drive') { $('cine-resume').hidden = d.auto && !d.userTook; bar.hidden = !engine.director.active; }
   });
@@ -278,10 +292,13 @@ async function boot() {
     const box = $('done-btns');
     box.innerHTML = '';
     const b = (label, fn, cls = '') => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; if (cls) x.className = cls; x.addEventListener('click', fn); box.appendChild(x); };
-    b('다시 플레이', async () => { $('ov-done').hidden = true; await game.start(mode.id); }, 'primary');
+    b('처음부터 다시', async () => { $('ov-done').hidden = true; await game.start(mode.id); }, 'primary');
     for (const m of Object.values(MODES)) if (m.id !== mode.id) b(`${m.name_ko} 모드로 시작`, async () => { $('ov-done').hidden = true; await game.start(m.id); });
-    b('학습 기록 CSV', () => $('btn-csv').click());
+    const sid = [...((game.view && game.view.completed) || [])].reverse().map((id) => game.nodeOf(id)).find((n) => n && n.anatomical_id && /^(ana|cv|reg)\./.test(n.anatomical_id));
+    if (sid) b('관련 구조 탐색', () => { location.href = `explorer.html?scene=atlas&focus=${encodeURIComponent(sid.anatomical_id)}&mode=ghost`; });
     b('3D 자유 탐색', () => { $('ov-done').hidden = true; });
+    b('학습 기록 CSV', () => $('btn-csv').click());
+    b('홈으로', () => { location.href = 'index.html#/home'; });
   }
 
   // 콘텐츠 목록
@@ -322,7 +339,7 @@ async function boot() {
   const pick = index.lessons.find((l) => l.id === want) || index.lessons[0];
   sel.value = pick.url;
   lessonInfo();
-  sel.addEventListener('change', async () => { $('btn-start').disabled = true; lessonInfo(); if (sel.value) await game.loadLesson(sel.value); });
+  sel.addEventListener('change', async () => { $('btn-start').disabled = true; $('resume-box').hidden = true; lessonInfo(); if (sel.value) await game.loadLesson(sel.value); });
 
   // 모바일 키보드: 보이는 영역 높이에 맞춰 입력창이 가려지지 않게
   if (window.visualViewport) {
@@ -342,8 +359,33 @@ async function boot() {
     $('ov-done').querySelector('.card').appendChild(again);
   }
 
-  window.__play = { engine, game, mode, session, logs, typing, cycle, physio };
+  // 위 HUD: 나가기(상세로)와 진행
+  const hudTop = () => {
+    const L = game.lesson; if (!L) return;
+    $('pl-back').href = `index.html#/lesson/${encodeURIComponent(L.id)}`;
+    const v = game.view; const pct = v ? Math.round((v.progress || 0) * 100) : 0;
+    $('pl-prog').style.width = `${pct}%`; $('pl-prog').parentElement.setAttribute('aria-valuenow', String(pct));
+    $('pl-count').textContent = v && game.state !== 'ready' ? `${pct}%` : '';
+  };
+  game.onChange(hudTop);
+  // 움직임 줄이기: 설정 화면(Atlas 설정과 같은 값)
+  if ((readAtlas().settings || {}).reducedMotion) { $('opt-reduced').checked = true; game.setOption('reducedMotion', true); }
+  mode.all = Object.fromEntries(Object.values(MODES).map((m) => [m.id, m.name_ko]));
+  engine.hideMicroLabels = () => mode.id !== 'guide' && game.state !== 'completed';
+  const journey = createJourneyUi({ game, engine, mode, session });
+  window.__play = { journey, engine, game, mode, session, logs, typing, cycle, physio };
   ui.renderAll(typing);
   await game.loadLesson(pick.url);
-  if (params.get('autostart') === '1' && game.state === 'ready') { $('ov-start').hidden = true; await game.start(mode.id); }
+  // STEP 07-A 통합: 상세 화면에서 고른 모드·화면으로 바로 시작, 이어서 하기, 오답만 풀기
+  const setModeRadio = (m) => { const r = modeBox.querySelector(`input[value="${m}"]`); if (r) r.checked = true; };
+  if (game.state === 'ready') {
+    if (params.get('review')) {
+      $('ov-start').hidden = true;
+      const ids = params.get('review').split(',').filter(Boolean);
+      if (!await journey.startReview(ids, { back: 'index.html#/wrong' })) $('ov-start').hidden = false;
+    } else if (params.get('resume') === '1') {
+      const p = session.loadProgress(game.lesson.id).find((x) => x.mode === mode.id && (x.version || '') === (game.lesson.content_version || ''));
+      if (p) { setModeRadio(mode.id); setPace($('sel-pace').value); $('ov-start').hidden = true; await game.resumeLesson(p); }
+    } else if (params.get('autostart') === '1') { setPace($('sel-pace').value); $('ov-start').hidden = true; await game.start(mode.id); }
+  }
 }

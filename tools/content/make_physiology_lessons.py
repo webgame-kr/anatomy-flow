@@ -48,8 +48,18 @@ def nums(x, units):
 
 INC = ['증가', '증가한다', '증가함', '늘어난다', '늘어남', '늘어나요', '상승', '상승한다', '커진다', '↑', '높아진다', 'increase', 'increases']
 DEC = ['감소', '감소한다', '감소함', '줄어든다', '줄어듦', '줄어요', '하강', '떨어진다', '낮아진다', '작아진다', '↓', 'decrease', 'decreases']
-SCENE = {'type': 'anatomy', 'url': 'content/anatomy/cardiovascular/scene.json', 'animations': 'content/animations/physiology-concept.json',
-         'start_scale': 'concept.physiology'}
+# STEP 06-C: 구체·원통 개념 장면 대신 실제 전신 장면을 쓴다 (make_body_scene.py)
+SCENE = {'type': 'anatomy', 'url': 'content/anatomy/regulation/scene-bp.json', 'animations': 'content/animations/physiology-body.json'}
+# 장기 색을 바꾸는 바인딩은 쓰지 않는다. 심장 박동·세동맥 상태·신호 빛·호르몬 입자만 남긴다
+BINDINGS = [b['binding_id'] for b in model['visual_bindings'] if b['kind'] in ('animation_speed', 'structure_state', 'signal', 'particles')]
+# 단계마다 볼 실제 구조 (혈압·혈액량 같은 값은 구조가 아니므로 비운다). 분자·상태의 실제 위치가 아니라 관찰할 장기다
+SITE = {
+    'n.hd.co': 'cv.heart', 'n.hd.sv': 'cv.left_ventricle', 'n.hd.calc_sv': 'cv.left_ventricle', 'n.hd.calc_co': 'cv.heart', 'n.hd.calc_hr': 'cv.heart', 'n.hd.preload': 'cv.left_ventricle', 'n.hd.dir_preload': 'cv.left_ventricle',
+    'n.hd.afterload': 'cv.aorta', 'n.hd.dir_afterload': 'cv.aorta', 'n.hd.contr': 'cv.left_ventricle', 'n.hd.dir_contr': 'cv.left_ventricle', 'n.hd.map_rel': 'cv.aorta', 'n.hd.calc_map': 'cv.aorta',
+    'n.br.receptor': 'ana.internal_carotid_artery', 'n.br.firing': 'ana.glossopharyngeal_nerve', 'n.br.center': 'reg.medulla_oblongata', 'n.br.symp': 'ana.sympathetic_trunk', 'n.br.para': 'ana.vagus_nerve', 'n.br.b1': 'cv.heart', 'n.br.a1': 'cv.aorta',
+    'n.ra.renin': 'ana.kidney', 'n.ra.ang1': 'ana.liver', 'n.ra.ace': 'ana.upper_lobe_of_right_lung', 'n.ra.vaso': 'cv.aorta', 'n.ra.aldo': 'ana.adrenal_gland', 'n.ra.na': 'ana.kidney', 'n.ra.adh': 'ana.pituitary_gland',
+    'n.ra.volume': 'cv.inferior_vena_cava', 'n.ra.bp': 'cv.aorta',
+}
 
 
 def N(nid, ko, en, answers, prompt, reason, explanation, hint, refs, status='MATCH', unconfirmed=None, review='review'):
@@ -72,11 +82,15 @@ def causal(changes, mechanisms):
 
 
 def lesson(lid, title, system_note, nodes, edges, phys, source):
+    for n in nodes:
+        if SITE.get(n['node_id']):
+            n['anatomical_id'] = SITE[n['node_id']]
+    phys = {**phys, 'visual_bindings': BINDINGS}
     return {
-        'version': 2, 'id': lid, 'content_version': '0.1.0', 'title': title, 'system': 'cardiovascular', 'scene': SCENE,
-        'actor_id': 'phy_sig_aff1', 'start': nodes[0]['node_id'], 'max_steps': 60, 'options': {'ignore_spaces': True},
+        'version': 2, 'id': lid, 'content_version': '0.2.0', 'title': title, 'system': 'cardiovascular', 'scene': SCENE,
+        'actor_id': 'rbc_01', 'start': nodes[0]['node_id'], 'max_steps': 60, 'options': {'ignore_spaces': True},
         'variables': {}, 'variable_labels': {}, 'physiology': phys,
-        'verification_note': '교육용 계산·단순화 모델과 개념 장면입니다. 실제 환자의 생리 반응을 예측하지 않습니다. ' + system_note,
+        'verification_note': '장기·신경·혈관은 실제 전신 모형(BodyParts3D·Z-Anatomy)이며 위치를 옮기지 않았습니다. 상세 모형과 세동맥은 개념 모형입니다. 생리 값은 교육용 계산·단순화 모델입니다. 실제 환자의 생리 반응을 예측하지 않습니다. ' + system_note,
         'lecture_check_note': 'lecture_check: 강의자료·교재 쪽 번호와 일치 여부만 적는다(내용 미전재).',
         'source': '직접 작성. ' + source, 'complete': {'node': nodes[-1]['node_id']}, 'nodes': nodes, 'edges': edges,
         'generator': 'tools/content/make_physiology_lessons.py',
@@ -223,7 +237,7 @@ br_edges = [
       hide=['heart_rate', 'sympathetic_activity', 'parasympathetic_activity', 'baroreceptor_activity', 'cardiac_output', 'mean_arterial_pressure']),
 ]
 br = lesson('cv.baroreflex', '압력수용체 반사: 혈압 감소와 증가 (생리 상태 엔진)',
-            '신경 경로는 개념 장면의 표시용 선이며 실제 신경 주행이 아닙니다. 문제는 학습을 위해 순서대로 묻지만 실제 반응은 동시에(병렬로) 일어납니다.',
+            '신경 신호는 실제 신경 모형 위의 빛으로 보입니다(속도·세기는 교육용). 목동맥팽대·척수·심장신경의 모형은 없습니다. 문제는 학습을 위해 순서대로 묻지만 실제 반응은 동시에(병렬로) 일어납니다.',
             br_nodes, br_edges,
             {'model': MODEL_URL, 'context': 'mechanism', 'scenario': 'sc.bp_drop', 'monitor': BR_MON,
              'graph': ['mean_arterial_pressure', 'heart_rate', 'systemic_vascular_resistance', 'sympathetic_activity'],

@@ -1,6 +1,6 @@
 # 기전 요구사항 검사 보고서 (STEP 05-D)
 
-생성: `tools/anatomy/mechanism_resolver.py` (2026-11-30) · 상태 {'age_group': 'adult'}
+생성: `tools/anatomy/mechanism_resolver.py` (2026-12-01) · 상태 {'age_group': 'adult'}
 
 - 시범 기전 A~Q 17개는 연결망에서 경로를 **실제로 탐색**해 판정했다. 나머지 Registry 기전은 경로를 정의하지 않아 MISSING_CONNECTION이다.
 - READY는 데이터가 갖춰졌다는 뜻이다. 의학적 검증·완성형 게임이라는 뜻이 아니다.

@@ -10,6 +10,7 @@ import motion_link
 import physiology_commands
 import biological_state as bs
 import feedback_engine
+import review_engine
 
 last = {}            # 마지막 이동: {'edge': ..., 'commands': [...], 'event': ...} (재시도용)
 phys = {'on': False, 'setup': {}, 'visits': {}}
@@ -125,8 +126,11 @@ def check_edges(data):
     return errors
 
 
-def reset():
+def reset(mode=''):
+    # mode: 학습 모드. 빈 글자면 모드별 문제를 쓰지 않는다
     last.clear()
+    if type(mode) == str:
+        game.set_mode(mode)
     motion_link.setup(motion_link.actor, {})
     view = game.reset()
     if not phys['on']:
@@ -320,3 +324,53 @@ def physiology(fn_name, args):
         out = physiology_commands.state_bind_visual()
     out['view'] = phys_view()
     return out
+
+
+# ---------- STEP 07: 이어서 학습 · 장면으로 돌아가기 ----------
+def place():
+    # 지금 노드의 자리와 보이는 상태 (recover와 같은 형식)
+    back = recover('')
+    return back
+
+
+def restore(mode, route, stats):
+    # 저장된 노드 순서대로 다시 지나가 그 자리에 선다. 갈 수 없으면 처음부터
+    reset(mode)
+    if phys['on']:
+        return {'ok': False, 'reason': '생리 상태 콘텐츠는 이어서 할 수 없습니다', 'view': game.get_view()}
+    if type(route) != list or len(route) == 0:
+        return {'ok': False, 'reason': '저장된 위치가 없습니다', 'view': game.get_view()}
+    done = game.replay(route)
+    if not done['ok'] or game.state['phase'] == 'done':
+        game.reset()
+        return {'ok': False, 'reason': done['reason'], 'view': game.get_view()}
+    game.set_stats(stats)
+    out = place()
+    out['ok'] = True
+    out['view'] = game.get_view()
+    return out
+
+
+def jump(mode, node_id):
+    # 그 노드를 묻는 문제 앞까지 이동한다 (통계는 새로 센다)
+    reset(mode)
+    route = game.path_to(node_id)
+    if len(route) == 0:
+        return {'ok': False, 'reason': '갈 수 없는 장면', 'view': game.get_view()}
+    if len(route) == 1:
+        out = {'ok': True, 'view': game.get_view(), 'checkpoint_id': '', 'visual_state': {}}
+        return out
+    return restore(mode, route[:len(route) - 1], {})
+
+
+# ---------- STEP 07: 오답 복습 ----------
+def review_start(node_ids):
+    return review_engine.start(game.index, node_ids, game.ignore_spaces())
+
+
+def review_submit(text):
+    return review_engine.submit(text)
+
+
+def review_skip():
+    return review_engine.skip()

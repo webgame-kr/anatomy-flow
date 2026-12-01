@@ -8,12 +8,13 @@
 
 import * as THREE from 'three';
 
-export function createMicroScene({ scene, paths, def, labelContainer = null }) {
+export function createMicroScene({ scene, paths, def, labelContainer = null, loader = null, getActor = () => null, showGuideLabels = () => true, log = () => {} }) {
   const root = new THREE.Group();
   root.name = `micro:${def.scene_id}`;
   root.position.fromArray(def.origin);
   root.visible = false;
   scene.add(root);
+  const extra = [];   // 불러온 모형 메시(destroy에서 해제)
   const owned = [];   // 해제할 geometry/material
   const own = (x) => { owned.push(x); return x; };
   const mat = (color, extra = {}) => own(new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0, ...extra }));
@@ -30,11 +31,74 @@ export function createMicroScene({ scene, paths, def, labelContainer = null }) {
   // 모세혈관: 경로 곡선을 따라 만든 반투명 관
   const local = def.capillary.points.map((p) => new THREE.Vector3(...p));
   const curve = new THREE.CatmullRomCurve3(local, false, 'centripetal');
-  const tube = new THREE.Mesh(own(new THREE.TubeGeometry(curve, 160, def.capillary.radius, 24, false)),
+  const tubeGeo = own(new THREE.TubeGeometry(curve, 160, def.capillary.radius, 24, false));
+  if (def.capillary.radii) shapeTube(tubeGeo, curve, def.capillary.radius, def.capillary.radii);
+  const tube = new THREE.Mesh(tubeGeo,
     mat(def.capillary.color || '#d65a5a', { transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide }));
   tube.name = 'capillary';
   tube.renderOrder = 2;
+  tube.visible = !def.capillary.hidden;
   root.add(tube);
+  if (def.capillary.endothelium) addWall(curve, def.capillary);
+
+  // STEP 07: 굵기가 변하는 관(세동맥 → 모세혈관 → 세정맥). radii는 경로를 같은 간격으로 나눈 반지름
+  function shapeTube(geo, cv, base, radii) {
+    const pos = geo.attributes.position;
+    const rings = 161;
+    const per = pos.count / rings;
+    const c = new THREE.Vector3(); const v = new THREE.Vector3();
+    for (let i = 0; i < rings; i += 1) {
+      const t = i / (rings - 1);
+      const f = t * (radii.length - 1);
+      const k = Math.min(radii.length - 2, Math.floor(f));
+      const r = radii[k] + (radii[k + 1] - radii[k]) * (f - k);
+      cv.getPointAt(t, c);
+      for (let j = 0; j < per; j += 1) { v.fromBufferAttribute(pos, i * per + j).sub(c).multiplyScalar(r / base).add(c); pos.setXYZ(i * per + j, v.x, v.y, v.z); }
+    }
+    geo.computeVertexNormals();
+  }
+  function radiusAt(cap, t) { const a = cap.radii || [cap.radius, cap.radius]; const f = t * (a.length - 1); const k = Math.min(a.length - 2, Math.floor(f)); return a[k] + (a[k + 1] - a[k]) * (f - k); }
+  // 내피세포(핵이 볼록)와 세동맥의 민무늬근육 고리. 배열은 교육용이다
+  function addWall(cv, cap) {
+    const g = own(new THREE.SphereGeometry(1, 14, 10));
+    const cell = mat('#e7a39b', { transparent: true, opacity: 0.8 });
+    const nuc = mat('#7a4f8f');
+    for (let i = 0; i < 26; i += 1) {
+      const t = 0.03 + (i / 25) * 0.94;
+      const p = cv.getPointAt(t); const r = radiusAt(cap, t); const a = i * 2.4;
+      const off = new THREE.Vector3(0, Math.cos(a), Math.sin(a)).multiplyScalar(r * 0.98);
+      const m = new THREE.Mesh(g, cell); m.position.copy(p).add(off); m.scale.set(0.11, 0.012 + 0.02 * Math.abs(Math.cos(a)), 0.012 + 0.02 * Math.abs(Math.sin(a))); m.name = 'endothelium'; root.add(m);
+      const n = new THREE.Mesh(g, nuc); n.position.copy(p).add(off.multiplyScalar(1.03)); n.scale.set(0.026, 0.014, 0.014); n.name = 'endothelium_nucleus'; root.add(n);
+    }
+    if (cap.muscle_to) {
+      const mus = mat('#b4534a', { transparent: true, opacity: 0.55 });
+      for (let i = 0; i < 9; i += 1) {
+        const t = (i / 8) * cap.muscle_to + 0.005; const r = radiusAt(cap, t);
+        const ring = new THREE.Mesh(own(new THREE.TorusGeometry(r * 1.1, r * 0.13, 8, 28)), mus);
+        ring.position.copy(cv.getPointAt(t)); ring.rotation.y = Math.PI / 2; ring.name = 'smooth_muscle'; root.add(ring);
+      }
+    }
+  }
+  // STEP 05-C 라이브러리 모형(GLB)을 개념 장면에 놓는다. 실패해도 장면과 학습은 그대로다
+  for (const md of def.models || []) {
+    if (!loader) break;
+    loader.loadUrl(md.url, `micro:${md.url}`).then((r) => {
+      const o = r.root;
+      if (md.size) { const b = new THREE.Box3().setFromObject(o); o.scale.setScalar(md.size / Math.max(1e-6, Math.max(...b.getSize(new THREE.Vector3()).toArray()))); } else o.scale.setScalar(md.scale || 1);
+      o.position.fromArray(md.position || [0, 0, 0]);
+      if (md.rotation) o.rotation.set(...md.rotation);
+      const hide = md.hide ? new RegExp(md.hide, 'i') : null;
+      o.traverse((x) => {
+        if (!x.isMesh) return;
+        if (hide && hide.test(x.name)) x.visible = false;
+        const key = Object.keys(md.opacity || {}).find((k) => x.name.includes(k));
+        if (key) { x.material = x.material.clone(); x.material.transparent = true; x.material.opacity = md.opacity[key]; x.material.depthWrite = false; x.renderOrder = 3; }
+        x.raycast = () => {};
+        extra.push(x);
+      });
+      root.add(o);
+    }).catch((err) => log(`미세 모형을 불러오지 못했습니다(학습에는 영향 없음): ${err.message}`, 'warn'));
+  }
 
   // 주변 구조: 폐포(구) 또는 조직 세포(납작한 구 여러 개)
   for (const s of def.structures || []) {
@@ -76,6 +140,7 @@ export function createMicroScene({ scene, paths, def, labelContainer = null }) {
     gasGroups.push({ def: g, inst, lanes });
   }
   const tmp = new THREE.Object3D();
+  const at = new THREE.Vector3();
   let time = 0;
   let motionScale = 1;
 
@@ -92,7 +157,7 @@ export function createMicroScene({ scene, paths, def, labelContainer = null }) {
       el.className = `micro-label ${l.kind || ''}`;
       el.textContent = l.text;
       layer.appendChild(el);
-      labels.push({ el, pos: new THREE.Vector3(...l.position) });
+      labels.push({ el, pos: new THREE.Vector3(...l.position), guideOnly: !!l.guide_only });
     }
   }
 
@@ -112,6 +177,7 @@ export function createMicroScene({ scene, paths, def, labelContainer = null }) {
   const box = new THREE.Box3();
   function bounds() {
     box.setFromObject(tube);
+    if (def.models && def.capillary.hidden) box.union(new THREE.Box3().setFromCenterAndSize(root.position.clone().add(new THREE.Vector3(0, -0.07, 0)), new THREE.Vector3(3, 1.7, 2)));
     for (const c of root.children) if (c.name !== 'backdrop' && c.isMesh) box.union(new THREE.Box3().setFromObject(c));
     // 여백: 관 입구·출구와 라벨이 화면 가장자리에서 잘리지 않게
     const size = box.getSize(new THREE.Vector3());
@@ -122,12 +188,16 @@ export function createMicroScene({ scene, paths, def, labelContainer = null }) {
   function tick(dt, camera) {
     if (!root.visible) return;
     time += dt * motionScale;
+    const act = getActor();
+    const actorAt = act ? at.copy(act.position).sub(root.position) : null;
     for (const g of gasGroups) {
       const speed = g.def.speed || 0.35;
       for (let i = 0; i < g.lanes.length; i += 1) {
         const l = g.lanes[i];
         const f = (l.phase + time * speed) % 1;
         tmp.position.lerpVectors(l.a, l.b, f);
+        // 산소는 가까이 온 적혈구 쪽으로 모인다(결합을 나타낸 교육용 표시)
+        if (g.def.to_actor && actorAt && f > 0.55) tmp.position.lerp(actorAt, Math.min(1, (f - 0.55) / 0.4) * (tmp.position.distanceTo(actorAt) < 1.1 ? 1 : 0));
         const s = f < 0.1 ? f / 0.1 : (f > 0.9 ? (1 - f) / 0.1 : 1);
         tmp.scale.setScalar(Math.max(0.001, s));
         tmp.updateMatrix();
@@ -141,7 +211,7 @@ export function createMicroScene({ scene, paths, def, labelContainer = null }) {
       const v = new THREE.Vector3();
       for (const l of labels) {
         v.copy(l.pos).add(root.position).project(camera);
-        const vis = v.z < 1 && v.z > -1;
+        const vis = v.z < 1 && v.z > -1 && (!l.guideOnly || showGuideLabels());
         l.el.hidden = !vis;
         if (vis) l.el.style.transform = `translate(-50%, -50%) translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px)`;
       }
@@ -162,6 +232,7 @@ export function createMicroScene({ scene, paths, def, labelContainer = null }) {
       scene.remove(root);
       for (const g of gasGroups) g.inst.dispose();
       for (const x of owned) x.dispose();
+      for (const x of extra) { x.geometry.dispose(); for (const m of Array.isArray(x.material) ? x.material : [x.material]) m.dispose(); }
       if (layer) layer.remove();
     },
   };

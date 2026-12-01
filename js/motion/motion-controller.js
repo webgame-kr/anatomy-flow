@@ -380,7 +380,9 @@ export function createMotionController({ paths, actors, log = () => {} }) {
       const move = Math.min(remaining, room);
       // 경로 끝에 닿으면 끝 좌표를 그대로 쓴다: d0 + (len - d0)가 부동소수 오차로 len과 달라지면
       // 진행률 1.0 Checkpoint(c.distance === len)를 놓치고 다음 경로로 넘어간다 (STEP 04-A에서 발견)
-      const d1 = move >= room ? end : d0 + a.direction * move;
+      // STEP 07: 프레임 시간의 합이 이동 시간과 거의 같으면 move가 room보다 1e-16쯤 작을 수 있다. 아래 '경로 끝' 판정과 같은 오차를 쓴다
+      const atPathEnd = move >= room - 1e-12;
+      const d1 = atPathEnd ? end : d0 + a.direction * move;
       const stopCp = crossCheckpoints(a, d0, d1, m.fresh);
       m.fresh = false;
       if (stopCp) {
@@ -394,7 +396,7 @@ export function createMotionController({ paths, actors, log = () => {} }) {
       }
       a.distance = d1;
       remaining -= move;
-      if (move < room - 1e-12) break;   // 경로 끝에 닿지 않음
+      if (!atPathEnd) break;   // 경로 끝에 닿지 않음
       // ---- 경로 끝 ----
       if (def.closed) {
         m.lap += 1;
@@ -409,6 +411,15 @@ export function createMotionController({ paths, actors, log = () => {} }) {
         a.distance = a.direction > 0 ? 0 : len;
         m.fresh = true;   // 새 바퀴: 시작점 Checkpoint도 다시 활성화
         continue;
+      }
+      // 목표 Checkpoint는 늘 이 경로 위에 있다. 멈추지 못하고 끝에 왔으면 다음 경로로 넘어가지 않고 실패로 알린다(잘못된 도착 방지)
+      if (m.target) {
+        const missed = m.target.checkpoint_id;
+        m.target = null;
+        setState(a, 'cancelled');
+        place(a, dt);
+        finishCmd(a, 'failed', { reason: `목표 Checkpoint를 지나침: ${missed}` });
+        return;
       }
       const link = a.direction > 0 ? linkAfter(a) : null;
       if (link && paths.has(link.to)) {

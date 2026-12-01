@@ -1,0 +1,100 @@
+// 앱 화면 데이터: 콘텐츠 목록, 용어, 실제 학습 기록(읽기), 오답·이어하기. 없는 점수·시간을 만들지 않는다.
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const SUBJECTS = ['해부학', '생리학', '기초간호과학', '기본간호학', '성인간호학', '약리학', '병태생리학', '건강사정'];
+export const FLOW_KO = { ROUTE_FLOW: '이동 경로', CAUSAL_FLOW: '원인과 결과', STATE_FLOW: '상태 변화', FEEDBACK_FLOW: '되먹임', MOLECULAR_FLOW: '분자 작용', PARALLEL_FLOW: '함께 일어남', CLINICAL_FLOW: '간호술기', SEQUENCE_FLOW: '순서', SIGNAL_FLOW: '신호' };
+export const DIFF = { 1: '기초', 2: '보통', 3: '심화' };
+export const MODE_KO = { guide: '가이드', memory: '암기', reasoning: '기전 추론' };
+export const thumb = (id) => `assets/thumbs/${id.replaceAll('.', '_')}.jpg`;
+const jread = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch (e) { return d; } };
+
+export async function load() {
+  const idx = await (await fetch('content/lessons/index.json', { cache: 'no-cache' })).json();
+  const lessons = idx.lessons.filter((l) => !l.id.startsWith('test.') && l.playable !== false).map((l) => ({ ...l, short: l.title.replace(/ \(생리 상태.*?\)$/, ''), type: (l.flow_types || []).map((f) => FLOW_KO[f]).filter(Boolean) }));
+  const byId = new Map(lessons.map((l) => [l.id, l]));
+  return { lessons, byId, terms: null };
+}
+export async function loadTerms(data) {
+  if (data.terms) return data.terms;
+  try {
+    const [a, b] = await Promise.all(['atlas-terms', 'registry-terms'].map(async (n) => (await (await fetch(`content/anatomy/terminology/${n}.json`)).json())));
+    data.terms = a.terms; data.more = b.terms;
+  } catch (e) { data.terms = {}; data.more = {}; }
+  return data.terms;
+}
+export function nameOf(data, id) {
+  const t = data.terms && data.terms[id]; const m = data.more && data.more[id];
+  if (!t) return { ko: m ? m.cf[0] : id, alt: '', pending: !m };
+  const alt = t.c && t.c !== t.s ? t.c.replace(/^(좌측|우측) /, '') : '';
+  return { ko: t.s, alt: alt && !alt.includes(t.s) ? alt : '', pending: !(t.cf || []).includes(t.s) && !m };
+}
+export const records = () => { const v = jread('nurseflow.records.v2', []); return (Array.isArray(v) ? v : []).filter((r) => r && r.content_id); };
+export const recOf = (id) => records().filter((r) => r.content_id === id);
+export const progress = () => { const v = jread('nurseflow.progress.v1', {}); return Object.values(v && typeof v === 'object' ? v : {}).filter((p) => p && p.lesson && Array.isArray(p.route) && p.route.length); };
+export const progressOf = (id, version) => progress().filter((p) => p.lesson === id && (!version || (p.version || '') === version));
+export const atlasStore = () => { const v = jread('nurseflow.atlas.v1', {}); return v && typeof v === 'object' ? v : {}; };
+export function setAtlasSetting(k, v) { try { const o = atlasStore(); o.settings = { ...(o.settings || {}), [k]: v }; localStorage.setItem('nurseflow.atlas.v1', JSON.stringify(o)); return true; } catch (e) { return false; } }
+// 오답: 기록의 제출 내용에서 틀린 문제를 모은다. 복습에서 맞힌 뒤(nurseflow.review.v1)에는 그 뒤에 다시 틀린 것만 남긴다
+export function wrongItems() {
+  const fixed = jread('nurseflow.review.v1', {}) || {};
+  const map = new Map();
+  for (const r of records()) {
+    const at = Date.parse(r.start_time || '') || 0;
+    for (const a of r.attempted_answers || []) {
+      if (a.result !== 'wrong') continue;
+      for (const n of (a.nodes || []).slice(0, 1)) {
+        const k = `${r.content_id}|${n}`;
+        const x = map.get(k) || { lesson: r.content_id, node: n, count: 0, last: 0, texts: [] };
+        x.count += 1; x.last = Math.max(x.last, at); if (a.text && !x.texts.includes(a.text)) x.texts.push(a.text);
+        map.set(k, x);
+      }
+    }
+  }
+  return [...map.values()].filter((x) => !fixed[`${x.lesson}|${x.node}`] || fixed[`${x.lesson}|${x.node}`] < x.last).sort((a, b) => b.last - a.last);
+}
+const docs = new Map();
+export async function lessonDoc(l) { if (!docs.has(l.id)) docs.set(l.id, fetch(l.url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })); return docs.get(l.id); }
+export function filter(list, { q = '', subject = '', system = '', type = '', diff = '', done = '' }) {
+  const n = (s) => String(s).toLowerCase().replace(/\s/g, '');
+  const did = new Set(records().filter((r) => r.completion_status === 'completed').map((r) => r.content_id));
+  return list.filter((l) => (!q || n(l.title + l.system + (l.chapter || '')).includes(n(q))) && (!subject || (l.subjects || []).includes(subject)) && (!system || l.system === system) && (!type || l.type.includes(type)) && (!diff || String(l.difficulty) === String(diff)) && (!done || (done === 'y') === did.has(l.id)));
+}
+export function playUrl(id, { mode = 'guide', pace = 'full', resume = false, review = null } = {}) {
+  const p = new URLSearchParams({ lesson: id });
+  if (review) p.set('review', review.join(',')); else { p.set('mode', mode); p.set('pace', pace); p.set(resume ? 'resume' : 'autostart', '1'); }
+  return `play.html?${p}`;
+}
+export const date = (s) => { const d = new Date(s); return Number.isNaN(d.getTime()) ? '' : `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+export const dur = (s) => { const n = Math.round(Number(s) || 0); return n >= 3600 ? `${Math.floor(n / 3600)}시간 ${Math.floor((n % 3600) / 60)}분` : n >= 60 ? `${Math.floor(n / 60)}분 ${n % 60}초` : `${n}초`; };
+
+// 전역 검색(Ctrl+K): 기전·구조(확인된 한글, 옛 이름, 영어, 라틴어)
+export function palette(data, { onPick }) {
+  const box = document.createElement('div');
+  box.className = 'nf-pal'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '검색');
+  box.innerHTML = '<div class="in"><input type="search" placeholder="구조·기전·과목 검색 (한글, 영어, 라틴어)" aria-label="검색어" autocomplete="off"><ul role="listbox"></ul><p>↑↓ 이동 · Enter 열기 · Esc 닫기</p></div>';
+  document.body.append(box);
+  const inp = box.querySelector('input'); const ul = box.querySelector('ul');
+  let items = []; let at = 0; let last = null; let idx = null;
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC').replace(/[\s·()\-]/g, '');
+  async function build() {
+    await loadTerms(data);
+    const fav = new Set(((atlasStore().favorites) || []).map((f) => f.id));
+    idx = [...data.lessons.map((l) => ({ kind: '기전', id: l.id, text: l.short, sub: l.system, keys: [norm(l.short + l.system + (l.subjects || []).join(''))] })),
+      ...Object.entries(data.terms).map(([id, t]) => ({ kind: fav.has(id) ? '즐겨찾기' : '구조', id, text: t.s || id, sub: (t.la && t.la[0]) || (t.se && t.se[0]) || '', keys: [t.s, t.t, t.c, ...(t.l || []), ...(t.la || []), ...(t.se || []), id.replace(/^[a-z]+\./, '').replaceAll('_', '')].filter(Boolean).map(norm) }))];
+  }
+  function render() {
+    const q = norm(inp.value);
+    const score = (x) => Math.min(...x.keys.map((k) => (k === q ? 0 : k.startsWith(q) ? 1 : k.includes(q) ? 2 : 9)));
+    items = !idx ? [] : q ? idx.map((x) => [score(x), x]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].kind === '기전' ? -1 : 0) - (b[1].kind === '기전' ? -1 : 0) || a[1].text.length - b[1].text.length).slice(0, 12).map(([, x]) => x) : idx.filter((x) => x.kind !== '구조').slice(0, 8);
+    at = 0;
+    ul.innerHTML = items.map((x, i) => `<li role="option" aria-selected="${i === 0}" data-i="${i}"><span class="k">${x.kind}</span><b>${esc(x.text)}</b><small>${esc(x.sub)}</small></li>`).join('') || `<li class="none">${idx ? '찾지 못했습니다' : '불러오는 중…'}</li>`;
+  }
+  const mark = () => [...ul.children].forEach((li, i) => { li.setAttribute('aria-selected', String(i === at)); if (i === at) li.scrollIntoView({ block: 'nearest' }); });
+  const close = () => { box.hidden = true; if (last && last.focus) last.focus(); };
+  const open = async () => { last = document.activeElement; box.hidden = false; inp.value = ''; render(); inp.focus(); if (!idx) { await build(); render(); } };
+  const pick = (i) => { const x = items[i]; if (!x) return; close(); onPick(x); };
+  inp.addEventListener('input', render);
+  box.addEventListener('click', (e) => { if (e.target === box) close(); const li = e.target.closest('li[data-i]'); if (li) pick(Number(li.dataset.i)); });
+  box.addEventListener('keydown', (e) => { if (e.isComposing) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowDown') { at = Math.min(items.length - 1, at + 1); mark(); e.preventDefault(); } else if (e.key === 'ArrowUp') { at = Math.max(0, at - 1); mark(); e.preventDefault(); } else if (e.key === 'Enter') pick(at); else if (e.key === 'Tab') { inp.focus(); e.preventDefault(); } });
+  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (box.hidden) open(); else close(); } });
+  return { open, close };
+}

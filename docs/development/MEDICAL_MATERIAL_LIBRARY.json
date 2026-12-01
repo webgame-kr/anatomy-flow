@@ -138,6 +138,16 @@
    "tissue": "heart_cavity"
   },
   {
+   "scope": "node",
+   "match": "^heart_wall_(lv_free|rv_free|septum)$",
+   "tissue": "cardiac_muscle"
+  },
+  {
+   "scope": "node",
+   "match": "^heart_papillary_",
+   "tissue": "papillary"
+  },
+  {
    "scope": "body",
    "match": "lung",
    "tissue": "lung"

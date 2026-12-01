@@ -1,0 +1,17 @@
+/* 학습 화면(play.html)에 입히는 시안 A 모양: 왼쪽 단계 · 가운데 3D · 오른쪽 설명, 아래 입력 */
+body.play { --bg: #f0f1ed; --surface: #fafbf8; --line: #d4d9d2; --text: #293a36; --muted: #5f6f69; --accent: #356e60; --accent-soft: #dbe5df; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; }
+.pl-top { display: none; }
+.pl-work { grid-template-columns: 220px minmax(0, 1fr) 290px !important; grid-template-rows: minmax(0,1fr) auto; }
+.pl-side.left { position: static; transform: none; width: auto; box-shadow: none; grid-column: 1; grid-row: 1 / span 2; background: #e7e9e3; }
+.pl-side.right { display: none; }
+.pl-view { grid-column: 2; grid-row: 1; } .pl-typing { grid-column: 2; grid-row: 2; padding: 10px 18px 12px !important; border-top: 1px solid #d4d9d2; }
+.vp-right { position: fixed; right: 0; top: 0; bottom: 0; width: 290px; max-height: none; background: #fafbf8; border-left: 1px solid #d4d9d2; padding: 16px; overflow: auto; pointer-events: auto; gap: 14px; }
+.st-hud, .vp-right .explain { background: none; color: #293a36; padding: 0; border-radius: 0; font-size: 13.5px; line-height: 1.6; }
+.st-hud { border-bottom: 1px solid #d4d9d2; padding-bottom: 12px; } .hud-t { color: #5f6f69; } .hud-i { background: #e7e9e3; } 
+.vp-right .explain .ex-h { color: #293a36; font-size: 15px; } .vp-right .explain p { color: #293a36; font-size: 13.5px; } .vp-right .explain .note, .vp-right .explain .vs { color: #5f6f69; } .vp-right .q-why li.ok { color: #2c6b52; }
+.q-row input { border-radius: 4px; } button { border-radius: 4px !important; }
+.journey .jp { border-radius: 3px; } .cine-bar span, .ph-chip2 { border-radius: 3px; } .flow-list li .vs { display: none; }
+@media (max-width: 860px) { .pl-work { grid-template-columns: 1fr !important; } .pl-side.left { display: none; } .pl-view, .pl-typing { grid-column: 1; } .vp-right { position: absolute; right: 6px; top: 34px; bottom: auto; width: min(230px, 62%); padding: 8px 10px; border: 1px solid #d4d9d2; } }
+.vp-right::before { content: "설명"; font-size: 12px; color: #5f6f69; }
+.vp-right:has(.explain[hidden]):has(.st-hud[hidden])::after { content: "정답을 맞히면 이 구조와 기전의 설명이 나옵니다."; color: #5f6f69; font-size: 13.5px; }
+@media (max-width: 860px) { .vp-right::before, .vp-right::after { content: none !important; } .vp-right:has(.explain[hidden]):has(.st-hud[hidden]) { display: none; } }

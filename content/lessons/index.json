@@ -6,12 +6,14 @@
    "id": "cv.blood_circulation",
    "url": "content/lessons/cardiovascular/blood-circulation.json",
    "system": "심혈관계",
-   "title": "혈액순환: 정맥 환류에서 체순환까지",
+   "title": "혈액순환: 온몸에서 심장, 폐, 다시 온몸으로",
    "kind": "anatomy",
-   "version": "0.2.0",
+   "version": "1.0.0",
    "subjects": [
     "해부학",
-    "생리학"
+    "생리학",
+    "성인간호학",
+    "건강사정"
    ],
    "chapter": "순환",
    "mechanism_ids": [
@@ -19,26 +21,31 @@
    ],
    "difficulty": 1,
    "flow_types": [
-    "ROUTE_FLOW"
+    "ROUTE_FLOW",
+    "CAUSAL_FLOW",
+    "STATE_FLOW"
    ],
    "visual_level": "MULTISCALE_INTERACTIVE",
    "models": [
     "bp3d-cv-heart",
     "bp3d-cv-aorta",
     "bp3d-cv-vena-cava",
-    "bp3d-cv-pulmonary-vessels"
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels",
+    "bp3d-cv-heart-v2-regions",
+    "bp3d-cv-heart-v2-valves-rig"
    ],
    "question_types": {
-    "typing": 16
+    "typing": 29
    },
-   "questions": 16,
+   "questions": 29,
    "evidence": {
-    "sourced": 16,
-    "total": 16
+    "sourced": 29,
+    "total": 29
    },
    "verification_status": [
     "TEXTBOOK_CHECKED",
-    "FIGURE_CHECKED",
+    "LECTURE_CHECKED",
     "EXPERT_REVIEW_PENDING"
    ],
    "prerequisites": [],
@@ -51,7 +58,7 @@
    "system": "심혈관계",
    "title": "심장주기: 판막과 심실의 다섯 단계",
    "kind": "anatomy",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "subjects": [
     "생리학"
    ],
@@ -69,7 +76,10 @@
     "bp3d-cv-heart",
     "bp3d-cv-aorta",
     "bp3d-cv-vena-cava",
-    "bp3d-cv-pulmonary-vessels"
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels",
+    "bp3d-cv-heart-v2-regions",
+    "bp3d-cv-heart-v2-valves-rig"
    ],
    "question_types": {
     "typing": 6
@@ -96,7 +106,7 @@
    "system": "심혈관계",
    "title": "혈압과 심박출량: 계산과 방향 예측 (생리 상태 엔진)",
    "kind": "anatomy",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "subjects": [
     "생리학",
     "성인간호학"
@@ -115,7 +125,27 @@
     "bp3d-cv-heart",
     "bp3d-cv-aorta",
     "bp3d-cv-vena-cava",
-    "bp3d-cv-pulmonary-vessels"
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels",
+    "bp3d-cv-heart-v2-regions",
+    "bp3d-cv-heart-v2-valves-rig",
+    "bp3d-urinary-whole",
+    "bp3d-endocrine-whole",
+    "bp3d-digestive-abdomen",
+    "za-resp-lung-lobes",
+    "bp3d-nervous-head-neck-brain-left",
+    "bp3d-nervous-head-neck-brain-right1",
+    "bp3d-nervous-head-neck-brain-mid",
+    "za-nervous-peripheral",
+    "bp3d-cardiovascular-abdomen-arteries",
+    "bp3d-cardiovascular-abdomen-arteries-composite",
+    "bp3d-cardiovascular-abdomen-veins",
+    "bp3d-cardiovascular-head-neck-arteries",
+    "micro-fu-renal-corpuscle",
+    "micro-fu-adrenal-cortex",
+    "micro-fu-nephron",
+    "micro-fu-pituitary",
+    "micro-fu-vessel-walls"
    ],
    "question_types": {
     "typing": 13
@@ -144,7 +174,7 @@
    "system": "심혈관계",
    "title": "압력수용체 반사: 혈압 감소와 증가 (생리 상태 엔진)",
    "kind": "anatomy",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "subjects": [
     "생리학"
    ],
@@ -162,7 +192,27 @@
     "bp3d-cv-heart",
     "bp3d-cv-aorta",
     "bp3d-cv-vena-cava",
-    "bp3d-cv-pulmonary-vessels"
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels",
+    "bp3d-cv-heart-v2-regions",
+    "bp3d-cv-heart-v2-valves-rig",
+    "bp3d-urinary-whole",
+    "bp3d-endocrine-whole",
+    "bp3d-digestive-abdomen",
+    "za-resp-lung-lobes",
+    "bp3d-nervous-head-neck-brain-left",
+    "bp3d-nervous-head-neck-brain-right1",
+    "bp3d-nervous-head-neck-brain-mid",
+    "za-nervous-peripheral",
+    "bp3d-cardiovascular-abdomen-arteries",
+    "bp3d-cardiovascular-abdomen-arteries-composite",
+    "bp3d-cardiovascular-abdomen-veins",
+    "bp3d-cardiovascular-head-neck-arteries",
+    "micro-fu-renal-corpuscle",
+    "micro-fu-adrenal-cortex",
+    "micro-fu-nephron",
+    "micro-fu-pituitary",
+    "micro-fu-vessel-walls"
    ],
    "question_types": {
     "typing": 10
@@ -189,7 +239,7 @@
    "system": "심혈관계",
    "title": "RAAS: 레닌 → 안지오텐신 → 알도스테론·ADH (생리 상태 엔진)",
    "kind": "anatomy",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "subjects": [
     "생리학",
     "약리학"
@@ -208,7 +258,27 @@
     "bp3d-cv-heart",
     "bp3d-cv-aorta",
     "bp3d-cv-vena-cava",
-    "bp3d-cv-pulmonary-vessels"
+    "bp3d-cv-pulmonary-vessels",
+    "bp3d-cv-systemic-vessels",
+    "bp3d-cv-heart-v2-regions",
+    "bp3d-cv-heart-v2-valves-rig",
+    "bp3d-urinary-whole",
+    "bp3d-endocrine-whole",
+    "bp3d-digestive-abdomen",
+    "za-resp-lung-lobes",
+    "bp3d-nervous-head-neck-brain-left",
+    "bp3d-nervous-head-neck-brain-right1",
+    "bp3d-nervous-head-neck-brain-mid",
+    "za-nervous-peripheral",
+    "bp3d-cardiovascular-abdomen-arteries",
+    "bp3d-cardiovascular-abdomen-arteries-composite",
+    "bp3d-cardiovascular-abdomen-veins",
+    "bp3d-cardiovascular-head-neck-arteries",
+    "micro-fu-renal-corpuscle",
+    "micro-fu-adrenal-cortex",
+    "micro-fu-nephron",
+    "micro-fu-pituitary",
+    "micro-fu-vessel-walls"
    ],
    "question_types": {
     "typing": 10

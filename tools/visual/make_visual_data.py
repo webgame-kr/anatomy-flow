@@ -85,7 +85,7 @@ RULES = [
     ('micro', r'^(channel|pump|transporter|aquaporin|receptor|actin|myosin|titin|glyco|ion_.*|glucose|o2|co2|surf.*|mol.*|chain.*)', 'molecular_protein'),
     ('micro', r'^(epithelium|epidermis|keratin|stratum.*|tubule|podocyte|hepatocyte|alveolar_wall|type1|type2|airway|villus|mucosa|gland|parietal|chief|goblet|endometrium|trophoblast|islet|alpha|beta|delta|acinar|cortex.*|medulla.*|follicle_cell|granulosa|theca|red_pulp|white_pulp|germinal|marrow|stratum_basale|sebaceous|sweat)$', 'micro_epithelium'),
     # 노드 이름으로 정하는 것: 심방·심실 '내강' 입체(BodyParts3D FJ2422–2425)는 근육이 아니라 빈 공간이다 → 단면에서 속 찬 근육처럼 칠하지 않는다
-    ('node', r'^FJ242[2-5]$', 'heart_cavity'),
+    ('node', r'^FJ242[2-5]$', 'heart_cavity'), ('node', r'^heart_wall_(lv_free|rv_free|septum)$', 'cardiac_muscle'), ('node', r'^heart_papillary_', 'papillary'),
     # 전신
     ('body', r'lung', 'lung'), ('body', r'thyroid', 'thyroid'), ('body', r'skin', 'skin'), ('body', r'papillary', 'papillary'), ('body', r'valve', 'valve'), ('body', r'heart_cavity', 'heart_cavity'), ('body', r'heart', 'cardiac_muscle'),
     ('body', r'pulmonary_artery|pulm_artery', 'pulmonary_artery'), ('body', r'pulmonary_vein|pulm_vein', 'pulmonary_vein'), ('body', r'portal', 'portal_vein'), ('body', r'artery', 'artery'), ('body', r'vein', 'vein'),

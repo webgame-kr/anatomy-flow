@@ -127,6 +127,7 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
       const li = el('li');
       li.appendChild(document.createTextNode(line.text));
       if (line.answer) li.appendChild(el('span', 'ans', `→ ${line.answer}`));
+      if (line.tip && !hints.has(line.node)) li.appendChild(el('span', 'tip', `도움말: ${line.tip}`));
       if (line.seen) li.appendChild(el('span', 'vs', '다시 방문'));
       if (hints.has(line.node)) li.appendChild(el('span', 'hint', `힌트: ${hints.get(line.node)}`));
       box.appendChild(li);
@@ -139,14 +140,22 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     const box = $('explain');
     box.hidden = !n;
     if (!n) return;
+    // 좁은 화면에서는 3D를 가리지 않게 접어 두고 시작한다(누르면 펼친다)
+    if (!box.dataset.init) { box.dataset.init = '1'; box.classList.toggle('fold', window.matchMedia('(max-width: 820px)').matches); }
     box.innerHTML = '';
     const en = n.name_en || n.en || '';
-    box.append(el('h3', '', en && en !== nameOf(n) ? `${nameOf(n)} · ${en}` : nameOf(n)));
+    const hd = el('button', 'ex-h', en && en !== nameOf(n) ? `${nameOf(n)} · ${en}` : nameOf(n));
+    hd.type = 'button';
+    hd.title = '누르면 접기·펼치기';
+    hd.addEventListener('click', () => box.classList.toggle('fold'));
+    box.append(hd);
     if (n.explanation) box.append(el('p', '', n.explanation));
     const why = choiceReasons(n.question);
     if (why.length) { const ul = el('ul', 'q-why'); for (const w of why) ul.append(el('li', w.correct ? 'ok' : '', `${w.correct ? '○' : '×'} ${w.text} — ${w.why}`)); box.append(ul); }
     const st = el('p', 'note');
     st.append('3D 상태: ', badge(n.verification_status));
+    const lc = n.lecture_check;
+    if (lc && lc.refs && lc.refs.length) st.append(` · 자료 근거 ${lc.refs.length}곳`);
     box.append(st);
   }
 

@@ -4,10 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NURSE FLOW · Anatomy Atlas</title>
+  <script src="js/demo-storage.js"></script>
+  <script src="js/theme.js"></script>
   <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/explorer.css">
   <link rel="stylesheet" href="css/atlas.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/atlas-skin.css">
   <script type="importmap">
   {
     "imports": {
@@ -186,5 +191,10 @@
     }, 20000);
   </script>
   <script type="module" src="js/anatomy/anatomy-explorer.js"></script>
+  <script type="module">
+    import { mountShell } from './js/app/shell.js';
+    // 시안 미리보기(demo)나 다른 화면에 끼워 넣을 때는 메뉴를 만들지 않는다
+    if (window.self === window.top && !/[?&]demo=1/.test(location.search)) mountShell({ current: /[?&]quiz=1/.test(location.search) ? 'quiz' : 'atlas' });
+  </script>
 </body>
 </html>

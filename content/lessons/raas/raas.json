@@ -1,16 +1,15 @@
 {
  "version": 2,
  "id": "cv.raas",
- "content_version": "0.1.0",
+ "content_version": "0.2.0",
  "title": "RAAS: 레닌 → 안지오텐신 → 알도스테론·ADH (생리 상태 엔진)",
  "system": "cardiovascular",
  "scene": {
   "type": "anatomy",
-  "url": "content/anatomy/cardiovascular/scene.json",
-  "animations": "content/animations/physiology-concept.json",
-  "start_scale": "concept.physiology"
+  "url": "content/anatomy/regulation/scene-bp.json",
+  "animations": "content/animations/physiology-body.json"
  },
- "actor_id": "phy_sig_aff1",
+ "actor_id": "rbc_01",
  "start": "n.ra.renin",
  "max_steps": 60,
  "options": {
@@ -50,9 +49,30 @@
     "fb.raas"
    ]
   },
-  "mechanism_note": "혈액량 감소 상황에서 시작합니다. 자동 관찰에서는 빠른 신경 반사(t=1)와 느린 RAAS(t=4 이후)를 시간 순서로 비교합니다."
+  "mechanism_note": "혈액량 감소 상황에서 시작합니다. 자동 관찰에서는 빠른 신경 반사(t=1)와 느린 RAAS(t=4 이후)를 시간 순서로 비교합니다.",
+  "visual_bindings": [
+   "b.hr_beat_lv",
+   "b.hr_beat_rv",
+   "b.svr_vessel",
+   "b.sig_baro1",
+   "b.sig_baro2",
+   "b.sig_symh",
+   "b.sig_symv",
+   "b.sig_symk",
+   "b.sig_vag",
+   "b.sig_renin",
+   "b.sig_ang1",
+   "b.sig_ang2v",
+   "b.sig_ang2a",
+   "b.sig_aldo",
+   "b.sig_adh",
+   "b.px_renin",
+   "b.px_ang2",
+   "b.px_aldo",
+   "b.px_adh"
+  ]
  },
- "verification_note": "교육용 계산·단순화 모델과 개념 장면입니다. 실제 환자의 생리 반응을 예측하지 않습니다. 호르몬 입자는 표시용이며 실제 농도·개수·속도가 아닙니다. 분기 a(혈관)와 b(알도스테론)·c(ADH)는 실제로 병렬로 일어납니다.",
+ "verification_note": "장기·신경·혈관은 실제 전신 모형(BodyParts3D·Z-Anatomy)이며 위치를 옮기지 않았습니다. 상세 모형과 세동맥은 개념 모형입니다. 생리 값은 교육용 계산·단순화 모델입니다. 실제 환자의 생리 반응을 예측하지 않습니다. 호르몬 입자는 표시용이며 실제 농도·개수·속도가 아닙니다. 분기 a(혈관)와 b(알도스테론)·c(ADH)는 실제로 병렬로 일어납니다.",
  "lecture_check_note": "lecture_check: 강의자료·교재 쪽 번호와 일치 여부만 적는다(내용 미전재).",
  "source": "직접 작성. 14주 p10–14, 약리 9주 p4·p9·p24, 신장 강의 슬라이드 35–39·50, 내분비 강의 슬라이드 46, 자율신경 수용체 표 대조. 보조: OpenStax A&P 2e 20.4.",
  "complete": {
@@ -82,7 +102,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.kidney"
   },
   {
    "node_id": "n.ra.ang1",
@@ -111,7 +132,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.liver"
   },
   {
    "node_id": "n.ra.ace",
@@ -139,7 +161,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.upper_lobe_of_right_lung"
   },
   {
    "node_id": "n.ra.vaso",
@@ -168,7 +191,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.aorta"
   },
   {
    "node_id": "n.ra.aldo",
@@ -193,7 +217,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.adrenal_gland"
   },
   {
    "node_id": "n.ra.na",
@@ -222,7 +247,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.kidney"
   },
   {
    "node_id": "n.ra.adh",
@@ -250,7 +276,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.pituitary_gland"
   },
   {
    "node_id": "n.ra.volume",
@@ -280,7 +307,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.inferior_vena_cava"
   },
   {
    "node_id": "n.ra.bp",
@@ -319,7 +347,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.aorta"
   },
   {
    "node_id": "n.ra.speed",

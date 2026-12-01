@@ -52,6 +52,9 @@ def to_motion(game_commands):
         if who == '':
             who = actor
         duration = one.get('duration', 1000)
+        # STEP 07: 이동 전에 끝나야 하는 타임라인 (예: 판막이 열린 뒤 지나간다)
+        if one.get('pre_timeline', '') != '':
+            commands.append({'action': 'timeline_play', 'target': one['pre_timeline'], 'wait': True})
         if one.get('transition', 'move') == 'scene':
             # 스케일 전환 (STEP 04-A): 전환 전 이동 → 장면 전환(같은 Actor를 새 장면 Checkpoint에) → 새 장면에서 이동
             scale = one.get('scale', {})

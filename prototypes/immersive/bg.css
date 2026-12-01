@@ -1,0 +1,5 @@
+/* 배경 3D(explorer.html): 조작 화면을 모두 숨기고 몸만 남긴다 */
+body.atlas { --viewport-bg: #10151b; background: #10151b; }
+.at-top, #ex-left, #ex-right, #toolbar, #crumbs, #compass, #zoom-ind, #mode-banner, .label-layer, #asset-status, #micro-badge { display: none !important; }
+.ex-work { grid-template-columns: 1fr !important; }
+.credits { opacity: .5; background: none !important; color: #91a1aa !important; left: auto !important; right: 8px; max-width: 46%; text-align: right; bottom: 2px !important; }

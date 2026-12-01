@@ -32,7 +32,7 @@ const ALLOWED = new Set([
   'motion_link.setup', 'motion_link.to_motion', 'motion_link.motion_done',
   // STEP 03-D 학습 게임 (규칙 판정·진행·기록은 Python)
   'lesson.load', 'lesson.reset', 'lesson.submit', 'lesson.arrived', 'lesson.retry', 'lesson.recover',
-  'lesson.hint', 'lesson.record', 'lesson.records_csv', 'lesson.view', 'lesson.peek',
+  'lesson.hint', 'lesson.restore', 'lesson.jump', 'lesson.review_start', 'lesson.review_submit', 'lesson.review_skip', 'lesson.record', 'lesson.records_csv', 'lesson.view', 'lesson.peek',
   // STEP 04-C 생리 상태 (학습 중 실험·관찰은 lesson.physiology가 문맥을 지킨다)
   'lesson.physiology',
   // STEP 04-C 개발자 편집기(Sandbox): 생리 엔진 직접 호출

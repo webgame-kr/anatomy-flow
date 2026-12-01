@@ -61,21 +61,78 @@ MODEL_AT = {
 }
 OVERRIDE = {('mx.glucose_absorption', 'mem.plasma_membrane_transport'): 'small_intestine', ('mx.insulin', 'mem.plasma_membrane_transport'): 'biceps'}
 INSIDE = {'camera_mode': 'INTERNAL_VIEW', 'visibility_preset': 'inside'}
+# STEP 06-C 실제 전신 연출(kind: body)의 한 장면
+def S(ids, with_=(), place='', preset='organ', **k):
+    return {**{'ids': list(ids), 'with': list(with_), 'place': place, 'preset': preset}, **k}
+
+
+def D(model, focus, place, **k):
+    return {'detail': model, 'detail_focus': focus, 'place': place, 'preset': 'organ', **k}
+
+
+LUNG = ['ana.upper_lobe_of_left_lung', 'ana.lower_lobe_of_left_lung', 'ana.upper_lobe_of_right_lung', 'ana.middle_lobe_of_right_lung', 'ana.lower_lobe_of_right_lung']
+WALL = D('fu.vessel_walls', 'fu.vessel_walls.arteriole_media', ['동맥', '세동맥 벽'], hold=1500, note='혈관벽 개념 모형. 가운데 층의 민무늬근육이 굵기를 바꾼다.')
+ART = {'detail': 'detail.arteriole', 'place': ['동맥', '세동맥'], 'preset': 'organ', 'hold': 1600, 'note': '세동맥은 전신 모형에 없어 개념 모형으로 보인다. 굵기 변화는 교육용이다.'}
+
+
+VALVE_AV = ['cv.valve.tricuspid', 'cv.valve.mitral']
+VALVE_SL = ['cv.valve.pulmonary', 'cv.valve.aortic']
+WALLS = ['cv.left_ventricle.wall', 'cv.right_ventricle.wall', 'cv.interventricular_septum']
 # 콘텐츠별: system = 전신에서 먼저 켜지는 묶음, start = 처음 다가갈 곳
 LESSONS = {
-    'cv.blood_circulation': {'kind': 'anatomy', 'system': ['arteries', 'veins'], 'start': 'heart', 'stage_heart': False, 'nodes': {
+    'cv.blood_circulation': {'kind': 'anatomy', 'system': [], 'start': 'heart', 'stage_heart': False, 'show_layers': True, 'nodes': {
         'n.venous_return': {'camera_mode': 'MECHANISM_OVERVIEW', 'focus': 'heart', 'visibility_preset': 'vascular'}, 'n.svc': {'visibility_preset': 'organ'}, 'n.ivc': {'visibility_preset': 'organ'},
-        'n.ra': INSIDE, 'n.tricuspid': INSIDE, 'n.rv': INSIDE, 'n.pulm_valve': INSIDE, 'n.pt': {'visibility_preset': 'organ', 'context': ['lungs']},
-        'n.pulm_cap': {'camera_mode': 'MULTISCALE_TRANSITION', 'focus': 'lungs'}, 'n.pulm_veins': {'visibility_preset': 'organ', 'context': ['lungs']},
-        'n.la': INSIDE, 'n.mitral': INSIDE, 'n.lv': INSIDE, 'n.aortic_valve': INSIDE, 'n.aorta': {'visibility_preset': 'vascular'},
-        'n.systemic': {'camera_mode': 'MULTISCALE_TRANSITION', 'focus': 'body'}}},
-    'cv.cardiac_cycle': {'kind': 'concept', 'system': ['arteries', 'veins'], 'start': 'heart', 'stage_heart': True},
-    'cv.hemodynamics': {'kind': 'concept', 'system': ['arteries', 'veins'], 'start': 'heart', 'stage_heart': True},
-    'cv.baroreflex': {'kind': 'concept', 'system': ['arteries', 'veins'], 'start': 'heart', 'stage_heart': True},
-    'cv.raas': {'kind': 'concept', 'system': ['arteries', 'veins'], 'start': 'kidneys', 'stage_heart': True, 'nodes': {
-        'n.ra.renin': {'insert': 'kidneys'}, 'n.ra.ang1': {'insert': 'liver'}, 'n.ra.ace': {'insert': 'lungs'}, 'n.ra.aldo': {'insert': 'adrenals'}, 'n.ra.na': {'insert': 'kidneys'}, 'n.ra.adh': {'insert': 'pituitary'}, 'n.ra.bp': {'insert': 'body'}}},
+        'n.ra': INSIDE, 'n.tricuspid': INSIDE, 'n.rv': INSIDE, 'n.pulm_valve': INSIDE, 'n.pt': {'visibility_preset': 'organ', 'context': ['lungs']}, 'n.rpa': {'visibility_preset': 'organ', 'context': ['lungs'], 'region': '오른허파 입구'},
+        'n.pulm_cap': {'camera_mode': 'MULTISCALE_TRANSITION', 'focus': 'lungs'}, 'n.gas': {'camera_mode': 'MULTISCALE_TRANSITION', 'focus': 'lungs'}, 'n.pulm_veins': {'visibility_preset': 'organ', 'context': ['lungs'], 'region': '오른허파'},
+        'n.la': INSIDE, 'n.mitral': INSIDE, 'n.lv': INSIDE, 'n.aortic_valve': INSIDE, 'n.aorta': {'visibility_preset': 'organ'},
+        'n.desc_aorta': {'visibility_preset': 'vascular', 'region': '가슴·배'}, 'n.leg_artery': {'visibility_preset': 'vascular', 'region': '오른다리'}, 'n.bca': {'visibility_preset': 'organ'}, 'n.arm_artery': {'visibility_preset': 'vascular', 'region': '오른팔'},
+        'n.arteriole': {'camera_mode': 'MULTISCALE_TRANSITION', 'focus': 'body'}, 'n.systemic': {}, 'n.venule': {}, 'n.leg_vein': {'visibility_preset': 'vascular', 'region': '오른다리'}, 'n.arm_vein': {'visibility_preset': 'vascular', 'region': '오른팔'},
+        'n.ivc_return': {'visibility_preset': 'vascular', 'region': '배'}, 'n.svc_return': {'visibility_preset': 'organ'}, 'n.ra_return': {'visibility_preset': 'organ'}}},
+    'cv.cardiac_cycle': {'kind': 'body', 'system': [], 'start': 'heart', 'stage_heart': False, 'show_actors': True, 'start_ids': ['cv.heart'], 'start_place': '심장', 'summary_ids': ['cv.heart', 'cv.aorta'], 'nodes': {
+        'n.cc.start': {'shots': [S(['cv.heart'], ['cv.aorta'], '심장', pad=1.4, dir='front')]},
+        'n.cc.filling': {'shots': [S(VALVE_AV, WALLS, '방실판막', preset='inside', pad=1.0, dir='front')]}, 'n.cc.atrial': {'shots': [S(VALVE_AV + ['cv.left_atrium', 'cv.right_atrium'], WALLS, '심방·방실판막', preset='inside', pad=0.9, dir='front')]},
+        'n.cc.ivc': {'shots': [S(WALLS, VALVE_AV + VALVE_SL, '심실 벽', preset='inside', pad=0.95, dir='front')]}, 'n.cc.eject': {'shots': [S(VALVE_SL, WALLS + ['cv.aorta', 'cv.pulmonary_trunk'], '반달판막', preset='inside', pad=1.35, dir='front')]},
+        'n.cc.ivr': {'shots': [S(WALLS + VALVE_SL, VALVE_AV, '심실 벽·반달판막', preset='inside', pad=0.9, dir='front')]}}},
+    'cv.hemodynamics': {'kind': 'body', 'system': [], 'start': 'heart', 'stage_heart': False, 'start_ids': ['cv.heart'], 'start_place': '심장', 'summary_ids': ['cv.heart', 'cv.aorta'], 'nodes': {
+        'n.hd.co': {'shots': [S(['cv.heart'], ['cv.aorta'], '심장', pad=1.7)]},
+        'n.hd.sv': {'shots': [S(['cv.left_ventricle', 'cv.left_ventricle.wall', 'cv.interventricular_septum'], ['cv.aorta', 'cv.valve.aortic'], '왼심실', preset='inside', pad=1.7)]},
+        'n.hd.calc_sv': {'shots': [S(['cv.left_ventricle', 'cv.left_ventricle.wall', 'cv.interventricular_septum'], ['cv.aorta', 'cv.valve.aortic'], '왼심실', preset='inside', pad=1.7)]},
+        'n.hd.calc_co': {'shots': [S(['cv.heart'], ['cv.aorta'], '심장', pad=1.7)]}, 'n.hd.calc_hr': {'shots': [S(['cv.heart'], ['cv.aorta'], '심장', pad=1.6)]},
+        'n.hd.preload': {'shots': [S(['cv.inferior_vena_cava', 'cv.superior_vena_cava', 'cv.heart'], [], '정맥 환류', preset='vascular', pad=1.1), S(['cv.left_ventricle', 'cv.left_ventricle.wall', 'cv.valve.mitral'], ['cv.left_atrium'], '왼심실', preset='inside', pad=1.7)]},
+        'n.hd.dir_preload': {'shots': [S(['cv.left_ventricle', 'cv.left_ventricle.wall', 'cv.valve.mitral'], ['cv.left_atrium'], '왼심실', preset='inside', pad=1.7)]},
+        'n.hd.afterload': {'shots': [S(['cv.aorta'], ['cv.heart'], '대동맥', preset='vascular', pad=1.05)]}, 'n.hd.dir_afterload': {'shots': [S(['cv.aorta', 'cv.valve.aortic'], ['cv.left_ventricle.wall'], '대동맥', preset='vascular', pad=1.05)]},
+        'n.hd.contr': {'shots': [S(['cv.left_ventricle.wall', 'cv.interventricular_septum'], ['cv.right_ventricle.wall'], '왼심실 벽', preset='inside', pad=1.6)]}, 'n.hd.dir_contr': {'shots': [S(['cv.left_ventricle.wall', 'cv.interventricular_septum'], ['cv.right_ventricle.wall'], '왼심실 벽', preset='inside', pad=1.6)]},
+        'n.hd.map_rel': {'shots': [S(['cv.aorta', 'ctx.abdomen_arteries'], ['cv.heart'], '동맥', preset='vascular', pad=1.0, hold=900), WALL, ART]},
+        'n.hd.calc_map': {'shots': [S([], [], '', preset='body')]}}},
+    'cv.baroreflex': {'kind': 'body', 'system': [], 'start': 'heart', 'stage_heart': False, 'start_ids': ['ana.internal_carotid_artery', 'cv.aorta'], 'start_place': '목·가슴', 'summary_ids': ['cv.heart', 'ana.vagus_nerve', 'ana.sympathetic_trunk'],
+        'start_shot': S(['ana.internal_carotid_artery', 'cv.heart'], ['cv.aorta', 'cv.right_common_carotid_artery', 'cv.left_common_carotid_artery'], '목·가슴', pad=1.0, dir='front'), 'nodes': {
+        'n.br.receptor': {'shots': [S(['ana.internal_carotid_artery'], ['cv.right_common_carotid_artery', 'cv.left_common_carotid_artery', 'cv.brachiocephalic_artery'], '목동맥', pad=1.15, hold=1300, note='목동맥팽대의 모형은 없다. 속목동맥이 시작하는 자리를 본다.'),
+                                S(['cv.aorta'], ['cv.heart'], '대동맥활', pad=1.5, y=[1.25, 1.36], note='대동맥활의 압력수용체 자체는 모형이 없다.')]},
+        'n.br.firing': {'shots': [S(['ana.glossopharyngeal_nerve', 'ana.vagus_nerve'], ['reg.medulla_oblongata', 'ana.internal_carotid_artery'], '혀인두신경·미주신경', pad=1.25, dir='left', y=[1.4, 1.54])]},
+        'n.br.center': {'shots': [S(['reg.medulla_oblongata'], ['ana.pons', 'ana.midbrain', 'reg.spinal_cord'], '숨뇌', pad=2.6, dir='left')]},
+        'n.br.symp': {'shots': [S(['ana.sympathetic_trunk', 'za.ganglia_of_sympathetic_trunk'], ['reg.medulla_oblongata'], '교감신경줄기', pad=1.05, dir='front', y=[1.05, 1.5])]},
+        'n.br.para': {'shots': [S(['ana.vagus_nerve'], ['reg.medulla_oblongata', 'cv.heart'], '미주신경', pad=1.05, dir='front', y=[1.15, 1.55])]},
+        'n.br.b1': {'shots': [S(['cv.heart'], ['cv.aorta', 'ana.sympathetic_trunk'], '심장', pad=1.6)]},
+        'n.br.a1': {'shots': [S(['cv.aorta', 'ctx.abdomen_arteries'], ['cv.heart'], '동맥', preset='vascular', pad=1.0, hold=900), WALL, ART]},
+        'n.br.map': {'shots': [S(['cv.aorta', 'cv.heart'], ['ctx.abdomen_arteries'], '심장·동맥', preset='vascular', pad=1.0)]},
+        'n.br.negfb': {'shots': [S(['reg.medulla_oblongata', 'cv.heart', 'ana.vagus_nerve', 'ana.sympathetic_trunk', 'ana.glossopharyngeal_nerve'], ['cv.aorta', 'ana.internal_carotid_artery'], '되먹임 전체', pad=1.05, dir='front', y=[1.1, 1.55])]},
+        'n.br.rise': {'shots': [S(['cv.heart', 'ana.vagus_nerve'], ['reg.medulla_oblongata'], '심장·미주신경', pad=1.05, dir='front', y=[1.15, 1.55])]}}},
+    'cv.raas': {'kind': 'body', 'system': [], 'start': 'kidneys', 'stage_heart': False, 'start_ids': ['ana.kidney'], 'start_place': '콩팥', 'summary_ids': ['ana.kidney', 'ana.adrenal_gland', 'cv.heart', 'cv.aorta'],
+        'start_shot': S(['ana.kidney'], ['ana.left_renal_artery', 'ana.right_renal_artery', 'ana.renal_vein', 'ana.adrenal_gland'], '콩팥', pad=1.35, dir='front'), 'nodes': {
+        'n.ra.renin': {'shots': [S(['ana.kidney'], ['ana.left_renal_artery', 'ana.right_renal_artery', 'ana.renal_vein'], '콩팥', pad=1.3, hold=900, dir='front'), D('fu.renal_corpuscle', 'fu.renal_corpuscle.jg_cells', ['콩팥', '콩팥소체'], hold=2200),
+                             S(['ana.renal_vein'], ['cv.inferior_vena_cava', 'ana.kidney'], ['콩팥', '콩팥정맥'], pad=1.5, dir='front', note='레닌은 혈액으로 나온다.')]},
+        'n.ra.ang1': {'shots': [S(['ana.liver'], ['cv.inferior_vena_cava', 'ana.hepatic_vein'], '간', pad=1.3, hold=1500, dir='front', note='간은 안지오텐시노겐을 만들어 혈액에 내보낸다.'),
+                            S(['cv.inferior_vena_cava', 'cv.aorta', 'ana.renal_vein'], ['ana.kidney', 'ana.liver', 'cv.heart'], '혈액', preset='vascular', pad=0.9, note='반응은 혈액 속에서 일어난다. 레닌이 간을 찾아가는 것이 아니다.')]},
+        'n.ra.ace': {'shots': [S(LUNG, ['cv.pulmonary_arteries', 'cv.pulmonary_veins', 'cv.pulmonary_trunk'], '허파 혈관', pad=1.25, dir='front', note='허파 혈관에 특히 많지만 다른 혈관의 안쪽 벽에도 있다.')]},
+        'n.ra.vaso': {'shots': [S(['cv.aorta', 'ctx.abdomen_arteries'], ['cv.heart'], '동맥', preset='vascular', pad=1.0, hold=900), WALL, ART]},
+        'n.ra.aldo': {'shots': [S(['ana.adrenal_gland'], ['ana.kidney', 'ana.suprarenal_vein'], '부신', pad=1.7, hold=1000, dir='front'), D('fu.adrenal_cortex', 'fu.adrenal_cortex.zona_glomerulosa', ['부신', '부신겉질'], hold=2000)]},
+        'n.ra.na': {'shots': [S(['ana.kidney'], ['ana.left_renal_artery', 'ana.right_renal_artery', 'ana.adrenal_gland'], '콩팥', pad=1.3, hold=800, dir='front'), D('fu.nephron', 'fu.nephron.dct_0', ['콩팥', '네프론'], hold=2000)]},
+        'n.ra.adh': {'shots': [S(['ana.pituitary_gland', 'ana.hypothalamus'], ['reg.medulla_oblongata', 'ana.internal_carotid_artery'], '시상하부·뇌하수체', pad=2.2, hold=1300, dir='left'), D('fu.pituitary', 'fu.pituitary.posterior_lobe', ['뇌하수체', '뒤엽'], hold=1800)]},
+        'n.ra.volume': {'shots': [S(['cv.inferior_vena_cava', 'cv.superior_vena_cava', 'cv.heart'], ['ana.renal_vein', 'ana.kidney'], '정맥 환류', preset='vascular', pad=1.05, note='혈액량은 구조가 아니라 상태 값이라 화면 표시로만 보인다.')]},
+        'n.ra.bp': {'shots': [S(['cv.heart', 'cv.aorta', 'ctx.abdomen_arteries'], ['ana.kidney', 'ana.adrenal_gland'], '심장·동맥', preset='vascular', pad=0.95)]},
+        'n.ra.speed': {'shots': [S([], [], '', preset='body')]}}},
 }
-NODE_KEYS = {'camera_mode', 'focus', 'context', 'visibility_preset', 'camera_distance', 'insert', 'follow_style'}
+NODE_KEYS = {'camera_mode', 'focus', 'context', 'visibility_preset', 'camera_distance', 'insert', 'follow_style', 'region', 'wide', 'shots'}
 
 
 def main():

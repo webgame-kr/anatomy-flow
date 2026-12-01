@@ -207,7 +207,26 @@ export function createBodyStage({ scene, loader, log = () => {} }) {
     root.visible = was;
   }
 
+  // 미니맵 윤곽: 피부 점을 앞에서 본 그림으로 한 번 그린다. 장면 좌표 → 그림 좌표 함수를 돌려준다
+  function outline(canvas, w, h) {
+    const p = parts.get('skin');
+    if (!p) return null;
+    canvas.width = w; canvas.height = h;
+    const g = canvas.getContext('2d');
+    g.clearRect(0, 0, w, h);
+    const b = p.box;
+    const k = Math.min((w - 8) / (b.max.x - b.min.x), (h - 8) / (b.max.y - b.min.y));
+    const cx = (b.min.x + b.max.x) / 2;
+    const cy = (b.min.y + b.max.y) / 2;
+    const map2 = (v) => [w / 2 + (v.x - cx) * k, h / 2 - (v.y - cy) * k];
+    const a = p.ghost.geometry.attributes.position;
+    g.fillStyle = 'rgba(150,190,230,.16)';
+    for (let i = 0; i < a.count; i += 3) { const [x, y] = map2({ x: a.getX(i), y: a.getY(i) }); g.fillRect(x, y, 1.3, 1.3); }
+    return map2;
+  }
+
   return {
+    outline,
     warm, define, ensure, prepare, setLevels, setPulse, tick, mark, boxOf, bodyBox,
     setRate(v) { rate = v; },
     setExcludeAorta(on) {

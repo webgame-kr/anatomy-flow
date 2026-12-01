@@ -33,7 +33,7 @@ def read(path):
 
 
 cc = read('content/lessons/cardiac-cycle/cardiac-cycle.json')
-anim = read('content/animations/cardiac-concept.json')
+anim = read('content/animations/cardiac-body.json')
 
 # ---------- 콘텐츠 ----------
 r = content_loader.validate(content_loader.upgrade(cc))
@@ -152,6 +152,8 @@ check('완료', r['view']['phase'] == 'done' and r['view']['vars']['av_valves'] 
 
 # ---------- Python 애니메이션 명령 검사 ----------
 info = {'animations': [], 'timelines': timeline_ids, 'structures': [], 'morph_objects': []}
+# 명령 검사는 개념 심장 데이터(Sandbox에서 계속 씀)로 한다
+anim = read("content/animations/cardiac-concept.json")
 for a in anim['animations']:
     info['animations'].append({'id': a['animation_id'], 'type': a['animation_type']})
 for s in anim['structures']:

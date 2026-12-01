@@ -1,0 +1,6897 @@
+{
+"version": 1,
+"generated_by": "tools/anatomy/merge_korean_mapping.py",
+"note": "교재·강의의 영한 짝 또는 같은 ID의 Wikidata 이름으로 새로 확인된 한글 이름. 검색·표시용이며 학습 정답 허용과 다르다. 전문가 검토 0.",
+"stats": {
+"input": 17952,
+"registry": 17419,
+"atlas_only": 533,
+"by_confidence": {
+"CANDIDATE_NEW": 8630,
+"UNRESOLVED": 6166,
+"CANDIDATE_EXISTING": 2203,
+"CONFIRMED_IN_INPUT": 841,
+"ALIAS_CONFIRMED_IN_INPUT": 86,
+"CONFLICT_HOLD": 24,
+"CANDIDATE_CATALOG_MATCH": 2
+},
+"confirmed_before": 841,
+"protected_changed": 0,
+"candidates_merged_private": 17111,
+"candidate_names": 10921,
+"newly_verified": 463,
+"newly_verified_by_input_kind": {
+"CANDIDATE_EXISTING": 143,
+"CANDIDATE_NEW": 318,
+"CANDIDATE_CATALOG_MATCH": 2
+},
+"newly_verified_from_chatgpt_new": 318,
+"newly_verified_with_3d": 119,
+"newly_verified_display_name": 438,
+"alias_rows_with_pair": 49,
+"conflict_hold": 24,
+"held_by_review": 16,
+"textbook_other_name": 391,
+"expert_reviewed": 0,
+"pages_scanned": 5506,
+"latin_new": 0,
+"latin_reused_external": 373
+},
+"terms": {
+"ana.abdomen": {
+"en": "abdomen",
+"cf": [
+"배"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.adipocyte": {
+"en": "adipocyte",
+"cf": [
+"지방세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p149",
+"R.AS2 p321"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.adipose_tissue": {
+"en": "adipose tissue",
+"cf": [
+"지방조직"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p78"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.adrenal_cortex": {
+"en": "adrenal cortex",
+"cf": [
+"부신피질"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.adrenal_medulla": {
+"en": "adrenal medulla",
+"cf": [
+"부신속질"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.allantois": {
+"en": "allantois",
+"cf": [
+"요막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.alveolar_ridge": {
+"en": "alveolar ridge",
+"cf": [
+"이틀능선"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.alveolus_of_lung": {
+"en": "alveolus of lung",
+"cf": [
+"허파꽈리"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.amacrine_cell": {
+"en": "amacrine cell",
+"cf": [
+"무축삭세포"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N4 p46",
+"R.N4 p47"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.anatomical_structure": {
+"en": "anatomical structure",
+"cf": [
+"해부학적 구조"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ankle_joint": {
+"en": "ankle joint",
+"cf": [
+"발목 관절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p290",
+"R.HK p293"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.anus": {
+"en": "anus",
+"cf": [
+"항문"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p2",
+"R.A19 p13",
+"R.A19 p2",
+"R.AG p328"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.apocrine_gland": {
+"en": "apocrine gland",
+"cf": [
+"아포크린 샘"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N4 p15"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.apocrine_sweat_gland": {
+"en": "apocrine sweat gland",
+"cf": [
+"아포크린 땀샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.appendicular_skeleton": {
+"en": "appendicular skeleton",
+"cf": [
+"팔다리뼈대"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.arachnoid_mater": {
+"en": "arachnoid mater",
+"cf": [
+"거미막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS2 p56",
+"R.N1 p19",
+"R.N2 p38"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.arteriole": {
+"en": "arteriole",
+"cf": [
+"세동맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.artery": {
+"en": "artery",
+"cf": [
+"동맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p9",
+"R.AS1 p29",
+"R.AS2 p321",
+"R.F2 p32"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.astrocyte": {
+"en": "astrocyte",
+"cf": [
+"별아교세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.atrioventricular_node": {
+"en": "atrioventricular node",
+"cf": [
+"방실결절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AT p184",
+"R.AT p250"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.axillary_lymph_node": {
+"en": "axillary lymph node",
+"cf": [
+"겨드랑림프절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p32"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.axon": {
+"en": "axon",
+"cf": [
+"축삭"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS1 p391",
+"R.N2 p17",
+"R.N2 p20",
+"R.N2 p6"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.b_cell": {
+"en": "B cell",
+"cf": [
+"B세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.baroreceptor": {
+"en": "baroreceptor",
+"cf": [
+"압력수용체"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.F2 p31",
+"R.HK p185"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.basophil": {
+"en": "basophil",
+"cf": [
+"호염기구"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS1 p85",
+"R.M p10"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.biceps_brachii": {
+"en": "biceps brachii",
+"cf": [
+"위팔두갈래근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bile": {
+"en": "bile",
+"cf": [
+"담즙"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bile_duct": {
+"en": "bile duct",
+"cf": [
+"담관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.blastocyst": {
+"en": "blastocyst",
+"cf": [
+"배반포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.blood": {
+"en": "blood",
+"cf": [
+"혈액"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.blood_brain_barrier": {
+"en": "blood brain barrier",
+"cf": [
+"혈액 뇌 장벽"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.blood_plasma": {
+"en": "blood plasma",
+"cf": [
+"혈장"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.blood_vessel": {
+"en": "blood vessel",
+"cf": [
+"혈관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p146",
+"R.N3 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bone_marrow": {
+"en": "bone marrow",
+"cf": [
+"골수"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p211"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bone_marrow_cell": {
+"en": "bone marrow cell",
+"cf": [
+"골수 세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bony_labyrinth": {
+"en": "bony labyrinth",
+"cf": [
+"뼈미로"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bronchiole": {
+"en": "bronchiole",
+"cf": [
+"세기관지"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AT p73",
+"R.F2 p27"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bronchus": {
+"en": "bronchus",
+"cf": [
+"기관지"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.F2 p27",
+"R.HK p182"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.bundle_of_his": {
+"en": "bundle of His",
+"cf": [
+"히스다발"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.buttock": {
+"en": "buttock",
+"cf": [
+"볼기"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.caecum": {
+"en": "caecum",
+"cf": [
+"맹장"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p19"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.capillary": {
+"en": "capillary",
+"cf": [
+"모세혈관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p3",
+"R.AS1 p29",
+"R.F2 p29",
+"R.F2 p32"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cardiac_valve": {
+"en": "cardiac valve",
+"cf": [
+"심장판막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cardiovascular_system": {
+"en": "cardiovascular system",
+"cf": [
+"심장혈관계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p21",
+"R.A19 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.carotid_sinus": {
+"en": "carotid sinus",
+"cf": [
+"목동맥팽대"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.carpal_bone": {
+"en": "carpal bone",
+"cf": [
+"손목뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.central_sulcus": {
+"en": "central sulcus",
+"cf": [
+"중심고랑"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p12",
+"R.N1 p13",
+"R.N1 p23",
+"R.N4 p29"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.centriole": {
+"en": "centriole",
+"cf": [
+"중심소체"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p5"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cerebellar_peduncle": {
+"en": "cerebellar peduncle",
+"cf": [
+"소뇌다리"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cerebral_artery": {
+"en": "cerebral artery",
+"cf": [
+"대뇌 동맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cerebrospinal_fluid": {
+"en": "cerebrospinal fluid",
+"cf": [
+"뇌척수액"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p251",
+"R.N2 p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cervical_vertebra": {
+"en": "cervical vertebra",
+"cf": [
+"목뼈"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HA3 p13"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cheek": {
+"en": "cheek",
+"cf": [
+"볼"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p5"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.chest": {
+"en": "chest",
+"cf": [
+"가슴"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.chondroblast": {
+"en": "chondroblast",
+"cf": [
+"연골모세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.chondrocyte": {
+"en": "chondrocyte",
+"cf": [
+"연골세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.chromaffin_cell": {
+"en": "chromaffin cell",
+"cf": [
+"크롬친화세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ciliary_body": {
+"en": "ciliary body",
+"cf": [
+"섬모체"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.HK p146",
+"R.N4 p37"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ciliary_muscle": {
+"en": "ciliary muscle",
+"cf": [
+"섬모체근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cilium": {
+"en": "cilium",
+"cf": [
+"섬모"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.clavicle_bone": {
+"en": "clavicle bone",
+"cf": [
+"빗장뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.clitoris": {
+"en": "clitoris",
+"cf": [
+"음핵"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p13",
+"R.AS1 p152",
+"R.HA11 p37"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cloaca": {
+"en": "cloaca",
+"cf": [
+"총배설강"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cochlea": {
+"en": "cochlea",
+"cf": [
+"달팽이"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.HK p164",
+"R.HK p165",
+"R.N4 p33"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.coelom": {
+"en": "coelom",
+"cf": [
+"체강"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.collecting_duct_of_renal_tubule": {
+"en": "collecting duct of renal tubule",
+"cf": [
+"집합관"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.HA7 p9",
+"R.U p16",
+"R.U p46"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.colon": {
+"en": "colon",
+"cf": [
+"결장"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.common_bile_duct": {
+"en": "common bile duct",
+"cf": [
+"온쓸개관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p15",
+"R.A16 p17",
+"R.AT p22",
+"R.AT p52"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.conjunctiva": {
+"en": "conjunctiva",
+"cf": [
+"결막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p143",
+"R.N4 p35"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.connective_tissue": {
+"en": "connective tissue",
+"cf": [
+"결합조직"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p211"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.corpus_luteum": {
+"en": "corpus luteum",
+"cf": [
+"황체"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p11",
+"R.A19 p15",
+"R.A19 p18",
+"R.ET p12"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cortex_of_kidney": {
+"en": "cortex of kidney",
+"cf": [
+"콩팥겉질"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cortical_collecting_duct": {
+"en": "cortical collecting duct",
+"cf": [
+"겉질 집합관"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.U p65"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.costodiaphragmatic_recess": {
+"en": "costodiaphragmatic recess",
+"cf": [
+"갈비가로막오목"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cranial_nerve": {
+"en": "cranial nerve",
+"cf": [
+"뇌신경"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HA9 p16",
+"R.N1 p40",
+"R.N1 p47",
+"R.N1 p48"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cranial_nerve_ii": {
+"en": "cranial nerve II",
+"cf": [
+"시각신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p257",
+"R.HK p147",
+"R.N4 p36",
+"R.N4 p37"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cuneate_fasciculus": {
+"en": "cuneate fasciculus",
+"cf": [
+"쐐기다발"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p400"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.cytoplasm": {
+"en": "cytoplasm",
+"cf": [
+"세포질"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N2 p5"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.deep_femoral_artery": {
+"en": "deep femoral artery",
+"cf": [
+"깊은넙다리동맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.deltoid": {
+"en": "deltoid",
+"cf": [
+"어깨세모근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dendrite": {
+"en": "dendrite",
+"cf": [
+"가지돌기"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS1 p391",
+"R.N2 p20"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dendritic_cell": {
+"en": "dendritic cell",
+"cf": [
+"수지상세포"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.M p14"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dense_connective_tissue": {
+"en": "dense connective tissue",
+"cf": [
+"치밀 결합조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dense_irregular_connective_tissue": {
+"en": "dense irregular connective tissue",
+"cf": [
+"치밀 불규칙 결합조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dense_regular_connective_tissue": {
+"en": "dense regular connective tissue",
+"cf": [
+"치밀규칙결합조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dentition": {
+"en": "dentition",
+"cf": [
+"치열"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dermal_papilla": {
+"en": "dermal papilla",
+"cf": [
+"진피 유두"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p321",
+"R.HK p78",
+"R.HK p79"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.dermis": {
+"en": "dermis",
+"cf": [
+"진피"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS2 p321",
+"R.HK p77",
+"R.HK p78",
+"R.N4 p16"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.digestive_system": {
+"en": "digestive system",
+"cf": [
+"소화계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p2",
+"R.A16 p21",
+"R.A19 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.distal_convoluted_tubule": {
+"en": "distal convoluted tubule",
+"cf": [
+"먼쪽곱슬세관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS1 p146",
+"R.U p28"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.distal_tubule": {
+"en": "distal tubule",
+"cf": [
+"먼쪽세관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.F2 p69",
+"R.U p27"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ductus_arteriosus": {
+"en": "ductus arteriosus",
+"cf": [
+"동맥관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ductus_venosus": {
+"en": "ductus venosus",
+"cf": [
+"정맥관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ectoderm": {
+"en": "ectoderm",
+"cf": [
+"외배엽"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N1 p14"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ejaculatory_duct": {
+"en": "ejaculatory duct",
+"cf": [
+"사정관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p7",
+"R.AS1 p152"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.elastic_fiber": {
+"en": "elastic fiber",
+"cf": [
+"탄력섬유"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p322"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.elbow": {
+"en": "elbow",
+"cf": [
+"팔꿈치"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HA8 p30",
+"R.HA8 p31",
+"R.HK p302"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.endocrine_gland": {
+"en": "endocrine gland",
+"cf": [
+"내분비 샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.endoderm": {
+"en": "endoderm",
+"cf": [
+"내배엽"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.endometrium": {
+"en": "endometrium",
+"cf": [
+"자궁속막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p12",
+"R.A19 p15"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.endoneurium": {
+"en": "endoneurium",
+"cf": [
+"신경속막"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N2 p15"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.endothelial_cell": {
+"en": "endothelial cell",
+"cf": [
+"내피세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.enteric_nervous_system": {
+"en": "enteric nervous system",
+"cf": [
+"장신경계"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.eosinophil": {
+"en": "eosinophil",
+"cf": [
+"호산구"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS1 p85",
+"R.M p10"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.epineurium": {
+"en": "epineurium",
+"cf": [
+"신경바깥막"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N3 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.epiphyseal_plate": {
+"en": "epiphyseal plate",
+"cf": [
+"성장판"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.epithelium": {
+"en": "epithelium",
+"cf": [
+"상피"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p3",
+"R.A16 p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.exocrine_gland": {
+"en": "exocrine gland",
+"cf": [
+"외분비 샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.external_acoustic_meatus": {
+"en": "external acoustic meatus",
+"cf": [
+"외이도"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.external_carotid_artery": {
+"en": "external carotid artery",
+"cf": [
+"바깥목동맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p206"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.external_jugular_vein": {
+"en": "external jugular vein",
+"cf": [
+"바깥목정맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.eyelash": {
+"en": "eyelash",
+"cf": [
+"속눈썹"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.eyelid": {
+"en": "eyelid",
+"cf": [
+"눈꺼풀"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p143"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.face": {
+"en": "face",
+"cf": [
+"얼굴"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p103"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.fallopian_tube": {
+"en": "fallopian tube",
+"cf": [
+"자궁관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.fascia": {
+"en": "fascia",
+"cf": [
+"근막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p299",
+"R.AS2 p376"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.female_reproductive_system": {
+"en": "female reproductive system",
+"cf": [
+"여성생식계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.fibrocartilage": {
+"en": "fibrocartilage",
+"cf": [
+"섬유연골"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.filiform_papilla": {
+"en": "filiform papilla",
+"cf": [
+"실유두"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N4 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.filum_terminale": {
+"en": "filum terminale",
+"cf": [
+"종말끈"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N2 p38"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.foliate_papilla": {
+"en": "foliate papilla",
+"cf": [
+"잎새유두"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N4 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.fovea_centralis": {
+"en": "fovea centralis",
+"cf": [
+"중심오목"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N4 p37",
+"R.N4 p38",
+"R.N4 p40"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.frenulum_of_tongue": {
+"en": "frenulum of tongue",
+"cf": [
+"혀주름띠"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.frontal_sinus": {
+"en": "frontal sinus",
+"cf": [
+"이마굴"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p173"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ganglion": {
+"en": "ganglion",
+"cf": [
+"신경절"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N2 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.gastrocnemius": {
+"en": "gastrocnemius",
+"cf": [
+"비복근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.gingiva": {
+"en": "gingiva",
+"cf": [
+"잇몸"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.gland": {
+"en": "gland",
+"cf": [
+"샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.glomerular_capsule": {
+"en": "glomerular capsule",
+"cf": [
+"보우만주머니"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p146",
+"R.U p30",
+"R.U p33"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.glottis": {
+"en": "glottis",
+"cf": [
+"성문"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AT p71"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.goblet_cell": {
+"en": "goblet cell",
+"cf": [
+"술잔세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.golgi_tendon_organ": {
+"en": "golgi tendon organ",
+"cf": [
+"골지힘줄기관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.gonad": {
+"en": "gonad",
+"cf": [
+"생식샘"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p2"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.granulation_tissue": {
+"en": "granulation tissue",
+"cf": [
+"육아조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.granulocyte": {
+"en": "granulocyte",
+"cf": [
+"과립구"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.gray_matter": {
+"en": "gray matter",
+"cf": [
+"회색질"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N2 p40"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.hair_follicle": {
+"en": "hair follicle",
+"cf": [
+"털집"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.hair_shaft": {
+"en": "hair shaft",
+"cf": [
+"털줄기"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p321"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.hard_palate": {
+"en": "hard palate",
+"cf": [
+"단단입천장"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p5",
+"R.A16 p7",
+"R.A16 p8"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.head": {
+"en": "head",
+"cf": [
+"머리"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.hematopoietic_system": {
+"en": "hematopoietic system",
+"cf": [
+"조혈 계통"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.hepatocyte": {
+"en": "hepatocyte",
+"cf": [
+"간세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p16"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.hindgut": {
+"en": "hindgut",
+"cf": [
+"뒤창자"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ileocecal_valve": {
+"en": "ileocecal valve",
+"cf": [
+"회맹판"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.iliopsoas": {
+"en": "iliopsoas",
+"cf": [
+"엉덩허리근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ilium": {
+"en": "ilium",
+"cf": [
+"엉덩뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.immune_system": {
+"en": "immune system",
+"cf": [
+"면역계"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.innominate_bone": {
+"en": "innominate bone",
+"cf": [
+"볼기뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.integumental_system": {
+"en": "integumental system",
+"cf": [
+"피부계통"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.interatrial_septum": {
+"en": "interatrial septum",
+"cf": [
+"심방사이막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.intercostal_muscle": {
+"en": "intercostal muscle",
+"cf": [
+"갈비사이근"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p185"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.intercostal_nerve": {
+"en": "intercostal nerve",
+"cf": [
+"갈비사이신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p185"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.intercostal_vein": {
+"en": "intercostal vein",
+"cf": [
+"갈비사이정맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.interlobular_artery": {
+"en": "interlobular artery",
+"cf": [
+"소엽사이동맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p147"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.intermediate_mesoderm": {
+"en": "intermediate mesoderm",
+"cf": [
+"중간중배엽"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.internal_ear": {
+"en": "internal ear",
+"cf": [
+"속귀"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.interneuron": {
+"en": "interneuron",
+"cf": [
+"사이신경세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.interventricular_septum": {
+"en": "interventricular septum",
+"cf": [
+"심실사이막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p203"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.irregular_bone": {
+"en": "irregular bone",
+"cf": [
+"불규칙 뼈"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p293"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ischium": {
+"en": "ischium",
+"cf": [
+"궁둥뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.islet_of_langerhans": {
+"en": "islet of Langerhans",
+"cf": [
+"이자섬"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p14"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.jugular_vein": {
+"en": "jugular vein",
+"cf": [
+"목정맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.juxtaglomerular_apparatus": {
+"en": "juxtaglomerular apparatus",
+"cf": [
+"사구체옆장치"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.kidney_pyramid": {
+"en": "kidney pyramid",
+"cf": [
+"신장 피라미드"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p146",
+"R.AS1 p200"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.knee": {
+"en": "knee",
+"cf": [
+"무릎"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HA8 p38",
+"R.HA8 p39",
+"R.HK p310"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lacrimal_apparatus": {
+"en": "lacrimal apparatus",
+"cf": [
+"눈물기관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lacrimal_caruncle": {
+"en": "lacrimal caruncle",
+"cf": [
+"눈물언덕"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p144"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lacteal": {
+"en": "lacteal",
+"cf": [
+"암죽관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p12"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lamina_propria": {
+"en": "lamina propria",
+"cf": [
+"고유판"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.langerhans_cell": {
+"en": "Langerhans cell",
+"cf": [
+"랑게르한스세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.laryngeal_cartilage": {
+"en": "laryngeal cartilage",
+"cf": [
+"후두 연골"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.larynx": {
+"en": "larynx",
+"cf": [
+"후두"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p228",
+"R.AT p71",
+"R.F2 p27",
+"R.HK p131"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.left_cheek": {
+"en": "left cheek",
+"cf": [
+"왼쪽 볼"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p5"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_colon": {
+"en": "left colon",
+"cf": [
+"왼쪽 결장"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"수업 자료(공개 별칭 없음)"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_fallopian_tube": {
+"en": "left fallopian tube",
+"cf": [
+"왼쪽 자궁관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p12",
+"R.A19 p9"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_frontal_lobe": {
+"en": "left frontal lobe",
+"cf": [
+"왼쪽 이마엽"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p13",
+"R.N1 p35"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_knee": {
+"en": "left knee",
+"cf": [
+"왼쪽 무릎"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.HA8 p38",
+"R.HA8 p39",
+"R.HK p310"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_nasal_bone_7500073": {
+"en": "left nasal bone",
+"cf": [
+"왼코뼈"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p130",
+"R.HK p173"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_orbit": {
+"en": "left orbit",
+"cf": [
+"왼쪽 눈확"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p129"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_ovary": {
+"en": "left ovary",
+"cf": [
+"왼쪽 난소"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.A19 p11",
+"R.A19 p16",
+"R.A19 p9",
+"R.HA11 p39"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_pulmonary_vein": {
+"en": "left pulmonary vein",
+"cf": [
+"왼쪽 폐정맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AT p73"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_pupil": {
+"en": "left pupil",
+"cf": [
+"왼쪽 동공"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p253",
+"R.AS2 p3",
+"R.HK p144",
+"R.HK p145"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_recurrent_laryngeal_nerve": {
+"en": "left recurrent laryngeal nerve",
+"cf": [
+"왼쪽 되돌이후두신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p215",
+"R.AS2 p217"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_renal_pelvis": {
+"en": "left renal pelvis",
+"cf": [
+"왼쪽 신우"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS1 p145",
+"R.AS1 p217",
+"R.K p10"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_temporal_lobe": {
+"en": "left temporal lobe",
+"cf": [
+"왼쪽 관자엽"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p12",
+"R.N1 p47",
+"R.N4 p33"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.left_zygomatic_arch": {
+"en": "left zygomatic arch",
+"cf": [
+"왼쪽 광대 활"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p130"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.leg": {
+"en": "leg",
+"cf": [
+"다리"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lens_of_camera_type_eye": {
+"en": "lens of camera-type eye",
+"cf": [
+"수정체"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p257",
+"R.HK p145",
+"R.HK p146",
+"R.N4 p37"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lentiform_nucleus": {
+"en": "lentiform nucleus",
+"cf": [
+"렌즈핵"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p397"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.leukocyte": {
+"en": "leukocyte",
+"cf": [
+"백혈구"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ligament": {
+"en": "ligament",
+"cf": [
+"인대"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p299",
+"R.HA8 p8"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ligamentum_arteriosum": {
+"en": "ligamentum arteriosum",
+"cf": [
+"동맥관인대"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p203"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.limb": {
+"en": "limb",
+"cf": [
+"팔다리"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lingual_tonsil": {
+"en": "lingual tonsil",
+"cf": [
+"혀편도"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.long_bone": {
+"en": "long bone",
+"cf": [
+"긴 뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.longitudinal_fissure": {
+"en": "longitudinal fissure",
+"cf": [
+"세로틈새"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p47"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.loop_of_henle": {
+"en": "loop of Henle",
+"cf": [
+"헨레고리"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p146",
+"R.U p46",
+"R.U p65"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.loose_connective_tissue": {
+"en": "loose connective tissue",
+"cf": [
+"성긴결합조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lumbar_vertebra": {
+"en": "lumbar vertebra",
+"cf": [
+"허리뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lymph": {
+"en": "lymph",
+"cf": [
+"림프"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lymph_node": {
+"en": "lymph node",
+"cf": [
+"림프절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p129"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lymphatic_capillary": {
+"en": "lymphatic capillary",
+"cf": [
+"림프모세관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lymphatic_vessel": {
+"en": "lymphatic vessel",
+"cf": [
+"림프관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p12",
+"R.AS1 p276",
+"R.AS1 p29",
+"R.AS1 p32"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lymphocyte": {
+"en": "lymphocyte",
+"cf": [
+"림프구"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p93",
+"R.M p10"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lymphoid_system": {
+"en": "lymphoid system",
+"cf": [
+"림프계통"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.lymphoid_tissue": {
+"en": "lymphoid tissue",
+"cf": [
+"림프조직"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AG p211"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.macrophage": {
+"en": "macrophage",
+"cf": [
+"대식세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AT p232"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.macula_densa": {
+"en": "macula densa",
+"cf": [
+"치밀반점"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.U p65",
+"R.U p72"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.macula_lutea": {
+"en": "macula lutea",
+"cf": [
+"황반"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p146",
+"R.N4 p37",
+"R.N4 p38",
+"R.N4 p40"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.male_reproductive_system": {
+"en": "male reproductive system",
+"cf": [
+"남성생식계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p2"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mammary_gland": {
+"en": "mammary gland",
+"cf": [
+"젖샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.manual_digit": {
+"en": "manual digit",
+"cf": [
+"손가락"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.manus": {
+"en": "manus",
+"cf": [
+"손"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.maxillary_sinus": {
+"en": "maxillary sinus",
+"cf": [
+"위턱굴"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.medial_lemniscus": {
+"en": "medial lemniscus",
+"cf": [
+"안쪽섬유띠"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.medial_longitudinal_fasciculus": {
+"en": "medial longitudinal fasciculus",
+"cf": [
+"안쪽세로다발"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mediastinal_lymph_node": {
+"en": "mediastinal lymph node",
+"cf": [
+"종격림프절"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.megakaryocyte": {
+"en": "megakaryocyte",
+"cf": [
+"거대핵세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p87"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.melanocyte": {
+"en": "melanocyte",
+"cf": [
+"멜라닌세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p322"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.membranous_labyrinth": {
+"en": "membranous labyrinth",
+"cf": [
+"막미로"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p290"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.meninx": {
+"en": "meninx",
+"cf": [
+"뇌척수막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mesangial_cell": {
+"en": "mesangial cell",
+"cf": [
+"메산지움세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mesentery": {
+"en": "mesentery",
+"cf": [
+"장간막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mesoderm": {
+"en": "mesoderm",
+"cf": [
+"중배엽"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p210"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.metacarpal_bone": {
+"en": "metacarpal bone",
+"cf": [
+"손허리뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.metanephros": {
+"en": "metanephros",
+"cf": [
+"후신"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.metatarsal_bone": {
+"en": "metatarsal bone",
+"cf": [
+"발허리뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.metatarsophalangeal_joint": {
+"en": "metatarsophalangeal joint",
+"cf": [
+"발허리발가락 관절"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.middle_cerebellar_peduncle": {
+"en": "middle cerebellar peduncle",
+"cf": [
+"중간소뇌다리"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p41"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.middle_nasal_concha": {
+"en": "middle nasal concha",
+"cf": [
+"중간 코선반"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p173"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.middle_phalanx": {
+"en": "middle phalanx",
+"cf": [
+"중간마디뼈"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p292"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.midgut": {
+"en": "midgut",
+"cf": [
+"중간창자"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.minor_salivary_gland": {
+"en": "minor salivary gland",
+"cf": [
+"작은침샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.monocyte": {
+"en": "monocyte",
+"cf": [
+"단핵구"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.M p10"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.morula": {
+"en": "morula",
+"cf": [
+"상실배"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.motor_neuron": {
+"en": "motor neuron",
+"cf": [
+"운동신경세포"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N2 p8"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mucosa": {
+"en": "mucosa",
+"cf": [
+"점막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p12",
+"R.A16 p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mullerian_duct": {
+"en": "Mullerian duct",
+"cf": [
+"뮐러관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.muscle_cell": {
+"en": "muscle cell",
+"cf": [
+"근육 세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.muscle_spindle": {
+"en": "muscle spindle",
+"cf": [
+"근방추"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.muscle_tissue": {
+"en": "muscle tissue",
+"cf": [
+"근육조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.muscularis_mucosa": {
+"en": "muscularis mucosa",
+"cf": [
+"점막근육판"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p12",
+"R.A16 p3",
+"R.A16 p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.myenteric_nerve_plexus": {
+"en": "myenteric nerve plexus",
+"cf": [
+"근육층신경얼기"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.mylohyoid_nerve": {
+"en": "mylohyoid nerve",
+"cf": [
+"턱목뿔근 신경"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.myoblast": {
+"en": "myoblast",
+"cf": [
+"근육모세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.myoepithelial_cell": {
+"en": "myoepithelial cell",
+"cf": [
+"근상피세포"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.E p19"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nail": {
+"en": "nail",
+"cf": [
+"손발톱"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nail_bed": {
+"en": "nail bed",
+"cf": [
+"손발톱바닥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p80"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nasal_cavity": {
+"en": "nasal cavity",
+"cf": [
+"코안"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p5",
+"R.HK p182"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nasal_septum": {
+"en": "nasal septum",
+"cf": [
+"코사이막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p173"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.natural_killer_cell": {
+"en": "natural killer cell",
+"cf": [
+"자연살해세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p86",
+"R.M p16"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.neck": {
+"en": "neck",
+"cf": [
+"목"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p317",
+"R.HA3 p13"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nephron": {
+"en": "nephron",
+"cf": [
+"콩팥단위"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.K p14",
+"R.U p16"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nerve": {
+"en": "nerve",
+"cf": [
+"신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p12",
+"R.HK p78",
+"R.N4 p15"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nerve_fiber": {
+"en": "nerve fiber",
+"cf": [
+"신경 섬유"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N2 p6"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nerve_plexus": {
+"en": "nerve plexus",
+"cf": [
+"신경얼기"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nerve_trunk": {
+"en": "nerve trunk",
+"cf": [
+"신경 줄기"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p147"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nervous_system": {
+"en": "nervous system",
+"cf": [
+"신경계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p21",
+"R.A19 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.neural_crest": {
+"en": "neural crest",
+"cf": [
+"신경능선"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.neural_stem_cell": {
+"en": "neural stem cell",
+"cf": [
+"신경 줄기세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.neural_tissue": {
+"en": "neural tissue",
+"cf": [
+"신경조직"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AG p211"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.neural_tube": {
+"en": "neural tube",
+"cf": [
+"신경관"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.neuron": {
+"en": "neuron",
+"cf": [
+"신경세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.neutrophil": {
+"en": "neutrophil",
+"cf": [
+"호중구"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.node_of_ranvier": {
+"en": "node of Ranvier",
+"cf": [
+"랑비에결절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p391"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nose": {
+"en": "nose",
+"cf": [
+"코"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AT p71"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.notochord": {
+"en": "notochord",
+"cf": [
+"척삭"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N1 p14"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nucleolus": {
+"en": "nucleolus",
+"cf": [
+"핵소체"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p391"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.nucleus_ambiguus": {
+"en": "nucleus ambiguus",
+"cf": [
+"의문핵"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.obturator_foramen": {
+"en": "obturator foramen",
+"cf": [
+"폐쇄 구멍"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.olfactory_epithelium": {
+"en": "olfactory epithelium",
+"cf": [
+"후각상피"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.olfactory_system": {
+"en": "olfactory system",
+"cf": [
+"후각 계통"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.olfactory_tract": {
+"en": "olfactory tract",
+"cf": [
+"후각 로"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p47",
+"R.N4 p19"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.oligodendrocyte": {
+"en": "oligodendrocyte",
+"cf": [
+"희소돌기아교세포"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N2 p10"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.oocyte": {
+"en": "oocyte",
+"cf": [
+"난모세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.oral_cavity": {
+"en": "oral cavity",
+"cf": [
+"입안"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p20",
+"R.A16 p5"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.osteoblast": {
+"en": "osteoblast",
+"cf": [
+"골모세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.osteoclast_0000092": {
+"en": "osteoclast",
+"cf": [
+"파골세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.osteocyte": {
+"en": "osteocyte",
+"cf": [
+"골세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.otolith": {
+"en": "otolith",
+"cf": [
+"이석"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N4 p27"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ovarian_artery": {
+"en": "ovarian artery",
+"cf": [
+"난소동맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p12"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ovarian_follicle": {
+"en": "ovarian follicle",
+"cf": [
+"난포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p15"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ovarian_ligament": {
+"en": "ovarian ligament",
+"cf": [
+"난소 인대"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p12",
+"R.A19 p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ovary": {
+"en": "ovary",
+"cf": [
+"난소"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p11",
+"R.A19 p16",
+"R.A19 p9",
+"R.HA11 p39"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pacinian_corpuscle": {
+"en": "Pacinian corpuscle",
+"cf": [
+"파치니소체"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p321",
+"R.N4 p8"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.palpebral_conjunctiva": {
+"en": "palpebral conjunctiva",
+"cf": [
+"눈꺼풀 결막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.palpebral_fissure": {
+"en": "palpebral fissure",
+"cf": [
+"눈꺼풀틈새"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p143"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pancreatic_ductal_cell": {
+"en": "pancreatic ductal cell",
+"cf": [
+"이자관세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.papillary_muscle_of_heart": {
+"en": "papillary muscle of heart",
+"cf": [
+"꼭지근"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p203"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.paranasal_sinus": {
+"en": "paranasal sinus",
+"cf": [
+"부비동"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p143"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.parasympathetic_ganglion": {
+"en": "parasympathetic ganglion",
+"cf": [
+"부교감신경절"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N3 p29"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.parasympathetic_nervous_system": {
+"en": "parasympathetic nervous system",
+"cf": [
+"부교감신경계통"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.parathyroid_gland": {
+"en": "parathyroid gland",
+"cf": [
+"부갑상샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.parietal_cell": {
+"en": "parietal cell",
+"cf": [
+"벽세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p9",
+"R.D p10",
+"R.D p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pectinate_muscle": {
+"en": "pectinate muscle",
+"cf": [
+"빗살근"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p203"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pectoralis_major": {
+"en": "pectoralis major",
+"cf": [
+"큰가슴근"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p283"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pedal_digit": {
+"en": "pedal digit",
+"cf": [
+"발가락"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pelvic_splanchnic_nerve": {
+"en": "pelvic splanchnic nerve",
+"cf": [
+"골반내장신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p107"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pericardium": {
+"en": "pericardium",
+"cf": [
+"심장막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pericyte": {
+"en": "pericyte",
+"cf": [
+"혈관주위세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.perineal_nerve": {
+"en": "perineal nerve",
+"cf": [
+"회음 신경"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.perineum": {
+"en": "perineum",
+"cf": [
+"회음부"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p263"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.perineurium": {
+"en": "perineurium",
+"cf": [
+"신경다발막"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N3 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.periodontium": {
+"en": "periodontium",
+"cf": [
+"치주조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.periosteum": {
+"en": "periosteum",
+"cf": [
+"골막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p349"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.peritoneal_cavity": {
+"en": "peritoneal cavity",
+"cf": [
+"복막 강"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.peritoneal_fluid": {
+"en": "peritoneal fluid",
+"cf": [
+"복막 액"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AG p28"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.peritoneum": {
+"en": "peritoneum",
+"cf": [
+"복막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.peritubular_capillary": {
+"en": "peritubular capillary",
+"cf": [
+"세관주위 모세혈관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p147"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.peroneal_artery": {
+"en": "peroneal artery",
+"cf": [
+"종아리동맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.peroneus": {
+"en": "peroneus",
+"cf": [
+"종아리근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pes": {
+"en": "pes",
+"cf": [
+"발"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pharyngeal_tonsil": {
+"en": "pharyngeal tonsil",
+"cf": [
+"인두편도"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p5"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pharynx": {
+"en": "pharynx",
+"cf": [
+"인두"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AG p328",
+"R.F2 p27",
+"R.HK p182"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.phrenic_nerve": {
+"en": "phrenic nerve",
+"cf": [
+"가로막신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p215"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pia_mater": {
+"en": "pia mater",
+"cf": [
+"연막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS2 p56",
+"R.N1 p20",
+"R.N2 p48"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pinna": {
+"en": "pinna",
+"cf": [
+"귓바퀴"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pituitary_stalk": {
+"en": "pituitary stalk",
+"cf": [
+"뇌하수체줄기"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p40",
+"R.N1 p44"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.placenta": {
+"en": "placenta",
+"cf": [
+"태반"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.plasma_cell": {
+"en": "plasma cell",
+"cf": [
+"형질세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p70"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.platelet": {
+"en": "platelet",
+"cf": [
+"혈소판"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p102"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pleural_fluid": {
+"en": "pleural fluid",
+"cf": [
+"가슴막액"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AG p28"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.podocyte": {
+"en": "podocyte",
+"cf": [
+"발세포"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.U p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.portal_triad": {
+"en": "portal triad",
+"cf": [
+"간세동이"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p16"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.postganglionic_sympathetic_fiber": {
+"en": "postganglionic sympathetic fiber",
+"cf": [
+"신경절후 교감신경 섬유"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N3 p35"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.primary_auditory_cortex": {
+"en": "primary auditory cortex",
+"cf": [
+"일차 청각 겉질"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p26"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.primary_motor_cortex": {
+"en": "primary motor cortex",
+"cf": [
+"일차 운동 겉질"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p26"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.primary_olfactory_cortex": {
+"en": "primary olfactory cortex",
+"cf": [
+"일차 후각 겉질"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N4 p20"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.primary_spermatocyte": {
+"en": "primary spermatocyte",
+"cf": [
+"일차 정모세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p4"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.primordial_ovarian_follicle": {
+"en": "primordial ovarian follicle",
+"cf": [
+"원시 난포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p11"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.procerus": {
+"en": "procerus",
+"cf": [
+"눈살근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.prostatic_urethra": {
+"en": "prostatic urethra",
+"cf": [
+"전립샘 요도"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p153"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.proximal_convoluted_tubule": {
+"en": "proximal convoluted tubule",
+"cf": [
+"토리쪽곱슬세관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p146"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.proximal_tubule": {
+"en": "proximal tubule",
+"cf": [
+"토리쪽세관"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.U p24"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pulmonary_vein": {
+"en": "pulmonary vein",
+"cf": [
+"폐정맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AT p73"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pupil": {
+"en": "pupil",
+"cf": [
+"동공"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p253",
+"R.AS2 p3",
+"R.HK p144",
+"R.HK p145"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pyloric_antrum": {
+"en": "pyloric antrum",
+"cf": [
+"날문방"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AG p329",
+"R.AG p374"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pyloric_sphincter": {
+"en": "pyloric sphincter",
+"cf": [
+"날문조임근"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"수업 자료(공개 별칭 없음)"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.pylorus": {
+"en": "pylorus",
+"cf": [
+"날문"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.quadratus_lumborum": {
+"en": "quadratus lumborum",
+"cf": [
+"허리네모근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.radius_bone": {
+"en": "radius bone",
+"cf": [
+"노뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.recurrent_laryngeal_nerve": {
+"en": "recurrent laryngeal nerve",
+"cf": [
+"되돌이후두신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p215",
+"R.AS2 p217"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.red_nucleus": {
+"en": "red nucleus",
+"cf": [
+"적색핵"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.renal_afferent_arteriole": {
+"en": "renal afferent arteriole",
+"cf": [
+"들세동맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p146",
+"R.AS1 p147"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.renal_corpuscle": {
+"en": "renal corpuscle",
+"cf": [
+"콩팥소체"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.U p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.renal_medulla": {
+"en": "renal medulla",
+"cf": [
+"콩팥속질"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.renal_pelvis": {
+"en": "renal pelvis",
+"cf": [
+"신우"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p145",
+"R.AS1 p217",
+"R.K p10"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.renal_system": {
+"en": "renal system",
+"cf": [
+"비뇨계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.renal_tubule": {
+"en": "renal tubule",
+"cf": [
+"콩팥세관"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.U p20"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.reproductive_system": {
+"en": "reproductive system",
+"cf": [
+"생식계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.respiratory_bronchiole": {
+"en": "respiratory bronchiole",
+"cf": [
+"호흡세기관지"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AT p73"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.respiratory_muscle": {
+"en": "respiratory muscle",
+"cf": [
+"호흡 근육"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.respiratory_system": {
+"en": "respiratory system",
+"cf": [
+"호흡계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p21",
+"R.A19 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.rete_testis": {
+"en": "rete testis",
+"cf": [
+"고환그물"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.reticular_cell": {
+"en": "reticular cell",
+"cf": [
+"망상 세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.reticular_formation": {
+"en": "reticular formation",
+"cf": [
+"그물체"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.retina": {
+"en": "retina",
+"cf": [
+"망막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p253",
+"R.N1 p49",
+"R.N4 p37"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.retinal_ganglion_cell": {
+"en": "retinal ganglion cell",
+"cf": [
+"망막신경절세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.rib": {
+"en": "rib",
+"cf": [
+"갈비뼈"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N2 p38"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.right_cheek": {
+"en": "right cheek",
+"cf": [
+"오른쪽 볼"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A16 p5"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_colon": {
+"en": "right colon",
+"cf": [
+"오른쪽 결장"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"수업 자료(공개 별칭 없음)"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_fallopian_tube": {
+"en": "right fallopian tube",
+"cf": [
+"오른쪽 자궁관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p12",
+"R.A19 p9"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_frontal_lobe": {
+"en": "right frontal lobe",
+"cf": [
+"오른쪽 이마엽"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p13",
+"R.N1 p35"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_knee": {
+"en": "right knee",
+"cf": [
+"오른쪽 무릎"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.HA8 p38",
+"R.HA8 p39",
+"R.HK p310"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_nasal_bone_7500074": {
+"en": "right nasal bone",
+"cf": [
+"오른코뼈"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p130",
+"R.HK p173"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_orbit": {
+"en": "right orbit",
+"cf": [
+"오른쪽 눈확"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p129"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_ovary": {
+"en": "right ovary",
+"cf": [
+"오른쪽 난소"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.A19 p11",
+"R.A19 p16",
+"R.A19 p9",
+"R.HA11 p39"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_pulmonary_vein": {
+"en": "right pulmonary vein",
+"cf": [
+"오른쪽 폐정맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AT p73"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_pupil": {
+"en": "right pupil",
+"cf": [
+"오른쪽 동공"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p253",
+"R.AS2 p3",
+"R.HK p144",
+"R.HK p145"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_recurrent_laryngeal_nerve": {
+"en": "right recurrent laryngeal nerve",
+"cf": [
+"오른쪽 되돌이후두신경"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS2 p215",
+"R.AS2 p217"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_renal_pelvis": {
+"en": "right renal pelvis",
+"cf": [
+"오른쪽 신우"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.AS1 p145",
+"R.AS1 p217",
+"R.K p10"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_shoulder": {
+"en": "right shoulder",
+"cf": [
+"오른쪽 어깨"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.HA8 p24",
+"R.HA8 p29",
+"R.HK p301"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_temporal_lobe": {
+"en": "right temporal lobe",
+"cf": [
+"오른쪽 관자엽"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N1 p12",
+"R.N1 p47",
+"R.N4 p33"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.right_zygomatic_arch": {
+"en": "right zygomatic arch",
+"cf": [
+"오른쪽 광대 활"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p130"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"ana.saliva_secreting_gland": {
+"en": "saliva-secreting gland",
+"cf": [
+"침샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.scala_tympani": {
+"en": "scala tympani",
+"cf": [
+"고실계단"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N4 p24",
+"R.N4 p32"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.scrotum": {
+"en": "scrotum",
+"cf": [
+"음낭"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p16",
+"R.A19 p2",
+"R.A19 p3",
+"R.A19 p7"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sebaceous_gland": {
+"en": "sebaceous gland",
+"cf": [
+"피지샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.semicircular_canal": {
+"en": "semicircular canal",
+"cf": [
+"반고리관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS2 p289"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.semicircular_duct": {
+"en": "semicircular duct",
+"cf": [
+"반고리관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.HK p165",
+"R.N4 p24",
+"R.N4 p27"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sensory_nerve": {
+"en": "sensory nerve",
+"cf": [
+"감각 신경"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sensory_neuron": {
+"en": "sensory neuron",
+"cf": [
+"감각신경세포"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N2 p8"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sensory_receptor": {
+"en": "sensory receptor",
+"cf": [
+"감각수용기"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.serosa_of_uterus": {
+"en": "serosa of uterus",
+"cf": [
+"자궁바깥막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p12"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sertoli_cell": {
+"en": "Sertoli cell",
+"cf": [
+"세르톨리세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sesamoid_bone": {
+"en": "sesamoid bone",
+"cf": [
+"종자뼈"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p293"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.short_bone": {
+"en": "short bone",
+"cf": [
+"짧은 뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.shoulder": {
+"en": "shoulder",
+"cf": [
+"어깨"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HA8 p24",
+"R.HA8 p29",
+"R.HK p301"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.shoulder_joint": {
+"en": "shoulder joint",
+"cf": [
+"어깨관절"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.simple_columnar_epithelium": {
+"en": "simple columnar epithelium",
+"cf": [
+"단층원주상피"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sinoatrial_node": {
+"en": "sinoatrial node",
+"cf": [
+"굴심방결절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p52",
+"R.AT p257"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sinus_venosus": {
+"en": "sinus venosus",
+"cf": [
+"정맥동"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.skeletal_muscle_tissue": {
+"en": "skeletal muscle tissue",
+"cf": [
+"골격근 조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.skeletal_system": {
+"en": "skeletal system",
+"cf": [
+"뼈대계통"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.skeleton": {
+"en": "skeleton",
+"cf": [
+"뼈대"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.skull": {
+"en": "skull",
+"cf": [
+"머리뼈"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p408",
+"R.HA3 p12",
+"R.N1 p16"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.somatic_nervous_system": {
+"en": "somatic nervous system",
+"cf": [
+"체성 신경 계통"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sperm": {
+"en": "sperm",
+"cf": [
+"정자"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p3",
+"R.A19 p4",
+"R.A19 p5",
+"R.AS2 p150"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.spermatic_cord": {
+"en": "spermatic cord",
+"cf": [
+"정삭"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HA11 p17"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.spermatid": {
+"en": "spermatid",
+"cf": [
+"정세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.spermatocyte": {
+"en": "spermatocyte",
+"cf": [
+"정모세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.spermatogonium": {
+"en": "spermatogonium",
+"cf": [
+"정조세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sphenoidal_sinus": {
+"en": "sphenoidal sinus",
+"cf": [
+"나비굴"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p174"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.spinal_nerve": {
+"en": "spinal nerve",
+"cf": [
+"척수신경"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.spinothalamic_tract": {
+"en": "spinothalamic tract",
+"cf": [
+"척수시상로"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p236",
+"R.HK p119"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.spiral_organ_of_cochlea": {
+"en": "spiral organ of cochlea",
+"cf": [
+"달팽이의 나선기관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p165"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.stem_cell": {
+"en": "stem cell",
+"cf": [
+"줄기세포"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p70"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.strand_of_hair": {
+"en": "strand of hair",
+"cf": [
+"모발"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p133"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.stratified_squamous_epithelium": {
+"en": "stratified squamous epithelium",
+"cf": [
+"중층편평상피"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.submucosa": {
+"en": "submucosa",
+"cf": [
+"점막밑층"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p12",
+"R.A16 p9",
+"R.AG p331"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.substantia_nigra": {
+"en": "substantia nigra",
+"cf": [
+"흑색질"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N1 p43"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.superior_laryngeal_nerve": {
+"en": "superior laryngeal nerve",
+"cf": [
+"위후두신경"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.superior_olivary_complex": {
+"en": "superior olivary complex",
+"cf": [
+"위올리브복합체"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sweat_gland": {
+"en": "sweat gland",
+"cf": [
+"땀샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sympathetic_ganglion": {
+"en": "sympathetic ganglion",
+"cf": [
+"교감신경절"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N3 p35"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.sympathetic_nervous_system": {
+"en": "sympathetic nervous system",
+"cf": [
+"교감신경계"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.P9 p8"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.synovial_fluid": {
+"en": "synovial fluid",
+"cf": [
+"윤활액"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AG p28"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.synovial_joint": {
+"en": "synovial joint",
+"cf": [
+"윤활 관절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HA8 p6",
+"R.HA8 p7",
+"R.HA8 p8",
+"R.HA8 p9"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.t_cell": {
+"en": "T cell",
+"cf": [
+"T세포"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.tarsal_bone": {
+"en": "tarsal bone",
+"cf": [
+"발목뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.telencephalon": {
+"en": "telencephalon",
+"cf": [
+"대뇌"
+],
+"st": [
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.N1 p23",
+"R.N1 p24",
+"R.N1 p25",
+"R.N1 p34"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.tendon": {
+"en": "tendon",
+"cf": [
+"건"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p121"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.terminal_bronchiole": {
+"en": "terminal bronchiole",
+"cf": [
+"종말세기관지"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.F2 p27"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.thoracic_duct": {
+"en": "thoracic duct",
+"cf": [
+"가슴림프관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AG p28"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.thoracic_vertebra": {
+"en": "thoracic vertebra",
+"cf": [
+"등뼈"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.thymus": {
+"en": "thymus",
+"cf": [
+"가슴샘"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.tissue": {
+"en": "tissue",
+"cf": [
+"조직"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.tonsil": {
+"en": "tonsil",
+"cf": [
+"편도"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.trapezius_muscle": {
+"en": "trapezius muscle",
+"cf": [
+"등세모근"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.HK p131"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.triceps_brachii": {
+"en": "triceps brachii",
+"cf": [
+"위팔세갈래근"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.trochlear_nucleus": {
+"en": "trochlear nucleus",
+"cf": [
+"도르래신경핵"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.trophoblast": {
+"en": "trophoblast",
+"cf": [
+"영양막"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.tunica_albuginea": {
+"en": "tunica albuginea",
+"cf": [
+"백색막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p3"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.tympanic_cavity": {
+"en": "tympanic cavity",
+"cf": [
+"고실"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.umbilical_artery": {
+"en": "umbilical artery",
+"cf": [
+"배꼽동맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.umbilicus": {
+"en": "umbilicus",
+"cf": [
+"배꼽"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.urethral_gland": {
+"en": "urethral gland",
+"cf": [
+"요도 샘"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.FU p5",
+"R.U p64"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.urethral_opening": {
+"en": "urethral opening",
+"cf": [
+"요도 입구"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p165"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.uterine_artery": {
+"en": "uterine artery",
+"cf": [
+"자궁 동맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p12"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.uterine_cervix": {
+"en": "uterine cervix",
+"cf": [
+"자궁경부"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.uterine_fundus": {
+"en": "uterine fundus",
+"cf": [
+"자궁 바닥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p12"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.uterine_vein": {
+"en": "uterine vein",
+"cf": [
+"자궁 정맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.A19 p12"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.uterus": {
+"en": "uterus",
+"cf": [
+"자궁"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p9",
+"R.AS1 p145",
+"R.AS1 p152"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.vagina": {
+"en": "vagina",
+"cf": [
+"질"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A19 p12",
+"R.A19 p9",
+"R.AS1 p117",
+"R.AS1 p152"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.valve": {
+"en": "valve",
+"cf": [
+"판막"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AT p42"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.vas_deferens": {
+"en": "vas deferens",
+"cf": [
+"정관"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.A19 p2",
+"R.A19 p3",
+"R.A19 p6",
+"R.A19 p7"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.vasa_recta": {
+"en": "vasa recta",
+"cf": [
+"곧은혈관"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.U p46"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.vein": {
+"en": "vein",
+"cf": [
+"정맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.A16 p9",
+"R.AS1 p29",
+"R.AS2 p321",
+"R.F2 p32"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.vena_cava": {
+"en": "vena cava",
+"cf": [
+"대정맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.ventricular_system_of_brain": {
+"en": "ventricular system of brain",
+"cf": [
+"뇌실계통"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.venule": {
+"en": "venule",
+"cf": [
+"세정맥"
+],
+"st": [
+"TEXTBOOK_CONFIRMED",
+"LECTURE_CONFIRMED",
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"R.AS1 p29",
+"R.N4 p41"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.vitelline_artery": {
+"en": "vitelline artery",
+"cf": [
+"난황 동맥"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.vitreous_humor": {
+"en": "vitreous humor",
+"cf": [
+"유리체액"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p147"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.white_matter": {
+"en": "white matter",
+"cf": [
+"백색질"
+],
+"st": [
+"LECTURE_CONFIRMED"
+],
+"src": [
+"R.N2 p40"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.wrist_joint": {
+"en": "wrist joint",
+"cf": [
+"손목 관절"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p290"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.yellow_bone_marrow": {
+"en": "yellow bone marrow",
+"cf": [
+"황색골수"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.AS1 p83"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.yolk_sac": {
+"en": "yolk sac",
+"cf": [
+"난황낭"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.zona_pellucida": {
+"en": "zona pellucida",
+"cf": [
+"투명대"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.zygomatic_arch": {
+"en": "zygomatic arch",
+"cf": [
+"광대 활"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p130"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"ana.zygomatic_process_of_temporal_bone": {
+"en": "zygomatic process of temporal bone",
+"cf": [
+"관자뼈의 광대 돌기"
+],
+"st": [
+"TEXTBOOK_CONFIRMED"
+],
+"src": [
+"R.HK p130"
+],
+"side_by_rule": false,
+"expert_reviewed": false
+},
+"cv.left_atrium": {
+"en": "left cardiac atrium",
+"cf": [
+"좌심방"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"cv.left_ventricle": {
+"en": "heart left ventricle",
+"cf": [
+"좌심실"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+},
+"cv.right_ventricle": {
+"en": "heart right ventricle",
+"cf": [
+"우심실"
+],
+"st": [
+"EXTERNAL_REFERENCE_CONFIRMED"
+],
+"src": [
+"Wikidata OWN_ID"
+],
+"side_by_rule": true,
+"expert_reviewed": false
+}
+}
+}

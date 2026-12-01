@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>용어 검토 (개발자)</title>
+<style>
+body { font: 14px/1.5 "Pretendard", "Malgun Gothic", sans-serif; margin: 0; background: #f7f8f6; color: #23302d; }
+main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; }
+h1 { font-size: 18px; margin: 0 0 4px; } p { margin: 4px 0 10px; color: #5d6b67; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+input, select { font: inherit; padding: 5px 8px; border: 1px solid #c9d1cb; border-radius: 4px; background: #fff; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e4e8e3; vertical-align: top; }
+th { position: sticky; top: 0; background: #eef1ec; }
+.tag { font-size: 11px; padding: 1px 6px; border: 1px solid #c9d1cb; border-radius: 3px; color: #5d6b67; white-space: nowrap; }
+.ok { color: #1d6b46; border-color: #8fc3a8; } .warn { color: #9a5b12; border-color: #dcb98a; }
+.wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>한글 용어 후보 검토 (개발자용)</h1>
+  <p id="msg">후보 파일을 읽는 중…</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="한글·영어·ID" aria-label="검색">
+    <select id="kind" aria-label="상태"><option value="">모든 상태</option></select>
+    <select id="ver" aria-label="검증"><option value="">검증 전체</option><option value="y">짝이 확인됨</option><option value="n">확인 안 됨</option><option value="d">교재가 다른 이름을 씀</option></select>
+    <span id="cnt"></span>
+  </div>
+  <div class="wrap"><table><thead><tr><th>anatomical_id</th><th>영문</th><th>후보(검토 대기)</th><th>상태</th><th>검증</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+// 후보(REVIEW_ONLY)는 이 컴퓨터의 비공개 폴더에만 있다. 배포된 사이트에서는 열리지 않는다(404). 여기서 확정하지 않는다.
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  let c = null; let cat = {};
+  try { const r = await fetch('raw-data/terminology-mapping/ko_candidates.json'); if (!r.ok) throw new Error(r.status); c = await r.json(); } catch (e) { $('msg').textContent = '후보 파일이 없습니다. 후보는 공개하지 않으므로 이 화면은 개발 컴퓨터에서만 쓸 수 있습니다.'; return; }
+  const ids = Object.keys(c.items);
+  try { const r = await fetch('content/anatomy/registry/search-index/meta.json'); const m = await r.json(); const F = m.fields; const ix = (k) => F.indexOf(k); for (const s of m.shards) { const d = await (await fetch('content/anatomy/registry/search-index/' + s.file)).json(); for (const row of d.rows) cat[row[ix('id')]] = row[ix('en')]; } } catch (e) { /* 영문은 ID로 대신 */ }
+  $('msg').textContent = `${c.note} 모두 ${ids.length.toLocaleString()}개. 확정은 교재·강의의 짝이나 같은 ID의 외부 이름으로만 한다(merge_korean_mapping.py).`;
+  const kinds = [...new Set(ids.map((i) => c.items[i].mapping_confidence))].sort();
+  for (const k of kinds) { const o = document.createElement('option'); o.value = k; o.textContent = k; $('kind').append(o); }
+  function render() {
+    const q = $('q').value.trim().toLowerCase(); const k = $('kind').value; const v = $('ver').value;
+    const hit = ids.filter((i) => { const x = c.items[i]; if (k && x.mapping_confidence !== k) return false; if (v === 'y' && !x.verification.length) return false; if (v === 'n' && x.verification.length) return false; if (v === 'd' && !x.textbook_uses_other_name) return false;
+      return !q || i.includes(q) || (cat[i] || '').toLowerCase().includes(q) || x.name_ko_candidate.includes(q); });
+    $('cnt').textContent = `${hit.length.toLocaleString()}개 (앞 300개 표시)`;
+    const tb = $('rows'); tb.textContent = '';
+    for (const i of hit.slice(0, 300)) {
+      const x = c.items[i]; const tr = document.createElement('tr');
+      const td = (t, cls) => { const e = document.createElement('td'); if (cls) { const s = document.createElement('span'); s.className = 'tag ' + cls; s.textContent = t; e.append(s); } else e.textContent = t; tr.append(e); };
+      td(i); td(cat[i] || ''); td((x.name_ko_candidate || '—') + (x.name_ko_candidate ? ' †' : '')); td(x.mapping_confidence, 'x');
+      td(x.verification.length ? x.verification.join(', ') : x.textbook_uses_other_name ? '교재가 다른 이름을 씀' : '확인 안 됨', x.verification.length ? 'ok' : 'warn');
+      tb.append(tr);
+    }
+  }
+  for (const id of ['q', 'kind', 'ver']) $(id).addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

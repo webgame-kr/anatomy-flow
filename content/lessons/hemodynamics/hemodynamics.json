@@ -1,16 +1,15 @@
 {
  "version": 2,
  "id": "cv.hemodynamics",
- "content_version": "0.1.0",
+ "content_version": "0.2.0",
  "title": "혈압과 심박출량: 계산과 방향 예측 (생리 상태 엔진)",
  "system": "cardiovascular",
  "scene": {
   "type": "anatomy",
-  "url": "content/anatomy/cardiovascular/scene.json",
-  "animations": "content/animations/physiology-concept.json",
-  "start_scale": "concept.physiology"
+  "url": "content/anatomy/regulation/scene-bp.json",
+  "animations": "content/animations/physiology-body.json"
  },
- "actor_id": "phy_sig_aff1",
+ "actor_id": "rbc_01",
  "start": "n.hd.co",
  "max_steps": 60,
  "options": {
@@ -58,9 +57,30 @@
    ],
    "note": "자유 실험: 바꾼 값 하나만 다르고 나머지 조건은 일정하다고 가정합니다. 실제 몸에서는 여러 변수가 함께 바뀝니다."
   },
-  "mechanism_note": "기전 학습: 정답을 맞힐 때마다 해당 원인 하나를 적용하고, 매 방향 문제 전에 기준 상태로 되돌립니다(\"다른 조건이 같다\")."
+  "mechanism_note": "기전 학습: 정답을 맞힐 때마다 해당 원인 하나를 적용하고, 매 방향 문제 전에 기준 상태로 되돌립니다(\"다른 조건이 같다\").",
+  "visual_bindings": [
+   "b.hr_beat_lv",
+   "b.hr_beat_rv",
+   "b.svr_vessel",
+   "b.sig_baro1",
+   "b.sig_baro2",
+   "b.sig_symh",
+   "b.sig_symv",
+   "b.sig_symk",
+   "b.sig_vag",
+   "b.sig_renin",
+   "b.sig_ang1",
+   "b.sig_ang2v",
+   "b.sig_ang2a",
+   "b.sig_aldo",
+   "b.sig_adh",
+   "b.px_renin",
+   "b.px_ang2",
+   "b.px_aldo",
+   "b.px_adh"
+  ]
  },
- "verification_note": "교육용 계산·단순화 모델과 개념 장면입니다. 실제 환자의 생리 반응을 예측하지 않습니다. 계산 문제의 값(EDV 120·ESV 50 mL)은 교재 그림, 심박수 75회/분과 혈압 120/80 mmHg는 공개 참고자료(OpenStax) 예시값입니다. 방향 문제는 \"다른 조건이 같다\"는 가정입니다.",
+ "verification_note": "장기·신경·혈관은 실제 전신 모형(BodyParts3D·Z-Anatomy)이며 위치를 옮기지 않았습니다. 상세 모형과 세동맥은 개념 모형입니다. 생리 값은 교육용 계산·단순화 모델입니다. 실제 환자의 생리 반응을 예측하지 않습니다. 계산 문제의 값(EDV 120·ESV 50 mL)은 교재 그림, 심박수 75회/분과 혈압 120/80 mmHg는 공개 참고자료(OpenStax) 예시값입니다. 방향 문제는 \"다른 조건이 같다\"는 가정입니다.",
  "lecture_check_note": "lecture_check: 강의자료·교재 쪽 번호와 일치 여부만 적는다(내용 미전재).",
  "source": "직접 작성. 교재 p614–615, 약리 10주 p8–9, 14주 p4, 기본간호학 활력징후, 자율신경 수용체 표 대조. 일부 예시값은 OpenStax A&P 2e 19.4, 20.2.",
  "complete": {
@@ -91,7 +111,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.heart"
   },
   {
    "node_id": "n.hd.sv",
@@ -119,7 +140,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.left_ventricle"
   },
   {
    "node_id": "n.hd.calc_sv",
@@ -146,7 +168,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.left_ventricle"
   },
   {
    "node_id": "n.hd.calc_co",
@@ -179,7 +202,8 @@
     ],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.heart"
   },
   {
    "node_id": "n.hd.calc_hr",
@@ -210,7 +234,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.heart"
   },
   {
    "node_id": "n.hd.preload",
@@ -235,7 +260,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.left_ventricle"
   },
   {
    "node_id": "n.hd.dir_preload",
@@ -270,7 +296,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.left_ventricle"
   },
   {
    "node_id": "n.hd.afterload",
@@ -295,7 +322,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.aorta"
   },
   {
    "node_id": "n.hd.dir_afterload",
@@ -331,7 +359,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.aorta"
   },
   {
    "node_id": "n.hd.contr",
@@ -358,7 +387,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.left_ventricle"
   },
   {
    "node_id": "n.hd.dir_contr",
@@ -393,7 +423,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.left_ventricle"
   },
   {
    "node_id": "n.hd.map_rel",
@@ -423,7 +454,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.aorta"
   },
   {
    "node_id": "n.hd.calc_map",
@@ -453,7 +485,8 @@
     ],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.aorta"
   }
  ],
  "edges": [

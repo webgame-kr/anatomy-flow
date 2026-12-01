@@ -22,6 +22,8 @@ import { createAnatomyManager } from '../anatomy/anatomy-manager.js';
 import { createAnatomyLabels } from '../anatomy/anatomy-labels.js';
 import { createAnchorManager } from '../anatomy/anchor-manager.js';
 import { createMotionKit } from '../motion/motion-kit.js';
+import { createBodyPulse } from './body-pulse.js';
+import { createTerminology } from '../anatomy/terminology.js';
 import { createScaleManager } from '../scale/scale-manager.js';
 import { createMicroScene } from '../scale/micro-scene.js';
 import { createAnimationKit } from '../animation/animation-kit.js';
@@ -52,6 +54,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
       if (e.labels) e.labels.update();
       for (const m of e.micro) m.tick(dt, camera);
       viewTick(dt);
+      e.pulse.tick(dt);        // STEP 06-C: 실제 신경·혈관 위의 신호 빛(장식)
       e.director.tick(dt);     // STEP 06-B: 전신 무대·구조 가시성
       conceptLabelsTick();
     },
@@ -103,6 +106,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.kit.paths.setVertexResolver((mesh, i) => e.anim.morph.deformedVertex(mesh, i));
   // STEP 04-C: 생리 신호 표시 (신경 신호·호르몬 Actor). 생리 상태는 Python이 정하고 여기서는 보여 주기만 한다
   e.signals = createSignalManager({ kit: e.kit, materials: e.materials, registry: e.registry, log });
+  e.pulse = createBodyPulse({ scene, idsOf: (s) => (e.manager ? e.manager.resolveTargets(s) : []), meshesOf: (id) => e.registry.meshesOf(id) });
   // STEP 04-D: 배경 입자 엔진. Hero Actor(rbc_01)와 분리되어 있고, 입자 수·품질은 학습 판정에 영향을 주지 않는다
   e.particles = createParticleEngine({ scene, paths: e.kit.paths, registry: e.registry, tracker: e.tracker, log });
   e.quality = createQualityManager();
@@ -170,7 +174,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     if (!url) return;
     const doc = await (await fetch(url, { cache: 'no-cache' })).json();
     for (const def of doc.scenes || []) {
-      const m = createMicroScene({ scene, paths: e.kit.paths, def, labelContainer });
+      const m = createMicroScene({ scene, paths: e.kit.paths, def, labelContainer, loader: e.loader, log, getActor: () => actorObj(), showGuideLabels: () => !e.hideMicroLabels || !e.hideMicroLabels() });
       m.addPaths();
       e.micro.push(m);
       e.scale.register(def.scene_id, {
@@ -297,6 +301,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
 
   async function loadAnatomy(url, { micro = null, animations = null, start_scale = null } = {}) {
     e.kind = 'anatomy';
+    e.pulse.cancelAll();
     if (!e.manager) {
       e.manager = createAnatomyManager({
         scene, registry: e.registry, anatomy: e.anatomy, scenes: e.scenes, loader: e.loader, materials: e.materials,
@@ -311,8 +316,13 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     e.anchors.load(anchors);
     e.anchors.setVisible(false);
     const ms = await e.manager.start();
+    // STEP 06-C: Atlas와 같은 용어 데이터로 이름표를 보인다(정답 판정과는 무관)
+    if (!e.terms) { e.terms = createTerminology(); await Promise.race([e.terms.load(), new Promise((r) => setTimeout(r, 3000))]); e.terms.setMode(e.termMode || 'both'); }
+    e.terms.apply(e.anatomy);
     if (e.visual.ready) e.visual.setPreset('flow');
-    sceneInfo = { def, motion: def.motion, credits: def.credits };
+    e.sceneInfo = sceneInfo = { def, motion: def.motion, credits: def.credits };
+    e.body = !!def.body;      // STEP 06-C: 실제 전신을 처음부터 끝까지 쓰는 장면
+    e.signals.setBody(def.body_signals || null, e.pulse);
     await e.kit.loadUrl(def.motion.paths, def.motion.actors);
     registerOrgan(def);
     showActorThrough();
@@ -356,7 +366,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     const t0 = performance.now();
     await e.scenes.loadCatalog(catalogUrl);
     const def = await e.scenes.load(sceneId, { remember: false });
-    sceneInfo = { def, motion: { paths: def.motion }, credits: def.credits || '' };
+    e.sceneInfo = sceneInfo = { def, motion: { paths: def.motion }, credits: def.credits || '' };
     await e.kit.loadUrl(def.motion);
     e.kit.paths.setShowPaths(true);
     return Math.round(performance.now() - t0);
@@ -456,6 +466,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   }
   function wantedView() {
     if (viewSt.mode !== 'auto') return viewSt.mode;
+    if (e.body) return 'normal';          // 실제 전신 연출은 역할별 세기로 안을 보인다(자동 단면을 쓰지 않음)
     const sp = e.scale.currentSpec;
     if (sp && e.scale.current !== organSceneId) return 'translucent';   // 기관 모델이 아닌 장면에는 자동 단면을 쓰지 않는다
     const hb = heartBox();
@@ -485,7 +496,6 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     loadAnatomy,
     loadSandbox,
     resetMotion,
-    get sceneInfo() { return sceneInfo; },
     // 구조 초점: 지연 로딩 레이어면 불러온다(manager.focus)
     async focusStructure(id, duration = 700) {
       if (e.flow) return e.focusFlow(id, duration);

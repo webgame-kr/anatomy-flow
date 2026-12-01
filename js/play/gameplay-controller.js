@@ -86,6 +86,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
         const res = await fetch(lesson.physiology.model, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`생리 모델 파일 (${res.status})`);
         physModel = await res.json();
+        if (Array.isArray(lesson.physiology.visual_bindings)) { const keep = new Set(lesson.physiology.visual_bindings); physModel.visual_bindings = physModel.visual_bindings.filter((b) => keep.has(b.binding_id)); }   // STEP 06-C: 실제 전신 장면에서는 장기 색을 바꾸는 바인딩을 쓰지 않는다
         if (lesson.physiology.visual_bindings === false) physModel.visual_bindings = [];   // STEP 06: 개념 장면이 아닌 곳에서 생리 모델만 다시 쓴다
       } catch (err) {
         return fatal(`생리 모델 오류: ${err.message}`);
@@ -170,6 +171,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
       if (ed.actor_id && !kit.actors.has(ed.actor_id)) errors.push(`${id}: 없는 Actor ${ed.actor_id}`);
       const target = nodeOf(ed.target_node || ed.to);
       if (ed.pre_checkpoint_id && !kit.paths.findCheckpoint(ed.pre_checkpoint_id)) errors.push(`${id}: 없는 Checkpoint ${ed.pre_checkpoint_id}`);
+      if (ed.pre_timeline_id && !engine.anim.timeline.has(ed.pre_timeline_id)) errors.push(`${id}: 없는 타임라인 ${ed.pre_timeline_id}`);
       if (ed.timeline_id && !engine.anim.timeline.has(ed.timeline_id)) errors.push(`${id}: 없는 타임라인 ${ed.timeline_id}`);
       if (ed.transition_type === 'scene') {
         const sc = ed.scale || {};
@@ -203,7 +205,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     session.newSession();
     sm.force('loading', 'start');
     await resetScene();
-    const r = await py('lesson.reset');
+    const r = await py('lesson.reset', mode.id);
     if (r === STALE) return false;
     view = r;
     if (r && r.physiology) { physiology = r.physiology; await runPhysiology(r.physiology_commands); }
@@ -224,6 +226,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (summary.failed) log(`생리 상태 표시 명령 실패 ${summary.failed}개: ${summary.errors.slice(0, 2).join(' / ')}`, 'warn');
     return summary;
   }
+
+  async function unpaused(no) { while (sm.state === 'paused' && session.isCurrent(no)) await new Promise((r) => setTimeout(r, 60)); }
 
   async function resetScene() {
     if (engine.signals) engine.signals.cancelAll();
@@ -327,7 +331,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   async function runMotion(commands, move, targetStructure) {
     const no = session.no;
     const actor = actorId();
-    const cmds = (commands || []).map((c) => (isNum(c.duration) ? { ...c, duration: Math.max(100, c.duration / options.actorSpeed) } : { ...c }));
+    const cmds = (commands || []).map((c) => (isNum(c.duration) ? { ...c, duration: Math.max(100, c.duration / options.actorSpeed) } : c.action === 'timeline_play' ? { ...c, speed: options.reducedMotion ? 4 : options.actorSpeed } : { ...c }));
     // STEP 05-F 연출: 다음 구조를 잠깐 강조한다(기다리지 않음 — 학습 진행을 막지 않음). 간단 연출·줄이기에서는 생략
     if (targetStructure && options.cinematic !== 'simple' && !options.reducedMotion && engine.flashStructure) engine.flashStructure(targetStructure);
     const moving = cmds.some((c) => c.action === 'actor_move_to_checkpoint' || c.action === 'actor_move');
@@ -335,13 +339,22 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (useDir()) {
       await direct((d) => d.beforeMove({ node: toNode, moving }));
       if (!session.isCurrent(no)) return 'stale';
+      await unpaused(no);
+      if (!session.isCurrent(no)) return 'stale';
       director.moveStart({ node: toNode });
     } else if (engine.flow && targetStructure && options.cameraMode === 'auto') engine.focusFlow(targetStructure, options.reducedMotion ? 0 : 900 / options.cameraSpeed);
     if (!useDir() && moving && options.cameraMode === 'auto' && !options.reducedMotion) engine.camera.startFollow(actor);
     let status = 'ok';
     if (cmds.length) {
       const t0 = performance.now();
-      const summary = await engine.runner.run(cmds);
+      // STEP 07: 이동 앞 타임라인(판막 열림)이 끝나지 않으면 이동하지 않는다
+      let summary = null;
+      if (cmds.length > 1 && cmds[0].action === 'timeline_play' && cmds[0].wait) {
+        const pre = await engine.runner.run([cmds[0]]);
+        if (!session.isCurrent(no)) return 'stale';
+        const bad = pre.failed || pre.results.some((x) => x.outcome && typeof x.outcome === 'object' && x.outcome.status !== 'completed');
+        summary = bad ? { ...pre, failed: pre.failed || 1, errors: pre.errors.length ? pre.errors : ['이동 앞 단계가 끝나지 않음'] } : await engine.runner.run(cmds.slice(1));
+      } else summary = await engine.runner.run(cmds);
       if (!session.isCurrent(no)) return 'stale';
       const outs = summary.results.map((x) => x.outcome).filter((o) => o && typeof o === 'object');
       if (summary.failed) status = 'failed';
@@ -350,6 +363,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
       else status = outs.length ? outs[outs.length - 1].status : 'ok';
       log(`이동 ${status} (${Math.round(performance.now() - t0)}ms${summary.errors.length ? ` · ${summary.errors.join(' / ')}` : ''})`, status === 'failed' ? 'error' : '');
     }
+    await unpaused(no);          // 연출·신호 빛이 끝나는 사이에 일시정지했으면 풀릴 때까지 도착 처리하지 않는다
+    if (!session.isCurrent(no)) return 'stale';
     const r = await py('lesson.arrived', status === 'arrived' || status === 'completed' || status === 'ok' ? 'arrived' : status);
     if (r === STALE) return 'stale';
     view = r.view;
@@ -387,14 +402,21 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   }
 
   function afterArrival() {
-    const cur = view && view.current ? nodeOf(view.current) : null;
+    const cur = view && view.current ? hereOf() : null;
     lastExplain = cur;
     if (cur) feedback = { kind: 'correct', text: `도착: ${cur.name_ko || cur.ko}` };
     failure = null;
     if (view.phase === 'done') { complete(); return; }
     sm.to(nextWaitState(), 'arrived');
+    saveProgress();
     applyPresentation();
     emit('view', { arrived: true });
+  }
+
+  // 지금 노드 + 모드별 해설 (STEP 07 variants)
+  function hereOf() {
+    const n = view && view.current ? nodeOf(view.current) : null;
+    return n && view.here && view.here.node === view.current ? { ...n, explanation: view.here.explanation || n.explanation, question: view.here.question } : n;
   }
 
   // 도착 후 이벤트: var(표시), scene(3D 명령), complete, log. sequential만 기다리고 parallel은 기다리지 않는다
@@ -425,14 +447,77 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (!view) return;
     const nextIds = view.candidates.filter((c) => mode.id === 'guide' || !(c.question && c.question.input === 'pick')).map((c) => c.anatomical_id).filter(Boolean);
     engine.highlightStructures(mode.highlightNext() && sm.state !== 'completed' ? nextIds : []);
+    showNextPath();
+  }
+
+  // 가이드 모드: 다음에 지나갈 길만 보여 준다(기관 장면에서만). 다른 모드에서는 길을 숨긴다
+  function showNextPath(all = false) {
+    if (options.showPath) return;
+    const want = new Set();
+    if (all) for (const ed of lesson.edges) { const p = ed.path_id || ed.path; if (p && view.done_edges.includes(ed.edge_id || ed.id)) want.add(p); }
+    else if (mode.id === 'guide' && sm.state !== 'completed' && engine.scale.current === engine.organSceneId()) for (const c of view.candidates) { const ed = lesson.edges.find((x) => (x.edge_id || x.id) === c.edge); const p = ed && (ed.path_id || ed.path); if (p) want.add(p); }
+    for (const id of engine.kit.paths.ids ? engine.kit.paths.ids() : []) engine.kit.paths.setPathVisible(id, want.has(id));
+  }
+
+  // ---------- STEP 07: 이어서 학습 ----------
+  // 노드 순서와 통계만 저장한다. 생리 상태 콘텐츠와 순환(같은 노드를 두 번 지남)은 저장하지 않는다
+  function saveProgress() {
+    if (!view || !lesson || lesson.physiology || lesson.id.startsWith('test.') || view.phase === 'done') return;
+    if (Object.values(view.visits).some((n) => n > 1)) return;
+    const stats = {};
+    for (const k of ['correct', 'wrong', 'hints', 'first_correct', 'questions', 'wrong_nodes', 'wrong_log']) stats[k] = view[k];
+    session.saveProgress({ lesson: lesson.id, version: lesson.content_version || '', mode: mode.id, route: [...view.completed], stats, seconds: session.activeSeconds(), at: new Date().toISOString(), progress: view.progress });
+  }
+  async function enterAt(fn, args, modeId, seconds = 0) {
+    if (!lesson || !['ready', 'completed', 'waiting_input', 'waiting_choice', 'paused'].includes(sm.state)) return false;
+    mode.set(modeId);
+    mode.resetQuestion();
+    session.newSession();
+    sm.force('loading', 'restore');
+    await resetScene();
+    const r = await py(fn, ...args);
+    if (r === STALE) return false;
+    view = r.view;
+    lastExplain = null; feedback = null; failure = null; hints = [];
+    session.startClock(seconds);
+    if (!r.ok) {
+      log(`이어서 할 수 없어 처음부터 시작: ${r.reason}`, 'warn');
+      const v = await py('lesson.reset', mode.id);
+      if (v === STALE) return false;
+      view = v;
+    } else await placeAt(r);
+    sm.to(nextWaitState(), 'restore');
+    applyPresentation();
+    emit('view', { restored: r.ok });
+    if (r.ok && view.current) direct((d) => d.restored({ node: nodeOf(view.current) }), 9000);
+    else direct((d) => d.intro(view.candidates[0] ? nodeOf(view.candidates[0].node) : null), 20000);
+    return r.ok;
+  }
+  const resumeLesson = (p) => enterAt('lesson.restore', [p.mode, p.route, p.stats], p.mode, p.seconds || 0);
+  const jumpTo = (nodeId, modeId = mode.id) => enterAt('lesson.jump', [modeId, nodeId], modeId);
+
+  // 저장된 자리로: 장면(규모) → Actor → 보이는 상태 → 물질 상태
+  async function placeAt(r) {
+    if (r.checkpoint_id) {
+      const sid = engine.scale.sceneOfCheckpoint(r.checkpoint_id);
+      if (sid && sid !== engine.scale.current) {
+        const spec = engine.scale.get(sid);
+        await engine.runner.run([{ action: 'scale_change', target: actorId(), level: spec.level, scene_id: sid, checkpoint_id: r.checkpoint_id, duration: 0, wait: true }]);
+      }
+      await engine.runner.run([{ action: 'actor_place_at_checkpoint', target: actorId(), checkpoint_id: r.checkpoint_id }]);
+    }
+    if (r.visual_state && Object.keys(r.visual_state).length) await engine.applyVisualState(r.visual_state);
+    if (view.vars && view.vars.oxygenation && engine.kit.actors.setBiologicalState) engine.kit.actors.setBiologicalState(actorId(), { oxygenation: view.vars.oxygenation });
   }
 
   async function complete() {
+    session.clearProgress(lesson.id, mode.id);
     session.stopClock();
     engine.highlightStructures([]);
     sm.to('completed', 'goal');
     const no = session.no;
     const rec = await saveRecord(view.end_reason === 'goal' ? 'completed' : `ended_${view.end_reason}`);
+    showNextPath(true);            // 지나온 길을 전신 위에 보인다
     await direct((d) => d.outro(), 7000);
     if (!session.isCurrent(no) || sm.state !== 'completed') return;
     emit('complete', { record: rec, status: 'completed' });
@@ -486,6 +571,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     engine.kit.motion.pauseAll();
     engine.anim.pauseAll();
     engine.scale.pause();
+    if (engine.pulse) engine.pulse.pause(true);
     if (engine.particles) engine.particles.pause();   // STEP 04-D: 배경 입자도 멈춘다
     engine.camera.stopFollow();
     session.hold('pause');
@@ -498,6 +584,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (!sm.can('resume')) return false;
     const back = sm.beforePause || 'waiting_input';
     engine.kit.motion.resumeAll();
+    if (engine.pulse) engine.pulse.pause(false);
     engine.anim.resumeAll();
     engine.scale.resume();
     if (engine.particles) engine.particles.resume();
@@ -592,6 +679,11 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     nodeOf,
     // STEP 06-B: 자유 보기에서 자동 카메라로 돌아가기
+    resumeLesson,
+    jumpTo,
+    here: () => hereOf(),
+    // STEP 07 오답 복습: 학습 진행과 따로 돈다(판정은 Python)
+    review: { start: (ids) => py('lesson.review_start', ids), submit: (t) => py('lesson.review_submit', String(t).normalize('NFC')), skip: () => py('lesson.review_skip') },
     resumeCamera() { if (useDir()) director.resume(view && view.current ? nodeOf(view.current) : null); },
     get state() { return sm.state; },
     get machine() { return sm; },

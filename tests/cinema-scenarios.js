@@ -26,7 +26,7 @@ export async function run() {
     ok('1 전신에서 시작', d.mode === 'BODY_OVERVIEW' && d.stage.visible && dist() > 1.2, `${d.mode} ${dist().toFixed(2)}`);
     await sleep(900);
     const L0 = d.stage.levels();
-    ok('1 피부·혈관이 보인다', L0.skin[0] > 0.6 && L0.arteries[1] > 0.5, JSON.stringify(L0));
+    ok('1 피부·혈관이 보인다', L0.skin[0] > 0.6 && engine.anatomy.objectIdsOf('cv.right_femoral_artery').length > 0, JSON.stringify(L0));
     ok('첫 문제를 바로 풀 수 있다', waiting() && !$('answer').disabled);
     // 2·3 강조, 점진적 투명화, 4·5 접근·확대
     let maxStep = 0; let prev = L0.skin[0]; const ds = [dist()]; let jump = 0; let last = cam.position.clone();
@@ -69,11 +69,13 @@ export async function run() {
     const f0 = cam.position.clone(); await step(); await sleep(300);
     ok('13 자유 보기에서는 카메라 고정, 학습은 진행', cam.position.distanceTo(f0) < 0.002 && game.view.completed.includes('n.tricuspid'), cam.position.distanceTo(f0).toFixed(4));
     game.setOption('cameraMode', 'auto'); game.resumeCamera();
-    await step(); await step(); await step();        // 우심실 → 폐동맥판 → 폐동맥
+    await step(); await step(); await step(); await step();        // 우심실 → 폐동맥판 → 폐동맥줄기 → 오른폐동맥
     // 9 규모 전환
     const cr = $('cine-crumb').textContent;
     await step();
     ok('9 규모 전환', engine.scale.current === 'micro.pulmonary' && $('cine-crumb').textContent !== cr && !d.stage.visible, engine.scale.current);
+    await step();      // 호흡막
+    ok('9 호흡막으로 더 확대', engine.scale.current === 'micro.membrane', engine.scale.current);
     await step();
     ok('10 전신 좌표로 이어서 복귀', engine.scale.current === engine.organSceneId() && d.stage.visible);
     while (game.state !== 'completed') { await step(); if (!['waiting_input', 'waiting_choice', 'completed'].includes(game.state)) break; }
@@ -98,11 +100,11 @@ export async function run() {
     ok('10 장기 → 장기는 전신을 거쳐 이동', sawBody, `${first} → ${d.shownModel}`);
     // RAAS: 이동 경로가 없는 기전은 장기 관찰을 끼운다
     await open('content/lessons/raas/raas.json');
-    await until(() => !d.stage.visible, 12000);
-    await step(); await until(() => d.stage.visible, 3000);
-    ok('이동 없는 기전: 콩팥 관찰', d.stage.visible && d.stage.levels().kidneys && d.stage.levels().kidneys[1] > 0.5, JSON.stringify(d.stage.levels().kidneys));
-    await until(() => !d.stage.visible, 8000);
-    ok('관찰 뒤 개념 장면 복귀', !d.stage.visible);
+    // STEP 06-C: RAAS는 실제 전신 장면이다(개념 장면 없음)
+    await until(() => d.mode === 'ORGAN_FOCUS', 12000);
+    ok('이동 없는 기전: 실제 전신에서 콩팥', d.config.kind === 'body' && d.stage.visible && !engine.registry.has('phy.kidney'));
+    await step(); ok('콩팥소체 확대', await until(() => d.bodyDetail === 'fu.renal_corpuscle', 6000));
+    ok('다시 전신으로', await until(() => d.bodyDetail === null && d.stage.visible, 8000));
     // 멀미 방지
     game.setOption('reducedMotion', true);
     await open('content/lessons/cardiovascular/blood-circulation.json');
@@ -150,10 +152,10 @@ export async function leak(rounds = 2) {
     const t = performance.now();
     const good = await game.loadLesson(l.url); const ms = Math.round(performance.now() - t);
     await engine.director.ready(); await game.start('guide'); await sleep(500); await game.submit(game.view.candidates[0].answers[0]); await sleep(500);
-    const m = engine.viewport.renderer.info; rows.push({ id: l.id, ok: good === true, ms, geo: m.memory.geometries, tex: m.memory.textures, calls: m.render.calls, tri: m.render.triangles });
+    const m = engine.viewport.renderer.info; rows.push({ id: l.id, ok: good === true, ms, geo: m.memory.geometries, tex: m.memory.textures, calls: m.render.calls, tri: m.render.triangles, q: engine.quality.settings().level });
   }
   const n = idx.length; const a = rows.slice(-n); const b = rows.slice(-2 * n, -n);
-  return { ok: rows.filter((x) => x.ok).length, total: rows.length, grow: a.map((x, i) => [x.id, x.geo - b[i].geo, x.tex - b[i].tex]).filter((x) => Math.abs(x[1]) > 2 || Math.abs(x[2]) > 2), ms: rows.map((x) => x.ms).sort((x, y) => x - y)[Math.floor(rows.length / 2)], heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null, stage: engine.stage.keys().length, last: rows[rows.length - 1] };
+  return { ok: rows.filter((x) => x.ok).length, total: rows.length, grow: a.map((x, i) => [x.id, x.geo - b[i].geo, x.tex - b[i].tex, x.q === b[i].q]).filter((x) => x[3]).filter((x) => Math.abs(x[1]) > 2 || Math.abs(x[2]) > 2), ms: rows.map((x) => x.ms).sort((x, y) => x - y)[Math.floor(rows.length / 2)], heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null, stage: engine.stage.keys().length, series: ['cv.cardiac_cycle', 'mx.urine_formation'].map((id) => rows.filter((x) => x.id === id).map((x) => `${x.q}:${x.geo}/${x.tex}`)), last: rows[rows.length - 1] };
 }
 
 // 화면마다 프레임 시간 (헤드리스 개발 PC 값, 모바일 성능 아님)

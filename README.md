@@ -617,3 +617,18 @@ docs/              development/, references/ (기존 ARCHITECTURE.md는 그대�
 - 3D를 직접 돌리면 자동 카메라가 쉬고 "▶ 자동 카메라"로 다시 켠다.
 - 데이터: `python tools/content/make_cinema.py` → `content/cinema/`. 시험: play.html 안에서 `tests/cinema-scenarios.js`.
 - 개선 전 화면 비교: `play.html?director=off`
+
+
+## STEP 07 대표 콘텐츠 — 혈액순환
+- `play.html?lesson=cv.blood_circulation`: 전신 → 오른심장 → 폐순환(폐포·호흡막) → 왼심장 → 체순환(다리 또는 팔) → 조직 교환 → 정맥 환류 → 전신. 한 바퀴 24단계.
+- 가이드·암기·추론 모드의 문제가 다르다. 중간에 닫아도 시작 화면에서 "이어서 학습"할 수 있고, 끝나면 틀린 문제만 복습하거나 장면을 다시 본다.
+- 만들기: `python tools/content/make_flagship.py` → `make_cinema.py` → `make_flagship_reports.py`
+- 시험: `python tests/test_flagship.py`, play.html 안에서 `tests/flagship-scenarios.js`
+- 보고서: `docs/development/STEP_07_REPORT.md`, 기준: `FLAGSHIP_CONTENT_QUALITY_STANDARD.md`
+
+## STEP 06-C / 07-A 실제 해부학·용어·시안
+- 혈압 조절 4개 콘텐츠(`cv.raas`·`cv.baroreflex`·`cv.hemodynamics`·`cv.cardiac_cycle`)가 실제 전신 장기로 진행된다.
+- 앱 화면: `index.html`(홈·탐색·상세·오답·기록·설정), `explorer.html`(Atlas), `play.html`(학습). 디자인은 `docs/development/DESIGN_SYSTEM.md`, 화면 시험은 `tests/app-scenarios.js`.
+- 시안 비교: 로컬 서버에서 `prototypes/index.html`. 시안에서 한 학습은 실제 기록에 남지 않는다.
+- 용어 병합: `python tools/anatomy/merge_korean_mapping.py <매핑 폴더>`, 검토 화면 `term-review.html`(로컬 전용).
+- 보고서: `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`

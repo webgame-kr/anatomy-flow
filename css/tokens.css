@@ -1,0 +1,28 @@
+/* NURSE FLOW 3D 공통 디자인 토큰 (STEP 07-A 통합: 홈·탐색·상세·기록 = C, Atlas = A, 기전 학습 = B)
+   - 화면마다 색 이름을 새로 만들지 않고 여기 값만 쓴다. 다크는 data-theme="dark" 하나로 바꾼다(js/theme.js).
+   - 기전 학습(play.html)은 3D 몰입을 위해 밝기 설정과 관계없이 어두운 값을 쓴다. */
+:root {
+  --c-bg: #f8f6f1; --c-side: #f0ede6; --c-surface: #ffffff; --c-elevated: #ffffff; --c-line: #dedad0;
+  --c-primary: #476f91; --c-primary-soft: #e6edf3; --c-on-primary: #ffffff;
+  --c-text: #303b40; --c-text-2: #4a565c; --c-muted: #62696d;
+  --c-ok: #2f6b4a; --c-warn: #8a5a14; --c-bad: #a83f38; --c-focus: #b06a1e; --c-media: #22292f;
+  --f-sans: "Pretendard Variable", Pretendard, Inter, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --t-s: 12.5px; --t-m: 15px; --t-l: 17px; --t-xl: 25px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px;
+  --r-s: 4px; --r-m: 8px;
+  --m-fast: 140ms; --m-mid: 220ms;
+  --z-panel: 10; --z-hud: 20; --z-nav: 30; --z-dialog: 50;
+  --rail: 64px; --rail-open: 208px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --c-bg: #171b1f; --c-side: #1d2227; --c-surface: #20262b; --c-elevated: #283037; --c-line: #384149;
+  --c-primary: #8fb3cf; --c-primary-soft: #26333d; --c-on-primary: #10212d;
+  --c-text: #e4e8e9; --c-text-2: #c3cbce; --c-muted: #9aa5aa;
+  --c-ok: #8fd3b1; --c-warn: #e6c27a; --c-bad: #f0a090; --c-focus: #f0b44c; --c-media: #12161a;
+  color-scheme: dark;
+}
+/* 기전 학습(B) */
+:root {
+  --b-bg: #10151b; --b-side: #191f27; --b-surface: #222c35; --b-line: #35424b; --b-primary: #a4ccbb; --b-on-primary: #10201a; --b-text: #e7edef; --b-muted: #91a1aa; --b-glass: rgba(16, 21, 27, .82);
+}

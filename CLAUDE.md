@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 06-B(전신 연출 카메라)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합: 홈·탐색·상세·결과 C, Atlas A, 학습 B)까지 끝났다. 콘텐츠 확장은 사용자의 플레이 피드백을 받은 뒤에 시작한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -203,7 +203,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **명령 묶음:** command-runner에서 `wait` 명령이 cancelled면 나머지를 실행하지 않는다. 이동 뒤 전환이 따로 실행되면 학습 상태와 화면이 어긋난다.
 - **일시정지:** `motion.pauseAll()` 중에 시작된 이동은 멈춘 채로 시작한다(gameHold). `cancelAll()`이 이를 푼다.
 - **단면:** clipping-controller는 기본으로 `actor` type을 자르지 않는다. Play 보기 모드(`engine.setViewMode`)는 바꿀 때마다 `clipping.reset()`으로 재질을 되돌린다.
-- **테스트:** 이동·명령을 바꾸면 `tests/motion-tests.html`(32개), `python tests/test_motion_commands.py`(37개), `python tests/test_lesson.py`(63개)를 실행한다.
+- **테스트:** 이동·명령을 바꾸면 `tests/motion-tests.html`(33개), `python tests/test_motion_commands.py`(37개), `python tests/test_lesson.py`(63개)를 실행한다.
 
 ## 애니메이션 엔진 (STEP 04-B, 2026-11-28)
 - **모듈 위치:** `js/animation/`. Sandbox(main.js)와 Play(play-engine.js)는 `animation-kit.js`로 같은 방식으로 조립한다. 같은 역할 모듈을 새로 만들지 말고 여기서 확장한다.
@@ -523,3 +523,39 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **입력:** `typing-input`은 실제 입력 시각으로 중복 제출을 막는다.
 - **비교·녹화:** `play.html?director=off`(개선 전), `node tools/validation/cdp-record.mjs <url> <out.mp4> "<식>"` + `tests/play-demo.js`.
 - **테스트:** `tests/cinema-scenarios.js` run(34)·leak·perf. Play를 건드렸으면 lesson-bot 24개와 event-scenarios(24)도 실행한다. 헤드리스 첫 작업은 서버 접속이 거절될 수 있으니 준비 작업을 하나 앞에 둔다.
+
+
+## 대표 콘텐츠와 품질 기준 (STEP 07, 2026-12-01)
+- **기준 콘텐츠:** `cv.blood_circulation` 1.0.0. 새 콘텐츠는 `docs/development/FLAGSHIP_CONTENT_QUALITY_STANDARD.md`의 다섯 영역(해부학·시각·학습·게임·기술)을 따로 평가한다. 한 영역의 좋은 점으로 다른 영역의 문제를 가리지 않는다.
+- **기본 흐름:** 전신 시작 → 관련 장기 강조 → 주변 서서히 투명 → 확대·추적 → (필요하면) 조직·세포·분자 → 전신 복귀 → 결과·오답 복습. 이동이 없는 기전은 구조와 반응 위치를 중심으로 본다. 같은 구도를 강제하지 않는다.
+- **생성기:** `tools/content/make_flagship.py` → `make_cinema.py` → `make_flagship_reports.py`. 결과(`*-flagship.json`, 콘텐츠 JSON)를 직접 고치지 않는다. 옛 콘텐츠는 `tests/fixtures/blood-circulation-v02.json`(시험용)이다.
+- **모드별 문제:** 노드 `variants.{memory, reasoning}`. 없는 칸은 기본 노드 값을 쓴다. `lesson.reset(mode)`이 고른다. 세 모드의 문제가 실제로 달라야 한다.
+- **판막:** 이동 앞 타임라인은 Edge `pre_timeline_id`다(판막이 열린 뒤 지나간다). 이동 앞 타임라인이 실패하면 이동하지 않는다. 판막은 압력 차로 움직인다고 설명하며 정답 입력이 원인인 것처럼 쓰지 않는다. 판막·벽의 움직임은 교육용 근사다.
+- **이동 엔진:** 목표 Checkpoint를 지나 다음 경로로 넘어가면 안 된다. 경로 끝 판정의 오차(1e-12)는 한 변수(`atPathEnd`)로만 쓴다. 목표를 놓치면 실패로 알린다(`tests/motion-tests.js` 14번).
+- **완주만 보지 않는다:** 자동 완주가 통과해도 녹화를 단계별로 본다. STEP 07에서 물질이 다음 경로로 넘어간 결함을 자동 시험은 놓쳤고 녹화에서 찾았다.
+- **대표 경로:** 체순환은 다리·팔 가운데 한 길이다. 장기를 한 줄로 잇지 않는다. 실제 모세혈관이 없는 곳은 개념 장면으로 건너가고 직선으로 잇지 않는다.
+- **진행 저장:** LocalStorage `nurseflow.progress.v1`(이어서 학습). 깨진 값은 무시한다. 복습·이어하기의 판정은 Python(`review_engine`, `lesson.restore`·`jump`)이 한다.
+- **화면:** `js/play/journey-ui.js`(구간 표시·미니맵·심장주기 HUD·장면 다시 보기·오답 복습). 3D가 화면 대부분을 차지하고 양옆 칸은 접는다. 좁은 화면에서는 설명을 접어 둔다. 암기·추론 모드에서는 HUD와 이름표로 정답이 새지 않게 한다.
+- **성능 측정:** 화면 주사율이 제한된 상태(절전 등)에서는 빈 페이지의 프레임 시간을 먼저 잰다. 비교는 같은 조건에서 `tests/play-perf.js` render(GPU까지 기다린 렌더 시간)로 한다.
+- **테스트:** `python tests/test_flagship.py`(60), `tests/flagship-scenarios.js` run(58), `tests/cinema-scenarios.js` run(35), motion-tests(33), lesson-bot 24개, event-scenarios(24).
+
+## 실제 해부학 통합·용어 병합·시안 (STEP 06-C + 07-A, 2026-12-01)
+- **장기를 도형으로 만들지 않는다:** 실제 모형이 있는 장기를 구·타원체·원통으로 놓지 않는다. 혈압·혈액량 같은 값은 공간에 놓지 않고 HUD 칩으로만 보인다. 모형을 못 불러오면 알리고 멈춘다(대체 금지).
+- **혈압 조절 장면:** `tools/content/make_body_scene.py` → `make_physiology_lessons.py`·`make_cardiac_lesson.py` → `make_cinema.py`. 결과(`content/anatomy/regulation/*-bp.json`, `content/animations/{physiology,cardiac}-body.json`)를 직접 고치지 않는다. `physiology-concept.json`·`cardiac-concept.json`은 Sandbox·명령 시험 전용이다.
+- **전신 연출(kind: body):** 이동 경로가 없는 기전은 `make_cinema.py`의 `shots`(ids·with·preset·place·detail·y)로만 만든다. 코드는 `js/play/body-shots.js` 하나다. 상세 모형은 장기 안의 실제 위치가 아니라고 화면에 적는다.
+- **신호:** 신경은 실제 신경 모형 위의 빛, 호르몬은 실제 혈관 위의 빛 + 중심선 입자(`body-pulse.js`, 장면의 `body_signals`). 장식이므로 취소돼도 학습을 실패시키지 않는다. 레닌이 간으로 가는 길을 만들지 않는다.
+- **장면 정보:** `engine.sceneInfo`는 loadAnatomy가 넣는다. `Object.assign`에 getter를 두지 않는다(한 번 복사되어 비어 있던 결함).
+- **일시정지:** 연출·신호가 끝나는 사이에도 `unpaused`를 거쳐 도착 처리를 미룬다.
+- **용어:** 매핑 후보는 `raw-data/terminology-mapping/`(비공개, REVIEW_ONLY)에만 둔다. `merge_korean_mapping.py`가 짝·같은 ID로 확인된 것만 `content/anatomy/terminology/registry-terms.json`에 낸다. 기존 확정 이름·정답 별칭을 바꾸지 않는다. 후보 검토는 `term-review.html`(로컬 전용). Play와 Atlas는 `terminology.js` 하나를 쓴다.
+- **시안:** `prototypes/`는 실제 play·explorer를 끼워 넣고 CSS만 입힌다. 학습 저장은 `?demo=1`(`demo-storage.js`)로 분리한다.
+- **긴 명령:** Bash 명령이 길면 잘린다. 긴 파일은 Write로 쓴다.
+- **테스트:** `tests/body-scenarios.js` run(47), `python tests/test_terminology_merge.py`(15), cinema-scenarios(36). 보고서 집계 `make_integrated_reports.py`.
+
+## 운영 화면 디자인 (STEP 07-A 통합, 2026-12-01)
+- **사용자 결정:** 홈·탐색·상세·오답·기록·설정·결과 = C, Atlas = A, 기전 학습 = B. 바꾸려면 먼저 묻는다.
+- **토큰:** 색·간격은 `css/tokens.css`에서만 정한다. `atlas-skin.css`·`play-skin.css`는 모양만 덮고, 배치 규칙·id·기능은 기존 파일에 둔다.
+- **메뉴:** `js/app/shell.js` 하나. 학습 화면에는 넣지 않는다. iframe·`?demo=1`에서는 만들지 않는다(시안이 끼워 쓴다).
+- **실제 데이터만:** 앱 화면은 저장된 기록·진행·콘텐츠 목록만 보여 준다. 없는 값은 비운다. 가짜 점수·시간을 만들지 않는다.
+- **주소:** `play.html`은 `autostart=1`·`resume=1`·`review=`를 받는다. 옛 주소(`play.html?lesson=`, `explorer.html?…`, `index.html?scene=`)를 깨지 않는다.
+- **오답 노트:** 복습에서 맞힌 시각만 `nurseflow.review.v1`에 적는다. 학습 기록은 고치지 않는다. 이어하기는 나가기 전 오답(`wrong_log`)까지 되살린다(Python `set_stats`).
+- **테스트:** `tests/app-scenarios.js` run(37). 화면을 바꾸면 밝게·어둡게·휴대전화 폭을 눈으로 본다.

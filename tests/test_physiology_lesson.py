@@ -213,7 +213,7 @@ lesson.physiology('switch_context', ['mechanism'])
 check('관찰 뒤 학습 상태 그대로 (완료 상태)', bs.level_of('blood_volume') == 0)
 
 # 기존 콘텐츠는 생리 모델 없이 그대로
-r = lesson.load(read('content/lessons/cardiovascular/blood-circulation.json'), 'rbc_01')
+r = lesson.load(read('tests/fixtures/blood-circulation-v02.json'), 'rbc_01')
 check('기존 혈액순환 콘텐츠: 생리 모델 없이 불러오기 (호환)', r['ok'] and r.get('physiology') == None)
 bad = with_model('content/lessons/raas/raas.json')
 bad['edges'][0]['physiology']['ops'][0]['changes'][0]['var'] = 'nope'

@@ -46,7 +46,7 @@ check('자모 조합형 → 완성형', typing_engine.normalize('상대
 check('비슷한 오타는 오답', not typing_engine.is_correct('상대정멕', ['상대정맥']))
 
 # ---------- 콘텐츠 검증 ----------
-cv = read('content/lessons/cardiovascular/blood-circulation.json')
+cv = read('tests/fixtures/blood-circulation-v02.json')
 check('심혈관 콘텐츠 검증 통과', len(content_loader.validate(content_loader.upgrade(cv))['errors']) == 0)
 up = content_loader.upgrade(cv)
 check('3D 별칭 필드 변환 (accepted_answers → answers, source_node → from)',
@@ -54,7 +54,7 @@ check('3D 별칭 필드 변환 (accepted_answers → answers, source_node → fr
 check('set_variable → set 이벤트', up['nodes'][3]['events'][0]['type'] == 'set')
 check('원본 콘텐츠는 바뀌지 않음', 'accepted_answers' in cv['nodes'][0] and 'answers' not in cv['nodes'][0])
 
-sc_bad = read('content/lessons/cardiovascular/blood-circulation.json')
+sc_bad = read('tests/fixtures/blood-circulation-v02.json')
 for e in sc_bad['edges']:
     if e['edge_id'] == 'e.pt_cap':
         e['scale'] = {'level': 'GALAXY', 'scene_id': ''}
@@ -65,13 +65,13 @@ check('scene 전환 검증: 수준·장면 ID·scale 누락', len([x for x in er
 check('노드 상태 GEOMETRY_CHECKED·CONCEPTUAL 허용, 노드마다 lecture_check',
       all(n.get('lecture_check', {}).get('status') in ('MATCH', 'PARTIAL') for n in cv['nodes']))
 
-bad = read('content/lessons/cardiovascular/blood-circulation.json')
+bad = read('tests/fixtures/blood-circulation-v02.json')
 bad['nodes'][1]['verification_status'] = 'MEDICALLY_PERFECT'
 bad['edges'][0]['transition_type'] = 'teleport'
 bad['nodes'][3]['events'].append({'type': 'scene', 'command': {'action': 'explode'}})
 errs = content_loader.validate(content_loader.upgrade(bad))['errors']
 check('잘못된 검증 상태·전환·3D 명령 검출', len(errs) == 3)
-bad2 = read('content/lessons/cardiovascular/blood-circulation.json')
+bad2 = read('tests/fixtures/blood-circulation-v02.json')
 bad2['version'] = 7
 check('지원하지 않는 버전 검출', len(content_loader.validate(bad2)['errors']) == 1)
 

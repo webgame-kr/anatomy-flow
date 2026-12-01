@@ -1,6 +1,6 @@
 # 경로 확보 현황 (STEP 05-D)
 
-생성: `tools/anatomy/make_connectivity_reports.py` (2026-11-30)
+생성: `tools/anatomy/make_connectivity_reports.py` (2026-12-01)
 
 - **세 가지 수를 구분한다:** 등록된 관계 수 ≠ 실제 3D 경로 수 ≠ 기하 검사 완료 수. 의학적 검토 완료는 0이다.
 - 노드 1,911 (Registry에 없는 논리 노드 23) · 관계 2,244 (교재·강의 239, Uberon 2,005)

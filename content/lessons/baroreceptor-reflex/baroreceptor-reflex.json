@@ -1,16 +1,15 @@
 {
  "version": 2,
  "id": "cv.baroreflex",
- "content_version": "0.1.0",
+ "content_version": "0.2.0",
  "title": "압력수용체 반사: 혈압 감소와 증가 (생리 상태 엔진)",
  "system": "cardiovascular",
  "scene": {
   "type": "anatomy",
-  "url": "content/anatomy/cardiovascular/scene.json",
-  "animations": "content/animations/physiology-concept.json",
-  "start_scale": "concept.physiology"
+  "url": "content/anatomy/regulation/scene-bp.json",
+  "animations": "content/animations/physiology-body.json"
  },
- "actor_id": "phy_sig_aff1",
+ "actor_id": "rbc_01",
  "start": "n.br.receptor",
  "max_steps": 60,
  "options": {
@@ -47,9 +46,30 @@
     "fb.baroreflex"
    ]
   },
-  "mechanism_note": "구심(압력수용체→숨뇌)과 원심(숨뇌→심장·세동맥) 신호를 색으로 구분합니다. 문제 순서는 학습용이며 실제 반응은 병렬입니다."
+  "mechanism_note": "구심(압력수용체→숨뇌)과 원심(숨뇌→심장·세동맥) 신호를 색으로 구분합니다. 문제 순서는 학습용이며 실제 반응은 병렬입니다.",
+  "visual_bindings": [
+   "b.hr_beat_lv",
+   "b.hr_beat_rv",
+   "b.svr_vessel",
+   "b.sig_baro1",
+   "b.sig_baro2",
+   "b.sig_symh",
+   "b.sig_symv",
+   "b.sig_symk",
+   "b.sig_vag",
+   "b.sig_renin",
+   "b.sig_ang1",
+   "b.sig_ang2v",
+   "b.sig_ang2a",
+   "b.sig_aldo",
+   "b.sig_adh",
+   "b.px_renin",
+   "b.px_ang2",
+   "b.px_aldo",
+   "b.px_adh"
+  ]
  },
- "verification_note": "교육용 계산·단순화 모델과 개념 장면입니다. 실제 환자의 생리 반응을 예측하지 않습니다. 신경 경로는 개념 장면의 표시용 선이며 실제 신경 주행이 아닙니다. 문제는 학습을 위해 순서대로 묻지만 실제 반응은 동시에(병렬로) 일어납니다.",
+ "verification_note": "장기·신경·혈관은 실제 전신 모형(BodyParts3D·Z-Anatomy)이며 위치를 옮기지 않았습니다. 상세 모형과 세동맥은 개념 모형입니다. 생리 값은 교육용 계산·단순화 모델입니다. 실제 환자의 생리 반응을 예측하지 않습니다. 신경 신호는 실제 신경 모형 위의 빛으로 보입니다(속도·세기는 교육용). 목동맥팽대·척수·심장신경의 모형은 없습니다. 문제는 학습을 위해 순서대로 묻지만 실제 반응은 동시에(병렬로) 일어납니다.",
  "lecture_check_note": "lecture_check: 강의자료·교재 쪽 번호와 일치 여부만 적는다(내용 미전재).",
  "source": "직접 작성. 14주 p5–9, p15, 자율신경 수용체 표 대조. 보조: OpenStax A&P 2e 20.4.",
  "complete": {
@@ -81,7 +101,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.internal_carotid_artery"
   },
   {
    "node_id": "n.br.firing",
@@ -116,7 +137,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.glossopharyngeal_nerve"
   },
   {
    "node_id": "n.br.center",
@@ -145,7 +167,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "reg.medulla_oblongata"
   },
   {
    "node_id": "n.br.symp",
@@ -181,7 +204,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.sympathetic_trunk"
   },
   {
    "node_id": "n.br.para",
@@ -216,7 +240,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "ana.vagus_nerve"
   },
   {
    "node_id": "n.br.b1",
@@ -251,7 +276,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.heart"
   },
   {
    "node_id": "n.br.a1",
@@ -281,7 +307,8 @@
     "unconfirmed": [],
     "date": "2026-11-29"
    },
-   "events": []
+   "events": [],
+   "anatomical_id": "cv.aorta"
   },
   {
    "node_id": "n.br.map",

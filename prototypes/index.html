@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>디자인 시안 비교 — NURSE FLOW 3D</title>
+<style>
+:root { --bg: #e9eae6; --ink: #23302d; --mut: #66736f; --line: #cfd4cd; --sel: #23302d; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-rows: auto 1fr; background: var(--bg); color: var(--ink); font: 14px/1.45 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); background: #f6f7f4; }
+header b { font-size: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: #fff; }
+.seg button { font: inherit; border: 0; background: none; padding: 6px 12px; cursor: pointer; color: var(--mut); min-height: 34px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--sel); color: #fff; }
+.seg button:focus-visible, a:focus-visible { outline: 2px solid #b06a1e; outline-offset: 1px; }
+a { color: inherit; }
+.note { color: var(--mut); font-size: 12.5px; }
+main { min-height: 0; display: grid; place-items: stretch; }
+main.phone { place-items: center; padding: 14px; }
+iframe { border: 0; width: 100%; height: 100%; background: #fff; }
+main.phone iframe { width: 390px; height: min(844px, 100%); border-radius: 8px; border: 1px solid #9aa39c; }
+</style>
+</head>
+<body>
+<header>
+  <b>디자인 시안 비교</b>
+  <div class="seg" id="seg-c" role="group" aria-label="시안"><button data-c="clinical">A Clinical Atlas</button><button data-c="immersive">B Immersive Flow</button><button data-c="modern">C Modern Learning</button></div>
+  <div class="seg" id="seg-s" role="group" aria-label="화면"><button data-s="home">홈</button><button data-s="library">탐색</button><button data-s="lesson/cv.raas">상세</button><button data-s="atlas">Atlas</button><button data-s="organ/ana.kidney">장기</button><button data-s="flow/cv.raas">학습</button><button data-s="result">결과</button></div>
+  <div class="seg" id="seg-d" role="group" aria-label="크기"><button data-d="desk">PC</button><button data-d="phone">스마트폰</button></div>
+  <a id="open" target="_blank" rel="noopener">새 탭에서 열기</a>
+  <span class="note">실제 3D 모형·콘텐츠를 씁니다. 시안에서 한 학습은 실제 기록에 저장되지 않습니다.</span>
+</header>
+<main id="m"><iframe id="f" title="시안"></iframe></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const st = { c: 'clinical', s: 'home', d: 'desk' };
+try { Object.assign(st, JSON.parse(sessionStorage.getItem('proto.cmp') || '{}')); } catch (e) {}
+const q = new URLSearchParams(location.search); for (const k of ['c', 's', 'd']) if (q.get(k)) st[k] = q.get(k);
+function apply(reload) {
+  for (const [id, k] of [['seg-c', 'c'], ['seg-s', 's'], ['seg-d', 'd']]) for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset[k] === st[k]));
+  const url = `${st.c}/index.html#/${st.s}`;
+  $('m').classList.toggle('phone', st.d === 'phone');
+  $('open').href = url;
+  if (reload) { $('f').src = 'about:blank'; setTimeout(() => { $('f').src = url; }, 30); }
+  try { sessionStorage.setItem('proto.cmp', JSON.stringify(st)); } catch (e) {}
+}
+for (const [id, k] of [['seg-c', 'c'], ['seg-s', 's'], ['seg-d', 'd']]) $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st[k] = b.dataset[k]; apply(true); });
+apply(true);
+</script>
+</body>
+</html>

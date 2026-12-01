@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "scene_id": "anatomy_regulation",
+ "note": "장식용 입자. 수·속도는 교육용이며 실제 농도·세포 수가 아니다. 호르몬은 혈액을 따라 온몸으로 간다(한 장기로만 가는 길이 아니다).",
+ "particle_types": {
+  "enzyme": {
+   "render": "points",
+   "size": 0.006,
+   "color": "#f5d90a"
+  },
+  "hormone": {
+   "render": "points",
+   "size": 0.006,
+   "color": "#b07de8"
+  }
+ },
+ "emitters": [
+  {
+   "emitter_id": "em.phy.renin",
+   "particle_type": "enzyme",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "paths": [
+    {
+     "path_id": "cv.ivc_to_ra",
+     "weight": 1
+    }
+   ],
+   "rate_scale": 0,
+   "emission_rate": 9,
+   "max_particles": 90,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.045,
+    0.07
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.003
+   }
+  },
+  {
+   "emitter_id": "em.phy.ang2",
+   "particle_type": "hormone",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "paths": [
+    {
+     "path_id": "cv.aorta",
+     "weight": 1
+    },
+    {
+     "path_id": "cx.aorta_to_left_renal_artery",
+     "weight": 1
+    },
+    {
+     "path_id": "cx.aorta_to_right_renal_artery",
+     "weight": 1
+    }
+   ],
+   "rate_scale": 0,
+   "emission_rate": 14,
+   "max_particles": 90,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.045,
+    0.07
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.003
+   }
+  },
+  {
+   "emitter_id": "em.phy.aldo",
+   "particle_type": "hormone",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "paths": [
+    {
+     "path_id": "cx.aorta_to_left_renal_artery",
+     "weight": 1
+    },
+    {
+     "path_id": "cx.aorta_to_right_renal_artery",
+     "weight": 1
+    }
+   ],
+   "rate_scale": 0,
+   "emission_rate": 10,
+   "max_particles": 90,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.045,
+    0.07
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.003
+   }
+  },
+  {
+   "emitter_id": "em.phy.adh",
+   "particle_type": "hormone",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "paths": [
+    {
+     "path_id": "cv.r_ij_to_svc",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.aorta",
+     "weight": 1
+    },
+    {
+     "path_id": "cx.aorta_to_left_renal_artery",
+     "weight": 1
+    },
+    {
+     "path_id": "cx.aorta_to_right_renal_artery",
+     "weight": 1
+    }
+   ],
+   "rate_scale": 0,
+   "emission_rate": 10,
+   "max_particles": 90,
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.045,
+    0.07
+   ],
+   "motion": {
+    "mode": "path",
+    "end": "die",
+    "spread_along": false,
+    "offset_radius": 0.003
+   }
+  },
+  {
+   "emitter_id": "em.bg_arterial",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.015,
+    0.025
+   ],
+   "scale": 0.5,
+   "motion": {
+    "mode": "path",
+    "end": "loop",
+    "offset_radius": 0.004
+   },
+   "paths": [
+    {
+     "path_id": "cv.aorta",
+     "weight": 1
+    }
+   ],
+   "emission_rate": 26,
+   "max_particles": 160,
+   "initial_state": "oxygenated"
+  },
+  {
+   "emitter_id": "em.bg_venous",
+   "particle_type": "red_blood_cell",
+   "emitter_type": "path",
+   "mode": "continuous",
+   "lifetime": [
+    0,
+    0
+   ],
+   "speed": [
+    0.015,
+    0.025
+   ],
+   "scale": 0.5,
+   "motion": {
+    "mode": "path",
+    "end": "loop",
+    "offset_radius": 0.004
+   },
+   "paths": [
+    {
+     "path_id": "cv.ivc_to_ra",
+     "weight": 1
+    },
+    {
+     "path_id": "cv.svc_to_ra",
+     "weight": 1
+    }
+   ],
+   "emission_rate": 20,
+   "max_particles": 120,
+   "initial_state": "deoxygenated"
+  }
+ ]
+}

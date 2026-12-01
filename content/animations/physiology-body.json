@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "scene_id": "anatomy_regulation",
+ "verification_status": "CONCEPTUAL",
+ "description": "실제 전신 혈압 조절 장면의 움직임. 세동맥 관만 개념 모형이다.",
+ "units": {
+  "time": "ms",
+  "morph": "0~1"
+ },
+ "groups": [
+  {
+   "group_id": "detail.arteriole",
+   "name_ko": "세동맥 (개념 모형)",
+   "origin": [
+    50.0,
+    0.0,
+    0.0
+   ],
+   "verification_status": "CONCEPTUAL",
+   "objects": [
+    {
+     "id": "phy.arteriole",
+     "name_ko": "세동맥 (개념, 지름 변형)",
+     "shape": "tube",
+     "points": [
+      [
+       -0.5,
+       0.02,
+       0
+      ],
+      [
+       -0.17,
+       -0.01,
+       0
+      ],
+      [
+       0.17,
+       0.01,
+       0
+      ],
+      [
+       0.5,
+       -0.02,
+       0
+      ]
+     ],
+     "radius": 0.12,
+     "color": "#c8564e",
+     "opacity": 0.92
+    }
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "animation_id": "phy.beat.lv",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_lv_free",
+   "animation_type": "procedural",
+   "procedure": "morph_cycle",
+   "morph_target": "contract",
+   "duration_ms": 800,
+   "params": {
+    "period_ms": 800,
+    "min": 0,
+    "max": 1
+   },
+   "loop": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "실제 심실 벽 모형을 안쪽으로 당기는 근사. 속도 = 심박수 배율(교육용). 실제 용적 변화가 아니다."
+  },
+  {
+   "animation_id": "phy.beat.rv",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_rv_free",
+   "animation_type": "procedural",
+   "procedure": "morph_cycle",
+   "morph_target": "contract",
+   "duration_ms": 800,
+   "params": {
+    "period_ms": 800,
+    "min": 0,
+    "max": 1
+   },
+   "loop": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "실제 심실 벽 모형을 안쪽으로 당기는 근사. 속도 = 심박수 배율(교육용). 실제 용적 변화가 아니다."
+  },
+  {
+   "animation_id": "phy.beat.sep",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_septum",
+   "animation_type": "procedural",
+   "procedure": "morph_cycle",
+   "morph_target": "contract",
+   "duration_ms": 800,
+   "params": {
+    "period_ms": 800,
+    "min": 0,
+    "max": 1
+   },
+   "loop": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "사이막(근사)"
+  },
+  {
+   "animation_id": "phy.arteriole.constrict",
+   "target_id": "phy.arteriole",
+   "animation_type": "deform",
+   "duration_ms": 800,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1.0
+    },
+    {
+     "time": 1,
+     "value": 0.65
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "지름 배율은 교육용 값. 혈관 지름만으로 혈압 전체를 설명하지 않는다"
+  },
+  {
+   "animation_id": "phy.arteriole.dilate",
+   "target_id": "phy.arteriole",
+   "animation_type": "deform",
+   "duration_ms": 800,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1.0
+    },
+    {
+     "time": 1,
+     "value": 1.35
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "지름 배율은 교육용 값. 혈관 지름만으로 혈압 전체를 설명하지 않는다"
+  },
+  {
+   "animation_id": "phy.arteriole.c_to_base",
+   "target_id": "phy.arteriole",
+   "animation_type": "deform",
+   "duration_ms": 800,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0.65
+    },
+    {
+     "time": 1,
+     "value": 1.0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "지름 배율은 교육용 값. 혈관 지름만으로 혈압 전체를 설명하지 않는다"
+  },
+  {
+   "animation_id": "phy.arteriole.d_to_base",
+   "target_id": "phy.arteriole",
+   "animation_type": "deform",
+   "duration_ms": 800,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1.35
+    },
+    {
+     "time": 1,
+     "value": 1.0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "지름 배율은 교육용 값. 혈관 지름만으로 혈압 전체를 설명하지 않는다"
+  },
+  {
+   "animation_id": "phy.arteriole.c_to_d",
+   "target_id": "phy.arteriole",
+   "animation_type": "deform",
+   "duration_ms": 800,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0.65
+    },
+    {
+     "time": 1,
+     "value": 1.35
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "지름 배율은 교육용 값. 혈관 지름만으로 혈압 전체를 설명하지 않는다"
+  },
+  {
+   "animation_id": "phy.arteriole.d_to_c",
+   "target_id": "phy.arteriole",
+   "animation_type": "deform",
+   "duration_ms": 800,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1.35
+    },
+    {
+     "time": 1,
+     "value": 0.65
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "지름 배율은 교육용 값. 혈관 지름만으로 혈압 전체를 설명하지 않는다"
+  }
+ ],
+ "structures": [
+  {
+   "structure_id": "vessel.phy_arteriole",
+   "name_ko": "세동맥 긴장도 (개념)",
+   "kind": "vessel",
+   "states": [
+    "BASELINE",
+    "VASOCONSTRICTION",
+    "VASODILATION"
+   ],
+   "initial": "BASELINE",
+   "transitions": {
+    "BASELINE->VASOCONSTRICTION": {
+     "animation": "phy.arteriole.constrict"
+    },
+    "BASELINE->VASODILATION": {
+     "animation": "phy.arteriole.dilate"
+    },
+    "VASOCONSTRICTION->BASELINE": {
+     "animation": "phy.arteriole.c_to_base"
+    },
+    "VASODILATION->BASELINE": {
+     "animation": "phy.arteriole.d_to_base"
+    },
+    "VASOCONSTRICTION->VASODILATION": {
+     "animation": "phy.arteriole.c_to_d"
+    },
+    "VASODILATION->VASOCONSTRICTION": {
+     "animation": "phy.arteriole.d_to_c"
+    }
+   },
+   "indicators": [],
+   "verification_status": "CONCEPTUAL"
+  }
+ ],
+ "timelines": [],
+ "generator": "tools/content/make_body_scene.py"
+}

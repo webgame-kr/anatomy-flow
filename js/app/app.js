@@ -1,0 +1,112 @@
+// 홈·탐색·상세·오답·기록·설정 (index.html). 3D를 불러오지 않는다 — 학습은 play.html, 구조는 explorer.html에서 연다.
+import { load, loadTerms, nameOf, records, recOf, progress, progressOf, wrongItems, lessonDoc, filter, playUrl, palette, atlasStore, setAtlasSetting, esc, date, dur, SUBJECTS, DIFF, MODE_KO, thumb } from './data.js';
+import { mountShell } from './shell.js';
+import { TERM_MODES } from '../anatomy/terminology.js';
+
+const main = document.getElementById('app');
+let data;
+try { data = await load(); } catch (e) { main.innerHTML = '<div class="in"><h1>학습 목록을 불러오지 못했습니다</h1><p class="mu">인터넷 연결을 확인하고 다시 열어 주세요.</p><button class="btn pri" onclick="location.reload()">다시 시도</button></div>'; throw e; }
+const atlasUrl = (id) => `explorer.html?scene=atlas&focus=${encodeURIComponent(id)}&mode=ghost`;
+const go = (p) => { location.hash = `#/${p}`; };
+const pal = palette(data, { onPick: (x) => { if (x.kind === '기전') go(`lesson/${x.id}`); else location.href = atlasUrl(x.id); } });
+const route = () => { const [s, ...a] = location.hash.replace(/^#\/?/, '').split('/'); return { screen: s || 'home', arg: a.length ? decodeURIComponent(a.join('/')) : null }; };
+const st = { q: '', subject: '', system: '', type: '', diff: '', done: '' };
+const img = (l, eager) => `<img src="${thumb(l.id)}" alt="" ${eager ? '' : 'loading="lazy"'} onerror="this.style.visibility='hidden'">`;
+const item = (l) => { const r = recOf(l.id); const p = progressOf(l.id, l.version)[0]; return `<a class="item" href="#/lesson/${l.id}">${img(l)}<div><b>${esc(l.short)}</b><small>${esc(l.type.slice(0, 2).join(' · '))} · 문제 ${l.questions}개 · ${DIFF[l.difficulty] || ''}${l.status === 'PARTIALLY_PLAYABLE' ? ' · 자료 근거 일부' : ''}</small></div><span class="mu">${p ? `진행 ${Math.round((p.progress || 0) * 100)}%` : r.some((x) => x.completion_status === 'completed') ? '완료' : ''}</span></a>`; };
+const line = (l, right, href) => `<a class="line" href="${href || `#/lesson/${l.id}`}"><span>${esc(l.short)}</span><span class="mu">${esc(right)}</span></a>`;
+
+const S = {
+  home() {
+    const p = progress().filter((x) => data.byId.has(x.lesson)).sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))[0];
+    const rec = records(); const last = [...rec].reverse().find((r) => data.byId.has(r.content_id));
+    const cur = p ? data.byId.get(p.lesson) : last ? data.byId.get(last.content_id) : data.byId.get('cv.blood_circulation') || data.lessons[0];
+    const wrong = wrongItems(); const seen = atlasStore().recent || [];
+    const recent = []; for (const r of [...rec].reverse()) if (data.byId.has(r.content_id) && !recent.some((x) => x.content_id === r.content_id)) recent.push(r);
+    main.innerHTML = `<div class="in"><h1>${p ? '이어서 공부해요' : last ? '다시 공부해 볼까요' : '혈액순환부터 시작해 보세요'}</h1>
+      <section class="cont">${img(cur, true)}<div><b>${esc(cur.short)}</b><span class="mu">${esc(cur.system)} · 문제 ${cur.questions}개${p ? ` · ${MODE_KO[p.mode] || ''} ${Math.round((p.progress || 0) * 100)}%` : ''}</span><span class="row">${p ? `<a class="btn pri" href="${playUrl(cur.id, { mode: p.mode, resume: true })}">이어서 하기</a>` : ''}<a class="btn ${p ? '' : 'pri'}" href="#/lesson/${cur.id}">${p ? '자세히' : '시작하기'}</a></span></div></section>
+      <h2>과목</h2><div class="subs">${SUBJECTS.map((s) => { const n = data.lessons.filter((l) => (l.subjects || []).includes(s)).length; return n ? `<a href="#/library/${encodeURIComponent(s)}"><b>${s}</b><span class="mu">${n}개</span></a>` : `<span class="off"><b>${s}</b><span>준비 중</span></span>`; }).join('')}</div>
+      <div class="two"><div><h2>최근 학습</h2>${recent.slice(0, 4).map((r) => line(data.byId.get(r.content_id), `${MODE_KO[r.learning_mode] || ''} ${date(r.start_time)}`)).join('') || '<p class="empty">아직 기록이 없어요. 한 번 풀면 여기에 남습니다.</p>'}</div>
+      <div><h2>오답 복습</h2>${wrong.length ? `<a class="line" href="#/wrong"><span>다시 풀 문제 ${wrong.length}개</span><span class="mu">오답 노트</span></a>` : '<p class="empty">틀린 문제가 생기면 여기서 다시 풀 수 있어요.</p>'}
+      <h2>해부학 Atlas</h2>${seen.slice(0, 3).map((x) => `<a class="line" href="${atlasUrl(x.id)}"><span>${esc(x.name || x.id)}</span><span class="mu">최근 관찰</span></a>`).join('')}<a class="line" href="explorer.html"><span>전신 3D 열기</span><span class="mu">11개 계통</span></a></div></div>
+      <p class="foot mu">교육용 모델입니다. 실제 환자의 진단·치료에 쓰지 않습니다. 전문가 검토 전 내용이 있습니다. 기록은 이 브라우저에만 저장됩니다. 3D 모형: BodyParts3D © DBCLS CC BY 4.0, Z-Anatomy CC BY-SA 4.0, HuBMAP HRA CC BY 4.0.</p></div>`;
+  },
+  library(sub) {
+    if (sub !== null) st.subject = sub; else if (!S.keep) st.subject = '';
+    S.keep = false;
+    const has = SUBJECTS.filter((s) => data.lessons.some((l) => (l.subjects || []).includes(s)));
+    const opts = (k, all, o, f = (x) => x) => `<select data-k="${k}" aria-label="${all}"><option value="">${all}</option>${o.map((x) => `<option value="${esc(x)}" ${st[k] === x ? 'selected' : ''}>${esc(f(x))}</option>`).join('')}</select>`;
+    main.innerHTML = `<div class="in"><h1>기전 학습</h1><div class="filters"><input class="search" id="q" type="search" placeholder="기전 이름으로 찾기" aria-label="이름으로 찾기" value="${esc(st.q)}">${opts('system', '모든 계통', [...new Set(data.lessons.map((l) => l.system))])}${opts('type', '모든 방식', [...new Set(data.lessons.flatMap((l) => l.type))])}${opts('diff', '모든 난이도', ['1', '2', '3'].filter((d) => data.lessons.some((l) => String(l.difficulty) === d)), (x) => DIFF[x])}${opts('done', '완료 여부', ['y', 'n'], (x) => (x === 'y' ? '완료함' : '안 함'))}</div>
+      <div class="tabs" role="tablist" aria-label="과목"><button role="tab" data-s="" aria-selected="${!st.subject}">전체</button>${has.map((s) => `<button role="tab" data-s="${s}" aria-selected="${st.subject === s}">${s}</button>`).join('')}</div><div id="ls" aria-live="polite"></div></div>`;
+    const draw = () => { const l = filter(data.lessons, st); const by = new Map(); for (const x of l) { const k = x.chapter || x.system; by.set(k, [...(by.get(k) || []), x]); } document.getElementById('ls').innerHTML = `<p class="mu cnt">${l.length}개</p>${[...by].map(([k, v]) => `<section class="unit"><h2>${esc(k)}</h2>${v.map(item).join('')}</section>`).join('') || '<p class="empty">조건에 맞는 기전이 없어요.</p>'}`; };
+    document.getElementById('q').oninput = (e) => { st.q = e.target.value; draw(); };
+    for (const s of main.querySelectorAll('select[data-k]')) s.onchange = () => { st[s.dataset.k] = s.value; draw(); };
+    for (const b of main.querySelectorAll('[role=tab]')) b.onclick = () => { st.subject = b.dataset.s; for (const x of main.querySelectorAll('[role=tab]')) x.setAttribute('aria-selected', String(x === b)); draw(); };
+    draw();
+  },
+  async lesson(id) {
+    const l = data.byId.get(id); if (!l) { go('library'); return; }
+    let d;
+    try { [d] = await Promise.all([lessonDoc(l), loadTerms(data)]); } catch (e) { main.innerHTML = '<div class="in"><h1>콘텐츠를 불러오지 못했습니다</h1><p class="mu">네트워크를 확인하고 다시 열어 주세요.</p><a class="btn" href="#/library">목록으로</a></div>'; return; }
+    if (route().arg !== id) return;
+    const org = [...new Set(d.nodes.map((n) => n.anatomical_id).filter((x) => x && data.terms[x]))].slice(0, 8);
+    const rec = recOf(id); const ps = progressOf(id, d.content_version); const best = rec.filter((r) => r.completion_status === 'completed');
+    const bt = (l.prerequisites || []).map((x) => data.byId.get(x)).filter(Boolean);
+    const dm = window.nfApp.get('mode', 'guide'); let pace = 'full'; try { pace = localStorage.getItem('nurseflow.play.pace') || 'full'; } catch (e) { /* 기본 */ }
+    main.innerHTML = `<div class="in"><p class="mu crumb"><a href="#/library">기전 학습</a> · ${esc(l.chapter || l.system)}</p><h1>${esc(l.short)}</h1><div class="det"><div><div class="pic">${img(l, true)}</div>
+      ${d.objectives && d.objectives.length ? `<h2>배우는 것</h2><ul class="goal">${d.objectives.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+      ${bt.length ? `<h2>먼저 보면 좋은 것</h2>${bt.map((x) => line(x, x.system)).join('')}` : ''}
+      ${org.length ? `<h2>나오는 구조</h2><p class="links">${org.map((o) => { const n = nameOf(data, o); return `<a href="${atlasUrl(o)}">${esc(n.ko)}${n.alt ? `(${esc(n.alt)})` : ''}${n.pending ? '†' : ''}</a>`; }).join('')}</p>${org.some((o) => nameOf(data, o).pending) ? '<p class="mu small">† 이름 검토 대기</p>' : ''}` : ''}
+      <h2>정보</h2><dl class="kv"><dt>계통</dt><dd>${esc(l.system)}</dd><dt>과목</dt><dd>${esc((l.subjects || []).join(', '))}</dd><dt>방식</dt><dd>${esc(l.type.join(', '))}</dd><dt>단계 · 문제</dt><dd>${d.nodes.length}단계 · ${l.questions}문제</dd><dt>난이도</dt><dd>${DIFF[l.difficulty] || ''}</dd><dt>근거</dt><dd>${l.evidence ? `${l.evidence.total}문제 가운데 ${l.evidence.sourced}문제에 자료 쪽이 있음` : '—'} · 전문가 검토 전</dd><dt>내 기록</dt><dd>${rec.length ? `${rec.length}회 학습${best.length ? ` · 최고 정답률 ${Math.max(...best.map((r) => r.accuracy))}%` : ''}` : '아직 없음'}</dd></dl>
+      ${d.verification_note ? `<h2>알아 둘 점</h2><p class="mu note">${esc(d.verification_note)}</p>` : ''}</div>
+      <form class="start" id="go">${ps.map((p) => `<a class="btn pri wide" href="${playUrl(id, { mode: p.mode, resume: true })}">이어서 하기 · ${MODE_KO[p.mode] || ''} ${Math.round((p.progress || 0) * 100)}%</a>`).join('')}
+      <fieldset><legend>어떻게 공부할까요?</legend>${[['guide', '가이드', '정답과 설명을 보면서'], ['memory', '암기', '정답을 숨기고'], ['reasoning', '기전 추론', '왜 그런지 묻는 문제']].map(([k, n, s]) => `<label class="pick"><input type="radio" name="m" value="${k}" ${k === dm ? 'checked' : ''}><span>${n}<small>${s}</small></span></label>`).join('')}</fieldset>
+      <fieldset><legend>화면</legend>${[['full', '몰입', '전신에서 따라가기'], ['simple', '빠른 학습', '짧은 카메라'], ['free', '자유 보기', '카메라를 직접']].map(([k, n, s]) => `<label class="pick"><input type="radio" name="p" value="${k}" ${k === pace ? 'checked' : ''}><span>${n}<small>${s}</small></span></label>`).join('')}</fieldset><button class="btn ${ps.length ? '' : 'pri'} wide">${ps.length ? '처음부터 시작' : '학습 시작'}</button></form></div></div>`;
+    document.getElementById('go').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target); location.href = playUrl(id, { mode: f.get('m') || 'guide', pace: f.get('p') || 'full' }); };
+  },
+  async wrong() {
+    const w = wrongItems(); const aw = Object.values(atlasStore().wrong || {});
+    main.innerHTML = `<div class="in"><h1>오답 노트</h1>${w.length ? '<div id="ls"><p class="mu">불러오는 중…</p></div>' : '<p class="empty">다시 풀 문제가 없어요.</p>'}${aw.length ? `<h2>해부학 퀴즈 오답</h2><a class="line" href="explorer.html?quiz=1"><span>다시 볼 구조 ${aw.length}개</span><span class="mu">퀴즈 열기</span></a>` : ''}</div>`;
+    if (!w.length) return;
+    const by = new Map(); for (const x of w) if (data.byId.has(x.lesson)) by.set(x.lesson, [...(by.get(x.lesson) || []), x]);
+    let out = '';
+    for (const [id, list] of by) {
+      const l = data.byId.get(id); let d = null; try { d = await lessonDoc(l); } catch (e) { /* 이름 없이 보인다 */ }
+      const rows = list.map((x) => { const n = d && d.nodes.find((y) => y.node_id === x.node); return n ? `<label class="wr"><input type="checkbox" name="${id}" value="${x.node}" checked><span><b>${esc(n.prompt)}</b><small class="mu">${x.count}번 틀림 · ${date(x.last)}${x.texts.length ? ` · 쓴 답: ${esc(x.texts.slice(0, 2).join(', '))}` : ''}</small></span>${n.anatomical_id ? `<a class="mu" href="${atlasUrl(n.anatomical_id)}">구조 보기</a>` : ''}</label>` : ''; }).join('');
+      if (rows) out += `<section class="unit" data-l="${id}"><div class="uh"><h2>${esc(l.short)}</h2><button class="btn" type="button">고른 문제 풀기</button></div><p class="mu small">${esc((l.subjects || []).join(', '))}</p>${rows}</section>`;
+    }
+    if (route().screen !== 'wrong') return;
+    document.getElementById('ls').innerHTML = out || '<p class="empty">콘텐츠가 바뀌어 다시 풀 문제가 없어요.</p>';
+    for (const s of main.querySelectorAll('section[data-l]')) s.querySelector('button').onclick = () => { const ids = [...s.querySelectorAll('input:checked')].map((i) => i.value); if (ids.length) location.href = playUrl(s.dataset.l, { review: ids }); };
+  },
+  records() {
+    const rec = [...records()].reverse(); const done = rec.filter((r) => r.completion_status === 'completed');
+    const time = rec.reduce((s, r) => s + (Number(r.active_learning_time) || 0), 0); const c = rec.reduce((s, r) => s + (r.correct_count || 0), 0); const w = rec.reduce((s, r) => s + (r.wrong_count || 0), 0);
+    const lessonsDone = new Set(done.map((r) => r.content_id));
+    main.innerHTML = `<div class="in"><h1>학습 기록</h1>${rec.length ? `<dl class="sum"><div><dt>학습 시간</dt><dd>${dur(time)}</dd></div><div><dt>완료한 기전</dt><dd>${lessonsDone.size} / ${data.lessons.length}</dd></div><div><dt>정답률</dt><dd>${c + w ? `${Math.round((c / (c + w)) * 1000) / 10}%` : '—'}</dd></div><div><dt>학습 횟수</dt><dd>${rec.length}</dd></div></dl>
+      <h2>과목별</h2><table><tbody>${SUBJECTS.map((s) => { const all = data.lessons.filter((l) => (l.subjects || []).includes(s)); const n = all.filter((l) => lessonsDone.has(l.id)).length; return all.length ? `<tr><td>${s}</td><td class="mu r">${n} / ${all.length}개 완료</td></tr>` : ''; }).join('')}</tbody></table>
+      <h2>최근 활동</h2><div class="sc"><table><thead><tr><th>기전</th><th>모드</th><th>정답률</th><th>시간</th><th>날짜</th></tr></thead><tbody>${rec.slice(0, 60).map((r) => `<tr><td>${data.byId.has(r.content_id) ? `<a href="#/lesson/${r.content_id}">${esc(data.byId.get(r.content_id).short)}</a>` : esc(r.title || r.content_id)}</td><td>${MODE_KO[r.learning_mode] || ''}</td><td>${r.accuracy ?? '—'}%</td><td>${dur(r.active_learning_time)}</td><td>${date(r.start_time)}${r.completion_status === 'completed' ? '' : ' · 중단'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">아직 기록이 없어요. 기전 하나를 풀면 시간과 정답률이 여기에 남습니다.</p><a class="btn pri" href="#/library">기전 고르기</a>'}</div>`;
+  },
+  settings() {
+    const A = atlasStore().settings || {}; let q = 'auto'; let pace = 'full'; try { q = localStorage.getItem('nf3d.quality') || 'auto'; pace = localStorage.getItem('nurseflow.play.pace') || 'full'; } catch (e) { /* 기본값 */ }
+    const sel = (id, label, opts, v, note = '') => `<label class="set"><span>${label}${note ? `<small class="mu">${note}</small>` : ''}</span><select id="${id}">${opts.map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+    main.innerHTML = `<div class="in narrow"><h1>설정</h1><h2>모양</h2>${sel('s-theme', '밝기', [['light', '밝게'], ['dark', '어둡게'], ['system', '기기 설정 따름']], window.nfApp.get('theme', 'light'), '기전 학습 화면은 3D를 위해 늘 어둡습니다.')}
+      <h2>그래픽</h2>${sel('s-q', '3D 품질', [['auto', '자동'], ['low', '낮음'], ['medium', '보통'], ['high', '높음'], ['ultra', '매우 높음']], q)}
+      <h2>카메라</h2>${sel('s-pace', '화면 방식', [['full', '몰입'], ['simple', '빠른 학습'], ['free', '자유 보기']], pace)}<label class="set"><span>움직임 줄이기<small class="mu">긴 카메라 이동을 하지 않습니다.</small></span><input id="s-red" type="checkbox" ${A.reducedMotion ? 'checked' : ''}></label>
+      <h2>학습</h2>${sel('s-mode', '기본 모드', [['guide', '가이드'], ['memory', '암기'], ['reasoning', '기전 추론']], window.nfApp.get('mode', 'guide'))}
+      <h2>용어</h2>${sel('s-term', '이름 표시', TERM_MODES, A.termMode || 'both', '정답으로 인정하는 말은 바뀌지 않습니다.')}
+      <h2>데이터</h2><p class="mu">학습 기록·즐겨찾기·설정은 이 브라우저에만 저장됩니다.</p></div>`;
+    const on = (id, f) => { document.getElementById(id).onchange = f; };
+    on('s-theme', (e) => window.nfApp.set('theme', e.target.value)); on('s-mode', (e) => window.nfApp.set('mode', e.target.value));
+    on('s-q', (e) => { try { localStorage.setItem('nf3d.quality', e.target.value); } catch (x) { /* 무시 */ } }); on('s-pace', (e) => { try { localStorage.setItem('nurseflow.play.pace', e.target.value); } catch (x) { /* 무시 */ } });
+    on('s-red', (e) => setAtlasSetting('reducedMotion', e.target.checked)); on('s-term', (e) => setAtlasSetting('termMode', e.target.value));
+  },
+};
+const TITLE = { home: '홈', library: '기전 학습', lesson: '기전 학습', wrong: '오답 노트', records: '학습 기록', settings: '설정' };
+function render() {
+  const r = route(); const k = S[r.screen] && r.screen !== 'keep' ? r.screen : 'home';
+  mountShell({ current: k === 'lesson' ? 'library' : k, onSearch: () => pal.open() });
+  document.title = `${TITLE[k]} · NURSE FLOW 3D`;
+  S[k](r.arg); main.scrollTop = 0;
+}
+addEventListener('hashchange', () => { render(); main.focus({ preventScroll: true }); });   // 화면이 바뀌면 본문으로 초점
+render();

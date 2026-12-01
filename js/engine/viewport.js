@@ -19,7 +19,7 @@ export function checkWebGL() {
 
 export function createViewport(container, { onFrame, onStats, onContextLost, onFrameTime } = {}) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xf3f5f8);
+  scene.background = new THREE.Color(getComputedStyle(document.body).getPropertyValue('--viewport-bg').trim() || 0xf3f5f8);   // 불러오는 동안 밝은 화면이 번쩍이지 않게
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   let pixelRatioCap = 2;            // STEP 04-D: 그래픽 품질이 정한다 (기본은 기존과 같이 최대 2)
@@ -59,7 +59,9 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
-  const observer = new ResizeObserver(resize);
+  // 크기를 바꾸면 캔버스가 지워진다. 바로 바꾸면 한 프레임이 하얗게 비므로 다음 프레임을 그리기 직전에 바꾼다(STEP 07)
+  let resizePending = false;
+  const observer = new ResizeObserver(() => { resizePending = true; });
   observer.observe(container);
   resize();
 
@@ -78,6 +80,7 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
     const raw = clock.getDelta();
     const dt = Math.min(raw, 0.1);
     const t0 = performance.now();
+    if (resizePending) { resizePending = false; resize(); }
     if (onFrame) onFrame(dt);
     controls.update();
     // STEP 05-F: 후처리 렌더러가 있으면 그것을 쓴다(통계는 한 프레임의 모든 패스를 더한 값)
@@ -149,7 +152,7 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
     if (!(cap > 0)) return;
     pixelRatioCap = cap;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
-    resize();
+    resizePending = true;
   }
 
   // STEP 05-F: 의료 조명을 쓰는 화면에서는 기본 조명을 끈다

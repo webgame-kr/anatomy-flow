@@ -13,6 +13,8 @@ export function createSignalManager({ kit, materials, registry, log = () => {} }
   const recent = [];
   let reduced = false;
   let session = 0;
+  let body = {};            // STEP 06-C: 실제 전신 장면의 신호 정의(signal_id → 신경·혈관 구조와 방향). 있으면 Actor 대신 실제 모형 위의 빛으로 보인다
+  let pulse = null;
 
   function setSignalActors(ids) {
     signalActors.clear();
@@ -25,6 +27,7 @@ export function createSignalManager({ kit, materials, registry, log = () => {} }
   }
 
   function validate(cmd) {
+    if (body[cmd.signal_id] && pulse) return '';
     if (!TYPES.includes(cmd.signal_type)) return `알 수 없는 신호 종류: ${cmd.signal_type}`;
     if (!kit.actors.has(cmd.target)) return `없는 신호 Actor: ${cmd.target}`;
     if (!kit.paths.findCheckpoint(cmd.from)) return `없는 출발 Checkpoint: ${cmd.from}`;
@@ -38,6 +41,7 @@ export function createSignalManager({ kit, materials, registry, log = () => {} }
     const style = cmd.style || {};
     recent.push({ signal_id: cmd.signal_id, signal_type: cmd.signal_type, at: performance.now() });
     if (recent.length > MAX_LOG) recent.shift();
+    if (body[cmd.signal_id] && pulse) return pulse.run({ ...body[cmd.signal_id], duration: cmd.duration }, reduced);
     materials.setVisible(id, true);
     if (style.color) materials.setColor(id, style.color);
     const placed = await kit.commands.run({ action: 'actor_place_at_checkpoint', target: id, checkpoint_id: cmd.from });
@@ -61,8 +65,9 @@ export function createSignalManager({ kit, materials, registry, log = () => {} }
     run,
     setSignalActors,
     hideIdle,
+    setBody(defs, p) { body = defs || {}; pulse = p || null; },
     setReducedMotion(on) { reduced = !!on; },
-    cancelAll() { session += 1; hideIdle(); },
+    cancelAll() { session += 1; hideIdle(); if (pulse) pulse.cancelAll(); },
     get recent() { return recent.slice(); },
   };
 }

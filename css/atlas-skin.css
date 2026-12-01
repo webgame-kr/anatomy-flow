@@ -1,0 +1,12 @@
+/* Atlas(A — Clinical) 모양: atlas.css 토큰만 바꾸고, 공통 메뉴와 겹치는 것만 정리한다 */
+body.atlas.explorer { --bg: #f0f1ed; --surface: #fafbf8; --surface-2: #eef0ea; --line: #d4d9d2; --text: #293a36; --muted: #5f6f69; --accent: #356e60; --accent-soft: #dbe5df; --viewport-bg: #262f2c; --radius: 4px; font-family: var(--f-sans); }
+:root[data-theme="dark"] body.atlas.explorer { --bg: #171b1f; --surface: #1d2326; --surface-2: #252c2f; --line: #39423f; --text: #e4e8e6; --muted: #9aa8a2; --accent: #8fc4b2; --accent-soft: #25342f; --viewport-bg: #15191a; --label-bg: rgba(30, 38, 36, .95); color: var(--text); }
+:root[data-theme="dark"] body.atlas.explorer :is(button, input, select, .btn) { background-color: var(--surface-2); color: var(--text); border-color: var(--line); }
+:root[data-theme="dark"] body.atlas.explorer :is(.at-toolbar, .tool-panel) button { background-color: transparent; }
+:root[data-theme="dark"] body.atlas.explorer #multi-box { background: var(--surface); color: var(--text); }
+.at-nav { display: none; }
+.at-top .brand { pointer-events: none; }
+.at-search input { border-radius: 4px; }
+.at-toolbar, .at-toolbar button { border-radius: 4px; }
+body.explorer button, body.explorer .btn, body.explorer select { border-radius: 4px; }
+@media (max-width: 860px) { body.explorer.has-rail { padding-bottom: calc(52px + env(safe-area-inset-bottom)); } .at-top .brand { display: none; } }

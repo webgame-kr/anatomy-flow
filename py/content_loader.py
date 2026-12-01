@@ -45,6 +45,15 @@ def upgrade(content):
         for node in content['nodes']:
             if type(node) == dict:
                 node = rename_keys(node, NODE_ALIASES)
+                # STEP 07: 학습 모드마다 다른 문제(variants)도 같은 별칭을 맞춘다
+                if type(node.get('variants')) == dict:
+                    fixed = {}
+                    for mode in node['variants']:
+                        if type(node['variants'][mode]) == dict:
+                            fixed[mode] = rename_keys(node['variants'][mode], NODE_ALIASES)
+                        else:
+                            fixed[mode] = node['variants'][mode]
+                    node['variants'] = fixed
                 if 'events' in node:
                     node['events'] = fix_events(node['events'])
             nodes.append(node)
@@ -361,6 +370,39 @@ def validate(content):
     return result
 
 
+# STEP 07: 학습 모드마다 다른 문제. 문제·정답·해설만 바꿀 수 있고 구조·경로는 바꾸지 못한다
+MODE_NAMES = ('guide', 'memory', 'reasoning')
+VARIANT_KEYS = ('prompt', 'reason_prompt', 'answers', 'question', 'explanation', 'hint', 'lecture_check')
+
+
+def check_variants(node, where, errors):
+    variants = node['variants']
+    if type(variants) != dict:
+        errors.append('{}: variants는 모드별 딕셔너리여야 합니다.'.format(where))
+        return
+    for mode in variants:
+        one = variants[mode]
+        place = '{} ({})'.format(where, mode)
+        if mode not in MODE_NAMES or type(one) != dict:
+            errors.append('{}: 알 수 없는 학습 모드이거나 형식이 다릅니다.'.format(place))
+            continue
+        for key in one:
+            if key not in VARIANT_KEYS:
+                errors.append('{}: 모드별로 바꿀 수 없는 항목 {}'.format(place, key))
+        answers = one.get('answers')
+        if type(answers) != list or len(answers) == 0:
+            errors.append('{}: 정답이 없습니다.'.format(place))
+            continue
+        for a in answers:
+            if not is_text(a):
+                errors.append('{}: 빈 정답이 있습니다.'.format(place))
+        if not is_text(one.get('prompt')):
+            errors.append('{}: 질문이 없습니다.'.format(place))
+        if 'question' in one:
+            probe = {'question': one['question'], 'answers': answers, 'anatomical_id': node.get('anatomical_id')}
+            check_question(probe, place, errors)
+
+
 # STEP 06: 문제 종류. input = 답을 넣는 방법, kind = 무엇을 묻는지(표시용)
 Q_INPUTS = ('typing', 'choice', 'multi', 'order', 'pick')
 Q_KINDS = ('type_ko', 'type_en', 'structure', 'choice', 'multi', 'order', 'cause', 'result', 'direction',
@@ -437,6 +479,8 @@ def check_question(node, where, errors):
 def check_node3d(node, where, errors, warnings):
     if 'question' in node and type(node.get('answers')) == list:
         check_question(node, where, errors)
+    if 'variants' in node:
+        check_variants(node, where, errors)
     # 3D 노드 필드 검사 (ID가 실제 모델·Anchor·경로에 있는지는 JS가 검사한다)
     for key in ['anatomical_id', 'anchor_id', 'checkpoint_id', 'scene_id', 'prompt', 'explanation', 'hint']:
         if key in node and node[key] != None and not is_text(node[key]):
@@ -484,6 +528,8 @@ def check_edge3d(edge, where, node_ids, model_ids, errors):
                 errors.append('{}: scale.checkpoint_id는 글자여야 합니다.'.format(where))
     if 'timeline_id' in edge and not is_text(edge['timeline_id']):
         errors.append('{}: timeline_id는 글자여야 합니다.'.format(where))
+    if 'pre_timeline_id' in edge and not is_text(edge['pre_timeline_id']):
+        errors.append('{}: pre_timeline_id는 글자여야 합니다.'.format(where))
     if 'pre_checkpoint_id' in edge and not is_text(edge['pre_checkpoint_id']):
         errors.append('{}: pre_checkpoint_id는 글자여야 합니다.'.format(where))
     if 'path' in edge and not is_text(edge['path']):

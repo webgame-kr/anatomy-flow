@@ -1,0 +1,1448 @@
+{
+ "version": 1,
+ "scene_id": "anatomy_cardiovascular",
+ "verification_status": "EDUCATIONAL_APPROXIMATION",
+ "description": "심장주기(실제 심장): 판막은 첨판 경첩 회전, 심실 벽은 안쪽으로 당기는 근사. 심방 수축과 등용적 단계의 압력 변화는 모양을 바꾸지 않고 강조로만 보인다.",
+ "units": {
+  "time": "ms",
+  "length": "m (개념 장면 단위, 실제 크기 아님)",
+  "morph": "0~1 가중치"
+ },
+ "lecture_refs": "HA6 p5(심장주기 5단계 그림·심음), HA6 p17, 교재 p614(확장기 구분, EDV·ESV), 산소화요구 p7. 단계 지속시간·압력 수치는 자료에 없어 쓰지 않는다.",
+ "groups": [],
+ "animations": [
+  {
+   "animation_id": "hv2.tricuspid.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_tricuspid",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.tricuspid.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_tricuspid",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.mitral.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_mitral",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.mitral.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_mitral",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.pulmonary.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_pulmonary",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.pulmonary.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_pulmonary",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.aortic.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_aortic",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.aortic.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_aortic",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.lv_free.contract",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_lv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 300,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "좌심실 자유벽: 내강 중심 쪽으로 당기는 교육용 근사. 실제 심근 수축 모양·양이 아니다. 영역 경계는 기하 분할(GEOMETRY_DERIVED)."
+  },
+  {
+   "animation_id": "hv2.lv_free.relax",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_lv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 450,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.rv_free.contract",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_rv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 300,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "우심실 자유벽: 내강 중심 쪽으로 당기는 교육용 근사. 실제 심근 수축 모양·양이 아니다. 영역 경계는 기하 분할(GEOMETRY_DERIVED)."
+  },
+  {
+   "animation_id": "hv2.rv_free.relax",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_rv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 450,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.septum.contract",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_septum",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 300,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "심실중격 영역: 내강 중심 쪽으로 당기는 교육용 근사. 실제 심근 수축 모양·양이 아니다. 영역 경계는 기하 분할(GEOMETRY_DERIVED)."
+  },
+  {
+   "animation_id": "hv2.septum.relax",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_septum",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 450,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  }
+ ],
+ "structures": [
+  {
+   "structure_id": "valve.tricuspid",
+   "name_ko": "삼첨판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.tricuspid.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.tricuspid.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  },
+  {
+   "structure_id": "valve.mitral",
+   "name_ko": "승모판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.mitral.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.mitral.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  },
+  {
+   "structure_id": "valve.pulmonary",
+   "name_ko": "폐동맥판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.pulmonary.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.pulmonary.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  },
+  {
+   "structure_id": "valve.aortic",
+   "name_ko": "대동맥판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.aortic.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.aortic.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  }
+ ],
+ "timelines": [
+  {
+   "timeline_id": "cc.phase.filling",
+   "blocking": true,
+   "name_ko": "심실 충만",
+   "steps": [
+    {
+     "type": "marker",
+     "name": "phase",
+     "phase": 5,
+     "label": "후기 심실확장기 (심실 충만기)"
+    },
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "state",
+       "set": {
+        "valve.tricuspid": "OPEN",
+        "valve.mitral": "OPEN",
+        "valve.pulmonary": "CLOSED",
+        "valve.aortic": "CLOSED"
+       },
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "hv2.lv_free.relax",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "hv2.septum.relax",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "hv2.rv_free.relax",
+       "wait": true
+      }
+     ]
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "actor_place_at_checkpoint",
+      "target": "rbc_01",
+      "checkpoint_id": "cp.cc.la"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "actor_place_at_checkpoint",
+      "target": "rbc_right",
+      "checkpoint_id": "cp.cc.ra"
+     },
+     "wait": true
+    },
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "command",
+       "command": {
+        "action": "actor_move_to_checkpoint",
+        "target": "rbc_01",
+        "checkpoint_id": "cp.cc.lv_fill",
+        "duration": 1800
+       },
+       "wait": true,
+       "through": [
+        "valve.mitral"
+       ]
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "actor_move_to_checkpoint",
+        "target": "rbc_right",
+        "checkpoint_id": "cp.cc.rv",
+        "duration": 1800
+       },
+       "wait": true,
+       "through": [
+        "valve.tricuspid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "cc.phase.atrial_systole",
+   "blocking": true,
+   "name_ko": "심방수축",
+   "steps": [
+    {
+     "type": "marker",
+     "name": "phase",
+     "phase": 1,
+     "label": "심방수축기"
+    },
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "OPEN",
+      "valve.mitral": "OPEN",
+      "valve.pulmonary": "CLOSED",
+      "valve.aortic": "CLOSED"
+     },
+     "wait": true
+    },
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart/heart_wall_right_atrium",
+        "value": true
+       },
+       "wait": false
+      },
+      {
+       "type": "delay",
+       "ms": 500
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart/heart_wall_left_atrium",
+        "value": true
+       },
+       "wait": false
+      },
+      {
+       "type": "delay",
+       "ms": 500
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "actor_move_to_checkpoint",
+        "target": "rbc_01",
+        "checkpoint_id": "cp.cc.lv",
+        "duration": 900
+       },
+       "wait": true,
+       "through": [
+        "valve.mitral"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart/heart_wall_right_atrium",
+        "value": false
+       },
+       "wait": false
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart/heart_wall_left_atrium",
+        "value": false
+       },
+       "wait": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "cc.phase.isovolumetric_contraction",
+   "blocking": true,
+   "name_ko": "등용적 수축",
+   "steps": [
+    {
+     "type": "marker",
+     "name": "phase",
+     "phase": 2,
+     "label": "전기 심실수축기 (등용적 수축)"
+    },
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "CLOSED",
+      "valve.mitral": "CLOSED",
+      "valve.pulmonary": "CLOSED",
+      "valve.aortic": "CLOSED"
+     },
+     "wait": true
+    },
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart-v2-regions/heart_wall_lv_free",
+        "value": true
+       },
+       "wait": false
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart-v2-regions/heart_wall_septum",
+        "value": true
+       },
+       "wait": false
+      },
+      {
+       "type": "delay",
+       "ms": 500
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart-v2-regions/heart_wall_rv_free",
+        "value": true
+       },
+       "wait": false
+      },
+      {
+       "type": "delay",
+       "ms": 500
+      }
+     ]
+    },
+    {
+     "type": "delay",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "timeline_id": "cc.phase.ejection",
+   "blocking": true,
+   "name_ko": "심실 박출",
+   "steps": [
+    {
+     "type": "marker",
+     "name": "phase",
+     "phase": 3,
+     "label": "후기 심실수축기 (심실 박출)"
+    },
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "CLOSED",
+      "valve.mitral": "CLOSED",
+      "valve.pulmonary": "OPEN",
+      "valve.aortic": "OPEN"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "actor_set_path",
+      "target": "rbc_01",
+      "path_id": "cc.left_eject"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "actor_set_path",
+      "target": "rbc_right",
+      "path_id": "cc.right_eject"
+     },
+     "wait": true
+    },
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "hv2.lv_free.contract",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "hv2.septum.contract",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "hv2.rv_free.contract",
+       "wait": true
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "actor_move_to_checkpoint",
+        "target": "rbc_01",
+        "checkpoint_id": "cp.cc.aorta",
+        "duration": 1600
+       },
+       "wait": true,
+       "through": [
+        "valve.aortic"
+       ]
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "actor_move_to_checkpoint",
+        "target": "rbc_right",
+        "checkpoint_id": "cp.cc.pa",
+        "duration": 1600
+       },
+       "wait": true,
+       "through": [
+        "valve.pulmonary"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "cc.phase.isovolumetric_relaxation",
+   "blocking": true,
+   "name_ko": "등용적 이완",
+   "steps": [
+    {
+     "type": "marker",
+     "name": "phase",
+     "phase": 4,
+     "label": "전기 심실확장기 (등용적 이완)"
+    },
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "CLOSED",
+      "valve.mitral": "CLOSED",
+      "valve.pulmonary": "CLOSED",
+      "valve.aortic": "CLOSED"
+     },
+     "wait": true
+    },
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart-v2-regions/heart_wall_lv_free",
+        "value": false
+       },
+       "wait": false
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart-v2-regions/heart_wall_septum",
+        "value": false
+       },
+       "wait": false
+      },
+      {
+       "type": "command",
+       "command": {
+        "action": "highlight",
+        "target": "bp3d-cv-heart-v2-regions/heart_wall_rv_free",
+        "value": false
+       },
+       "wait": false
+      }
+     ]
+    },
+    {
+     "type": "delay",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "timeline_id": "cc.cycle.observe",
+   "blocking": false,
+   "name_ko": "심장주기 한 바퀴 (관찰)",
+   "steps": [
+    {
+     "type": "command",
+     "command": {
+      "action": "timeline_play",
+      "target": "cc.phase.filling"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "timeline_play",
+      "target": "cc.phase.atrial_systole"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "timeline_play",
+      "target": "cc.phase.isovolumetric_contraction"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "timeline_play",
+      "target": "cc.phase.ejection"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "timeline_play",
+      "target": "cc.phase.isovolumetric_relaxation"
+     },
+     "wait": true
+    }
+   ]
+  },
+  {
+   "timeline_id": "cc.test.closed_valve_move",
+   "blocking": true,
+   "name_ko": "(시험) 닫힌 판막 통과 시도",
+   "steps": [
+    {
+     "type": "state",
+     "set": {
+      "valve.mitral": "CLOSED"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "actor_place_at_checkpoint",
+      "target": "rbc_01",
+      "checkpoint_id": "cp.cc.la"
+     },
+     "wait": true
+    },
+    {
+     "type": "command",
+     "command": {
+      "action": "actor_move_to_checkpoint",
+      "target": "rbc_01",
+      "checkpoint_id": "cp.cc.lv_fill",
+      "duration": 800
+     },
+     "wait": true,
+     "through": [
+      "valve.mitral"
+     ]
+    }
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "phase": 5,
+   "phase_key": "filling",
+   "name_ko": "후기 심실확장기 (심실 충만기)",
+   "atria": "이완",
+   "ventricles": "이완",
+   "av_valves": "열림",
+   "semilunar_valves": "닫힘",
+   "flow": "심방 → 심실 (방실판막을 지나 채워짐)",
+   "pressure_relation": "심실 < 심방, 심실 < 동맥",
+   "heart_sound": "S3: 이완기 초기 빠른 충만 때 들릴 수 있음",
+   "visual_state": {
+    "valve.tricuspid": "OPEN",
+    "valve.mitral": "OPEN",
+    "valve.pulmonary": "CLOSED",
+    "valve.aortic": "CLOSED"
+   },
+   "lecture_refs": [
+    "HA6 p5 그림 ⑤",
+    "교재 p614"
+   ],
+   "timeline_id": "cc.phase.filling",
+   "end_state": {
+    "morph": {
+     "bp3d-cv-heart-v2-regions/heart_wall_lv_free": {
+      "contract": 0
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_rv_free": {
+      "contract": 0
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_septum": {
+      "contract": 0
+     }
+    },
+    "tint": {},
+    "actors": {
+     "rbc_01": "cp.cc.lv_fill",
+     "rbc_right": "cp.cc.rv"
+    }
+   }
+  },
+  {
+   "phase": 1,
+   "phase_key": "atrial_systole",
+   "name_ko": "심방수축기",
+   "atria": "수축",
+   "ventricles": "이완",
+   "av_valves": "열림",
+   "semilunar_valves": "닫힘",
+   "flow": "심방 → 심실 (마지막 충만)",
+   "pressure_relation": "심실 < 심방, 심실 < 동맥",
+   "heart_sound": "S4: 이완기 말 심방수축 때 들릴 수 있음",
+   "visual_state": {
+    "valve.tricuspid": "OPEN",
+    "valve.mitral": "OPEN",
+    "valve.pulmonary": "CLOSED",
+    "valve.aortic": "CLOSED"
+   },
+   "lecture_refs": [
+    "HA6 p5 그림 ①",
+    "교재 p614"
+   ],
+   "timeline_id": "cc.phase.atrial_systole",
+   "end_state": {
+    "morph": {
+     "bp3d-cv-heart-v2-regions/heart_wall_lv_free": {
+      "contract": 0
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_rv_free": {
+      "contract": 0
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_septum": {
+      "contract": 0
+     }
+    },
+    "tint": {},
+    "actors": {
+     "rbc_01": "cp.cc.lv",
+     "rbc_right": "cp.cc.rv"
+    }
+   }
+  },
+  {
+   "phase": 2,
+   "phase_key": "isovolumetric_contraction",
+   "name_ko": "전기 심실수축기 (등용적 수축)",
+   "atria": "이완",
+   "ventricles": "수축 (용적 일정)",
+   "av_valves": "닫힘",
+   "semilunar_valves": "닫힘",
+   "flow": "판막을 지나는 이동 없음",
+   "pressure_relation": "심실 > 심방, 심실 < 동맥",
+   "heart_sound": "S1: 방실판막이 닫힐 때",
+   "visual_state": {
+    "valve.tricuspid": "CLOSED",
+    "valve.mitral": "CLOSED",
+    "valve.pulmonary": "CLOSED",
+    "valve.aortic": "CLOSED"
+   },
+   "lecture_refs": [
+    "HA6 p5 그림 ②",
+    "HA6 p17"
+   ],
+   "timeline_id": "cc.phase.isovolumetric_contraction",
+   "end_state": {
+    "morph": {
+     "bp3d-cv-heart-v2-regions/heart_wall_lv_free": {
+      "contract": 0
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_rv_free": {
+      "contract": 0
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_septum": {
+      "contract": 0
+     }
+    },
+    "tint": {},
+    "actors": {
+     "rbc_01": "cp.cc.lv",
+     "rbc_right": "cp.cc.rv"
+    }
+   }
+  },
+  {
+   "phase": 3,
+   "phase_key": "ejection",
+   "name_ko": "후기 심실수축기 (심실 박출)",
+   "atria": "이완",
+   "ventricles": "수축",
+   "av_valves": "닫힘",
+   "semilunar_valves": "열림",
+   "flow": "심실 → 대동맥·폐동맥줄기",
+   "pressure_relation": "심실 > 심방, 심실 > 동맥",
+   "heart_sound": "",
+   "visual_state": {
+    "valve.tricuspid": "CLOSED",
+    "valve.mitral": "CLOSED",
+    "valve.pulmonary": "OPEN",
+    "valve.aortic": "OPEN"
+   },
+   "lecture_refs": [
+    "HA6 p5 그림 ③"
+   ],
+   "timeline_id": "cc.phase.ejection",
+   "end_state": {
+    "morph": {
+     "bp3d-cv-heart-v2-regions/heart_wall_lv_free": {
+      "contract": 1
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_rv_free": {
+      "contract": 1
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_septum": {
+      "contract": 1
+     }
+    },
+    "tint": {},
+    "actors": {
+     "rbc_01": "cp.cc.aorta",
+     "rbc_right": "cp.cc.pa"
+    }
+   }
+  },
+  {
+   "phase": 4,
+   "phase_key": "isovolumetric_relaxation",
+   "name_ko": "전기 심실확장기 (등용적 이완)",
+   "atria": "이완",
+   "ventricles": "이완 (용적 일정)",
+   "av_valves": "닫힘",
+   "semilunar_valves": "닫힘",
+   "flow": "판막을 지나는 이동 없음",
+   "pressure_relation": "심실 > 심방, 심실 < 동맥",
+   "heart_sound": "S2: 반월판막이 닫힐 때",
+   "visual_state": {
+    "valve.tricuspid": "CLOSED",
+    "valve.mitral": "CLOSED",
+    "valve.pulmonary": "CLOSED",
+    "valve.aortic": "CLOSED"
+   },
+   "lecture_refs": [
+    "HA6 p5 그림 ④",
+    "교재 p614"
+   ],
+   "timeline_id": "cc.phase.isovolumetric_relaxation",
+   "end_state": {
+    "morph": {
+     "bp3d-cv-heart-v2-regions/heart_wall_lv_free": {
+      "contract": 1
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_rv_free": {
+      "contract": 1
+     },
+     "bp3d-cv-heart-v2-regions/heart_wall_septum": {
+      "contract": 1
+     }
+    },
+    "tint": {},
+    "actors": {
+     "rbc_01": "cp.cc.aorta",
+     "rbc_right": "cp.cc.pa"
+    }
+   }
+  }
+ ],
+ "motion": {
+  "scene_id": "cardiac.body",
+  "marker_size": 0.002,
+  "paths": [
+   {
+    "path_id": "cc.left_fill",
+    "name_ko": "좌심방 → 승모판 → 좌심실",
+    "curve_type": "catmull_rom",
+    "verification_status": "APPROXIMATE",
+    "points": [
+     {
+      "anchor_id": "a.la.cavity"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-heart/heart_valve_mitral",
+      "position": [
+       0.030283,
+       1.219828,
+       0.105044
+      ]
+     },
+     {
+      "anchor_id": "a.mv.center"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-heart/heart_valve_mitral",
+      "position": [
+       0.036413,
+       1.211946,
+       0.114858
+      ]
+     },
+     {
+      "anchor_id": "a.lv.cavity"
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_id": "cp.cc.la",
+      "path_progress": 0,
+      "stop_on_arrival": false,
+      "label": "좌심방"
+     },
+     {
+      "checkpoint_id": "cp.cc.mitral",
+      "path_progress": 0.33,
+      "stop_on_arrival": false,
+      "label": "승모판"
+     },
+     {
+      "checkpoint_id": "cp.cc.lv_fill",
+      "path_progress": 0.72,
+      "stop_on_arrival": true,
+      "label": "좌심실 (빠른 충만)"
+     },
+     {
+      "checkpoint_id": "cp.cc.lv",
+      "path_progress": 1,
+      "stop_on_arrival": true,
+      "label": "좌심실 (충만 끝)"
+     }
+    ],
+    "links": [
+     {
+      "to": "cc.left_eject"
+     }
+    ],
+    "source": "STEP 04 심장 경로를 그대로 이은 것",
+    "notes": "표면 기준 중심선. 내강 검증이 아니다."
+   },
+   {
+    "path_id": "cc.left_eject",
+    "name_ko": "좌심실 → 대동맥판 → 대동맥",
+    "curve_type": "catmull_rom",
+    "verification_status": "APPROXIMATE",
+    "points": [
+     {
+      "anchor_id": "a.lv.cavity"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-heart/heart_valve_aortic",
+      "position": [
+       0.023452,
+       1.239784,
+       0.119862
+      ]
+     },
+     {
+      "anchor_id": "a.av.center"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-aorta/aorta",
+      "position": [
+       0.011003,
+       1.257569,
+       0.122428
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-aorta/aorta",
+      "position": [
+       0.007234,
+       1.268737,
+       0.124906
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-aorta/aorta",
+      "position": [
+       0.00682,
+       1.281084,
+       0.124553
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-aorta/aorta",
+      "position": [
+       0.006846,
+       1.293036,
+       0.121106
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-aorta/aorta",
+      "position": [
+       0.011698,
+       1.30171,
+       0.113236
+      ]
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_id": "cp.cc.lv_out",
+      "path_progress": 0,
+      "stop_on_arrival": false,
+      "label": "좌심실"
+     },
+     {
+      "checkpoint_id": "cp.cc.av",
+      "path_progress": 0.3,
+      "stop_on_arrival": false,
+      "label": "대동맥판"
+     },
+     {
+      "checkpoint_id": "cp.cc.aorta",
+      "path_progress": 1,
+      "stop_on_arrival": true,
+      "label": "대동맥"
+     }
+    ],
+    "links": [],
+    "source": "STEP 04 심장 경로를 그대로 이은 것",
+    "notes": "표면 기준 중심선. 내강 검증이 아니다."
+   },
+   {
+    "path_id": "cc.right_fill",
+    "name_ko": "우심방 → 삼첨판 → 우심실",
+    "curve_type": "catmull_rom",
+    "verification_status": "APPROXIMATE",
+    "points": [
+     {
+      "anchor_id": "a.ra.cavity"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-heart/heart_valve_tricuspid",
+      "position": [
+       -0.004002,
+       1.214637,
+       0.131374
+      ]
+     },
+     {
+      "anchor_id": "a.tv.center"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-heart/heart_valve_tricuspid",
+      "position": [
+       0.007366,
+       1.21294,
+       0.139367
+      ]
+     },
+     {
+      "anchor_id": "a.rv.cavity"
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_id": "cp.cc.ra",
+      "path_progress": 0,
+      "stop_on_arrival": false,
+      "label": "우심방"
+     },
+     {
+      "checkpoint_id": "cp.cc.rv",
+      "path_progress": 1,
+      "stop_on_arrival": true,
+      "label": "우심실"
+     }
+    ],
+    "links": [
+     {
+      "to": "cc.right_eject"
+     }
+    ],
+    "source": "STEP 04 심장 경로를 그대로 이은 것",
+    "notes": "표면 기준 중심선. 내강 검증이 아니다."
+   },
+   {
+    "path_id": "cc.right_eject",
+    "name_ko": "우심실 → 폐동맥판 → 폐동맥줄기",
+    "curve_type": "catmull_rom",
+    "verification_status": "APPROXIMATE",
+    "points": [
+     {
+      "anchor_id": "a.rv.cavity"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-heart/heart_valve_pulmonary",
+      "position": [
+       0.024744,
+       1.24885,
+       0.143464
+      ]
+     },
+     {
+      "anchor_id": "a.pv.center"
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.032421,
+       1.263582,
+       0.151176
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.032,
+       1.265767,
+       0.145361
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.028396,
+       1.268462,
+       0.140546
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.028159,
+       1.271563,
+       0.135021
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.028619,
+       1.275789,
+       0.130471
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.028311,
+       1.278814,
+       0.125232
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.028003,
+       1.283338,
+       0.121025
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.025918,
+       1.289569,
+       0.119497
+      ]
+     },
+     {
+      "space": "object_local",
+      "object_id": "bp3d-cv-pulmonary-vessels/pulmonary_trunk",
+      "position": [
+       0.018738,
+       1.291542,
+       0.116758
+      ]
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_id": "cp.cc.rv_out",
+      "path_progress": 0,
+      "stop_on_arrival": false,
+      "label": "우심실"
+     },
+     {
+      "checkpoint_id": "cp.cc.pa",
+      "path_progress": 1,
+      "stop_on_arrival": true,
+      "label": "폐동맥"
+     }
+    ],
+    "links": [],
+    "source": "STEP 04 심장 경로를 그대로 이은 것",
+    "notes": "표면 기준 중심선. 내강 검증이 아니다."
+   }
+  ],
+  "actors": [
+   {
+    "actor_id": "rbc_right",
+    "actor_type": "red_blood_cell",
+    "model_id": "rbc",
+    "name": "적혈구 (오른쪽, 장식)",
+    "display_size": 0.003,
+    "path_id": "cc.right_fill",
+    "speed": 0.02,
+    "rotation_mode": "tangent",
+    "biological_state": {
+     "oxygenation": "deoxygenated"
+    }
+   }
+  ]
+ },
+ "generator": "tools/content/make_body_scene.py"
+}

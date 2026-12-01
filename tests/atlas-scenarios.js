@@ -402,8 +402,11 @@ export async function run(which) {
       key($('search'), 'Enter'); await settle(); await sleep(800);
       check('선택 → 정보 시트 열림', $('ex-right').classList.contains('open') && e.manager.selected);
       const sh = $('ex-right').getBoundingClientRect();
-      check('아래쪽 시트', sh.bottom >= window.innerHeight - 2 && sh.top > 80, `${Math.round(sh.top)}-${Math.round(sh.bottom)}`);
-      check('시트가 도구 막대에 가리지 않음', document.elementFromPoint(window.innerWidth / 2, window.innerHeight - 30).closest('#ex-right') !== null);
+      // STEP 07-A: 휴대전화 폭에서는 공통 아래 메뉴 위에 놓인다
+      const nav = $('nf-bottom') ? $('nf-bottom').getBoundingClientRect().top : window.innerHeight;
+      check('시트가 아래 메뉴와 겹치지 않음', sh.bottom <= nav + 2, `${Math.round(sh.bottom)}/${Math.round(nav)}`);
+      check('아래쪽 시트', sh.bottom >= nav - 2 && sh.top > 80, `${Math.round(sh.top)}-${Math.round(sh.bottom)}`);
+      check('시트가 도구 막대에 가리지 않음', document.elementFromPoint(window.innerWidth / 2, nav - 30).closest('#ex-right') !== null);
       $('tg-right').click(); await sleep(500);
       check('시트 닫기', !$('ex-right').classList.contains('open'));
       const bts = [...document.querySelectorAll('#toolbar button')].filter((b) => b.offsetParent);

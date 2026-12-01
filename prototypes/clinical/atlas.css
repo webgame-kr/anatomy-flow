@@ -1,0 +1,10 @@
+/* Atlas 화면(explorer.html)에 입히는 시안 A 모양 */
+body.atlas { --bg: #f0f1ed; --surface: #fafbf8; --surface-2: #eef0ea; --line: #d4d9d2; --text: #293a36; --muted: #5f6f69; --accent: #356e60; --accent-soft: #dbe5df; --viewport-bg: #262f2c; --viewport-panel: rgba(250,251,248,.95); --viewport-ink: #293a36; --viewport-line: #d4d9d2; --radius: 4px; }
+.at-top .brand, .at-nav, #btn-quiz, .at-top .only-mobile + .brand { display: none !important; }
+.at-top { min-height: 42px; padding: 4px 12px; }
+.at-search input { border-radius: 4px; }
+.ex-work { grid-template-columns: 250px minmax(0,1fr) 310px !important; }
+.at-toolbar { border-radius: 4px; box-shadow: none; border: 1px solid #d4d9d2; }
+.at-toolbar button { border-radius: 2px; }
+.at-toolbar button:hover:not(:disabled) { background: #e8ece5; } .at-toolbar button[aria-pressed="true"] { background: #dbe5df; }
+@media (max-width: 900px) { .ex-work { grid-template-columns: 1fr !important; } }

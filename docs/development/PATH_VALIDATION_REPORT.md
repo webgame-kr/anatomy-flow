@@ -1,6 +1,6 @@
 # 경로·연결망 검증 보고서 (STEP 05-D)
 
-생성: `tools/anatomy/connectivity_validator.py` (2026-11-30)
+생성: `tools/anatomy/connectivity_validator.py` (2026-12-01)
 
 - 노드 1,911 · 관계 2,244 · **오류 0** · 검토 34
 - 혈액순환 순환(좌심실 → … → 좌심실): 있음 — 생리적 순환이므로 오류로 처리하지 않음

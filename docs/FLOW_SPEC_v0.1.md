@@ -643,3 +643,11 @@ URL: `?preset=realistic|educational|section|flow|microscopic|molecular|pathology
 - `physiology.visual_bindings: false`: 생리 계산만 쓰고 시각 바인딩은 뺀다.
 - 목록 `content/lessons/index.json`(version 2)은 `content_factory.py register`가 만든다. `playable: false`는 목록에 나오지 않는다.
 - 자세한 규격은 `docs/development/FLOW_CONTENT_SPEC.md`.
+
+
+## 16. 모드별 문제·이어하기·복습 (STEP 07)
+- `lesson.reset(mode)`: `guide`·`memory`·`reasoning`. 노드 `variants[mode]`의 칸이 기본 노드 값을 덮는다.
+- Edge `pre_timeline_id`: 이동 명령 앞에 기다리는 `timeline_play`를 넣는다.
+- `lesson.restore(상태)`·`lesson.jump(노드)`: 저장한 자리·장면으로 간다. 그 자리까지의 길은 Python이 다시 계산한다.
+- 오답 복습: `py/review_engine.py`(틀린 문제만, 판정은 같은 허용 정답 비교).
+- 진행 저장: LocalStorage `nurseflow.progress.v1`.

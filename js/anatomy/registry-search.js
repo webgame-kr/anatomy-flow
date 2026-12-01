@@ -16,6 +16,7 @@ export const REGION_KO = { whole_body: '전신', head: '머리', face: '얼굴',
 
 export function createRegistrySearch({ base = 'content/anatomy/registry/search-index/' } = {}) {
   let meta = null;
+  let verified = {};
   const shards = new Map();      // system → { rows, norm: [...] }
   const loading = new Map();
   const timings = [];
@@ -23,6 +24,8 @@ export function createRegistrySearch({ base = 'content/anatomy/registry/search-i
   async function loadMeta() {
     if (meta) return meta;
     meta = await (await fetch(base + 'meta.json', { cache: 'no-cache' })).json();
+    // STEP 06-C: 새로 확인된 한글 이름(검색·표시용)
+    try { const r = await fetch('content/anatomy/terminology/registry-terms.json', { cache: 'no-cache' }); verified = r.ok ? (await r.json()).terms : {}; } catch (err) { verified = {}; }
     return meta;
   }
 
@@ -37,7 +40,7 @@ export function createRegistrySearch({ base = 'content/anatomy/registry/search-i
       const F = meta.fields;
       const ix = Object.fromEntries(F.map((f, i) => [f, i]));
       // 미리 정규화한 검색 문자열 (한 번만)
-      const keys = doc.rows.map((r) => [norm(r[ix.ko]), norm(r[ix.ko_alt]), norm(r[ix.en]), norm(r[ix.en_alt]), norm(r[ix.id]), norm(r[ix.fma]), norm(r[ix.uberon]), norm(r[ix.cl])]);
+      const keys = doc.rows.map((r) => [norm(r[ix.ko] || (verified[r[ix.id]] ? verified[r[ix.id]].cf.join(" ") : "")), norm(r[ix.ko_alt]), norm(r[ix.en]), norm(r[ix.en_alt]), norm(r[ix.id]), norm(r[ix.fma]), norm(r[ix.uberon]), norm(r[ix.cl])]);
       const s = { rows: doc.rows, keys, ix, ms: performance.now() - t0, bytes: info.bytes };
       shards.set(system, s);
       return s;
@@ -47,8 +50,9 @@ export function createRegistrySearch({ base = 'content/anatomy/registry/search-i
   }
 
   function toObj(r, ix) {
+    const vf = verified[r[ix.id]];
     return {
-      id: r[ix.id], name_ko: r[ix.ko] || null, ko_alt: r[ix.ko_alt] ? r[ix.ko_alt].split('|') : [], name_en: r[ix.en], en_alt: r[ix.en_alt] ? r[ix.en_alt].split('|') : [],
+      id: r[ix.id], name_ko: r[ix.ko] || (vf ? vf.cf[0] : null), ko_alt: r[ix.ko_alt] ? r[ix.ko_alt].split('|') : [], name_en: r[ix.en], en_alt: r[ix.en_alt] ? r[ix.en_alt].split('|') : [],
       fma_id: r[ix.fma] || null, uberon_id: r[ix.uberon] || null, cl_id: r[ix.cl] || null, systems: r[ix.systems] ? r[ix.systems].split('|') : [],
       regions: r[ix.regions] ? r[ix.regions].split('|') : [], level: r[ix.level], laterality: r[ix.lat], sex: r[ix.sex], model_status: r[ix.model],
       parent_id: r[ix.parent] || null, parent_en: r[ix.parent_en] || null, assets: r[ix.assets] ? r[ix.assets].split('|') : [],

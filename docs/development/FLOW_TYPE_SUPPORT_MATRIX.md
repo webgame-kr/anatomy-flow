@@ -5,8 +5,8 @@
 | 방식 | 쓰는 엔진 | 실행한 콘텐츠 | 상태 |
 |---|---|---|---|
 | ROUTE_FLOW 이동 경로 | 이동 엔진(path·checkpoint) · Edge path_id · Route Finder | cv.blood_circulation, mx.gas_exchange, mx.glucose_absorption, mx.urine_formation, mx.lymph, mx.hearing, mx.vision_balance, mx.endocytosis, mx.reproduction | PASS |
-| CAUSAL_FLOW 원인·결과 | causal_engine · Edge physiology.ops · 질문 사슬 | cv.hemodynamics, cv.baroreflex, cv.raas, mx.micturition, mx.muscle_contraction, mx.hearing, mx.pituitary_axis, cl.urinary_catheter, rx.antihypertensive, mx.inflammation | PASS |
-| STATE_FLOW 상태 변화 | set_variable · visual_state · 타임라인 · biological_state | cv.cardiac_cycle, mx.gas_exchange, mx.micturition, mx.wound_healing, mx.atherosclerosis, mx.growth_plate | PASS |
+| CAUSAL_FLOW 원인·결과 | causal_engine · Edge physiology.ops · 질문 사슬 | cv.blood_circulation, cv.hemodynamics, cv.baroreflex, cv.raas, mx.micturition, mx.muscle_contraction, mx.hearing, mx.pituitary_axis, cl.urinary_catheter, rx.antihypertensive, mx.inflammation | PASS |
+| STATE_FLOW 상태 변화 | set_variable · visual_state · 타임라인 · biological_state | cv.blood_circulation, cv.cardiac_cycle, mx.gas_exchange, mx.micturition, mx.wound_healing, mx.atherosclerosis, mx.growth_plate | PASS |
 | MOLECULAR_FLOW 분자·수용체 | 분자·막 모델 + 이동선 + 수용체(receptor_activate) | mx.glucose_absorption, mx.insulin, mx.urine_formation, mx.muscle_contraction, mx.bbb, mx.endocytosis, rx.antihypertensive | PASS |
 | PARALLEL_FLOW 병렬 | 갈래 par → condition + requires(합류), 타임라인 parallel | cv.cardiac_cycle, mx.inflammation | PASS |
 | FEEDBACK_FLOW 되먹임 | feedback_engine(loop, 음성·양성 구분, 반복 제한) | cv.baroreflex, cv.raas, mx.insulin, mx.micturition, mx.pituitary_axis, rx.antihypertensive | PASS |
@@ -18,7 +18,7 @@
 
 | kind | 문제 수 |
 |---|---|
-| typing | 220 |
+| typing | 233 |
 | choice | 4 |
 | structure | 3 |
 | nursing_order | 3 |

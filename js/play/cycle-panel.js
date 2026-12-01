@@ -17,7 +17,7 @@ export function createCyclePanel({ engine, game, container, log = () => {}, onOb
   head.type = 'button';
   head.title = '눌러서 펼치기·접기';
   // 좁은 화면에서는 접어 둔다 (3D 모델을 가리지 않게). 접혀도 단계와 판막 요약은 보인다
-  let collapsed = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+  let collapsed = true;      // STEP 06-C: 3D를 가리지 않게 접어 둔다
   head.addEventListener('click', () => { collapsed = !collapsed; render(); });
   const body = el('dl', 'kv cc-kv');
   const note = el('p', 'note cc-note');
@@ -83,6 +83,7 @@ export function createCyclePanel({ engine, game, container, log = () => {}, onOb
     for (const b of [bPrev, bNext, bAuto, bPause, speed]) b.disabled = !obs.on || obs.real;
     bAuto.textContent = obs.auto ? '■ 자동 정지' : '▶ 자동 재생';
     bReal.textContent = obs.real ? '개념 모델 보기' : '실제 모델 보기';
+    bReal.hidden = !engine.conceptSceneId();
     bReal.disabled = !obs.on || obs.busy;
     toggle.disabled = !obs.on && !ALLOWED_STATES.includes(game.state);
   }

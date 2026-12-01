@@ -7,6 +7,7 @@ import { downloadCsv } from '../shared/records.js';
 
 const KEY_V2 = 'nurseflow.records.v2';
 const KEY_V1 = 'flowengine.records.v1';     // v0.1 기록 (읽기만, CSV에 함께 내보냄)
+const KEY_PROGRESS = 'nurseflow.progress.v1';
 const MAX = 500;
 
 export function createSessionManager() {
@@ -29,7 +30,9 @@ export function createSessionManager() {
     return sessionNo;
   }
 
-  function startClock() { if (runningSince === null && pausedReason.size === 0) runningSince = performance.now(); }
+  function startClock(seconds = 0) {
+    if (seconds > 0) activeMs = seconds * 1000;     if (runningSince === null && pausedReason.size === 0) runningSince = performance.now();
+  }
   function stopClock() { if (runningSince !== null) { activeMs += performance.now() - runningSince; runningSince = null; } }
   function hold(reason) { pausedReason.add(reason); stopClock(); }
   function release(reason) { pausedReason.delete(reason); startClock(); }
@@ -72,6 +75,31 @@ export function createSessionManager() {
     }
   }
 
+  // ---------- STEP 07: 이어서 학습(콘텐츠·모드마다 하나) ----------
+  function loadProgress(lessonId) {
+    try {
+      const all = JSON.parse(localStorage.getItem(KEY_PROGRESS) || '{}');
+      return Object.values(all && typeof all === 'object' ? all : {}).filter((p) => p && p.lesson === lessonId && Array.isArray(p.route) && p.route.length);
+    } catch (err) { return []; }
+  }
+  function writeProgress(fn) {
+    try {
+      let all = {};
+      try { all = JSON.parse(localStorage.getItem(KEY_PROGRESS) || '{}') || {}; } catch (err) { all = {}; }
+      if (typeof all !== 'object' || Array.isArray(all)) all = {};
+      fn(all);
+      localStorage.setItem(KEY_PROGRESS, JSON.stringify(all));
+      return true;
+    } catch (err) { return false; }
+  }
+  const saveProgress = (p) => writeProgress((all) => { all[`${p.lesson}|${p.mode}`] = p; });
+  const clearProgress = (lessonId, modeId) => writeProgress((all) => { delete all[`${lessonId}|${modeId}`]; });
+
+  // 오답 복습: 맞힌 때(문제마다). 학습 기록은 바꾸지 않는다
+  function markReviewed(lessonId, node) {
+    try { const o = JSON.parse(localStorage.getItem('nurseflow.review.v1') || '{}') || {}; o[`${lessonId}|${node}`] = Date.now(); localStorage.setItem('nurseflow.review.v1', JSON.stringify(o)); } catch (err) { /* 저장 못 해도 됨 */ }
+  }
+
   function clearRecords() {
     try { localStorage.removeItem(KEY_V2); return true; } catch (err) { return false; }
   }
@@ -88,6 +116,10 @@ export function createSessionManager() {
     loadRecords,
     saveRecord,
     clearRecords,
+    markReviewed,
+    loadProgress,
+    saveProgress,
+    clearProgress,
     downloadCsv,
     get no() { return sessionNo; },
     get id() { return sessionId; },

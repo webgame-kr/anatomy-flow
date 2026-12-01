@@ -1,0 +1,562 @@
+{
+ "version": 1,
+ "scene_id": "anatomy_cardiovascular",
+ "verification_status": "EDUCATIONAL_APPROXIMATION",
+ "description": "실제 좌표의 판막 리깅(경첩 회전 근사)·심실 벽 영역(수축 근사). 시간은 교육용 값이며 실제 심장주기 시간이 아니다.",
+ "units": {
+  "time": "ms"
+ },
+ "groups": [],
+ "animations": [
+  {
+   "animation_id": "hv2.tricuspid.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_tricuspid",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.tricuspid.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_tricuspid",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.mitral.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_mitral",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.mitral.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_mitral",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.pulmonary.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_pulmonary",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.pulmonary.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_pulmonary",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.aortic.open",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_aortic",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 330,
+   "easing": "ease_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "첨판 경첩 회전 근사(Blender Shape Key). 실제 첨판 조직 변형·접합이 아니다. 시간은 교육용 값."
+  },
+  {
+   "animation_id": "hv2.aortic.close",
+   "target_id": "bp3d-cv-heart-v2-valves-rig/valve_aortic",
+   "animation_type": "morph",
+   "morph_target": "open",
+   "duration_ms": 290,
+   "easing": "ease_in",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.lv_free.contract",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_lv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 300,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "좌심실 자유벽: 내강 중심 쪽으로 당기는 교육용 근사. 실제 심근 수축 모양·양이 아니다. 영역 경계는 기하 분할(GEOMETRY_DERIVED)."
+  },
+  {
+   "animation_id": "hv2.lv_free.relax",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_lv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 450,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.rv_free.contract",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_rv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 300,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "우심실 자유벽: 내강 중심 쪽으로 당기는 교육용 근사. 실제 심근 수축 모양·양이 아니다. 영역 경계는 기하 분할(GEOMETRY_DERIVED)."
+  },
+  {
+   "animation_id": "hv2.rv_free.relax",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_rv_free",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 450,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "animation_id": "hv2.septum.contract",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_septum",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 300,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 0
+    },
+    {
+     "time": 1,
+     "value": 1
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "심실중격 영역: 내강 중심 쪽으로 당기는 교육용 근사. 실제 심근 수축 모양·양이 아니다. 영역 경계는 기하 분할(GEOMETRY_DERIVED)."
+  },
+  {
+   "animation_id": "hv2.septum.relax",
+   "target_id": "bp3d-cv-heart-v2-regions/heart_wall_septum",
+   "animation_type": "morph",
+   "morph_target": "contract",
+   "duration_ms": 450,
+   "easing": "ease_in_out",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": 1
+    },
+    {
+     "time": 1,
+     "value": 0
+    }
+   ],
+   "restore_on_cancel": true,
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  }
+ ],
+ "structures": [
+  {
+   "structure_id": "valve.tricuspid",
+   "name_ko": "삼첨판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.tricuspid.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.tricuspid.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  },
+  {
+   "structure_id": "valve.mitral",
+   "name_ko": "승모판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.mitral.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.mitral.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  },
+  {
+   "structure_id": "valve.pulmonary",
+   "name_ko": "폐동맥판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.pulmonary.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.pulmonary.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  },
+  {
+   "structure_id": "valve.aortic",
+   "name_ko": "대동맥판",
+   "kind": "valve",
+   "states": [
+    "CLOSED",
+    "OPENING",
+    "OPEN",
+    "CLOSING"
+   ],
+   "initial": "CLOSED",
+   "transitions": {
+    "CLOSED->OPEN": {
+     "via": "OPENING",
+     "animation": "hv2.aortic.open"
+    },
+    "OPEN->CLOSED": {
+     "via": "CLOSING",
+     "animation": "hv2.aortic.close"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION",
+   "notes": "BodyParts3D 첨판(첨판별 독립 Mesh)에 경첩 회전 Shape Key를 붙인 교육용 근사. 판막 상태가 OPEN이 아니면 through 이동이 막힌다."
+  },
+  {
+   "structure_id": "wall.lv_free",
+   "name_ko": "좌심실 벽",
+   "kind": "wall",
+   "states": [
+    "RELAXED",
+    "CONTRACTED"
+   ],
+   "initial": "RELAXED",
+   "transitions": {
+    "RELAXED->CONTRACTED": {
+     "animation": "hv2.lv_free.contract"
+    },
+    "CONTRACTED->RELAXED": {
+     "animation": "hv2.lv_free.relax"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "structure_id": "wall.rv_free",
+   "name_ko": "우심실 벽",
+   "kind": "wall",
+   "states": [
+    "RELAXED",
+    "CONTRACTED"
+   ],
+   "initial": "RELAXED",
+   "transitions": {
+    "RELAXED->CONTRACTED": {
+     "animation": "hv2.rv_free.contract"
+    },
+    "CONTRACTED->RELAXED": {
+     "animation": "hv2.rv_free.relax"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  },
+  {
+   "structure_id": "wall.septum",
+   "name_ko": "심실사이막",
+   "kind": "wall",
+   "states": [
+    "RELAXED",
+    "CONTRACTED"
+   ],
+   "initial": "RELAXED",
+   "transitions": {
+    "RELAXED->CONTRACTED": {
+     "animation": "hv2.septum.contract"
+    },
+    "CONTRACTED->RELAXED": {
+     "animation": "hv2.septum.relax"
+    }
+   },
+   "indicators": [],
+   "verification_status": "EDUCATIONAL_APPROXIMATION"
+  }
+ ],
+ "timelines": [
+  {
+   "timeline_id": "fl.fill",
+   "blocking": true,
+   "name_ko": "심실 충만: 방실판막이 열린다",
+   "steps": [
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "CLOSED",
+      "valve.mitral": "CLOSED",
+      "valve.pulmonary": "CLOSED",
+      "valve.aortic": "CLOSED",
+      "wall.lv_free": "RELAXED",
+      "wall.rv_free": "RELAXED",
+      "wall.septum": "RELAXED"
+     },
+     "wait": true
+    },
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "OPEN",
+      "valve.mitral": "OPEN",
+      "valve.pulmonary": "CLOSED",
+      "valve.aortic": "CLOSED",
+      "wall.lv_free": "RELAXED",
+      "wall.rv_free": "RELAXED",
+      "wall.septum": "RELAXED"
+     },
+     "wait": true
+    }
+   ]
+  },
+  {
+   "timeline_id": "fl.eject",
+   "blocking": true,
+   "name_ko": "등용적 수축 → 박출: 방실판막이 닫힌 뒤 반달판막이 열린다",
+   "steps": [
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "CLOSED",
+      "valve.mitral": "CLOSED",
+      "valve.pulmonary": "CLOSED",
+      "valve.aortic": "CLOSED"
+     },
+     "wait": true
+    },
+    {
+     "type": "state",
+     "set": {
+      "wall.lv_free": "CONTRACTED",
+      "wall.rv_free": "CONTRACTED",
+      "wall.septum": "CONTRACTED"
+     },
+     "wait": true
+    },
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "CLOSED",
+      "valve.mitral": "CLOSED",
+      "valve.pulmonary": "OPEN",
+      "valve.aortic": "OPEN",
+      "wall.lv_free": "CONTRACTED",
+      "wall.rv_free": "CONTRACTED",
+      "wall.septum": "CONTRACTED"
+     },
+     "wait": true
+    }
+   ]
+  },
+  {
+   "timeline_id": "fl.relax",
+   "blocking": true,
+   "name_ko": "등용적 이완: 반달판막이 닫힌다",
+   "steps": [
+    {
+     "type": "state",
+     "set": {
+      "valve.tricuspid": "CLOSED",
+      "valve.mitral": "CLOSED",
+      "valve.pulmonary": "CLOSED",
+      "valve.aortic": "CLOSED"
+     },
+     "wait": true
+    },
+    {
+     "type": "state",
+     "set": {
+      "wall.lv_free": "RELAXED",
+      "wall.rv_free": "RELAXED",
+      "wall.septum": "RELAXED"
+     },
+     "wait": true
+    }
+   ]
+  }
+ ],
+ "generator": "tools/content/make_flagship.py"
+}

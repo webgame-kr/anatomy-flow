@@ -1,0 +1,675 @@
+{
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "left": "+X",
+  "unit": "m",
+  "note": "glTF (x, y, z) = (X, Z, -Y) × 0.001 of BodyParts3D mm. +X = 환자(모델)의 왼쪽, +Z = 앞, BodyParts3D 원점 그대로."
+ },
+ "unit": "m",
+ "lighting": "soft",
+ "background": "#eef1f5",
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "정면 (앞)"
+  },
+  {
+   "id": "back",
+   "name_ko": "후면 (뒤)"
+  },
+  {
+   "id": "left",
+   "name_ko": "해부학적 좌측",
+   "note": "환자(모델)의 왼쪽 면을 보는 시점. 카메라가 +X 쪽에 있어 화면에서는 모델의 앞이 오른쪽에 보인다."
+  },
+  {
+   "id": "right",
+   "name_ko": "해부학적 우측",
+   "note": "환자(모델)의 오른쪽 면을 보는 시점 (카메라 -X 쪽)."
+  },
+  {
+   "id": "top",
+   "name_ko": "위 (상단)"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "scene_id": "anatomy_regulation",
+ "scene_name": "혈압 조절 (실제 전신)",
+ "title_ko": "전신 (BodyParts3D)",
+ "anatomical_system": "cardiovascular",
+ "description": "혈압 조절에 쓰는 실제 장기·신경·혈관을 원래 전신 좌표로 놓은 장면. 상세 모형은 장기 안의 실제 위치가 아니다.",
+ "object_mapping": "content/anatomy/regulation/structures-bp.json",
+ "anchors": "content/anatomy/cardiovascular/anchors.json",
+ "motion": {
+  "paths": "content/anatomy/regulation/paths-bp.json",
+  "actors": "content/anatomy/regulation/actors-bp.json",
+  "particles": "content/anatomy/regulation/particles-bp.json"
+ },
+ "body": true,
+ "body_details": {
+  "fu.renal_corpuscle": {
+   "asset_id": "micro-fu-renal-corpuscle",
+   "title_ko": "콩팥소체·사구체곁장치 — renal corpuscle and juxtaglomerular apparatus"
+  },
+  "fu.adrenal_cortex": {
+   "asset_id": "micro-fu-adrenal-cortex",
+   "title_ko": "부신 피질·수질 층 — adrenal cortex and medulla"
+  },
+  "fu.nephron": {
+   "asset_id": "micro-fu-nephron",
+   "title_ko": "콩팥단위(네프론, 피질·수질옆 비교) — nephron"
+  },
+  "fu.pituitary": {
+   "asset_id": "micro-fu-pituitary",
+   "title_ko": "시상하부–뇌하수체(앞엽·뒤엽·문맥) — hypothalamus–pituitary"
+  },
+  "fu.vessel_walls": {
+   "asset_id": "micro-fu-vessel-walls",
+   "title_ko": "혈관벽(동맥·정맥·세동맥·세정맥) — blood vessel walls"
+  }
+ },
+ "body_signals": {
+  "sig.baro_carotid": {
+   "structures": [
+    "ana.glossopharyngeal_nerve.left",
+    "ana.glossopharyngeal_nerve.right"
+   ],
+   "from": [
+    -0.0355,
+    1.43565,
+    0.10559
+   ],
+   "to": [
+    -0.00046,
+    1.49299,
+    0.0688
+   ],
+   "color": "#4fc3f7",
+   "note": "목동맥팽대 → 숨뇌(혀인두신경). 팽대 자체의 모형은 없고 위치만 근사다.",
+   "kind": "nerve"
+  },
+  "sig.baro_aortic": {
+   "structures": [
+    "ana.vagus_nerve.left",
+    "ana.vagus_nerve.right"
+   ],
+   "from": [
+    0.01794,
+    1.31517,
+    0.10035
+   ],
+   "to": [
+    -0.00046,
+    1.49299,
+    0.0688
+   ],
+   "color": "#4fc3f7",
+   "note": "대동맥활 → 숨뇌(미주신경 구심).",
+   "kind": "nerve"
+  },
+  "sig.symp_heart": {
+   "structures": [
+    "ana.sympathetic_trunk.left",
+    "ana.sympathetic_trunk.right",
+    "za.ganglia_of_sympathetic_trunk"
+   ],
+   "from": [
+    0,
+    1.45,
+    0.05
+   ],
+   "to": [
+    0.01,
+    1.22,
+    0.12
+   ],
+   "color": "#ff8a3d",
+   "note": "교감신경줄기. 척수와 심장신경 모형은 없다.",
+   "kind": "nerve"
+  },
+  "sig.symp_vessel": {
+   "structures": [
+    "ana.sympathetic_trunk.left",
+    "ana.sympathetic_trunk.right",
+    "za.ganglia_of_sympathetic_trunk"
+   ],
+   "from": [
+    0,
+    1.45,
+    0.05
+   ],
+   "to": [
+    0.0,
+    1.0,
+    0.06
+   ],
+   "color": "#ff8a3d",
+   "note": "교감신경줄기. 혈관까지의 가는 신경 모형은 없다.",
+   "kind": "nerve"
+  },
+  "sig.symp_kidney": {
+   "structures": [
+    "ana.sympathetic_trunk.left",
+    "ana.sympathetic_trunk.right",
+    "za.ganglia_of_sympathetic_trunk"
+   ],
+   "from": [
+    0,
+    1.3,
+    0.05
+   ],
+   "to": [
+    0.0,
+    1.0,
+    0.06
+   ],
+   "color": "#ff8a3d",
+   "note": "교감신경줄기. 콩팥신경 모형은 없다.",
+   "kind": "nerve"
+  },
+  "sig.vagal_heart": {
+   "structures": [
+    "ana.vagus_nerve.left",
+    "ana.vagus_nerve.right"
+   ],
+   "from": [
+    -0.00046,
+    1.49299,
+    0.0688
+   ],
+   "to": [
+    0.01,
+    1.22,
+    0.12
+   ],
+   "color": "#5ad17a",
+   "note": "숨뇌 → 심장 쪽 미주신경.",
+   "kind": "nerve"
+  },
+  "sig.renin": {
+   "structures": [
+    "ana.left_renal_vein",
+    "ana.right_renal_vein",
+    "cv.inferior_vena_cava"
+   ],
+   "from": [
+    0.04,
+    1.03,
+    0.1
+   ],
+   "to": [
+    0,
+    1.2,
+    0.1
+   ],
+   "color": "#f5d90a",
+   "note": "콩팥정맥 → 하대정맥(혈액). 간으로 찾아가는 길이 아니다.",
+   "kind": "blood"
+  },
+  "sig.ang1": {
+   "structures": [
+    "cv.inferior_vena_cava",
+    "cv.pulmonary_trunk",
+    "cv.pulmonary_arteries"
+   ],
+   "from": [
+    0,
+    1.0,
+    0.1
+   ],
+   "to": [
+    0,
+    1.3,
+    0.1
+   ],
+   "color": "#e0c35a",
+   "note": "혈액 속에서 만들어져 온몸을 돈다.",
+   "kind": "blood"
+  },
+  "sig.ang2_vessel": {
+   "structures": [
+    "cv.aorta",
+    "ctx.abdomen_arteries"
+   ],
+   "from": [
+    0,
+    1.32,
+    0.1
+   ],
+   "to": [
+    0.0,
+    1.0,
+    0.06
+   ],
+   "color": "#b07de8",
+   "note": "혈액을 따라 온몸의 혈관으로.",
+   "kind": "blood"
+  },
+  "sig.ang2_adrenal": {
+   "structures": [
+    "ana.left_renal_artery",
+    "ana.right_renal_artery",
+    "cv.aorta"
+   ],
+   "from": [
+    0,
+    1.3,
+    0.1
+   ],
+   "to": [
+    0,
+    1.02,
+    0.1
+   ],
+   "color": "#b07de8",
+   "note": "혈액을 따라 부신으로(부신동맥은 배의 동맥에 들어 있다).",
+   "kind": "blood"
+  },
+  "sig.aldosterone": {
+   "structures": [
+    "ana.left_suprarenal_vein",
+    "ana.right_suprarenal_vein",
+    "ana.left_renal_artery",
+    "ana.right_renal_artery"
+   ],
+   "from": [
+    0,
+    1.1,
+    0.08
+   ],
+   "to": [
+    0,
+    1.0,
+    0.1
+   ],
+   "color": "#ffb84d",
+   "note": "부신정맥으로 나와 혈액을 돌아 콩팥동맥으로.",
+   "kind": "blood"
+  },
+  "sig.adh": {
+   "structures": [
+    "ana.internal_carotid_artery",
+    "cv.aorta",
+    "ana.left_renal_artery",
+    "ana.right_renal_artery"
+   ],
+   "from": [
+    0,
+    1.6,
+    0.08
+   ],
+   "to": [
+    0,
+    1.02,
+    0.1
+   ],
+   "color": "#8ec5ff",
+   "note": "뇌하수체 뒤엽에서 혈액으로 나와 온몸을 돈다.",
+   "kind": "blood"
+  }
+ },
+ "body_owned": [
+  "heart",
+  "kidneys",
+  "adrenals",
+  "liver",
+  "lungs",
+  "pituitary",
+  "arteries",
+  "veins"
+ ],
+ "source": "BodyParts3D 4.0 (Database Center for Life Science), PART-OF tree, derived GLB (tools/asset-processing) + Z-Anatomy(허파엽·자율신경)",
+ "license": "CC-BY-4.0 + CC-BY-SA-4.0(Z-Anatomy 파일)",
+ "credits": "3D 모델: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (변형: 파트 결합·단위·축 변환·재질) · 허파엽·자율신경: Z-Anatomy CC BY-SA 4.0 · 상세 모형: NURSE FLOW 절차 모델(교육용 개념 모델)",
+ "assets": [
+  {
+   "asset_id": "bp3d-cv-heart",
+   "url": "assets/anatomy/cardiovascular/heart.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-aorta",
+   "url": "assets/anatomy/cardiovascular/aorta.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-vena-cava",
+   "url": "assets/anatomy/cardiovascular/vena-cava.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-pulmonary-vessels",
+   "url": "assets/anatomy/cardiovascular/pulmonary-vessels.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-systemic-vessels",
+   "url": "assets/anatomy/cardiovascular/systemic-vessels.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-heart-v2-regions",
+   "url": "assets/anatomy/cardiovascular/heart-v2-ventricle-regions.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cv-heart-v2-valves-rig",
+   "url": "assets/anatomy/cardiovascular/heart-v2-valves-rig.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-urinary-whole",
+   "url": "assets/anatomy/library/urinary/bp3d-urinary-whole.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-endocrine-whole",
+   "url": "assets/anatomy/library/endocrine/bp3d-endocrine-whole.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-digestive-abdomen",
+   "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "za-resp-lung-lobes",
+   "url": "assets/anatomy/respiratory/za-lung-lobes.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck-brain-left",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-left.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck-brain-right1",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-right1.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-nervous-head-neck-brain-mid",
+   "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-mid.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "za-nervous-peripheral",
+   "url": "assets/anatomy/library/za/za-nervous-peripheral.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-abdomen-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-arteries.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-abdomen-arteries-composite",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-arteries-composite.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-abdomen-veins",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-abdomen-veins.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "bp3d-cardiovascular-head-neck-arteries",
+   "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-head-neck-arteries.glb",
+   "load": "initial"
+  },
+  {
+   "asset_id": "micro-fu-renal-corpuscle",
+   "url": "assets/anatomy/micro/functional-units/fu.renal_corpuscle.glb",
+   "load": "initial",
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-adrenal-cortex",
+   "url": "assets/anatomy/micro/functional-units/fu.adrenal_cortex.glb",
+   "load": "initial",
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    34,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-nephron",
+   "url": "assets/anatomy/micro/functional-units/fu.nephron.glb",
+   "load": "initial",
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    38,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-pituitary",
+   "url": "assets/anatomy/micro/functional-units/fu.pituitary.glb",
+   "load": "initial",
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    42,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-vessel-walls",
+   "url": "assets/anatomy/micro/functional-units/fu.vessel_walls.glb",
+   "load": "initial",
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    46,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "heart",
+   "name_ko": "심장",
+   "name_en": "Heart",
+   "groups": [
+    "heart"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "heart_internal",
+   "name_ko": "심장 내부 구조",
+   "name_en": "Heart internal",
+   "groups": [
+    "heart_internal"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "valves",
+   "name_ko": "심장판막",
+   "name_en": "Cardiac valves",
+   "groups": [
+    "valves"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "arteries",
+   "name_ko": "주요 동맥",
+   "name_en": "Major arteries",
+   "groups": [
+    "arteries"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "veins",
+   "name_ko": "주요 정맥",
+   "name_en": "Major veins",
+   "groups": [
+    "veins"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "arteries_branch",
+   "name_ko": "동맥 가지 (목·팔·다리)",
+   "name_en": "Arterial branches (neck, arm, leg)",
+   "groups": [
+    "arteries_branch"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "veins_branch",
+   "name_ko": "정맥 가지 (목·팔·다리)",
+   "name_en": "Venous tributaries (neck, arm, leg)",
+   "groups": [
+    "veins_branch"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "labels",
+   "name_ko": "해부학 라벨",
+   "name_en": "Labels",
+   "kind": "overlay",
+   "visible": true
+  },
+  {
+   "id": "anchors",
+   "name_ko": "Anchor Point",
+   "name_en": "Anchors",
+   "kind": "overlay",
+   "visible": false
+  },
+  {
+   "id": "bp_organ",
+   "name_ko": "장기",
+   "name_en": "Organs",
+   "groups": [
+    "bp_organ"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "bp_brain",
+   "name_ko": "뇌줄기·시상하부·뇌하수체",
+   "name_en": "Brainstem",
+   "groups": [
+    "bp_brain"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "bp_nerve",
+   "name_ko": "자율신경",
+   "name_en": "Autonomic nerves",
+   "groups": [
+    "bp_nerve"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "bp_artery",
+   "name_ko": "배·목 동맥",
+   "name_en": "Arteries",
+   "groups": [
+    "bp_artery"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "bp_vein",
+   "name_ko": "배 정맥",
+   "name_en": "Veins",
+   "groups": [
+    "bp_vein"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "bp_detail",
+   "name_ko": "상세 모형",
+   "name_en": "Detail models",
+   "groups": [
+    "bp_detail"
+   ],
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "bp_hidden",
+   "name_ko": "쓰지 않음",
+   "name_en": "Hidden",
+   "groups": [
+    "bp_hidden"
+   ],
+   "visible": false,
+   "opacity": 1
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0.42,
+   1.36,
+   0.72
+  ],
+  "target": [
+   0.01,
+   1.2,
+   0.11
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체 보기",
+   "targets": [
+    "cv.heart"
+   ],
+   "direction": "front"
+  }
+ ],
+ "labels": {
+  "default_mode": "both",
+  "default_scope": "major",
+  "major": []
+ },
+ "generator": "tools/content/make_body_scene.py"
+}

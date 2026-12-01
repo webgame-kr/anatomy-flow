@@ -55,6 +55,7 @@ export function createLearningMode(id = 'guide') {
           text: ask || (show ? `${c.ko}` : '다음 구조의 이름은?'),
           answer: show ? (answerText(c.question) || `${c.ko}${c.en && c.en !== c.ko ? ` · ${c.en}` : ''}`) : '',
           question: c.question || null,
+          tip: mode === 'guide' ? c.hint || '' : '',
           status: c.verification_status,
           seen: c.seen,
         });

@@ -21,11 +21,8 @@ const BUSY_STATES = ['transitioning', 'checking', 'loading'];
 export function createPhysiologyMonitor({ game, mode, engine, container, log = () => {}, onLockChange = () => {} }) {
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const btn = (label, fn, cls = '') => { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); return b; };
-  const st = { tab: 'state', collapsed: false, ctx: 'mechanism', running: false, paused: false, speed: 1, steps: [], warnings: [], errors: [], drawn: '' };
-  // 좁은 화면이나 좁은 3D 영역에서는 접어 둔다 (3D 모델을 가리지 않게). 머리글을 누르면 펼친다
-  if (typeof window !== 'undefined' && window.matchMedia) st.collapsed = window.matchMedia('(max-width: 720px)').matches;
-  if (container.parentElement && container.parentElement.clientWidth && container.parentElement.clientWidth < 560) st.collapsed = true;
-
+  const st = { tab: 'state', collapsed: true,      // STEP 06-C: 3D를 가리지 않게 접어 둔다. 접힌 동안에는 바뀐 값만 작은 칩으로 보인다
+    ctx: 'mechanism', running: false, paused: false, speed: 1, steps: [], warnings: [], errors: [], drawn: '' };
   container.innerHTML = '';
   const head = el('button', 'cc-head ph-head');
   head.type = 'button';
@@ -33,7 +30,8 @@ export function createPhysiologyMonitor({ game, mode, engine, container, log = (
   const tabs = el('div', 'row btns ph-tabs');
   const body = el('div', 'ph-body');
   const foot = el('p', 'note ph-foot');
-  container.append(head, tabs, body, foot);
+  const chips = el('div', 'ph-chips');
+  container.append(head, chips, tabs, body, foot);
 
   const phys = () => game.physiology;
   const conf = () => (game.lesson && game.lesson.physiology) || null;
@@ -332,6 +330,13 @@ export function createPhysiologyMonitor({ game, mode, engine, container, log = (
     const p = phys();
     container.classList.toggle('collapsed', st.collapsed);
     head.textContent = `생리 상태 (교육용 모델)${p.context !== 'mechanism' ? ` · ${p.context === 'experiment' ? '자유 실험' : '자동 관찰'}` : ''} ${st.collapsed ? '▸' : '▾'}`;
+    chips.innerHTML = '';
+    chips.hidden = !st.collapsed;
+    if (st.collapsed) {
+      const hide = hiddenVars();
+      const changed = p.vars.filter((v) => !hide.has(v.variable_id) && v.level !== 0 && v.level !== '0' && v.level !== undefined).slice(0, 5);
+      for (const v of changed) { const c = el('span', `ph-chip2 lv${v.level}`, `${v.name_ko} ${ARROW[v.level] ?? ''}`); c.title = `${v.name_ko}: ${LEVEL_KO[v.level] || ''} (교육용 상대 상태)`; chips.appendChild(c); }
+    }
     renderTabs();
     body.innerHTML = '';
     if (!st.collapsed) {

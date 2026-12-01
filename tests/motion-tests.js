@@ -391,6 +391,34 @@ export async function run({ log = console.log } = {}) {
     check('취소된 이동 뒤 스케일 전환 건너뜀, 단독 전환은 실행', scaleCalls === 1 && sum.skipped === 1 && sum2.applied === 1, `scale 호출 ${scaleCalls}, skipped ${sum.skipped}`);
   }
 
+  // 14. (STEP 07) 프레임 시간의 합이 이동 시간과 거의 같아도 끝 Checkpoint에서 멈춘다 (30·60Hz에서 실제로 지나친 결함)
+  {
+    let bad = 0;
+    let n = 0;
+    let other = 0;
+    for (const hz of [30, 60, 72, 120]) {
+      for (let k = 1; k <= 60; k += 1) {
+        const r = rig();
+        const L = 0.01 + k * 0.00137;
+        r.paths.load({ paths: [
+          { path_id: 'p1', curve_type: 'linear', links: [{ to: 'p2' }], points: [{ position: [0, 0, 0] }, { position: [L, 0, 0] }], checkpoints: [{ checkpoint_id: 'mid', path_progress: 0.45, stop_on_arrival: true }, { checkpoint_id: 'end', path_progress: 1, stop_on_arrival: true }] },
+          { path_id: 'p2', curve_type: 'linear', points: [{ position: [L, 0, 0] }, { position: [L * 2, 0, 0] }] }] });
+        r.actors.create({ actor_id: 'a', actor_type: 'custom', speed: 1 });
+        r.motion.setPath('a', 'p1');
+        for (const cp of ['mid', 'end']) { r.motion.moveToCheckpoint('a', cp, { duration: 1800 }); runUntil(r, 'a', 1 / hz, 2000); }
+        n += 1;
+        const a = r.actors.get('a');
+        if (a.path_id !== 'p1' || a.movement_state !== 'waiting_at_checkpoint') bad += 1;
+        // 끝점에서 거의 0만큼 모자란 자리(부동소수 오차)에서 다시 시작
+        r.motion.setPath('a', 'p1', { distance: L * 0.5 });
+        r.motion.moveToCheckpoint('a', 'end', { speed: 1 });
+        r.motion.tick(L * 0.5 - 5e-13);
+        if (a.path_id !== 'p1' || a.movement_state !== 'waiting_at_checkpoint') other += 1;
+      }
+    }
+    check('이동 시간과 프레임이 딱 맞아도 끝 Checkpoint에서 정지', bad === 0 && other === 0, `${n}번 중 지나침 ${bad}, 오차 자리 ${other}`);
+  }
+
   const passed = results.filter((x) => x.ok).length;
   log(`결과: ${passed}/${results.length} 통과`);
   return { passed, total: results.length, results };

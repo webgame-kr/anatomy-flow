@@ -85,3 +85,14 @@ CLINICAL_FLOW이면 purpose · contraindications · cautions · supplies · anat
 | restore_previous_view | `insert`(장기를 보여 준 뒤 항상 되돌아옴) |
 
 확대 모형 콘텐츠는 `models`(모형 → 장기)만 있으면 전신 시작·장기 사이 이동·복귀가 자동으로 만들어진다.
+
+
+## 9. 대표 콘텐츠 칸 (STEP 07)
+
+| 칸 | 뜻 |
+|---|---|
+| 노드 `variants.memory`·`variants.reasoning` | 모드별 문제. `prompt`, `reason_prompt`, `accepted_answers`, `hint`, `question`, `explanation`, `lecture_check`. 적지 않은 칸은 기본 노드 값 |
+| Edge `pre_timeline_id` | 이동 앞에 끝나야 하는 타임라인(판막 열림). 실패하면 이동하지 않음 |
+| `sections[{id, title, node}]` | 구간 표시줄 |
+| `scenes[{title, node}]` | 끝난 뒤 다시 볼 장면 |
+| `hud` | 화면에 보일 상태(판막 등). 가이드 모드에서만 |

@@ -1,0 +1,1002 @@
+{
+ "version": 1,
+ "description": "STEP 07 대표 콘텐츠 미세 장면(CONCEPTUAL). capillary-scenes.json을 바탕으로 호흡막 모형과 세동맥·세정맥을 더했다.",
+ "generator": "tools/content/make_flagship.py",
+ "scenes": [
+  {
+   "scene_id": "micro.pulmonary",
+   "level": "TISSUE",
+   "mode": "pulmonary",
+   "title_ko": "폐포와 폐 모세혈관 (개념 모델)",
+   "verification_status": "CONCEPTUAL",
+   "origin": [
+    40,
+    0,
+    0
+   ],
+   "backdrop_radius": 6,
+   "background": "#1b2030",
+   "unit_note": "1 장면 m ≈ 실제 130 µm. 적혈구(7.8 µm)·모세혈관 지름(약 10 µm)·폐포 지름(약 260 µm)의 상대 크기만 맞췄다.",
+   "magnification_note": "기관 장면보다 약 7,700배 확대. 기체 입자는 실제 분자보다 훨씬 크게 그렸다(보이게 하려는 표시).",
+   "notes": "해부 모델에 폐포·모세혈관이 없어 직접 만든 단순 형태다. 실제 폐포는 여러 모세혈관 그물에 둘러싸여 있고, 혈관 하나가 폐포를 감싸는 모양이 아니다.",
+   "actor_display_size": 0.06,
+   "follow": {
+    "distance": 0.32,
+    "height": 0.09,
+    "side": 0,
+    "smooth": 5
+   },
+   "view_direction": [
+    0,
+    0.15,
+    1
+   ],
+   "capillary": {
+    "radius": 0.04,
+    "color": "#d65a5a",
+    "points": [
+     [
+      -1.3329,
+      -0.5078,
+      0
+     ],
+     [
+      -0.9829,
+      -0.3578,
+      0.0
+     ],
+     [
+      -1.046,
+      0.0,
+      0.0
+     ],
+     [
+      -0.9829,
+      0.3578,
+      0.0
+     ],
+     [
+      -0.8013,
+      0.6724,
+      0.0
+     ],
+     [
+      -0.523,
+      0.9059,
+      0.0
+     ],
+     [
+      -0.1816,
+      1.0301,
+      0.0
+     ],
+     [
+      0.1816,
+      1.0301,
+      0.0
+     ],
+     [
+      0.523,
+      0.9059,
+      0.0
+     ],
+     [
+      0.8013,
+      0.6724,
+      0.0
+     ],
+     [
+      0.9829,
+      0.3578,
+      0.0
+     ],
+     [
+      1.046,
+      0.0,
+      0.0
+     ],
+     [
+      0.9829,
+      -0.3578,
+      0.0
+     ],
+     [
+      1.3329,
+      -0.5078,
+      0
+     ]
+    ]
+   },
+   "structures": [
+    {
+     "id": "alveolus",
+     "label": "폐포",
+     "shape": "sphere",
+     "center": [
+      0,
+      0,
+      0
+     ],
+     "radius": 1.0,
+     "color": "#9fd3ff",
+     "opacity": 0.28
+    }
+   ],
+   "gases": [
+    {
+     "id": "o2",
+     "label": "O₂",
+     "color": "#4fc3f7",
+     "count": 16,
+     "size": 0.014,
+     "speed": 0.32,
+     "from": [
+      [
+       0.39,
+       0.6755,
+       0.02
+      ],
+      [
+       -0.39,
+       0.6755,
+       0.02
+      ]
+     ],
+     "to": [
+      [
+       0.523,
+       0.9059,
+       0.02
+      ],
+      [
+       -0.523,
+       0.9059,
+       0.02
+      ]
+     ],
+     "direction_ko": "폐포 → 혈액"
+    },
+    {
+     "id": "co2",
+     "label": "CO₂",
+     "color": "#ffb74d",
+     "count": 16,
+     "size": 0.014,
+     "speed": 0.32,
+     "from": [
+      [
+       0.4421,
+       0.948,
+       -0.02
+      ],
+      [
+       -0.6,
+       0.8568,
+       -0.02
+      ]
+     ],
+     "to": [
+      [
+       0.3296,
+       0.7069,
+       -0.02
+      ],
+      [
+       -0.4474,
+       0.6389,
+       -0.02
+      ]
+     ],
+     "direction_ko": "혈액 → 폐포"
+    }
+   ],
+   "labels": [
+    {
+     "text": "폐포 (공기)",
+     "position": [
+      0,
+      0.35,
+      0
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "폐 모세혈관",
+     "position": [
+      -1.0098,
+      0.583,
+      0.0
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "O₂ → 혈액",
+     "position": [
+      0.1181,
+      0.6697,
+      0.02
+     ],
+     "kind": "o2",
+     "guide_only": false
+    },
+    {
+     "text": "CO₂ → 폐포",
+     "position": [
+      -0.2329,
+      0.8693,
+      -0.02
+     ],
+     "kind": "co2",
+     "guide_only": false
+    },
+    {
+     "text": "들어옴 (폐동맥 쪽)",
+     "position": [
+      -1.3329,
+      -0.6278,
+      0
+     ],
+     "kind": "io",
+     "guide_only": true
+    },
+    {
+     "text": "나감 (심장 쪽으로)",
+     "position": [
+      1.3329,
+      -0.6278,
+      0
+     ],
+     "kind": "io",
+     "guide_only": true
+    },
+    {
+     "text": "제2형 폐포세포(표면활성물질)",
+     "position": [
+      -0.42,
+      -1.02,
+      0.4
+     ],
+     "kind": "struct",
+     "guide_only": true
+    }
+   ],
+   "path": {
+    "path_id": "micro.pcap",
+    "name_ko": "폐 모세혈관 (개념)",
+    "default_speed": 0.25,
+    "checkpoints": [
+     {
+      "checkpoint_id": "cp.pcap_in",
+      "path_progress": 0.0,
+      "stop_on_arrival": false,
+      "label": "모세혈관 입구 (폐동맥 쪽)",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.pcap_exchange",
+      "path_progress": 0.5,
+      "stop_on_arrival": true,
+      "label": "기체 교환 (폐포 옆)",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.pcap_out",
+      "path_progress": 1.0,
+      "stop_on_arrival": true,
+      "label": "모세혈관 출구",
+      "anatomical_id": null
+     }
+    ]
+   },
+   "models": [
+    {
+     "url": "assets/anatomy/micro/cells/cell.type2_pneumocyte.glb",
+     "position": [
+      -0.42,
+      -0.8,
+      0.38
+     ],
+     "size": 0.3,
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "scene_id": "micro.membrane",
+   "level": "FUNCTIONAL_UNIT",
+   "mode": "membrane",
+   "title_ko": "호흡막 (개념 모형)",
+   "verification_status": "CONCEPTUAL",
+   "origin": [
+    80,
+    0,
+    0
+   ],
+   "backdrop_radius": 7,
+   "background": "#182230",
+   "unit_note": "모형 두께·배열은 교육용이다(05-C 호흡막 모형).",
+   "magnification_note": "적혈구는 벽 두께와 견주어 실제보다 훨씬 작게 그렸다. 기체 알갱이 수·크기·속도는 실제가 아니다.",
+   "notes": "허파 안의 실제 위치에 맞춰 놓은 장면이 아니다. 위쪽이 폐포 공기, 아래쪽이 혈액이다. 적혈구는 혈액 공간을 벗어나지 않는다.",
+   "actor_display_size": 0.42,
+   "follow": {
+    "distance": 2.2,
+    "height": 0.4,
+    "side": 0,
+    "smooth": 4
+   },
+   "view_direction": [
+    0.28,
+    0.12,
+    1
+   ],
+   "capillary": {
+    "radius": 0.05,
+    "hidden": true,
+    "points": [
+     [
+      -1.35,
+      -0.46,
+      0.1
+     ],
+     [
+      -0.6,
+      -0.46,
+      0.1
+     ],
+     [
+      0,
+      -0.46,
+      0.1
+     ],
+     [
+      0.6,
+      -0.46,
+      0.1
+     ],
+     [
+      1.35,
+      -0.46,
+      0.1
+     ]
+    ]
+   },
+   "models": [
+    {
+     "url": "assets/anatomy/micro/functional-units/fu.respiratory_membrane.glb",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "hide": "rbc",
+     "opacity": {
+      "alveolar_air": 0.14,
+      "capillary_lumen": 0.2
+     }
+    }
+   ],
+   "structures": [],
+   "gases": [
+    {
+     "id": "o2",
+     "label": "O₂",
+     "color": "#4fc3f7",
+     "count": 22,
+     "size": 0.035,
+     "speed": 0.22,
+     "from": [
+      [
+       -1.1,
+       0.62,
+       0.15
+      ],
+      [
+       1.1,
+       0.62,
+       0.15
+      ]
+     ],
+     "to": [
+      [
+       -1.1,
+       -0.38,
+       0.12
+      ],
+      [
+       1.1,
+       -0.38,
+       0.12
+      ]
+     ],
+     "direction_ko": "폐포 → 혈액",
+     "to_actor": true
+    },
+    {
+     "id": "co2",
+     "label": "CO₂",
+     "color": "#ffb74d",
+     "count": 14,
+     "size": 0.035,
+     "speed": 0.22,
+     "from": [
+      [
+       -1.0,
+       -0.6,
+       -0.2
+      ],
+      [
+       1.2,
+       -0.6,
+       -0.2
+      ]
+     ],
+     "to": [
+      [
+       -1.0,
+       0.6,
+       -0.2
+      ],
+      [
+       1.2,
+       0.6,
+       -0.2
+      ]
+     ],
+     "direction_ko": "혈액 → 폐포"
+    }
+   ],
+   "labels": [
+    {
+     "text": "폐포 공기",
+     "position": [
+      -1.5,
+      0.45,
+      0.9
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "표면활성물질 · 제1형 폐포세포 · 바닥막 · 모세혈관 내피",
+     "position": [
+      0.2,
+      0.06,
+      1.02
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "혈액(모세혈관 속)",
+     "position": [
+      -1.5,
+      -0.7,
+      0.9
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "O₂ 들어옴",
+     "position": [
+      1.45,
+      0.25,
+      0.3
+     ],
+     "kind": "o2"
+    },
+    {
+     "text": "CO₂ 나감",
+     "position": [
+      1.45,
+      -0.25,
+      -0.2
+     ],
+     "kind": "co2"
+    }
+   ],
+   "path": {
+    "path_id": "micro.mem",
+    "name_ko": "호흡막 옆 혈액 공간 (개념)",
+    "default_speed": 0.5,
+    "checkpoints": [
+     {
+      "checkpoint_id": "cp.mem_in",
+      "path_progress": 0.0,
+      "stop_on_arrival": false,
+      "label": "들어옴",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.mem_exchange",
+      "path_progress": 0.5,
+      "stop_on_arrival": true,
+      "label": "교환",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.mem_out",
+      "path_progress": 1.0,
+      "stop_on_arrival": true,
+      "label": "나감",
+      "anatomical_id": null
+     }
+    ]
+   }
+  },
+  {
+   "scene_id": "micro.systemic",
+   "level": "TISSUE",
+   "mode": "systemic",
+   "title_ko": "조직 미세순환: 세동맥 · 모세혈관 · 세정맥 (개념 모델)",
+   "verification_status": "CONCEPTUAL",
+   "origin": [
+    60,
+    0,
+    0
+   ],
+   "backdrop_radius": 6,
+   "background": "#221d24",
+   "unit_note": "1 장면 m ≈ 실제 130 µm. 적혈구·모세혈관·세포(약 20 µm)의 상대 크기만 맞췄다.",
+   "magnification_note": "기관 장면보다 약 7,700배 확대. 기체 입자는 실제 분자보다 훨씬 크게 그렸다.",
+   "notes": "특정 장기의 조직이 아니라 온몸 조직의 미세순환을 단순화한 개념 형태다. 굵기 비율·세포 배열은 교육용이다. 적혈구는 혈관 벽을 지나가지 않는다.",
+   "actor_display_size": 0.06,
+   "follow": {
+    "distance": 0.32,
+    "height": 0.09,
+    "side": 0,
+    "smooth": 5
+   },
+   "view_direction": [
+    0,
+    0.2,
+    1
+   ],
+   "capillary": {
+    "radius": 0.05,
+    "color": "#d65a5a",
+    "points": [
+     [
+      -2.1,
+      0.1,
+      0
+     ],
+     [
+      -1.6,
+      0.08,
+      0
+     ],
+     [
+      -1.2,
+      0.02,
+      0
+     ],
+     [
+      -0.8,
+      0.0,
+      0
+     ],
+     [
+      -0.3,
+      0.04,
+      0
+     ],
+     [
+      0.3,
+      -0.03,
+      0
+     ],
+     [
+      0.8,
+      0.0,
+      0
+     ],
+     [
+      1.2,
+      -0.02,
+      0
+     ],
+     [
+      1.6,
+      -0.06,
+      0
+     ],
+     [
+      2.1,
+      -0.1,
+      0
+     ]
+    ],
+    "radii": [
+     0.16,
+     0.15,
+     0.1,
+     0.055,
+     0.05,
+     0.05,
+     0.055,
+     0.09,
+     0.14,
+     0.16
+    ],
+    "endothelium": true,
+    "muscle_to": 0.17
+   },
+   "structures": [
+    {
+     "id": "tissue_cells",
+     "label": "조직 세포",
+     "shape": "cells",
+     "color": "#c9a3d9",
+     "opacity": 0.85,
+     "cells": [
+      {
+       "center": [
+        -1.0,
+        0.27,
+        0.0
+       ],
+       "size": [
+        0.17,
+        0.13,
+        0.15
+       ]
+      },
+      {
+       "center": [
+        -0.6,
+        0.37,
+        0.0
+       ],
+       "size": [
+        0.17,
+        0.13,
+        0.15
+       ]
+      },
+      {
+       "center": [
+        -0.2,
+        0.27,
+        0.0
+       ],
+       "size": [
+        0.17,
+        0.13,
+        0.15
+       ]
+      },
+      {
+       "center": [
+        0.2,
+        0.37,
+        0.0
+       ],
+       "size": [
+        0.17,
+        0.13,
+        0.15
+       ]
+      },
+      {
+       "center": [
+        0.6,
+        0.27,
+        0.0
+       ],
+       "size": [
+        0.17,
+        0.13,
+        0.15
+       ]
+      },
+      {
+       "center": [
+        1.0,
+        0.37,
+        0.0
+       ],
+       "size": [
+        0.17,
+        0.13,
+        0.15
+       ]
+      },
+      {
+       "center": [
+        -0.8,
+        -0.36,
+        0.02
+       ],
+       "size": [
+        0.16,
+        0.12,
+        0.14
+       ]
+      },
+      {
+       "center": [
+        -0.4,
+        -0.28,
+        0.02
+       ],
+       "size": [
+        0.16,
+        0.12,
+        0.14
+       ]
+      },
+      {
+       "center": [
+        0.0,
+        -0.36,
+        0.02
+       ],
+       "size": [
+        0.16,
+        0.12,
+        0.14
+       ]
+      },
+      {
+       "center": [
+        0.4,
+        -0.28,
+        0.02
+       ],
+       "size": [
+        0.16,
+        0.12,
+        0.14
+       ]
+      },
+      {
+       "center": [
+        0.8,
+        -0.36,
+        0.02
+       ],
+       "size": [
+        0.16,
+        0.12,
+        0.14
+       ]
+      },
+      {
+       "center": [
+        1.2,
+        -0.28,
+        0.02
+       ],
+       "size": [
+        0.16,
+        0.12,
+        0.14
+       ]
+      }
+     ]
+    }
+   ],
+   "gases": [
+    {
+     "id": "o2",
+     "label": "O₂",
+     "color": "#4fc3f7",
+     "count": 14,
+     "size": 0.014,
+     "speed": 0.32,
+     "from": [
+      [
+       -0.6,
+       0.02,
+       0.03
+      ],
+      [
+       0.6,
+       0.02,
+       0.03
+      ]
+     ],
+     "to": [
+      [
+       -0.6,
+       0.27,
+       0.03
+      ],
+      [
+       0.6,
+       0.27,
+       0.03
+      ]
+     ],
+     "direction_ko": "혈액 → 조직"
+    },
+    {
+     "id": "co2",
+     "label": "CO₂",
+     "color": "#ffb74d",
+     "count": 14,
+     "size": 0.014,
+     "speed": 0.32,
+     "from": [
+      [
+       -0.6,
+       -0.27,
+       0.03
+      ],
+      [
+       0.6,
+       -0.27,
+       0.03
+      ]
+     ],
+     "to": [
+      [
+       -0.6,
+       -0.02,
+       0.03
+      ],
+      [
+       0.6,
+       -0.02,
+       0.03
+      ]
+     ],
+     "direction_ko": "조직 → 혈액"
+    },
+    {
+     "id": "glucose",
+     "label": "포도당",
+     "color": "#b7e08a",
+     "count": 8,
+     "size": 0.018,
+     "speed": 0.2,
+     "from": [
+      [
+       -0.5,
+       0.02,
+       -0.03
+      ],
+      [
+       0.5,
+       0.02,
+       -0.03
+      ]
+     ],
+     "to": [
+      [
+       -0.5,
+       0.26,
+       -0.05
+      ],
+      [
+       0.5,
+       0.3,
+       -0.05
+      ]
+     ],
+     "direction_ko": "혈액 → 조직"
+    }
+   ],
+   "labels": [
+    {
+     "text": "조직세포",
+     "position": [
+      0,
+      0.56,
+      0
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "세동맥",
+     "position": [
+      -1.75,
+      0.34,
+      0
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "모세혈관",
+     "position": [
+      0,
+      -0.14,
+      0.05
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "세정맥",
+     "position": [
+      1.75,
+      0.18,
+      0
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "조직액(세포 사이)",
+     "position": [
+      0.55,
+      0.16,
+      0.2
+     ],
+     "kind": "struct",
+     "guide_only": true
+    },
+    {
+     "text": "O₂·포도당 → 조직",
+     "position": [
+      1.0,
+      0.36,
+      0.03
+     ],
+     "kind": "o2"
+    },
+    {
+     "text": "CO₂ → 혈액",
+     "position": [
+      1.0,
+      -0.22,
+      0.03
+     ],
+     "kind": "co2"
+    }
+   ],
+   "path": {
+    "path_id": "micro.scap",
+    "name_ko": "조직 모세혈관 (개념)",
+    "default_speed": 0.25,
+    "checkpoints": [
+     {
+      "checkpoint_id": "cp.scap_in",
+      "path_progress": 0.0,
+      "stop_on_arrival": false,
+      "label": "모세혈관 입구 (동맥 쪽)",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.arteriole",
+      "path_progress": 0.16,
+      "stop_on_arrival": true,
+      "label": "세동맥",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.scap_exchange",
+      "path_progress": 0.5,
+      "stop_on_arrival": true,
+      "label": "모세혈관",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.venule",
+      "path_progress": 0.86,
+      "stop_on_arrival": true,
+      "label": "세정맥",
+      "anatomical_id": null
+     },
+     {
+      "checkpoint_id": "cp.scap_out",
+      "path_progress": 1.0,
+      "stop_on_arrival": true,
+      "label": "나감",
+      "anatomical_id": null
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,29 +1,299 @@
 {
  "note": "STEP 06: 콘텐츠 분류 정보(직접 작성). 모델·자료·문제 종류·검증 상태는 content_factory.py가 콘텐츠에서 읽는다. difficulty: 1 기초, 2 기전, 3 통합·임상",
  "lessons": {
-  "cv.blood_circulation": {"chapter": "순환", "mechanisms": ["mx.A_circulation"], "flow_types": ["ROUTE_FLOW"], "difficulty": 1, "subjects": ["해부학", "생리학"], "prerequisites": [], "visual": "MULTISCALE_INTERACTIVE"},
-  "cv.cardiac_cycle": {"chapter": "순환", "mechanisms": ["cv.cardiac_cycle"], "flow_types": ["STATE_FLOW", "PARALLEL_FLOW"], "difficulty": 2, "subjects": ["생리학"], "prerequisites": ["cv.blood_circulation"], "visual": "CONCEPTUAL_3D"},
-  "cv.hemodynamics": {"chapter": "혈압", "mechanisms": ["cv.hemodynamics"], "flow_types": ["CAUSAL_FLOW", "INTERACTIVE_SIMULATION"], "difficulty": 2, "subjects": ["생리학", "성인간호학"], "prerequisites": ["cv.cardiac_cycle"], "visual": "STATE_INTERACTIVE"},
-  "cv.baroreflex": {"chapter": "혈압", "mechanisms": ["cv.baroreflex"], "flow_types": ["FEEDBACK_FLOW", "CAUSAL_FLOW"], "difficulty": 2, "subjects": ["생리학"], "prerequisites": ["cv.hemodynamics"], "visual": "STATE_INTERACTIVE"},
-  "cv.raas": {"chapter": "혈압", "mechanisms": ["mx.F_raas"], "flow_types": ["FEEDBACK_FLOW", "CAUSAL_FLOW"], "difficulty": 2, "subjects": ["생리학", "약리학"], "prerequisites": ["cv.hemodynamics"], "visual": "STATE_INTERACTIVE"},
-  "mx.gas_exchange": {"chapter": "호흡", "flow_types": ["ROUTE_FLOW", "STATE_FLOW"], "difficulty": 1, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.glucose_absorption": {"chapter": "소화", "flow_types": ["ROUTE_FLOW", "MOLECULAR_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.insulin": {"chapter": "내분비", "flow_types": ["MOLECULAR_FLOW", "FEEDBACK_FLOW"], "difficulty": 2, "prerequisites": ["mx.glucose_absorption"], "visual": "ANIMATED_3D"},
-  "mx.urine_formation": {"chapter": "비뇨", "flow_types": ["ROUTE_FLOW", "MOLECULAR_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.micturition": {"chapter": "비뇨", "flow_types": ["CAUSAL_FLOW", "STATE_FLOW", "FEEDBACK_FLOW"], "difficulty": 2, "prerequisites": ["mx.urine_formation"], "visual": "ANIMATED_3D"},
-  "mx.lymph": {"chapter": "림프·면역", "flow_types": ["ROUTE_FLOW"], "difficulty": 1, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.muscle_contraction": {"chapter": "근육", "flow_types": ["MOLECULAR_FLOW", "CAUSAL_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.wound_healing": {"chapter": "상처", "flow_types": ["STATE_FLOW", "PATHOLOGY_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.atherosclerosis": {"chapter": "순환", "flow_types": ["PATHOLOGY_FLOW", "STATE_FLOW"], "difficulty": 2, "prerequisites": ["cv.blood_circulation"], "visual": "ANIMATED_3D"},
-  "mx.hearing": {"chapter": "감각", "flow_types": ["ROUTE_FLOW", "CAUSAL_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.vision_balance": {"chapter": "감각", "flow_types": ["ROUTE_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.bbb": {"chapter": "신경", "flow_types": ["MOLECULAR_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.endocytosis": {"chapter": "세포", "flow_types": ["MOLECULAR_FLOW", "ROUTE_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.growth_plate": {"chapter": "골격", "flow_types": ["STATE_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.pituitary_axis": {"chapter": "내분비", "flow_types": ["FEEDBACK_FLOW", "CAUSAL_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "mx.reproduction": {"chapter": "생식", "flow_types": ["ROUTE_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"},
-  "cl.urinary_catheter": {"chapter": "배뇨 간호", "flow_types": ["CLINICAL_FLOW", "CAUSAL_FLOW"], "difficulty": 3, "prerequisites": ["mx.micturition"], "visual": "ANIMATED_3D"},
-  "rx.antihypertensive": {"chapter": "혈압", "flow_types": ["CAUSAL_FLOW", "MOLECULAR_FLOW", "FEEDBACK_FLOW", "INTERACTIVE_SIMULATION"], "difficulty": 3, "prerequisites": ["cv.hemodynamics", "cv.raas"], "visual": "STATE_INTERACTIVE"},
-  "mx.inflammation": {"chapter": "상처", "flow_types": ["PARALLEL_FLOW", "PATHOLOGY_FLOW", "CAUSAL_FLOW"], "difficulty": 2, "prerequisites": [], "visual": "ANIMATED_3D"}
+  "cv.blood_circulation": {
+   "chapter": "순환",
+   "mechanisms": [
+    "mx.A_circulation"
+   ],
+   "flow_types": [
+    "ROUTE_FLOW",
+    "CAUSAL_FLOW",
+    "STATE_FLOW"
+   ],
+   "difficulty": 1,
+   "subjects": [
+    "해부학",
+    "생리학",
+    "성인간호학",
+    "건강사정"
+   ],
+   "prerequisites": [],
+   "visual": "MULTISCALE_INTERACTIVE"
+  },
+  "cv.cardiac_cycle": {
+   "chapter": "순환",
+   "mechanisms": [
+    "cv.cardiac_cycle"
+   ],
+   "flow_types": [
+    "STATE_FLOW",
+    "PARALLEL_FLOW"
+   ],
+   "difficulty": 2,
+   "subjects": [
+    "생리학"
+   ],
+   "prerequisites": [
+    "cv.blood_circulation"
+   ],
+   "visual": "CONCEPTUAL_3D"
+  },
+  "cv.hemodynamics": {
+   "chapter": "혈압",
+   "mechanisms": [
+    "cv.hemodynamics"
+   ],
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "INTERACTIVE_SIMULATION"
+   ],
+   "difficulty": 2,
+   "subjects": [
+    "생리학",
+    "성인간호학"
+   ],
+   "prerequisites": [
+    "cv.cardiac_cycle"
+   ],
+   "visual": "STATE_INTERACTIVE"
+  },
+  "cv.baroreflex": {
+   "chapter": "혈압",
+   "mechanisms": [
+    "cv.baroreflex"
+   ],
+   "flow_types": [
+    "FEEDBACK_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 2,
+   "subjects": [
+    "생리학"
+   ],
+   "prerequisites": [
+    "cv.hemodynamics"
+   ],
+   "visual": "STATE_INTERACTIVE"
+  },
+  "cv.raas": {
+   "chapter": "혈압",
+   "mechanisms": [
+    "mx.F_raas"
+   ],
+   "flow_types": [
+    "FEEDBACK_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 2,
+   "subjects": [
+    "생리학",
+    "약리학"
+   ],
+   "prerequisites": [
+    "cv.hemodynamics"
+   ],
+   "visual": "STATE_INTERACTIVE"
+  },
+  "mx.gas_exchange": {
+   "chapter": "호흡",
+   "flow_types": [
+    "ROUTE_FLOW",
+    "STATE_FLOW"
+   ],
+   "difficulty": 1,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.glucose_absorption": {
+   "chapter": "소화",
+   "flow_types": [
+    "ROUTE_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.insulin": {
+   "chapter": "내분비",
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [
+    "mx.glucose_absorption"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.urine_formation": {
+   "chapter": "비뇨",
+   "flow_types": [
+    "ROUTE_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.micturition": {
+   "chapter": "비뇨",
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "STATE_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [
+    "mx.urine_formation"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.lymph": {
+   "chapter": "림프·면역",
+   "flow_types": [
+    "ROUTE_FLOW"
+   ],
+   "difficulty": 1,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.muscle_contraction": {
+   "chapter": "근육",
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.wound_healing": {
+   "chapter": "상처",
+   "flow_types": [
+    "STATE_FLOW",
+    "PATHOLOGY_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.atherosclerosis": {
+   "chapter": "순환",
+   "flow_types": [
+    "PATHOLOGY_FLOW",
+    "STATE_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [
+    "cv.blood_circulation"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.hearing": {
+   "chapter": "감각",
+   "flow_types": [
+    "ROUTE_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.vision_balance": {
+   "chapter": "감각",
+   "flow_types": [
+    "ROUTE_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.bbb": {
+   "chapter": "신경",
+   "flow_types": [
+    "MOLECULAR_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.endocytosis": {
+   "chapter": "세포",
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "ROUTE_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.growth_plate": {
+   "chapter": "골격",
+   "flow_types": [
+    "STATE_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.pituitary_axis": {
+   "chapter": "내분비",
+   "flow_types": [
+    "FEEDBACK_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mx.reproduction": {
+   "chapter": "생식",
+   "flow_types": [
+    "ROUTE_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "cl.urinary_catheter": {
+   "chapter": "배뇨 간호",
+   "flow_types": [
+    "CLINICAL_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 3,
+   "prerequisites": [
+    "mx.micturition"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.antihypertensive": {
+   "chapter": "혈압",
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW",
+    "INTERACTIVE_SIMULATION"
+   ],
+   "difficulty": 3,
+   "prerequisites": [
+    "cv.hemodynamics",
+    "cv.raas"
+   ],
+   "visual": "STATE_INTERACTIVE"
+  },
+  "mx.inflammation": {
+   "chapter": "상처",
+   "flow_types": [
+    "PARALLEL_FLOW",
+    "PATHOLOGY_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  }
  }
 }

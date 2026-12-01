@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "scene_id": "anatomy_regulation",
+ "scale_note": "적혈구는 보이도록 크게 그린 표시다.",
+ "actors": [
+  {
+   "actor_id": "rbc_01",
+   "actor_type": "red_blood_cell",
+   "model_id": "rbc",
+   "name": "적혈구 (교육용 확대)",
+   "display_size": 0.003,
+   "path_id": "cv.aorta",
+   "speed": 0.02,
+   "rotation_mode": "tangent",
+   "biological_state": {
+    "oxygenation": "oxygenated"
+   }
+  }
+ ]
+}
