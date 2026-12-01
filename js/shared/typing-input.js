@@ -15,7 +15,7 @@ export function setupTyping(input, button, { onSubmit, onAutoCheck }) {
     // 조합 중에 Enter를 눌렀다면, 조합이 끝난 값으로 한 번만 제출한다
     if (enterDuringComposition) {
       enterDuringComposition = false;
-      setTimeout(fire, 0);
+      setTimeout(() => fire(), 0);
     } else {
       setTimeout(autoCheck, 0);
     }
@@ -36,15 +36,17 @@ export function setupTyping(input, button, { onSubmit, onAutoCheck }) {
     autoCheck();
   });
 
-  button.addEventListener('click', () => {
+  button.addEventListener('click', (e) => {
     // 버튼을 누르면 입력창 조합이 먼저 끝나므로 한 박자 뒤에 제출
-    setTimeout(fire, 0);
+    const at = e.timeStamp;
+    setTimeout(() => fire(at), 0);
   });
 
-  function fire() {
+  function fire(at) {
     if (locked || composing) return;
-    const now = performance.now();
-    if (now - lastSubmit < 200) return;   // Enter 이벤트가 겹쳐 들어오는 브라우저 대비
+    // Enter 이벤트가 겹쳐 들어오는 브라우저 대비. 화면이 잠깐 멈췄다 풀릴 때 다음 제출까지 버리지 않도록 실제 입력 시각으로 잰다
+    const now = at || performance.now();
+    if (now - lastSubmit < 200) return;
     lastSubmit = now;
     onSubmit(input.value);
   }

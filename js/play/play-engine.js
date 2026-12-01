@@ -28,6 +28,8 @@ import { createAnimationKit } from '../animation/animation-kit.js';
 import { createSignalManager } from '../physiology/signal-manager.js';
 import { createParticleEngine } from '../particles/particle-engine.js';
 import { createVisualKit } from '../visual/visual-kit.js';
+import { createBodyStage } from './body-stage.js';
+import { createCameraDirector } from './camera-director.js';
 import { createQualityManager } from '../engine/quality-manager.js';
 import { createPerformanceMonitor } from '../engine/performance-monitor.js';
 
@@ -50,6 +52,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
       if (e.labels) e.labels.update();
       for (const m of e.micro) m.tick(dt, camera);
       viewTick(dt);
+      e.director.tick(dt);     // STEP 06-B: 전신 무대·구조 가시성
       conceptLabelsTick();
     },
     onStats: (s) => { e.stats = s; onStats(s); },
@@ -91,7 +94,8 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.micro = [];
   e.scale = createScaleManager({
     camera: e.camera, actors: e.kit.actors, motion: e.kit.motion, paths: e.kit.paths, overlay: fadeEl, log,
-    hooks: { onChanged: (id, spec) => { if (e.labels) e.labels.setVisible(spec.level === 'ORGAN' && e.userLabels !== false); } },
+    hooks: { beforeFade: (cmd, spec) => e.director.beforeScale(cmd, spec), entered: (spec, box, dir) => e.director.scaleEntered(spec, box, dir),
+      onChanged: (id, spec) => { if (e.labels) e.labels.setVisible(spec.level === 'ORGAN' && e.userLabels !== false); } },
   });
   // STEP 04-B: 애니메이션·타임라인·구조 상태. 실제 모델 대상(anatomical_id)은 Anatomy Manager로 풀어 준다
   const resolveAny = (t) => (e.registry.has(t) ? [t] : (e.manager ? e.manager.resolveTargets(t) : []));
@@ -108,10 +112,11 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     e.viewport.setPixelRatioCap(q.pixelRatio);
     if (e.visual.ready) e.visual.applyQuality(q.level);
     // 품질은 개수만 줄이고(Low 25%), 배경 입자를 완전히 끄는 것은 '애니메이션 줄이기'만 한다
-    e.particles.setQuality({ density: decorativeOff ? 0 : q.particleDensity, maxParticles: q.maxParticles });
+    e.particles.setQuality({ density: decorativeOff ? 0 : q.particleDensity * (e.director && e.director.active && !e.director.off ? 0.4 : 1), maxParticles: q.maxParticles });
   }
   e.quality.onChange((q) => applyQuality(q));
   applyQuality(e.quality.settings());
+  e.refreshQuality = () => applyQuality(e.quality.settings());
   e.setDecorativeParticles = (on) => { decorativeOff = !on; applyQuality(e.quality.settings()); };
   // 개발용 성능 정보 (?perf=1일 때만 만든다)
   if (new URLSearchParams(location.search).get('perf') === '1') e.perf = createPerformanceMonitor({ renderer, scene, providers: { '입자': () => e.particles.stats().active } });
@@ -125,6 +130,13 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     particles: e.particles,
   });
   e.anim.setRunner(e.runner);
+  // STEP 06-B: 전신 무대 + Camera Director
+  const cineFade = document.createElement('div');
+  cineFade.className = 'scale-fade cine-fade';
+  container.appendChild(cineFade);
+  e.stage = createBodyStage({ scene, loader: e.loader, log });
+  e.materials.setHighlightStyle('event', '#ffd98a', 0.14);      // 연출 화면에서는 강조를 부드럽게
+  e.director = createCameraDirector({ engine: e, stage: e.stage, log, ui: { fade(on, ms) { cineFade.style.transitionDuration = `${ms}ms`; cineFade.classList.toggle('on', on); } } });
   e.client = createPythonClient({ onStatus: onPythonStatus });
   // STEP 05-G 학습 장면: 카메라가 입자를 따라 모형 안으로 들어가지 않게, 지금 모형 전체를 앞에서 보여 준다. 입자는 벽 뒤에서도 보이게 그린다
   { const sf = e.camera.startFollow; e.camera.startFollow = (...a) => (e.flow ? false : sf(...a)); }
@@ -149,6 +161,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.selection.onSelect(() => e.selection.select(null));   // Play 화면은 클릭 선택을 쓰지 않는다 (Hover만)
 
   let sceneInfo = null;
+  if (new URLSearchParams(location.search).get('director') === 'off') e.director.off = true;   // 개선 전 화면 비교용
 
   // 개념 장면(content/micro/*.json) 불러오기: 경로는 이동 엔진에, 장면은 스케일 관리자에 등록
   async function loadMicro(url) {

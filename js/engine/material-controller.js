@@ -36,6 +36,7 @@ export function createMaterialController({ registry }) {
         owned: null,
         color: null,
         opacity: 1,
+        cine: 1,                 // STEP 06-B: 연출(보이기 세기). 상태 투명도·고스트와 따로 곱한다
         hl: { select: false, event: false, hover: false },
         isoHidden: false,
         ghost: false,
@@ -48,7 +49,7 @@ export function createMaterialController({ registry }) {
   }
 
   function hasOverride(st) {
-    return st.color !== null || st.opacity < 1 || st.ghost || st.clip !== null ||
+    return st.color !== null || st.opacity < 1 || st.cine < 1 || st.ghost || st.clip !== null ||
       st.hl.select || st.hl.event || st.hl.hover;
   }
 
@@ -86,7 +87,7 @@ export function createMaterialController({ registry }) {
         if (st.color) m.color.set(st.color);
         else m.color.copy(o.color);
       }
-      const op = o.opacity * st.opacity * (st.ghost ? ghostOpacity : 1);
+      const op = o.opacity * st.opacity * st.cine * (st.ghost ? ghostOpacity : 1);
       const wantTransparent = o.transparent || op < 0.999;
       const clip = st.clip;
       const needsUpdate = m.transparent !== wantTransparent ||
@@ -136,6 +137,12 @@ export function createMaterialController({ registry }) {
     const v = Math.max(0, Math.min(1, value));
     each(id, (st) => { st.opacity = v; });
     mark(id, 'nfOpacity', v);
+  }
+
+  // STEP 06-B: 연출용 보이기 세기(0~1). 생리 상태·사용자 투명도를 바꾸지 않는다
+  function setCinematic(id, value) {
+    const v = Math.max(0, Math.min(1, value));
+    each(id, (st) => { st.cine = v; });
   }
 
   function restore(id) {
@@ -307,6 +314,7 @@ export function createMaterialController({ registry }) {
     refreshAll,
     setColor,
     setOpacity,
+    setCinematic,
     setVisible,
     restore,
     getState,

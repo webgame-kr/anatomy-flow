@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "generated_by": "tools/content/make_cinema.py",
+ "camera_modes": [
+  "BODY_OVERVIEW",
+  "REGION_APPROACH",
+  "ORGAN_FOCUS",
+  "INTERNAL_VIEW",
+  "ACTOR_FOLLOW",
+  "PATH_FOLLOW",
+  "MULTISCALE_TRANSITION",
+  "MECHANISM_OVERVIEW",
+  "RETURN_TO_BODY"
+ ],
+ "visibility_presets": [
+  "body",
+  "region",
+  "organ",
+  "inside",
+  "vascular"
+ ],
+ "lessons": {
+  "cv.blood_circulation": {
+   "kind": "anatomy",
+   "system": [
+    "arteries",
+    "veins"
+   ],
+   "start": "heart",
+   "stage_heart": false,
+   "nodes": {
+    "n.venous_return": {
+     "camera_mode": "MECHANISM_OVERVIEW",
+     "focus": "heart",
+     "visibility_preset": "vascular"
+    },
+    "n.svc": {
+     "visibility_preset": "organ"
+    },
+    "n.ivc": {
+     "visibility_preset": "organ"
+    },
+    "n.ra": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.tricuspid": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.rv": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.pulm_valve": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.pt": {
+     "visibility_preset": "organ",
+     "context": [
+      "lungs"
+     ]
+    },
+    "n.pulm_cap": {
+     "camera_mode": "MULTISCALE_TRANSITION",
+     "focus": "lungs"
+    },
+    "n.pulm_veins": {
+     "visibility_preset": "organ",
+     "context": [
+      "lungs"
+     ]
+    },
+    "n.la": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.mitral": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.lv": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.aortic_valve": {
+     "camera_mode": "INTERNAL_VIEW",
+     "visibility_preset": "inside"
+    },
+    "n.aorta": {
+     "visibility_preset": "vascular"
+    },
+    "n.systemic": {
+     "camera_mode": "MULTISCALE_TRANSITION",
+     "focus": "body"
+    }
+   }
+  },
+  "cv.cardiac_cycle": {
+   "kind": "concept",
+   "system": [
+    "arteries",
+    "veins"
+   ],
+   "start": "heart",
+   "stage_heart": true
+  },
+  "cv.hemodynamics": {
+   "kind": "concept",
+   "system": [
+    "arteries",
+    "veins"
+   ],
+   "start": "heart",
+   "stage_heart": true
+  },
+  "cv.baroreflex": {
+   "kind": "concept",
+   "system": [
+    "arteries",
+    "veins"
+   ],
+   "start": "heart",
+   "stage_heart": true
+  },
+  "cv.raas": {
+   "kind": "concept",
+   "system": [
+    "arteries",
+    "veins"
+   ],
+   "start": "kidneys",
+   "stage_heart": true,
+   "nodes": {
+    "n.ra.renin": {
+     "insert": "kidneys"
+    },
+    "n.ra.ang1": {
+     "insert": "liver"
+    },
+    "n.ra.ace": {
+     "insert": "lungs"
+    },
+    "n.ra.aldo": {
+     "insert": "adrenals"
+    },
+    "n.ra.na": {
+     "insert": "kidneys"
+    },
+    "n.ra.adh": {
+     "insert": "pituitary"
+    },
+    "n.ra.bp": {
+     "insert": "body"
+    }
+   }
+  },
+  "mx.gas_exchange": {
+   "kind": "models",
+   "system": [],
+   "start": "lungs",
+   "stage_heart": true,
+   "models": {
+    "fu.alveolar_acinus": "lungs",
+    "fu.respiratory_membrane": "lungs"
+   }
+  },
+  "mx.glucose_absorption": {
+   "kind": "models",
+   "system": [],
+   "start": "stomach",
+   "stage_heart": true,
+   "models": {
+    "fu.stomach_section": "stomach",
+    "fu.villus": "small_intestine",
+    "mem.plasma_membrane_transport": "small_intestine",
+    "fu.hepatic_lobule": "liver"
+   }
+  },
+  "mx.insulin": {
+   "kind": "models",
+   "system": [],
+   "start": "pancreas",
+   "stage_heart": true,
+   "models": {
+    "fu.pancreas_islet": "pancreas",
+    "cell.pancreatic_beta": "pancreas",
+    "mem.plasma_membrane_transport": "biceps"
+   }
+  },
+  "mx.urine_formation": {
+   "kind": "models",
+   "system": [],
+   "start": "kidneys",
+   "stage_heart": true,
+   "models": {
+    "fu.renal_corpuscle": "kidneys",
+    "fu.nephron": "kidneys",
+    "fu.kidney_hra": "kidneys"
+   }
+  },
+  "mx.micturition": {
+   "kind": "models",
+   "system": [],
+   "start": "bladder",
+   "stage_heart": true,
+   "models": {
+    "fu.bladder_section": "bladder"
+   }
+  },
+  "mx.lymph": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "fu.lymph_capillary": "body",
+    "fu.lymph_node": "body"
+   }
+  },
+  "mx.muscle_contraction": {
+   "kind": "models",
+   "system": [],
+   "start": "biceps",
+   "stage_heart": true,
+   "models": {
+    "fu.nmj": "biceps",
+    "fu.sarcomere": "biceps"
+   }
+  },
+  "mx.wound_healing": {
+   "kind": "models",
+   "system": [],
+   "start": "forearm",
+   "stage_heart": true,
+   "models": {
+    "fu.wound_healing_stages": "forearm"
+   }
+  },
+  "mx.atherosclerosis": {
+   "kind": "models",
+   "system": [],
+   "start": "arteries",
+   "stage_heart": true,
+   "models": {
+    "fu.atherosclerosis_stages": "arteries"
+   }
+  },
+  "mx.hearing": {
+   "kind": "models",
+   "system": [],
+   "start": "ears",
+   "stage_heart": true,
+   "models": {
+    "fu.organ_of_corti": "ears"
+   }
+  },
+  "mx.vision_balance": {
+   "kind": "models",
+   "system": [],
+   "start": "eyes",
+   "stage_heart": true,
+   "models": {
+    "fu.retina": "eyes",
+    "fu.vestibular_macula": "ears"
+   }
+  },
+  "mx.bbb": {
+   "kind": "models",
+   "system": [],
+   "start": "brain",
+   "stage_heart": true,
+   "models": {
+    "fu.blood_brain_barrier": "brain"
+   }
+  },
+  "mx.endocytosis": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "org.vesicle_traffic": "body",
+    "org.lysosome_peroxisome": "body"
+   }
+  },
+  "mx.growth_plate": {
+   "kind": "models",
+   "system": [],
+   "start": "femur",
+   "stage_heart": true,
+   "models": {
+    "fu.growth_plate": "femur"
+   }
+  },
+  "mx.pituitary_axis": {
+   "kind": "models",
+   "system": [],
+   "start": "pituitary",
+   "stage_heart": true,
+   "models": {
+    "fu.pituitary": "pituitary",
+    "fu.thyroid_follicles": "thyroid"
+   }
+  },
+  "mx.reproduction": {
+   "kind": "models",
+   "system": [],
+   "start": "testes",
+   "stage_heart": true,
+   "models": {
+    "fu.seminiferous_tubule": "testes",
+    "fu.ovarian_follicles": "pelvis",
+    "fu.uterus_section": "pelvis",
+    "fu.placental_villus": "pelvis"
+   }
+  },
+  "cl.urinary_catheter": {
+   "kind": "models",
+   "system": [],
+   "start": "pelvis",
+   "stage_heart": true,
+   "models": {
+    "fu.female_sagittal": "pelvis",
+    "fu.bladder_section": "bladder"
+   }
+  },
+  "rx.antihypertensive": {
+   "kind": "models",
+   "system": [],
+   "start": "heart",
+   "stage_heart": true,
+   "models": {
+    "tis.cardiac_muscle": "heart",
+    "fu.vessel_walls": "arteries",
+    "fu.nephron": "kidneys",
+    "mol.ace": "lungs"
+   }
+  },
+  "mx.inflammation": {
+   "kind": "models",
+   "system": [],
+   "start": "forearm",
+   "stage_heart": true,
+   "models": {
+    "cell.mast_cell": "forearm",
+    "fu.capillary_types": "forearm",
+    "cell.neutrophil": "forearm",
+    "cell.macrophage": "forearm"
+   }
+  }
+ }
+}

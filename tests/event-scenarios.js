@@ -57,7 +57,8 @@ export async function run() {
     game.setOption('actorSpeed', 0.5);
     const job = game.submit('포식작용');
     await until(() => game.state === 'transitioning', 4000);
-    await sleep(120);
+    const here = actor.position.clone();
+    await until(() => actor.position.distanceTo(here) > 0.01, 5000);      // 이동 앞 카메라 연출이 끝나고 실제로 움직일 때
     engine.kit.motion.cancelAll('시험');
     await job;
     ok('CHECKPOINT', game.state === 'error' && game.view.completed.length === n0, `실패 ${game.state}`);

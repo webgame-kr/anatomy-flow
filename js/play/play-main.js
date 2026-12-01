@@ -112,6 +112,17 @@ async function boot() {
   $('settings').insertBefore(autoLabel, $('settings').querySelector('.row'));
   $('opt-camera').addEventListener('change', (ev) => game.setOption('cameraMode', ev.target.value));
   $('opt-reduced').addEventListener('change', (ev) => game.setOption('reducedMotion', ev.target.checked));
+  // STEP 06-B 화면 방식(시작 화면): 이 브라우저에 기억한다
+  const PACE_KEY = 'nurseflow.play.pace';
+  const setPace = (v) => {
+    const free = v === 'free';
+    const cine = free ? 'full' : v;
+    $('opt-camera').value = free ? 'free' : 'auto';
+    game.setOption('cameraMode', free ? 'free' : 'auto');
+    $('opt-cine').value = cine;
+    $('opt-cine').dispatchEvent(new Event('change'));
+    try { localStorage.setItem(PACE_KEY, v); } catch (err) { /* 저장 못 해도 됨 */ }
+  };
   // STEP 05-F 연출 길이: 간단 = 다음 구조 강조 생략 + 카메라·이동 2배 빠르게
   $('opt-cine').addEventListener('change', (ev) => {
     const simple = ev.target.value === 'simple';
@@ -158,7 +169,10 @@ async function boot() {
     const mag = document.createElement('div');
     mag.className = 'si-note';
     mag.textContent = sp.magnification_note || '';
+    // STEP 06-B: 한 줄만 보이고, 누르면 배율·한계 설명을 펼친다
     box.append(head, unit, mag);
+    box.title = '누르면 자세히';
+    box.onclick = () => box.classList.toggle('open');
     box.classList.toggle('concept', !!sp.conceptual);
   };
   engine.scale.onChange((k) => { if (k === 'changed') renderScale(); });
@@ -197,9 +211,27 @@ async function boot() {
     // 구조 찾기 문제 중에는 이름표를 모두 숨긴다(가이드 제외)
     const picking = mode.id !== 'guide' && game.view && game.state !== 'completed' && game.view.candidates.some((c) => c.question && c.question.input === 'pick');
     const ids = picking ? [] : game.lesson.nodes.map((n) => n.anatomical_id).filter((id) => id && canShowStructure(id));
+    // STEP 06-B: 연출 중에는 지금 구조와 다음 구조의 이름만 보인다(화면이 이름표로 덮이지 않게)
+    if (engine.director.active && !engine.director.off && game.view) {
+      const near = new Set([game.view.current, ...game.view.candidates.map((c) => c.node)]);
+      const few = game.lesson.nodes.filter((n) => near.has(n.node_id || n.id) && n.anatomical_id && ids.includes(n.anatomical_id)).map((n) => n.anatomical_id);
+      engine.labels.setMajor(engine.director.labelsOff ? [] : [...new Set(few)]);
+      engine.labels.setScope('major');
+      return;
+    }
     engine.labels.setMajor([...new Set(ids)]);
     engine.labels.setScope('major');
   }
+
+  // STEP 06-B: 길 안내(전신 ▸ 장기 ▸ 규모)와 자동 카메라 재개
+  engine.director.setNamePolicy(() => mode.id === 'guide' || game.state === 'completed' || (game.view && game.view.completed.length > 0));
+  engine.director.onChange((kind, d) => {
+    const bar = $('cine-bar');
+    if (kind === 'mode') { applyLabels(); $('scale-ind').classList.toggle('off', ['BODY_OVERVIEW', 'REGION_APPROACH', 'RETURN_TO_BODY', 'PATH_FOLLOW'].includes(d.mode)); }
+    if (kind === 'crumb') { bar.hidden = !engine.director.active; $('cine-crumb').textContent = d.list.join(' ▸ '); $('cine-crumb').title = d.note || ''; if (d.note) { const s = document.createElement('small'); s.textContent = d.note; $('cine-crumb').appendChild(s); } $('cine-crumb').classList.toggle('noted', !!d.note); }
+    if (kind === 'drive') { $('cine-resume').hidden = d.auto && !d.userTook; bar.hidden = !engine.director.active; }
+  });
+  $('cine-resume').addEventListener('click', () => { $('opt-camera').value = 'auto'; game.setOption('cameraMode', 'auto'); game.resumeCamera(); });
 
   // ---------- 상태 변화 → 화면 ----------
   game.onChange((kind, data) => {
@@ -232,8 +264,12 @@ async function boot() {
     if (m.id === mode.id) lab.querySelector('input').checked = true;
     modeBox.appendChild(lab);
   }
+  try { const v = localStorage.getItem(PACE_KEY); if (['full', 'simple', 'free'].includes(v)) $('sel-pace').value = v; } catch (err) { /* 없음 */ }
+  if (params.get('pace')) $('sel-pace').value = params.get('pace');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { $('opt-reduced').checked = true; game.setOption('reducedMotion', true); }
   $('btn-start').addEventListener('click', async () => {
     const m = modeBox.querySelector('input:checked').value;
+    setPace($('sel-pace').value);
     $('ov-start').hidden = true;
     await game.start(m);
   });

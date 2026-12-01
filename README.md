@@ -610,3 +610,10 @@ docs/              development/, references/ (기존 ARCHITECTURE.md는 그대�
 - 콘텐츠 만들기: `docs/development/CONTENT_AUTHORING_GUIDE.md`, 규격: `FLOW_CONTENT_SPEC.md`
 - 검사·등록: `python tools/content/content_factory.py validate` / `register --results <결과.json>`
 - 시험: `python tests/test_question_types.py`, `python tests/test_content_factory.py`, play.html 안에서 `tests/lesson-bot.js`·`tests/event-scenarios.js`
+
+## STEP 06-B 전신 연출 카메라
+- 학습을 시작하면 전신이 보이고, 관련 장기로 다가가 확대되고, 정답을 입력하면 물질을 따라가다가 끝나면 전신으로 돌아온다.
+- 시작 화면의 "화면"에서 몰입 / 학습(빠르게) / 자유 보기를 고른다. 설정에 "애니메이션 줄이기(멀미 방지)"가 있다.
+- 3D를 직접 돌리면 자동 카메라가 쉬고 "▶ 자동 카메라"로 다시 켠다.
+- 데이터: `python tools/content/make_cinema.py` → `content/cinema/`. 시험: play.html 안에서 `tests/cinema-scenarios.js`.
+- 개선 전 화면 비교: `play.html?director=off`

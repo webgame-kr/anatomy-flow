@@ -170,3 +170,15 @@ body.play { background: var(--bg); }
 .filters .field { flex: 1 1 110px; min-width: 0; }
 .filters select { width: 100%; }
 #sel-lesson { max-width: 100%; }
+
+/* STEP 06-B: 길 안내와 자동 카메라 */
+.cine-bar { position: absolute; right: 12px; bottom: 12px; z-index: 6; display: flex; gap: 8px; align-items: center; max-width: calc(100% - 24px); pointer-events: none; }
+.cine-bar span { background: rgba(18, 22, 28, 0.62); color: #e8eef6; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cine-bar span:empty { display: none; }
+.cine-bar button { pointer-events: auto; min-height: 32px; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; }
+.cine-bar[hidden], .cine-bar button[hidden] { display: none; }
+.scale-ind { cursor: pointer; }
+.scale-ind:not(.open) .si-note { display: none; }
+.scale-ind.off { display: none; }
+#sel-lesson { width: 100%; min-width: 0; }
+.cine-bar small { display: block; font-size: 11px; opacity: .82; white-space: normal; max-width: 320px; }

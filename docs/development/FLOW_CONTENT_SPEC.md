@@ -67,3 +67,21 @@ CLINICAL_FLOW이면 purpose · contraindications · cautions · supplies · anat
 | PLAYABLE | 완주 + 근거 절반 이상 | 예 |
 
 어느 상태도 전문가 검토를 뜻하지 않는다.
+
+## 8. 연출 설정 (STEP 06-B, `content/cinema/lessons.json`)
+
+| 요구서 이름 | 실제 칸 |
+|---|---|
+| focus_anatomical_ids | `focus`(장기·부위 키), 노드의 `anatomical_id` |
+| context_anatomical_ids | `context` |
+| occluding_anatomical_ids | 자동(카메라와 대상 사이 광선 검사) |
+| visibility_preset | body · region · organ · inside · vascular |
+| camera_mode | 9종(BODY_OVERVIEW … RETURN_TO_BODY) |
+| camera_target · follow_actor_id | 노드 구조 · 콘텐츠 `actor_id` |
+| camera_distance · follow_style | 같은 이름(없으면 크기에 맞춰 자동) |
+| camera_transition_duration | 화면 방식(몰입·학습)과 카메라 속도 설정으로 정함(노드별 칸 없음) |
+| transition_type · path_id · animation_ids | 기존 Edge 칸 |
+| scale_transition_id | 기존 Edge `scale` |
+| restore_previous_view | `insert`(장기를 보여 준 뒤 항상 되돌아옴) |
+
+확대 모형 콘텐츠는 `models`(모형 → 장기)만 있으면 전신 시작·장기 사이 이동·복귀가 자동으로 만들어진다.

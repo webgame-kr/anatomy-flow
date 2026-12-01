@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 06(경량 콘텐츠 공장)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 06-B(전신 연출 카메라)까지 진행했다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -510,3 +510,16 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **Python Worker:** `py-client.start()`는 준비된 Worker를 다시 쓴다. 콘텐츠를 열 때마다 새로 만들지 않는다.
 - **보고서:** `tools/content/make_factory_reports.py`(MECHANISM_CONTENT_COVERAGE·CONTENT_VALIDATION·CONTENT_REUSE·FLOW_TYPE_SUPPORT_MATRIX).
 - **테스트:** `python tests/test_question_types.py`(34), `python tests/test_content_factory.py`(57), `tests/lesson-bot.js` 전체, `tests/event-scenarios.js` run(24)·chain(3).
+
+## 전신 연출 카메라 (STEP 06-B, 2026-12-01)
+- **모든 학습은 전신에서 시작한다:** 전신 → 부위 → 장기 → (확대 모형·개념 장면) → 끝나면 전신. 개별 장면을 갑자기 바꾸지 않는다.
+- **모듈:** `js/play/body-stage.js`(전신 무대), `js/play/camera-director.js`(Camera Director). 카메라 이동은 `camera-controller`의 `flyTo`·`flyToBox`(로그 거리·구면 보간)와 `startFollow({style: 'side'})`만 쓴다. 콘텐츠마다 카메라 코드를 쓰지 않는다.
+- **데이터:** `content/cinema/*.json`은 `python tools/content/make_cinema.py`로 만든다(직접 고치지 않음). 새 콘텐츠를 만들면 모형 → 장기(`MODEL_AT`)를 더하고 다시 실행한다. 대응은 안내일 뿐 장기 안의 실제 위치가 아니다.
+- **전신 무대:** 기존 BodyParts3D·Z-Anatomy 모형(같은 좌표)만 쓴다. 장식용이라 Object Registry에 등록하지 않고 선택·정답·상태와 무관하다. 좌표가 맞지 않는 모형(확대 모형·HRA)은 무대에 놓지 않고 막(fade) 뒤에서 바꾼다.
+- **가시성:** 등록된 구조의 연출 세기는 `materials.setCinematic`(따로 곱하는 층)만 쓴다. 생리 상태·사용자 투명도와 섞지 않는다.
+- **학습과 분리:** 컨트롤러는 `direct()`로만 연출을 부른다(시간 상한·예외 무시). 시작·도착 연출은 기다리지 않고, 이동 앞 연출만 잠깐 기다린다. 연출이 실패해도 학습은 진행한다.
+- **정답 노출:** 암기·추론 모드 시작 길 안내에는 장기 이름을 쓰지 않는다(`setNamePolicy`). 이름표는 지금·다음 구조만, 기존 `canShowName` 정책을 거친다.
+- **멀미:** 움직임 줄이기에서는 이동·추적을 하지 않는다. 사용자가 돌리면 자동 카메라를 쉬고 "▶ 자동 카메라"나 다음 정답에서 다시 잡는다.
+- **입력:** `typing-input`은 실제 입력 시각으로 중복 제출을 막는다.
+- **비교·녹화:** `play.html?director=off`(개선 전), `node tools/validation/cdp-record.mjs <url> <out.mp4> "<식>"` + `tests/play-demo.js`.
+- **테스트:** `tests/cinema-scenarios.js` run(34)·leak·perf. Play를 건드렸으면 lesson-bot 24개와 event-scenarios(24)도 실행한다. 헤드리스 첫 작업은 서버 접속이 거절될 수 있으니 준비 작업을 하나 앞에 둔다.

@@ -71,6 +71,8 @@ export function createScaleManager({ camera, actors, motion, paths, overlay = nu
     emit('start', { from, to, level: cmd.level });
     try {
       camera.stopFollow();
+      // STEP 06-B: 막을 덮기 전 접근 연출(상한 2.4초, 실패해도 전환은 진행)
+      if (hooks.beforeFade && total > 0) { try { await Promise.race([hooks.beforeFade(cmd, toSpec), new Promise((r) => setTimeout(r, 2400))]); } catch (err) { log(`전환 연출 생략: ${err.message}`, 'warn'); } if (no !== session) return { status: 'cancelled', action: 'scale_change' }; }
       await fade(true, total / 2);
       await holdWait();
       if (no !== session) return { status: 'cancelled', action: 'scale_change' };
@@ -85,7 +87,8 @@ export function createScaleManager({ camera, actors, motion, paths, overlay = nu
         if (r.result && r.result.status === 'failed') throw new Error(r.result.reason || '배치 실패');
       }
       const box = toSpec.bounds();
-      if (box && !box.isEmpty()) camera.focusBox(box, { duration: 0, direction: toSpec.view_direction ? new THREE.Vector3(...toSpec.view_direction) : null });
+      const vdir = toSpec.view_direction ? new THREE.Vector3(...toSpec.view_direction) : null;
+      if (!(hooks.entered && hooks.entered(toSpec, box, vdir)) && box && !box.isEmpty()) camera.focusBox(box, { duration: 0, direction: vdir });
       if (hooks.onChanged) hooks.onChanged(to, toSpec);
       await fade(false, total / 2);
       await holdWait();
@@ -146,6 +149,8 @@ export function createScaleManager({ camera, actors, motion, paths, overlay = nu
     resume() { held = false; },
     get held() { return held; },
     setReducedMotion(on) { reduced = !!on; for (const s of scenes.values()) if (s.setReducedMotion) s.setReducedMotion(on); },
+    // STEP 06-B: 마지막 전신 장면에서 지금 개념 장면만 감춘다(학습 상태·current는 그대로)
+    hideDetail() { const s = current && scenes.get(current); if (s && s.level !== 'ORGAN') s.exit(); },
     get current() { return current; },
     get currentSpec() { return current ? scenes.get(current) : null; },
     get busy() { return busy; },

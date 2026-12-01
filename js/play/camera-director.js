@@ -1,0 +1,577 @@
+// Camera Director (STEP 06-B): 학습 단계에 맞춰 카메라·전신 무대·구조 가시성을 함께 움직인다.
+// - 새 카메라를 만들지 않는다. camera-controller의 flyTo(구면 보간)·추적(side)을 부른다.
+// - 설정은 content/cinema/lessons.json(데이터)에서 읽는다. 콘텐츠마다 카메라 코드를 쓰지 않는다.
+// - 연출은 학습 판정과 무관하다: 모든 기다림에 상한이 있고, 실패하거나 취소돼도 학습은 그대로 진행된다.
+// - 구조 역할: PRIMARY(지금 대상) · SECONDARY(직접 관련) · CONTEXT(위치 파악) · OCCLUDING(앞을 가림) · IRRELEVANT. 보이기만 바꾼다(생리 상태 아님).
+
+import * as THREE from 'three';
+
+const URL = 'content/cinema/lessons.json';
+// 무대 세기 [고스트, 실체]. f = 집중 장기, c = 함께 볼 장기, sys = 이 학습의 묶음(혈관 등)
+const PRESET = {
+  body: { skin: [1, 0], skeleton: [0.55, 0], organ: [0.3, 0], sys: [0, 0.95], f: [0, 1], c: [0.3, 0.6] },
+  vascular: { skin: [0.5, 0], skeleton: [0.16, 0], organ: [0.12, 0], sys: [0, 1], f: [0, 1], c: [0.3, 0.3] },
+  region: { skin: [0.4, 0], skeleton: [0.3, 0], organ: [0.24, 0], sys: [0.3, 0.25], f: [0, 1], c: [0.4, 0.4] },
+  organ: { skin: [0.1, 0], skeleton: [0.13, 0], organ: [0.14, 0], sys: [0.2, 0.12], f: [0, 1], c: [0.55, 0] },
+  inside: { skin: [0.03, 0], skeleton: [0.04, 0], organ: [0.05, 0], sys: [0.08, 0], f: [0.1, 0], c: [0.14, 0] },
+};
+const FRONT = new THREE.Vector3(0.12, 0.04, 1).normalize();
+const SIDE = new THREE.Vector3(0.42, 0.2, 1).normalize();
+const BASE_ORGANS = ['lungs', 'liver', 'stomach', 'small_intestine', 'large_intestine', 'kidneys', 'bladder'];
+const MODE_KO = { BODY_OVERVIEW: '전신', REGION_APPROACH: '접근', ORGAN_FOCUS: '장기', INTERNAL_VIEW: '내부', ACTOR_FOLLOW: '추적', PATH_FOLLOW: '경로', MULTISCALE_TRANSITION: '확대', MECHANISM_OVERVIEW: '전체 흐름', RETURN_TO_BODY: '전신으로' };
+
+export function createCameraDirector({ engine, stage, ui = null, log = () => {} }) {
+  const { camera, registry, materials } = engine;
+  let data = null;
+  let L = null;                 // 이 콘텐츠의 연출 설정
+  let lesson = null;
+  let mode = 'BODY_OVERVIEW';
+  let pace = 'immersive';       // immersive | study
+  let reduced = false;
+  let auto = true;              // 자동 카메라(설정)
+  let userTook = false;         // 사용자가 직접 돌리는 중
+  let token = 0;                // 새 연출·재시작이 올린다: 이전 연출은 멈춘다
+  let place = null;             // 지금 보는 장기 키
+  let shownModel = null;
+  let canName = () => true;
+  let lowQuality = false;
+  let prepared = null;
+  const cine = new Map();       // 객체 ID → { w, t } (보이기 세기)
+  const listeners = new Set();
+  const emit = (kind, d = {}) => { for (const fn of listeners) fn(kind, d); };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const alive = (t) => t === token;
+  const T = (ms) => (reduced ? 0 : pace === 'study' ? ms * 0.42 : ms) / Math.max(0.5, speed);
+  let speed = 1;
+
+  function setMode(m) { if (m !== mode) { mode = m; emit('mode', { mode: m, name: MODE_KO[m] }); } }
+
+  // 길 안내: 전신 ▸ 장기 ▸ (규모)
+  function crumb(list, note = '') { emit('crumb', { list: list.filter(Boolean), note }); }
+  const organName = (k) => (k && canName() ? stage.nameOf(k) : k ? '학습 부위' : '');
+
+  // ---------- 준비 ----------
+  async function load(content, { quality = 'high' } = {}) {
+    token += 1;
+    lesson = content;
+    lowQuality = quality === 'low';
+    L = null;
+    reset();
+    try {
+      if (!data) data = await (await fetch(URL, { cache: 'no-cache' })).json();
+      await stage.define();
+      L = data.lessons[content.id] || null;
+      if (!L) { stage.show(false); return false; }
+      stage.setExcludeAorta(L.kind !== 'models');      // 심혈관 장면에는 실제 대동맥·대정맥이 있다(겹쳐 그리지 않음)
+      const need = new Set(['skin', ...(L.system || [])]);
+      const want = new Set([L.start]);
+      for (const n of Object.values(L.nodes || {})) for (const k of [n.focus, n.insert, ...(n.context || [])]) if (k) want.add(k);
+      for (const k of Object.values(L.models || {})) want.add(k);
+      const organs = [...want].filter((k) => !(k === 'heart' && L.kind !== 'models'));
+      prepared = (async () => {
+        await stage.prepare([...need, ...organs], { low: lowQuality });
+        await stage.prepare(['skeleton', ...(lowQuality ? [] : BASE_ORGANS)], { low: lowQuality });
+      })().catch((err) => log(`전신 무대 준비 실패(학습에는 영향 없음): ${err.message}`, 'warn'));
+      // 처음 화면에 필요한 조각만 잠깐 기다린다
+      await Promise.race([stage.prepare([...need, ...organs.slice(0, 1)], { low: lowQuality }), sleep(5000)]);
+      await stage.warm();
+      return true;
+    } catch (err) {
+      log(`연출 설정을 읽지 못했습니다(학습에는 영향 없음): ${err.message}`, 'warn');
+      L = null;
+      return false;
+    }
+  }
+
+  function reset() {
+    token += 1;
+    place = null;
+    shownModel = null;
+    stage.setPulse(null);
+    stage.mark(null);
+    stage.show(false);
+    for (const [id] of cine) if (registry.has(id)) materials.setCinematic(id, 1);
+    cine.clear();
+    showModels(null);
+    setActors(true);
+    userTook = false;
+    if (ui) ui.fade(false, 0);
+  }
+  // 시작 직전 잠깐 덮어 장면이 튀어 보이지 않게 한다(연출이 못 나와도 1.5초 뒤 걷힌다)
+  function cover() {
+    if (!L || !ui) return;
+    ui.fade(true, 0);
+    const t = token;
+    setTimeout(() => { if (t === token || !stage.visible) ui.fade(false, 300); }, 1500);
+  }
+
+  // ---------- 가시성 ----------
+  function levels(presetId, focus, context = []) {
+    const p = PRESET[presetId] || PRESET.organ;
+    const out = { skin: p.skin, skeleton: p.skeleton, '*organ': p.organ };
+    for (const g of (L && L.system) || []) out[g] = p.sys;
+    for (const c of context) out[c] = p.c;
+    if (focus) out[focus] = p.f;
+    if (L && L.kind === 'anatomy' && focus === 'lungs') out.lungs = [0.9, 0.42];
+    stage.setLevels(out);
+    stage.setPulse(focus && (presetId === 'body' || presetId === 'region' || presetId === 'vascular') ? focus : null);
+    stage.mark(stage.isRegion(focus) && focus !== 'body' && presetId !== 'inside' ? stage.boxOf(focus) : null);
+  }
+  // 등록된 학습 구조의 보이기 세기(서서히)
+  function fadeObjects(weights) {
+    for (const [id, w] of weights) { const c = cine.get(id) || { w: 1, t: 1 }; c.t = w; cine.set(id, c); }
+  }
+  function roles(node, preset) {
+    if (!engine.manager || !L || L.kind !== 'anatomy') return;
+    const idsOf = (n) => (n && n.anatomical_id && engine.anatomy.has(n.anatomical_id) ? engine.anatomy.objectIdsOf(n.anatomical_id) : []);
+    const prim = new Set(idsOf(node));
+    const sec = new Set();
+    if (node && lesson) for (const ed of lesson.edges) {
+      const nid = node.node_id || node.id;
+      for (const [a, b] of [[ed.source_node, ed.target_node], [ed.target_node, ed.source_node]]) if (a === nid) for (const id of idsOf(lesson.nodes.find((x) => x.node_id === b))) sec.add(id);
+    }
+    const w = new Map();
+    const vessel = (id) => /aorta|vena|pulmonary|vein|arter/i.test(id);
+    for (const s of engine.anatomy.list()) {
+      for (const id of engine.anatomy.objectIdsOf(s.anatomical_id)) {
+        if (prim.has(id)) { w.set(id, 1); continue; }
+        if (w.has(id)) continue;
+        if (preset === 'inside') w.set(id, sec.has(id) ? 0.85 : vessel(id) ? 0.3 : 0.5);
+        else if (preset === 'organ') w.set(id, sec.has(id) ? 0.95 : 0.7);
+        else w.set(id, 1);
+      }
+    }
+    fadeObjects(w);
+  }
+  // 앞을 가리는 구조(OCCLUDING): 카메라와 대상 사이에 걸린 구조를 옅게
+  const ray = new THREE.Raycaster();
+  function clearOccluders(targetBox, keep) {
+    if (!targetBox || targetBox.isEmpty()) return [];
+    const cam = engine.viewport.camera;
+    const c = targetBox.getCenter(new THREE.Vector3());
+    const dir = c.clone().sub(cam.position);
+    const dist = dir.length();
+    ray.set(cam.position, dir.normalize());
+    ray.far = dist * 0.96;
+    const hits = ray.intersectObjects(registry.allMeshes().filter((m) => m.visible && !keep.has(m)), false);
+    const ids = new Set();
+    for (const h of hits) { let o = h.object; while (o && !o.userData.nfId) o = o.parent; if (o) ids.add(o.userData.nfId); }
+    fadeObjects(new Map([...ids].map((id) => [id, 0.22])));
+    return [...ids];
+  }
+
+  function rootsOfModel(m) {
+    const s = engine.anatomy && engine.anatomy.has(m) ? engine.anatomy.get(m) : null;
+    return s ? (s.asset_ids || []).filter((a) => registry.has(a)).map((a) => registry.get(a).object3D) : [];
+  }
+  // 확대 모형: 지금 모형만 보인다 (null = 모두 보임, '' = 모두 숨김)
+  function showModels(m) {
+    if (!L || L.kind !== 'models') { shownModel = m; return; }
+    for (const k of Object.keys(L.models)) for (const o of rootsOfModel(k)) o.visible = m === null || m === k;
+    shownModel = m;
+    if (engine.labels) engine.labels.setVisible(m !== '' && engine.userLabels !== false);
+  }
+  function setActors(on) { for (const a of engine.kit.actors.list()) a.object3D.visible = on; }
+  const modelOf = (node) => {
+    if (!node || !L || !L.models) return null;
+    const sid = node.anatomical_id || '';
+    return Object.keys(L.models).filter((m) => sid === m || sid.startsWith(`${m}.`)).sort((a, b) => b.length - a.length)[0] || null;
+  };
+  const preciseName = (n) => (n ? n.name_ko || n.ko : '');
+  const cfg = (node) => (node && L && L.nodes && L.nodes[node.node_id || node.id]) || {};
+
+  // ---------- 카메라 ----------
+  const canDrive = () => auto && !userTook;
+  function fly(box, { duration = 1400, dir = FRONT, arc = 0, pad = 1, t = token } = {}) {
+    if (!canDrive() || !box || box.isEmpty()) return Promise.resolve(false);
+    return camera.flyToBox(box, { direction: dir, duration: T(duration), arc, pad }).then((r) => r && alive(t));
+  }
+  const grow = (b, k) => { const c = b.getCenter(new THREE.Vector3()); return new THREE.Box3().setFromCenterAndSize(c, b.getSize(new THREE.Vector3()).multiplyScalar(k)); };
+  const organBox = (k) => {
+    if (k === 'heart' && L && L.kind !== 'models' && engine.anatomy.has('cv.heart')) { const b = engine.anatomy.worldBox('cv.heart'); if (!b.isEmpty()) return b; }
+    return stage.boxOf(k) || stage.bodyBox();
+  };
+  const organPad = (k) => (k === 'body' ? 1 : stage.isRegion(k) ? 2.2 : 1.5);
+
+  // 막 뒤에서 장면 바꾸기(좌표가 이어지지 않는 곳)
+  async function dip(fn, ms = 260) {
+    const d = reduced ? 120 : ms;
+    if (ui) ui.fade(true, d);
+    await sleep(d);
+    fn();
+    if (ui) ui.fade(false, d);
+  }
+
+  // ---------- 시작: 전신 → 부위 → 장기 (→ 확대 모형) ----------
+  async function intro(firstNode) {
+    if (!L) return false;
+    const t = ++token;
+    const full = pace === 'immersive' && !reduced && auto;
+    if (ui) ui.fade(false, reduced ? 0 : 500);
+    stage.show(true);
+    showModels('');
+    setActors(L.kind === 'models' ? false : true);
+    levels('body', L.start, []);
+    if (full) stage.setRate(3.2); else stage.setRate(9);
+    const bb = stage.bodyBox();
+    setMode('BODY_OVERVIEW');
+    crumb(['전신', organName(L.start)], stage.noteOf(L.start));
+    if (bb && canDrive()) { await camera.flyToBox(bb, { direction: FRONT, duration: 0, pad: 0.82 }); }
+    if (full) { await sleep(1500 / speed); if (!alive(t)) return false; }
+    // 접근
+    setMode('REGION_APPROACH');
+    levels('region', L.start, []);
+    const ob = organBox(L.start);
+    if (ob) await fly(grow(ob, organPad(L.start) * 2.4), { duration: 1500, t });
+    if (!alive(t)) return false;
+    setMode('ORGAN_FOCUS');
+    if (L.kind === 'anatomy') {
+      levels('organ', null, []);
+      if (ob) await fly(grow(ob, 1.5), { duration: 1300, t });
+      stage.setRate(3.2);
+      return alive(t);
+    }
+    if (ob) await fly(grow(ob, organPad(L.start)), { duration: 1000, t });
+    if (!alive(t)) return false;
+    place = L.start;
+    if (full) await sleep(350);
+    if (!alive(t)) return false;
+    await enterDetail(firstNode, t);
+    stage.setRate(3.2);
+    return alive(t);
+  }
+
+  // 전신 무대 → 상세 장면(확대 모형·개념 장면)
+  async function enterDetail(node, t) {
+    setMode('MULTISCALE_TRANSITION');
+    if (L.kind === 'models') {
+      const m = modelOf(node) || Object.keys(L.models)[0];
+      const ob = organBox(L.models[m]);
+      if (ob && L.models[m] !== 'body') fly(grow(ob, 0.7), { duration: 420, t });
+      await dip(() => {
+        if (!alive(t)) return;
+        stage.show(false);
+        showModels(m);
+        setActors(true);
+        focusModel(node, m, { duration: 0, zoom: 0.62 });
+      });
+      if (!alive(t)) return;
+      focusModel(node, m, { duration: 1000 });
+      crumb(['전신', stage.nameOf(L.models[m]), '확대 모형'], '확대 모형은 장기 안의 실제 위치에 놓인 것이 아닙니다.');
+    } else {
+      await dip(() => { if (!alive(t)) return; stage.show(false); engine.overview(0); });
+      crumb(['전신', stage.nameOf(L.start), '개념 장면'], '');
+    }
+    setMode('ORGAN_FOCUS');
+  }
+
+  // 확대 모형 안에서 구조에 맞추기
+  function focusModel(node, m, { duration = 1000, zoom = 1 } = {}) {
+    if (!canDrive()) return Promise.resolve(false);
+    const root = rootsOfModel(m)[0];
+    if (!root) return Promise.resolve(false);
+    const all = new THREE.Box3().setFromObject(root);
+    const want = node && node.anatomical_id && engine.anatomy.has(node.anatomical_id) ? engine.anatomy.worldBox(node.anatomical_id) : new THREE.Box3();
+    const size = all.getSize(new THREE.Vector3());
+    const small = !want.isEmpty() && want.getSize(new THREE.Vector3()).length() < size.length() * 0.35;
+    // 길고 가는 모형(근절 등)은 굵기에 맞춰 더 가까이 간다
+    const dims = [size.x, size.y, size.z].sort((p, q) => q - p);
+    const near = Math.min(dims[0] * 0.55, Math.max(dims[0] * 0.3, dims[1] * 2.2));
+    const b = small ? new THREE.Box3().setFromCenterAndSize(want.getCenter(new THREE.Vector3()), new THREE.Vector3().setScalar(near * zoom)) : new THREE.Box3().setFromCenterAndSize(all.getCenter(new THREE.Vector3()), size.clone().multiplyScalar(0.8 * zoom));
+    const v = (engine.sceneInfo && engine.sceneInfo.def && engine.sceneInfo.def.flow_view) || [0.22, 0.18, 1];
+    return camera.flyToBox(b, { direction: new THREE.Vector3(...v).normalize(), duration: duration ? T(duration) : 0 });
+  }
+
+  // ---------- 정답 뒤, 이동 앞 ----------
+  async function beforeMove({ node, moving }) {
+    if (!L) return false;
+    const t = ++token;
+    userTook = false;                  // 다음 단계로 넘어가면 자동 카메라를 다시 잡는다(자유 보기 설정이면 그대로)
+    emit('drive', { auto, userTook });
+    const c = cfg(node);
+    if (L.kind === 'models') {
+      const m = modelOf(node);
+      // 시작 연출이 덜 끝났으면 상세 장면으로 바로
+      if (stage.visible) await dip(() => { stage.show(false); setActors(true); showModels(m || shownModel || Object.keys(L.models)[0]); focusModel(node, m || shownModel, { duration: 0 }); }, 160);
+      if (!alive(t)) return false;
+      if (m && shownModel && m !== shownModel) await travel(shownModel, m, node, t);
+      else focusModel(node, m, { duration: 900 });
+      return true;
+    }
+    if (L.kind === 'anatomy') {
+      stage.show(true);
+      const preset = c.visibility_preset || 'organ';
+      roles(node, preset);
+      levels(preset, c.focus && c.focus !== 'heart' ? c.focus : null, c.context || []);
+      if (c.camera_mode === 'MULTISCALE_TRANSITION') { setMode('REGION_APPROACH'); if (c.focus !== 'body') levels('organ', c.focus, []); }
+      const a = actor();
+      // 이동 대상에게 먼저 다가간다(입자가 화면 밖에서 출발하지 않게)
+      if (moving && a && engine.scale.current === engine.organSceneId()) {
+        setMode(c.camera_mode === 'INTERNAL_VIEW' ? 'INTERNAL_VIEW' : 'ACTOR_FOLLOW');
+        await fly(around(a, c.camera_distance || followDist(c)), { duration: 700, dir: SIDE, t });
+      }
+      return alive(t);
+    }
+    // concept: 전신 장면이 떠 있으면 개념 장면으로 돌아간다
+    if (stage.visible) { await dip(() => { stage.show(false); engine.overview(0); }, 160); }
+    return alive(t);
+  }
+
+  // 장기 → 다른 장기: 전신으로 물러났다가 다가간다. 좌표가 이어지지 않는 확대 모형끼리는 막 뒤에서 바꾼다
+  async function travel(from, to, node, t) {
+    const A = L.models[from];
+    const B = L.models[to];
+    const far = A !== B && pace === 'immersive' && !reduced && canDrive() && !(A === 'body' && B === 'body');
+    setMode('MULTISCALE_TRANSITION');
+    if (!far) {
+      await dip(() => { if (!alive(t)) return; showModels(to); focusModel(node, to, { duration: 0, zoom: 0.6 }); }, 220);
+      if (alive(t)) focusModel(node, to, { duration: 800 });
+      crumb(['전신', stage.nameOf(B), '확대 모형'], A === B ? '' : '확대 모형은 장기 안의 실제 위치에 놓인 것이 아닙니다.');
+      return;
+    }
+    await stage.ensure(B, { low: lowQuality });
+    const ab = organBox(A);
+    const bb = organBox(B);
+    await dip(() => {
+      if (!alive(t)) return;
+      showModels('');
+      setActors(false);
+      stage.show(true);
+      levels('region', B, [A]);
+      stage.snapTo();
+      if (ab) camera.flyToBox(grow(ab, organPad(A) * 1.3), { direction: FRONT, duration: 0 });
+    }, 240);
+    if (!alive(t)) return;
+    setMode('PATH_FOLLOW');
+    crumb(['전신', stage.nameOf(A), stage.nameOf(B)], stage.noteOf(B));
+    if (bb) await fly(grow(bb, organPad(B) * 1.2), { duration: 1500, arc: 0.55, t });
+    if (!alive(t)) return;
+    await enterDetail(node, t);
+    place = B;
+  }
+
+  const actor = () => engine.kit.actors.list().find((x) => x.actor_id === (lesson && lesson.actor_id)) || engine.kit.actors.list()[0];
+  const followDist = (c) => (c.camera_mode === 'INTERNAL_VIEW' ? 0.075 : 0.14);
+  const around = (a, s) => new THREE.Box3().setFromCenterAndSize(a.object3D.getWorldPosition(new THREE.Vector3()), new THREE.Vector3(s, s, s).multiplyScalar(0.55));
+
+  // 이동 시작: 추적 카메라(대상의 회전을 따라 돌지 않는다)
+  function moveStart({ node }) {
+    if (!L || L.kind !== 'anatomy' || !canDrive() || reduced) return;
+    const a = actor();
+    if (!a || engine.scale.current !== engine.organSceneId()) return;
+    const c = cfg(node);
+    setMode(c.camera_mode === 'INTERNAL_VIEW' ? 'INTERNAL_VIEW' : 'ACTOR_FOLLOW');
+    camera.startFollow(a.actor_id, { style: c.follow_style || 'side', direction: SIDE, distance: (c.camera_distance || followDist(c)) * 1.15, smooth: 3.2 });
+  }
+
+  // 도착: 대상 구조가 보이는 거리로 물러난다
+  async function arrived({ node }) {
+    camera.stopFollow();
+    if (!L) return false;
+    const t = token;
+    const c = cfg(node);
+    if (L.kind === 'models') {
+      const m = modelOf(node);
+      if (m && !stage.visible) { if (m !== shownModel) showModels(m); focusModel(node, m, { duration: 700 }); }
+      setMode('ORGAN_FOCUS');
+      return true;
+    }
+    const inOrgan = engine.scale.current === engine.organSceneId();
+    if (L.kind === 'anatomy' && inOrgan) {
+      crumb(['전신', '가슴', preciseName(node)], '');
+      const preset = c.visibility_preset || 'organ';
+      levels(preset, c.focus && c.focus !== 'heart' ? c.focus : null, c.context || []);
+      roles(node, preset);
+      const a = actor();
+      if (c.camera_mode === 'MECHANISM_OVERVIEW') {
+        setMode('MECHANISM_OVERVIEW');
+        const hb = organBox('heart');
+        await fly(grow(hb, 2.6), { duration: 1300, t });
+        return true;
+      }
+      const sb = node && node.anatomical_id && engine.anatomy.has(node.anatomical_id) ? engine.anatomy.worldBox(node.anatomical_id) : null;
+      if (c.camera_mode === 'INTERNAL_VIEW' && a) {
+        setMode('INTERNAL_VIEW');
+        await fly(around(a, 0.1), { duration: 800, dir: SIDE, t });
+      } else if (preset === 'vascular') {
+        setMode('MECHANISM_OVERVIEW');
+        const b = sb && !sb.isEmpty() ? sb : organBox('heart');
+        await fly(grow(b, 1.25), { duration: 1500, dir: FRONT, t });
+      } else if (sb && !sb.isEmpty()) {
+        setMode('ORGAN_FOCUS');
+        await fly(grow(sb, 1.5), { duration: 1100, dir: SIDE, t });
+        if (alive(t)) clearOccluders(sb, new Set(engine.anatomy.objectIdsOf(node.anatomical_id).flatMap((id) => registry.meshesOf(id))));
+      } else if (a) await fly(around(a, 0.16), { duration: 900, dir: SIDE, t });
+      return true;
+    }
+    if (c.insert) { await insertShot(c.insert, t); return true; }
+    if (!inOrgan && L.kind === 'anatomy') { const sp = engine.scale.currentSpec; const b = sp && sp.bounds(); if (b) fly(b, { duration: 900, dir: sp.view_direction ? new THREE.Vector3(...sp.view_direction).normalize() : FRONT, t }); return true; }
+    if (L.kind === 'concept') engine.overview(T(700));
+    return true;
+  }
+
+  // 개념 장면 사이에 실제 장기 위치를 보여 주고 돌아온다(RAAS 등 이동 경로가 없는 기전)
+  async function insertShot(key, t) {
+    if (reduced || !canDrive() || pace === 'study') return false;
+    await stage.ensure(key, { low: lowQuality });
+    if (!alive(t)) return false;
+    await dip(() => {
+      stage.show(true);
+      levels(key === 'body' ? 'vascular' : 'region', key === 'body' ? null : key, []);
+      stage.snapTo();
+      setMode(key === 'body' ? 'RETURN_TO_BODY' : 'REGION_APPROACH');
+      const bb = stage.bodyBox();
+      if (bb) camera.flyToBox(key === 'body' ? grow(bb, 0.6) : grow(bb, 0.75), { direction: FRONT, duration: 0 });
+      crumb(['전신', stage.nameOf(key)], '');
+    }, 220);
+    if (!alive(t)) return false;
+    const b = organBox(key);
+    if (b) await fly(key === 'body' ? grow(b, 0.82) : grow(b, organPad(key) * 1.6), { duration: 1400, t });
+    if (!alive(t)) return false;
+    await sleep(600);
+    if (!alive(t)) return false;
+    await dip(() => { stage.show(false); engine.overview(0); setMode('ORGAN_FOCUS'); }, 220);
+    return true;
+  }
+
+  // ---------- 규모 전환(scale-manager가 부른다) ----------
+  async function beforeScale(cmd, spec) {
+    if (!L || L.kind !== 'anatomy' || !canDrive() || reduced) return;
+    const t = token;
+    setMode('MULTISCALE_TRANSITION');
+    camera.stopFollow();
+    const a = actor();
+    const c = [...Object.values(L.nodes || {})].find((n) => n.camera_mode === 'MULTISCALE_TRANSITION' && spec.level === 'TISSUE' && (spec.title_ko || '').includes('폐') === (n.focus === 'lungs')) || {};
+    if (spec.level === 'TISSUE') {
+      if (c.focus && c.focus !== 'body') levels('region', c.focus, []);
+      stage.setRate(6);
+      if (a && pace === 'immersive') {
+        // 어디를 확대하는지 먼저 보여 준 뒤 그 자리로 다가간다
+        const ob = c.focus && c.focus !== 'body' ? organBox(c.focus) : null;
+        if (ob) await fly(grow(ob, 1.55), { duration: 900, t });
+        if (!alive(t)) return;
+      }
+      if (a) await fly(around(a, 0.03), { duration: 620, dir: SIDE, t });
+      stage.setRate(3.2);
+    }
+  }
+  // 새 장면에 들어간 직후(막이 걷히기 전): 가까이에서 시작해 물러난다
+  function scaleEntered(spec, box, dir) {
+    if (!L) return false;
+    const organ = spec.level === 'ORGAN';
+    if (L.kind === 'anatomy') stage.show(organ);
+    crumb(organ ? ['전신', '가슴', '심장·큰혈관'] : ['전신', spec.title_ko || '', '개념 장면'], organ ? '' : '실제 조직 위치와 공간이 이어진 장면이 아닙니다.');
+    if (organ || !box || box.isEmpty() || !canDrive()) return false;
+    const d = dir || new THREE.Vector3(0.2, 0.2, 1);
+    if (reduced) { camera.flyToBox(box, { direction: d, duration: 0 }); return true; }
+    const size = box.getSize(new THREE.Vector3()).length();
+    const a = actor();
+    camera.flyToBox(grow(box, 0.3), { direction: d, duration: 0 });
+    // 개념 장면에서도 같은 물질을 옆에서 따라간다(장면 전체가 보이는 거리까지 물러나며)
+    if (a) { setMode('ACTOR_FOLLOW'); camera.startFollow(a.actor_id, { style: 'side', direction: d, distance: size * 0.5, smooth: 2.4 }); } else camera.flyToBox(box, { direction: d, duration: T(1300) });
+    return true;
+  }
+
+  // ---------- 끝: 전신으로 ----------
+  async function outro() {
+    if (!L || !canDrive()) return false;
+    const t = ++token;
+    const run = async () => {
+      setMode('RETURN_TO_BODY');
+      camera.stopFollow();
+      const bb = stage.bodyBox();
+      if (!bb) return;
+      const inBody = L.kind === 'anatomy' && engine.scale.current === engine.organSceneId();
+      if (!inBody) {
+        await dip(() => {
+          if (!alive(t)) return;
+          if (L.kind === 'anatomy') engine.scale.hideDetail();
+          showModels('');
+          setActors(L.kind === 'anatomy');
+          stage.show(true);
+          levels('vascular', L.start, Object.values(L.models || {}));
+          stage.snapTo();
+          const ob = organBox(L.start);
+          if (ob) camera.flyToBox(grow(ob, 2), { direction: FRONT, duration: 0 });
+        }, 260);
+      }
+      if (!alive(t)) return;
+      levels(L.system && L.system.length ? 'vascular' : 'body', L.start, Object.values(L.models || {}));
+      roles(null, 'body');
+      if (stage.has('veins')) stage.setPulse('veins');      // 조직에서 심장으로 돌아가는 정맥을 강조하며 끝낸다
+      crumb(['전신'], '');
+      emit('body', { on: true });
+      await fly(bb, { duration: 2200, pad: 0.85, t });
+      setMode('BODY_OVERVIEW');
+      if (pace === 'immersive' && !reduced) await sleep(700 / speed);
+    };
+    await Promise.race([run(), sleep(6000)]);
+    return alive(t);
+  }
+
+  // ---------- 프레임 ----------
+  let halo = null;
+  function haloTick() {
+    const a = L && lesson ? actor() : null;
+    const on = !!a && a.object3D.visible && !['BODY_OVERVIEW', 'RETURN_TO_BODY', 'REGION_APPROACH'].includes(mode) && !(stage.visible && L.kind !== 'anatomy');
+    if (!halo) {
+      if (!on) return;
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const g = c.getContext('2d');
+      const r = g.createRadialGradient(64, 64, 22, 64, 64, 64);
+      r.addColorStop(0, 'rgba(255,255,255,0)'); r.addColorStop(0.35, 'rgba(255,244,214,0.75)'); r.addColorStop(0.55, 'rgba(255,220,150,0.28)'); r.addColorStop(1, 'rgba(255,210,130,0)');
+      g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+      halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false, depthWrite: false }));
+      halo.renderOrder = 60;
+      halo.raycast = () => {};
+      engine.viewport.scene.add(halo);
+    }
+    halo.visible = on;
+    if (!on) return;
+    a.object3D.getWorldPosition(halo.position);
+    halo.scale.setScalar(Math.min(a.display_size * 3.4, engine.viewport.camera.position.distanceTo(halo.position) * 0.085));
+  }
+
+  function tick(dt) {
+    stage.tick(dt);
+    haloTick();
+    const k = 1 - Math.exp(-dt * 4.5);
+    for (const [id, c] of cine) {
+      if (c.w === c.t) continue;
+      c.w += (c.t - c.w) * k;
+      if (Math.abs(c.t - c.w) < 0.01) c.w = c.t;
+      if (registry.has(id)) materials.setCinematic(id, c.w);
+      else cine.delete(id);
+    }
+  }
+
+  engine.viewport.controls.addEventListener('start', () => {
+    if (!L || userTook) return;
+    userTook = true;
+    emit('drive', { auto, userTook });
+  });
+
+  return {
+    load, reset, cover, intro, beforeMove, moveStart, arrived, beforeScale, scaleEntered, outro, tick,
+    // 자유 보기에서 자동 카메라로
+    resume(node) { userTook = false; emit('drive', { auto, userTook }); camera.resumeFollow(); if (!camera.followTarget) arrived({ node }); },
+    setAuto(on) { auto = on; if (!on) camera.stopFly(); emit('drive', { auto, userTook }); },
+    setPace(p) { pace = p === 'study' || p === 'simple' ? 'study' : 'immersive'; },
+    setReduced(on) { reduced = !!on; },
+    setSpeed(v) { speed = v > 0 ? v : 1; },
+    setNamePolicy(fn) { canName = fn; },
+    onChange(fn) { listeners.add(fn); },
+    // 이름표: 전신·접근 장면에서는 숨긴다
+    get labelsOff() { return !!L && ['BODY_OVERVIEW', 'REGION_APPROACH', 'RETURN_TO_BODY', 'MECHANISM_OVERVIEW'].includes(mode); },
+    get mode() { return mode; },
+    get place() { return place; },
+    get active() { return !!L; },
+    get userTook() { return userTook; },
+    get config() { return L; },
+    get shownModel() { return shownModel; },
+    ready: () => prepared,
+    stage,
+    state: () => ({ mode, place, shownModel, auto, userTook, pace, reduced, stage: stage.visible, levels: stage.levels(), cine: Object.fromEntries([...cine].map(([k, v]) => [k, +v.w.toFixed(2)])) }),
+  };
+}

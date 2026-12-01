@@ -25,7 +25,8 @@ export function createCameraController({ camera, controls, registry }) {
   let frame = { front: new THREE.Vector3(0, 0, 1), up: new THREE.Vector3(0, 1, 0) };
 
   // 사용자가 직접 조작하면 진행 중인 이동을 멈춘다
-  controls.addEventListener('start', () => { anim = null; });
+  controls.addEventListener('start', () => { stopAnim(false); });
+  function stopAnim(done) { const a = anim; anim = null; if (a && a.resolve) a.resolve(done); }
 
   function setHome(position, target, fov) {
     home = { position: new THREE.Vector3(...position), target: new THREE.Vector3(...target), fov: fov || camera.fov };
@@ -71,6 +72,7 @@ export function createCameraController({ camera, controls, registry }) {
 
   function animateTo(position, target, duration = 700) {
     if (reduced) duration = 0;
+    stopAnim(false);
     anim = {
       t: 0,
       duration: Math.max(0.001, duration / 1000),
@@ -98,9 +100,12 @@ export function createCameraController({ camera, controls, registry }) {
     if (!registry.has(id)) return false;
     followId = id;
     mode = opts.firstPerson ? 'first_person' : 'follow';
+    follow.style = opts.style || 'chase';
+    if (opts.direction) follow.dir = opts.direction.clone().normalize();
+    follow.lastLook = null;
     for (const k of ['distance', 'height', 'side', 'smooth', 'lookAhead']) if (Number.isFinite(opts[k])) follow[k] = opts[k];
     follow.suspended = false;
-    anim = null;
+    stopAnim(false);
     // 작은 모델 안쪽을 볼 때 near가 크면 화면이 잘린다 → 추적 중에는 near를 거리에 맞춰 줄인다
     if (follow.savedNear === null) {
       follow.savedNear = camera.near;
@@ -138,6 +143,21 @@ export function createCameraController({ camera, controls, registry }) {
     if (fv.right.lengthSq() < 1e-6) fv.right.set(1, 0, 0);   // 수직 이동 때 기준축 대체
     fv.right.normalize();
     const k = 1 - Math.exp(-dt * follow.smooth);
+    if (mode === 'follow' && follow.style !== 'chase') {
+      // STEP 06-B: side = 대상의 회전을 따라 돌지 않고 정해 둔 쪽에서 나란히 간다 / ahead = 진행 방향을 조금 앞서 본다
+      if (!follow.lastLook) follow.lastLook = controls.target.clone();
+      fv.look.addScaledVector(fv.fwd, follow.distance * (follow.style === 'ahead' ? 0.45 : 0.12));
+      follow.lastLook.lerp(fv.look, k);
+      const off = fv.pos.copy(camera.position).sub(controls.target);
+      const len = Math.max(1e-6, off.length());
+      const want = fv.right.copy(follow.dir || fv.up);
+      off.normalize().lerp(want, 1 - Math.exp(-dt * 0.9)).normalize();
+      const dist = len + (follow.distance - len) * (1 - Math.exp(-dt * 2.2));
+      controls.target.copy(follow.lastLook);
+      camera.position.copy(follow.lastLook).addScaledVector(off, dist);
+      setNear(dist);
+      return;
+    }
     if (mode === 'first_person') {
       // 1인칭: 객체 바로 뒤에서 진행 방향을 본다
       fv.pos.copy(fv.look).addScaledVector(fv.fwd, -follow.distance * 0.15);
@@ -156,10 +176,13 @@ export function createCameraController({ camera, controls, registry }) {
     if (anim) {
       anim.t = Math.min(anim.duration, anim.t + dt);
       const p = anim.t / anim.duration;
-      const k = 1 - Math.pow(1 - p, 3);
-      camera.position.lerpVectors(anim.fromPos, anim.toPos, k);
-      controls.target.lerpVectors(anim.fromTarget, anim.toTarget, k);
-      if (p >= 1) anim = null;
+      if (anim.fly) flyPose(anim, p);
+      else {
+        const k = 1 - Math.pow(1 - p, 3);
+        camera.position.lerpVectors(anim.fromPos, anim.toPos, k);
+        controls.target.lerpVectors(anim.fromTarget, anim.toTarget, k);
+      }
+      if (p >= 1) stopAnim(true);
     } else if (followId && !registry.has(followId)) {
       // 추적 대상이 사라짐(제거·장면 전환) → 오류 없이 추적 종료
       stopFollow();
@@ -172,6 +195,61 @@ export function createCameraController({ camera, controls, registry }) {
       controls.target.add(delta);
       camera.position.add(delta);
     }
+  }
+
+  // ---------- STEP 06-B: 연출 이동 ----------
+  // 거리는 비율(로그)로, 방향은 구면으로 보간한다 → 전신(2.5 m)에서 심장 안(7 cm)까지 속도가 고르게 느껴진다.
+  // arc > 0이면 가운데에서 물러났다가 다가간다(다른 장기로 갈 때). 사용자가 조작하면 false로 끝난다.
+  const sph = { a: new THREE.Vector3(), b: new THREE.Vector3(), q: new THREE.Quaternion(), q0: new THREE.Quaternion(), q1: new THREE.Quaternion() };
+  function setNear(distance) {
+    camera.near = Math.max(0.0004, distance * 0.02);
+    camera.far = Math.max(20, distance * 60);
+    camera.updateProjectionMatrix();
+  }
+  function flyPose(a, p) {
+    const k = Math.min(1, p * p * p * (p * (p * 6 - 15) + 10));       // 시작과 끝이 모두 느리다
+    const bulge = a.arc ? Math.sin(Math.PI * k) * a.arc : 0;
+    const d = Math.exp(Math.log(a.d0) + (Math.log(a.d1) - Math.log(a.d0)) * k) * (1 + bulge) + bulge * a.gap;
+    sph.q.copy(sph.q0.identity()).slerp(sph.q1.setFromUnitVectors(a.n0, a.n1), k);
+    sph.a.copy(a.n0).applyQuaternion(sph.q);
+    // 초점은 거리보다 조금 먼저 도착한다(대상이 화면 밖으로 나가지 않게)
+    const kt = a.d1 < a.d0 ? 1 - Math.pow(1 - k, 1.6) : k;
+    controls.target.lerpVectors(a.fromTarget, a.toTarget, kt);
+    camera.position.copy(controls.target).addScaledVector(sph.a, d);
+    setNear(d);
+  }
+  function flyTo(position, target, duration = 1200, { arc = 0 } = {}) {
+    stopFollow();
+    stopAnim(false);
+    controls.minDistance = 0.0005;
+    controls.maxDistance = 1000;
+    controls.maxPolarAngle = Math.PI;
+    const from = camera.position.clone().sub(controls.target);
+    const to = position.clone().sub(target);
+    const d0 = Math.max(1e-5, from.length());
+    const d1 = Math.max(1e-5, to.length());
+    if (reduced || duration <= 0) {
+      camera.position.copy(position);
+      controls.target.copy(target);
+      setNear(d1);
+      return Promise.resolve(true);
+    }
+    return new Promise((resolve) => {
+      anim = { fly: true, t: 0, duration: duration / 1000, fromPos: camera.position.clone(), fromTarget: controls.target.clone(), toPos: position.clone(), toTarget: target.clone(),
+        d0, d1, n0: from.normalize(), n1: to.normalize(), arc, gap: controls.target.distanceTo(target), resolve };
+    });
+  }
+  function flyToBox(box, { direction = null, duration = 1200, arc = 0, pad = 1 } = {}) {
+    if (!box || box.isEmpty()) return Promise.resolve(false);
+    const size = box.getSize(new THREE.Vector3());
+    const c = box.getCenter(new THREE.Vector3());
+    const dir = (direction || camera.position.clone().sub(controls.target)).clone().normalize();
+    if (!isFinite(dir.x) || dir.lengthSq() === 0) dir.set(0, 0, 1);
+    // 세로로 긴 전신은 높이에, 나머지는 바깥 구에 맞춘다
+    const vf = THREE.MathUtils.degToRad(camera.fov);
+    const tall = size.y > size.x * 1.8;
+    const dist = tall ? Math.max((size.y / 2) / Math.tan(vf / 2), (size.x / 2) / (Math.tan(vf / 2) * camera.aspect)) * 1.12 * (pad * 1.2) : fitDistance(Math.max(size.length() / 2, 0.0005)) * pad;
+    return flyTo(c.clone().addScaledVector(dir, dist), c, duration, { arc });
   }
 
   function focusBox(box, { direction = null, duration = 700 } = {}) {
@@ -267,6 +345,9 @@ export function createCameraController({ camera, controls, registry }) {
     get animating() { return !!anim; },
     setReducedMotion(v) { reduced = !!v; },
     animateTo,
+    flyTo,
+    flyToBox,
+    stopFly() { stopAnim(false); },
     presetNames: PRESET_NAMES,
   };
 }

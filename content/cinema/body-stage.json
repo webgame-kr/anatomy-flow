@@ -1,0 +1,659 @@
+{
+ "version": 1,
+ "generated_by": "tools/content/make_cinema.py",
+ "note": "전신 무대: 같은 BodyParts3D 좌표의 기존 모형. 장식용 배경이며 학습 판정·선택 대상이 아니다. 투명도는 시각 설정이다.",
+ "credits": "BodyParts3D © DBCLS CC BY 4.0 · Z-Anatomy(허파엽·갑상샘·귀) CC BY-SA 4.0",
+ "groups": [
+  {
+   "id": "skin",
+   "assets": [
+    "assets/anatomy/context/body-skin-lod1.glb"
+   ],
+   "low": [
+    "assets/anatomy/context/body-skin-lod2.glb"
+   ],
+   "color": "#9fc4e8",
+   "note": "피부(외형)"
+  },
+  {
+   "id": "skeleton",
+   "assets": [
+    "assets/anatomy/library/skeletal/bp3d-skeletal-thorax.glb",
+    "assets/anatomy/library/skeletal/bp3d-skeletal-abdomen.glb",
+    "assets/anatomy/library/skeletal/bp3d-skeletal-pelvis.glb",
+    "assets/anatomy/library/skeletal/bp3d-skeletal-upper-limb.glb",
+    "assets/anatomy/library/skeletal/bp3d-skeletal-lower-limb.glb",
+    "assets/anatomy/library/skeletal/bp3d-skeletal-head-neck.glb"
+   ],
+   "low": [
+    "assets/anatomy/library/skeletal/bp3d-skeletal-thorax.glb",
+    "assets/anatomy/library/skeletal/bp3d-skeletal-pelvis.glb"
+   ],
+   "color": "#d9d2c0",
+   "note": "뼈대"
+  },
+  {
+   "id": "arteries",
+   "assets": [
+    "assets/anatomy/cardiovascular/systemic-vessels.glb",
+    "assets/anatomy/cardiovascular/aorta.glb"
+   ],
+   "match": "arter|aort",
+   "color": "#e0524a",
+   "note": "주요 동맥(목·팔·다리는 오른쪽 중심 일부)"
+  },
+  {
+   "id": "veins",
+   "assets": [
+    "assets/anatomy/cardiovascular/systemic-vessels.glb",
+    "assets/anatomy/cardiovascular/vena-cava.glb"
+   ],
+   "match": "vein|vena|cava",
+   "color": "#4a78d0",
+   "note": "주요 정맥(일부)"
+  }
+ ],
+ "organs": {
+  "heart": {
+   "name_ko": "심장",
+   "anatomical_ids": [
+    "cv.heart"
+   ],
+   "color": "#c8544c",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/cardiovascular/bp3d-cardiovascular-thorax-heart.glb",
+     "nodes": [
+      "FJ2417",
+      "FJ2418",
+      "FJ2419",
+      "FJ2422",
+      "FJ2423",
+      "FJ2425",
+      "FJ2426",
+      "FJ2427",
+      "FJ2429",
+      "FJ2430",
+      "FJ2431",
+      "FJ2434",
+      "FJ2435",
+      "FJ2437",
+      "FJ2438",
+      "FJ2439"
+     ]
+    }
+   ]
+  },
+  "lungs": {
+   "name_ko": "허파",
+   "anatomical_ids": [
+    "ana.upper_lobe_of_left_lung",
+    "ana.lower_lobe_of_left_lung",
+    "ana.upper_lobe_of_right_lung",
+    "ana.middle_lobe_of_right_lung",
+    "ana.lower_lobe_of_right_lung"
+   ],
+   "color": "#bd7d78",
+   "parts": [
+    {
+     "url": "assets/anatomy/respiratory/za-lung-lobes.glb",
+     "nodes": [
+      "lower_lobe_of_left_lung",
+      "lower_lobe_of_right_lung",
+      "middle_lobe_of_right_lung",
+      "upper_lobe_of_left_lung",
+      "upper_lobe_of_right_lung"
+     ]
+    }
+   ]
+  },
+  "airway": {
+   "name_ko": "기관·기관지",
+   "anatomical_ids": [
+    "ana.trachea",
+    "ana.main_bronchus"
+   ],
+   "color": "#d8c9b0",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/respiratory/bp3d-respiratory-thorax.glb",
+     "nodes": [
+      "FJ2450",
+      "FJ2539",
+      "FJ2541"
+     ]
+    }
+   ]
+  },
+  "esophagus": {
+   "name_ko": "식도",
+   "anatomical_ids": [
+    "ana.esophagus"
+   ],
+   "color": "#c98a78",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-thorax.glb",
+     "nodes": [
+      "FJ2563"
+     ]
+    }
+   ]
+  },
+  "stomach": {
+   "name_ko": "위",
+   "anatomical_ids": [
+    "ana.stomach"
+   ],
+   "color": "#cf8a7c",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen.glb",
+     "nodes": [
+      "FJ2564"
+     ]
+    }
+   ]
+  },
+  "small_intestine": {
+   "name_ko": "작은창자",
+   "anatomical_ids": [
+    "ana.small_intestine"
+   ],
+   "color": "#d59c86",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen.glb",
+     "nodes": [
+      "FJ2573",
+      "FJ2574",
+      "FJ2606",
+      "FJ2607",
+      "FJ2608",
+      "FJ2612",
+      "FJ2613",
+      "FJ2614",
+      "FJ2615",
+      "FJ2616",
+      "FJ2617",
+      "FJ2618",
+      "FJ2619",
+      "FJ2620",
+      "FJ2621",
+      "FJ2622",
+      "FJ2623",
+      "FJ2624",
+      "FJ2625",
+      "FJ2626",
+      "FJ2627",
+      "FJ2628"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-pelvis.glb",
+     "nodes": [
+      "FJ2575",
+      "FJ2576",
+      "FJ2577",
+      "FJ2578",
+      "FJ2579",
+      "FJ2580",
+      "FJ2581",
+      "FJ2582",
+      "FJ2583",
+      "FJ2584",
+      "FJ2585",
+      "FJ2586",
+      "FJ2587",
+      "FJ2588",
+      "FJ2589",
+      "FJ2590",
+      "FJ2591",
+      "FJ2592",
+      "FJ2593",
+      "FJ2594",
+      "FJ2595",
+      "FJ2596",
+      "FJ2597",
+      "FJ2598",
+      "FJ2600",
+      "FJ2601",
+      "FJ2602",
+      "FJ2603",
+      "FJ2604",
+      "FJ2605",
+      "FJ2609",
+      "FJ2610",
+      "FJ2611"
+     ]
+    }
+   ]
+  },
+  "large_intestine": {
+   "name_ko": "큰창자",
+   "anatomical_ids": [
+    "ana.large_intestine"
+   ],
+   "color": "#b98673",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-pelvis.glb",
+     "nodes": [
+      "FJ2565",
+      "FJ2568"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen.glb",
+     "nodes": [
+      "FJ2569",
+      "FJ2570"
+     ]
+    }
+   ]
+  },
+  "liver": {
+   "name_ko": "간",
+   "anatomical_ids": [
+    "ana.liver"
+   ],
+   "color": "#8e4a3c",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen.glb",
+     "nodes": [
+      "FJ1883",
+      "FJ2409",
+      "FJ2816",
+      "FJ2818",
+      "FJ2819",
+      "FJ2820",
+      "FJ2821",
+      "FJ2822",
+      "FJ2823",
+      "FJ2824",
+      "FJ3071",
+      "FJ3072",
+      "FJ3088",
+      "FJ3089",
+      "FJ3090",
+      "FJ3103",
+      "FJ3104",
+      "FJ3105",
+      "FJ3108",
+      "FJ3109",
+      "FJ3110"
+     ]
+    }
+   ]
+  },
+  "pancreas": {
+   "name_ko": "이자",
+   "anatomical_ids": [
+    "reg.pancreas"
+   ],
+   "color": "#d8b58a",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/digestive/bp3d-digestive-abdomen-composite.glb",
+     "nodes": [
+      "FJ1895"
+     ]
+    }
+   ]
+  },
+  "spleen": {
+   "name_ko": "지라",
+   "anatomical_ids": [
+    "ana.spleen"
+   ],
+   "color": "#7d4658",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/lymphatic/bp3d-lymphatic-whole.glb",
+     "nodes": [
+      "FJ2561"
+     ]
+    }
+   ]
+  },
+  "kidneys": {
+   "name_ko": "콩팥",
+   "anatomical_ids": [
+    "reg.left_kidney",
+    "reg.right_kidney"
+   ],
+   "color": "#a5524a",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/urinary/bp3d-urinary-whole.glb",
+     "nodes": [
+      "FJ3145",
+      "FJ3147"
+     ]
+    }
+   ]
+  },
+  "ureters": {
+   "name_ko": "요관",
+   "anatomical_ids": [
+    "ana.ureter"
+   ],
+   "color": "#d4b487",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/urinary/bp3d-urinary-whole.glb",
+     "nodes": [
+      "FJ3144",
+      "FJ3146"
+     ]
+    }
+   ]
+  },
+  "bladder": {
+   "name_ko": "방광",
+   "anatomical_ids": [
+    "ana.urinary_bladder"
+   ],
+   "color": "#d0a08c",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/urinary/bp3d-urinary-whole.glb",
+     "nodes": [
+      "FJ3149"
+     ]
+    }
+   ]
+  },
+  "adrenals": {
+   "name_ko": "부신",
+   "anatomical_ids": [
+    "reg.left_adrenal_gland",
+    "reg.right_adrenal_gland"
+   ],
+   "color": "#e0b45c",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/endocrine/bp3d-endocrine-whole.glb",
+     "nodes": [
+      "FJ3129",
+      "FJ3130"
+     ]
+    }
+   ]
+  },
+  "thyroid": {
+   "name_ko": "갑상샘",
+   "anatomical_ids": [
+    "ana.thyroid_gland"
+   ],
+   "color": "#b86a5c",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/za/za-viscera-extra.glb",
+     "nodes": [
+      "za_thyroid_gland"
+     ]
+    }
+   ]
+  },
+  "brain": {
+   "name_ko": "뇌",
+   "anatomical_ids": [
+    "ana.brain"
+   ],
+   "color": "#d8b8ac",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-left.glb",
+     "nodes": [
+      "FJ1739",
+      "FJ1748",
+      "FJ1753",
+      "FJ1754",
+      "FJ1757",
+      "FJ1758",
+      "FJ1760",
+      "FJ1764",
+      "FJ1767",
+      "FJ1770",
+      "FJ1776",
+      "FJ1791"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-right1.glb",
+     "nodes": [
+      "FJ1740",
+      "FJ1743",
+      "FJ1795",
+      "FJ1802",
+      "FJ1808",
+      "FJ1812",
+      "FJ1817",
+      "FJ1829"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-mid.glb",
+     "nodes": [
+      "FJ1731",
+      "FJ1741",
+      "FJ1799",
+      "FJ1825"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-right2.glb",
+     "nodes": [
+      "FJ1730",
+      "FJ1749",
+      "FJ1792",
+      "FJ1805",
+      "FJ1806",
+      "FJ1814",
+      "FJ1823"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck.glb",
+     "nodes": [
+      "FJ1773",
+      "FJ1820"
+     ]
+    }
+   ]
+  },
+  "pituitary": {
+   "name_ko": "뇌하수체·시상하부",
+   "anatomical_ids": [
+    "ana.pituitary_gland",
+    "ana.hypothalamus"
+   ],
+   "color": "#e6a85c",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-mid.glb",
+     "nodes": [
+      "FJ1796"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-left.glb",
+     "nodes": [
+      "FJ1760"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-right1.glb",
+     "nodes": [
+      "FJ1808"
+     ]
+    }
+   ]
+  },
+  "eyes": {
+   "name_ko": "눈",
+   "anatomical_ids": [
+    "ana.eye"
+   ],
+   "color": "#e8e4dc",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck.glb",
+     "nodes": [
+      "FJ1282",
+      "FJ1305",
+      "FJ1320",
+      "FJ1356",
+      "FJ1371"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-left.glb",
+     "nodes": [
+      "FJ1285",
+      "FJ1286"
+     ]
+    },
+    {
+     "url": "assets/anatomy/library/nervous/bp3d-nervous-head-neck-brain-right1.glb",
+     "nodes": [
+      "FJ1336",
+      "FJ1337"
+     ]
+    }
+   ]
+  },
+  "ears": {
+   "name_ko": "귀",
+   "anatomical_ids": [
+    "ana.middle_ear"
+   ],
+   "color": "#d8c4a8",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/za/za-sense-organs.glb",
+     "nodes": [
+      "za_auditory_tube_l",
+      "za_auditory_tube_r",
+      "za_tympanic_membrane_l",
+      "za_tympanic_membrane_r"
+     ]
+    }
+   ]
+  },
+  "femur": {
+   "name_ko": "넙다리뼈",
+   "anatomical_ids": [
+    "ana.left_femur"
+   ],
+   "color": "#e6dcc4",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/skeletal/bp3d-skeletal-lower-limb.glb",
+     "nodes": [
+      "FJ3259"
+     ]
+    }
+   ]
+  },
+  "biceps": {
+   "name_ko": "위팔두갈래근",
+   "anatomical_ids": [
+    "ana.long_head_of_left_biceps_brachii",
+    "ana.short_head_of_left_biceps_brachii"
+   ],
+   "color": "#a8483e",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/muscular/bp3d-muscular-upper-limb.glb",
+     "nodes": [
+      "FJ1478M",
+      "FJ1512M"
+     ]
+    }
+   ]
+  },
+  "testes": {
+   "name_ko": "고환",
+   "anatomical_ids": [
+    "ana.left_testis",
+    "ana.right_testis"
+   ],
+   "color": "#d8b4a4",
+   "parts": [
+    {
+     "url": "assets/anatomy/library/reproductive/bp3d-reproductive-whole.glb",
+     "nodes": [
+      "FJ3138",
+      "FJ3142"
+     ]
+    }
+   ]
+  }
+ },
+ "regions": {
+  "pelvis": {
+   "name_ko": "골반 부위",
+   "anatomical_ids": [
+    "ana.bony_pelvis"
+   ],
+   "box": [
+    [
+     -0.0596,
+     0.766,
+     -0.0073
+    ],
+    [
+     0.0582,
+     0.9272,
+     0.0814
+    ]
+   ],
+   "note": "전신 모형은 남성 자료다. 여성 구조는 골반 부위의 위치만 안내한다."
+  },
+  "arteries": {
+   "name_ko": "동맥(대동맥활 부근)",
+   "anatomical_ids": [
+    "ana.arch_of_aorta"
+   ],
+   "box": [
+    [
+     -0.0068,
+     1.2819,
+     0.0498
+    ],
+    [
+     0.0348,
+     1.3171,
+     0.1372
+    ]
+   ],
+   "note": "혈관벽을 볼 예시 위치다."
+  },
+  "forearm": {
+   "name_ko": "아래팔 피부",
+   "anatomical_ids": [],
+   "box": [
+    [
+     0.1969,
+     0.805,
+     0.0446
+    ],
+    [
+     0.2791,
+     1.0525,
+     0.1273
+    ]
+   ],
+   "note": "상처를 볼 예시 위치다. 특정 손상 위치가 아니다."
+  },
+  "body": {
+   "name_ko": "몸 전체",
+   "anatomical_ids": [],
+   "box": null,
+   "note": "여러 곳에서 일어나므로 특정 위치를 가리키지 않는다."
+  }
+ }
+}

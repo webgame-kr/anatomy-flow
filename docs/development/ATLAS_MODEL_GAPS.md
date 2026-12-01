@@ -1,6 +1,6 @@
 # Atlas 모델·내용 누락 목록 (STEP 05-E)
 
-생성: `tools/anatomy/atlas_coverage.py` (2026-11-30)
+생성: `tools/anatomy/atlas_coverage.py` (2026-12-01)
 
 ## 1. 확보율 (분모 포함)
 

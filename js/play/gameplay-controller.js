@@ -23,6 +23,13 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   let lastMs = { submit: 0, arrive: 0 };
   let physiology = null;        // STEP 04-C: Python 생리 상태 스냅샷 (표시용. 기준은 Python)
   const options = { cameraMode: 'auto', reducedMotion: false, cameraSpeed: 1, actorSpeed: 1, showPath: false , cinematic: 'full'};
+  // STEP 06-B 연출: 실패·시간 초과여도 학습은 진행한다
+  const director = engine.director;
+  const useDir = () => !!director && !director.off && director.active;
+  async function direct(fn, limit = 9000) {
+    if (!useDir()) return false;
+    try { return await Promise.race([fn(director), new Promise((r) => setTimeout(() => r('timeout'), limit))]); } catch (err) { log(`연출 생략: ${err.message}`, 'warn'); return false; }
+  }
   const listeners = new Set();
 
   function emit(kind, data = {}) {
@@ -33,7 +40,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   // 스케일 전환 뒤: 이동 중이면 새 장면에서 카메라 추적을 다시 켠다 (전환 때 추적을 끈다)
   engine.scale.onChange((kind, d) => {
     if (kind !== 'changed') return;
-    if (sm.state === 'transitioning' && options.cameraMode === 'auto' && !options.reducedMotion) engine.camera.startFollow(actorId());
+    if (sm.state === 'transitioning' && options.cameraMode === 'auto' && !options.reducedMotion && !useDir()) engine.camera.startFollow(actorId());
     emit('scale', d);
   });
 
@@ -97,6 +104,11 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (validation.errors.length) {
       for (const x of validation.errors) log(`콘텐츠 검사: ${x}`, 'error');
       return fatal(`콘텐츠의 3D 연결 오류 ${validation.errors.length}개: ${validation.errors.slice(0, 3).join(' / ')}`);
+    }
+    if (director && !director.off) {
+      emit('loading', { text: '전신 모형을 준비하는 중…' });
+      await director.load(lesson, { quality: engine.quality ? engine.quality.settings().level : 'high' });
+      if (engine.refreshQuality) engine.refreshQuality();      // 따라가는 물질이 묻히지 않게 배경 입자를 줄인다
     }
     emit('loading', { text: 'Python 학습 엔진을 준비하는 중…' });
     try {
@@ -200,6 +212,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     sm.to(nextWaitState(), 'start');
     applyPresentation();
     emit('view');
+    // 시작 연출은 기다리지 않는다: 첫 문제는 바로 풀 수 있다
+    direct((d) => d.intro(view && view.candidates[0] ? nodeOf(view.candidates[0].node) : null), 20000);
     return true;
   }
 
@@ -215,6 +229,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (engine.signals) engine.signals.cancelAll();
     engine.anim.cancelAll('restart');
     engine.kit.motion.cancelAll('restart');
+    if (director) { director.reset(); if (!director.off) director.cover(); }
     engine.camera.stopFollow();
     await engine.resetMotion();
     engine.highlightStructures([]);
@@ -284,6 +299,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (!r.edge) {
       // 시작 노드: 이동 없이 도착
       await runEvents(r.events);
+      direct((d) => d.beforeMove({ node: view && view.current ? nodeOf(view.current) : null, moving: false }).then(() => d.arrived({ node: view && view.current ? nodeOf(view.current) : null })));
       afterArrival();
       return 'correct';
     }
@@ -315,8 +331,13 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     // STEP 05-F 연출: 다음 구조를 잠깐 강조한다(기다리지 않음 — 학습 진행을 막지 않음). 간단 연출·줄이기에서는 생략
     if (targetStructure && options.cinematic !== 'simple' && !options.reducedMotion && engine.flashStructure) engine.flashStructure(targetStructure);
     const moving = cmds.some((c) => c.action === 'actor_move_to_checkpoint' || c.action === 'actor_move');
-    if (engine.flow && targetStructure && options.cameraMode === 'auto') engine.focusFlow(targetStructure, options.reducedMotion ? 0 : 900 / options.cameraSpeed);
-    if (moving && options.cameraMode === 'auto' && !options.reducedMotion) engine.camera.startFollow(actor);
+    const toNode = targetNode(move);
+    if (useDir()) {
+      await direct((d) => d.beforeMove({ node: toNode, moving }));
+      if (!session.isCurrent(no)) return 'stale';
+      director.moveStart({ node: toNode });
+    } else if (engine.flow && targetStructure && options.cameraMode === 'auto') engine.focusFlow(targetStructure, options.reducedMotion ? 0 : 900 / options.cameraSpeed);
+    if (!useDir() && moving && options.cameraMode === 'auto' && !options.reducedMotion) engine.camera.startFollow(actor);
     let status = 'ok';
     if (cmds.length) {
       const t0 = performance.now();
@@ -336,7 +357,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (r.result === 'arrived') {
       await runEvents(r.events);
       if (!session.isCurrent(no)) return 'stale';
-      await cameraOnArrival(targetStructure);
+      if (useDir()) direct((d) => d.arrived({ node: view && view.current ? nodeOf(view.current) : null }));
+      else await cameraOnArrival(targetStructure);
       afterArrival();
       return 'arrived';
     }
@@ -349,6 +371,9 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     emit('view');
     return `move_${status}`;
   }
+
+  // 이동 명령의 목표 노드
+  function targetNode(move) { const id = move && (move.node || edgeTarget(move.edge)) ; return id ? nodeOf(id) : (view && view.moving_edge ? nodeOf(edgeTarget(view.moving_edge)) : null); }
 
   async function cameraOnArrival(structureId) {
     engine.camera.stopFollow();
@@ -406,7 +431,10 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     session.stopClock();
     engine.highlightStructures([]);
     sm.to('completed', 'goal');
+    const no = session.no;
     const rec = await saveRecord(view.end_reason === 'goal' ? 'completed' : `ended_${view.end_reason}`);
+    await direct((d) => d.outro(), 7000);
+    if (!session.isCurrent(no) || sm.state !== 'completed') return;
     emit('complete', { record: rec, status: 'completed' });
   }
 
@@ -473,7 +501,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     engine.anim.resumeAll();
     engine.scale.resume();
     if (engine.particles) engine.particles.resume();
-    if (back === 'transitioning' && options.cameraMode === 'auto' && !options.reducedMotion) engine.camera.startFollow(actorId());
+    if (back === 'transitioning' && options.cameraMode === 'auto' && !options.reducedMotion) { if (useDir()) director.moveStart({ node: view && view.moving_edge ? nodeOf(edgeTarget(view.moving_edge)) : null }); else engine.camera.startFollow(actorId()); }
     session.release('pause');
     sm.to(back, 'resume');
     emit('view');
@@ -553,12 +581,18 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
       options[k] = v;
       if (k === 'showPath') engine.kit.paths.setShowPaths(!!v);
       if (k === 'cameraMode' && v === 'free') engine.camera.stopFollow();
+      if (director && k === 'cameraMode') director.setAuto(v === 'auto');
+      if (director && k === 'cinematic') director.setPace(v);
+      if (director && k === 'reducedMotion') director.setReduced(v);
+      if (director && k === 'cameraSpeed') director.setSpeed(v);
       if (k === 'reducedMotion' && v) engine.camera.stopFollow();
       if (k === 'reducedMotion') { engine.scale.setReducedMotion(!!v); engine.anim.setReducedMotion(!!v); if (engine.signals) engine.signals.setReducedMotion(!!v); if (engine.setDecorativeParticles) engine.setDecorativeParticles(!v); }
       emit('options');
     },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     nodeOf,
+    // STEP 06-B: 자유 보기에서 자동 카메라로 돌아가기
+    resumeCamera() { if (useDir()) director.resume(view && view.current ? nodeOf(view.current) : null); },
     get state() { return sm.state; },
     get machine() { return sm; },
     get view() { return view; },
