@@ -108,7 +108,7 @@ export function createBodyShots({ engine, stage, h }) {
         enter();
         stage.snapTo();
         const b = shotBox(shot);
-        if (h.canDrive() && !b.isEmpty()) engine.camera.flyToBox(grow(b, padOf(shot) * 0.9), { direction: dirOf(shot), duration: 0 });
+        if (!b.isEmpty()) h.jump(grow(b, padOf(shot) * 0.9), { direction: dirOf(shot) });
       }, 220);
     } else enter();
     if (!h.alive(t)) return false;
@@ -140,7 +140,7 @@ export function createBodyShots({ engine, stage, h }) {
       if (engine.pulse) engine.pulse.cancelAll();
       labelIds = shot.detail_focus ? [].concat(shot.detail_focus) : [];
       const b = focus();
-      if (b && h.canDrive()) engine.camera.flyToBox(grow(b, 0.72), { direction: new THREE.Vector3(0.22, 0.2, 1).normalize(), duration: 0 });
+      if (b) h.jump(grow(b, 0.72), { direction: new THREE.Vector3(0.22, 0.2, 1).normalize() });
     }, 240);
     if (!h.alive(t)) return false;
     h.crumb(['전신', ...(shot.place && h.canName() ? [].concat(shot.place) : []), concept ? '개념 모형' : '상세 모형'], shot.note || '장기 안의 실제 위치에 놓인 것이 아닙니다.');
@@ -169,7 +169,7 @@ export function createBodyShots({ engine, stage, h }) {
       h.setMode('BODY_OVERVIEW');
       h.crumb(['전신'], '');
       const bb = stage.bodyBox();
-      if (bb && h.canDrive()) engine.camera.flyToBox(bb, { direction: DIR.front, duration: 0, pad: 0.84 });
+      if (bb) h.jump(bb, { direction: DIR.front, pad: 0.84 });
       if (full) { await h.sleep(1500); if (!h.alive(t)) return false; }
       h.setMode('REGION_APPROACH');
       const first = L.start_shot || { ids: L.start_ids, preset: 'organ', place: L.start_place };

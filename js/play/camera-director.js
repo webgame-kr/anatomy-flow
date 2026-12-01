@@ -190,8 +190,20 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
 
   // ---------- 카메라 ----------
   const canDrive = () => auto && !userTook;
+  const retake = () => { if (!userTook) return; userTook = false; emit('drive', { auto, userTook }); };
+  // 좌표가 이어지지 않는 장면으로 바뀌면 사용자의 카메라는 뜻이 없다: 자유 보기라도 새 장면을 화면에 넣는다
+  function jump(box, opts = {}) { retake(); if (!box || box.isEmpty()) return Promise.resolve(false); return camera.flyToBox(box, { ...opts, duration: 0 }); }
+  const fru = new THREE.Frustum(); const pm = new THREE.Matrix4();
+  function inSight(box) {
+    const cam = engine.viewport.camera; cam.updateMatrixWorld(); fru.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const c = box.getCenter(new THREE.Vector3()); const size = box.getSize(new THREE.Vector3()).length();
+    const d = cam.position.distanceTo(c); const look = c.clone().project(cam);
+    return fru.intersectsBox(box) && look.z < 1 && d < size * 14 + 0.2 && d > size * 0.12 && Math.abs(look.x) < 1.25 && Math.abs(look.y) < 1.25;
+  }
   function fly(box, { duration = 1400, dir = FRONT, arc = 0, pad = 1, t = token } = {}) {
-    if (!canDrive() || !box || box.isEmpty()) return Promise.resolve(false);
+    if (!box || box.isEmpty()) return Promise.resolve(false);
+    // 사용자가 잡은 카메라는 존중하되, 볼 것이 화면 밖이면(빈 화면) 다시 잡는다. 자유 보기에서는 그대로 둔다
+    if (!canDrive()) { if (!auto || inSight(box)) return Promise.resolve(false); retake(); }
     return camera.flyToBox(box, { direction: dir, duration: T(duration), arc, pad }).then((r) => r && alive(t));
   }
   const grow = (b, k) => { const c = b.getCenter(new THREE.Vector3()); return new THREE.Box3().setFromCenterAndSize(c, b.getSize(new THREE.Vector3()).multiplyScalar(k)); };
@@ -211,7 +223,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
   }
 
   // STEP 06-C: 실제 전신 연출(이동 경로가 없는 기전)
-  const shots = createBodyShots({ engine, stage, h: { alive, fly, grow, dip, sleep: (ms) => sleep(T(ms)), canDrive, crumb, setMode, emit, fadeObjects, setActors, canName: () => canName(), reduced: () => reduced, study: () => pace === 'study' } });
+  const shots = createBodyShots({ engine, stage, h: { alive, fly, grow, dip, jump, sleep: (ms) => sleep(T(ms)), canDrive, crumb, setMode, emit, fadeObjects, setActors, canName: () => canName(), reduced: () => reduced, study: () => pace === 'study' } });
 
   // ---------- 시작: 전신 → 부위 → 장기 (→ 확대 모형) ----------
   async function intro(firstNode) {
@@ -228,7 +240,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     const bb = stage.bodyBox();
     setMode('BODY_OVERVIEW');
     crumb(['전신', organName(L.start)], stage.noteOf(L.start));
-    if (bb && canDrive()) { await camera.flyToBox(bb, { direction: FRONT, duration: 0, pad: 0.82 }); }
+    if (bb) await jump(bb, { direction: FRONT, pad: 0.82 });
     if (full) { await sleep(1500 / speed); if (!alive(t)) return false; }
     // 접근
     setMode('REGION_APPROACH');
@@ -279,10 +291,10 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
 
   // 확대 모형 안에서 구조에 맞추기
   function focusModel(node, m, { duration = 1000, zoom = 1 } = {}) {
-    if (!canDrive()) return Promise.resolve(false);
     const root = rootsOfModel(m)[0];
     if (!root) return Promise.resolve(false);
     const all = new THREE.Box3().setFromObject(root);
+    if (!canDrive()) { if (duration > 0 && (!auto || inSight(all))) return Promise.resolve(false); retake(); }
     const want = node && node.anatomical_id && engine.anatomy.has(node.anatomical_id) ? engine.anatomy.worldBox(node.anatomical_id) : new THREE.Box3();
     const size = all.getSize(new THREE.Vector3());
     const small = !want.isEmpty() && want.getSize(new THREE.Vector3()).length() < size.length() * 0.35;
@@ -354,7 +366,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
       stage.show(true);
       levels('region', B, [A]);
       stage.snapTo();
-      if (ab) camera.flyToBox(grow(ab, organPad(A) * 1.3), { direction: FRONT, duration: 0 });
+      if (ab) jump(grow(ab, organPad(A) * 1.3), { direction: FRONT });
     }, 240);
     if (!alive(t)) return;
     setMode('PATH_FOLLOW');
@@ -490,7 +502,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
       stage.snapTo();
       setMode(key === 'body' ? 'RETURN_TO_BODY' : 'REGION_APPROACH');
       const bb = stage.bodyBox();
-      if (bb) camera.flyToBox(key === 'body' ? grow(bb, 0.6) : grow(bb, 0.75), { direction: FRONT, duration: 0 });
+      if (bb) jump(key === 'body' ? grow(bb, 0.6) : grow(bb, 0.75), { direction: FRONT });
       crumb(['전신', stage.nameOf(key)], '');
     }, 220);
     if (!alive(t)) return false;
@@ -530,7 +542,10 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     const organ = spec.level === 'ORGAN';
     if (L.kind === 'anatomy') stage.show(organ);
     crumb(organ ? ['전신', '가슴', '심장·큰혈관'] : ['전신', spec.title_ko || '', '개념 장면'], organ ? '' : '실제 조직 위치와 공간이 이어진 장면이 아닙니다.');
-    if (organ || !box || box.isEmpty() || !canDrive()) return false;
+    if (organ) { retake(); return false; }
+    if (!box || box.isEmpty()) return false;
+    if (!auto) { jump(box, { direction: dir || new THREE.Vector3(0.2, 0.2, 1) }); return true; }
+    retake();
     const d = dir || new THREE.Vector3(0.2, 0.2, 1);
     if (reduced) { camera.flyToBox(box, { direction: d, duration: 0 }); return true; }
     const size = box.getSize(new THREE.Vector3()).length();
@@ -544,7 +559,8 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
   // ---------- 끝: 전신으로 ----------
   async function outro() {
     if (cue) cue.clear();
-    if (!L || !canDrive()) return false;
+    if (!L || !auto) return false;
+    retake();
     const t = ++token;
     const run = async () => {
       setMode('RETURN_TO_BODY');
@@ -662,7 +678,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     return cands.map((n) => { const ed = lesson.edges.find((x) => x.source_node === id(current) && x.target_node === id(n)); return ed && ed.path_id ? { path: ed.path_id, from: current.checkpoint_id, to: ed.checkpoint_id || n.checkpoint_id } : null; }).filter(Boolean);
   }
   function focusPair(current, cands, m) {
-    if (!canDrive()) return Promise.resolve(false);
+    if (!canDrive()) return focusModel(null, m, { duration: 900 });
     const root = rootsOfModel(m)[0]; if (!root) return Promise.resolve(false);
     const all = new THREE.Box3().setFromObject(root); const b = new THREE.Box3();
     for (const n of [current, ...cands]) if (n && n.anatomical_id && engine.anatomy.has(n.anatomical_id)) b.union(engine.anatomy.worldBox(n.anatomical_id));
@@ -711,11 +727,13 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     }
   }
 
-  engine.viewport.controls.addEventListener('start', () => {
-    if (!L || userTook) return;
-    userTook = true;
-    emit('drive', { auto, userTook });
-  });
+  // 실제로 돌리거나 확대했을 때만 사용자가 잡은 것으로 본다(누르기만 한 것은 세지 않는다)
+  const take = () => { if (!L || userTook) return; userTook = true; emit('drive', { auto, userTook }); };
+  { const dom = engine.viewport.renderer.domElement; let at = null;
+    dom.addEventListener('pointerdown', (e) => { at = { x: e.clientX, y: e.clientY }; });
+    dom.addEventListener('pointermove', (e) => { if (at && e.buttons && Math.hypot(e.clientX - at.x, e.clientY - at.y) > 8) { at = null; take(); } });
+    for (const k of ['pointerup', 'pointercancel']) dom.addEventListener(k, () => { at = null; });
+    dom.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > 0) take(); }, { passive: true }); }
 
   return {
     setAskMode(m) { askMode = m; }, get introLong() { return !!L && pace === 'immersive' && !reduced && auto; }, ask, askOf, get cueCount() { return cue ? cue.count : 0; }, load, reset, cover, intro, restored, lookAt, positionOf, beforeMove, moveStart, arrived, beforeScale, scaleEntered, outro, tick,

@@ -59,7 +59,7 @@ export async function run() {
     const cine = d.state().cine;
     ok('2 관련 없는 구조가 옅어진다', Object.values(cine).some((x) => x < 0.6) && Object.values(cine).some((x) => x > 0.9));
     // 13 자동 해제·재개
-    engine.viewport.controls.dispatchEvent({ type: 'start' }); await sleep(60);
+    engine.viewport.renderer.domElement.dispatchEvent(new WheelEvent('wheel', { deltaY: 30, bubbles: true, cancelable: true })); await sleep(60);
     ok('13 직접 돌리면 자동 카메라가 쉰다', d.userTook && !$('cine-resume').hidden);
     const c1 = cam.position.clone(); await sleep(400);
     ok('13 쉬는 동안 카메라가 멋대로 움직이지 않는다', cam.position.distanceTo(c1) < 0.002, cam.position.distanceTo(c1).toFixed(4));
