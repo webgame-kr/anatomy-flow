@@ -17,7 +17,7 @@ export function checkWebGL() {
   }
 }
 
-export function createViewport(container, { onFrame, onStats, onContextLost, onFrameTime } = {}) {
+export function createViewport(container, { onFrame, onStats, onContextLost, onContextRestored, onFrameTime } = {}) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(getComputedStyle(document.body).getPropertyValue('--viewport-bg').trim() || 0xf3f5f8);   // 불러오는 동안 밝은 화면이 번쩍이지 않게
 
@@ -69,6 +69,7 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
     e.preventDefault();
     if (onContextLost) onContextLost();
   });
+  renderer.domElement.addEventListener('webglcontextrestored', () => { resizePending = true; if (onContextRestored) onContextRestored(); });
 
   // 렌더링 루프 (Python은 여기서 부르지 않는다)
   let renderOverride = null;
@@ -158,6 +159,7 @@ export function createViewport(container, { onFrame, onStats, onContextLost, onF
   // STEP 05-F: 의료 조명을 쓰는 화면에서는 기본 조명을 끈다
   function setBaseLights(on) { baseLights = on; ambient.visible = on; sun.visible = on; }
   function setRenderOverride(fn) { renderOverride = fn; }
+  function renderNow() { if (renderOverride) renderOverride(); else renderer.render(scene, camera); }
 
-  return { setBaseLights, setRenderOverride, THREE, scene, renderer, camera, controls, grid, axes, onPick, resetCamera, setLighting, setPixelRatioCap, get pixelRatio() { return renderer.getPixelRatio(); } };
+  return { renderNow, setBaseLights, setRenderOverride, THREE, scene, renderer, camera, controls, grid, axes, onPick, resetCamera, setLighting, setPixelRatioCap, get pixelRatio() { return renderer.getPixelRatio(); } };
 }

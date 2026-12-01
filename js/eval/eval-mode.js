@@ -19,10 +19,10 @@ const cands = () => (P() && P().game.view ? P().game.view.candidates || [] : [])
 const seen = (el) => !!el && !el.hidden && el.getClientRects().length > 0;
 
 function state() {
-  const o = { page, url: location.pathname.split('/').pop() + location.search + location.hash, viewport: `${innerWidth}x${innerHeight}`, theme: document.documentElement.dataset.theme, webgl: gl, frame_ms: frames ? Math.round((ms / frames) * 10) / 10 : null, errors: [...errors] };
+  const o = { page, url: location.pathname.split('/').pop() + location.search + location.hash, viewport: `${innerWidth}x${innerHeight}`, theme: document.documentElement.dataset.theme, webgl: gl, frame_ms: frames ? Math.round((ms / frames) * 10) / 10 : null, errors: [...errors], scenes: window.__scenes ? window.__scenes.list().slice(-4) : [] };
   if (page === 'play' && P()) {
     const { game, engine, mode } = P(); const v = game.view; const L = game.lesson;
-    Object.assign(o, { lesson: L && L.id, title: L && L.title, mode: mode.id, state: game.state, question: v ? cands().map((c) => (mode.id === 'reasoning' && c.reason_prompt) || c.prompt) : [], input_kind: v ? cands().map((c) => (c.question && c.question.input) || 'typing') : [], progress_percent: v ? Math.round((v.progress || 0) * 100) : 0, completed_steps: v ? v.completed.length : 0, correct: v ? v.correct : 0, wrong: v ? v.wrong : 0, hints: v ? v.hints : 0, scene: engine.scale && engine.scale.current, camera: engine.director && engine.director.mode, location: $('cine-crumb') ? $('cine-crumb').textContent : '', feedback: game.feedback ? game.feedback.text : '', result_screen: seen($('ov-done')) });
+    Object.assign(o, { lesson: L && L.id, title: L && L.title, mode: mode.id, state: game.state, phase: game.phase, cue: ($('q-cue') || { textContent: '' }).textContent, question: v ? cands().map((c) => (mode.id === 'reasoning' && c.reason_prompt) || c.prompt) : [], input_kind: v ? cands().map((c) => (c.question && c.question.input) || 'typing') : [], progress_percent: v ? Math.round((v.progress || 0) * 100) : 0, completed_steps: v ? v.completed.length : 0, correct: v ? v.correct : 0, wrong: v ? v.wrong : 0, hints: v ? v.hints : 0, scene: engine.scale && engine.scale.current, camera: engine.director && engine.director.mode, location: $('cine-crumb') ? $('cine-crumb').textContent : '', feedback: game.feedback ? game.feedback.text : '', result_screen: seen($('ov-done')) });
     if (q.get('answers') === '1') o.answers = answers();
   } else if (page === 'atlas' && X()) {
     const e = X(); const s = e.manager && e.manager.selected ? e.anatomy.get(e.manager.selected) : null;
@@ -41,7 +41,7 @@ const api = {
   speed(n) { for (const k of ['cameraSpeed', 'actorSpeed']) P().game.setOption(k, Math.max(1, Math.min(6, Number(n) || 1))); return state(); },
   find(text) { return X().search.search(text, 10).map((r) => ({ id: r.id, ko: r.name_ko, en: r.name_en, model: r.status })); },
   async open(id) { await X().atlas.visit(id); return state(); }, back() { X().atlas.back(); return state(); },
-  leaks() { const out = []; if (!P() || P().mode.id === 'guide') return out; const words = P().mask.words(); if (!words.length) return out; for (const el of document.body.querySelectorAll('*')) { if (el.closest('#nf-eval, .pl-typing, script, style, #ov-start, #settings') || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' '); const t = `${own} ${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''}`; for (const n of words) if (hits(n, t)) out.push({ name: n, where: el.id || String(el.className) || el.tagName, text: t.trim().slice(0, 60) }); } return out; },
+  leaks() { const out = []; if (!P() || P().mode.id === 'guide') return out; const words = P().mask.words(); if (!words.length) return out; for (const el of document.body.querySelectorAll('*')) { if (el.closest('#nf-eval, #q-lines, #q-title, #q-panel, #feedback, .q-row, script, style, #ov-start, #settings') || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' '); const t = `${own} ${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''}`; for (const n of words) if (hits(n, t)) out.push({ name: n, where: el.id || String(el.className) || el.tagName, text: t.trim().slice(0, 60) }); } return out; },
   reset() { localStorage.clear(); return true; },
 };
 window.nfEval = api;
@@ -51,7 +51,7 @@ box.id = 'nf-eval'; box.setAttribute('aria-label', '평가 모드 상태');
 box.innerHTML = '<summary>평가 모드</summary><pre id="nf-eval-state" tabindex="0"></pre><p><a href="evaluate.html">평가 안내</a> · 기록은 실제 학습과 분리됩니다 · <a id="nf-eval-off">끄기</a></p>';
 const css = document.createElement('style');
 css.textContent = '#nf-eval{position:fixed;right:8px;top:56px;z-index:70;max-width:min(420px,calc(100vw - 16px));background:rgba(16,21,27,.92);color:#e7edef;font:12px/1.45 ui-monospace,Consolas,monospace;border:1px solid #35424b;border-radius:4px;padding:4px 8px}#nf-eval summary{cursor:pointer;font-family:inherit}#nf-eval pre{margin:6px 0;max-height:46vh;overflow:auto;white-space:pre-wrap;word-break:break-all}#nf-eval p{margin:4px 0}#nf-eval a{color:#a4ccbb}';
-css.textContent += page === 'play' ? '#nf-eval{top:auto;bottom:2px;padding:1px 6px}' : '#nf-eval{top:auto;bottom:72px}';
+css.textContent += page === 'play' ? '#nf-eval{top:auto;bottom:2px;padding:1px 6px}@media(max-width:700px){#nf-eval{right:auto;left:8px;bottom:0;font-size:10px;opacity:.75}}' : '#nf-eval{top:auto;bottom:72px}';
 document.head.append(css); document.body.append(box);
 const off = new URL(location.href); off.searchParams.set('eval', '0'); $('nf-eval-off').href = off.pathname + off.search + off.hash;
 if (q.get('panel') === '1') box.open = true;

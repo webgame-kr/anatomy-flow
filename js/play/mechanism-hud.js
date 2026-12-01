@@ -47,5 +47,5 @@ export function createMechanismHud({ game, engine, mode }) {
     if (h.note) body.append(el('small', '', h.note));
   }
   game.onChange(render);
-  return { render, ready };
+  return { render, ready, setOpen(v) { open = !!v; render(); } };
 }

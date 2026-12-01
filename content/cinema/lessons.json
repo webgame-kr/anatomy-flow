@@ -140,6 +140,119 @@
     "n.ra_return": {
      "visibility_preset": "organ"
     }
+   },
+   "asks": {
+    "n.venous_return": {
+     "type": "mechanism"
+    },
+    "n.svc": {
+     "type": "next"
+    },
+    "n.ivc": {
+     "type": "next"
+    },
+    "n.ra": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.tricuspid": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.rv": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.pulm_valve": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.pt": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.rpa": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.pulm_cap": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.gas": {
+     "type": "mechanism",
+     "memory": "mechanism",
+     "reasoning": "mechanism"
+    },
+    "n.pulm_veins": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.la": {
+     "type": "next",
+     "memory": "mechanism",
+     "reasoning": "mechanism"
+    },
+    "n.mitral": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.lv": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.aortic_valve": {
+     "type": "next",
+     "memory": "mechanism",
+     "reasoning": "mechanism"
+    },
+    "n.aorta": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.desc_aorta": {
+     "type": "next"
+    },
+    "n.leg_artery": {
+     "type": "next"
+    },
+    "n.bca": {
+     "type": "next"
+    },
+    "n.arm_artery": {
+     "type": "next"
+    },
+    "n.arteriole": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.systemic": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.venule": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.leg_vein": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.arm_vein": {
+     "type": "next",
+     "reasoning": "mechanism"
+    },
+    "n.ivc_return": {
+     "type": "next"
+    },
+    "n.svc_return": {
+     "type": "next"
+    },
+    "n.ra_return": {
+     "type": "next",
+     "memory": "mechanism",
+     "reasoning": "mechanism"
+    }
    }
   },
   "cv.cardiac_cycle": {
@@ -275,6 +388,26 @@
        "dir": "front"
       }
      ]
+    }
+   },
+   "asks": {
+    "n.cc.start": {
+     "type": "mechanism"
+    },
+    "n.cc.filling": {
+     "type": "mechanism"
+    },
+    "n.cc.atrial": {
+     "type": "mechanism"
+    },
+    "n.cc.ivc": {
+     "type": "mechanism"
+    },
+    "n.cc.eject": {
+     "type": "mechanism"
+    },
+    "n.cc.ivr": {
+     "type": "mechanism"
     }
    }
   },
@@ -528,6 +661,47 @@
        "preset": "body"
       }
      ]
+    }
+   },
+   "asks": {
+    "n.hd.co": {
+     "type": "mechanism"
+    },
+    "n.hd.sv": {
+     "type": "mechanism"
+    },
+    "n.hd.calc_sv": {
+     "type": "mechanism"
+    },
+    "n.hd.calc_co": {
+     "type": "mechanism"
+    },
+    "n.hd.calc_hr": {
+     "type": "mechanism"
+    },
+    "n.hd.preload": {
+     "type": "mechanism"
+    },
+    "n.hd.dir_preload": {
+     "type": "mechanism"
+    },
+    "n.hd.afterload": {
+     "type": "mechanism"
+    },
+    "n.hd.dir_afterload": {
+     "type": "mechanism"
+    },
+    "n.hd.contr": {
+     "type": "mechanism"
+    },
+    "n.hd.dir_contr": {
+     "type": "mechanism"
+    },
+    "n.hd.map_rel": {
+     "type": "mechanism"
+    },
+    "n.hd.calc_map": {
+     "type": "mechanism"
     }
    }
   },
@@ -794,6 +968,48 @@
        ]
       }
      ]
+    }
+   },
+   "asks": {
+    "n.br.receptor": {
+     "type": "mechanism"
+    },
+    "n.br.firing": {
+     "type": "mechanism"
+    },
+    "n.br.center": {
+     "type": "next"
+    },
+    "n.br.symp": {
+     "type": "mechanism"
+    },
+    "n.br.para": {
+     "type": "mechanism"
+    },
+    "n.br.b1": {
+     "type": "mechanism"
+    },
+    "n.br.a1": {
+     "type": "mechanism",
+     "shot": {
+      "detail": "detail.arteriole",
+      "place": [
+       "동맥",
+       "세동맥"
+      ],
+      "preset": "organ",
+      "hold": 1600,
+      "note": "세동맥은 전신 모형에 없어 개념 모형으로 보인다. 굵기 변화는 교육용이다."
+     }
+    },
+    "n.br.map": {
+     "type": "mechanism"
+    },
+    "n.br.negfb": {
+     "type": "mechanism"
+    },
+    "n.br.rise": {
+     "type": "mechanism"
     }
    }
   },
@@ -1103,6 +1319,66 @@
       }
      ]
     }
+   },
+   "asks": {
+    "n.ra.renin": {
+     "type": "mechanism"
+    },
+    "n.ra.ang1": {
+     "type": "mechanism"
+    },
+    "n.ra.ace": {
+     "type": "mechanism"
+    },
+    "n.ra.vaso": {
+     "type": "mechanism",
+     "shot": {
+      "detail": "detail.arteriole",
+      "place": [
+       "동맥",
+       "세동맥"
+      ],
+      "preset": "organ",
+      "hold": 1600,
+      "note": "세동맥은 전신 모형에 없어 개념 모형으로 보인다. 굵기 변화는 교육용이다."
+     }
+    },
+    "n.ra.aldo": {
+     "type": "mechanism",
+     "shot": {
+      "detail": "fu.adrenal_cortex",
+      "detail_focus": "fu.adrenal_cortex.zona_glomerulosa",
+      "place": [
+       "부신",
+       "부신겉질"
+      ],
+      "preset": "organ"
+     }
+    },
+    "n.ra.na": {
+     "type": "mechanism",
+     "shot": {
+      "detail": "fu.nephron",
+      "detail_focus": "fu.nephron.dct_0",
+      "place": [
+       "콩팥",
+       "네프론"
+      ],
+      "preset": "organ"
+     }
+    },
+    "n.ra.adh": {
+     "type": "mechanism"
+    },
+    "n.ra.volume": {
+     "type": "mechanism"
+    },
+    "n.ra.bp": {
+     "type": "mechanism"
+    },
+    "n.ra.speed": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.gas_exchange": {
@@ -1113,6 +1389,38 @@
    "models": {
     "fu.alveolar_acinus": "lungs",
     "fu.respiratory_membrane": "lungs"
+   },
+   "asks": {
+    "n.gas_exchange.1": {
+     "type": "mechanism"
+    },
+    "n.gas_exchange.2": {
+     "type": "mechanism"
+    },
+    "n.gas_exchange.3": {
+     "type": "next"
+    },
+    "n.gas_exchange.4": {
+     "type": "next"
+    },
+    "n.gas_exchange.5": {
+     "type": "mechanism"
+    },
+    "n.gas_exchange.6": {
+     "type": "next"
+    },
+    "n.gas_exchange.7": {
+     "type": "next"
+    },
+    "n.gas_exchange.8": {
+     "type": "mechanism"
+    },
+    "n.gas_exchange.9": {
+     "type": "mechanism"
+    },
+    "n.gas_exchange.10": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.glucose_absorption": {
@@ -1125,6 +1433,35 @@
     "fu.villus": "small_intestine",
     "mem.plasma_membrane_transport": "small_intestine",
     "fu.hepatic_lobule": "liver"
+   },
+   "asks": {
+    "n.glucose_absorption.1": {
+     "type": "next"
+    },
+    "n.glucose_absorption.2": {
+     "type": "next"
+    },
+    "n.glucose_absorption.3": {
+     "type": "mechanism"
+    },
+    "n.glucose_absorption.4": {
+     "type": "next"
+    },
+    "n.glucose_absorption.5": {
+     "type": "mechanism"
+    },
+    "n.glucose_absorption.6": {
+     "type": "mechanism"
+    },
+    "n.glucose_absorption.7": {
+     "type": "next"
+    },
+    "n.glucose_absorption.8": {
+     "type": "next"
+    },
+    "n.glucose_absorption.9": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.insulin": {
@@ -1136,6 +1473,35 @@
     "fu.pancreas_islet": "pancreas",
     "cell.pancreatic_beta": "pancreas",
     "mem.plasma_membrane_transport": "biceps"
+   },
+   "asks": {
+    "n.insulin.1": {
+     "type": "here"
+    },
+    "n.insulin.2": {
+     "type": "here"
+    },
+    "n.insulin.3": {
+     "type": "mechanism"
+    },
+    "n.insulin.4": {
+     "type": "mechanism"
+    },
+    "n.insulin.5": {
+     "type": "mechanism"
+    },
+    "n.insulin.6": {
+     "type": "here"
+    },
+    "n.insulin.7": {
+     "type": "mechanism"
+    },
+    "n.insulin.8": {
+     "type": "mechanism"
+    },
+    "n.insulin.9": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.urine_formation": {
@@ -1147,6 +1513,41 @@
     "fu.renal_corpuscle": "kidneys",
     "fu.nephron": "kidneys",
     "fu.kidney_hra": "kidneys"
+   },
+   "asks": {
+    "n.urine_formation.1": {
+     "type": "next"
+    },
+    "n.urine_formation.2": {
+     "type": "next"
+    },
+    "n.urine_formation.3": {
+     "type": "mechanism"
+    },
+    "n.urine_formation.4": {
+     "type": "next"
+    },
+    "n.urine_formation.5": {
+     "type": "next"
+    },
+    "n.urine_formation.6": {
+     "type": "mechanism"
+    },
+    "n.urine_formation.7": {
+     "type": "mechanism"
+    },
+    "n.urine_formation.8": {
+     "type": "next"
+    },
+    "n.urine_formation.9": {
+     "type": "next"
+    },
+    "n.urine_formation.10": {
+     "type": "next"
+    },
+    "n.urine_formation.11": {
+     "type": "next"
+    }
    }
   },
   "mx.micturition": {
@@ -1156,6 +1557,35 @@
    "stage_heart": true,
    "models": {
     "fu.bladder_section": "bladder"
+   },
+   "asks": {
+    "n.micturition.1": {
+     "type": "here"
+    },
+    "n.micturition.2": {
+     "type": "mechanism"
+    },
+    "n.micturition.3": {
+     "type": "next"
+    },
+    "n.micturition.4": {
+     "type": "mechanism"
+    },
+    "n.micturition.5": {
+     "type": "mechanism"
+    },
+    "n.micturition.6": {
+     "type": "mechanism"
+    },
+    "n.micturition.7": {
+     "type": "here"
+    },
+    "n.micturition.8": {
+     "type": "next"
+    },
+    "n.micturition.9": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.lymph": {
@@ -1166,6 +1596,35 @@
    "models": {
     "fu.lymph_capillary": "body",
     "fu.lymph_node": "body"
+   },
+   "asks": {
+    "n.lymph.1": {
+     "type": "here"
+    },
+    "n.lymph.2": {
+     "type": "mechanism"
+    },
+    "n.lymph.3": {
+     "type": "here"
+    },
+    "n.lymph.4": {
+     "type": "next"
+    },
+    "n.lymph.5": {
+     "type": "here"
+    },
+    "n.lymph.6": {
+     "type": "here"
+    },
+    "n.lymph.7": {
+     "type": "next"
+    },
+    "n.lymph.8": {
+     "type": "next"
+    },
+    "n.lymph.9": {
+     "type": "next"
+    }
    }
   },
   "mx.muscle_contraction": {
@@ -1176,6 +1635,38 @@
    "models": {
     "fu.nmj": "biceps",
     "fu.sarcomere": "biceps"
+   },
+   "asks": {
+    "n.muscle_contraction.1": {
+     "type": "here"
+    },
+    "n.muscle_contraction.2": {
+     "type": "here"
+    },
+    "n.muscle_contraction.3": {
+     "type": "mechanism"
+    },
+    "n.muscle_contraction.4": {
+     "type": "here"
+    },
+    "n.muscle_contraction.5": {
+     "type": "mechanism"
+    },
+    "n.muscle_contraction.6": {
+     "type": "here"
+    },
+    "n.muscle_contraction.7": {
+     "type": "here"
+    },
+    "n.muscle_contraction.8": {
+     "type": "mechanism"
+    },
+    "n.muscle_contraction.9": {
+     "type": "mechanism"
+    },
+    "n.muscle_contraction.10": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.wound_healing": {
@@ -1185,6 +1676,35 @@
    "stage_heart": true,
    "models": {
     "fu.wound_healing_stages": "forearm"
+   },
+   "asks": {
+    "n.wound_healing.1": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.2": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.3": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.4": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.5": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.6": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.7": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.8": {
+     "type": "mechanism"
+    },
+    "n.wound_healing.9": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.atherosclerosis": {
@@ -1194,6 +1714,35 @@
    "stage_heart": true,
    "models": {
     "fu.atherosclerosis_stages": "arteries"
+   },
+   "asks": {
+    "n.atherosclerosis.1": {
+     "type": "here"
+    },
+    "n.atherosclerosis.2": {
+     "type": "mechanism"
+    },
+    "n.atherosclerosis.3": {
+     "type": "mechanism"
+    },
+    "n.atherosclerosis.4": {
+     "type": "mechanism"
+    },
+    "n.atherosclerosis.5": {
+     "type": "mechanism"
+    },
+    "n.atherosclerosis.6": {
+     "type": "mechanism"
+    },
+    "n.atherosclerosis.7": {
+     "type": "mechanism"
+    },
+    "n.atherosclerosis.8": {
+     "type": "mechanism"
+    },
+    "n.atherosclerosis.9": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.hearing": {
@@ -1203,6 +1752,35 @@
    "stage_heart": true,
    "models": {
     "fu.organ_of_corti": "ears"
+   },
+   "asks": {
+    "n.hearing.1": {
+     "type": "next"
+    },
+    "n.hearing.2": {
+     "type": "next"
+    },
+    "n.hearing.3": {
+     "type": "next"
+    },
+    "n.hearing.4": {
+     "type": "next"
+    },
+    "n.hearing.5": {
+     "type": "here"
+    },
+    "n.hearing.6": {
+     "type": "here"
+    },
+    "n.hearing.7": {
+     "type": "here"
+    },
+    "n.hearing.8": {
+     "type": "mechanism"
+    },
+    "n.hearing.9": {
+     "type": "next"
+    }
    }
   },
   "mx.vision_balance": {
@@ -1213,6 +1791,41 @@
    "models": {
     "fu.retina": "eyes",
     "fu.vestibular_macula": "ears"
+   },
+   "asks": {
+    "n.vision_balance.1": {
+     "type": "next"
+    },
+    "n.vision_balance.2": {
+     "type": "here"
+    },
+    "n.vision_balance.3": {
+     "type": "here"
+    },
+    "n.vision_balance.4": {
+     "type": "mechanism"
+    },
+    "n.vision_balance.5": {
+     "type": "here"
+    },
+    "n.vision_balance.6": {
+     "type": "next"
+    },
+    "n.vision_balance.7": {
+     "type": "next"
+    },
+    "n.vision_balance.8": {
+     "type": "here"
+    },
+    "n.vision_balance.9": {
+     "type": "here"
+    },
+    "n.vision_balance.10": {
+     "type": "next"
+    },
+    "n.vision_balance.11": {
+     "type": "next"
+    }
    }
   },
   "mx.bbb": {
@@ -1222,6 +1835,32 @@
    "stage_heart": true,
    "models": {
     "fu.blood_brain_barrier": "brain"
+   },
+   "asks": {
+    "n.bbb.1": {
+     "type": "here"
+    },
+    "n.bbb.2": {
+     "type": "here"
+    },
+    "n.bbb.3": {
+     "type": "here"
+    },
+    "n.bbb.4": {
+     "type": "mechanism"
+    },
+    "n.bbb.5": {
+     "type": "mechanism"
+    },
+    "n.bbb.6": {
+     "type": "here"
+    },
+    "n.bbb.7": {
+     "type": "here"
+    },
+    "n.bbb.8": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.endocytosis": {
@@ -1232,6 +1871,29 @@
    "models": {
     "org.vesicle_traffic": "body",
     "org.lysosome_peroxisome": "body"
+   },
+   "asks": {
+    "n.endocytosis.1": {
+     "type": "here"
+    },
+    "n.endocytosis.2": {
+     "type": "mechanism"
+    },
+    "n.endocytosis.3": {
+     "type": "mechanism"
+    },
+    "n.endocytosis.4": {
+     "type": "here"
+    },
+    "n.endocytosis.5": {
+     "type": "here"
+    },
+    "n.endocytosis.6": {
+     "type": "mechanism"
+    },
+    "n.endocytosis.7": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.growth_plate": {
@@ -1241,6 +1903,32 @@
    "stage_heart": true,
    "models": {
     "fu.growth_plate": "femur"
+   },
+   "asks": {
+    "n.growth_plate.1": {
+     "type": "here"
+    },
+    "n.growth_plate.2": {
+     "type": "here"
+    },
+    "n.growth_plate.3": {
+     "type": "here"
+    },
+    "n.growth_plate.4": {
+     "type": "here"
+    },
+    "n.growth_plate.5": {
+     "type": "here"
+    },
+    "n.growth_plate.6": {
+     "type": "here"
+    },
+    "n.growth_plate.7": {
+     "type": "here"
+    },
+    "n.growth_plate.8": {
+     "type": "here"
+    }
    }
   },
   "mx.pituitary_axis": {
@@ -1251,6 +1939,35 @@
    "models": {
     "fu.pituitary": "pituitary",
     "fu.thyroid_follicles": "thyroid"
+   },
+   "asks": {
+    "n.pituitary_axis.1": {
+     "type": "here"
+    },
+    "n.pituitary_axis.2": {
+     "type": "mechanism"
+    },
+    "n.pituitary_axis.3": {
+     "type": "next"
+    },
+    "n.pituitary_axis.4": {
+     "type": "next"
+    },
+    "n.pituitary_axis.5": {
+     "type": "mechanism"
+    },
+    "n.pituitary_axis.6": {
+     "type": "next"
+    },
+    "n.pituitary_axis.7": {
+     "type": "mechanism"
+    },
+    "n.pituitary_axis.8": {
+     "type": "mechanism"
+    },
+    "n.pituitary_axis.9": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.reproduction": {
@@ -1263,6 +1980,53 @@
     "fu.ovarian_follicles": "pelvis",
     "fu.uterus_section": "pelvis",
     "fu.placental_villus": "pelvis"
+   },
+   "asks": {
+    "n.reproduction.1": {
+     "type": "here"
+    },
+    "n.reproduction.2": {
+     "type": "next"
+    },
+    "n.reproduction.3": {
+     "type": "next"
+    },
+    "n.reproduction.4": {
+     "type": "here"
+    },
+    "n.reproduction.5": {
+     "type": "mechanism"
+    },
+    "n.reproduction.6": {
+     "type": "mechanism"
+    },
+    "n.reproduction.7": {
+     "type": "mechanism"
+    },
+    "n.reproduction.8": {
+     "type": "here"
+    },
+    "n.reproduction.9": {
+     "type": "next"
+    },
+    "n.reproduction.10": {
+     "type": "next"
+    },
+    "n.reproduction.11": {
+     "type": "next"
+    },
+    "n.reproduction.12": {
+     "type": "next"
+    },
+    "n.reproduction.13": {
+     "type": "here"
+    },
+    "n.reproduction.14": {
+     "type": "mechanism"
+    },
+    "n.reproduction.15": {
+     "type": "mechanism"
+    }
    }
   },
   "cl.urinary_catheter": {
@@ -1273,6 +2037,59 @@
    "models": {
     "fu.female_sagittal": "pelvis",
     "fu.bladder_section": "bladder"
+   },
+   "asks": {
+    "n.urinary_catheter.1": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.2": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.3": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.4": {
+     "type": "here"
+    },
+    "n.urinary_catheter.5": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.6": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.7": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.8": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.9": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.10": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.11": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.12": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.13": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.14": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.15": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.16": {
+     "type": "mechanism"
+    },
+    "n.urinary_catheter.17": {
+     "type": "mechanism"
+    }
    }
   },
   "rx.antihypertensive": {
@@ -1285,6 +2102,50 @@
     "fu.vessel_walls": "arteries",
     "fu.nephron": "kidneys",
     "mol.ace": "lungs"
+   },
+   "asks": {
+    "n.antihypertensive.1": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.2": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.3": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.4": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.5": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.6": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.7": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.8": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.9": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.10": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.11": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.12": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.13": {
+     "type": "mechanism"
+    },
+    "n.antihypertensive.14": {
+     "type": "mechanism"
+    }
    }
   },
   "mx.inflammation": {
@@ -1297,6 +2158,35 @@
     "fu.capillary_types": "forearm",
     "cell.neutrophil": "forearm",
     "cell.macrophage": "forearm"
+   },
+   "asks": {
+    "n.inflammation.1": {
+     "type": "mechanism"
+    },
+    "n.inflammation.2": {
+     "type": "mechanism"
+    },
+    "n.inflammation.3": {
+     "type": "mechanism"
+    },
+    "n.inflammation.4": {
+     "type": "mechanism"
+    },
+    "n.inflammation.5": {
+     "type": "mechanism"
+    },
+    "n.inflammation.6": {
+     "type": "mechanism"
+    },
+    "n.inflammation.7": {
+     "type": "mechanism"
+    },
+    "n.inflammation.8": {
+     "type": "mechanism"
+    },
+    "n.inflammation.9": {
+     "type": "mechanism"
+    }
    }
   }
  }

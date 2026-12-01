@@ -141,15 +141,19 @@
       </section>
       <section id="info-actions" class="info-block" hidden>
         <div class="row btns">
-          <button id="a-focus" type="button">초점</button>
-          <button id="a-organ" type="button" title="장기를 확대하고 주변을 흐리게, 관련 혈관·신경을 강조">장기 집중</button>
-          <button id="a-isolate" type="button">격리</button>
-          <button id="a-ghost" type="button">나머지 투명</button>
-          <button id="a-near" type="button" title="선택 구조와 가까운 구조만 남긴다">주변만</button>
+          <button id="a-organ" type="button" class="primary" title="장기를 확대하고 주변을 흐리게, 관련 혈관·신경을 강조">장기 집중</button>
           <button id="a-hide" type="button">숨기기</button>
           <button id="a-restore" type="button">전체 복원</button>
         </div>
+        <details class="a-more"><summary>보기 방법 더 보기</summary>
+        <div class="row btns">
+          <button id="a-focus" type="button">확대만</button>
+          <button id="a-isolate" type="button">이 구조만</button>
+          <button id="a-ghost" type="button">나머지 투명</button>
+          <button id="a-near" type="button" title="선택 구조와 가까운 구조만 남긴다">주변만</button>
+        </div>
         <div class="row"><label for="a-opacity">투명도</label><input id="a-opacity" type="range" min="0.05" max="1" step="0.05" value="1"><span id="a-opacity-val">1.00</span></div>
+        </details>
       </section>
       <section id="quiz" class="quiz" hidden aria-label="해부학 퀴즈"></section>
 

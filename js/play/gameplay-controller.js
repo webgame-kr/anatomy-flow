@@ -210,13 +210,15 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (r === STALE) return false;
     view = r;
     if (r && r.physiology) { physiology = r.physiology; await runPhysiology(r.physiology_commands); }
-    lastExplain = null; feedback = null; failure = null; hints = [];
+    lastExplain = null; feedback = null; failure = null; hints = []; phase = 'question'; cueNo += 1;
     session.startClock();
     sm.to(nextWaitState(), 'start');
     applyPresentation();
     emit('view');
     // 시작 연출은 기다리지 않는다: 첫 문제는 바로 풀 수 있다
-    direct((d) => d.intro(view && view.candidates[0] ? nodeOf(view.candidates[0].node) : null), 20000);
+    const no = session.no; const my = cueNo;
+    if (useDir() && options.cinematic !== 'simple' && !options.reducedMotion && director.introLong) { phase = 'intro'; emit('view', { phase }); }
+    direct((d) => d.intro(view && view.candidates[0] ? nodeOf(view.candidates[0].node) : null), 20000).then(() => { if (phase === 'intro' && session.isCurrent(no) && my === cueNo) { phase = 'question'; emit('view', { phase }); } });
     return true;
   }
 
@@ -264,6 +266,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (!sm.can('submit')) { log(`지금은 제출할 수 없습니다 (${sm.state})`, 'warn'); return null; }
     const value = String(text ?? '').normalize('NFC');
     if (!value.trim()) { feedback = { kind: 'info', text: '용어를 입력하세요.' }; emit('view'); return 'empty'; }
+    cueNo += 1; if (phase !== 'question') { phase = 'question'; emit('view', { phase }); }      // 질문을 기다리지 않고 답해도 된다
     const asked = (view ? view.candidates : []).filter((c) => c.question);   // STEP 06: 선택 문제면 고른 답의 까닭을 보여 준다
     sm.to('checking', 'submit');
     let r;
@@ -304,7 +307,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (!r.edge) {
       // 시작 노드: 이동 없이 도착
       await runEvents(r.events);
-      direct((d) => d.beforeMove({ node: view && view.current ? nodeOf(view.current) : null, moving: false }).then(() => d.arrived({ node: view && view.current ? nodeOf(view.current) : null })));
+      const here = view && view.current ? nodeOf(view.current) : null;
+      await direct((d) => d.beforeMove({ node: here, moving: false }), 2500);
       afterArrival();
       return 'correct';
     }
@@ -373,9 +377,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (r.result === 'arrived') {
       await runEvents(r.events);
       if (!session.isCurrent(no)) return 'stale';
-      if (useDir()) direct((d) => d.arrived({ node: view && view.current ? nodeOf(view.current) : null }));
-      else await cameraOnArrival(targetStructure);
-      afterArrival();
+      if (!useDir()) await cameraOnArrival(targetStructure);
+      afterArrival();      // 도착 장면 → 질문 장면은 present()가 잇는다
       return 'arrived';
     }
     if (r.result === 'ignored') { sm.to(nextWaitState(), 'ignored'); emit('view'); return 'ignored'; }
@@ -411,7 +414,39 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     sm.to(nextWaitState(), 'arrived');
     saveProgress();
     applyPresentation();
+    present();
     emit('view', { arrived: true });
+  }
+
+  // ---------- 도착을 보여 주고 나서 질문 (입력은 처음부터 받는다) ----------
+  // phase: 'arrival' = 도착 장면과 해설, 'question' = 다음 문항과 그 단서 장면. 판정·진행과 무관한 표시 상태다
+  let phase = 'question';
+  let cueNo = 0;
+  // now = 사용자가 기다리지 않고 넘어감(입력 시작·단추). 아니면 단서 장면이 바뀌기 시작한 뒤에 문항 글을 보인다
+  async function showQuestion(now = true) {
+    const my = ++cueNo;
+    const toQ = () => { if (my === cueNo && phase !== 'question') { phase = 'question'; emit('view', { phase }); } };
+    if (now) toQ();
+    if (!view || !['waiting_input', 'waiting_choice'].includes(sm.state)) return;
+    const cands = view.candidates.map((c) => nodeOf(c.node)).filter(Boolean);
+    const cur = view.current ? nodeOf(view.current) : null;
+    if (director) director.setAskMode(mode.id);
+    const job = direct((d) => d.ask({ cands, current: cur, hide: !mode.highlightNext() }), 9000);
+    if (!now) { await Promise.race([job, new Promise((r) => setTimeout(r, options.cinematic === 'simple' || options.reducedMotion ? 260 : 620))]); toQ(); }
+  }
+  async function present() {
+    const no = session.no; const my = ++cueNo;
+    const node = view && view.current ? nodeOf(view.current) : null;
+    if (!useDir()) { phase = 'question'; if (node && engine.kind === 'anatomy') { /* 연출이 꺼진 화면: 도착 카메라만 */ } return; }
+    phase = 'arrival';
+    const quick = options.cinematic === 'simple' || options.reducedMotion;
+    const t0 = performance.now();
+    await Promise.race([direct((d) => d.arrived({ node })), new Promise((r) => setTimeout(r, quick ? 800 : 6500))]);
+    const hold = (quick ? 450 : 1500) / Math.max(1, options.cameraSpeed || 1);
+    await new Promise((r) => setTimeout(r, Math.max(quick ? 60 : 500, hold - (performance.now() - t0) * 0.35)));
+    await unpaused(no);
+    if (!session.isCurrent(no) || my !== cueNo) return;
+    showQuestion(false);
   }
 
   // 지금 노드 + 모드별 해설 (STEP 07 variants)
@@ -481,6 +516,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     view = r.view;
     lastExplain = null; feedback = null; failure = null; hints = [];
     if (r.ok && r.physiology) { physiology = r.physiology; await runPhysiology(r.physiology_commands); }
+    const here = session.no;
     session.startClock(seconds);
     if (!r.ok) {
       log(`이어서 할 수 없어 처음부터 시작: ${r.reason}`, 'warn');
@@ -492,7 +528,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     sm.to(nextWaitState(), 'restore');
     applyPresentation();
     emit('view', { restored: r.ok });
-    if (r.ok && view.current) direct((d) => d.restored({ node: nodeOf(view.current) }), 9000);
+    phase = 'question';
+    if (r.ok && view.current) direct((d) => d.restored({ node: nodeOf(view.current) }), 9000).then(() => { if (session.isCurrent(here) && ['waiting_input', 'waiting_choice'].includes(sm.state)) showQuestion(); });
     else direct((d) => d.intro(view.candidates[0] ? nodeOf(view.candidates[0].node) : null), 20000);
     return r.ok;
   }
@@ -688,6 +725,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     // STEP 07 오답 복습: 학습 진행과 따로 돈다(판정은 Python)
     review: { start: (ids) => py('lesson.review_start', ids), submit: (t) => py('lesson.review_submit', String(t).normalize('NFC')), skip: () => py('lesson.review_skip') },
     resumeCamera() { if (useDir()) director.resume(view && view.current ? nodeOf(view.current) : null); },
+    get phase() { return phase; },
+    showQuestion,
     get state() { return sm.state; },
     get machine() { return sm; },
     get view() { return view; },

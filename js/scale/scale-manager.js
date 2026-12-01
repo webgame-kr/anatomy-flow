@@ -42,6 +42,7 @@ export function createScaleManager({ camera, actors, motion, paths, overlay = nu
   function unregister(sceneId) { scenes.delete(sceneId); }
 
   function fade(on, ms) {
+    if (hooks.fade) return hooks.fade(on, ms);
     if (!overlay) return Promise.resolve();
     overlay.style.transitionDuration = `${ms}ms`;
     overlay.classList.toggle('on', on);
@@ -98,6 +99,7 @@ export function createScaleManager({ camera, actors, motion, paths, overlay = nu
       return { status: 'arrived', action: 'scale_change', scene_id: to, level: cmd.level, checkpoint_id: cmd.checkpoint_id || null };
     } catch (err) {
       log(`스케일 전환 실패: ${err.message}`, 'error');
+      if (hooks.fade) hooks.fade(false, 120);
       if (overlay) overlay.classList.remove('on');
       return { status: 'failed', reason: err.message, action: 'scale_change' };
     } finally {

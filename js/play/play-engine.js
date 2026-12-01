@@ -6,6 +6,7 @@
 
 import * as THREE from 'three';
 import { checkWebGL, createViewport } from '../engine/viewport.js';
+import { createSceneStatus, createFrameHold, inspectFrame } from '../engine/scene-status.js';
 import { createResourceTracker } from '../engine/resource-tracker.js';
 import { createRegistry } from '../engine/object-registry.js';
 import { createObjectManager } from '../engine/object-manager.js';
@@ -41,6 +42,7 @@ const WALL_LAYERS = ['heart', 'heart_internal', 'arteries', 'veins'];
 
 export function createPlayEngine({ container, labelContainer, log, onStats = () => {}, onPythonStatus = () => {} }) {
   const e = { kind: null, stats: { fps: 0 } };
+  e.status = createSceneStatus({ log });
   e.viewport = createViewport(container, {
     onFrame: (dt) => {
       e.objects.tick(dt);
@@ -60,7 +62,8 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     },
     onStats: (s) => { e.stats = s; onStats(s); },
     onFrameTime: (interval, work, info) => { if (e.quality) e.quality.feed(interval, work); if (e.perf) e.perf.frame(interval, work, info); },
-    onContextLost: () => log('그래픽 컨텍스트를 잃었습니다. 페이지를 새로고침하세요.', 'error'),
+    onContextLost: () => { log('그래픽 컨텍스트를 잃었습니다.', 'error'); e.status.warn(e.scale && e.scale.current || 'play', 'WEBGL_LOST', '컨텍스트 잃음'); if (e.onGraphics) e.onGraphics('lost'); },
+    onContextRestored: () => { log('그래픽 컨텍스트를 되찾았습니다.'); e.status.warn(e.scale && e.scale.current || 'play', 'WEBGL_LOST', '복구됨'); if (e.onGraphics) e.onGraphics('restored'); },
   });
   const { scene, renderer, camera, controls } = e.viewport;
   e.viewport.grid.visible = false;
@@ -97,8 +100,8 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   e.micro = [];
   e.scale = createScaleManager({
     camera: e.camera, actors: e.kit.actors, motion: e.kit.motion, paths: e.kit.paths, overlay: fadeEl, log,
-    hooks: { beforeFade: (cmd, spec) => e.director.beforeScale(cmd, spec), entered: (spec, box, dir) => e.director.scaleEntered(spec, box, dir),
-      onChanged: (id, spec) => { if (e.labels) e.labels.setVisible(spec.level === 'ORGAN' && e.userLabels !== false); } },
+    hooks: { fade: (on, ms) => e.veil(on, ms), beforeFade: (cmd, spec) => e.director.beforeScale(cmd, spec), entered: (spec, box, dir) => e.director.scaleEntered(spec, box, dir),
+      onChanged: (id, spec) => { e.checkFrame(900); if (e.labels) e.labels.setVisible(spec.level === 'ORGAN' && e.userLabels !== false); } },
   });
   // STEP 04-B: 애니메이션·타임라인·구조 상태. 실제 모델 대상(anatomical_id)은 Anatomy Manager로 풀어 준다
   const resolveAny = (t) => (e.registry.has(t) ? [t] : (e.manager ? e.manager.resolveTargets(t) : []));
@@ -138,9 +141,38 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   const cineFade = document.createElement('div');
   cineFade.className = 'scale-fade cine-fade';
   container.appendChild(cineFade);
+  // 장면을 바꾸는 동안: 직전 그림을 덮어 두고(있으면), 새 장면이 그려지면 걷는다. 처음 시작할 때만 어두운 막을 쓴다
+  const hold = createFrameHold({ container, renderer, render: () => e.viewport.renderNow() });
+  e.hold = hold;
+  e.veil = (on, ms, black = false) => {
+    const wait = new Promise((r) => setTimeout(r, on && !black ? Math.min(ms, 60) : ms));
+    if (on) { container.classList.add('holding'); if (black || !hold.hold()) { cineFade.style.transitionDuration = `${ms}ms`; cineFade.classList.add('on'); } } else { container.classList.remove('holding'); cineFade.style.transitionDuration = `${ms}ms`; cineFade.classList.remove('on'); hold.release(Math.max(120, ms)); }
+    return wait;
+  };
+  // 바뀐 장면이 실제로 보이는지 본다. 카메라가 벗어났으면 한 번 다시 맞추고(사용자가 돌리는 중이면 기록만) 남긴다
+  let checkTimer = null;
+  e.checkFrame = (delay = 700) => {
+    clearTimeout(checkTimer);
+    checkTimer = setTimeout(() => {
+      const sp = e.scale.currentSpec; const inOrgan = e.scale.current === organSceneId; const d = e.director;
+      const m = d && (d.shownModel || d.bodyDetail); let name = e.scale.current; let objs = null; let box = null;
+      if (!inOrgan && sp) box = sp.bounds();
+      else if (m && e.anatomy.has(m)) { name = m; objs = e.anatomy.get(m).asset_ids.filter((a) => e.registry.has(a)).map((a) => e.registry.get(a).object3D); }
+      else if (d && d.bodyDetail && e.sceneInfo && e.sceneInfo.def.body_details && e.sceneInfo.def.body_details[d.bodyDetail]) { name = d.bodyDetail; const a = e.sceneInfo.def.body_details[name].asset_id; objs = e.registry.has(a) ? [e.registry.get(a).object3D] : []; }
+      else return;
+      const all = objs || e.registry.roots().map((id) => e.registry.get(id).object3D);
+      const r = inspectFrame({ camera, objects: all, box });
+      if (!r.code) { e.status.done(e.status.begin(name, 'swap'), { stage: 'frame', detail: `mesh ${r.meshes} · 높이 ${r.height}%` }); return; }
+      e.status.warn(name, r.code, `mesh ${r.meshes} · 높이 ${r.height}%`);
+      if (d && d.userTook) return;
+      if (r.code === 'MESH_HIDDEN' && objs) for (const o of objs) o.visible = true;
+      const b = box && !box.isEmpty() ? box : (() => { const x = new THREE.Box3(); for (const o of all) x.expandByObject(o); return x; })();
+      if (!b.isEmpty()) e.camera.flyToBox(b, { direction: new THREE.Vector3(0.22, 0.2, 1).normalize(), duration: 400 });
+    }, delay);
+  };
   e.stage = createBodyStage({ scene, loader: e.loader, log });
   e.materials.setHighlightStyle('event', '#ffd98a', 0.14);      // 연출 화면에서는 강조를 부드럽게
-  e.director = createCameraDirector({ engine: e, stage: e.stage, log, ui: { fade(on, ms) { cineFade.style.transitionDuration = `${ms}ms`; cineFade.classList.toggle('on', on); } } });
+  e.director = createCameraDirector({ engine: e, stage: e.stage, log, ui: { fade: (on, ms, black) => { e.veil(on, ms, black); }, swapped: () => e.checkFrame() } });
   e.client = createPythonClient({ onStatus: onPythonStatus });
   // STEP 05-G 학습 장면: 카메라가 입자를 따라 모형 안으로 들어가지 않게, 지금 모형 전체를 앞에서 보여 준다. 입자는 벽 뒤에서도 보이게 그린다
   { const sf = e.camera.startFollow; e.camera.startFollow = (...a) => (e.flow ? false : sf(...a)); }
@@ -302,6 +334,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
   async function loadAnatomy(url, { micro = null, animations = null, start_scale = null } = {}) {
     e.kind = 'anatomy';
     e.pulse.cancelAll();
+    const st = e.status.begin(url.replace(/^content\/|\.json$/g, ''), 'load');
     if (!e.manager) {
       e.manager = createAnatomyManager({
         scene, registry: e.registry, anatomy: e.anatomy, scenes: e.scenes, loader: e.loader, materials: e.materials,
@@ -316,9 +349,10 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     e.anchors.load(anchors);
     e.anchors.setVisible(false);
     const ms = await e.manager.start();
+    e.status.stage(st, 'parse', { loaded: e.loader.stats.done, total: e.loader.stats.want });
     // STEP 07-B: 모형을 못 불러오면 한 번 더 받아 보고, 그래도 안 되면 멈춘다(빈 화면이나 다른 모형으로 학습하지 않는다)
     if (e.manager.failedAssets().length) await e.manager.retryFailed();
-    if (e.manager.failedAssets().length) throw new Error(`3D 모형 ${e.manager.failedAssets().length}개를 내려받지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.`);
+    { const bad = e.manager.failedAssets(); if (bad.length) { const net = bad.filter((f) => f.kind === 'NETWORK').length; const err = new Error(net ? `3D 모형 ${bad.length}개를 내려받지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.` : `3D 모형 ${bad.length}개를 읽지 못했습니다(파일 손상 또는 형식 오류). 다시 시도해도 같으면 알려 주세요.`); err.code = net ? 'DOWNLOAD' : 'PARSE'; e.status.fail(st, err, err.code); throw err; } }
     // STEP 06-C: Atlas와 같은 용어 데이터로 이름표를 보인다(정답 판정과는 무관)
     if (!e.terms) { e.terms = createTerminology(); await Promise.race([e.terms.load(), new Promise((r) => setTimeout(r, 3000))]); e.terms.setMode(e.termMode || 'both'); }
     e.terms.apply(e.anatomy);
@@ -346,6 +380,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     viewSt.applied = null;
     e.setWallOpacity(viewSt.opacity);
     applyView(wantedView());
+    { const r = inspectFrame({ camera, objects: e.registry.roots().map((id) => e.registry.get(id).object3D) }); if (!r.meshes) e.status.fail(st, new Error('보이는 구조가 없음'), 'MESH_HIDDEN'); else e.status.done(st, { stage: 'mesh', detail: `mesh ${r.meshes}`, loaded: e.loader.stats.done, total: e.loader.stats.want }); }
     return ms;
   }
 

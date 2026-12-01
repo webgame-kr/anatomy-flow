@@ -82,7 +82,7 @@ export function createInfoPanel({ E, state, learning, onRoute, onQuiz, onOrganFo
     else ana += `<h4>위치</h4><p>${esc(REGION_KO[s.region] || '-')}${s.laterality && s.laterality !== 'UNKNOWN' ? ` · ${esc(SIDE_KO[s.laterality] || s.laterality)}` : ''} <span class="muted">(모델 경계 상자로 정한 영역)</span></p>`;
     if (card && card.structure) ana += `<h4>형태·구성</h4><p>${esc(card.structure)}</p>`;
     ana += `<h4>상위·하위 구조</h4><div class="chips">${parent ? `<button type="button" data-go="${esc(parent.anatomical_id)}">↑ ${esc(parent.name_ko)}</button>` : ''}${kids.slice(0, 30).map((k) => `<button type="button" data-go="${esc(k.anatomical_id)}">${esc(hideAnswer ? '?' : k.name_ko)}</button>`).join('')}${kids.length > 30 ? `<span class="muted"> 외 ${kids.length - 30}개</span>` : ''}</div>`;
-    ana += '<div class="row btns"><button type="button" data-act="near">주변 구조 보기</button>' + (!isMicro && status !== 'MISSING' ? '<button type="button" data-act="organ">장기 집중</button>' : '') + '</div>';
+    // 장기 집중·주변 보기는 아래 고정 단추 한 곳(info-actions)에만 둔다
     // 이 구조, 그리고 교재 카드가 같은 짝 구조(허파 ↔ 오른·왼허파)에 이어진 미세 장면
     const from = new Set([`atlas:${id}`, id, ...((org && !org.inherited && org.ids) || []).map((x) => `atlas:${x}`)]);
     const micro = E.microIndex ? E.microIndex.models.filter((m) => (m.parents || []).some((x) => from.has(x))).map((m) => m.id) : [];
@@ -132,7 +132,7 @@ export function createInfoPanel({ E, state, learning, onRoute, onQuiz, onOrganFo
     // 동작 연결
     box.querySelector('.fav').addEventListener('click', (ev2) => { const on = state.toggleFavorite(id, s.name_ko); ev2.currentTarget.setAttribute('aria-pressed', String(on)); ev2.currentTarget.textContent = on ? '★' : '☆'; });
     box.querySelector('.pin').addEventListener('click', (ev2) => { const on = E.labels.toggleCustom(id); ev2.currentTarget.setAttribute('aria-pressed', String(on)); if (on && E.labels.scope !== 'custom') { E.labels.setScope('custom'); document.getElementById('set-label-scope').value = 'custom'; } });
-    box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { E.manager.select(b.dataset.go); E.manager.focus(b.dataset.go); }));
+    box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { if (E.manager.scene && !E.manager.scene.micro && E.atlas && E.atlas.visit) { E.atlas.visit(b.dataset.go); return; } E.manager.select(b.dataset.go); E.manager.focus(b.dataset.go); }));
     box.querySelectorAll('[data-act="near"]').forEach((b) => b.addEventListener('click', () => E.manager.neighbors(id)));
     box.querySelectorAll('[data-act="organ"]').forEach((b) => b.addEventListener('click', () => onOrganFocus(id)));
     box.querySelectorAll('[data-act="quiz"]').forEach((b) => b.addEventListener('click', () => onQuiz({ scope: 'structure', ids: [id, ...(s.children || [])] })));

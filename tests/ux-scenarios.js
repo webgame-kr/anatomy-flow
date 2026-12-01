@@ -174,7 +174,10 @@ export async function leaks({ steps = 4, ids = null, onStep = null } = {}) {
     if (!await until(ready, 60000)) { out.fails.push(`${id}|${mode}`); f.remove(); continue; }
     w.nfEval.speed(6); await sleep(900);
     for (let k = 0; k < steps; k += 1) {
+      // 도착 장면과 질문 장면(단서 줄·카메라가 바뀐 뒤) 두 때를 모두 본다
       for (const x of w.nfEval.leaks()) out.leaks.push(`${id}|${mode}|${k} ${x.name} @${x.where}: ${x.text}`);
+      w.__play.game.showQuestion(); await sleep(750);
+      for (const x of w.nfEval.leaks()) out.leaks.push(`${id}|${mode}|${k}q ${x.name} @${x.where}: ${x.text}`);
       out.questions += 1;
       const g = w.__play.game; const n = g.view.completed.length; const s = g.view.steps; const a = w.nfEval.answers()[0]; if (!a) break;
       g.submit(a.accepted[0]); await until(() => g.state === 'completed' || (ready() && (g.view.completed.length !== n || g.view.steps !== s)), 40000); if (g.state === 'completed') break; await sleep(350);

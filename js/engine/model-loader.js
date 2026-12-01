@@ -47,6 +47,7 @@ export function analyze(root, animations = []) {
 }
 
 export function createModelLoader({ onStatus, prepare = null } = {}) {
+  const stats = { want: 0, done: 0, failed: 0, bytes: 0 };
   const loading = new Map();   // key -> Promise (같은 모델을 동시에 두 번 받지 않기)
   let dracoLoader = null;
 
@@ -81,24 +82,33 @@ export function createModelLoader({ onStatus, prepare = null } = {}) {
     if (loading.has(key)) return loading.get(key);
     const promise = new Promise((resolve, reject) => {
       status('loading', { label, percent: null });
-      makeLoader().load(url, (gltf) => {
+      const fail = (err, code) => { const message = describeError(err, url); stats.failed += 1; status('error', { label, message, code }); const e = new Error(message); e.code = code; reject(e); };
+      stats.want += 1;
+      // 받기: 45초 동안 아무것도 오지 않으면 실패로 본다(느린 것과 구분하려고 조각이 올 때마다 다시 센다)
+      (async () => {
+        const ctl = new AbortController(); let timer = null; const arm = () => { clearTimeout(timer); timer = setTimeout(() => ctl.abort(), 45000); };
+        let buffer;
         try {
+          arm();
+          const res = await fetch(url, { signal: ctl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const total = Number(res.headers.get('content-length')) || 0;
+          if (res.body && res.body.getReader) {
+            const rd = res.body.getReader(); const parts = []; let n = 0;
+            for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.byteLength; arm(); status('loading', { label, percent: total && n <= total ? Math.round((n / total) * 100) : null, loaded: n }); }
+            const all = new Uint8Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.byteLength; } buffer = all.buffer;
+          } else buffer = await res.arrayBuffer();
+          stats.bytes += buffer.byteLength;
+        } catch (err) { clearTimeout(timer); fail(ctl.signal.aborted ? new Error('응답이 45초 동안 없음(timeout)') : err, 'DOWNLOAD'); return; }
+        clearTimeout(timer);
+        try {
+          const gltf = await new Promise((ok, no) => makeLoader().parse(buffer, url.slice(0, url.lastIndexOf('/') + 1), ok, no));
           const result = finish(gltf, key, label || baseName(url));
+          stats.done += 1;
           status('done', { label });
           resolve(result);
-        } catch (err) {
-          status('error', { label, message: err.message });
-          reject(err);
-        }
-      }, (e) => {
-        // 서버가 전체 크기를 알려 주지 않으면 진행률을 계산할 수 없다
-        if (e.lengthComputable && e.total > 0) status('loading', { label, percent: Math.round((e.loaded / e.total) * 100) });
-        else status('loading', { label, percent: null, loaded: e.loaded });
-      }, (err) => {
-        const message = describeError(err, url);
-        status('error', { label, message });
-        reject(new Error(message));
-      });
+        } catch (err) { fail(err, 'PARSE'); }
+      })();
     }).finally(() => loading.delete(key));
     loading.set(key, promise);
     return promise;
@@ -154,7 +164,7 @@ export function createModelLoader({ onStatus, prepare = null } = {}) {
     return promise;
   }
 
-  return { loadUrl, loadFiles, get busy() { return loading.size > 0; } };
+  return { loadUrl, loadFiles, stats, get busy() { return loading.size > 0; } };
 }
 
 function describeError(err, where) {

@@ -135,6 +135,17 @@ LESSONS = {
 NODE_KEYS = {'camera_mode', 'focus', 'context', 'visibility_preset', 'camera_distance', 'insert', 'follow_style', 'region', 'wide', 'shots'}
 
 
+# 문항이 묻는 것(asks): next = 다음 이동 대상, here = 지금 보는 구조의 이름, mechanism = 기전·반응·물질
+# 적지 않은 노드는 콘텐츠의 기본값(ASK_DEFAULT)을 쓴다. 번호는 1부터.
+ASK_DEFAULT = {'cv.blood_circulation': 'next', 'cv.cardiac_cycle': 'mechanism', 'cv.hemodynamics': 'mechanism', 'cv.baroreflex': 'mechanism', 'cv.raas': 'mechanism', 'mx.growth_plate': 'here', 'mx.wound_healing': 'mechanism', 'mx.atherosclerosis': 'mechanism',
+               'cl.urinary_catheter': 'mechanism', 'rx.antihypertensive': 'mechanism', 'mx.inflammation': 'mechanism', 'mx.insulin': 'here', 'mx.muscle_contraction': 'here', 'mx.bbb': 'here', 'mx.endocytosis': 'here', 'mx.pituitary_axis': 'here', 'mx.micturition': 'here'}
+ASK = {'cv.blood_circulation': {'mechanism': [1, 11]}, 'cv.baroreflex': {'next': [3]}, 'mx.gas_exchange': {'mechanism': [1, 2, 5, 8, 9, 10]}, 'mx.glucose_absorption': {'mechanism': [3, 5, 6, 9]}, 'mx.insulin': {'mechanism': [3, 4, 5, 7, 8, 9]}, 'mx.urine_formation': {'mechanism': [3, 6, 7]},
+       'mx.micturition': {'mechanism': [2, 4, 5, 6, 9], 'next': [3, 8]}, 'mx.lymph': {'mechanism': [2], 'here': [1, 3, 5, 6]}, 'mx.muscle_contraction': {'mechanism': [3, 5, 8, 9, 10]}, 'mx.hearing': {'mechanism': [8], 'here': [5, 6, 7]}, 'mx.vision_balance': {'mechanism': [4], 'here': [2, 3, 5, 8, 9]}, 'mx.bbb': {'mechanism': [4, 5, 8]},
+       'mx.endocytosis': {'mechanism': [2, 3, 6, 7]}, 'mx.pituitary_axis': {'mechanism': [2, 5, 7, 8, 9], 'next': [3, 4, 6]}, 'mx.reproduction': {'mechanism': [5, 6, 7, 14, 15], 'here': [1, 4, 8, 13]}, 'mx.atherosclerosis': {'here': [1]}, 'cl.urinary_catheter': {'here': [4]}}
+# 도착 장면과 다른 단서 장면이 필요한 문항 (정답을 보이지 않는 실제 작용 위치)
+ASK_SHOT = {('cv.raas', 'n.ra.vaso'): ART, ('cv.raas', 'n.ra.aldo'): D('fu.adrenal_cortex', 'fu.adrenal_cortex.zona_glomerulosa', ['부신', '부신겉질']), ('cv.raas', 'n.ra.na'): D('fu.nephron', 'fu.nephron.dct_0', ['콩팥', '네프론']), ('cv.baroreflex', 'n.br.a1'): ART}
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     st = {s['anatomical_id']: s for s in jl(P('content', 'anatomy', 'atlas', 'structures.json'))['structures']}
@@ -184,6 +195,23 @@ def main():
                     err.append(f'{x["id"]}: 모형 위치 미지정 {m}')
                 at[m] = o
             L = {'kind': 'models', 'system': [], 'start': at[d['required_models'][0]], 'stage_heart': True, 'models': at}
+        order = [n['node_id'] for n in d['nodes']]
+        L = dict(L)
+        L['asks'] = {}
+        base = ASK_DEFAULT.get(x['id'], 'next')
+        for i, nid in enumerate(order, 1):
+            kind = next((k for k, v in (ASK.get(x['id']) or {}).items() if i in v), base)
+            L['asks'][nid] = {'type': kind, **({'shot': ASK_SHOT[(x['id'], nid)]} if (x['id'], nid) in ASK_SHOT else {})}
+        # 모드별 문항(variants)이 까닭·비교처럼 다른 것을 물으면 그 모드에서는 기전 문항이다
+        for n in d['nodes']:
+            for mid, v in (n.get('variants') or {}).items():
+                pr = str(v.get('prompt') or v.get('reason_prompt') or '')
+                if pr.startswith('[') or (v.get('question') or {}).get('input') in ('choice', 'multi', 'order'):
+                    L['asks'][n['node_id']][mid] = 'mechanism'
+        for k, v in (ASK.get(x['id']) or {}).items():
+            for i in v:
+                if i < 1 or i > len(order):
+                    err.append(f'{x["id"]}: 문항 번호 {i}')
         for nid, n in (L.get('nodes') or {}).items():
             if nid not in nodes:
                 err.append(f'{x["id"]}: 없는 노드 {nid}')

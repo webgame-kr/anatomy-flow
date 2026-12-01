@@ -9,6 +9,8 @@ import { createPhysiologyMonitor } from '../physiology/physiology-monitor.js';
 import { expandNumbers } from './question-panel.js';
 import { createLearningMode, MODES } from './learning-mode.js';
 import { createAnswerMask } from './answer-mask.js';
+import { createPanelDock } from './panel-dock.js';
+import { createLoadNotice } from '../app/load-notice.js';
 import { createMechanismHud } from './mechanism-hud.js';
 import { createSessionManager } from './session-manager.js';
 import { setupTyping } from '../shared/typing-input.js';
@@ -34,8 +36,9 @@ if (!gl.ok) {
   $('fatal').innerHTML = `<h2>이 환경에서는 3D 화면을 표시할 수 없습니다</h2><p>${gl.reason}</p><p>크롬·엣지·사파리 최신 버전에서 열거나, 브라우저 설정에서 그래픽(하드웨어) 가속을 켜 주세요.</p><p class="row btns"><button type="button" onclick="location.reload()">다시 시도</button> <a class="btn" href="index.html#/library">목록으로</a></p>`;
 } else {
   boot().catch((err) => {
+    $('ov-start').hidden = true; document.body.classList.remove('booting'); document.body.appendChild($('fatal'));
     $('fatal').hidden = false;
-    $('fatal').innerHTML = `<h2>Play 화면을 시작하지 못했습니다</h2><p>${String(err.message || err)}</p>`;
+    $('fatal').innerHTML = `<h2>학습 화면을 시작하지 못했습니다</h2><p>${String(err.message || err)}</p><p class="row btns"><button type="button" onclick="location.reload()">다시 시도</button> <a class="btn" href="index.html#/library">목록으로</a></p>`;
   });
 }
 
@@ -83,6 +86,9 @@ async function boot() {
       }
     },
   });
+  // 도착 장면을 보는 중에 입력을 시작하면 바로 다음 문항과 그 장면으로 넘어간다(빈 Enter도 같다)
+  input.addEventListener('input', () => { if (game.phase !== 'question') game.showQuestion(); });
+  input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && !ev.isComposing && game.phase !== 'question' && !input.value.trim()) { ev.preventDefault(); ev.stopImmediatePropagation(); game.showQuestion(); } }, true);
   // 자동 제출(선택): 조합이 끝난 입력만 Python에 정답인지 물어본다
   let autoTimer = null;
   input.addEventListener('input', (ev) => {
@@ -394,9 +400,9 @@ async function boot() {
     n.addEventListener('change', (ev) => { if (!ev.isTrusted && !window.__nfKeepAll) return; kept[id] = box ? n.checked : n.value; if (window.nfApp) window.nfApp.set('play', kept); });
   }
   // 지금 위치(카메라가 보는 곳)는 아래 글자를 그대로 옮긴다. 모드별 정답 가리기는 그 글자를 만드는 곳에서 한다
-  new MutationObserver(() => { const c = $('cine-crumb').cloneNode(true); for (const s of c.querySelectorAll('small')) s.remove(); $('pl-loc').textContent = c.textContent; }).observe($('cine-crumb'), { childList: true, characterData: true, subtree: true });
+  new MutationObserver(() => { if (game.view && game.phase === 'question' && ui.renderCueNow) ui.renderCueNow(); const c = $('cine-crumb').cloneNode(true); for (const s of c.querySelectorAll('small')) s.remove(); $('pl-loc').textContent = c.textContent; }).observe($('cine-crumb'), { childList: true, characterData: true, subtree: true });
   // 정답 가리기: 해설·제목·이름표처럼 정답이 섞여 나올 수 있는 글자
-  const mask = createAnswerMask({ game, mode, roots: ['viewport', 'pl-lesson', 'pl-loc', 'flow-note', 'flow-list', 'vars-kv', 'stats-kv'].map($).filter(Boolean) });
+  const mask = createAnswerMask({ game, mode, roots: ['viewport', 'q-cue', 'pl-lesson', 'pl-loc', 'flow-note', 'flow-list', 'vars-kv', 'stats-kv'].map($).filter(Boolean) });
   // 위 HUD: 나가기(상세로)와 진행
   const hudTop = () => {
     const L = game.lesson; if (!L) return;
@@ -413,7 +419,10 @@ async function boot() {
   engine.hideMicroLabels = () => mode.id !== 'guide' && game.state !== 'completed';
   const mechHud = createMechanismHud({ game, engine, mode });
   const journey = createJourneyUi({ game, engine, mode, session });
-  window.__play = { mask, mechHud, journey, engine, game, mode, session, logs, typing, cycle, physio };
+  const dock = createPanelDock({ mechHud });
+  const notice = createLoadNotice({ status: engine.status, loader: engine.loader, home: 'index.html#/library', host: document.body });
+  engine.onGraphics = (k) => { if (k === 'lost') { notice.error('WEBGL_LOST'); } else notice.clear(); };
+  window.__play = { dock, notice, mask, mechHud, journey, engine, game, mode, session, logs, typing, cycle, physio };
   ui.renderAll(typing);
   await game.loadLesson(pick.url);
   // STEP 07-A 통합: 상세 화면에서 고른 모드·화면으로 바로 시작, 이어서 하기, 오답만 풀기

@@ -121,7 +121,10 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     if (!v) { panel.clear(); return; }
     if (game.state === 'completed') { panel.clear(); $('q-title').textContent = '학습을 마쳤습니다.'; return; }
     const q = mode.question(v, v.candidates);
-    $('q-title').textContent = q.title;
+    const arriving = (game.phase === 'arrival' && !!game.lastExplain) || game.phase === 'intro';
+    $('q-title').textContent = arriving ? '' : q.title;
+    renderCue(arriving);
+    document.querySelector('.pl-typing').classList.toggle('arriving', arriving);
     const hints = new Map((game.hints || []).map((h) => [h.node, h.hint]));
     for (const line of q.lines) {
       const li = el('li');
@@ -133,6 +136,28 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
       box.appendChild(li);
     }
     panel.render(v.candidates);
+  }
+
+  const said = (n) => { const t = nameOf(n); return /^[\d.\s]+$/.test(t) ? '계산' : t; };
+  const renderCueNow = () => { if (['waiting_input', 'waiting_choice'].includes(game.state)) renderCue(false); };
+  // 질문 단서 줄: 지금 위치 · 다음 방향 / 작용 위치 / 지금 보는 곳. 이름은 이미 배운 것과 길 안내 정책을 거친 것만 쓴다
+  function renderCue(arriving) {
+    const box = $('q-cue'); const v = game.view;
+    box.innerHTML = '';
+    const chip = (cls, k, t) => { const s = el('span', `cue ${cls}`); s.append(el('b', '', k)); if (t) s.append(document.createTextNode(` ${t}`)); box.append(s); };
+    if (arriving) {
+      if (game.phase === 'intro') chip('at', '시작', '전신에서 학습할 곳으로 이동합니다'); else chip('at', '도착', said(game.lastExplain));
+      const b = el('button', 'cue-next', '다음 문제 ▸'); b.type = 'button'; b.title = '바로 입력해도 다음 문제로 넘어갑니다'; b.addEventListener('click', () => game.showQuestion()); box.append(b);
+      return;
+    }
+    if (!v || !v.candidates.length || !engine.director || !engine.director.active) return;
+    engine.director.setAskMode(mode.id);
+    const type = engine.director.askOf(game.nodeOf(v.candidates[0].node)).type;
+    const cur = v.current ? game.nodeOf(v.current) : null;
+    const place = [...$('cine-crumb').childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join('').split(' ▸ ').slice(1).join(' · ');
+    if (type === 'next') { if (cur) chip('at', engine.director.askOf(cur).type === 'mechanism' ? '앞 단계' : '현재 위치', said(cur)); chip('to', v.candidates.length > 1 ? `→ 갈래 ${v.candidates.length}곳 중 하나` : '→ 다음 이동 대상을 묻습니다'); }
+    else if (type === 'mechanism') { if (cur) chip('at', '앞 단계', said(cur)); if (place && place !== '학습 부위') chip('site', '작용 위치', place); chip('ask', '반응·기전을 묻습니다'); }
+    else { if (place && place !== '학습 부위') chip('site', '지금 보는 곳', place); chip('ask', '이 구조의 이름을 묻습니다'); }
   }
 
   function renderExplain() {
@@ -191,6 +216,7 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
       const fatal = game.failure && game.failure.fatal;
       $('btn-retry').hidden = fatal;
       $('btn-recover').hidden = fatal;
+      document.body.classList.toggle('fatal-error', !!fatal);
       $('btn-err-restart').textContent = fatal ? '다시 시도' : '처음부터';
     }
     $('pl-mode').textContent = `${mode.info.name_ko} 모드`;
@@ -240,5 +266,5 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     $('done-save').textContent = rec ? (rec.saved ? '학습 기록을 이 브라우저(LocalStorage)에 저장했습니다.' : `기록을 저장하지 못했습니다: ${rec.saveError || ''}`) : '기록을 계산하지 못했습니다.';
   }
 
-  return { renderAll, renderStats, showDone, badge };
+  return { renderAll, renderStats, showDone, badge, renderCueNow };
 }

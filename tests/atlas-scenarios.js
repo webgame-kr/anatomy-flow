@@ -300,7 +300,7 @@ export async function run(which) {
       window.fetch = (u, o) => { const url = String(u.url || u); if (url.includes(asset.url)) { calls += 1; return Promise.reject(new TypeError('Failed to fetch (test)')); } return of(u, o); };
       const ok1 = await e.manager.ensureAsset(asset.asset_id);
       check('모델 다운로드 실패를 실패로 돌려줌', ok1 === false && e.manager.failedAssets()[0].kind === 'NETWORK');
-      check('실패 안내와 다시 시도 버튼', !$('asset-status').hidden && !!$('as-retry') && /네트워크 오류/.test($('asset-status').textContent));
+      check('실패 안내와 다시 시도 버튼', !$('asset-status').hidden && !!$('as-retry') && /다운로드 실패/.test($('asset-status').textContent));
       window.fetch = (u, o) => { const url = String(u.url || u); if (url.includes(asset.url)) calls += 1; return of(u, o); };
       calls = 0;
       $('as-retry').click();

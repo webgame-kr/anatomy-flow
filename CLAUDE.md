@@ -583,3 +583,11 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **오류 흉내:** `?eval=1&fail=models|python|content`, `nowebgl=1`. 오류 화면을 바꾸면 `ux-scenarios` I를 돌린다.
 - **배포 전:** `deploy_check.py`(깨진 경로·대소문자 0), `atlas_coverage.py`(비공개 0).
 - **테스트:** `ux-scenarios` run(91)·leaks({steps:40}) 510문제 0, `app-scenarios` 37, Python 881.
+
+## 질문 단서와 장면 복구 (2026-12-02)
+- **질문과 도착을 나눈다:** 도착 장면은 `nodes.*.shots`, 질문 장면은 `asks`(next·here·mechanism, 모드별 값 가능). 원본은 `make_cinema.py`의 ASK·ASK_DEFAULT·ASK_SHOT이다. 새 콘텐츠는 종류를 확인한다. 질문 장면에 정답이나 도착 설명을 넣지 않는다.
+- **단계:** `game.phase`(intro·arrival·question)는 표시 상태다. 판정·상태 기계와 섞지 않는다. 입력은 언제나 받고, 입력을 시작하면 질문으로 넘어간다.
+- **방향 화살:** Edge의 `path_id`가 있을 때만 그린다. 추론 모드에서는 다음 위치를 가리키지 않는다.
+- **장면 기록:** 장면을 불러오거나 바꾸는 코드를 더하면 `scene-status`에 시작·완료·실패를 남긴다. 실패는 원인 코드로 나누고 느림과 섞지 않는다. 화면을 검게 덮지 말고 `engine.veil`(직전 그림 유지)을 쓴다.
+- **좁은 화면:** 상세 패널은 `panel-dock.js`의 탭에 넣고 하나만 연다. Atlas 도구는 기본과 고급(adv)으로 나눈다. 같은 동작을 두 곳에 두지 않는다.
+- **테스트:** `node tools/validation/cdp-journey.mjs http://localhost:8771/ <out> 390,1280`(43×2), `tests/cue-trace.js`, leaks(도착·질문 두 때). 시험이 오래 걸리므로 작은 수정마다 전체를 돌리지 말고 닿는 묶음만 돌린 뒤 끝에 한 번 전체를 돌린다.

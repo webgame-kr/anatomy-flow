@@ -27,6 +27,8 @@ import { createNetworkPanel } from './network-panel.js';   // STEP 05-D 연결 �
 import { composePaths } from './path-composer.js';
 // STEP 05-E Anatomy Atlas
 import { createAtlasState } from '../atlas/atlas-state.js';
+import { createSceneStatus, createFrameHold, inspectFrame } from '../engine/scene-status.js';
+import { createLoadNotice } from '../app/load-notice.js';
 import { createAtlasUI } from '../atlas/atlas-ui.js';
 import { createAtlasShell } from '../atlas/atlas-shell.js';
 import { createInfoPanel } from '../atlas/info-panel.js';
@@ -103,6 +105,7 @@ if (!gl.ok) {
 
 function boot() {
   const e = {};
+  e.status = createSceneStatus({ log });
   let stats = { fps: 0, calls: 0, triangles: 0 };
   e.viewport = createViewport($('viewport'), {
     onFrame: (dt) => {
@@ -119,7 +122,8 @@ function boot() {
     },
     onFrameTime: (raw, ms) => { if (e.quality) e.quality.feed(raw, ms); },
     onStats: (s) => { stats = s; if (devOn()) renderDev(); },
-    onContextLost: () => fatal('그래픽 컨텍스트를 잃었습니다', 'GPU 메모리가 부족하거나 드라이버가 재설정되었습니다. 페이지를 새로고침하세요.'),
+    onContextLost: () => { e.status.warn(SCENE_KEY, 'WEBGL_LOST', '컨텍스트 잃음'); if (e.notice) e.notice.error('WEBGL_LOST'); },
+    onContextRestored: () => { e.status.warn(SCENE_KEY, 'WEBGL_LOST', '복구됨'); if (e.notice) e.notice.clear(); },
   });
   const { scene, renderer, camera, controls } = e.viewport;
   e.viewport.grid.visible = false;
@@ -217,6 +221,13 @@ function boot() {
 
   wireUi(e, () => stats);
   window.__nfx = e;
+  e.notice = createLoadNotice({ status: e.status, loader: e.loader, home: 'index.html#/home', host: $('viewport'), onRetry: async () => { if (e.manager && e.manager.failedAssets && e.manager.failedAssets().length) { e.notice.clear(); const r = e.status.begin(SCENE_KEY, 'retry'); await e.manager.retryFailed(); const bad = e.manager.failedAssets(); if (bad.length) { const c = bad.some((f) => f.kind === 'NETWORK') ? 'DOWNLOAD' : 'PARSE'; e.status.fail(r, new Error(bad[0].message), c); e.notice.error(c, `(${bad.length}개)`); } else e.status.done(r, { stage: 'frame' }); } else location.reload(); } });
+  // 다른 장면(미세 구조 등)은 새 페이지라 한 번 비게 된다. 직전 그림을 잠깐 이어 보인다
+  const hold = createFrameHold({ container: $('viewport'), renderer: e.viewport.renderer, render: () => e.viewport.renderNow() });
+  addEventListener('pagehide', () => { try { const img = document.body.dataset.ready === '1' ? hold.snapshot() : ''; if (img) sessionStorage.setItem('nf.lastframe', JSON.stringify({ t: Date.now(), img })); } catch (err) { /* 못 남겨도 됨 */ } });
+  try { const f = JSON.parse(sessionStorage.getItem('nf.lastframe') || 'null'); sessionStorage.removeItem('nf.lastframe'); if (f && Date.now() - f.t < 9000 && /^data:image\/jpeg/.test(f.img)) { const d = document.createElement('div'); d.className = 'last-frame'; d.style.backgroundImage = `url(${f.img})`; $('viewport').appendChild(d); e.lastFrame = d; } } catch (err) { /* 없음 */ }
+  // 초점을 옮긴 뒤 대상이 보이는지 확인하고, 벗어났으면 한 번 다시 맞춘다
+  e.checkFrame = (id, delay = 1500) => setTimeout(() => { if (!e.anatomy.has(id) || e.manager.selected !== id) return; const r = inspectFrame({ camera, objects: e.anatomy.objectIdsOf(id).filter((o) => e.registry.has(o)).map((o) => e.registry.get(o).object3D), box: e.anatomy.worldBox(id) }); if (!r.code) { e.status.done(e.status.begin(id, 'focus'), { stage: 'frame', detail: `mesh ${r.meshes} · 높이 ${r.height}%` }); return; } e.status.warn(id, r.code, `mesh ${r.meshes} · 높이 ${r.height}%`); if (r.code === 'FRAMING') e.manager.focus(id); }, delay);
   start(e);
 }
 
@@ -234,6 +245,8 @@ async function start(e) {
     const cmp = SCENE_KEY === 'micro' ? PARAMS.get('compare') : null;
     if (cmp && !microIndex.models.some((m) => m.id === cmp)) throw new Error(`미세 구조 목록에 없는 비교 id: ${cmp}`);
     e.state = createAtlasState();
+    const st = e.status.begin(SCENE_KEY === 'micro' ? PARAMS.get('id') : SCENE_KEY, 'load');
+    e.startStatus = st;
     try { e.learning = await (await fetch('content/anatomy/atlas/learning.json', { cache: 'no-cache' })).json(); } catch (_) { e.learning = null; }
     await e.terms.load();
     const def = await e.manager.loadScene(SCENE_URL, { compareUrl: cmp ? `content/anatomy/micro/scenes/${cmp}.json` : null });
@@ -260,6 +273,8 @@ async function start(e) {
     e.modelClips = e.modelClips || new Map();
     const ms = await e.manager.start();
     $('ex-loading').hidden = true;
+    if (e.lastFrame) { const d = e.lastFrame; requestAnimationFrame(() => requestAnimationFrame(() => { d.classList.add('off'); setTimeout(() => d.remove(), 320); })); }
+    { const bad = e.manager.failedAssets(); const r = inspectFrame({ camera: e.viewport.camera, objects: e.registry.roots().map((id) => e.registry.get(id).object3D) }); if (bad.length) { const c = bad.some((f) => f.kind === 'NETWORK') ? 'DOWNLOAD' : 'PARSE'; e.status.fail(st, new Error(bad[0].message), c); e.notice.error(c, `(${bad.length}개)`); } else if (!r.meshes) { e.status.fail(st, new Error('보이는 구조가 없음'), 'MESH_HIDDEN'); e.notice.error('MESH_HIDDEN'); } else e.status.done(st, { stage: 'frame', detail: `mesh ${r.meshes}`, loaded: e.loader.stats.done, total: e.loader.stats.want }); }
     applyBackground(e);
     e.atlas.renderPresets();
     e.atlas.renderCrumbs();
@@ -334,7 +349,8 @@ async function start(e) {
     }
     document.body.dataset.ready = '1';
   } catch (err) {
-    fatal('해부학 장면을 불러오지 못했습니다', String(err.message || err));
+    if (e.startStatus) e.status.fail(e.startStatus, err);
+    fatal('해부학 장면을 불러오지 못했습니다', `${String(err.message || err)}<br><br><button type="button" onclick="location.reload()">다시 시도</button> <a href="index.html#/home">홈으로</a>`);
     log(err.message, 'error');
     return;
   }

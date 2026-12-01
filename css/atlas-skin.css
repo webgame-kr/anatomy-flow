@@ -31,3 +31,22 @@ body.explorer .ex-side { transition: none; }
 body.atlas .fatal { background: var(--c-bg); color: var(--c-text); z-index: 9; } body.atlas .fatal a { color: var(--c-primary); }
 body.right-off .ex-view:has(.fatal:not([hidden])) .at-fold { display: none; }
 @media (max-width: 600px) { .ex-work:has(.ex-side.open) .mode-banner { display: none; } .mode-banner { max-width: calc(100vw - 120px); font-size: 11.5px; border-radius: 8px; } }
+/* 직전 그림 유지 · 불러오기 안내 */
+.frame-hold { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; opacity: 0; pointer-events: none; transition: opacity 260ms ease; } .frame-hold.on { opacity: 1; }
+.hold-tip { position: absolute; left: 50%; top: 100px; transform: translateX(-50%); z-index: 14; background: rgba(16, 21, 27, .8); color: #e7edef; padding: 6px 12px; border-radius: 4px; font-size: 13px; pointer-events: none; } .hold-tip[hidden] { display: none; }
+.holding .label-layer, .holding .micro-labels { opacity: 0; }
+.load-notice { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 48; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; width: max-content; max-width: min(620px, calc(100vw - 24px)); background: #1b232b; color: #e7edef; border: 1px solid #35424b; border-left: 3px solid #e6c27a; border-radius: 5px; padding: 10px 14px; font-size: 14px; } .load-notice[hidden] { display: none; } .load-notice[data-kind="error"] { border-left-color: #f0a090; }
+.ln-a { display: inline-flex; gap: 8px; flex-wrap: wrap; } .load-notice button, .load-notice a { min-height: 36px; padding: 4px 12px; background: #222c35 !important; color: #e7edef !important; border: 1px solid #35424b !important; border-radius: 4px; text-decoration: none; font-size: 13.5px; display: inline-flex; align-items: center; } .load-notice [hidden] { display: none; }
+.last-frame { position: absolute; inset: 0; z-index: 3; background: center / cover no-repeat; transition: opacity 280ms ease; pointer-events: none; filter: brightness(.82); } .last-frame.off { opacity: 0; }
+/* 정보 위계: 기본 동작 먼저, 고급은 묶음 */
+.at-toolbar:not(.adv-open) .adv { display: none; }
+#info-actions { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); z-index: 3; } #info-actions .primary { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary); } :root[data-theme="dark"] body.atlas.explorer #info-actions .primary { background: var(--c-primary); color: var(--c-on-primary); }
+.a-more summary { cursor: pointer; min-height: 36px; padding: 8px 0; color: var(--muted); font-size: 13px; }
+@media (max-width: 600px) {
+  .ex-work { --sheet: 42vh; } .ex-work:has(.ex-side.tall) { --sheet: 72vh; }
+  .sheet-handle { width: 100% !important; height: 26px !important; margin: 0 !important; background: none !important; display: grid; place-items: center; position: sticky; top: 0; z-index: 4; cursor: pointer; } .sheet-handle::before { content: ""; width: 44px; height: 4px; border-radius: 2px; background: var(--line); }
+  #btn-quiz { display: none; } .at-top #tg-right { order: 3; }
+  .at-toolbar { max-width: calc(100vw - 16px); overflow-x: auto; }
+}
+.ex-side.right { padding-bottom: 0; } #info-actions { padding-bottom: 10px; }
+.ex-side.right { scroll-padding-bottom: 140px; }

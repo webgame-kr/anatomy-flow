@@ -25,7 +25,8 @@
 | answers=1 | 상태에 정답 포함(노출 검사를 할 때는 쓰지 않는다) |
 | quality=low | 3D 품질 낮음(느린 환경) |
 | nowebgl=1 | WebGL이 없는 환경 흉내 |
-| fail=models\|python\|content | 3D 모형 · Python 실행 환경 · 콘텐츠 파일 실패 흉내 |
+| fail=models\|parse\|context\|python\|content | 모형 다운로드 실패 · 모형 해석 실패 · 그래픽 연결 끊김(restore=ms면 복구) · Python 실행 환경 · 콘텐츠 파일 실패 흉내 |
+| slow=밀리초 | 모형 응답을 늦춘다(실패와 따로 본다) |
 | mode=guide\|memory\|reasoning | 학습 모드 |
 | pace=full\|simple\|free | 화면 방식 |
 | autostart=1 | 바로 시작 |

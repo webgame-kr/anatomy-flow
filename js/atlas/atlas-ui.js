@@ -9,7 +9,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const $ = (id) => document.getElementById(id);
 const REGION_KO = { head_neck: '머리·목', thorax: '가슴', abdomen: '배', pelvis: '골반', upper_limb: '팔', lower_limb: '다리', whole: '전신' };
 export const LEVEL_KO = { BODY: '전신', REGION: '부위', ORGAN: '장기', ORGAN_PART: '장기 부분', FUNCTIONAL_UNIT: '기능 단위', TISSUE: '조직', CELL: '세포', ORGANELLE: '세포소기관', MOLECULAR: '분자', MOLECULAR_COMPLEX: '분자 복합체' };
-const ICON = {
+const ICON = { more: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
   rotate: '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
   pan: '<path d="M12 3v18M3 12h18"/><path d="M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/>',
   zoomin: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6M11 8v6"/>',
@@ -153,9 +153,12 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
 
   // ---------- 하단 도구 막대 ----------
   const TOOLS = [['rotate', '회전', 'desk'], ['pan', '이동', 'desk'], ['zoomin', '확대', 'desk'], ['zoomout', '축소', 'desk'], '|',
-    ['multi', '다중', ''], ['isolate', '격리', 'desk'], ['hide', '숨기기', ''], ['opacity', '투명', 'desk'], '|',
-    ['dissect', '해부', ''], ['section', '단면', ''], ['explode', '분해', ''], ['compare', '비교', ''], ['route', '경로', ''], ['motion', '움직임', ''], '|', ['view', '보기', ''], ['reset', '초기화', '']];
-  const TIP = { multi: '다중 선택 모드(Ctrl/Cmd 클릭으로도 추가)', rotate: '드래그로 회전(기본)', pan: '드래그로 화면 이동', zoomin: '확대', zoomout: '축소', isolate: '선택 구조만 보기', hide: '선택 구조 숨기기/보이기', opacity: '선택 구조 투명도',
+    ['view', '보기', ''], ['isolate', '이것만', 'desk'], ['hide', '숨기기', ''], ['reset', '초기화', ''], '|', ['more', '고급', ''],
+    ['multi', '다중', 'adv'], ['opacity', '투명', 'adv'], ['dissect', '해부', 'adv'], ['section', '단면', 'adv'], ['explode', '분해', 'adv'], ['compare', '비교', 'adv'], ['route', '경로', 'adv'], ['motion', '움직임', 'adv']];
+  // 고급 도구는 접어 두고 '고급'을 누르거나 도구를 쓰는 동안 보인다
+  const ADV = ['multi', 'opacity', 'dissect', 'section', 'explode', 'compare', 'route', 'motion'];
+  const setAdv = (on) => { bar.classList.toggle('adv-open', on); const b = bar.querySelector('[data-tool="more"]'); if (b) { b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-pressed', String(on)); } };
+  const TIP = { more: '다중 선택·투명·해부·단면·분해·비교·경로·움직임', multi: '다중 선택 모드(Ctrl/Cmd 클릭으로도 추가)', rotate: '드래그로 회전(기본)', pan: '드래그로 화면 이동', zoomin: '확대', zoomout: '축소', isolate: '선택 구조만 보기', hide: '선택 구조 숨기기/보이기', opacity: '선택 구조 투명도',
     dissect: '가상 해부(보이기 상태만 바꿈)', section: '단면(시상·관상·수평·사용자)', explode: '분해 관찰(원래 위치로 복원 가능)', compare: '정상·병태 비교', route: '경로 탐색·재생', motion: '심장·호흡·신호·물질 이동 시연', view: '부위·방향 보기', reset: '처음 상태로' };
   const bar = $('toolbar');
   for (const t of TOOLS) {
@@ -190,6 +193,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
 
   async function onTool(id) {
     const sel = manager.selected;
+    if (id === 'more') { setAdv(!bar.classList.contains('adv-open')); return; }
     if (id === 'rotate' || id === 'pan') { setNavMode(id); return; }
     if (id === 'zoomin') { zoom(0.75); return; }
     if (id === 'zoomout') { zoom(1.33); return; }
@@ -244,6 +248,7 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
   // ---------- 도구 패널 ----------
   function openPanel(id) {
     tool = id;
+    if (ADV.includes(id)) setAdv(true);
     for (const b of bar.querySelectorAll('[data-tool]')) if (['opacity', 'dissect', 'section', 'explode', 'compare', 'route', 'motion', 'view'].includes(b.dataset.tool)) b.setAttribute('aria-pressed', String(b.dataset.tool === id));
     const p = $('tool-panel');
     p.hidden = !id;
@@ -457,11 +462,11 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
   }
 
   // ---------- 장기 집중 ----------
-  async function organFocus(id) {
+  async function organFocus(id, { push = true } = {}) {
     clearOrganFocus();
     const s = anatomy.get(id);
     if (!s) return;
-    pushNav();
+    if (push) pushNav();
     await manager.focus(id, learning && learning.organs.find((o) => o.ids.includes(id))?.focus_dir);
     // 관련 혈관·신경(연결망의 공급·배액·신경 지배 관계 중 이 장면에 모델이 있는 것)
     let related = [];
@@ -590,11 +595,11 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     const fail = manager.failedAssets();
     if (!loadingSet.size && !fail.length) { box.hidden = true; return; }
     box.hidden = false;
-    const KO = { NETWORK: '네트워크 오류', CORRUPT: '파일 손상 또는 형식 오류' };
+    const KO = { NETWORK: '다운로드 실패', CORRUPT: '파일 손상 또는 형식 오류' };
     box.innerHTML = (loadingSet.size ? `<div>모델 다운로드·불러오는 중 ${loadingSet.size}개…</div>` : '')
       + (fail.length ? `<div>불러오지 못한 모델 ${fail.length}개 (${[...new Set(fail.map((f) => KO[f.kind] || f.kind))].join(', ')})<button type="button" id="as-retry">다시 시도</button></div>` : '');
     const r = $('as-retry');
-    if (r) r.addEventListener('click', async () => { r.disabled = true; await manager.retryFailed(); renderAssetStatus(); renderLayers(); });
+    if (r) r.addEventListener('click', async () => { r.disabled = true; const n0 = manager.failedAssets().length; await manager.retryFailed(); if (E.notice && !manager.failedAssets().length) { E.notice.clear(); if (E.startStatus) E.status.done(E.status.begin(E.startStatus.scene, 'retry'), { detail: `${n0}개 다시 받음` }); } renderAssetStatus(); renderLayers(); });
   }
 
   // ---------- 설정 ----------
@@ -627,8 +632,8 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
   return {
     tick, renderMulti, compareHtml, pairOf: () => { const c = manager.scene && manager.scene.compare; return c ? pairs.find((k) => k.normal === manager.scene.micro.id && k.pathology === c.def.micro.id) : null; }, renderCrumbs, renderPresets, renderSaved, showTab, organFocus, clearOrganFocus, resetAll, banner, applyPreset, openPanel, pushNav,
     // STEP 07-B: 검색·메뉴에서 구조로 가기(확대 + 주변 투명), 이전 위치로(투명도까지 되돌림)
-    async visit(id) { if (!anatomy.has(id)) return; manager.select(id); if (anatomy.status(id) === 'MISSING') { banner('이 구조의 3D 모형은 아직 없습니다. 정보만 볼 수 있습니다.', 3000); return; } if (state.data.settings.searchGhost === false) { pushNav(); await manager.focus(id); } else await organFocus(id); },
-    back() { clearOrganFocus(); materials.clearIsolation(); backNav(); },
+    async visit(id) { if (!anatomy.has(id)) return; const was = { camera: camera.state(), selected: manager.selected }; manager.select(id); if (anatomy.status(id) === 'MISSING') { banner('이 구조의 3D 모형은 아직 없습니다. 정보만 볼 수 있습니다.', 3000); return; } if (state.data.settings.searchGhost === false) { state.pushNav(was); await manager.focus(id); } else { state.pushNav(was); await organFocus(id, { push: false }); } if (E.checkFrame) E.checkFrame(id, 900); },
+    back() { clearOrganFocus(); materials.clearIsolation(); backNav(); if (manager.selected && state.data.settings.searchGhost !== false && state.navCount()) { const id = manager.selected; materials.setGhostOpacity(0.016); materials.ghostSet(anatomy.meshesOf(id), `organ:${id}`); organFocusOn = { id, related: [] }; } },
     setRouteUI(r) { routeUI = r; },
     setHomeDistance() { homeDist = viewport.camera.position.distanceTo(controls.target); },
     // 3D 클릭을 가상 해부가 먼저 쓰는지

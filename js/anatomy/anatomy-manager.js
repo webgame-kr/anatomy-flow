@@ -149,7 +149,7 @@ export function createAnatomyManager(ctx) {
       } catch (err) {
         // STEP 05-E: 실패 원인을 남기고(네트워크·파일 손상 구분) 다시 시도할 수 있게 한다. 전체 화면은 멈추지 않는다.
         const msg = String(err && err.message || err);
-        const kind = /fetch|network|Failed to|404|HTTP/i.test(msg) ? 'NETWORK' : 'CORRUPT';
+        const kind = err && err.code === 'DOWNLOAD' ? 'NETWORK' : err && err.code === 'PARSE' ? 'CORRUPT' : /fetch|network|Failed to|404|HTTP/i.test(msg) ? 'NETWORK' : 'CORRUPT';
         failed.set(assetId, { kind, message: msg, at: Date.now() });
         log(`모델을 불러오지 못했습니다 (${assetId}): ${msg}`, 'error');
         emit('asset-status', { assetId, state: 'error', kind, message: msg });

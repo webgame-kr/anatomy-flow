@@ -55,6 +55,11 @@ export function createAtlasShell({ E }) {
   if (E.manager.selected) openInfo();
   resized();
 
+  // 휴대전화 시트: 손잡이를 누르면 크게 · 작게
+  for (const el of document.querySelectorAll('.sheet-handle')) {
+    const sd = el.closest('.ex-side'); el.removeAttribute('aria-hidden'); el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', '시트 크기 바꾸기');
+    const f = () => { sd.classList.toggle('tall'); resized(); }; el.addEventListener('click', f); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
+  }
   // ---------- 이전 위치 ----------
   const back = document.createElement('button');
   back.type = 'button'; back.id = 'at-back'; back.className = 'at-back'; back.textContent = '← 이전 위치'; back.hidden = true;

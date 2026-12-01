@@ -89,6 +89,7 @@ export function createAtlasSearch({ E, state, learning, input, list, onMechanism
 
   async function choose(it) {
     state.addSearch(input.value);
+    token += 1; clearTimeout(timer);      // 늦게 온 DB 결과가 고른 뒤에 목록을 다시 열지 않게
     list.innerHTML = '';
     input.blur();
     if (it.kind === 'structure') { await E.atlas.visit(it.id); return; }

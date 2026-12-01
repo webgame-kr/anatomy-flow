@@ -98,7 +98,7 @@ export function createBodyShots({ engine, stage, h }) {
   // ---------- 한 장면 ----------
   async function play(shot, t, { duration = 1250, instant = false } = {}) {
     if (!shot || !h.alive(t)) return false;
-    if (shot.detail) return playDetail(shot, t, instant);
+    if (shot.detail) { if (inDetail === shot.detail && engine.scale && !instant) { labelIds = shot.detail_focus ? [].concat(shot.detail_focus) : []; h.crumb(['전신', ...(shot.place && h.canName() ? [].concat(shot.place) : []), shot.detail.startsWith('detail.') ? '개념 모형' : '상세 모형'], shot.note || '장기 안의 실제 위치에 놓인 것이 아닙니다.'); h.emit('labels', {}); return h.alive(t); } return playDetail(shot, t, instant); }
     const from = inDetail;
     const enter = () => { showDetail(null); stage.show(true); stageLevels(shot.preset, isTight(shot)); weights(shot); };
     labelIds = shot.labels || shot.ids || [];
@@ -199,6 +199,22 @@ export function createBodyShots({ engine, stage, h }) {
         await play(rest[i], t, { duration: 1200 });
       }
       return true;
+    },
+    // 질문 장면: 기전이면 작용 위치(적힌 단서 장면 또는 이 단계의 첫 장면), 다음 구조면 지금 자리와 함께
+    async ask(cands, current, t, { type, showTarget, shot }) {
+      seq += 1;
+      h.setActors(!!L.show_actors);
+      stage.show(true);
+      const firsts = cands.map((n) => shotsOf(n)[0]).filter(Boolean);
+      const cur = current ? shotsOf(current)[0] : null;
+      const strip = (s) => ({ ...s, note: '' });        // 도착 설명은 정답 뒤에만
+      if (!showTarget) return play(strip(cur && cur.ids ? { ...cur, pad: padOf(cur) * 1.25 } : { ids: L.start_ids, preset: 'organ', place: L.start_place }), t, { duration: 1000 });
+      if (shot) return play(strip(shot), t, { duration: 1000 });
+      const ids = [...new Set(firsts.flatMap((s) => s.ids || []))];
+      if (type === 'next' && cur && cur.ids) return play({ ids: [...new Set([...cur.ids, ...ids])], with: firsts.flatMap((s) => s.with || []), preset: 'organ', place: cur.place, pad: 1.35, dir: firsts[0] && firsts[0].dir, y: firsts[0] && firsts[0].y, labels: cur.ids }, t, { duration: 1000 });
+      const s0 = firsts[0];
+      if (!s0) return false;
+      return play(cands.length > 1 ? { ids, with: cur && cur.ids ? cur.ids : [], preset: 'vascular', place: '', pad: 1.1 } : strip(s0), t, { duration: 1000 });
     },
     async restored(node, t) { seq += 1; h.setActors(!!L.show_actors); const l = shotsOf(node); return play(l[l.length - 1], t, { instant: true }); },
     async lookAt(sid, t) { seq += 1; return play({ ids: [sid], preset: 'organ', place: '' }, t, { duration: 1200 }); },
