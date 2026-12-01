@@ -68,3 +68,7 @@
 | 충돌 보류 | 24 | 0.13% |
 
 후보 확보율은 정확도가 아니다. 전문가 검토 0.
+
+## STEP 07 FINAL
+
+매핑 ZIP은 이미 병합되어 다시 병합하지 않았다(입력 17,952 = Registry 17,419 + Atlas 전용 533). 정답 용어 전수 대조는 `TERMINOLOGY_VALIDATION_REPORT.md`.

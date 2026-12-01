@@ -630,6 +630,7 @@ docs/              development/, references/ (기존 ARCHITECTURE.md는 그대�
 - 혈압 조절 4개 콘텐츠(`cv.raas`·`cv.baroreflex`·`cv.hemodynamics`·`cv.cardiac_cycle`)가 실제 전신 장기로 진행된다.
 - 앱 화면: `index.html`(홈·탐색·상세·오답·기록·설정), `explorer.html`(Atlas), `play.html`(학습). 디자인은 `docs/development/DESIGN_SYSTEM.md`, 화면 시험은 `tests/app-scenarios.js`.
 - 평가: `evaluate.html`과 `docs/evaluation/GPT_EVALUATION_GUIDE.md`. 어느 화면이든 `?eval=1`을 붙이면 기록이 분리되고 `window.nfEval`이 열린다. 올리기용 ZIP은 `python tools/evaluation/make_eval.py --pack`.
+- 새 콘텐츠: `docs/development/CONTENT_AUTHORING_GUIDE.md`(STEP 08용 순서). 배포 전 `python tools/validation/deploy_check.py`.
 - 시안 비교(A·B·C·D): 로컬 서버에서 `prototypes/index.html`. 시안에서 한 학습은 실제 기록에 남지 않는다.
 - 용어 병합: `python tools/anatomy/merge_korean_mapping.py <매핑 폴더>`, 검토 화면 `term-review.html`(로컬 전용).
 - 보고서: `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`

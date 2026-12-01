@@ -71,12 +71,13 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     engine.kit.motion.cancelAll('lesson_load');
     view = null; lastExplain = null; feedback = null; failure = null; hints = [];
     emit('loading', { text: '학습 콘텐츠를 불러오는 중…' });
+    engine.client.start().catch(() => { /* 실패는 아래 Python 단계에서 알린다 */ });      // 모형과 함께 준비한다
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`콘텐츠 파일을 읽지 못했습니다 (${res.status})`);
       lesson = await res.json();
     } catch (err) {
-      return fatal(`콘텐츠 오류: ${err.message}`);
+      return fatal(`콘텐츠 파일을 읽지 못했습니다. 잠시 뒤 다시 시도하세요. (${err.message})`);
     }
     const sc = lesson.scene || {};
     physiology = null;
@@ -122,7 +123,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
       view = r.view;
       if (r.physiology) { physiology = r.physiology; await runPhysiology(r.physiology_commands); }
     } catch (err) {
-      return fatal(`Python 엔진 오류: ${err.message}`);
+      return fatal(`학습 엔진(Python)을 시작하지 못했습니다. 인터넷 연결과 cdn.jsdelivr.net 차단 여부를 확인하고 다시 시도하세요. (${(err && (err.message || err.detail || err.kind)) || '원인 모름'})`);
     }
     sm.to('ready', 'loaded');
     emit('lesson', { lesson });
@@ -460,9 +461,9 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   }
 
   // ---------- STEP 07: 이어서 학습 ----------
-  // 노드 순서와 통계만 저장한다. 생리 상태 콘텐츠와 순환(같은 노드를 두 번 지남)은 저장하지 않는다
+  // 노드 순서와 통계만 저장한다(생리 상태는 Python이 같은 순서로 다시 계산한다). 순환(같은 노드를 두 번 지남)은 저장하지 않는다
   function saveProgress() {
-    if (!view || !lesson || lesson.physiology || lesson.id.startsWith('test.') || view.phase === 'done') return;
+    if (!view || !lesson || lesson.id.startsWith('test.') || view.phase === 'done') return;
     if (Object.values(view.visits).some((n) => n > 1)) return;
     const stats = {};
     for (const k of ['correct', 'wrong', 'hints', 'first_correct', 'questions', 'wrong_nodes', 'wrong_log']) stats[k] = view[k];
@@ -479,12 +480,14 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (r === STALE) return false;
     view = r.view;
     lastExplain = null; feedback = null; failure = null; hints = [];
+    if (r.ok && r.physiology) { physiology = r.physiology; await runPhysiology(r.physiology_commands); }
     session.startClock(seconds);
     if (!r.ok) {
       log(`이어서 할 수 없어 처음부터 시작: ${r.reason}`, 'warn');
       const v = await py('lesson.reset', mode.id);
       if (v === STALE) return false;
       view = v;
+      if (v.physiology) { physiology = v.physiology; await runPhysiology(v.physiology_commands); }
     } else await placeAt(r);
     sm.to(nextWaitState(), 'restore');
     applyPresentation();

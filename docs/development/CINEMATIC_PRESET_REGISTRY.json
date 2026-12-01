@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "generated_by": "tools/content/make_final_reports.py",
+ "note": "새 카메라 코드를 쓰지 않는다. 데이터 칸만 적으면 Camera Director(js/play/camera-director.js)와 body-shots.js가 실행한다. 원본은 tools/content/make_cinema.py.",
+ "camera_modes": [
+  "BODY_OVERVIEW",
+  "REGION_APPROACH",
+  "ORGAN_FOCUS",
+  "INTERNAL_VIEW",
+  "ACTOR_FOLLOW",
+  "PATH_FOLLOW",
+  "MULTISCALE_TRANSITION",
+  "MECHANISM_OVERVIEW",
+  "RETURN_TO_BODY"
+ ],
+ "visibility_presets": [
+  "body",
+  "region",
+  "organ",
+  "inside",
+  "vascular"
+ ],
+ "roles": {
+  "PRIMARY": "shot.ids",
+  "SECONDARY": "shot.with",
+  "CONTEXT": "혈관·신경",
+  "OCCLUDING": "허파·간, 작은 대상 앞의 뼈·장기",
+  "IRRELEVANT": "나머지"
+ },
+ "presets": [
+  {
+   "id": "BODY_OVERVIEW",
+   "name_ko": "전신 개요",
+   "data": "shot.preset = body",
+   "used_by": 2,
+   "example": [
+    "cv.hemodynamics",
+    "cv.raas"
+   ]
+  },
+  {
+   "id": "ORGAN_HIGHLIGHT",
+   "name_ko": "장기 강조",
+   "data": "shot.ids (PRIMARY) · with (SECONDARY)",
+   "used_by": 4,
+   "example": [
+    "cv.cardiac_cycle",
+    "cv.hemodynamics",
+    "cv.baroreflex"
+   ]
+  },
+  {
+   "id": "ORGAN_ZOOM",
+   "name_ko": "장기 자동 확대",
+   "data": "shot.pad · dir (Bounding Box에서 거리 계산)",
+   "used_by": 4,
+   "example": [
+    "cv.cardiac_cycle",
+    "cv.hemodynamics",
+    "cv.baroreflex"
+   ]
+  },
+  {
+   "id": "GHOST_CONTEXT",
+   "name_ko": "주변 조직 투명화",
+   "data": "visibility_preset organ/inside/vascular (자동: 작은 대상은 앞을 가리는 뼈·장기를 더 걷음)",
+   "used_by": 24,
+   "example": [
+    "cv.blood_circulation",
+    "cv.cardiac_cycle",
+    "cv.hemodynamics"
+   ]
+  },
+  {
+   "id": "INTERNAL_VIEW",
+   "name_ko": "장기 내부 관찰",
+   "data": "shot.preset = inside · node.camera_mode = INTERNAL_VIEW",
+   "used_by": 2,
+   "example": [
+    "cv.cardiac_cycle",
+    "cv.hemodynamics"
+   ]
+  },
+  {
+   "id": "VESSEL_OVERVIEW",
+   "name_ko": "혈관 이동",
+   "data": "shot.preset = vascular · body_signals",
+   "used_by": 3,
+   "example": [
+    "cv.hemodynamics",
+    "cv.baroreflex",
+    "cv.raas"
+   ]
+  },
+  {
+   "id": "ACTOR_FOLLOW",
+   "name_ko": "Actor 추적",
+   "data": "kind = anatomy · path_id (Path Engine)",
+   "used_by": 1,
+   "example": [
+    "cv.blood_circulation"
+   ]
+  },
+  {
+   "id": "TISSUE_ZOOM",
+   "name_ko": "조직 확대",
+   "data": "shot.detail = fu.* · detail_focus",
+   "used_by": 3,
+   "example": [
+    "cv.hemodynamics",
+    "cv.baroreflex",
+    "cv.raas"
+   ]
+  },
+  {
+   "id": "CELL_ZOOM",
+   "name_ko": "세포 확대",
+   "data": "models[cell.*] → 장기 · scale_scene",
+   "used_by": 2,
+   "example": [
+    "mx.insulin",
+    "mx.inflammation"
+   ]
+  },
+  {
+   "id": "MOLECULAR_VIEW",
+   "name_ko": "분자 반응",
+   "data": "models[mol.*|mem.*]",
+   "used_by": 3,
+   "example": [
+    "mx.glucose_absorption",
+    "mx.insulin",
+    "rx.antihypertensive"
+   ]
+  },
+  {
+   "id": "STATE_CHANGE",
+   "name_ko": "상태 변화",
+   "data": "timeline_id · visual_state · physiology.ops",
+   "used_by": 24,
+   "example": [
+    "cv.blood_circulation",
+    "cv.cardiac_cycle",
+    "cv.hemodynamics"
+   ]
+  },
+  {
+   "id": "COMPARE",
+   "name_ko": "정상·병태 비교",
+   "data": "Atlas ?scene=micro&id=&compare= (학습 장면에서는 HUD PATHOLOGY)",
+   "used_by": 1,
+   "example": [
+    "mx.atherosclerosis"
+   ]
+  },
+  {
+   "id": "RETURN_TO_BODY",
+   "name_ko": "전신 복귀",
+   "data": "완료 때 자동(summary_ids)",
+   "used_by": 24,
+   "example": [
+    "cv.blood_circulation",
+    "cv.cardiac_cycle",
+    "cv.hemodynamics"
+   ]
+  }
+ ]
+}

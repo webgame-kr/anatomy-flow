@@ -116,5 +116,8 @@ export function createAtlasSearch({ E, state, learning, input, list, onMechanism
   });
   document.addEventListener('pointerdown', (ev) => { if (!list.contains(ev.target) && ev.target !== input) { token += 1; clearTimeout(timer); list.innerHTML = ''; } });
 
+  const first = new URLSearchParams(location.search).get('find');
+  if (first) { input.value = first.slice(0, 80); setTimeout(() => { run(); input.focus(); }, 0); }
+
   return { run, reg, get rows() { return rows.map((r) => r.it); } };
 }

@@ -223,6 +223,23 @@ bad = read('content/lessons/raas/raas.json')
 r = lesson.load(bad, bad['actor_id'])
 check('physiology가 있는데 모델이 없으면 오류', not r['ok'])
 
+# STEP 07 FINAL: 이어하기 — 중간까지 푼 상태와 되살린 상태가 같다
+for path in ['content/lessons/raas/raas.json', 'content/lessons/baroreceptor-reflex/baroreceptor-reflex.json', 'content/lessons/hemodynamics/hemodynamics.json']:
+    data = with_model(path)
+    lesson.load(data, data['actor_id'])
+    view = lesson.reset('guide')
+    for i in range(5):
+        out = lesson.submit(view['candidates'][0]['answers'][0])
+        view = out['view']
+        if out['edge'] != None:
+            view = lesson.arrived('arrived')['view']
+    before = str(pc.view(['mean_arterial_pressure', 'blood_volume', 'cardiac_output', 'heart_rate'])['vars'])
+    route = list(view['completed'])
+    back = lesson.restore('guide', route, {'correct': 5})
+    check('이어하기 {}: 같은 자리'.format(data['id']), back['ok'] and back['view']['completed'] == route and back['view']['correct'] == 5)
+    check('이어하기 {}: 같은 생리 상태'.format(data['id']), str(pc.view(['mean_arterial_pressure', 'blood_volume', 'cardiac_output', 'heart_rate'])['vars']) == before)
+    check('이어하기 {}: 없는 길이면 처음부터'.format(data['id']), not lesson.restore('guide', [route[3]], {})['ok'])
+
 print('\n통과 {}개, 실패 {}개'.format(passed, failed))
 if failed > 0:
     sys.exit(1)

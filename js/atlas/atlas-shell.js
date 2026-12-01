@@ -105,7 +105,7 @@ export function createAtlasShell({ E }) {
     if (!pal) {
       let data; try { data = await load(); } catch (e) { $('search').focus(); return; }
       pal = palette(data, { onPick: (x) => {
-        if (x.kind === '기전') { location.href = `index.html#/lesson/${encodeURIComponent(x.id)}`; return; }
+        if (x.kind.endsWith('기전')) { location.href = `index.html#/lesson/${encodeURIComponent(x.id)}`; return; }
         if (E.anatomy.has(x.id)) E.atlas.visit(x.id); else location.href = `explorer.html?scene=atlas&focus=${encodeURIComponent(x.id)}&mode=ghost`;
       }, hotkey: false });
     }

@@ -293,6 +293,7 @@ async function start(e) {
     const viewParam = PARAMS.get('view');
     if (viewParam) await e.manager.view(viewParam);
     const focusId = PARAMS.get('focus');
+    if (focusId && !e.anatomy.has(focusId) && e.atlas) e.atlas.banner(`이 장면에 없는 구조입니다(${focusId}). 위 검색에서 찾아 보세요.`, 6000);
     if (focusId && e.anatomy.has(focusId)) {
       await e.manager.focus(focusId, PARAMS.get('dir'));
       e.manager.select(focusId);

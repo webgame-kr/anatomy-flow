@@ -203,6 +203,7 @@ export function createJourneyUi({ game, engine, mode, session }) {
       $('rv-next').textContent = rv.item ? '다음 문제' : '결과로 돌아가기';
       $('rv-next').focus();
     } else if (r.result === 'wrong') {
+      session.markReviewed(game.lesson.id, before.node, false);
       f.className = 'feedback wrong';
       const c = before.question && before.question.choices && before.question.choices.find((x) => x.text === text);
       f.textContent = `아직 아닙니다. ${c && c.why ? c.why : '다시 풀어 보세요.'}`;

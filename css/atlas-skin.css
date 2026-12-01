@@ -30,3 +30,4 @@ body.explorer .ex-side { transition: none; }
 @media (min-width: 701px) and (max-width: 900px) { .ex-side.left { left: 0; } }
 body.atlas .fatal { background: var(--c-bg); color: var(--c-text); z-index: 9; } body.atlas .fatal a { color: var(--c-primary); }
 body.right-off .ex-view:has(.fatal:not([hidden])) .at-fold { display: none; }
+@media (max-width: 600px) { .ex-work:has(.ex-side.open) .mode-banner { display: none; } .mode-banner { max-width: calc(100vw - 120px); font-size: 11.5px; border-radius: 8px; } }

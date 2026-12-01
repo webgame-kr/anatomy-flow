@@ -53,7 +53,9 @@ export function createBodyShots({ engine, stage, h }) {
     if (engine.refreshQuality && engine.particles) engine.particles.setVisible && engine.particles.setVisible(!m);
   }
   function weights(shot) {
-    const p = ROLE[shot.preset] || ROLE.organ;
+    // 아주 작은 대상(뇌하수체 등)은 겹겹의 뼈·장기가 앞을 가린다(OCCLUDING): 배경을 더 걷는다
+    const tight = isTight(shot);
+    const p = tight ? [1, 0.7, 0.1, 0.06, 0.02] : ROLE[shot.preset] || ROLE.organ;
     const prim = new Set((shot.ids || []).flatMap(idsOf));
     const sec = new Set((shot.with || []).flatMap(idsOf));
     const w = new Map();
@@ -70,8 +72,9 @@ export function createBodyShots({ engine, stage, h }) {
     }
     h.fadeObjects(w);
   }
-  function stageLevels(preset) {
-    const out = { ...(STAGE[preset] || STAGE.organ) };
+  function isTight(shot) { if (shot.preset !== 'organ' || shot.detail) return false; const b = boxOf(shot.ids); return !b.isEmpty() && Math.max(...b.getSize(new THREE.Vector3()).toArray()) < 0.06; }
+  function stageLevels(preset, tight = false) {
+    const out = tight ? { skin: [0.1, 0], skeleton: [0.035, 0], '*organ': [0.04, 0] } : { ...(STAGE[preset] || STAGE.organ) };
     for (const k of (def && def.body_owned) || []) out[k] = [0, 0];
     stage.setLevels(out);
   }
@@ -97,7 +100,7 @@ export function createBodyShots({ engine, stage, h }) {
     if (!shot || !h.alive(t)) return false;
     if (shot.detail) return playDetail(shot, t, instant);
     const from = inDetail;
-    const enter = () => { showDetail(null); stage.show(true); stageLevels(shot.preset); weights(shot); };
+    const enter = () => { showDetail(null); stage.show(true); stageLevels(shot.preset, isTight(shot)); weights(shot); };
     labelIds = shot.labels || shot.ids || [];
     if (from) {
       await h.dip(() => {
@@ -105,7 +108,7 @@ export function createBodyShots({ engine, stage, h }) {
         enter();
         stage.snapTo();
         const b = shotBox(shot);
-        if (h.canDrive() && !b.isEmpty()) engine.camera.flyToBox(grow(b, padOf(shot) * 0.6), { direction: dirOf(shot), duration: 0 });
+        if (h.canDrive() && !b.isEmpty()) engine.camera.flyToBox(grow(b, padOf(shot) * 0.9), { direction: dirOf(shot), duration: 0 });
       }, 220);
     } else enter();
     if (!h.alive(t)) return false;

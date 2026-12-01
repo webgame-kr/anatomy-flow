@@ -1,6 +1,6 @@
 // 앱 화면 데이터: 콘텐츠 목록, 용어, 실제 학습 기록(읽기), 오답·이어하기. 없는 점수·시간을 만들지 않는다.
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const SUBJECTS = ['해부학', '생리학', '기초간호과학', '기본간호학', '성인간호학', '약리학', '병태생리학', '건강사정'];
+export const SUBJECTS = ['해부학', '생리학', '조직학', '기초간호과학', '기본간호학', '성인간호학', '약리학', '병태생리학', '건강사정'];
 export const FLOW_KO = { ROUTE_FLOW: '이동 경로', CAUSAL_FLOW: '원인과 결과', STATE_FLOW: '상태 변화', FEEDBACK_FLOW: '되먹임', MOLECULAR_FLOW: '분자 작용', PARALLEL_FLOW: '함께 일어남', CLINICAL_FLOW: '간호술기', SEQUENCE_FLOW: '순서', SIGNAL_FLOW: '신호' };
 export const SCENE_KO = { body: '실제 전신 모형', models: '전신 + 확대 개념 모형' };
 export const DIFF = { 1: '기초', 2: '보통', 3: '심화' };
@@ -39,8 +39,12 @@ export const progressOf = (id, version) => progress().filter((p) => p.lesson ===
 export const atlasStore = () => { const v = jread('nurseflow.atlas.v1', {}); return v && typeof v === 'object' ? v : {}; };
 export function setAtlasSetting(k, v) { try { const o = atlasStore(); o.settings = { ...(o.settings || {}), [k]: v }; localStorage.setItem('nurseflow.atlas.v1', JSON.stringify(o)); return true; } catch (e) { return false; } }
 // 오답: 기록의 제출 내용에서 틀린 문제를 모은다. 복습에서 맞힌 뒤(nurseflow.review.v1)에는 그 뒤에 다시 틀린 것만 남긴다
-export function wrongItems() {
-  const fixed = jread('nurseflow.review.v1', {}) || {};
+export function reviewOf(key) { const v = (jread('nurseflow.review.v1', {}) || {})[key]; return typeof v === 'number' ? { t: v, log: [{ t: v, ok: true }] } : v && typeof v === 'object' ? { t: Number(v.t) || 0, log: Array.isArray(v.log) ? v.log : [] } : { t: 0, log: [] }; }
+export const wrongItems = () => wrongAll().filter((x) => !x.fixed);
+// 기전 즐겨찾기(구조 즐겨찾기는 Atlas 저장소를 그대로 쓴다)
+export const favLessons = () => { const v = window.nfApp.get('favLessons', []); return Array.isArray(v) ? v : []; };
+export function toggleFav(id) { const l = favLessons(); window.nfApp.set('favLessons', l.includes(id) ? l.filter((x) => x !== id) : [...l, id]); return !l.includes(id); }
+export function wrongAll() {
   const map = new Map();
   for (const r of records()) {
     const at = Date.parse(r.start_time || '') || 0;
@@ -54,14 +58,14 @@ export function wrongItems() {
       }
     }
   }
-  return [...map.values()].filter((x) => !fixed[`${x.lesson}|${x.node}`] || fixed[`${x.lesson}|${x.node}`] < x.last).sort((a, b) => b.last - a.last);
+  return [...map.values()].map((x) => { const r = reviewOf(`${x.lesson}|${x.node}`); return { ...x, review: r, fixed: r.t > 0 && r.t >= x.last }; }).sort((a, b) => b.last - a.last);
 }
 const docs = new Map();
 export async function lessonDoc(l) { if (!docs.has(l.id)) docs.set(l.id, fetch(l.url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })); return docs.get(l.id); }
-export function filter(list, { q = '', subject = '', system = '', chapter = '', type = '', scene = '', diff = '', done = '' }) {
+export function filter(list, { q = '', subject = '', system = '', chapter = '', type = '', scene = '', diff = '', done = '', fav = '' }) {
   const n = (s) => String(s).toLowerCase().replace(/\s/g, '');
   const did = new Set(records().filter((r) => r.completion_status === 'completed').map((r) => r.content_id));
-  return list.filter((l) => (!q || n(l.title + l.system + (l.chapter || '')).includes(n(q))) && (!subject || (l.subjects || []).includes(subject)) && (!system || l.system === system) && (!chapter || l.chapter === chapter) && (!scene || l.scene === scene) && (!type || l.type.includes(type)) && (!diff || String(l.difficulty) === String(diff)) && (!done || (done === 'y') === did.has(l.id)));
+  return list.filter((l) => (!q || n(l.title + l.system + (l.chapter || '')).includes(n(q))) && (!subject || (l.subjects || []).includes(subject)) && (!system || l.system === system) && (!chapter || l.chapter === chapter) && (!scene || l.scene === scene) && (!type || l.type.includes(type)) && (!diff || String(l.difficulty) === String(diff)) && (!done || (done === 'y') === did.has(l.id)) && (!fav || favLessons().includes(l.id)));
 }
 export function playUrl(id, { mode = 'guide', pace = 'full', resume = false, review = null } = {}) {
   const p = new URLSearchParams({ lesson: id });
@@ -84,15 +88,36 @@ export function palette(data, { onPick, hotkey = true }) {
     await loadTerms(data);
     const fav = new Set(((atlasStore().favorites) || []).map((f) => f.id));
     const PAGES = [['홈', 'index.html#/home', 'home'], ['해부학 Atlas 열기', 'explorer.html', 'atlas 3d'], ['기전 학습 목록', 'index.html#/library', 'library'], ['문제 풀이', 'explorer.html?quiz=1', 'quiz'], ['오답 노트', 'index.html#/wrong', 'wrong'], ['학습 기록', 'index.html#/records', 'record'], ['설정', 'index.html#/settings', 'setting 테마 품질']];
-    idx = [...PAGES.map(([text, url, k]) => ({ kind: '이동', url, text, sub: '', keys: [norm(text), norm(k)] })), ...data.lessons.map((l) => ({ kind: '기전', id: l.id, text: l.short, sub: l.system, keys: [norm(l.short + l.system + (l.subjects || []).join(''))] })),
-      ...Object.entries(data.terms).map(([id, t]) => ({ kind: fav.has(id) ? '즐겨찾기' : '구조', id, text: t.s || id, sub: (t.la && t.la[0]) || (t.se && t.se[0]) || '', keys: [t.s, t.t, t.c, ...(t.l || []), ...(t.la || []), ...(t.se || []), id.replace(/^[a-z]+\./, '').replaceAll('_', '')].filter(Boolean).map(norm) }))];
+    const fl = new Set(favLessons());
+    const more = [...progress().filter((p) => data.byId.has(p.lesson)).map((p) => ({ kind: '이어하기', url: playUrl(p.lesson, { mode: p.mode, resume: true }), text: data.byId.get(p.lesson).short, sub: `${MODE_KO[p.mode] || ''} ${Math.round((p.progress || 0) * 100)}%`, keys: [norm(data.byId.get(p.lesson).short), norm('이어하기')] })),
+      ...SUBJECTS.filter((x) => data.lessons.some((l) => (l.subjects || []).includes(x))).map((x) => ({ kind: '과목', url: `index.html#/library/${encodeURIComponent(x)}`, text: x, sub: `${data.lessons.filter((l) => (l.subjects || []).includes(x)).length}개`, keys: [norm(x)] })),
+      ...[...new Set(wrongItems().map((w) => w.lesson))].filter((x) => data.byId.has(x)).map((x) => ({ kind: '오답', url: 'index.html#/wrong', text: data.byId.get(x).short, sub: `${wrongItems().filter((w) => w.lesson === x).length}문제`, keys: [norm('오답'), norm(data.byId.get(x).short)] }))];
+    idx = [...more, ...PAGES.map(([text, url, k]) => ({ kind: '이동', url, text, sub: '', keys: [norm(text), norm(k)] })), ...data.lessons.map((l) => ({ kind: fl.has(l.id) ? '★ 기전' : '기전', id: l.id, text: l.short, sub: l.system, keys: [norm(l.short + l.system + (l.subjects || []).join(''))] })),
+      ...Object.entries(data.terms).map(([id, t]) => ({ kind: fav.has(id) ? '★ 구조' : '구조', id, model: true, text: t.s || id, sub: (t.la && t.la[0]) || (t.se && t.se[0]) || '', keys: [t.s, t.t, t.c, ...(t.l || []), ...(t.la || []), ...(t.se || []), id.replace(/^[a-z]+\./, '').replaceAll('_', '')].filter(Boolean).map(norm) }))];
   }
   function render() {
     const q = norm(inp.value);
     const score = (x) => Math.min(...x.keys.map((k) => (k === q ? 0 : k.startsWith(q) ? 1 : k.includes(q) ? 2 : 9)));
-    items = !idx ? [] : q ? idx.map((x) => [score(x), x]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].kind === '기전' ? -1 : 0) - (b[1].kind === '기전' ? -1 : 0) || a[1].text.length - b[1].text.length).slice(0, 12).map(([, x]) => x) : [...idx.filter((x) => x.kind === '즐겨찾기').slice(0, 4), ...idx.filter((x) => x.kind === '이동')].slice(0, 10);
+    items = !idx ? [] : q ? idx.map((x) => [score(x), x]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].kind.endsWith('기전') ? -1 : 0) - (b[1].kind.endsWith('기전') ? -1 : 0) || a[1].text.length - b[1].text.length).slice(0, 12).map(([, x]) => x) : [...idx.filter((x) => x.kind === '이어하기').slice(0, 2), ...idx.filter((x) => x.kind.startsWith('★')).slice(0, 4), ...idx.filter((x) => x.kind === '이동')].slice(0, 11);
     at = 0;
-    ul.innerHTML = items.map((x, i) => `<li role="option" aria-selected="${i === 0}" data-i="${i}"><span class="k">${x.kind}</span><b>${esc(x.text)}</b><small>${esc(x.sub)}</small></li>`).join('') || `<li class="none">${idx ? '찾는 이름이 없어요. 영어 이름이나 옛 이름으로도 찾을 수 있어요.' : '불러오는 중…'}</li>`;
+    paint();
+    searchDb();
+  }
+  // 모형이 없는 구조도 전신 해부학 DB에서 찾아 구분해 보인다(늦게 온 결과는 버린다)
+  let reg = null; let tk = 0;
+  async function searchDb() {
+    const my = ++tk; const q = inp.value.trim(); if (q.length < 2) return;
+    await new Promise((r) => setTimeout(r, 250)); if (my !== tk) return;
+    try {
+      if (!reg) reg = (await import('../anatomy/registry-search.js')).createRegistrySearch();
+      const r = await reg.search(q, {}, { limit: 8 }); if (my !== tk) return;
+      const have = new Set(items.map((x) => x.id));
+      const add = r.results.filter((x) => !have.has(x.id) && !data.terms[x.id]).slice(0, 4).map((x) => ({ kind: x.model_status === 'CONCEPTUAL' ? '개념 모형' : /^(INTEGRATED|PARTIAL)/.test(x.model_status || '') ? '모형 있음' : '모형 없음', id: x.id, text: x.name_ko || x.name_en, sub: x.name_en, url: `explorer.html?find=${encodeURIComponent(x.name_en || x.name_ko)}` }));
+      if (add.length) { items = [...items, ...add]; paint(); }
+    } catch (e) { /* DB 없이 쓴다 */ }
+  }
+  function paint() {
+    ul.innerHTML = items.map((x, i) => `<li role="option" aria-selected="${i === at}" data-i="${i}"><span class="k">${x.kind}</span><b>${esc(x.text)}</b><small>${esc(x.sub)}</small></li>`).join('') || `<li class="none">${idx ? '찾는 이름이 없어요. 영어 이름이나 옛 이름으로도 찾을 수 있어요.' : '불러오는 중…'}</li>`;
   }
   const mark = () => [...ul.children].forEach((li, i) => { li.setAttribute('aria-selected', String(i === at)); if (i === at) li.scrollIntoView({ block: 'nearest' }); });
   const close = () => { box.hidden = true; if (last && last.focus) last.focus(); };

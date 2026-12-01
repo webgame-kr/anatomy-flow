@@ -1,0 +1,873 @@
+{
+ "version": 1,
+ "generated_by": "tools/content/make_hud.py",
+ "type_ko": {
+  "ROUTE": "이동 경로",
+  "CAUSAL": "원인과 결과",
+  "STATE": "단계",
+  "MOLECULAR": "분자 반응",
+  "PARALLEL": "함께 일어나는 반응",
+  "FEEDBACK": "되먹임 고리",
+  "PATHOLOGY": "정상에서 병태로",
+  "CLINICAL": "간호 과정",
+  "INTERACTIVE_SIMULATION": "변수와 변화"
+ },
+ "lessons": {
+  "cv.blood_circulation": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [],
+   "note": ""
+  },
+  "cv.cardiac_cycle": {
+   "type": "STATE",
+   "title": "단계",
+   "groups": [],
+   "note": ""
+  },
+  "cv.hemodynamics": {
+   "type": "INTERACTIVE_SIMULATION",
+   "title": "변수와 변화",
+   "groups": [
+    {
+     "name": "정의와 계산",
+     "nodes": [
+      "n.hd.co",
+      "n.hd.sv",
+      "n.hd.calc_sv",
+      "n.hd.calc_co",
+      "n.hd.calc_hr"
+     ]
+    },
+    {
+     "name": "채워지는 쪽",
+     "nodes": [
+      "n.hd.preload",
+      "n.hd.dir_preload"
+     ]
+    },
+    {
+     "name": "내보내는 쪽",
+     "nodes": [
+      "n.hd.afterload",
+      "n.hd.dir_afterload",
+      "n.hd.contr",
+      "n.hd.dir_contr"
+     ]
+    },
+    {
+     "name": "저항과 압력",
+     "nodes": [
+      "n.hd.map_rel",
+      "n.hd.calc_map"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "cv.baroreflex": {
+   "type": "FEEDBACK",
+   "title": "되먹임 고리",
+   "groups": [
+    {
+     "name": "감지",
+     "nodes": [
+      "n.br.receptor",
+      "n.br.firing"
+     ]
+    },
+    {
+     "name": "조절 중추",
+     "nodes": [
+      "n.br.center"
+     ]
+    },
+    {
+     "name": "자율신경",
+     "nodes": [
+      "n.br.symp",
+      "n.br.para"
+     ]
+    },
+    {
+     "name": "효과기관",
+     "nodes": [
+      "n.br.b1",
+      "n.br.a1"
+     ]
+    },
+    {
+     "name": "되먹임",
+     "nodes": [
+      "n.br.map",
+      "n.br.negfb",
+      "n.br.rise"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "cv.raas": {
+   "type": "FEEDBACK",
+   "title": "되먹임 고리",
+   "groups": [
+    {
+     "name": "자극과 분비",
+     "nodes": [
+      "n.ra.renin"
+     ]
+    },
+    {
+     "name": "혈액에서 바뀜",
+     "nodes": [
+      "n.ra.ang1",
+      "n.ra.ace"
+     ]
+    },
+    {
+     "name": "효과기관",
+     "nodes": [
+      "n.ra.vaso",
+      "n.ra.aldo",
+      "n.ra.na",
+      "n.ra.adh",
+      "n.ra.volume"
+     ]
+    },
+    {
+     "name": "되먹임",
+     "nodes": [
+      "n.ra.bp",
+      "n.ra.speed"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.gas_exchange": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [
+    {
+     "name": "환기",
+     "nodes": [
+      "n.gas_exchange.1",
+      "n.gas_exchange.2"
+     ]
+    },
+    {
+     "name": "공기길",
+     "nodes": [
+      "n.gas_exchange.3",
+      "n.gas_exchange.4"
+     ]
+    },
+    {
+     "name": "호흡막",
+     "nodes": [
+      "n.gas_exchange.5",
+      "n.gas_exchange.6",
+      "n.gas_exchange.7"
+     ]
+    },
+    {
+     "name": "혈액 운반",
+     "nodes": [
+      "n.gas_exchange.8",
+      "n.gas_exchange.9",
+      "n.gas_exchange.10"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.glucose_absorption": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [
+    {
+     "name": "위",
+     "nodes": [
+      "n.glucose_absorption.1",
+      "n.glucose_absorption.2"
+     ]
+    },
+    {
+     "name": "샘창자",
+     "nodes": [
+      "n.glucose_absorption.3"
+     ]
+    },
+    {
+     "name": "장 상피",
+     "nodes": [
+      "n.glucose_absorption.4",
+      "n.glucose_absorption.5",
+      "n.glucose_absorption.6"
+     ]
+    },
+    {
+     "name": "혈액과 간",
+     "nodes": [
+      "n.glucose_absorption.7",
+      "n.glucose_absorption.8",
+      "n.glucose_absorption.9"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.insulin": {
+   "type": "MOLECULAR",
+   "title": "분자 반응",
+   "groups": [
+    {
+     "name": "만드는 곳",
+     "nodes": [
+      "n.insulin.1",
+      "n.insulin.2"
+     ]
+    },
+    {
+     "name": "만들고 내보냄",
+     "nodes": [
+      "n.insulin.3",
+      "n.insulin.4",
+      "n.insulin.5"
+     ]
+    },
+    {
+     "name": "표적세포",
+     "nodes": [
+      "n.insulin.6",
+      "n.insulin.7"
+     ]
+    },
+    {
+     "name": "되먹임",
+     "nodes": [
+      "n.insulin.8",
+      "n.insulin.9"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.urine_formation": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [
+    {
+     "name": "여과",
+     "nodes": [
+      "n.urine_formation.1",
+      "n.urine_formation.2",
+      "n.urine_formation.3"
+     ]
+    },
+    {
+     "name": "재흡수·분비",
+     "nodes": [
+      "n.urine_formation.4",
+      "n.urine_formation.5"
+     ]
+    },
+    {
+     "name": "호르몬 조절",
+     "nodes": [
+      "n.urine_formation.6",
+      "n.urine_formation.7"
+     ]
+    },
+    {
+     "name": "내보내는 길",
+     "nodes": [
+      "n.urine_formation.8",
+      "n.urine_formation.9",
+      "n.urine_formation.10",
+      "n.urine_formation.11"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.micturition": {
+   "type": "FEEDBACK",
+   "title": "되먹임 고리",
+   "groups": [
+    {
+     "name": "채움",
+     "nodes": [
+      "n.micturition.1"
+     ]
+    },
+    {
+     "name": "감지",
+     "nodes": [
+      "n.micturition.2"
+     ]
+    },
+    {
+     "name": "중추",
+     "nodes": [
+      "n.micturition.3",
+      "n.micturition.4"
+     ]
+    },
+    {
+     "name": "효과기관",
+     "nodes": [
+      "n.micturition.5",
+      "n.micturition.6",
+      "n.micturition.7",
+      "n.micturition.8"
+     ]
+    },
+    {
+     "name": "이상",
+     "nodes": [
+      "n.micturition.9"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.lymph": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [
+    {
+     "name": "들어오는 길",
+     "nodes": [
+      "n.lymph.1",
+      "n.lymph.2",
+      "n.lymph.3",
+      "n.lymph.4"
+     ]
+    },
+    {
+     "name": "림프절",
+     "nodes": [
+      "n.lymph.5",
+      "n.lymph.6"
+     ]
+    },
+    {
+     "name": "나가는 길",
+     "nodes": [
+      "n.lymph.7",
+      "n.lymph.8",
+      "n.lymph.9"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.muscle_contraction": {
+   "type": "MOLECULAR",
+   "title": "분자 반응",
+   "groups": [
+    {
+     "name": "신경",
+     "nodes": [
+      "n.muscle_contraction.1"
+     ]
+    },
+    {
+     "name": "신경근접합부",
+     "nodes": [
+      "n.muscle_contraction.2",
+      "n.muscle_contraction.3",
+      "n.muscle_contraction.4"
+     ]
+    },
+    {
+     "name": "흥분-수축 연결",
+     "nodes": [
+      "n.muscle_contraction.5",
+      "n.muscle_contraction.6"
+     ]
+    },
+    {
+     "name": "십자다리",
+     "nodes": [
+      "n.muscle_contraction.7",
+      "n.muscle_contraction.8",
+      "n.muscle_contraction.9"
+     ]
+    },
+    {
+     "name": "끝남",
+     "nodes": [
+      "n.muscle_contraction.10"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.wound_healing": {
+   "type": "STATE",
+   "title": "단계",
+   "groups": [
+    {
+     "name": "지혈",
+     "nodes": [
+      "n.wound_healing.1",
+      "n.wound_healing.2"
+     ]
+    },
+    {
+     "name": "염증",
+     "nodes": [
+      "n.wound_healing.3",
+      "n.wound_healing.4"
+     ]
+    },
+    {
+     "name": "증식",
+     "nodes": [
+      "n.wound_healing.5",
+      "n.wound_healing.6",
+      "n.wound_healing.7"
+     ]
+    },
+    {
+     "name": "재형성",
+     "nodes": [
+      "n.wound_healing.8",
+      "n.wound_healing.9"
+     ]
+    }
+   ],
+   "note": "단계는 실제로 겹쳐서 일어난다"
+  },
+  "mx.atherosclerosis": {
+   "type": "PATHOLOGY",
+   "title": "정상에서 병태로",
+   "groups": [
+    {
+     "name": "정상에서 손상",
+     "nodes": [
+      "n.atherosclerosis.1"
+     ]
+    },
+    {
+     "name": "염증·지질",
+     "nodes": [
+      "n.atherosclerosis.2",
+      "n.atherosclerosis.3",
+      "n.atherosclerosis.4"
+     ]
+    },
+    {
+     "name": "판 형성",
+     "nodes": [
+      "n.atherosclerosis.5",
+      "n.atherosclerosis.6"
+     ]
+    },
+    {
+     "name": "합병증",
+     "nodes": [
+      "n.atherosclerosis.7",
+      "n.atherosclerosis.8",
+      "n.atherosclerosis.9"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.hearing": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [
+    {
+     "name": "바깥·가운데귀",
+     "nodes": [
+      "n.hearing.1"
+     ]
+    },
+    {
+     "name": "달팽이",
+     "nodes": [
+      "n.hearing.2",
+      "n.hearing.3",
+      "n.hearing.4"
+     ]
+    },
+    {
+     "name": "털세포",
+     "nodes": [
+      "n.hearing.5",
+      "n.hearing.6",
+      "n.hearing.7",
+      "n.hearing.8"
+     ]
+    },
+    {
+     "name": "신경",
+     "nodes": [
+      "n.hearing.9"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.vision_balance": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [
+    {
+     "name": "시각: 그물막",
+     "nodes": [
+      "n.vision_balance.1",
+      "n.vision_balance.2"
+     ]
+    },
+    {
+     "name": "시각: 빛수용기",
+     "nodes": [
+      "n.vision_balance.3",
+      "n.vision_balance.4",
+      "n.vision_balance.5"
+     ]
+    },
+    {
+     "name": "시각: 신경",
+     "nodes": [
+      "n.vision_balance.6",
+      "n.vision_balance.7"
+     ]
+    },
+    {
+     "name": "평형",
+     "nodes": [
+      "n.vision_balance.8",
+      "n.vision_balance.9",
+      "n.vision_balance.10",
+      "n.vision_balance.11"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.bbb": {
+   "type": "MOLECULAR",
+   "title": "분자 반응",
+   "groups": [
+    {
+     "name": "혈관",
+     "nodes": [
+      "n.bbb.1",
+      "n.bbb.2"
+     ]
+    },
+    {
+     "name": "이음",
+     "nodes": [
+      "n.bbb.3",
+      "n.bbb.4"
+     ]
+    },
+    {
+     "name": "통과",
+     "nodes": [
+      "n.bbb.5"
+     ]
+    },
+    {
+     "name": "바깥층",
+     "nodes": [
+      "n.bbb.6",
+      "n.bbb.7",
+      "n.bbb.8"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.endocytosis": {
+   "type": "MOLECULAR",
+   "title": "분자 반응",
+   "groups": [
+    {
+     "name": "막",
+     "nodes": [
+      "n.endocytosis.1"
+     ]
+    },
+    {
+     "name": "들이기",
+     "nodes": [
+      "n.endocytosis.2",
+      "n.endocytosis.3",
+      "n.endocytosis.4"
+     ]
+    },
+    {
+     "name": "분해",
+     "nodes": [
+      "n.endocytosis.5",
+      "n.endocytosis.6"
+     ]
+    },
+    {
+     "name": "내보내기",
+     "nodes": [
+      "n.endocytosis.7"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.growth_plate": {
+   "type": "STATE",
+   "title": "단계",
+   "groups": [
+    {
+     "name": "자리",
+     "nodes": [
+      "n.growth_plate.1"
+     ]
+    },
+    {
+     "name": "세포 영역",
+     "nodes": [
+      "n.growth_plate.2",
+      "n.growth_plate.3",
+      "n.growth_plate.4",
+      "n.growth_plate.5"
+     ]
+    },
+    {
+     "name": "뼈로 바뀜",
+     "nodes": [
+      "n.growth_plate.6",
+      "n.growth_plate.7"
+     ]
+    },
+    {
+     "name": "끝",
+     "nodes": [
+      "n.growth_plate.8"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.pituitary_axis": {
+   "type": "FEEDBACK",
+   "title": "되먹임 고리",
+   "groups": [
+    {
+     "name": "중추",
+     "nodes": [
+      "n.pituitary_axis.1",
+      "n.pituitary_axis.2"
+     ]
+    },
+    {
+     "name": "전달",
+     "nodes": [
+      "n.pituitary_axis.3"
+     ]
+    },
+    {
+     "name": "뇌하수체",
+     "nodes": [
+      "n.pituitary_axis.4",
+      "n.pituitary_axis.5"
+     ]
+    },
+    {
+     "name": "표적샘",
+     "nodes": [
+      "n.pituitary_axis.6",
+      "n.pituitary_axis.7"
+     ]
+    },
+    {
+     "name": "되먹임",
+     "nodes": [
+      "n.pituitary_axis.8",
+      "n.pituitary_axis.9"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.reproduction": {
+   "type": "ROUTE",
+   "title": "이동 경로",
+   "groups": [
+    {
+     "name": "남성",
+     "nodes": [
+      "n.reproduction.1",
+      "n.reproduction.2",
+      "n.reproduction.3"
+     ]
+    },
+    {
+     "name": "난소 주기",
+     "nodes": [
+      "n.reproduction.4",
+      "n.reproduction.5",
+      "n.reproduction.6",
+      "n.reproduction.7",
+      "n.reproduction.8"
+     ]
+    },
+    {
+     "name": "수정",
+     "nodes": [
+      "n.reproduction.9",
+      "n.reproduction.10"
+     ]
+    },
+    {
+     "name": "착상",
+     "nodes": [
+      "n.reproduction.11",
+      "n.reproduction.12",
+      "n.reproduction.13",
+      "n.reproduction.14",
+      "n.reproduction.15"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "cl.urinary_catheter": {
+   "type": "CLINICAL",
+   "title": "간호 과정",
+   "groups": [
+    {
+     "name": "확인",
+     "nodes": [
+      "n.urinary_catheter.1",
+      "n.urinary_catheter.2",
+      "n.urinary_catheter.3"
+     ]
+    },
+    {
+     "name": "준비",
+     "nodes": [
+      "n.urinary_catheter.4",
+      "n.urinary_catheter.5",
+      "n.urinary_catheter.6"
+     ]
+    },
+    {
+     "name": "수행",
+     "nodes": [
+      "n.urinary_catheter.7",
+      "n.urinary_catheter.8",
+      "n.urinary_catheter.9",
+      "n.urinary_catheter.10",
+      "n.urinary_catheter.11",
+      "n.urinary_catheter.12"
+     ]
+    },
+    {
+     "name": "마무리",
+     "nodes": [
+      "n.urinary_catheter.13",
+      "n.urinary_catheter.14",
+      "n.urinary_catheter.15"
+     ]
+    },
+    {
+     "name": "평가",
+     "nodes": [
+      "n.urinary_catheter.16",
+      "n.urinary_catheter.17"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "rx.antihypertensive": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "기본변수",
+     "nodes": [
+      "n.antihypertensive.1",
+      "n.antihypertensive.2"
+     ]
+    },
+    {
+     "name": "레닌-안지오텐신",
+     "nodes": [
+      "n.antihypertensive.3",
+      "n.antihypertensive.4",
+      "n.antihypertensive.5",
+      "n.antihypertensive.6"
+     ]
+    },
+    {
+     "name": "이뇨",
+     "nodes": [
+      "n.antihypertensive.7",
+      "n.antihypertensive.8",
+      "n.antihypertensive.9"
+     ]
+    },
+    {
+     "name": "혈관 확장",
+     "nodes": [
+      "n.antihypertensive.10",
+      "n.antihypertensive.11",
+      "n.antihypertensive.12"
+     ]
+    },
+    {
+     "name": "안전",
+     "nodes": [
+      "n.antihypertensive.13",
+      "n.antihypertensive.14"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mx.inflammation": {
+   "type": "PARALLEL",
+   "title": "함께 일어나는 반응",
+   "groups": [
+    {
+     "name": "화학매개물질",
+     "nodes": [
+      "n.inflammation.1"
+     ]
+    },
+    {
+     "name": "혈관 반응",
+     "nodes": [
+      "n.inflammation.2",
+      "n.inflammation.3"
+     ]
+    },
+    {
+     "name": "세포 반응",
+     "nodes": [
+      "n.inflammation.4",
+      "n.inflammation.5",
+      "n.inflammation.6"
+     ]
+    },
+    {
+     "name": "결과",
+     "nodes": [
+      "n.inflammation.7",
+      "n.inflammation.8",
+      "n.inflammation.9"
+     ]
+    }
+   ],
+   "note": "혈관 반응과 세포 반응은 함께 일어난다"
+  }
+ }
+}

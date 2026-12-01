@@ -209,12 +209,12 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     const v = game.view;
     const lesson = game.lesson;
     $('ov-done').hidden = false;
-    $('done-title').textContent = status === 'quit' ? '학습 종료 (미완료)' : `학습 완료: ${lesson.title}`;
+    $('done-title').textContent = status === 'quit' ? '학습 종료 (미완료)' : `학습 완료: ${lesson.title.replace(/ \(생리 상태.*?\)$/, '')}`;
     const kv = $('done-kv');
     kv.innerHTML = '';
     const r = rec || {};
     const rows = [
-      ['기전', lesson.title],
+      ['기전', lesson.title.replace(/ \(생리 상태.*?\)$/, '')],
       ['완료 여부', status === 'quit' ? '중간 종료' : (v.end_reason === 'goal' ? '완료' : v.end_reason)],
       ['학습 모드', mode.info.name_ko],
       ['총 학습 시간', `${fmtTime(r.active_learning_time || session.activeSeconds())} (일시정지 제외)`],

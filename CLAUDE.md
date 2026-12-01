@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합), 07-B(Scientific Immersion 통합 디자인·사용성·평가 설정)까지 끝났다. 콘텐츠 확장은 사용자의 플레이 피드백을 받은 뒤에 시작한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합), 07-B(Scientific Immersion 통합 디자인·사용성·평가 설정), STEP 07 FINAL(기전별 HUD·병렬 불러오기·이어하기·복습 이력·확장성 시험)까지 끝났다. 다음은 STEP 08 콘텐츠 확장이며 UI·엔진은 안정적으로 유지한다. 콘텐츠 확장은 사용자의 플레이 피드백을 받은 뒤에 시작한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -571,3 +571,15 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **평가 모드:** `?eval=1`은 `eval.` 저장소를 쓴다(`js/demo-storage.js`). 상태·조작 API는 `js/eval/eval-mode.js`. 판정·정답을 따로 만들지 않는다. 안내·목록·`evaluate.html`·`llms.txt`는 `python tools/evaluation/make_eval.py`로 만든다(직접 고치지 않음). ZIP은 `--pack`(비공개 자료 제외).
 - **외부 평가 결과:** GPT 등의 의견은 근거를 확인한 뒤 반영한다. 전문가 검토로 표시하지 않는다.
 - **테스트:** `tests/ux-scenarios.js` run(64)·leaks, `tests/app-scenarios.js` run(37).
+
+## STEP 07 마무리와 STEP 08 규칙 (STEP 07 FINAL, 2026-12-01)
+- **STEP 08에서는 콘텐츠만 만든다.** 새 콘텐츠 때문에 HTML·CSS·JS·Python 엔진을 고치지 않는다(확장성 시험: 고친 파일 2개 + 생성기). 공통 기능이 모자라면 따로 묻는다.
+- **순서:** `CONTENT_AUTHORING_GUIDE.md`의 STEP 08용 순서. 새 콘텐츠마다 `make_cinema` → `make_hud` → 완주 → `register` → `make_thumbs` → `audit_lesson_terms` → leaks 0 → `make_final_reports`.
+- **기전 HUD:** 데이터는 `tools/content/make_hud.py`. 칸 이름에 정답을 쓰지 않는다. 코드는 `js/play/mechanism-hud.js` 하나다.
+- **불러오기:** `js/boot-prefetch.js`는 HTTP 캐시만 데운다(실패해도 영향 없음). Python은 콘텐츠를 받자마자 시작한다. 다시 한 줄로 늘어세우지 않는다.
+- **이어하기:** 생리 콘텐츠도 저장한다. `lesson.restore`가 지나온 Edge의 ops를 같은 순서로 다시 확정한다. ops가 순서에 기대면 시험(`test_physiology_lesson.py`)에 더한다.
+- **복습 이력:** `nurseflow.review.v1[lesson|node] = {t, log}`. 기록을 지우지 않는다. 예전 숫자 값을 읽을 수 있게 둔다.
+- **작은 대상 장면:** 카메라 앞을 가리는 구조는 `body-shots.js`가 크기로 자동 판단한다. 콘텐츠에 따로 적지 않는다.
+- **오류 흉내:** `?eval=1&fail=models|python|content`, `nowebgl=1`. 오류 화면을 바꾸면 `ux-scenarios` I를 돌린다.
+- **배포 전:** `deploy_check.py`(깨진 경로·대소문자 0), `atlas_coverage.py`(비공개 0).
+- **테스트:** `ux-scenarios` run(91)·leaks({steps:40}) 510문제 0, `app-scenarios` 37, Python 881.

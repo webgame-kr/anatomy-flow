@@ -4,7 +4,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (fn, ms = 40000) => { const t = performance.now(); while (performance.now() - t < ms) { try { const v = fn(); if (v) return v; } catch (e) { /* 준비 중 */ } await sleep(50); } return false; };
 const ROOT = new URL('..', import.meta.url).href;
 
-export async function run({ only = 'ABCDEFG', onStep = null } = {}) {
+export async function run({ only = 'ABCDEFGHI', onStep = null } = {}) {
   const out = { pass: 0, total: 0, fails: [], times: {}, notes: [] };
   const errs = [];
   let f = null; let tag = '';
@@ -127,6 +127,33 @@ export async function run({ only = 'ABCDEFG', onStep = null } = {}) {
       await open('play.html?lesson=mx.lymph'); await until(() => w().__play && G().state === 'ready', 60000); ok('카메라 속도 유지', $('opt-camspeed').value === '1.5', $('opt-camspeed').value);
       await open('index.html#/settings'); await until(() => $('s-theme')); ok('설정 화면에 같은 값', $('s-theme').value === 'dark' && $('s-red').checked && $('s-q').value === 'medium');
       w().localStorage.clear();
+    },
+    // STEP 07 FINAL: 생리 콘텐츠 이어하기 · 복습 이력 · 즐겨찾기 · 검색 종류
+    async H() {
+      await open('play.html?reset=1&lesson=cv.baroreflex&mode=guide&pace=simple&autostart=1'); await until(waiting, 60000); w().nfEval.speed(6);
+      for (let k = 0; k < 3; k += 1) await w().nfEval.answer(w().nfEval.answers()[0].accepted[0]);
+      const lv = () => JSON.stringify(G().physiology.vars.map((v) => [v.variable_id, v.level])); const before = lv(); const n = G().view.completed.length;
+      await open('index.html#/home'); const a = await until(() => [...d().querySelectorAll('a')].find((x) => /resume=1/.test(x.href)), 8000); ok('생리 콘텐츠도 이어하기', !!a); click(a); await loaded(/play/); await until(waiting, 60000);
+      ok('같은 자리', G().view.completed.length === n); ok('같은 생리 상태', lv() === before, lv().slice(0, 80));
+      w().nfEval.speed(6); await w().nfEval.answer('틀린 답'); await w().nfEval.finish(); ok('이어서 완주', G().state === 'completed');
+      const id = JSON.parse(w().localStorage.getItem('nurseflow.records.v2')).at(-1).attempted_answers.find((x) => x.result === 'wrong').nodes[0];
+      await open(`play.html?lesson=cv.baroreflex&review=${id}`); await until(() => w().__play && !$('ov-review').hidden, 60000);
+      const put = async (t) => { const i = $('rv-input'); i.value = t; i.dispatchEvent(new Event('input', { bubbles: true })); await sleep(250); click('#rv-submit'); await sleep(700); };
+      await put('또 틀림'); await put(G().nodeOf(id).accepted_answers[0]);
+      const r = JSON.parse(w().localStorage.getItem('nurseflow.review.v1'))[`cv.baroreflex|${id}`]; ok('복습 이력(틀림·맞힘)', r && r.log.length === 2 && !r.log[0].ok && r.log[1].ok && r.t > 0, JSON.stringify(r));
+      await open('index.html#/wrong'); ok('맞힌 문제는 이력으로 남음', await until(() => $('ok') && /맞힘/.test($('ok').textContent), 8000)); ok('기록은 그대로', JSON.parse(w().localStorage.getItem('nurseflow.records.v2')).length >= 1);
+      await open('index.html#/library'); await until(() => d().querySelector('[data-fav]')); click('[data-fav="cv.raas"]'); const sel = d().querySelector('select[data-k=fav]'); sel.value = 'y'; sel.dispatchEvent(new Event('change', { bubbles: true })); ok('즐겨찾기만 보기', d().querySelectorAll('#ls .item').length === 1); sel.value = ''; sel.dispatchEvent(new Event('change', { bubbles: true }));
+      d().dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); await until(() => d().querySelectorAll('.nf-pal li').length > 3, 8000); const q = async (t) => { const i = d().querySelector('.nf-pal input'); i.value = t; i.dispatchEvent(new Event('input', { bubbles: true })); await sleep(200); return [...d().querySelectorAll('.nf-pal .k')].map((x) => x.textContent); };
+      ok('검색: 즐겨찾기 기전', (await q('RAAS'))[0] === '★ 기전'); ok('검색: 과목', (await q('약리학')).includes('과목')); ok('검색: 화면 이동', (await q('설정')).includes('이동')); await q('olfactory epithelium'); ok('검색: 모형이 없는 구조 구분', await until(() => [...d().querySelectorAll('.nf-pal .k')].some((x) => x.textContent === '모형 없음'), 12000));
+    },
+    // 기전별 HUD와 오류 화면
+    async I() {
+      const hud = (await (await fetch(new URL('content/hud/lessons.json', ROOT))).json()).lessons; ok('콘텐츠마다 HUD', Object.keys(hud).length >= 24);
+      for (const [id, t] of [['cv.baroreflex', '되먹임'], ['mx.wound_healing', '단계'], ['mx.inflammation', '함께'], ['mx.muscle_contraction', '분자'], ['cl.urinary_catheter', '간호'], ['mx.atherosclerosis', '병태']]) { await open(`play.html?lesson=${id}&mode=memory&pace=simple&autostart=1&quality=low`); await until(waiting, 60000); ok(`HUD ${t}`, !$('mech-hud').hidden && $('mech-hud').textContent.includes(t), $('mech-hud').textContent.slice(0, 60)); }
+      await open('play.html?lesson=none.such&autostart=1'); ok('없는 콘텐츠', await until(() => /없는 콘텐츠/.test($('fatal').textContent), 20000));
+      await open('play.html?lesson=mx.lymph&autostart=1&fail=content'); ok('깨진 콘텐츠', await until(() => !$('ov-error').hidden && /콘텐츠 파일/.test($('err-text').textContent), 30000));
+      await open('play.html?lesson=mx.lymph&autostart=1&fail=python'); ok('Python 실패', await until(() => !$('ov-error').hidden && /학습 엔진/.test($('err-text').textContent), 40000), $('err-text').textContent);
+      await open('index.html?reset=1#/home'); for (const k of ['nurseflow.records.v2', 'nurseflow.progress.v1', 'nurseflow.review.v1', 'nurseflow.atlas.v1', 'nurseflow.app.v1']) w().localStorage.setItem(k, '{깨짐'); for (const s of ['library', 'wrong', 'records', 'settings', 'home']) { w().location.hash = `#/${s}`; ok(`깨진 기록에서 ${s}`, await until(() => $('app').querySelector('h1'), 4000)); await sleep(150); } w().localStorage.clear();
     },
   };
   for (const k of only) { tag = k; try { await T[k](); } catch (e) { ok('예외', false, e.stack); } }

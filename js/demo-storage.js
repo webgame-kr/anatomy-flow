@@ -22,6 +22,8 @@
   // 오류 화면 시험: WebGL 없음, 모형 내려받기 실패
   if (q.get('nowebgl') === '1') { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; }
   if (q.get('fail') === 'models') { const f = window.fetch; window.fetch = (u, ...a) => (/\.glb(\?|$)/.test(String(u && u.url || u)) ? Promise.reject(new TypeError('평가 모드: 모형 내려받기 실패')) : f.call(window, u, ...a)); }
+  if (q.get('fail') === 'python') { const W = window.Worker; window.Worker = new Proxy(W, { construct(t, a) { if (String(a[0]).includes('py-worker')) throw new Error('평가 모드: Python 실행 환경 시작 실패'); return new t(...a); } }); }
+  if (q.get('fail') === 'content') { const f = window.fetch; window.fetch = (u, ...a) => (/content\/lessons\/(?!index|runs).+\.json/.test(String(u && u.url || u)) ? Promise.resolve(new Response('{깨진', { status: 200 })) : f.call(window, u, ...a)); }
   const here = document.currentScript ? document.currentScript.src : location.href;
   document.addEventListener('DOMContentLoaded', () => { import(new URL('./eval/eval-mode.js', here).href).catch((e) => console.warn('평가 모드를 열지 못했습니다', e)); });
 })();

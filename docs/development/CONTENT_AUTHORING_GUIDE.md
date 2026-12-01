@@ -53,3 +53,16 @@
 - 이동이 없는 기전은 억지로 이동시키지 않는다. 구조와 반응 위치를 보여 준다.
 - 끝나면 전체 기전을 전신에서 정리하고, 틀린 문제만 다시 풀 수 있어야 한다.
 - 자동 완주 뒤 `cdp-record.mjs`로 녹화해 단계마다 물질·카메라·이름표를 눈으로 본다.
+
+## STEP 08용 순서 (STEP 07 FINAL)
+
+1. 교재·강의 원본을 열어 기전을 뽑고 쪽을 적는다(없는 쪽을 만들지 않는다).
+2. 구조를 anatomical_id로 잇고 `content_factory.py resolve`로 모형을 확인한다. 없으면 MISSING으로 남긴다.
+3. `tools/content/flow_lessons_06.py`에 문제·해설·상태·근거(`ref`, 확인 못 한 것은 `u`)를 쓴다. 선택지마다 까닭을 쓴다.
+4. `lesson_meta.json`에 분류 한 줄.
+5. `make_flow_lessons.py` → `make_cinema.py`(새 모형이면 `MODEL_AT`, 실제 전신 연출이면 `shots`) → `make_hud.py`(칸 이름. 정답 이름을 쓰지 않는다).
+6. `content_factory.py validate` → `jobs` → 완주 → `register --results`.
+7. `make_thumbs.py`, `audit_lesson_terms.py`(정답 용어), `tests/ux-scenarios.js` leaks({ids:['…'], steps:40}) 0건.
+8. 화면을 눈으로 보고 `make_final_reports.py`.
+
+HTML·CSS·JS·Python 엔진을 고치지 않는다. 고쳐야 한다면 콘텐츠가 아니라 공통 기능의 문제로 따로 다룬다.

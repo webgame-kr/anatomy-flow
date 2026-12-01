@@ -14,7 +14,7 @@ const PY_FILES = ['sandbox3d.py', 'scene_commands.py', 'motion_link.py',
   // STEP 05-E 해부학 퀴즈 (typing_engine 다음)
   'anatomy_quiz.py'];
 // Worker 파일이 바뀌면 올린다 (브라우저·Pages 캐시에 남은 이전 Worker를 쓰지 않도록)
-const WORKER_VERSION = '07-2';
+const WORKER_VERSION = '07-3';
 const INIT_TIMEOUT_MS = 90000;
 const CALL_TIMEOUT_MS = 10000;
 

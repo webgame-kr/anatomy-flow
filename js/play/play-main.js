@@ -9,6 +9,7 @@ import { createPhysiologyMonitor } from '../physiology/physiology-monitor.js';
 import { expandNumbers } from './question-panel.js';
 import { createLearningMode, MODES } from './learning-mode.js';
 import { createAnswerMask } from './answer-mask.js';
+import { createMechanismHud } from './mechanism-hud.js';
 import { createSessionManager } from './session-manager.js';
 import { setupTyping } from '../shared/typing-input.js';
 import { createJourneyUi } from './journey-ui.js';
@@ -265,7 +266,7 @@ async function boot() {
 
   // ---------- 상태 변화 → 화면 ----------
   game.onChange((kind, data) => {
-    if (kind === 'loading') { $('start-note').textContent = data.text; }
+    if (kind === 'loading') { $('start-note').textContent = data.text; if (document.body.classList.contains('booting')) $('pl-status').textContent = data.text; }
     if (kind === 'lesson') {
       $('pl-lesson').textContent = game.lesson.title;
       $('pl-system').textContent = game.lesson.system === 'cardiovascular' ? '심혈관계' : (game.lesson.system || '');
@@ -353,6 +354,11 @@ async function boot() {
   listLessons();
   for (const el of Object.values(flt)) el.addEventListener('change', async () => { if (listLessons()) sel.dispatchEvent(new Event('change')); });
   const want = params.get('lesson');
+  if (want && !index.lessons.some((l) => l.id === want)) {
+    $('ov-start').hidden = true; booted(); document.body.appendChild($('fatal')); $('fatal').hidden = false;
+    $('fatal').innerHTML = '<h2>없는 콘텐츠입니다</h2><p>주소의 콘텐츠 이름이 바뀌었거나 지워졌습니다.</p><p><a class="btn" href="index.html#/library">목록에서 고르기</a></p>';
+    return;
+  }
   const pick = index.lessons.find((l) => l.id === want) || index.lessons[0];
   sel.value = pick.url;
   lessonInfo();
@@ -405,8 +411,9 @@ async function boot() {
   if ((readAtlas().settings || {}).reducedMotion) { $('opt-reduced').checked = true; game.setOption('reducedMotion', true); }
   mode.all = Object.fromEntries(Object.values(MODES).map((m) => [m.id, m.name_ko]));
   engine.hideMicroLabels = () => mode.id !== 'guide' && game.state !== 'completed';
+  const mechHud = createMechanismHud({ game, engine, mode });
   const journey = createJourneyUi({ game, engine, mode, session });
-  window.__play = { mask, journey, engine, game, mode, session, logs, typing, cycle, physio };
+  window.__play = { mask, mechHud, journey, engine, game, mode, session, logs, typing, cycle, physio };
   ui.renderAll(typing);
   await game.loadLesson(pick.url);
   // STEP 07-A 통합: 상세 화면에서 고른 모드·화면으로 바로 시작, 이어서 하기, 오답만 풀기

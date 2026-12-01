@@ -116,7 +116,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
     e.viewport.setPixelRatioCap(q.pixelRatio);
     if (e.visual.ready) e.visual.applyQuality(q.level);
     // 품질은 개수만 줄이고(Low 25%), 배경 입자를 완전히 끄는 것은 '애니메이션 줄이기'만 한다
-    e.particles.setQuality({ density: decorativeOff ? 0 : q.particleDensity * (e.director && e.director.active && !e.director.off ? 0.4 : 1), maxParticles: q.maxParticles });
+    e.particles.setQuality({ density: decorativeOff ? 0 : q.particleDensity * (e.director && e.director.active && !e.director.off ? 0.24 : 1), maxParticles: q.maxParticles });
   }
   e.quality.onChange((q) => applyQuality(q));
   applyQuality(e.quality.settings());

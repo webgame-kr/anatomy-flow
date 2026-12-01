@@ -335,19 +335,36 @@ def place():
 
 def restore(mode, route, stats):
     # 저장된 노드 순서대로 다시 지나가 그 자리에 선다. 갈 수 없으면 처음부터
-    reset(mode)
-    if phys['on']:
-        return {'ok': False, 'reason': '생리 상태 콘텐츠는 이어서 할 수 없습니다', 'view': game.get_view()}
+    start = reset(mode)
     if type(route) != list or len(route) == 0:
         return {'ok': False, 'reason': '저장된 위치가 없습니다', 'view': game.get_view()}
     done = game.replay(route)
     if not done['ok'] or game.state['phase'] == 'done':
         game.reset()
         return {'ok': False, 'reason': done['reason'], 'view': game.get_view()}
+    commands = []
+    if phys['on']:
+        # 지나온 Edge의 생리 변화를 같은 순서로 다시 확정한다 (실패하면 처음부터)
+        commands = start['physiology_commands']
+        for edge_id in list(game.state['done_edges']):
+            block = game.index['edges'][edge_id].get('physiology')
+            if type(block) == dict:
+                event_id = physiology_event(edge_id)
+                began = physiology_commands.begin(event_id, block.get('ops', []))
+                if not began['ok']:
+                    physiology_commands.rollback_all()
+                    reset(mode)
+                    return {'ok': False, 'reason': '생리 상태를 되살릴 수 없습니다', 'view': game.get_view()}
+                physiology_commands.commit(event_id)
+                phys['visits'][edge_id] = phys['visits'].get(edge_id, 0) + 1
+        for c in physiology_commands.bind_all():
+            commands.append(c)
     game.set_stats(stats)
     out = place()
     out['ok'] = True
     out['view'] = game.get_view()
+    out['physiology'] = phys_view()
+    out['physiology_commands'] = commands
     return out
 
 

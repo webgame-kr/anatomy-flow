@@ -95,9 +95,15 @@ export function createSessionManager() {
   const saveProgress = (p) => writeProgress((all) => { all[`${p.lesson}|${p.mode}`] = p; });
   const clearProgress = (lessonId, modeId) => writeProgress((all) => { delete all[`${lessonId}|${modeId}`]; });
 
-  // 오답 복습: 맞힌 때(문제마다). 학습 기록은 바꾸지 않는다
-  function markReviewed(lessonId, node) {
-    try { const o = JSON.parse(localStorage.getItem('nurseflow.review.v1') || '{}') || {}; o[`${lessonId}|${node}`] = Date.now(); localStorage.setItem('nurseflow.review.v1', JSON.stringify(o)); } catch (err) { /* 저장 못 해도 됨 */ }
+  // 오답 복습 이력: 문제마다 { t: 마지막으로 맞힌 때(아직이면 0), log: [{t, ok}] }. 학습 기록은 바꾸지 않는다. 예전 값(숫자)은 맞힌 때로 읽는다
+  function markReviewed(lessonId, node, ok = true) {
+    try {
+      const o = JSON.parse(localStorage.getItem('nurseflow.review.v1') || '{}') || {}; const k = `${lessonId}|${node}`;
+      const old = typeof o[k] === 'number' ? { t: o[k], log: [{ t: o[k], ok: true }] } : o[k] || { t: 0, log: [] };
+      const now = Date.now();
+      o[k] = { t: ok ? now : old.t, log: [...(old.log || []), { t: now, ok }].slice(-30) };
+      localStorage.setItem('nurseflow.review.v1', JSON.stringify(o));
+    } catch (err) { /* 저장 못 해도 됨 */ }
   }
 
   function clearRecords() {

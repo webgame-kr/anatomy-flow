@@ -51,7 +51,7 @@ box.id = 'nf-eval'; box.setAttribute('aria-label', '평가 모드 상태');
 box.innerHTML = '<summary>평가 모드</summary><pre id="nf-eval-state" tabindex="0"></pre><p><a href="evaluate.html">평가 안내</a> · 기록은 실제 학습과 분리됩니다 · <a id="nf-eval-off">끄기</a></p>';
 const css = document.createElement('style');
 css.textContent = '#nf-eval{position:fixed;right:8px;top:56px;z-index:70;max-width:min(420px,calc(100vw - 16px));background:rgba(16,21,27,.92);color:#e7edef;font:12px/1.45 ui-monospace,Consolas,monospace;border:1px solid #35424b;border-radius:4px;padding:4px 8px}#nf-eval summary{cursor:pointer;font-family:inherit}#nf-eval pre{margin:6px 0;max-height:46vh;overflow:auto;white-space:pre-wrap;word-break:break-all}#nf-eval p{margin:4px 0}#nf-eval a{color:#a4ccbb}';
-if (page !== 'play') css.textContent += '#nf-eval{top:auto;bottom:72px}';
+css.textContent += page === 'play' ? '#nf-eval{top:auto;bottom:2px;padding:1px 6px}' : '#nf-eval{top:auto;bottom:72px}';
 document.head.append(css); document.body.append(box);
 const off = new URL(location.href); off.searchParams.set('eval', '0'); $('nf-eval-off').href = off.pathname + off.search + off.hash;
 if (q.get('panel') === '1') box.open = true;
