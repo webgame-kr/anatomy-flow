@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공통 컴포넌트 점검 · NURSE FLOW</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--fs-15); line-height: var(--lh-body); }
+  .wrap { display: grid; grid-template-columns: var(--nav-w) 1fr; min-height: 100vh; }
+  main { padding: 28px 48px 64px; display: flex; flex-direction: column; gap: 28px; }
+  h1 { margin: 0; font-size: var(--fs-20); letter-spacing: var(--ls-heading); }
+  h2 { margin: 0 0 10px; font-size: var(--fs-12); font-weight: 650; color: var(--text-muted); letter-spacing: .02em; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .dark { background: var(--d-bg); padding: 24px; border-radius: var(--r-md); display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; position: relative; }
+  .note { font-size: var(--fs-12); color: var(--text-muted); }
+  .stage { position: relative; width: 420px; height: 200px; background: var(--d-surface); border-radius: var(--r-md); overflow: hidden; }
+</style>
+</head>
+<body class="ui-scope ui">
+<div class="wrap">
+  <nav class="ui-nav" aria-label="주 메뉴" id="nav"></nav>
+  <main>
+    <h1>공통 컴포넌트 점검</h1>
+    <p class="note">docs/ui-redesign.md '공통 컴포넌트' 15개. 기본·호버·누름·포커스·비활성 상태를 직접 확인한다. Tab 키로 포커스가 차례로 돈다.</p>
+
+    <section><h2>버튼 (.ui-btn-primary · .ui-btn · .ui-btn-ghost · .ui-btn-icon)</h2>
+      <div class="row" id="buttons"></div></section>
+
+    <section><h2>태그 (.ui-tag)</h2>
+      <div class="row"><span class="ui-tag accent">가이드 모드</span><span class="ui-tag">심혈관계</span><span class="ui-tag">원인과 결과</span><span class="ui-tag ok">완료 9</span><span class="ui-tag warn">복습</span></div></section>
+
+    <section><h2>세그먼트 탭 (.ui-seg) · 과목 칩 (.ui-chip)</h2>
+      <div class="row">
+        <div class="ui-seg" role="tablist" aria-label="보기 방식"><button type="button" role="tab" aria-selected="true">목록</button><button type="button" role="tab" aria-selected="false">그림</button></div>
+        <div class="ui-seg" role="tablist" aria-label="Atlas 패널"><button type="button" role="tab" aria-selected="true">계통</button><button type="button" role="tab" aria-selected="false">조합</button><button type="button" role="tab" aria-selected="false">즐겨찾기</button><button type="button" role="tab" aria-selected="false">미세·DB</button></div>
+      </div>
+      <div class="row" style="margin-top:12px" role="tablist" aria-label="과목"><button type="button" class="ui-chip" role="tab" aria-selected="true">전체</button><button type="button" class="ui-chip" role="tab" aria-selected="false">해부학</button><button type="button" class="ui-chip" role="tab" aria-selected="false">생리학</button><button type="button" class="ui-chip" role="tab" aria-selected="false" disabled>조직학</button></div></section>
+
+    <section><h2>스위치 (.ui-switch) · 진행 막대 (.ui-progress)</h2>
+      <div class="row">
+        <label class="ui-switch"><input type="checkbox" checked><span class="ui-track" aria-hidden="true"></span>피부</label>
+        <label class="ui-switch"><input type="checkbox"><span class="ui-track" aria-hidden="true"></span>근육계</label>
+        <label class="ui-switch"><input type="checkbox" disabled><span class="ui-track" aria-hidden="true"></span>비활성</label>
+      </div>
+      <div style="width:360px;margin-top:14px"><div class="ui-progress" id="pg" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100"></div></div></section>
+
+    <section><h2>숫자 카드 (.ui-stats · .ui-stat)</h2>
+      <div class="ui-stats" style="max-width:640px">
+        <div class="ui-stat"><span class="k">첫 시도 정답률</span><span class="v"><b>100</b><small>%</small></span><span class="s">9 / 9문제</span></div>
+        <div class="ui-stat"><span class="k">오답</span><span class="v"><b>0</b><small>회</small></span><span class="s"></span></div>
+        <div class="ui-stat"><span class="k">힌트 사용</span><span class="v"><b>0</b><small>회</small></span><span class="s"></span></div>
+      </div>
+      <p class="note">값은 점검용 예시다. 실제 화면은 저장된 기록만 쓴다.</p></section>
+
+    <section><h2>어두운 면: HUD (.ui-hud) · 단계 목록 (.ui-steps) · 입력판 (.ui-dock) · 위치 표시 (.ui-pin) · 출처 줄 (.ui-credit)</h2>
+      <div class="dark ui-dark">
+        <section class="ui-hud" aria-label="생리 상태"><header><h2>생리 상태</h2><span class="ui-mono" style="font-size:10.5px;color:var(--d-text-muted)">교육용 모델</span></header>
+          <div class="ui-row"><span>평균동맥압</span><span class="ui-down" id="down1"></span></div><div class="ui-row"><span>혈액량</span><span class="ui-down" id="down2"></span></div></section>
+        <section class="ui-hud" aria-label="되먹임 고리 진행" style="padding:12px 6px 8px"><header style="padding:0 6px"><h2>되먹임 고리</h2></header>
+          <ol class="ui-steps" id="steps"></ol></section>
+        <div class="stage" aria-hidden="true"><div class="ui-pin" style="left:60px;top:150px" id="pin1"></div><div class="ui-pin named" style="left:240px;top:160px" id="pin2"></div></div>
+        <section class="ui-dock" aria-label="질문" style="width:760px">
+          <div class="ui-dock-h"><span class="q">Q 01</span><span class="step">자극과 분비</span><span>·</span><span>반응·기전을 묻습니다</span><span class="cnt">1 / 10</span></div>
+          <p class="ui-q">혈압·혈액량이 줄면 신장의 사구체옆세포가 혈액으로 분비하는 효소는?</p>
+          <div class="ui-row-in"><label class="ui-field"><input type="text" aria-label="답 입력" placeholder="용어 입력 (한글 또는 영문)"><span class="ui-kbd">Enter</span></label><button type="button" class="ui-btn-primary xl">제출</button></div>
+          <div class="ui-sub" id="sub"></div>
+        </section>
+        <div class="ui-credit ui-dark" style="width:100%"><span>BodyParts3D © DBCLS (CC BY 4.0) · 허파엽·자율신경 Z-Anatomy (CC BY-SA 4.0) · 상세 모형은 교육용 개념 모델</span><button type="button">출처 전문</button></div>
+        <div class="row"><button type="button" class="ui-btn-primary">계속하기</button><button type="button" class="ui-btn">처음부터 다시</button><button type="button" class="ui-btn-ghost">학습 종료</button><button type="button" class="ui-btn-icon sm" aria-label="설정" id="dset"></button><span class="ui-tag accent line">암기 모드</span>
+          <label class="ui-switch"><input type="checkbox" checked><span class="ui-track" aria-hidden="true"></span>자동 카메라</label></div>
+      </div></section>
+
+    <section><h2>아이콘 (js/ui/icons.js)</h2><div class="row" id="icons"></div></section>
+  </main>
+</div>
+<script type="module">
+import { ICONS, icon } from '../js/ui/icons.js';
+const $ = (id) => document.getElementById(id);
+const nav = [['search', '검색', 'button'], ['sep'], ['home', '홈', 'a', true], ['atlas', 'Atlas', 'a'], ['library', '기전 학습', 'a'], ['quiz', '문제 풀이', 'button'], ['wrong', '오답 노트', 'button'], ['records', '학습 기록', 'button'], ['grow'], ['settings', '설정', 'button']];
+$('nav').innerHTML = '<div class="ui-logo" aria-label="NURSE FLOW" role="img">NF</div>' + nav.map(([i, t, tag, cur]) => i === 'sep' ? '<div class="ui-sep" aria-hidden="true"></div>' : i === 'grow' ? '<div class="ui-grow"></div>'
+  : tag === 'a' ? `<a href="#"${cur ? ' aria-current="page"' : ''}>${icon(i)}<span>${t}</span></a>` : `<button type="button">${icon(i)}<span>${t}</span></button>`).join('');
+$('buttons').innerHTML = `<button type="button" class="ui-btn-primary">이어서 하기</button><button type="button" class="ui-btn-primary" disabled>비활성</button>
+  <button type="button" class="ui-btn">${icon('bulb', 's16')}자세히</button><button type="button" class="ui-btn" aria-pressed="true">눌린 표시</button><button type="button" class="ui-btn" disabled>비활성</button>
+  <button type="button" class="ui-btn-ghost">${icon('download', 's16')}학습 기록 CSV</button><button type="button" class="ui-btn-icon" aria-label="즐겨찾기">${icon('star')}</button><button type="button" class="ui-btn-icon sm" aria-label="닫기">${icon('close', 's16')}</button>`;
+const parts = [1, 2, 5, 2]; const done = 4; let left = done;
+$('pg').innerHTML = parts.map((n) => { const f = Math.max(0, Math.min(n, left)); left -= f; return `<span style="flex:${n}"><i style="width:${(f / n) * 100}%"></i></span>`; }).join('');
+$('pg').setAttribute('aria-valuenow', String(Math.round(done / 10 * 100)));
+for (const id of ['down1', 'down2']) $(id).innerHTML = `${icon('down', 's14')}감소`;
+const st = [['자극과 분비', '1/1', 'done'], ['혈액에서 바뀜', '0/2', 'now'], ['효과기관', '0/5', ''], ['되먹임', '0/2', '']];
+$('steps').innerHTML = st.map(([t, n, c]) => `<li class="${c}"${c === 'now' ? ' aria-current="step"' : ''}><span class="dot">${c === 'done' ? icon('check') : ''}</span>${t}<span class="n">${n}</span></li>`).join('');
+const pin = (el, name, en) => { el.innerHTML = `<span class="ring"></span><span class="core"></span><svg viewBox="0 0 180 100" aria-hidden="true"><path d="M22 86 L92 20 H172"/></svg><span class="label"><b>${name}</b><i>${en}</i></span>`; };
+pin($('pin1'), '작용 위치', '콩팥'); pin($('pin2'), '사구체옆세포', 'JG cells');
+$('sub').innerHTML = `<button type="button" class="ui-btn-ghost">${icon('bulb', 's15')}힌트</button><button type="button" class="ui-btn-ghost">${icon('eye', 's15')}정답 보기</button><button type="button" class="ui-btn-ghost">${icon('close', 's15')}지우기</button>`;
+$('dset').innerHTML = icon('settings', 's16');
+$('icons').innerHTML = Object.keys(ICONS).map((k) => `<span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:72px;font-size:11px;color:var(--text-muted)">${icon(k)}${k}</span>`).join('');
+for (const s of document.querySelectorAll('.ui-seg, [role=tablist]')) s.addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (!b || b.disabled) return; for (const x of s.querySelectorAll('[role=tab]')) x.setAttribute('aria-selected', String(x === b)); });
+await document.fonts.load('600 12px "IBM Plex Mono"');
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

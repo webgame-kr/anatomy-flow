@@ -335,7 +335,7 @@ export function createPhysiologyMonitor({ game, mode, engine, container, log = (
     if (st.collapsed) {
       const hide = hiddenVars();
       const changed = p.vars.filter((v) => !hide.has(v.variable_id) && v.level !== 0 && v.level !== '0' && v.level !== undefined).slice(0, 5);
-      for (const v of changed) { const c = el('span', `ph-chip2 lv${v.level}`, `${v.name_ko} ${ARROW[v.level] ?? ''}`); c.title = `${v.name_ko}: ${LEVEL_KO[v.level] || ''} (교육용 상대 상태)`; chips.appendChild(c); }
+      for (const v of changed) { const c = el('span', `ph-chip2 lv${v.level}`); c.append(el('span', 'ph-n', v.name_ko), el('span', 'ph-l', `${ARROW[v.level] ?? ''} ${LEVEL_KO[v.level] || ''}`)); c.title = `${v.name_ko}: ${LEVEL_KO[v.level] || ''} (교육용 상대 상태)`; chips.appendChild(c); }
     }
     renderTabs();
     body.innerHTML = '';

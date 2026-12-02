@@ -17,9 +17,19 @@ export function createMechanismHud({ game, engine, mode }) {
   const name = (id) => { const n = game.nodeOf(id); return n ? n.name_ko || n.ko : ''; };
   const arrow = (a, b, cls = '') => { const r = el('div', `mh-chain ${cls}`); r.append(el('span', 'mh-n', a || '시작'), el('i', '', '→'), el('span', 'mh-n next', b)); return r; };
 
+  // V3: 위 막대의 단계형 진행(단계마다 칸, 폭 = 문제 수 비율). 단계 정보가 없으면 한 줄 막대를 그대로 쓴다
+  function segs(h, v) {
+    const box = $('pl-segs'); if (!box) return;
+    const on = !!(h && h.groups.length && v);
+    box.hidden = !on; box.parentElement.classList.toggle('seg-on', on);
+    if (!on) return;
+    const done = new Set(v.completed);
+    box.innerHTML = h.groups.map((g) => { const n = g.nodes.filter((x) => done.has(x)).length; return `<span style="flex:${g.nodes.length}"><i style="width:${(n / g.nodes.length) * 100}%"></i></span>`; }).join('');
+  }
   function render() {
     const L = game.lesson; const v = game.view;
     const h = data && L ? data.lessons[L.id] : null;
+    segs(h, v);
     box.hidden = !h || !v || ['ready', 'loading', 'error'].includes(game.state) || (h.type === 'ROUTE' && !h.groups.length);
     if (box.hidden) return;
     head.textContent = h.title; head.setAttribute('aria-expanded', String(open)); head.classList.toggle('closed', !open);
@@ -33,7 +43,8 @@ export function createMechanismHud({ game, engine, mode }) {
         const n = g.nodes.filter((x) => done.has(x)).length; const here = g.nodes.some((x) => next.has(x));
         const li = el('li', `${here ? 'on' : ''} ${n === g.nodes.length ? 'done' : ''}`);
         if (here) li.setAttribute('aria-current', 'step');
-        li.append(el('span', 'mh-g-n', g.name), el('span', 'mh-g-c', `${n}/${g.nodes.length}`));
+        const dot = el('span', 'mh-dot'); if (n === g.nodes.length) dot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        li.append(dot, el('span', 'mh-g-n', g.name), el('span', 'mh-g-c', `${n}/${g.nodes.length}`));
         row.append(li);
       }
       body.append(row);

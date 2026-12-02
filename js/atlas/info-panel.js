@@ -40,7 +40,10 @@ export function createInfoPanel({ E, state, learning, onRoute, onQuiz, onOrganFo
   function micLinks(ids, from) {
     if (!E.microIndex) return '';
     const by = new Map(E.microIndex.models.map((m) => [m.id, m]));
-    return ids.filter((i) => by.has(i)).map((i) => `<a href="explorer.html?scene=micro&id=${encodeURIComponent(i)}&from=${encodeURIComponent(from)}">${esc(by.get(i).ko)}</a>`).join(' · ');
+    // V3: 아이콘 + 제목 + 설명(괄호 안) 두 줄
+    const ZI = '<svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M8.5 11h5M11 8.5v5"/></svg>';
+    const CH = '<svg class="ui-ic s16 ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    return ids.filter((i) => by.has(i)).map((i) => { const k = by.get(i).ko; const m = /^(.*?)\s*\((.*)\)\s*$/.exec(k); return `<a class="mic" href="explorer.html?scene=micro&id=${encodeURIComponent(i)}&from=${encodeURIComponent(from)}"><span class="mi">${ZI}</span><span class="mt"><b>${esc(m ? m[1] : k)}</b>${m ? `<small>${esc(m[2])}</small>` : ''}</span>${CH}</a>`; }).join('');
   }
 
   async function render(box, id) {
@@ -61,9 +64,10 @@ export function createInfoPanel({ E, state, learning, onRoute, onQuiz, onOrganFo
     if (s.compare_side === 'right') tags.push('<span class="tagb warn">병태 모델</span>');
     if (s.term ? s.name_pending : s.name_ko_status === 'TRANSLATION_NEEDED') tags.push('<span class="tagb warn">한글 이름 검토 대기 †</span>');
     if (org || gcard) tags.push('<span class="tagb ok">교재 요약 있음</span>');
-    let html = `<h2>${name}<button class="fav" type="button" aria-pressed="${fav}" aria-label="즐겨찾기" title="즐겨찾기">${fav ? '★' : '☆'}</button>`
-      + `<button class="pin" type="button" aria-pressed="${pinned}" aria-label="이 구조의 라벨 고정" title="라벨 고정(라벨 표시: 사용자 지정)">🏷</button></h2>`
-      + `<p class="en-name">${hideAnswer || s.name_ko === s.name_en ? '' : esc(s.name_en)}</p><div class="badge-line">${tags.join('')}</div>`;
+    // V3: 오른쪽 위 즐겨찾기·이름표 버튼, 이름 + 영문(고정폭) 한 줄, 태그
+    let html = `<div class="ip-tools"><button class="fav ui-btn-icon xs" type="button" aria-pressed="${fav}" aria-label="즐겨찾기" title="즐겨찾기"><svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/></svg></button>`
+      + `<button class="pin ui-btn-icon xs" type="button" aria-pressed="${pinned}" aria-label="이 구조의 라벨 고정" title="라벨 고정(라벨 표시: 사용자 지정)"><svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="9" cy="9" r="1.4"/></svg></button></div>`
+      + `<h2>${name}${hideAnswer || s.name_ko === s.name_en ? '' : ` <span class="en-name">${esc(s.name_en)}</span>`}</h2><div class="badge-line">${tags.join('')}</div>`;
     if (status === 'MISSING') html += '<p class="note">이 구조는 등록되어 있지만 3D 모델이 없습니다(임의 형상을 만들지 않음). 아래 설명·상위 구조로 확인하세요.</p>';
 
     // 명칭
@@ -130,7 +134,7 @@ export function createInfoPanel({ E, state, learning, onRoute, onQuiz, onOrganFo
     box.innerHTML = html;
 
     // 동작 연결
-    box.querySelector('.fav').addEventListener('click', (ev2) => { const on = state.toggleFavorite(id, s.name_ko); ev2.currentTarget.setAttribute('aria-pressed', String(on)); ev2.currentTarget.textContent = on ? '★' : '☆'; });
+    box.querySelector('.fav').addEventListener('click', (ev2) => { const on = state.toggleFavorite(id, s.name_ko); ev2.currentTarget.setAttribute('aria-pressed', String(on)); });
     box.querySelector('.pin').addEventListener('click', (ev2) => { const on = E.labels.toggleCustom(id); ev2.currentTarget.setAttribute('aria-pressed', String(on)); if (on && E.labels.scope !== 'custom') { E.labels.setScope('custom'); document.getElementById('set-label-scope').value = 'custom'; } });
     box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { if (E.manager.scene && !E.manager.scene.micro && E.atlas && E.atlas.visit) { E.atlas.visit(b.dataset.go); return; } E.manager.select(b.dataset.go); E.manager.focus(b.dataset.go); }));
     box.querySelectorAll('[data-act="near"]').forEach((b) => b.addEventListener('click', () => E.manager.neighbors(id)));

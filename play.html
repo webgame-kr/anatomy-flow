@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/explorer.css">
   <link rel="stylesheet" href="css/play.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/play-skin.css">
   <script type="importmap">
   {
@@ -31,15 +32,17 @@
     <a id="pl-back" class="pl-back" href="index.html#/library" aria-label="나가기">←</a>
     <button id="tg-flow" type="button" class="only-mobile" aria-label="기전 흐름 패널" aria-expanded="false">흐름</button>
     <div class="brand"><b>NURSE FLOW</b><span id="pl-system">-</span></div>
-    <div class="pl-title"><span id="pl-lesson">-</span><span id="pl-loc" class="pl-loc" aria-hidden="true"></span><span id="pl-mode" class="pill">-</span><span class="pl-prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100"><i id="pl-prog"></i></span><span id="pl-count" class="pl-count"></span></div>
+    <div class="pl-title"><span id="pl-lesson">-</span><span id="pl-loc" class="pl-loc" aria-hidden="true"></span><span id="pl-mode" class="pill">-</span><span class="pl-prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100"><i id="pl-prog"></i><span id="pl-segs" class="pl-segs" hidden></span></span><span id="pl-count" class="pl-count"></span></div>
     <div class="pl-actions">
       <button id="btn-pause" type="button" disabled>일시정지</button>
       <button id="btn-settings" type="button" aria-expanded="false">설정</button>
       <a id="btn-atlas" class="btn" href="explorer.html" hidden>← Atlas로 돌아가기</a>
+      <span class="pl-sep" aria-hidden="true"></span>
       <button id="btn-end" type="button" disabled>학습 종료</button>
       <button id="tg-stats" type="button" class="only-mobile" aria-label="학습 정보 패널" aria-expanded="false">정보</button>
     </div>
     <div id="settings" class="settings pl-settings" hidden>
+      <h3 class="set-h">카메라</h3>
       <label>카메라
         <select id="opt-camera"><option value="auto">자동 추적</option><option value="free">자유 탐색</option></select>
       </label>
@@ -47,6 +50,7 @@
       <label>학습 속도 <select id="opt-cine"><option value="full">몰입(자세한 카메라)</option><option value="simple">학습(빠르게)</option></select></label>
       <label>카메라 속도 <input id="opt-camspeed" type="range" min="0.5" max="2" step="0.25" value="1"></label>
       <label>이동 속도 <input id="opt-actorspeed" type="range" min="0.5" max="2" step="0.25" value="1"></label>
+      <h3 class="set-h">표시</h3>
       <label class="chk"><input id="opt-path" type="checkbox"> 경로 표시</label>
       <label class="chk"><input id="opt-labels" type="checkbox" checked> 구조 라벨</label>
       <label>용어 <select id="opt-term"><option value="both">한영 병기 (권장)</option><option value="textbook">교재 용어</option><option value="standard">표준 해부학 용어</option><option value="clinical">임상 의학용어</option><option value="english">영어</option></select></label>
@@ -64,8 +68,9 @@
       </label>
       <input id="opt-clip-pos" type="range" min="0" max="100" value="50" aria-label="좌우 단면 위치" disabled>
       <div class="row btns"><button id="btn-view-all" type="button">전체 보기</button><button id="btn-view-actor" type="button">물질 위치로</button></div>
+      <h3 class="set-h">편의</h3>
       <div class="row btns"><button id="btn-csv" type="button">학습 기록 CSV</button></div>
-      <p class="note"><a href="index.html">홈</a> · <a href="explorer.html">Anatomy Atlas</a> · <a href="sandbox.html">개발자 Sandbox</a></p>
+      <p class="note"><a href="index.html">홈</a> · <a href="explorer.html">Anatomy Atlas</a> · <a href="sandbox.html" class="dev-only">개발자 Sandbox</a></p>
     </div>
   </header>
 
@@ -148,14 +153,15 @@
   <div id="ov-pause" class="overlay" hidden>
     <div class="card small">
       <h2>일시정지</h2>
+      <p id="pause-step" class="pause-step"></p>
       <p class="note">학습 시간과 이동이 멈췄습니다. 3D 화면은 계속 돌려 볼 수 있습니다.</p>
-      <div class="row btns"><button id="btn-resume" type="button" class="primary">계속하기</button><button id="btn-restart" type="button">처음부터 다시</button></div>
+      <div class="row btns"><button id="btn-resume" type="button" class="primary">계속하기</button><button id="btn-restart" type="button">처음부터 다시</button><button id="btn-pause-end" type="button" class="ghost">학습 종료</button></div>
     </div>
   </div>
 
   <!-- 이동 실패 -->
   <div id="ov-error" class="overlay" hidden>
-    <div class="card small">
+    <div class="card small" role="alert">
       <h2>진행할 수 없습니다</h2>
       <p id="err-text"></p>
       <div class="row btns" id="err-btns"><button id="btn-retry" type="button" class="primary">이동 다시 시도</button><button id="btn-recover" type="button">마지막 정상 위치로</button><button id="btn-err-restart" type="button">처음부터</button><a class="btn" href="index.html#/library">목록으로</a></div>
@@ -176,16 +182,16 @@
 
   <!-- 완료 -->
   <div id="ov-done" class="overlay" hidden>
-    <div class="card wide">
-      <h2 id="done-title">학습 완료</h2>
-      <dl class="kv" id="done-kv"></dl>
-      <h3>오답이 난 개념</h3>
-      <p id="done-wrong" class="note"></p>
-      <div class="row btns"><button id="btn-review" type="button" class="primary" hidden>오답만 다시 풀기</button></div>
+    <div class="card wide ui-scope ui">
+      <header class="dn-head">
+        <div class="dn-t"><span class="dn-ok" id="done-badge"><svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>학습 완료</span></span><h2 id="done-title">학습 완료</h2><p id="done-meta" class="dn-meta"></p></div>
+        <section class="dn-next" id="done-next" aria-label="다음 행동"><h3>오답이 난 개념</h3><p id="done-wrong"></p><div class="dn-nb"><button id="btn-review" type="button" class="primary" hidden>오답만 다시 풀기</button></div></section>
+      </header>
+      <section class="dn-sum" aria-label="요약"><div class="dn-ring" id="done-ring"></div><dl class="kv" id="done-kv"></dl></section>
       <h3 id="done-scenes-h">장면으로 돌아가기</h3>
       <div class="row btns wrap" id="done-scenes"></div>
-      <h3>전체 기전 복습</h3>
-      <ol id="done-review" class="review"></ol>
+      <h3 id="done-review-h">이동 경로로 복습</h3>
+      <div id="done-review" class="review"></div>
       <p class="note" id="done-save"></p>
       <div class="row btns" id="done-btns"></div>
     </div>

@@ -52,10 +52,10 @@ async function run(width) {
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile }); await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
   errors = [];
   // 1. 홈 → 상세 → 시작
-  await go('index.html?eval=1&reset=1#/home'); ok('홈', await until("document.querySelectorAll('.begin a').length===3")); await shot('home');
-  let r = await tap('.begin a', '혈액을 따라'); ok('시작 카드 → 상세', r.ok && await until("location.hash.includes('lesson/cv.blood_circulation')&&document.querySelector('#go')"), r.why); await shot('detail');
+  await go('index.html?eval=1&reset=1#/home'); ok('홈', await until("!!document.querySelector('.v3-home .h-pri')")); await shot('home');
+  let r = await tap('.v3-home .h-pri', '시작하기'); ok('시작 카드 → 상세', r.ok && await until("location.hash.includes('lesson/cv.blood_circulation')&&document.querySelector('#go')"), r.why); await shot('detail');
   await go('index.html?eval=1#/library'); await until("document.querySelector('#ls .item')"); r = await tap('#ls .item', 'RAAS'); ok('목록 → RAAS 상세', r.ok && await until("document.querySelector('#go h1, .uh h1')&&location.hash.includes('cv.raas')"), r.why);
-  await until("document.querySelector('#go')"); r = await tap('#go button', '학습 시작'); ok('학습 시작', r.ok && await until("location.pathname.includes('play.html')"), r.why);
+  await until("document.querySelector('#go')"); r = await tap('#go button[type=submit]', '시작하기'); ok('학습 시작', r.ok && await until("location.pathname.includes('play.html')"), r.why);
   ok('불러오는 상태 표시', await until("document.getElementById('pl-status')&&!document.getElementById('pl-status').hidden", 4000)); await shot('loading');
   ok('첫 문항', await until(waiting, 60000)); await question(); await shot('raas-q1');
   // 2. RAAS 첫 네 문항 + 오답 재입력

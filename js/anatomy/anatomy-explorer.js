@@ -158,6 +158,7 @@ function boot() {
   for (const k of ['set', 'reset']) { const f = e.clipping[k]; e.clipping[k] = (...a) => { const r = f(...a); e.caps.schedule(); return r; }; }
   e.terms = createTerminology();
   e.labels = createAnatomyLabels({ container: $('viewport'), camera, anatomy: e.anatomy });
+  e.labels.setPin(true);   // V3: 선택 구조 이름표에 지시선
   e.search = createAnatomySearch({ anatomy: e.anatomy, terms: e.terms });
   e.anchors = createAnchorManager({ scene, camera, renderer, controls, registry: e.registry, anatomy: e.anatomy, log });
   // STEP 03-C: 경로·Actor·이동. 경로 점은 Anchor(object-local)를 그대로 참조한다.
@@ -568,6 +569,14 @@ function wireUi(e, getStats) {
   $('a-ghost').addEventListener('click', () => e.manager.selected && e.manager.ghostOthers(e.manager.selected));
   $('a-organ').addEventListener('click', () => e.manager.selected && e.atlas.organFocus(e.manager.selected));
   $('a-restore').addEventListener('click', () => { e.atlas.clearOrganFocus(); e.manager.restoreAll(); });
+  // V3: 출처 줄은 한 줄로, 누르면 전문
+  $('credits').title = '눌러서 출처 전문 보기'; $('credits').setAttribute('role', 'button'); $('credits').tabIndex = 0;
+  const crT = () => $('credits').classList.toggle('full'); $('credits').addEventListener('click', crT); $('credits').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); crT(); } });
+  $('lt-allon').addEventListener('click', async () => {
+    $('ex-loading').hidden = false;
+    for (const l of e.manager.layersList()) if (!l.kind && l.system && !l.visible) await e.manager.setLayerVisible(l.id, true);   // 대체 표면(system 없음)은 켜지 않는다
+    $('ex-loading').hidden = true; renderLayers();
+  });
   $('a-near').addEventListener('click', () => {
     if (!e.manager.selected) return;
     const n = e.manager.neighbors(e.manager.selected);
@@ -714,7 +723,9 @@ function renderLayers() {
     });
     const name = document.createElement('span');
     name.className = 'name';
-    name.textContent = l.name_ko;
+    // V3: 괄호 설명은 둘째 줄(작게)
+    const nm = /^(.*?)\s*\((.*)\)$/.exec(l.name_ko);
+    if (nm) { name.textContent = nm[1]; const sm = document.createElement('small'); sm.textContent = nm[2]; name.appendChild(sm); } else name.textContent = l.name_ko;
     head.append(cb, name);
     if (!l.kind) {
       const op = document.createElement('input');
@@ -755,6 +766,9 @@ function renderLayers() {
     }
     box.appendChild(wrap);
   }
+  // V3: 'N개 계통 · M개 켜짐'
+  const ls = E.manager.layersList().filter((x) => !x.kind);
+  const cnt = $('lt-count'); if (cnt) cnt.textContent = `${ls.length}개 계통 · ${ls.filter((x) => x.visible).length}개 켜짐`;
   markActive();
 }
 
@@ -877,6 +891,9 @@ function structureTree(layer, lazy = false) {
 function markActive() {
   const sel = E && E.manager.selected;
   document.querySelectorAll('.s-row').forEach((r) => r.classList.toggle('active', r.dataset.id === sel));
+  // V3: 선택 구조가 속한 계통 행을 옅게 강조
+  const s = sel && E.anatomy.get(sel); const lg = new Set((s && (s.layer_groups || [s.layer])) || []);
+  document.querySelectorAll('#layers details.layer').forEach((d) => d.classList.toggle('cur', lg.has(d.dataset.layer)));
 }
 
 function renderInfo() {

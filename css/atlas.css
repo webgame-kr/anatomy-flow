@@ -22,7 +22,7 @@ body.atlas {
   --radius: 8px;
   --pad: 12px;
   --tap: 36px;
-  font-family: "Pretendard", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-family: var(--f-sans);
   background: var(--bg);
 }
 body.atlas :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

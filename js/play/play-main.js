@@ -1,6 +1,7 @@
 // Play 화면 시작점 (STEP 03-D): 엔진·학습 모드·세션·컨트롤러·UI 연결
 // 학습 규칙은 Python(lesson.py)에 있고, 여기서는 화면과 입력만 연결한다.
 
+import { icon } from '../ui/icons.js';
 import { checkWebGL, createPlayEngine, DEFAULT_WALL_OPACITY } from './play-engine.js';
 import { createGameplayController } from './gameplay-controller.js';
 import { createGameplayUi } from './gameplay-ui.js';
@@ -45,7 +46,7 @@ if (!gl.ok) {
 async function boot() {
   const mode = createLearningMode(params.get('mode') || 'guide');
   // 바로 시작하는 주소에서는 시작 창을 잠깐 보였다 숨기지 않는다
-  if (['autostart', 'resume'].some((k) => params.get(k) === '1') || params.get('review')) { $('ov-start').hidden = true; document.body.classList.add('booting'); $('pl-status').hidden = false; $('pl-status').textContent = '불러오는 중…'; }
+  if (['autostart', 'resume'].some((k) => params.get(k) === '1') || params.get('review')) { $('ov-start').hidden = true; document.body.classList.add('booting'); $('pl-status').hidden = false; $('pl-status').innerHTML = '<b>3D 장면을 준비하고 있습니다</b><span>3D 모형과 학습 내용을 불러오는 중</span>'; }
   const booted = () => document.body.classList.remove('booting');
   const session = createSessionManager();
   const engine = createPlayEngine({
@@ -272,7 +273,7 @@ async function boot() {
 
   // ---------- 상태 변화 → 화면 ----------
   game.onChange((kind, data) => {
-    if (kind === 'loading') { $('start-note').textContent = data.text; if (document.body.classList.contains('booting')) $('pl-status').textContent = data.text; }
+    if (kind === 'loading') { $('start-note').textContent = data.text; if (document.body.classList.contains('booting')) { $('pl-status').innerHTML = ''; const b = document.createElement('b'); b.textContent = '3D 장면을 준비하고 있습니다'; const sm = document.createElement('span'); sm.textContent = data.text; $('pl-status').append(b, sm); } }
     if (kind === 'lesson') {
       $('pl-lesson').textContent = game.lesson.title;
       $('pl-system').textContent = game.lesson.system === 'cardiovascular' ? '심혈관계' : (game.lesson.system || '');
@@ -315,14 +316,21 @@ async function boot() {
     const box = $('done-btns');
     box.innerHTML = '';
     const b = (label, fn, cls = '') => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; if (cls) x.className = cls; x.addEventListener('click', fn); box.appendChild(x); };
-    b('처음부터 다시', async () => { $('ov-done').hidden = true; await game.start(mode.id); }, 'primary');
+    // V3: 처음부터 다시 · 다른 모드 · 3D 자유 탐색 | (글자 단추) 학습 기록 CSV · 콘텐츠 목록 · 홈으로
+    b('처음부터 다시', async () => { $('ov-done').hidden = true; await game.start(mode.id); });
     for (const m of Object.values(MODES)) if (m.id !== mode.id) b(`${m.name_ko} 모드로 시작`, async () => { $('ov-done').hidden = true; await game.start(m.id); });
     const sid = [...((game.view && game.view.completed) || [])].reverse().map((id) => game.nodeOf(id)).find((n) => n && n.anatomical_id && /^(ana|cv|reg)\./.test(n.anatomical_id));
     if (sid) b('관련 구조 탐색', () => { location.href = `explorer.html?scene=atlas&focus=${encodeURIComponent(sid.anatomical_id)}&mode=ghost`; });
     b('3D 자유 탐색', () => { $('ov-done').hidden = true; });
-    b('학습 기록 CSV', () => $('btn-csv').click());
-    b('콘텐츠 목록', () => { location.href = 'index.html#/library'; });
-    b('홈으로', () => { location.href = 'index.html#/home'; });
+    const sp = document.createElement('span'); sp.className = 'dn-fill'; box.appendChild(sp);
+    b('학습 기록 CSV', () => $('btn-csv').click(), 'ghost');
+    b('콘텐츠 목록', () => { location.href = 'index.html#/library'; }, 'ghost');
+    b('홈으로', () => { location.href = 'index.html#/home'; }, 'ghost');
+    // 다음 행동 상자: 오답이 있으면 [오답만 다시 풀기], 없으면 다음 모드 하나
+    const nb = document.querySelector('#done-next .dn-nb'); for (const x of nb.querySelectorAll('.dn-go')) x.remove();
+    const wr = Object.keys((game.view && game.view.wrong_nodes) || {}).length;
+    const nextMode = { guide: 'memory', memory: 'reasoning' }[mode.id];
+    if (!wr && nextMode && MODES[nextMode]) { const x = document.createElement('button'); x.type = 'button'; x.className = 'primary dn-go'; x.textContent = `${MODES[nextMode].name_ko} 모드로 시작`; x.addEventListener('click', async () => { $('ov-done').hidden = true; await game.start(nextMode); }); nb.appendChild(x); }
   }
 
   // 콘텐츠 목록
@@ -417,6 +425,13 @@ async function boot() {
   if ((readAtlas().settings || {}).reducedMotion) { $('opt-reduced').checked = true; game.setOption('reducedMotion', true); }
   mode.all = Object.fromEntries(Object.values(MODES).map((m) => [m.id, m.name_ko]));
   engine.hideMicroLabels = () => mode.id !== 'guide' && game.state !== 'completed';
+  // V3: 위 막대 단추 아이콘, 출처 줄은 한 줄(누르면 전문)
+  for (const [id, ic] of [['btn-pause', 'pause'], ['btn-settings', 'settings'], ['tg-stats', 'info'], ['tg-flow', 'list']]) { const b = $(id); if (b && !b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', icon(ic, 's16')); }
+  if ($('pl-back') && $('pl-back').textContent.trim() === '←') $('pl-back').innerHTML = icon('back');
+  { const c = $('credits'); c.title = '눌러서 출처 전문 보기'; c.setAttribute('role', 'button'); c.tabIndex = 0; const t = () => c.classList.toggle('full'); c.addEventListener('click', t); c.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); t(); } }); }
+  // V3: 일시정지 창의 학습 종료, 개발자 링크는 로컬 개발에서만
+  if ($('btn-pause-end')) $('btn-pause-end').addEventListener('click', () => $('btn-end').click());
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) for (const a of document.querySelectorAll('.dev-only')) a.hidden = true;
   const mechHud = createMechanismHud({ game, engine, mode });
   const journey = createJourneyUi({ game, engine, mode, session });
   const dock = createPanelDock({ mechHud });

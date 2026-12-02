@@ -24,6 +24,9 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
   let minPx = 10;
   let selected = null;
   let hover = null;
+  // V3 Atlas: 선택 구조는 원(점선 아님)·점·꺾인 지시선 + 이름표(이름 + 영문). setPin(true)일 때만(Play는 쓰지 않음)
+  let pinMode = false;
+  let pinEl = null;
   const v = new THREE.Vector3();
   const camPos = new THREE.Vector3();
   const sz = new THREE.Vector3();
@@ -47,7 +50,7 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
     const s = anatomy.get(id);
     const t = text(s);
     if (item.text !== t) {
-      item.el.textContent = t;
+      if (pinMode && t.includes(' · ')) { const [a, ...b] = t.split(' · '); item.el.textContent = ''; const x = document.createElement('b'); x.textContent = a; const y = document.createElement('i'); y.textContent = b.join(' · '); item.el.append(x, y); } else item.el.textContent = t;
       item.text = t;
       item.w = item.el.offsetWidth;
       item.h = item.el.offsetHeight;
@@ -105,7 +108,10 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
     const shown = new Set();
     for (const it of items) {
       const item = element(it.id);
-      const r = { x: it.x - item.w / 2, y: it.y - item.h - 6, w: item.w, h: item.h };
+      const pin = pinMode && it.id === selected;
+      const r = pin ? { x: it.x + 70, y: it.y - 80 - item.h / 2, w: item.w, h: item.h } : { x: it.x - item.w / 2, y: it.y - item.h - 6, w: item.w, h: item.h };
+      if (pin && r.x + r.w > W - 2) r.x = it.x - 70 - r.w;
+      if (pin && r.y < 2) r.y = 2;
       if (r.x < 2) r.x = 2;
       if (r.x + r.w > W - 2) r.x = W - 2 - r.w;
       const hit = placed.some((p) => r.x < p.x + p.w + 4 && r.x + r.w + 4 > p.x && r.y < p.y + p.h + 2 && r.y + r.h + 2 > p.y);
@@ -114,15 +120,27 @@ export function createAnatomyLabels({ container, camera, anatomy }) {
       shown.add(it.id);
       item.el.style.transform = `translate(${Math.round(r.x)}px, ${Math.round(r.y)}px)`;
       item.el.classList.toggle('sel', it.id === selected);
+      item.el.classList.toggle('pinned', pin);
+      if (pin) placePin(it.x, it.y, r);
       item.el.classList.toggle('hov', it.id === hover && it.id !== selected);
       item.el.classList.toggle('occ', occluded.has(it.id) && it.id !== selected);
     }
     for (const [id, item] of els) item.el.hidden = !shown.has(id);
+    if (pinEl) pinEl.hidden = !(pinMode && selected && shown.has(selected));
     return shown.size;
+  }
+
+  function placePin(x, y, r) {
+    if (!pinEl) { pinEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); pinEl.setAttribute('class', 'a-pin'); pinEl.setAttribute('aria-hidden', 'true'); pinEl.innerHTML = '<circle class="ring" r="13"/><circle class="core" r="4"/><path/>'; layer.prepend(pinEl); }
+    const lx = r.x > x ? r.x : r.x + r.w; const ly = r.y + r.h / 2; const kx = r.x > x ? lx - 22 : lx + 22;
+    pinEl.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    const dx = kx - x; const dy = ly - y; const L = Math.hypot(dx, dy) || 1;
+    pinEl.querySelector('path').setAttribute('d', `M${(dx / L) * 14} ${(dy / L) * 14} L${dx} ${dy} H${lx - x}`);
   }
 
   return {
     update,
+    setPin(on) { pinMode = !!on; for (const item of els.values()) item.text = ''; },
     setMode(m) { mode = m; },
     setScope(s) { scope = s; },
     setMajor(list) { major = new Set(list || []); },

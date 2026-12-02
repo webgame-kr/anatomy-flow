@@ -591,3 +591,9 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **장면 기록:** 장면을 불러오거나 바꾸는 코드를 더하면 `scene-status`에 시작·완료·실패를 남긴다. 실패는 원인 코드로 나누고 느림과 섞지 않는다. 화면을 검게 덮지 말고 `engine.veil`(직전 그림 유지)을 쓴다.
 - **좁은 화면:** 상세 패널은 `panel-dock.js`의 탭에 넣고 하나만 연다. Atlas 도구는 기본과 고급(adv)으로 나눈다. 같은 동작을 두 곳에 두지 않는다.
 - **테스트:** `node tools/validation/cdp-journey.mjs http://localhost:8771/ <out> 390,1280`(43×2), `tests/cue-trace.js`, leaks(도착·질문 두 때). 시험이 오래 걸리므로 작은 수정마다 전체를 돌리지 말고 닿는 묶음만 돌린 뒤 끝에 한 번 전체를 돌린다.
+
+## UI 개편 V3 (2026-12-02 진행 중)
+- **기준:** `docs/ui-redesign.md`(기획서)와 디자인 캔버스 V3 시안. 단계마다 사용자 확인을 받고 다음 단계로 간다. 커밋은 사용자가 말할 때만.
+- **토큰:** 기획서 이름(`--accent`, `--d-hud`, `--fs-21`, `--font-mono` …)은 `css/tokens.css`에 있다. 기존 이름(`--c-*`, `--b-*`)은 남겨 두고, 새 CSS는 기획서 이름만 쓴다. 경로는 기획서의 `src/styles/`가 아니라 기존 `css/`를 쓴다.
+- **글꼴:** `assets/fonts/`(Pretendard 한글 서브셋, IBM Plex Mono 400·500·600, OFL, `assets/licenses/fonts.md`). 외부 CDN에서 불러오지 않는다.
+- **결정(사용자):** 질문 글자 21px(`--fs-21`), 왼쪽 메뉴 72px(`--rail`, 펼침 208px).

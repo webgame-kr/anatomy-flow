@@ -114,14 +114,18 @@ export function createJourneyUi({ game, engine, mode, session }) {
       box.append(b);
     }
     // 구조 다시 보기
-    document.querySelectorAll('#done-review li').forEach((li, i) => {
-      const n = game.nodeOf(v.completed[i]);
+    // V3: 단계 카드가 다시 그려질 때마다(단계 정보는 늦게 온다) 줄마다 [3D]
+    const looks = () => document.querySelectorAll('#done-review li[data-node]').forEach((li) => {
+      if (li.querySelector('.look')) return;
+      const n = game.nodeOf(li.dataset.node);
       if (!n || !n.anatomical_id) return;
-      const b = el('button', 'look', '3D로 보기');
+      const b = el('button', 'look', '3D');
+      b.setAttribute('aria-label', `${n.name_ko || n.ko} 3D로 보기`);
       b.type = 'button';
       b.addEventListener('click', async () => { backBar(`${n.name_ko || n.ko}`); await engine.director.lookAt(n.anatomical_id); });
       li.append(b);
     });
+    looks(); game.onDoneRows = looks;
     const wrong = Object.keys(v.wrong_nodes || {});
     const rb = $('btn-review');
     rb.hidden = !wrong.length;

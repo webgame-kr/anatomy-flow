@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/explorer.css">
   <link rel="stylesheet" href="css/atlas.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/atlas-skin.css">
   <script type="importmap">
@@ -36,7 +37,9 @@
       <a href="explorer.html" aria-current="page">Atlas</a>
       <a href="play.html" id="nav-learn">학습</a>
     </nav>
+    <h1 class="at-title">해부학 Atlas</h1>
     <div class="search at-search" role="search">
+      <svg class="ui-ic s16 at-q" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><kbd class="ui-kbd at-kbd" aria-hidden="true">/</kbd>
       <input id="search" type="search" placeholder="구조·조직·세포·기전 검색 (예: 허파, femur, 사구체, FMA7088)" autocomplete="off" aria-label="통합 해부학 검색" aria-controls="search-results" aria-autocomplete="list">
       <ul id="search-results" class="results at-results" role="listbox" aria-label="검색 결과"></ul>
     </div>
@@ -95,7 +98,8 @@
         <button role="tab" id="lt-micro" aria-selected="false" aria-controls="lp-micro">미세·DB</button>
       </div>
       <section id="lp-systems" role="tabpanel" aria-labelledby="lt-systems">
-        <p class="pane-note">계통을 켜고 끄거나 펼쳐서 하위 구조를 고르세요. 오른쪽 숫자는 구조 수입니다.</p>
+        <div class="lt-sum"><span id="lt-count"></span><button type="button" id="lt-allon" title="대체 표면을 뺀 모든 계통을 켭니다">모두 켜기</button></div>
+        <p class="pane-note sr-only">계통을 켜고 끄거나 펼쳐서 하위 구조를 고르세요. 오른쪽 숫자는 구조 수입니다.</p>
         <div id="layers" class="layers"></div>
       </section>
       <section id="lp-presets" role="tabpanel" aria-labelledby="lt-presets" hidden>

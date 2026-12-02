@@ -508,7 +508,17 @@ export function createAtlasUI({ E, state, learning, log, renderInfo, renderLayer
     const b = $('mode-banner');
     clearTimeout(bannerTimer);
     b.hidden = !text;
-    if (text) b.textContent = text;
+    if (text) {
+      // V3: '장기 집중' 안내는 점 + 굵은 머리말 + [해제]
+      const m = /^장기 집중[:·]?\s*(.*?)(?:\s*—\s*전체 복원으로 해제)?$/.exec(text);
+      if (m) {
+        b.innerHTML = ''; b.classList.add('focus');
+        const rest = m[1].replace(/^[^·]*·\s*/, '').replace(/^관련 혈관·신경 \d+개 강조\((.*)\)$/, (x, n) => `${n.split(', ').join('·')} 함께 강조`);
+        const t = document.createElement('span'); t.innerHTML = '<b>장기 집중</b>'; t.append(` · ${rest}`);
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '해제'; x.addEventListener('click', () => document.getElementById('a-restore').click());
+        b.append(t, x);
+      } else { b.classList.remove('focus'); b.textContent = text; }
+    }
     if (text && ms) bannerTimer = setTimeout(() => { b.hidden = true; }, ms);
   }
   function busy(on) { $('ex-loading').hidden = !on; }

@@ -62,8 +62,8 @@ export function createAtlasShell({ E }) {
   }
   // ---------- 이전 위치 ----------
   const back = document.createElement('button');
-  back.type = 'button'; back.id = 'at-back'; back.className = 'at-back'; back.textContent = '← 이전 위치'; back.hidden = true;
-  view.appendChild(back);
+  back.type = 'button'; back.id = 'at-back'; back.className = 'at-back'; back.innerHTML = '<svg class="ui-ic s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전 위치'; back.hidden = true;
+  document.getElementById('ex-right').prepend(back);   // V3: 정보 패널 맨 위
   back.addEventListener('click', () => E.atlas.back());
   const paintBack = () => { const n = E.state.navCount(); back.hidden = !n || !!(E.quiz && E.quiz.active); };
   E.state.onNav(paintBack);

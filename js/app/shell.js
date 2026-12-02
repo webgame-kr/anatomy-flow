@@ -17,7 +17,10 @@ export function mountShell({ current, onSearch = null }) {
     rail = document.createElement('nav'); rail.id = 'nf-rail'; rail.className = 'nf-rail'; rail.setAttribute('aria-label', '주 메뉴');
     const bottom = document.createElement('nav'); bottom.id = 'nf-bottom'; bottom.className = 'nf-bottom'; bottom.setAttribute('aria-label', '아래 메뉴');
     document.body.prepend(rail); document.body.append(bottom);
-    rail.innerHTML = `<button class="nf-fold" type="button" aria-label="메뉴 펼치기" aria-expanded="false">${svg('fold')}<span>${MARK}NURSE FLOW</span></button><button class="nf-find" type="button">${svg('find')}<span>검색</span><kbd>Ctrl K</kbd></button>${NAV.map(([k, n, h]) => `<a data-k="${k}" href="${h}" title="${n}">${svg(k)}<span>${n}</span></a>`).join('')}`;
+    // V3: 로고(NF, 누르면 펼치기) · 검색 · 구분선 · 홈 · Atlas · 기전 학습 · 문제 풀이 · 오답 노트 · 학습 기록 · (아래) 설정
+    const short = (n) => n.replace('해부학 ', '');
+    const link = ([k, n, h]) => `<a data-k="${k}" href="${h}" title="${n}">${svg(k)}<span>${short(n)}</span></a>`;
+    rail.innerHTML = `<button class="nf-fold" type="button" aria-label="메뉴 펼치기" aria-expanded="false"><span class="nf-logo" aria-hidden="true">NF</span><span class="nf-name">NURSE FLOW</span></button><button class="nf-find" type="button">${svg('find')}<span>검색</span><kbd>Ctrl K</kbd></button><span class="nf-sep" aria-hidden="true"></span>${NAV.filter((x) => x[0] !== 'settings').map(link).join('')}<span class="nf-grow" aria-hidden="true"></span>${link(NAV.find((x) => x[0] === 'settings'))}`;
     bottom.innerHTML = BOTTOM.map((k) => { const x = NAV.find((y) => y[0] === k); return `<a data-k="${k}" href="${x[2]}">${svg(k)}<span>${x[1].replace('해부학 ', '').replace('기전 ', '').replace('학습 기록', '기록').replace(' 노트', '')}</span></a>`; }).join('');
     const fold = rail.querySelector('.nf-fold');
     const open = (on) => { document.body.classList.toggle('rail-open', on); fold.setAttribute('aria-expanded', String(on)); fold.setAttribute('aria-label', on ? '메뉴 접기' : '메뉴 펼치기'); window.dispatchEvent(new Event('resize')); };

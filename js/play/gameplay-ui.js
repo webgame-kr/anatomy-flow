@@ -146,8 +146,17 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     box.innerHTML = '';
     const chip = (cls, k, t) => { const s = el('span', `cue ${cls}`); s.append(el('b', '', k)); if (t) s.append(document.createTextNode(` ${t}`)); box.append(s); };
     if (arriving) {
-      if (game.phase === 'intro') chip('at', '시작', '전신에서 학습할 곳으로 이동합니다'); else chip('at', '도착', said(game.lastExplain));
-      const b = el('button', 'cue-next', '다음 문제 ▸'); b.type = 'button'; b.title = '바로 입력해도 다음 문제로 넘어갑니다'; b.addEventListener('click', () => game.showQuestion()); box.append(b);
+      const b = el('button', 'cue-next', '다음 문제'); b.type = 'button'; b.title = '바로 입력해도 다음 문제로 넘어갑니다'; b.addEventListener('click', () => game.showQuestion());
+      b.insertAdjacentHTML('beforeend', '<svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+      if (game.phase === 'intro') { chip('at', '시작', '전신에서 학습할 곳으로 이동합니다'); box.append(b); return; }
+      // V3 정답 상태: 방금 맞힌 구조(이미 배운 이름만)와 설명
+      const n = game.lastExplain; const en = n.name_en || n.en || '';
+      const card = el('div', 'q-right');
+      card.innerHTML = '<span class="qr-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+      const t = el('div', 'qr-t'); t.append(el('span', 'qr-k', '정답 · 도착')); const nm = el('span', 'qr-n'); nm.append(el('b', '', said(n))); if (en && en !== said(n)) nm.append(el('i', '', en)); t.append(nm); card.append(t);
+      box.append(card);
+      if (n.explanation) box.append(el('p', 'qr-x', n.explanation));
+      const row = el('div', 'qr-b'); b.classList.add('primary'); row.append(b); box.append(row);
       return;
     }
     if (!v || !v.candidates.length || !engine.director || !engine.director.active) return;
@@ -203,12 +212,15 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     $('btn-reveal').hidden = mode.id === 'guide';
     $('btn-reveal').disabled = !canType;
     $('btn-pause').disabled = !['waiting_input', 'waiting_choice', 'transitioning', 'paused'].includes(s);
-    $('btn-pause').textContent = s === 'paused' ? '계속하기' : '일시정지';
+    // V3: 아이콘 + 글자(일시정지 ↔ 계속하기)
+    $('btn-pause').innerHTML = s === 'paused' ? '<svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>계속하기' : '<svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>일시정지';
+    $('btn-pause').setAttribute('aria-pressed', String(s === 'paused'));
     $('btn-end').disabled = !['waiting_input', 'waiting_choice', 'transitioning', 'paused', 'error'].includes(s);
     const status = { checking: '판정 중…', transitioning: '이동 중…', loading: '불러오는 중…', paused: '일시정지' }[s];
     $('pl-status').hidden = !status;
-    $('pl-status').textContent = status || '';
+    if (!(document.body.classList.contains('booting') && s === 'loading')) $('pl-status').textContent = status || '';   // 처음 불러오는 동안은 안내 창(V3) 글자를 둔다
     $('ov-pause').hidden = s !== 'paused';
+    if (s === 'paused' && $('pause-step')) $('pause-step').textContent = $('pl-loc').textContent ? `지금 위치: ${$('pl-loc').textContent.replace(/^·\s*/, '')}` : '';
     const err = s === 'error';
     $('ov-error').hidden = !err;
     if (err) {
@@ -232,37 +244,62 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
   }
 
   function showDone(rec, status) {
+    // V3 결과: 머리(완료·제목·모드·시간) · 다음 행동(오답) · 요약 띠(정답률 원 + 숫자) · 단계별 복습 카드 · 아래 고정 단추
     const v = game.view;
     const lesson = game.lesson;
+    const title = lesson.title.replace(/ \(생리 상태.*?\)$/, '');
     $('ov-done').hidden = false;
-    $('done-title').textContent = status === 'quit' ? '학습 종료 (미완료)' : `학습 완료: ${lesson.title.replace(/ \(생리 상태.*?\)$/, '')}`;
+    $('done-title').textContent = status === 'quit' ? `학습 종료 (미완료): ${title}` : title;
+    $('done-badge').classList.toggle('quit', status === 'quit');
+    $('done-badge').querySelector('span').textContent = status === 'quit' ? '중간 종료' : '학습 완료';
+    const r = rec || {};
+    $('done-meta').innerHTML = '';
+    $('done-meta').append(`${mode.info.name_ko} 모드 · 학습 시간 `, el('b', 'ui-mono', fmtTime(r.active_learning_time || session.activeSeconds())), ' (일시정지 제외)');
+    const acc = Math.max(0, Math.min(100, Number(r.accuracy ?? 0)));
+    $('done-ring').innerHTML = `<svg viewBox="0 0 120 120" role="img" aria-label="정답률 ${acc}%"><circle cx="60" cy="60" r="50" class="tr"/><circle cx="60" cy="60" r="50" class="fg" stroke-dasharray="${(acc / 100) * 314.16} 314.16" transform="rotate(-90 60 60)"/></svg><span><b class="ui-mono">${acc}</b><small>정답률 %</small></span>`;
     const kv = $('done-kv');
     kv.innerHTML = '';
-    const r = rec || {};
     const rows = [
-      ['기전', lesson.title.replace(/ \(생리 상태.*?\)$/, '')],
-      ['완료 여부', status === 'quit' ? '중간 종료' : (v.end_reason === 'goal' ? '완료' : v.end_reason)],
-      ['학습 모드', mode.info.name_ko],
-      ['총 학습 시간', `${fmtTime(r.active_learning_time || session.activeSeconds())} (일시정지 제외)`],
-      ['정답률', `${r.accuracy ?? 0}% (정답 ${v.correct} / 전체 제출 ${v.correct + v.wrong})`],
-      ['첫 시도 정답률', `${r.first_attempt_accuracy ?? v.first_accuracy}% (${v.first_correct} / ${v.questions}문제)`],
-      ['오답 횟수', String(v.wrong)],
-      ['힌트 사용', `${v.hints}회`],
-      ['학습한 구조', `${v.completed.length}개`],
+      ['제출', `${v.correct} / ${v.correct + v.wrong}`, '', '정답 / 전체'],
+      ['첫 시도 정답률', String(r.first_attempt_accuracy ?? v.first_accuracy), '%', `${v.first_correct} / ${v.questions}문제`],
+      ['오답', String(v.wrong), '회', ''],
+      ['힌트 사용', String(v.hints), '회', ''],
+      ['학습한 구조', String(v.completed.length), '개', ''],
     ];
-    for (const [k, val] of rows) kv.append(el('dt', '', k), el('dd', '', val));
+    for (const [k, val, u, sub] of rows) { const d = el('div', 'dn-st'); const dd = el('dd'); dd.append(el('b', 'ui-mono', val)); if (u) dd.append(el('small', '', u)); d.append(el('dt', '', k), dd); if (sub) d.append(el('p', '', sub)); kv.append(d); }
     const wrong = Object.keys(v.wrong_nodes || {}).map((id) => game.nodeOf(id)).filter(Boolean).map(nameOf);
-    $('done-wrong').textContent = wrong.length ? wrong.join(', ') : '없음';
-    const ol = $('done-review');
-    ol.innerHTML = '';
-    for (const id of v.completed) {
-      const n = game.nodeOf(id);
-      if (!n) continue;
-      const li = el('li');
-      li.append(el('b', '', `${nameOf(n)} `), el('span', 'muted', `${n.name_en || n.en || ''} `), badge(n.verification_status));
-      if (n.explanation) li.append(el('div', '', n.explanation));
-      ol.appendChild(li);
-    }
+    $('done-wrong').textContent = wrong.length ? `${wrong.length}개: ${wrong.join(', ')}` : '없음';
+    $('done-next').classList.toggle('warn', !!wrong.length);
+    const box = $('done-review');
+    const row = (id) => {
+      const n = game.nodeOf(id); if (!n) return null;
+      const li = el('li'); li.dataset.node = id;
+      li.innerHTML = '<span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+      const t = el('div', 'tx'); const h = el('div', 'nm'); h.append(el('b', '', nameOf(n)));
+      const en = n.name_en || n.en || ''; if (en && en !== nameOf(n)) h.append(el('i', '', en));
+      h.append(badge(n.verification_status)); t.append(h);
+      if (n.explanation) t.append(el('p', '', n.explanation));
+      li.append(t); return li;
+    };
+    const draw = (groups) => {
+      box.innerHTML = '';
+      const done = v.completed.filter((id) => game.nodeOf(id));
+      const used = new Set();
+      const cards = (groups || []).map((g, gi) => ({ name: g.name, no: gi + 1, ids: done.filter((id) => g.nodes.includes(id)), total: g.nodes.length })).filter((c) => c.ids.length);
+      for (const c of cards) for (const id of c.ids) used.add(id);
+      const rest = done.filter((id) => !used.has(id));
+      if (rest.length) cards.push({ name: cards.length ? '그 밖의 구조' : '학습한 구조', no: cards.length + 1, ids: rest, total: rest.length });
+      box.classList.toggle('one', cards.length === 1);
+      for (const c of cards) {
+        const sec = el('section', 'dn-card'); const hd = el('header');
+        hd.append(el('span', 'no ui-mono', String(c.no).padStart(2, '0')), el('b', '', c.name), el('span', 'ui-tag ok', `${c.ids.length} / ${c.total}`));
+        const ol = el('ol'); for (const id of c.ids) { const li = row(id); if (li) ol.append(li); }
+        sec.append(hd, ol); box.append(sec);
+      }
+      if (game.onDoneRows) game.onDoneRows();
+    };
+    draw(null);
+    fetch('content/hud/lessons.json').then((x) => x.json()).then((d) => { const h = d.lessons[lesson.id]; if (h && h.groups.length && !$('ov-done').hidden) draw(h.groups); }).catch(() => {});
     $('done-save').textContent = rec ? (rec.saved ? '학습 기록을 이 브라우저(LocalStorage)에 저장했습니다.' : `기록을 저장하지 못했습니다: ${rec.saveError || ''}`) : '기록을 계산하지 못했습니다.';
   }
 
