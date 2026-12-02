@@ -22,7 +22,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   let hints = [];               // 이번 문제의 힌트
   let lastMs = { submit: 0, arrive: 0 };
   let physiology = null;        // STEP 04-C: Python 생리 상태 스냅샷 (표시용. 기준은 Python)
-  const options = { cameraMode: 'auto', reducedMotion: false, cameraSpeed: 1, actorSpeed: 1, showPath: false , cinematic: 'full'};
+  const options = { cameraMode: 'auto', reducedMotion: false, cameraSpeed: 1, actorSpeed: 1, showPath: false , cinematic: 'full', autoNext: false };
   // STEP 06-B 연출: 실패·시간 초과여도 학습은 진행한다
   const director = engine.director;
   const useDir = () => !!director && !director.off && director.active;
@@ -422,6 +422,7 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
   // phase: 'arrival' = 도착 장면과 해설, 'question' = 다음 문항과 그 단서 장면. 판정·진행과 무관한 표시 상태다
   let phase = 'question';
   let cueNo = 0;
+  let arrival = null; // 도착 연출(카메라) 작업. 다음 문항 연출은 이것이 끝난 뒤에 시작한다
   // now = 사용자가 기다리지 않고 넘어감(입력 시작·단추). 아니면 단서 장면이 바뀌기 시작한 뒤에 문항 글을 보인다
   async function showQuestion(now = true) {
     const my = ++cueNo;
@@ -430,6 +431,8 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     if (!view || !['waiting_input', 'waiting_choice'].includes(sm.state)) return;
     const cands = view.candidates.map((c) => nodeOf(c.node)).filter(Boolean);
     const cur = view.current ? nodeOf(view.current) : null;
+    // [다음 문제]를 도착 연출 도중에 눌러도 두 카메라 연출이 겹치지 않게, 도착 연출을 잠깐(최대 1.5초) 기다린다
+    if (arrival) { await Promise.race([arrival, new Promise((r) => setTimeout(r, 1500))]); if (my !== cueNo || !['waiting_input', 'waiting_choice'].includes(sm.state)) return; }
     if (director) director.setAskMode(mode.id);
     const job = direct((d) => d.ask({ cands, current: cur, hide: !mode.highlightNext() }), 9000);
     if (!now) { await Promise.race([job, new Promise((r) => setTimeout(r, options.cinematic === 'simple' || options.reducedMotion ? 260 : 620))]); toQ(); }
@@ -441,12 +444,14 @@ export function createGameplayController({ engine, session, mode, log, onUpdate 
     phase = 'arrival';
     const quick = options.cinematic === 'simple' || options.reducedMotion;
     const t0 = performance.now();
-    await Promise.race([direct((d) => d.arrived({ node })), new Promise((r) => setTimeout(r, quick ? 800 : 6500))]);
+    const job = arrival = Promise.race([direct((d) => d.arrived({ node })), new Promise((r) => setTimeout(r, quick ? 800 : 6500))]);
+    await job; if (arrival === job) arrival = null;
     const hold = (quick ? 450 : 1500) / Math.max(1, options.cameraSpeed || 1);
     await new Promise((r) => setTimeout(r, Math.max(quick ? 60 : 500, hold - (performance.now() - t0) * 0.35)));
     await unpaused(no);
     if (!session.isCurrent(no) || my !== cueNo) return;
-    showQuestion(false);
+    // 기본: 정답 설명을 읽을 때까지 기다린다([다음 문제]·Enter·입력 시작). 설정에서 자동 넘김을 켜면 예전처럼 넘어간다
+    if (options.autoNext) showQuestion(false);
   }
 
   // 지금 노드 + 모드별 해설 (STEP 07 variants)

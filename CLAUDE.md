@@ -587,6 +587,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 ## 질문 단서와 장면 복구 (2026-12-02)
 - **질문과 도착을 나눈다:** 도착 장면은 `nodes.*.shots`, 질문 장면은 `asks`(next·here·mechanism, 모드별 값 가능). 원본은 `make_cinema.py`의 ASK·ASK_DEFAULT·ASK_SHOT이다. 새 콘텐츠는 종류를 확인한다. 질문 장면에 정답이나 도착 설명을 넣지 않는다.
 - **단계:** `game.phase`(intro·arrival·question)는 표시 상태다. 판정·상태 기계와 섞지 않는다. 입력은 언제나 받고, 입력을 시작하면 질문으로 넘어간다.
+- **정답 설명은 사용자가 넘길 때까지 둔다 (2026-12-03):** 도착(arrival)에서 자동으로 질문으로 넘어가지 않는다. [다음 문제]·빈 입력 Enter·입력 시작으로 넘어간다. 자동 넘김은 설정 `opt-autonext`(`options.autoNext`, `nurseflow.play.autonext`)를 켰을 때만. 다음 문항 연출은 도착 연출이 끝난 뒤(최대 1.5초 기다림)에 시작해 두 카메라가 겹치지 않게 한다. 시험은 `showQuestion(false)`로 넘긴다.
 - **방향 화살:** Edge의 `path_id`가 있을 때만 그린다. 추론 모드에서는 다음 위치를 가리키지 않는다.
 - **장면 기록:** 장면을 불러오거나 바꾸는 코드를 더하면 `scene-status`에 시작·완료·실패를 남긴다. 실패는 원인 코드로 나누고 느림과 섞지 않는다. 화면을 검게 덮지 말고 `engine.veil`(직전 그림 유지)을 쓴다.
 - **좁은 화면:** 상세 패널은 `panel-dock.js`의 탭에 넣고 하나만 연다. Atlas 도구는 기본과 고급(adv)으로 나눈다. 같은 동작을 두 곳에 두지 않는다.

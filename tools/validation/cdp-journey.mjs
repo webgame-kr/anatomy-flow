@@ -44,8 +44,9 @@ async function submit(text) {
 }
 let doc = null;
 const answerOf = (id) => { const n = doc.nodes.find((x) => x.node_id === id); return (n.accepted_answers || [n.name_ko]).find((a) => /[가-힣]/.test(a)) || (n.accepted_answers || [n.name_ko])[0]; };
-async function solve() { const a = await info(); const r = await submit(answerOf(a.node)); if (!r.ok) return { ...a, fail: r.why }; await until(`${G}.state==='completed'||(${G}.view.completed.length>${a.done}&&${waiting})`, 45000); return a; }
-const question = async (ms = 9000) => until(`${G}.state==='completed'||(${G}.phase==='question'&&${waiting}&&!window.__play.engine.camera.animating)`, ms);
+async function solve() { const a = await info(); const r = await submit(answerOf(a.node)); if (!r.ok) return { ...a, fail: r.why }; await until(`${G}.state==='completed'||(${G}.view.completed.length>${a.done}&&${waiting})`, 45000); await until(`${G}.phase==='arrival'||${G}.state==='completed'`, 15000); return a; }
+// 정답 설명은 사용자가 넘길 때까지 남는다(기본). solve()가 정답 설명(arrival)까지 기다리고, question()이 [다음 문제]와 같은 동작으로 넘긴다
+const question = async (ms = 9000) => { await until(`${G}.state==='completed'||${waiting}`, ms); await ev(`${G}.phase==='arrival'?${G}.showQuestion(false).then(()=>1):1`); return until(`${G}.state==='completed'||(${G}.phase==='question'&&${waiting}&&!window.__play.engine.camera.animating)`, ms); };
 
 async function run(width) {
   W = width; mobile = width < 700; H = mobile ? 844 : 800; shotNo = 0; log = [];

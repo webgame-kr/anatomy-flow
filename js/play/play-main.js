@@ -148,6 +148,10 @@ async function boot() {
   });
   $('opt-camera').addEventListener('change', (ev) => game.setOption('cameraMode', ev.target.value));
   $('opt-reduced').addEventListener('change', (ev) => game.setOption('reducedMotion', ev.target.checked));
+  // 정답 뒤 자동 넘김(기본 꺼짐: 설명을 읽고 직접 넘긴다)
+  const NEXT_KEY = 'nurseflow.play.autonext';
+  $('opt-autonext').addEventListener('change', (ev) => { game.setOption('autoNext', ev.target.checked); try { localStorage.setItem(NEXT_KEY, ev.target.checked ? '1' : '0'); } catch (err) { /* 저장 못 해도 됨 */ } });
+  try { if (localStorage.getItem(NEXT_KEY) === '1') { $('opt-autonext').checked = true; game.setOption('autoNext', true); } } catch (err) { /* 없음 */ }
   // STEP 06-B 화면 방식(시작 화면): 이 브라우저에 기억한다
   const PACE_KEY = 'nurseflow.play.pace';
   const setPace = (v) => {
