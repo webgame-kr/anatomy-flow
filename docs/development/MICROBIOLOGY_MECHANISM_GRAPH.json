@@ -1,0 +1,2463 @@
+{
+ "generated_by": "tools/content/pharm/make_step08_reports.py",
+ "date": "2026-12-02",
+ "note": "강의자료(R.MI·R.M·R.P13)에서 등록한 미생물·항균제 계열·표적과 개념 모형의 연결. 약물–미생물 연결은 자료에 함께 적힌 것(LISTED_AGAINST)이며 감수성 판정이 아니다.",
+ "biosecurity": "구조·질병·숙주 반응의 개념 교육만 다룬다. 배양·증식 조건·실험 절차·내성 유도·유전자 조작은 다루지 않는다.",
+ "counts": {
+  "nodes": 183,
+  "edges": 198
+ },
+ "nodes": [
+  {
+   "id": "mic.gram_positive_coccus",
+   "type": "concept_model",
+   "label": "그람양성 알균(개념)"
+  },
+  {
+   "id": "mic.gram_negative_bacillus",
+   "type": "concept_model",
+   "label": "그람음성 막대균(개념)"
+  },
+  {
+   "id": "mic.enveloped_virus",
+   "type": "concept_model",
+   "label": "외피 바이러스(개념)"
+  },
+  {
+   "id": "mic.nonenveloped_virus",
+   "type": "concept_model",
+   "label": "외피 없는 바이러스(개념)"
+  },
+  {
+   "id": "mic.yeast",
+   "type": "concept_model",
+   "label": "효모형 진균(개념)"
+  },
+  {
+   "id": "mo.staphylococcus_aureus",
+   "type": "bacterium",
+   "label": "황색포도알균"
+  },
+  {
+   "id": "drug.nafcillin",
+   "type": "drug",
+   "label": "nafcillin"
+  },
+  {
+   "id": "drug.vancomycin",
+   "type": "drug",
+   "label": "vancomycin"
+  },
+  {
+   "id": "drug.daptomycin",
+   "type": "drug",
+   "label": "daptomycin"
+  },
+  {
+   "id": "drug.linezolid",
+   "type": "drug",
+   "label": "linezolid"
+  },
+  {
+   "id": "drug.ceftaroline",
+   "type": "drug",
+   "label": "ceftaroline"
+  },
+  {
+   "id": "drug.cephalosporins",
+   "type": "drug",
+   "label": "cephalosporins"
+  },
+  {
+   "id": "drug.imipenem",
+   "type": "drug",
+   "label": "imipenem"
+  },
+  {
+   "id": "mo.staphylococcus_epidermidis",
+   "type": "bacterium",
+   "label": "표피포도알균"
+  },
+  {
+   "id": "mo.staphylococcus_haemolyticus",
+   "type": "bacterium",
+   "label": "Staphylococcus haemolyticus"
+  },
+  {
+   "id": "mo.staphylococcus_genus",
+   "type": "bacterium",
+   "label": "포도알균"
+  },
+  {
+   "id": "mo.enterococcus_faecium",
+   "type": "bacterium",
+   "label": "장알균"
+  },
+  {
+   "id": "mo.enterococcus_genus",
+   "type": "bacterium",
+   "label": "장알균"
+  },
+  {
+   "id": "drug.penicillin_g",
+   "type": "drug",
+   "label": "penicillin_g"
+  },
+  {
+   "id": "drug.ampicillin",
+   "type": "drug",
+   "label": "ampicillin"
+  },
+  {
+   "id": "drug.gentamicin",
+   "type": "drug",
+   "label": "gentamicin"
+  },
+  {
+   "id": "drug.streptomycin",
+   "type": "drug",
+   "label": "streptomycin"
+  },
+  {
+   "id": "drug.amoxicillin",
+   "type": "drug",
+   "label": "amoxicillin"
+  },
+  {
+   "id": "mo.streptococcus_pyogenes_group_a",
+   "type": "bacterium",
+   "label": "고름사슬알균, A군사슬알균"
+  },
+  {
+   "id": "drug.clindamycin",
+   "type": "drug",
+   "label": "clindamycin"
+  },
+  {
+   "id": "drug.penicillin_v",
+   "type": "drug",
+   "label": "penicillin_v"
+  },
+  {
+   "id": "mo.streptococcus_group_c_group_g",
+   "type": "bacterium",
+   "label": "Streptococcus group C / group G"
+  },
+  {
+   "id": "mo.streptococcus_agalactiae_group_b",
+   "type": "bacterium",
+   "label": "B군사슬알균"
+  },
+  {
+   "id": "mo.streptococcus_viridans_group",
+   "type": "bacterium",
+   "label": "스트렙토코쿠스 비리단스 군"
+  },
+  {
+   "id": "mo.streptococcus_bovis",
+   "type": "bacterium",
+   "label": "스트렙토코쿠스 보비스"
+  },
+  {
+   "id": "mo.streptococcus_anaerobic",
+   "type": "bacterium",
+   "label": "혐기성 사슬알균"
+  },
+  {
+   "id": "mo.streptococcus_pneumoniae",
+   "type": "bacterium",
+   "label": "폐렴사슬알균, 폐렴구균, 폐렴알균"
+  },
+  {
+   "id": "mo.streptococcus_genus",
+   "type": "bacterium",
+   "label": "사슬알균"
+  },
+  {
+   "id": "mo.neisseria_gonorrhoeae",
+   "type": "bacterium",
+   "label": "임균"
+  },
+  {
+   "id": "mo.neisseria_meningitidis",
+   "type": "bacterium",
+   "label": "수막염균"
+  },
+  {
+   "id": "drug.3_cephalosporin",
+   "type": "drug",
+   "label": "3_cephalosporin"
+  },
+  {
+   "id": "drug.chloramphenicol",
+   "type": "drug",
+   "label": "chloramphenicol"
+  },
+  {
+   "id": "drug.sulfonamide",
+   "type": "drug",
+   "label": "sulfonamide"
+  },
+  {
+   "id": "drug.fluoroquinolone",
+   "type": "drug",
+   "label": "fluoroquinolone"
+  },
+  {
+   "id": "mo.neisseria_genus",
+   "type": "bacterium",
+   "label": "Neisseria (genus)"
+  },
+  {
+   "id": "mo.clostridioides_clostridium_difficile",
+   "type": "bacterium",
+   "label": "클로스트리듐 디피실"
+  },
+  {
+   "id": "mo.clostridium_perfringens",
+   "type": "bacterium",
+   "label": "클로스트리듐 퍼프린젠스"
+  },
+  {
+   "id": "drug.metronidazole",
+   "type": "drug",
+   "label": "metronidazole"
+  },
+  {
+   "id": "mo.clostridium_tetani",
+   "type": "bacterium",
+   "label": "클로스트리듐 테타니"
+  },
+  {
+   "id": "drug.doxycycline",
+   "type": "drug",
+   "label": "doxycycline"
+  },
+  {
+   "id": "mo.clostridium_genus",
+   "type": "bacterium",
+   "label": "Clostridium (genus)"
+  },
+  {
+   "id": "mo.bacillus_genus",
+   "type": "bacterium",
+   "label": "Bacillus (genus)"
+  },
+  {
+   "id": "mo.corynebacterium_diphtheriae",
+   "type": "bacterium",
+   "label": "디프테리아균"
+  },
+  {
+   "id": "drug.erythromycin",
+   "type": "drug",
+   "label": "erythromycin"
+  },
+  {
+   "id": "mo.listeria_monocytogenes",
+   "type": "bacterium",
+   "label": "리스테리아 모노사이토제네스"
+  },
+  {
+   "id": "drug.trimethoprim_sulfamethoxazole",
+   "type": "drug",
+   "label": "trimethoprim_sulfamethoxazole"
+  },
+  {
+   "id": "mo.nocardia",
+   "type": "bacterium",
+   "label": "Nocardia"
+  },
+  {
+   "id": "mo.erysipelothrix",
+   "type": "bacterium",
+   "label": "Erysipelothrix"
+  },
+  {
+   "id": "mo.campylobacter_jejuni",
+   "type": "bacterium",
+   "label": "캄필로박터 제주니"
+  },
+  {
+   "id": "drug.azithromycin",
+   "type": "drug",
+   "label": "azithromycin"
+  },
+  {
+   "id": "mo.escherichia_coli",
+   "type": "bacterium",
+   "label": "대장균"
+  },
+  {
+   "id": "drug.cefotaxime",
+   "type": "drug",
+   "label": "cefotaxime"
+  },
+  {
+   "id": "drug.ceftazidime",
+   "type": "drug",
+   "label": "ceftazidime"
+  },
+  {
+   "id": "drug.cefepime",
+   "type": "drug",
+   "label": "cefepime"
+  },
+  {
+   "id": "drug.ceftriaxone",
+   "type": "drug",
+   "label": "ceftriaxone"
+  },
+  {
+   "id": "mo.enterobacter_species",
+   "type": "bacterium",
+   "label": "엔테로박터"
+  },
+  {
+   "id": "drug.meropenem",
+   "type": "drug",
+   "label": "meropenem"
+  },
+  {
+   "id": "mo.klebsiella_pneumoniae_klebsiella_species",
+   "type": "bacterium",
+   "label": "폐렴막대균, 클렙시엘라"
+  },
+  {
+   "id": "mo.proteus_incl_providencia_rettgeri_morganella_morganii",
+   "type": "bacterium",
+   "label": "인돌 양성 프로테우스"
+  },
+  {
+   "id": "mo.enterobacteriaceae",
+   "type": "bacterium",
+   "label": "장내세균"
+  },
+  {
+   "id": "mo.pseudomonas_aeruginosa",
+   "type": "bacterium",
+   "label": "녹농균"
+  },
+  {
+   "id": "drug.tobramycin",
+   "type": "drug",
+   "label": "tobramycin"
+  },
+  {
+   "id": "drug.doripenem",
+   "type": "drug",
+   "label": "doripenem"
+  },
+  {
+   "id": "drug.piperacillin_tazobactam",
+   "type": "drug",
+   "label": "piperacillin_tazobactam"
+  },
+  {
+   "id": "mo.acinetobacter_baumannii",
+   "type": "bacterium",
+   "label": "아시네토박터 바우마니"
+  },
+  {
+   "id": "mo.vibrio_cholerae",
+   "type": "bacterium",
+   "label": "콜레라균"
+  },
+  {
+   "id": "drug.tetracycline",
+   "type": "drug",
+   "label": "tetracycline"
+  },
+  {
+   "id": "mo.aeromonas",
+   "type": "bacterium",
+   "label": "Aeromonas"
+  },
+  {
+   "id": "mo.haemophilus_influenzae",
+   "type": "bacterium",
+   "label": "인플루엔자균"
+  },
+  {
+   "id": "mo.legionella",
+   "type": "bacterium",
+   "label": "Legionella"
+  },
+  {
+   "id": "mo.brucella",
+   "type": "bacterium",
+   "label": "Brucella"
+  },
+  {
+   "id": "mo.helicobacter_pylori",
+   "type": "bacterium",
+   "label": "헬리코박터"
+  },
+  {
+   "id": "drug.bismuth_subsalicylate",
+   "type": "drug",
+   "label": "bismuth_subsalicylate"
+  },
+  {
+   "id": "mo.bacteroides_fragilis_complex",
+   "type": "bacterium",
+   "label": "Bacteroides fragilis complex"
+  },
+  {
+   "id": "mo.propionibacterium_acnes",
+   "type": "bacterium",
+   "label": "프로피오니박테륨 아크네스"
+  },
+  {
+   "id": "drug.minocycline",
+   "type": "drug",
+   "label": "minocycline"
+  },
+  {
+   "id": "mo.mycobacterium_tuberculosis",
+   "type": "bacterium",
+   "label": "결핵균"
+  },
+  {
+   "id": "drug.isoniazid",
+   "type": "drug",
+   "label": "isoniazid"
+  },
+  {
+   "id": "drug.rifampin",
+   "type": "drug",
+   "label": "rifampin"
+  },
+  {
+   "id": "drug.ethambutol",
+   "type": "drug",
+   "label": "ethambutol"
+  },
+  {
+   "id": "drug.pyrazinamide",
+   "type": "drug",
+   "label": "pyrazinamide"
+  },
+  {
+   "id": "drug.bedaquiline",
+   "type": "drug",
+   "label": "bedaquiline"
+  },
+  {
+   "id": "mo.mycobacterium_leprae",
+   "type": "bacterium",
+   "label": "Mycobacterium leprae"
+  },
+  {
+   "id": "mo.mycoplasma",
+   "type": "bacterium",
+   "label": "마이코플라스마"
+  },
+  {
+   "id": "mo.rickettsia",
+   "type": "bacterium",
+   "label": "리케치아"
+  },
+  {
+   "id": "mo.chlamydia",
+   "type": "bacterium",
+   "label": "클라미디아"
+  },
+  {
+   "id": "mo.spirochetes",
+   "type": "bacterium",
+   "label": "Spirochetes"
+  },
+  {
+   "id": "mo.bifidobacterium",
+   "type": "bacterium",
+   "label": "Bifidobacterium"
+  },
+  {
+   "id": "mo.lactobacillus",
+   "type": "bacterium",
+   "label": "Lactobacillus"
+  },
+  {
+   "id": "mo.saccharomyces",
+   "type": "fungus",
+   "label": "Saccharomyces"
+  },
+  {
+   "id": "mo.influenza_virus",
+   "type": "virus",
+   "label": "인플루엔자 바이러스"
+  },
+  {
+   "id": "mo.sars_cov_2",
+   "type": "virus",
+   "label": "SARS-CoV-2"
+  },
+  {
+   "id": "mo.respiratory_syncytial_virus_rsv",
+   "type": "virus",
+   "label": "호흡기세포융합바이러스"
+  },
+  {
+   "id": "mo.norovirus",
+   "type": "virus",
+   "label": "노로바이러스"
+  },
+  {
+   "id": "mo.rotavirus",
+   "type": "virus",
+   "label": "로타바이러스"
+  },
+  {
+   "id": "mo.hepatitis_a_virus_hav",
+   "type": "virus",
+   "label": "A형간염 바이러스"
+  },
+  {
+   "id": "mo.hepatitis_e_virus_hev",
+   "type": "virus",
+   "label": "E형간염 바이러스"
+  },
+  {
+   "id": "mo.hepatitis_b_virus_hbv",
+   "type": "virus",
+   "label": "B형간염 바이러스"
+  },
+  {
+   "id": "mo.hepatitis_c_virus_hcv",
+   "type": "virus",
+   "label": "C형간염 바이러스"
+  },
+  {
+   "id": "mo.herpes_simplex_virus_hsv",
+   "type": "virus",
+   "label": "단순포진 바이러스"
+  },
+  {
+   "id": "mo.varicella_zoster_virus_vzv",
+   "type": "virus",
+   "label": "수두·대상포진 바이러스"
+  },
+  {
+   "id": "mo.human_papillomavirus_hpv",
+   "type": "virus",
+   "label": "인유두종바이러스"
+  },
+  {
+   "id": "mo.human_immunodeficiency_virus_hiv",
+   "type": "virus",
+   "label": "사람면역결핍 바이러스"
+  },
+  {
+   "id": "mo.epstein_barr_virus_ebv",
+   "type": "virus",
+   "label": "엡스타인바 바이러스"
+  },
+  {
+   "id": "mo.cytomegalovirus_cmv",
+   "type": "virus",
+   "label": "거대세포바이러스"
+  },
+  {
+   "id": "mo.variola_major",
+   "type": "virus",
+   "label": "두창 바이러스"
+  },
+  {
+   "id": "mo.canine_parvovirus",
+   "type": "virus",
+   "label": "캐나인 파르보 바이러스"
+  },
+  {
+   "id": "mo.poliovirus",
+   "type": "virus",
+   "label": "폴리오 바이러스"
+  },
+  {
+   "id": "mo.rhinovirus",
+   "type": "virus",
+   "label": "리노 바이러스"
+  },
+  {
+   "id": "mo.rubella_virus",
+   "type": "virus",
+   "label": "풍진 바이러스"
+  },
+  {
+   "id": "mo.yellow_fever_virus",
+   "type": "virus",
+   "label": "황열 바이러스"
+  },
+  {
+   "id": "mo.rabies_virus",
+   "type": "virus",
+   "label": "광견병 바이러스"
+  },
+  {
+   "id": "mo.measles_virus",
+   "type": "virus",
+   "label": "홍역 바이러스"
+  },
+  {
+   "id": "mo.mumps_virus",
+   "type": "virus",
+   "label": "이하선염 바이러스"
+  },
+  {
+   "id": "mo.candida",
+   "type": "fungus",
+   "label": "칸디다"
+  },
+  {
+   "id": "mo.candida_albicans",
+   "type": "fungus",
+   "label": "Candida albicans"
+  },
+  {
+   "id": "mo.candida_auris",
+   "type": "fungus",
+   "label": "칸디다 오리스"
+  },
+  {
+   "id": "mo.cryptococcus",
+   "type": "fungus",
+   "label": "Cryptococcus"
+  },
+  {
+   "id": "mo.cryptococcus_neoformans",
+   "type": "fungus",
+   "label": "Cryptococcus neoformans"
+  },
+  {
+   "id": "mo.aspergillus",
+   "type": "fungus",
+   "label": "Aspergillus"
+  },
+  {
+   "id": "mo.aspergillus_fumigatus",
+   "type": "fungus",
+   "label": "Aspergillus fumigatus"
+  },
+  {
+   "id": "mo.penicillium",
+   "type": "fungus",
+   "label": "Penicillium"
+  },
+  {
+   "id": "mo.microsporum",
+   "type": "fungus",
+   "label": "소포자균"
+  },
+  {
+   "id": "mo.microsporum_audouinii",
+   "type": "fungus",
+   "label": "Microsporum audouinii"
+  },
+  {
+   "id": "mo.epidermophyton",
+   "type": "fungus",
+   "label": "표피균"
+  },
+  {
+   "id": "mo.epidermophyton_floccosum",
+   "type": "fungus",
+   "label": "Epidermophyton floccosum"
+  },
+  {
+   "id": "mo.trichophyton",
+   "type": "fungus",
+   "label": "백선균"
+  },
+  {
+   "id": "mo.trichophyton_mentagrophytes",
+   "type": "fungus",
+   "label": "Trichophyton mentagrophytes"
+  },
+  {
+   "id": "mo.fonsecaea_pedrosoi",
+   "type": "fungus",
+   "label": "Fonsecaea pedrosoi"
+  },
+  {
+   "id": "mo.histoplasma_capsulatum",
+   "type": "fungus",
+   "label": "Histoplasma capsulatum"
+  },
+  {
+   "id": "mo.blastomyces_dermatitidis",
+   "type": "fungus",
+   "label": "Blastomyces dermatitidis"
+  },
+  {
+   "id": "mo.coccidioides_immitis",
+   "type": "fungus",
+   "label": "Coccidioides immitis"
+  },
+  {
+   "id": "mo.mucor_and_rhizopus_spp",
+   "type": "fungus",
+   "label": "Mucor and Rhizopus spp."
+  },
+  {
+   "id": "mo.prion",
+   "type": "other",
+   "label": "프리온"
+  },
+  {
+   "id": "mo.protozoa_general",
+   "type": "protozoan",
+   "label": "원생동물"
+  },
+  {
+   "id": "amc.cell_wall_synthesis_inhibitors",
+   "type": "antimicrobial_class",
+   "label": "세포벽 합성 억제제"
+  },
+  {
+   "id": "mic.cell_wall",
+   "type": "target",
+   "label": "세포벽 합성(전구체 포함)"
+  },
+  {
+   "id": "amc.beta_lactams",
+   "type": "antimicrobial_class",
+   "label": "베타락탐 항생제"
+  },
+  {
+   "id": "amc.penicillins",
+   "type": "antimicrobial_class",
+   "label": "페니실린계"
+  },
+  {
+   "id": "amc.narrow_penicillins_pcase_sensitive",
+   "type": "antimicrobial_class",
+   "label": "좁은 범위 페니실린(분해효소 감수성)"
+  },
+  {
+   "id": "amc.antistaphylococcal_penicillins",
+   "type": "antimicrobial_class",
+   "label": "페니실린 분해효소 저항 페니실린(항포도알균)"
+  },
+  {
+   "id": "amc.aminopenicillins",
+   "type": "antimicrobial_class",
+   "label": "광범위 페니실린(아미노페니실린)"
+  },
+  {
+   "id": "amc.extended_spectrum_penicillins",
+   "type": "antimicrobial_class",
+   "label": "확장 범위 페니실린(항녹농균)"
+  },
+  {
+   "id": "amc.beta_lactamase_inhibitor_combos",
+   "type": "antimicrobial_class",
+   "label": "베타락탐분해효소 억제제 병용 페니실린"
+  },
+  {
+   "id": "mic.beta_lactamase",
+   "type": "target",
+   "label": "β-락타메이스"
+  },
+  {
+   "id": "amc.cephalosporins",
+   "type": "antimicrobial_class",
+   "label": "세팔로스포린계"
+  },
+  {
+   "id": "amc.cephalosporin_gen1",
+   "type": "antimicrobial_class",
+   "label": "1세대 세팔로스포린"
+  },
+  {
+   "id": "amc.cephalosporin_gen2",
+   "type": "antimicrobial_class",
+   "label": "2세대 세팔로스포린"
+  },
+  {
+   "id": "amc.cephalosporin_gen3",
+   "type": "antimicrobial_class",
+   "label": "3세대 세팔로스포린"
+  },
+  {
+   "id": "amc.cephalosporin_gen4",
+   "type": "antimicrobial_class",
+   "label": "4세대 세팔로스포린"
+  },
+  {
+   "id": "amc.cephalosporin_gen5",
+   "type": "antimicrobial_class",
+   "label": "5세대 세팔로스포린"
+  },
+  {
+   "id": "amc.carbapenems",
+   "type": "antimicrobial_class",
+   "label": "카바페넴계"
+  },
+  {
+   "id": "amc.other_cell_wall_inhibitors",
+   "type": "antimicrobial_class",
+   "label": "그 외의 세포벽 합성 억제제"
+  },
+  {
+   "id": "amc.protein_synthesis_inhibitors",
+   "type": "antimicrobial_class",
+   "label": "단백질 합성 억제제"
+  },
+  {
+   "id": "amc.protein_synthesis_bacteriostatic",
+   "type": "antimicrobial_class",
+   "label": "단백질 합성을 억제하는 정균제"
+  },
+  {
+   "id": "amc.tetracyclines",
+   "type": "antimicrobial_class",
+   "label": "테트라사이클린계"
+  },
+  {
+   "id": "mic.ribosome_30s",
+   "type": "target",
+   "label": "세균 리보솜 30S·tRNA"
+  },
+  {
+   "id": "amc.macrolides",
+   "type": "antimicrobial_class",
+   "label": "마크로라이드계"
+  },
+  {
+   "id": "mic.ribosome_50s",
+   "type": "target",
+   "label": "세균 리보솜 50S"
+  },
+  {
+   "id": "amc.oxazolidinones",
+   "type": "antimicrobial_class",
+   "label": "옥사졸리디논계"
+  },
+  {
+   "id": "amc.aminoglycosides",
+   "type": "antimicrobial_class",
+   "label": "아미노글리코사이드계"
+  },
+  {
+   "id": "amc.folate_synthesis_inhibitors",
+   "type": "antimicrobial_class",
+   "label": "엽산 합성 억제제"
+  },
+  {
+   "id": "mic.folate",
+   "type": "target",
+   "label": "세균 엽산 합성 단계"
+  },
+  {
+   "id": "amc.sulfonamides",
+   "type": "antimicrobial_class",
+   "label": "설폰아마이드계"
+  },
+  {
+   "id": "amc.fluoroquinolones",
+   "type": "antimicrobial_class",
+   "label": "플루오로퀴놀론계"
+  },
+  {
+   "id": "mic.gyrase",
+   "type": "target",
+   "label": "DNA 자이레이스·토포아이소머레이스 IV"
+  },
+  {
+   "id": "amc.nucleic_acid_synthesis_inhibitors",
+   "type": "antimicrobial_class",
+   "label": "핵산 합성 억제제"
+  },
+  {
+   "id": "amc.cell_membrane_disruptors",
+   "type": "antimicrobial_class",
+   "label": "세포막 투과 변화 약물"
+  },
+  {
+   "id": "mic.membrane",
+   "type": "target",
+   "label": "세포막(세균·진균)"
+  },
+  {
+   "id": "amc.trna_inhibitors",
+   "type": "antimicrobial_class",
+   "label": "tRNA 관련 단백질 합성 억제"
+  },
+  {
+   "id": "amc.other_antibacterials",
+   "type": "antimicrobial_class",
+   "label": "그 외의 항균제"
+  },
+  {
+   "id": "amc.antimycobacterials",
+   "type": "antimicrobial_class",
+   "label": "항마이코박테리아 약물(항결핵제)"
+  },
+  {
+   "id": "amc.tb_first_line",
+   "type": "antimicrobial_class",
+   "label": "1차 선택 항결핵제"
+  },
+  {
+   "id": "amc.tb_second_line",
+   "type": "antimicrobial_class",
+   "label": "2차 선택 항결핵제"
+  },
+  {
+   "id": "amc.mdr_tb_drugs",
+   "type": "antimicrobial_class",
+   "label": "다제내성 항결핵제"
+  },
+  {
+   "id": "mi.microbes",
+   "type": "lesson",
+   "label": "감염성 미생물: 세균·바이러스·진균의 구조"
+  },
+  {
+   "id": "mi.host_defense",
+   "type": "lesson",
+   "label": "숙주의 방어: 선천면역·적응면역·과민반응"
+  },
+  {
+   "id": "rx.antimicrobial",
+   "type": "lesson",
+   "label": "세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성"
+  }
+ ],
+ "edges": [
+  {
+   "from": "mo.staphylococcus_aureus",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.nafcillin",
+   "to": "mo.staphylococcus_aureus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "drug.vancomycin",
+   "to": "mo.staphylococcus_aureus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "drug.daptomycin",
+   "to": "mo.staphylococcus_aureus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "drug.linezolid",
+   "to": "mo.staphylococcus_aureus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "drug.ceftaroline",
+   "to": "mo.staphylococcus_aureus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "drug.cephalosporins",
+   "to": "mo.staphylococcus_aureus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "drug.imipenem",
+   "to": "mo.staphylococcus_aureus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "mo.staphylococcus_epidermidis",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.vancomycin",
+   "to": "mo.staphylococcus_epidermidis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p33",
+    "R.MI p6"
+   ]
+  },
+  {
+   "from": "drug.nafcillin",
+   "to": "mo.staphylococcus_epidermidis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p33",
+    "R.MI p6"
+   ]
+  },
+  {
+   "from": "mo.staphylococcus_haemolyticus",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.staphylococcus_genus",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.enterococcus_faecium",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.linezolid",
+   "to": "mo.enterococcus_faecium",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p43"
+   ]
+  },
+  {
+   "from": "mo.enterococcus_genus",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.enterococcus_genus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.ampicillin",
+   "to": "mo.enterococcus_genus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.gentamicin",
+   "to": "mo.enterococcus_genus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.streptomycin",
+   "to": "mo.enterococcus_genus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.amoxicillin",
+   "to": "mo.enterococcus_genus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.vancomycin",
+   "to": "mo.enterococcus_genus",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_pyogenes_group_a",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.streptococcus_pyogenes_group_a",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p43",
+    "R.MI p17"
+   ]
+  },
+  {
+   "from": "drug.clindamycin",
+   "to": "mo.streptococcus_pyogenes_group_a",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p43",
+    "R.MI p17"
+   ]
+  },
+  {
+   "from": "drug.penicillin_v",
+   "to": "mo.streptococcus_pyogenes_group_a",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p43",
+    "R.MI p17"
+   ]
+  },
+  {
+   "from": "drug.linezolid",
+   "to": "mo.streptococcus_pyogenes_group_a",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p43",
+    "R.MI p17"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_group_c_group_g",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.streptococcus_group_c_group_g",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_agalactiae_group_b",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.streptococcus_agalactiae_group_b",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17"
+   ]
+  },
+  {
+   "from": "drug.ampicillin",
+   "to": "mo.streptococcus_agalactiae_group_b",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_viridans_group",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.streptococcus_viridans_group",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.ampicillin",
+   "to": "mo.streptococcus_viridans_group",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_bovis",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.streptococcus_bovis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.ampicillin",
+   "to": "mo.streptococcus_bovis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_anaerobic",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.cephalosporins",
+   "to": "mo.streptococcus_anaerobic",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.clindamycin",
+   "to": "mo.streptococcus_anaerobic",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.vancomycin",
+   "to": "mo.streptococcus_anaerobic",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_pneumoniae",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.streptococcus_pneumoniae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p43"
+   ]
+  },
+  {
+   "from": "drug.penicillin_v",
+   "to": "mo.streptococcus_pneumoniae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p43"
+   ]
+  },
+  {
+   "from": "drug.amoxicillin",
+   "to": "mo.streptococcus_pneumoniae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p43"
+   ]
+  },
+  {
+   "from": "drug.cephalosporins",
+   "to": "mo.streptococcus_pneumoniae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p43"
+   ]
+  },
+  {
+   "from": "drug.linezolid",
+   "to": "mo.streptococcus_pneumoniae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p43"
+   ]
+  },
+  {
+   "from": "mo.streptococcus_genus",
+   "to": "mic.gram_positive_coccus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.3_cephalosporin",
+   "to": "mo.neisseria_meningitidis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.neisseria_meningitidis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.chloramphenicol",
+   "to": "mo.neisseria_meningitidis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.sulfonamide",
+   "to": "mo.neisseria_meningitidis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.fluoroquinolone",
+   "to": "mo.neisseria_meningitidis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.vancomycin",
+   "to": "mo.clostridioides_clostridium_difficile",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p33",
+    "R.P13 p38"
+   ]
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.clostridium_perfringens",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p14",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.clindamycin",
+   "to": "mo.clostridium_perfringens",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p14",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.metronidazole",
+   "to": "mo.clostridium_perfringens",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p14",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.metronidazole",
+   "to": "mo.clostridium_tetani",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.clostridium_tetani",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.doxycycline",
+   "to": "mo.clostridium_tetani",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.erythromycin",
+   "to": "mo.corynebacterium_diphtheriae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.corynebacterium_diphtheriae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.ampicillin",
+   "to": "mo.listeria_monocytogenes",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.penicillin_g",
+   "to": "mo.listeria_monocytogenes",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.gentamicin",
+   "to": "mo.listeria_monocytogenes",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.trimethoprim_sulfamethoxazole",
+   "to": "mo.listeria_monocytogenes",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "mo.campylobacter_jejuni",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.fluoroquinolone",
+   "to": "mo.campylobacter_jejuni",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p18",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "drug.azithromycin",
+   "to": "mo.campylobacter_jejuni",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.MI p18",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "mo.escherichia_coli",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.cefotaxime",
+   "to": "mo.escherichia_coli",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p53"
+   ]
+  },
+  {
+   "from": "drug.ceftazidime",
+   "to": "mo.escherichia_coli",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p53"
+   ]
+  },
+  {
+   "from": "drug.cefepime",
+   "to": "mo.escherichia_coli",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p53"
+   ]
+  },
+  {
+   "from": "drug.ceftriaxone",
+   "to": "mo.escherichia_coli",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p53"
+   ]
+  },
+  {
+   "from": "drug.trimethoprim_sulfamethoxazole",
+   "to": "mo.escherichia_coli",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p53"
+   ]
+  },
+  {
+   "from": "mo.enterobacter_species",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.imipenem",
+   "to": "mo.enterobacter_species",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.meropenem",
+   "to": "mo.enterobacter_species",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.cefepime",
+   "to": "mo.enterobacter_species",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "mo.klebsiella_pneumoniae_klebsiella_species",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.cefotaxime",
+   "to": "mo.klebsiella_pneumoniae_klebsiella_species",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.ceftriaxone",
+   "to": "mo.klebsiella_pneumoniae_klebsiella_species",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.cefepime",
+   "to": "mo.klebsiella_pneumoniae_klebsiella_species",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.ceftazidime",
+   "to": "mo.klebsiella_pneumoniae_klebsiella_species",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "mo.proteus_incl_providencia_rettgeri_morganella_morganii",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.cefotaxime",
+   "to": "mo.proteus_incl_providencia_rettgeri_morganella_morganii",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.ceftriaxone",
+   "to": "mo.proteus_incl_providencia_rettgeri_morganella_morganii",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.cefepime",
+   "to": "mo.proteus_incl_providencia_rettgeri_morganella_morganii",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "drug.ceftazidime",
+   "to": "mo.proteus_incl_providencia_rettgeri_morganella_morganii",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p12"
+   ]
+  },
+  {
+   "from": "mo.enterobacteriaceae",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.pseudomonas_aeruginosa",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.3_cephalosporin",
+   "to": "mo.pseudomonas_aeruginosa",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p23",
+    "R.P13 p27"
+   ]
+  },
+  {
+   "from": "drug.tobramycin",
+   "to": "mo.pseudomonas_aeruginosa",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p23",
+    "R.P13 p27"
+   ]
+  },
+  {
+   "from": "drug.doripenem",
+   "to": "mo.pseudomonas_aeruginosa",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p23",
+    "R.P13 p27"
+   ]
+  },
+  {
+   "from": "drug.piperacillin_tazobactam",
+   "to": "mo.pseudomonas_aeruginosa",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p23",
+    "R.P13 p27"
+   ]
+  },
+  {
+   "from": "mo.acinetobacter_baumannii",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.tetracycline",
+   "to": "mo.vibrio_cholerae",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37",
+    "R.MI p17",
+    "R.MI p37"
+   ]
+  },
+  {
+   "from": "mo.aeromonas",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.haemophilus_influenzae",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.legionella",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.brucella",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.tetracycline",
+   "to": "mo.helicobacter_pylori",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37",
+    "R.P13 p58",
+    "R.MI p18"
+   ]
+  },
+  {
+   "from": "drug.metronidazole",
+   "to": "mo.helicobacter_pylori",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37",
+    "R.P13 p58",
+    "R.MI p18"
+   ]
+  },
+  {
+   "from": "drug.bismuth_subsalicylate",
+   "to": "mo.helicobacter_pylori",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37",
+    "R.P13 p58",
+    "R.MI p18"
+   ]
+  },
+  {
+   "from": "mo.bacteroides_fragilis_complex",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "drug.tetracycline",
+   "to": "mo.propionibacterium_acnes",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37"
+   ]
+  },
+  {
+   "from": "drug.minocycline",
+   "to": "mo.propionibacterium_acnes",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37"
+   ]
+  },
+  {
+   "from": "drug.isoniazid",
+   "to": "mo.mycobacterium_tuberculosis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p60",
+    "R.P13 p62"
+   ]
+  },
+  {
+   "from": "drug.rifampin",
+   "to": "mo.mycobacterium_tuberculosis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p60",
+    "R.P13 p62"
+   ]
+  },
+  {
+   "from": "drug.ethambutol",
+   "to": "mo.mycobacterium_tuberculosis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p60",
+    "R.P13 p62"
+   ]
+  },
+  {
+   "from": "drug.pyrazinamide",
+   "to": "mo.mycobacterium_tuberculosis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p60",
+    "R.P13 p62"
+   ]
+  },
+  {
+   "from": "drug.streptomycin",
+   "to": "mo.mycobacterium_tuberculosis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p60",
+    "R.P13 p62"
+   ]
+  },
+  {
+   "from": "drug.bedaquiline",
+   "to": "mo.mycobacterium_tuberculosis",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p60",
+    "R.P13 p62"
+   ]
+  },
+  {
+   "from": "drug.tetracycline",
+   "to": "mo.mycoplasma",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37",
+    "R.MI p10",
+    "R.MI p18"
+   ]
+  },
+  {
+   "from": "drug.tetracycline",
+   "to": "mo.rickettsia",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37",
+    "R.MI p18",
+    "R.MI p19"
+   ]
+  },
+  {
+   "from": "drug.tetracycline",
+   "to": "mo.chlamydia",
+   "rel": "LISTED_AGAINST",
+   "refs": [
+    "R.P13 p37",
+    "R.MI p18",
+    "R.MI p19"
+   ]
+  },
+  {
+   "from": "mo.saccharomyces",
+   "to": "mic.yeast",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.candida",
+   "to": "mic.yeast",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "mo.cryptococcus",
+   "to": "mic.yeast",
+   "rel": "REPRESENTED_BY_CLASS_MODEL"
+  },
+  {
+   "from": "amc.cell_wall_synthesis_inhibitors",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p4",
+    "R.P13 p6",
+    "R.P13 p14"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.beta_lactams",
+   "to": "amc.cell_wall_synthesis_inhibitors",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.beta_lactams",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p15",
+    "R.P13 p17",
+    "R.P13 p25",
+    "R.P13 p31"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.penicillins",
+   "to": "amc.beta_lactams",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.penicillins",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p15",
+    "R.P13 p16",
+    "R.P13 p17",
+    "R.P13 p19"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.narrow_penicillins_pcase_sensitive",
+   "to": "amc.penicillins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.narrow_penicillins_pcase_sensitive",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.antistaphylococcal_penicillins",
+   "to": "amc.penicillins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.antistaphylococcal_penicillins",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.aminopenicillins",
+   "to": "amc.penicillins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.aminopenicillins",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.extended_spectrum_penicillins",
+   "to": "amc.penicillins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.extended_spectrum_penicillins",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p23"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.beta_lactamase_inhibitor_combos",
+   "to": "amc.penicillins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.beta_lactamase_inhibitor_combos",
+   "to": "mic.beta_lactamase",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p24"
+   ]
+  },
+  {
+   "from": "amc.cephalosporins",
+   "to": "amc.beta_lactams",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.cephalosporins",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p25",
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.cephalosporin_gen1",
+   "to": "amc.cephalosporins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.cephalosporin_gen1",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.cephalosporin_gen2",
+   "to": "amc.cephalosporins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.cephalosporin_gen2",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.cephalosporin_gen3",
+   "to": "amc.cephalosporins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.cephalosporin_gen3",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28",
+    "R.P13 p30"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.cephalosporin_gen4",
+   "to": "amc.cephalosporins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.cephalosporin_gen4",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.cephalosporin_gen5",
+   "to": "amc.cephalosporins",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.cephalosporin_gen5",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.carbapenems",
+   "to": "amc.beta_lactams",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.carbapenems",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p31",
+    "R.P13 p32"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.other_cell_wall_inhibitors",
+   "to": "amc.cell_wall_synthesis_inhibitors",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.other_cell_wall_inhibitors",
+   "to": "mic.cell_wall",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p33"
+   ]
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.protein_synthesis_bacteriostatic",
+   "to": "amc.protein_synthesis_inhibitors",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.tetracyclines",
+   "to": "amc.protein_synthesis_bacteriostatic",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.tetracyclines",
+   "to": "mic.ribosome_30s",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p36",
+    "R.P13 p37"
+   ]
+  },
+  {
+   "from": "mic.ribosome_30s",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.macrolides",
+   "to": "amc.protein_synthesis_bacteriostatic",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.macrolides",
+   "to": "mic.ribosome_50s",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p41",
+    "R.P13 p42"
+   ]
+  },
+  {
+   "from": "mic.ribosome_50s",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.oxazolidinones",
+   "to": "amc.protein_synthesis_bacteriostatic",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.oxazolidinones",
+   "to": "mic.ribosome_50s",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p43"
+   ]
+  },
+  {
+   "from": "mic.ribosome_50s",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.aminoglycosides",
+   "to": "amc.protein_synthesis_inhibitors",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.aminoglycosides",
+   "to": "mic.ribosome_30s",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p45",
+    "R.P13 p46",
+    "R.P13 p47",
+    "R.P13 p48"
+   ]
+  },
+  {
+   "from": "mic.ribosome_30s",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.folate_synthesis_inhibitors",
+   "to": "mic.folate",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p51",
+    "R.P13 p52",
+    "R.P13 p53"
+   ]
+  },
+  {
+   "from": "amc.sulfonamides",
+   "to": "amc.folate_synthesis_inhibitors",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.sulfonamides",
+   "to": "mic.folate",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p49",
+    "R.P13 p51"
+   ]
+  },
+  {
+   "from": "amc.fluoroquinolones",
+   "to": "mic.gyrase",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p54",
+    "R.P13 p56",
+    "R.P13 p57"
+   ]
+  },
+  {
+   "from": "amc.nucleic_acid_synthesis_inhibitors",
+   "to": "mic.gyrase",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6"
+   ]
+  },
+  {
+   "from": "amc.cell_membrane_disruptors",
+   "to": "mic.membrane",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6"
+   ]
+  },
+  {
+   "from": "amc.trna_inhibitors",
+   "to": "amc.protein_synthesis_inhibitors",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.trna_inhibitors",
+   "to": "mic.ribosome_30s",
+   "rel": "ACTS_ON",
+   "refs": [
+    "R.P13 p6"
+   ]
+  },
+  {
+   "from": "mic.ribosome_30s",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "SHOWN_ON",
+   "status": "CONCEPTUAL_MODEL"
+  },
+  {
+   "from": "amc.tb_first_line",
+   "to": "amc.antimycobacterials",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.tb_second_line",
+   "to": "amc.antimycobacterials",
+   "rel": "IS_A"
+  },
+  {
+   "from": "amc.mdr_tb_drugs",
+   "to": "amc.antimycobacterials",
+   "rel": "IS_A"
+  },
+  {
+   "from": "mi.microbes",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "USES_MODEL"
+  },
+  {
+   "from": "mi.microbes",
+   "to": "mic.gram_positive_coccus",
+   "rel": "USES_MODEL"
+  },
+  {
+   "from": "mi.microbes",
+   "to": "mic.enveloped_virus",
+   "rel": "USES_MODEL"
+  },
+  {
+   "from": "mi.microbes",
+   "to": "mic.nonenveloped_virus",
+   "rel": "USES_MODEL"
+  },
+  {
+   "from": "mi.microbes",
+   "to": "mic.yeast",
+   "rel": "USES_MODEL"
+  },
+  {
+   "from": "rx.antimicrobial",
+   "to": "mic.gram_positive_coccus",
+   "rel": "USES_MODEL"
+  },
+  {
+   "from": "rx.antimicrobial",
+   "to": "mic.gram_negative_bacillus",
+   "rel": "USES_MODEL"
+  }
+ ]
+}

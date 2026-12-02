@@ -31,6 +31,11 @@ PART_KO = {
     'cytoskeleton': '세포골격(미세관 고리)', 'primary_processes': '1차 돌기', 'foot_processes_pedicels': '발돌기', 'head_nucleus': '머리(핵)',
     'acrosome': '첨체', 'midpiece': '중간부분', 'mitochondrial_sheath': '미토콘드리아 나선', 'flagellum': '꼬리(편모)', 'zona_pellucida': '투명층(투명대)',
     'corona_radiata_cells': '부챗살관 세포',
+    # 08-B1 미생물 개념 모형
+    'cell_wall': '세포벽(펩티도글리칸)', 'outer_membrane': '외막(그람음성)', 'mycolic_layer': '미콜산 층(항산성)', 'capsule': '협막',
+    'nucleoid': '핵양체(DNA, 막 없음)', 'ribosomes_70s': '리보솜(70S)', 'ribosomes_80s': '리보솜(80S)', 'plasmid': '플라스미드', 'bact_flagellum': '편모',
+    'pili': '선모', 'capsid': '캡시드(단백질 껍질)', 'genome': '유전체(핵산)', 'envelope': '외피(지질막)', 'spikes': '외피 돌기(당단백질)',
+    'fungal_cell_wall': '세포벽(진균)', 'bud': '출아(싹)', 'vacuole': '액포',
     'neck': '목', 'centriole': '중심소체', 'dendritic_spines': '가지돌기가시',   # 05-C+ 교재 용어(그림 19-4, 신경조직 강의)
 }
 PART_GO = {'membrane': 'plasma membrane', 'nucleus': 'nucleus', 'nucleolus': 'nucleolus', 'chromatin': 'chromatin', 'mitochondria': 'mitochondrion',
@@ -41,10 +46,10 @@ PART_GO = {'membrane': 'plasma membrane', 'nucleus': 'nucleus', 'nucleolus': 'nu
            'acrosome': 'acrosomal vesicle', 'flagellum': 'sperm flagellum', 'zona_pellucida': 'zona pellucida', 'cytoskeleton': 'cytoskeleton',
            'soma': 'neuronal cell body', 'midpiece': 'sperm midpiece', 'nuclei': 'nucleus', 'nuclei_peripheral': 'nucleus', 'head_nucleus': 'nucleus'}
 LAYER_OF = {
-    'surface': {'membrane', 'cell_body', 'sarcolemma', 'soma', 'zona_pellucida'},
-    'nucleus': {'nucleus', 'nucleolus', 'chromatin', 'nuclei', 'nuclei_peripheral', 'head_nucleus'},
+    'surface': {'membrane', 'cell_body', 'sarcolemma', 'soma', 'zona_pellucida', 'cell_wall', 'outer_membrane', 'mycolic_layer', 'capsule', 'envelope', 'fungal_cell_wall', 'capsid'},
+    'nucleus': {'nucleoid', 'genome', 'plasmid', 'nucleus', 'nucleolus', 'chromatin', 'nuclei', 'nuclei_peripheral', 'head_nucleus'},
     'organelles': {'mitochondria', 'rough_er', 'ribosomes', 'golgi', 'lysosomes', 'peroxisomes', 'vesicles', 'lipid_droplets', 'lipid_droplet',
-                   'cytoskeleton', 'mitochondrial_sheath'},
+                   'cytoskeleton', 'mitochondrial_sheath', 'ribosomes_70s', 'ribosomes_80s', 'vacuole'},
 }
 LAYER_KO = {'surface': '세포 표면(막)', 'nucleus': '핵', 'organelles': '세포소기관', 'specialized': '세포 특수 구조'}
 GROUP_KO = {'blood_immune': '혈액·면역세포', 'tissue': '조직 구성 세포', 'nervous': '신경계 세포', 'organ': '장기 특이 세포'}

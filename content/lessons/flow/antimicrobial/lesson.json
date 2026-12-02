@@ -1,0 +1,941 @@
+{
+ "version": 2,
+ "id": "rx.antimicrobial",
+ "content_version": "1.0.0",
+ "title": "세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성",
+ "system": "약리",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/antimicrobial/scene.json",
+  "animations": "content/lessons/flow/antimicrobial/animations.json"
+ },
+ "actor_id": "act.antimicrobial",
+ "start": "n.antimicrobial.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "drug": "없음"
+ },
+ "variable_labels": {
+  "drug": "지금 약물"
+ },
+ "mechanism_id": "rx.antimicrobial",
+ "objectives": [
+  "선택적 독성의 원리로 항균제의 표적(세포벽·70S 리보솜·엽산 합성·DNA 선회효소)을 세균 모형에서 찾고, 내성 기전과 간호에서 살필 유해효과·상호작용을 설명한다."
+ ],
+ "subjects": [
+  "약리학",
+  "미생물학",
+  "성인간호학"
+ ],
+ "limits": "세균 모형은 교육용 개념 모형(CONCEPTUAL)이다. 약물 결합 위치는 구조 단위로만 가리키며 분자 결합 부위가 아니다. 용량·투여 간격·감수성 검사 방법은 다루지 않는다. 항진균제·항바이러스제는 이번 자료 범위가 아니다.",
+ "required_models": [
+  "mic.gram_positive_coccus",
+  "mic.gram_negative_bacillus"
+ ],
+ "evidence_refs": [
+  "R.P13 p10",
+  "R.P13 p11",
+  "R.P13 p16",
+  "R.P13 p17",
+  "R.P13 p18",
+  "R.P13 p22",
+  "R.P13 p24",
+  "R.P13 p27",
+  "R.P13 p29",
+  "R.P13 p30",
+  "R.P13 p31",
+  "R.P13 p33",
+  "R.P13 p36",
+  "R.P13 p37",
+  "R.P13 p38",
+  "R.P13 p4",
+  "R.P13 p41",
+  "R.P13 p43",
+  "R.P13 p46",
+  "R.P13 p47",
+  "R.P13 p5",
+  "R.P13 p51",
+  "R.P13 p52",
+  "R.P13 p53",
+  "R.P13 p56",
+  "R.P13 p57",
+  "R.P13 p58",
+  "R.P13 p7",
+  "R.P13 p9"
+ ],
+ "verification_note": "학습 목표: 선택적 독성의 원리로 항균제의 표적(세포벽·70S 리보솜·엽산 합성·DNA 선회효소)을 세균 모형에서 찾고, 내성 기전과 간호에서 살필 유해효과·상호작용을 설명한다. 제한: 세균 모형은 교육용 개념 모형(CONCEPTUAL)이다. 약물 결합 위치는 구조 단위로만 가리키며 분자 결합 부위가 아니다. 용량·투여 간격·감수성 검사 방법은 다루지 않는다. 항진균제·항바이러스제는 이번 자료 범위가 아니다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.P13 p10, R.P13 p11, R.P13 p16, R.P13 p17, R.P13 p18, R.P13 p22, R.P13 p24, R.P13 p27, R.P13 p29, R.P13 p30, R.P13 p31, R.P13 p33, R.P13 p36, R.P13 p37, R.P13 p38, R.P13 p4, R.P13 p41, R.P13 p43, R.P13 p46, R.P13 p47, R.P13 p5, R.P13 p51, R.P13 p52, R.P13 p53, R.P13 p56, R.P13 p57, R.P13 p58, R.P13 p7, R.P13 p9",
+ "nodes": [
+  {
+   "node_id": "n.antimicrobial.1",
+   "name_ko": "선택적 독성",
+   "name_en": "선택적 독성",
+   "accepted_answers": [
+    "세균에는 사람 세포에 없는 세포벽이 있다 | 세균은 엽산을 직접 합성해야 한다 | 세균 리보솜은 사람 리보솜과 다르다",
+    "선택적 독성"
+   ],
+   "prompt": "[원인 추론] 항균제가 세균은 손상시키면서 사람 세포는 거의 손상시키지 않을 수 있는 까닭을 모두 고르세요.",
+   "reason_prompt": "[원인 추론] \"선택적 독성\"이 가능한 세균과 사람 세포의 차이는?",
+   "explanation": "세균은 사람 세포에 없는 단단한 세포벽이 있고, 사람에게는 필요 없는 효소(엽산 합성)가 필수이며, 리보솜(70S)도 사람(80S)과 다르다. 이 차이가 선택적 독성의 근거다.",
+   "hint": "세균에만 있는 것",
+   "anatomical_id": "mic.gram_positive_coccus.cell_wall",
+   "checkpoint_id": "cp.antimicrobial.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p4"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.antimicrobial.1"
+     }
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "세균에는 사람 세포에 없는 세포벽이 있다",
+      "correct": true,
+      "why": "세포벽 약화 약물의 근거다."
+     },
+     {
+      "text": "세균은 엽산을 직접 합성해야 한다",
+      "correct": true,
+      "why": "sulfonamide의 근거다."
+     },
+     {
+      "text": "세균 리보솜은 사람 리보솜과 다르다",
+      "correct": true,
+      "why": "단백질 합성 억제제의 근거다."
+     },
+     {
+      "text": "세균에는 세포막이 없다",
+      "correct": false,
+      "why": "세균도 세포막이 있다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.2",
+   "name_ko": "세포벽(PBP)",
+   "name_en": "세포벽(PBP)",
+   "accepted_answers": [
+    "세포벽(PBP)",
+    "mic.gram_positive_coccus.cell_wall"
+   ],
+   "prompt": "[구조 찾기] penicillin이 PBP(트랜스펩티다아제 등)에 결합해 약화시키는 구조를 누르세요.",
+   "reason_prompt": "[구조 찾기] β-lactam 항생제가 펩티도글리칸 교차결합을 막아 약하게 만드는 곳은?",
+   "explanation": "penicillin은 트랜스펩티다아제를 억제해 펩티도글리칸 가닥 사이의 교차결합을 막고, 자가용해소를 활성화한다. 세포벽이 약해지면 세균은 수분을 흡수해 터진다(살균). 성장·분화 중인 세균에만 작용한다.",
+   "hint": "단단한 그물",
+   "anatomical_id": "mic.gram_positive_coccus.cell_wall",
+   "checkpoint_id": "cp.antimicrobial.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p16",
+     "R.P13 p17"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "penicillin G"
+    }
+   ],
+   "question": {
+    "input": "pick",
+    "kind": "structure",
+    "wrong": {
+     "mic.gram_positive_coccus.membrane": "세포막(세포질막)이다. 세포벽 안쪽에 있다.",
+     "mic.gram_positive_coccus.ribosomes_70s": "리보솜이다. 단백질 합성 억제제의 표적이다.",
+     "mic.gram_positive_coccus.capsule": "협막이다. 부착·포식 회피에 쓰인다."
+    }
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.3",
+   "name_ko": "베타락탐분해효소",
+   "name_en": "penicillinase",
+   "accepted_answers": [
+    "베타락탐분해효소",
+    "β-락탐분해효소",
+    "beta-lactamase",
+    "베타락타마아제",
+    "페니실린분해효소",
+    "penicillinase",
+    "β-lactamase"
+   ],
+   "prompt": "세균이 penicillin의 베타락탐 고리를 쪼개 비활성화하는 효소는?",
+   "reason_prompt": "clavulanate·sulbactam·tazobactam이 억제하는 세균 효소는?",
+   "explanation": "세균의 베타락탐분해효소(페니실린분해효소)가 베타락탐 고리를 쪼개 약을 비활성화한다. 그 밖에 약이 PBP에 닿지 못하거나 친화성 낮은 PBP를 만드는 내성도 있다. 억제제와 결합한 제제는 범위가 넓어진다.",
+   "hint": "고리를 자른다",
+   "anatomical_id": "mic.gram_negative_bacillus.outer_membrane",
+   "checkpoint_id": "cp.antimicrobial.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p18",
+     "R.P13 p24"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "amoxicillin/clavulanate"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "type_en"
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.4",
+   "name_ko": "모든 penicillin에 알레르기가 있다고 본다",
+   "name_en": "모든 penicillin에 알레르기가 있다고 본다",
+   "accepted_answers": [
+    "다른 penicillin 계열이면 괜찮다고 투여한다",
+    "모든 penicillin에 알레르기가 있다고 본다"
+   ],
+   "prompt": "[잘못된 수행 찾기] penicillin 알레르기가 있는 환자에 대한 간호에서 잘못된 것은?",
+   "reason_prompt": "[잘못된 수행 찾기] penicillin 교차 민감성을 무시한 판단은?",
+   "explanation": "penicillin 하나에 알레르기가 있으면 교차 민감성 때문에 모든 penicillin에 알레르기가 있다고 본다. 아나필락시스는 드물지만 일어나면 사망 위험이 크다(약 10%). cephalosporin과의 교차 반응률은 낮다(약 1%).",
+   "hint": "하나면 전부",
+   "anatomical_id": "mic.gram_positive_coccus.cell_wall",
+   "checkpoint_id": "cp.antimicrobial.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p22",
+     "R.P13 p29"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "penicillin"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "다른 penicillin 계열이면 괜찮다고 투여한다",
+      "correct": true,
+      "why": "잘못이다. 모든 penicillin에 알레르기로 본다."
+     },
+     {
+      "text": "알레르기 이력을 기록하고 알린다",
+      "correct": false,
+      "why": "맞는 간호다."
+     },
+     {
+      "text": "투여 뒤 아나필락시스 징후를 살핀다",
+      "correct": false,
+      "why": "맞는 간호다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.5",
+   "name_ko": "같은 라인에 칼슘 용액과 섞는다",
+   "name_en": "같은 라인에 칼슘 용액과 섞는다",
+   "accepted_answers": [
+    "링거액(칼슘 함유)에 ceftriaxone 분말을 녹인다",
+    "같은 라인에 칼슘 용액과 섞는다"
+   ],
+   "prompt": "[잘못된 수행 찾기] 정맥 ceftriaxone 투여에서 잘못된 것은?",
+   "reason_prompt": "[잘못된 수행 찾기] 치명적인 침전물을 만들 수 있는 ceftriaxone 투여법은?",
+   "explanation": "ceftriaxone과 칼슘을 함께 쓰면 치명적인 침전물이 생길 수 있다. 링거액 같은 칼슘 함유 희석액에 녹이거나 섞지 않고, 신생아가 아니면 사이를 생리식염수로 씻어 순서대로 준다. 신생아는 48시간 간격을 둔다.",
+   "hint": "칼슘",
+   "anatomical_id": "mic.gram_negative_bacillus.cell_wall",
+   "checkpoint_id": "cp.antimicrobial.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p29",
+     "R.P13 p30"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "ceftriaxone"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "링거액(칼슘 함유)에 ceftriaxone 분말을 녹인다",
+      "correct": true,
+      "why": "잘못이다. 침전물이 생길 수 있다."
+     },
+     {
+      "text": "사이를 생리식염수로 씻어 순서대로 준다",
+      "correct": false,
+      "why": "신생아가 아니면 맞는 방법이다."
+     },
+     {
+      "text": "cefazolin 투여 중 술을 피하라고 한다",
+      "correct": false,
+      "why": "맞는 교육이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.6",
+   "name_ko": "세포벽 전구체에 결합",
+   "name_en": "세포벽 전구체에 결합",
+   "accepted_answers": [
+    "세포벽 전구체에 결합하고 PBP와는 상호작용하지 않는다",
+    "세포벽 전구체에 결합"
+   ],
+   "prompt": "[비교] vancomycin이 β-lactam과 다른 점은?",
+   "reason_prompt": "[비교] PBP와 상호작용하지 않는 세포벽 합성 억제제의 작용 방식은?",
+   "explanation": "vancomycin은 세포벽 합성 전구체 분자에 결합해 합성을 막고, PBP와는 상호작용하지 않는다. 그람양성균에만 효과가 있어 MRSA·C. difficile 감염에 쓴다. 신장 부전·혈전정맥염·귀독성을 살핀다.",
+   "hint": "벽돌에 붙는다",
+   "anatomical_id": "mic.gram_positive_coccus.cell_wall",
+   "checkpoint_id": "cp.antimicrobial.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p33"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "vancomycin"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "세포벽 전구체에 결합하고 PBP와는 상호작용하지 않는다",
+      "correct": true,
+      "why": "vancomycin의 기전이다."
+     },
+     {
+      "text": "그람음성균에 가장 강하다",
+      "correct": false,
+      "why": "그람양성균에만 효과가 있다."
+     },
+     {
+      "text": "30S 리보솜에 결합한다",
+      "correct": false,
+      "why": "단백질 합성 억제제의 기전이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.7",
+   "name_ko": "30s",
+   "name_en": "30 s",
+   "accepted_answers": [
+    "30s",
+    "30 s",
+    "30s 하부단위",
+    "30s 소단위",
+    "30s 리보솜"
+   ],
+   "prompt": "[구조 찾기] tetracycline이 결합해 tRNA가 붙지 못하게 하는 세균 리보솜 하부 단위는?",
+   "reason_prompt": "[구조 찾기] 아미노글리코사이드도 결합하는 70S 리보솜의 작은 하부 단위는?",
+   "explanation": "tetracycline은 30S 하부 단위에 결합해 mRNA-리보솜 복합체에 tRNA가 붙지 못하게 한다(정균). 포유류는 40S다. 칼슘·유제품·철·Mg/Al 제산제와 불용성 킬레이트를 만들어 흡수가 줄므로 함께 먹지 않는다.",
+   "hint": "작은 쪽",
+   "anatomical_id": "mic.gram_negative_bacillus.ribosomes_70s",
+   "checkpoint_id": "cp.antimicrobial.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p36",
+     "R.P13 p37"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "tetracycline"
+    }
+   ]
+  },
+  {
+   "node_id": "n.antimicrobial.8",
+   "name_ko": "유제품과 함께 먹는다",
+   "name_en": "유제품과 함께 먹는다",
+   "accepted_answers": [
+    "우유와 함께 먹게 한다",
+    "유제품과 함께 먹는다"
+   ],
+   "prompt": "[잘못된 수행 찾기] tetracycline·doxycycline 복용 교육에서 잘못된 것은?",
+   "reason_prompt": "[잘못된 수행 찾기] 불용성 킬레이트를 만들어 흡수를 줄이는 복용법은?",
+   "explanation": "칼슘·유제품·철·Mg/Al 제산제는 tetracycline과 불용성 킬레이트를 만들어 흡수를 줄인다. 광과민성이 있어 햇빛을 피하고, 장내 균무리 변화로 C. difficile 설사가 생길 수 있다.",
+   "hint": "칼슘·철·제산제",
+   "anatomical_id": "mic.gram_negative_bacillus.ribosomes_70s",
+   "checkpoint_id": "cp.antimicrobial.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p37",
+     "R.P13 p38"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "tetracycline"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "우유와 함께 먹게 한다",
+      "correct": true,
+      "why": "잘못이다. 킬레이트로 흡수가 준다."
+     },
+     {
+      "text": "햇빛 노출을 줄이게 한다",
+      "correct": false,
+      "why": "광과민성 때문에 맞는 교육이다."
+     },
+     {
+      "text": "심한 설사가 생기면 알리게 한다",
+      "correct": false,
+      "why": "C. difficile 감염 가능성 때문에 맞는 교육이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.9",
+   "name_ko": "50s",
+   "name_en": "50 s",
+   "accepted_answers": [
+    "50s",
+    "50 s",
+    "50s 하부단위",
+    "50s 소단위",
+    "50s 리보솜"
+   ],
+   "prompt": "erythromycin(macrolide)이 결합하는 세균 리보솜 하부 단위는?",
+   "reason_prompt": "linezolid도 23S 부분에 결합하는 70S의 큰 하부 단위는?",
+   "explanation": "macrolide는 50S 하부 단위에 결합해 펩티드 사슬에 아미노산이 붙지 못하게 한다(포유류는 60S). linezolid도 50S의 23S 부분에 붙어 개시복합체 생성을 막는다. erythromycin은 QT 지연을 살핀다.",
+   "hint": "큰 쪽",
+   "anatomical_id": "mic.gram_negative_bacillus.ribosomes_70s",
+   "checkpoint_id": "cp.antimicrobial.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p41",
+     "R.P13 p43"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "erythromycin"
+    }
+   ]
+  },
+  {
+   "node_id": "n.antimicrobial.10",
+   "name_ko": "아미노글리코사이드 유해효과",
+   "name_en": "아미노글리코사이드 유해효과",
+   "accepted_answers": [
+    "귀 독성 | 신장 독성",
+    "아미노글리코사이드 유해효과"
+   ],
+   "prompt": "gentamicin 같은 아미노글리코사이드에서 살펴야 할 유해효과를 모두 고르세요.",
+   "reason_prompt": "혈중최저농도가 높은 상태로 오래 노출될 때 생기는 아미노글리코사이드 독성은?",
+   "explanation": "아미노글리코사이드는 30S에 붙어 비정상 단백질을 만들게 해 살균한다(호기성 그람음성 막대균). 귀 독성(달팽이관·전정 유모세포)과 신장 독성(근위세뇨관)이 있어 혈중최고·최저농도를 모니터링하고, 가능하면 10일 넘게 쓰지 않는다.",
+   "hint": "귀와 콩팥",
+   "anatomical_id": "mic.gram_negative_bacillus.ribosomes_70s",
+   "checkpoint_id": "cp.antimicrobial.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p46",
+     "R.P13 p47"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "gentamicin"
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "귀 독성",
+      "correct": true,
+      "why": "유모세포가 손상된다."
+     },
+     {
+      "text": "신장 독성",
+      "correct": true,
+      "why": "근위세뇨관이 손상된다."
+     },
+     {
+      "text": "치아 변색",
+      "correct": false,
+      "why": "tetracycline의 유해효과다."
+     },
+     {
+      "text": "아킬레스건 파열",
+      "correct": false,
+      "why": "플루오로퀴놀론의 유해효과다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.11",
+   "name_ko": "엽산 합성 순서",
+   "name_en": "엽산 합성 순서",
+   "accepted_answers": [
+    "PABA + 프테리딘 결합(sulfonamide가 막음) > 디히드로엽산 생성 > 디히드로엽산 환원효소(trimethoprim이 막음) > 테트라히드로엽산",
+    "엽산 합성 순서"
+   ],
+   "prompt": "세균의 엽산 합성 경로에서 sulfonamide와 trimethoprim이 막는 단계를 앞에서부터 순서대로 누르세요.",
+   "reason_prompt": "TMP/SMZ가 테트라히드로엽산 합성을 두 번 막는 순서는?",
+   "explanation": "sulfonamide는 PABA 유사체로 PABA와 프테리딘이 결합해 다이히드로프테로산을 만드는 단계를 경쟁적으로 막고, trimethoprim은 디히드로엽산을 테트라히드로엽산으로 바꾸는 환원효소를 막는다. 사람은 음식에서 엽산을 흡수하므로 영향이 적다.",
+   "hint": "PABA부터",
+   "anatomical_id": "mic.gram_negative_bacillus.nucleoid",
+   "checkpoint_id": "cp.antimicrobial.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p51",
+     "R.P13 p52",
+     "R.P13 p53"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "TMP/SMZ"
+    }
+   ],
+   "question": {
+    "input": "order",
+    "kind": "order",
+    "items": [
+     "PABA + 프테리딘 결합(sulfonamide가 막음)",
+     "디히드로엽산 생성",
+     "디히드로엽산 환원효소(trimethoprim이 막음)",
+     "테트라히드로엽산"
+    ],
+    "why": [
+     "sulfonamide는 PABA와 구조가 비슷해 경쟁한다.",
+     "다음 단계의 재료다.",
+     "trimethoprim이 세균 효소만 골라 막는다.",
+     "활성형 엽산이다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.12",
+   "name_ko": "DNA 선회효소",
+   "name_en": "gyrase",
+   "accepted_answers": [
+    "DNA 선회효소",
+    "dna 선회효소",
+    "dna gyrase",
+    "gyrase",
+    "디엔에이 자이레이스",
+    "자이레이스",
+    "선회효소"
+   ],
+   "prompt": "ciprofloxacin이 억제해 세균의 DNA 복제를 막는 효소는? (topoisomerase IV와 함께)",
+   "reason_prompt": "플루오로퀴놀론계가 겨누는, DNA를 감고 푸는 세균 효소는?",
+   "explanation": "플루오로퀴놀론은 세균의 DNA 선회효소와 topoisomerase IV를 억제해 빠르게 살균한다. 건염·건파열을 일으킬 수 있고, 양이온 화합물(제산제·철·칼슘·유제품)은 투여 6시간 전이나 2시간 뒤에 먹는다.",
+   "hint": "gyrase",
+   "anatomical_id": "mic.gram_negative_bacillus.nucleoid",
+   "checkpoint_id": "cp.antimicrobial.12",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p56",
+     "R.P13 p57"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "ciprofloxacin"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "type_en"
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.13",
+   "name_ko": "혐기성균",
+   "name_en": "혐기성균",
+   "accepted_answers": [
+    "절대무산소성(혐기성)균",
+    "혐기성균"
+   ],
+   "prompt": "[비교] metronidazole이 효과를 내는 세균은?",
+   "reason_prompt": "[비교] 세포 안에서 활성형으로 바뀌는 조건 때문에 metronidazole이 듣는 세균은?",
+   "explanation": "metronidazole은 혐기성균 안에서만 활성형으로 바뀌어 절대무산소성균(+원충)에만 효과가 있다. 호기성균이 함께 있는 감염에는 호기성균에 듣는 약을 함께 쓴다. H. pylori 제균에도 쓴다.",
+   "hint": "산소 없는 곳",
+   "anatomical_id": "mic.gram_negative_bacillus.membrane",
+   "checkpoint_id": "cp.antimicrobial.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p58"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "metronidazole"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "절대무산소성(혐기성)균",
+      "correct": true,
+      "why": "혐기성균에서만 활성화된다."
+     },
+     {
+      "text": "호기성 그람음성 막대균",
+      "correct": false,
+      "why": "아미노글리코사이드의 범위다."
+     },
+     {
+      "text": "MRSA",
+      "correct": false,
+      "why": "vancomycin·linezolid 등의 대상이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.14",
+   "name_ko": "항생제가 내성균에 유리한 환경을 만든다",
+   "name_en": "항생제가 내성균에 유리한 환경을 만든다",
+   "accepted_answers": [
+    "내성균이 살아남아 자라기 유리해지기 때문",
+    "항생제가 내성균에 유리한 환경을 만든다"
+   ],
+   "prompt": "[원인 추론] 세균 감염이 없는 사람에게 항생제를 쓰지 말아야 하는 까닭은?",
+   "reason_prompt": "[원인 추론] 항생제를 많이 쓰는 병원의 상재균이 내성이 큰 까닭은?",
+   "explanation": "약이 있으면 내성 없는 미생물이 죽고 경쟁자가 사라져 내성 미생물이 자라기 유리해진다. 내성은 환자가 아니라 미생물에 생기며, 돌연변이나 접합으로 얻은 DNA(플라스미드)로 생긴다.",
+   "hint": "선택",
+   "anatomical_id": "mic.gram_negative_bacillus.plasmid",
+   "checkpoint_id": "cp.antimicrobial.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p7",
+     "R.P13 p9",
+     "R.P13 p10"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "내성균이 살아남아 자라기 유리해지기 때문",
+      "correct": true,
+      "why": "항생제가 선택 압력이 된다."
+     },
+     {
+      "text": "환자의 몸이 약에 내성을 갖게 되기 때문",
+      "correct": false,
+      "why": "내성은 미생물에 생긴다."
+     },
+     {
+      "text": "항생제가 바이러스를 늘리기 때문",
+      "correct": false,
+      "why": "자료의 설명이 아니다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.antimicrobial.15",
+   "name_ko": "좁은 범위 약으로 바꾼다",
+   "name_en": "좁은 범위 약으로 바꾼다",
+   "accepted_answers": [
+    "더 선택적인(좁은 범위) 약으로 바꾼다",
+    "좁은 범위 약으로 바꾼다"
+   ],
+   "prompt": "[원인 추론] 경험적으로 광범위 항생제를 시작한 뒤 원인균과 감수성 결과가 나오면 하는 일은?",
+   "reason_prompt": "[원인 추론] \"미생물에 약물을 맞춘다\"는 원칙에 따라 결과가 나온 뒤 하는 일은?",
+   "explanation": "심한 감염은 검사 결과 전에 광범위 약물로 시작할 수 있지만, 원인균과 감수성을 알면 더 선택적인 약물로 바꾼다. 대개 좁은 범위 항생제가 선호된다. 3·4세대 cephalosporin이나 carbapenem은 좁은 범위로 충분하면 쓰지 않는다.",
+   "hint": "좁게",
+   "anatomical_id": "mic.gram_positive_coccus.membrane",
+   "checkpoint_id": "cp.antimicrobial.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P13 p5",
+     "R.P13 p11",
+     "R.P13 p27",
+     "R.P13 p31"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "더 선택적인(좁은 범위) 약으로 바꾼다",
+      "correct": true,
+      "why": "내성 발생을 줄인다."
+     },
+     {
+      "text": "효과가 있으니 광범위 약을 계속 쓴다",
+      "correct": false,
+      "why": "불필요한 광범위 사용은 피한다."
+     },
+     {
+      "text": "약을 두 배로 늘린다",
+      "correct": false,
+      "why": "자료의 원칙이 아니다."
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.antimicrobial.1",
+   "source_node": "n.antimicrobial.1",
+   "target_node": "n.antimicrobial.2",
+   "path_id": "p.antimicrobial.1",
+   "checkpoint_id": "cp.antimicrobial.2",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.2"
+  },
+  {
+   "edge_id": "e.antimicrobial.2",
+   "source_node": "n.antimicrobial.2",
+   "target_node": "n.antimicrobial.3",
+   "path_id": "p.antimicrobial.2",
+   "checkpoint_id": "cp.antimicrobial.3",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.3"
+  },
+  {
+   "edge_id": "e.antimicrobial.3",
+   "source_node": "n.antimicrobial.3",
+   "target_node": "n.antimicrobial.4",
+   "path_id": "p.antimicrobial.3",
+   "checkpoint_id": "cp.antimicrobial.4",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.4"
+  },
+  {
+   "edge_id": "e.antimicrobial.4",
+   "source_node": "n.antimicrobial.4",
+   "target_node": "n.antimicrobial.5",
+   "path_id": "p.antimicrobial.4",
+   "checkpoint_id": "cp.antimicrobial.5",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.5"
+  },
+  {
+   "edge_id": "e.antimicrobial.5",
+   "source_node": "n.antimicrobial.5",
+   "target_node": "n.antimicrobial.6",
+   "path_id": "p.antimicrobial.5",
+   "checkpoint_id": "cp.antimicrobial.6",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.6"
+  },
+  {
+   "edge_id": "e.antimicrobial.6",
+   "source_node": "n.antimicrobial.6",
+   "target_node": "n.antimicrobial.7",
+   "path_id": "p.antimicrobial.6",
+   "checkpoint_id": "cp.antimicrobial.7",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.7"
+  },
+  {
+   "edge_id": "e.antimicrobial.7",
+   "source_node": "n.antimicrobial.7",
+   "target_node": "n.antimicrobial.8",
+   "path_id": "p.antimicrobial.7",
+   "checkpoint_id": "cp.antimicrobial.8",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.8"
+  },
+  {
+   "edge_id": "e.antimicrobial.8",
+   "source_node": "n.antimicrobial.8",
+   "target_node": "n.antimicrobial.9",
+   "path_id": "p.antimicrobial.8",
+   "checkpoint_id": "cp.antimicrobial.9",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.9"
+  },
+  {
+   "edge_id": "e.antimicrobial.9",
+   "source_node": "n.antimicrobial.9",
+   "target_node": "n.antimicrobial.10",
+   "path_id": "p.antimicrobial.9",
+   "checkpoint_id": "cp.antimicrobial.10",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.10"
+  },
+  {
+   "edge_id": "e.antimicrobial.10",
+   "source_node": "n.antimicrobial.10",
+   "target_node": "n.antimicrobial.11",
+   "path_id": "p.antimicrobial.10",
+   "checkpoint_id": "cp.antimicrobial.11",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.11"
+  },
+  {
+   "edge_id": "e.antimicrobial.11",
+   "source_node": "n.antimicrobial.11",
+   "target_node": "n.antimicrobial.12",
+   "path_id": "p.antimicrobial.11",
+   "checkpoint_id": "cp.antimicrobial.12",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.12"
+  },
+  {
+   "edge_id": "e.antimicrobial.12",
+   "source_node": "n.antimicrobial.12",
+   "target_node": "n.antimicrobial.13",
+   "path_id": "p.antimicrobial.12",
+   "checkpoint_id": "cp.antimicrobial.13",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.13"
+  },
+  {
+   "edge_id": "e.antimicrobial.13",
+   "source_node": "n.antimicrobial.13",
+   "target_node": "n.antimicrobial.14",
+   "path_id": "p.antimicrobial.13",
+   "checkpoint_id": "cp.antimicrobial.14",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.14"
+  },
+  {
+   "edge_id": "e.antimicrobial.14",
+   "source_node": "n.antimicrobial.14",
+   "target_node": "n.antimicrobial.15",
+   "path_id": "p.antimicrobial.14",
+   "checkpoint_id": "cp.antimicrobial.15",
+   "duration": 1500,
+   "timeline_id": "tl.antimicrobial.15"
+  }
+ ],
+ "complete": {
+  "node": "n.antimicrobial.15"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

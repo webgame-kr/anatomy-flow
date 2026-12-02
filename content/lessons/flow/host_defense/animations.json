@@ -1,0 +1,735 @@
+{
+ "version": 1,
+ "scene_id": "flow:mi.host_defense",
+ "verification_status": "CONCEPTUAL",
+ "description": "학습 단계 표시용 애니메이션",
+ "units": {
+  "time": "ms"
+ },
+ "groups": [],
+ "animations": [
+  {
+   "animation_id": "an.host_defense.1.0.0",
+   "target_id": "micro-cell-neutrophil/cellneutrophilmembrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.2.0.0",
+   "target_id": "micro-cell-neutrophil/cellneutrophilgranules",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.3.0.0",
+   "target_id": "micro-cell-eosinophil/celleosinophilgranules",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.4.0.0",
+   "target_id": "micro-cell-macrophage/cellmacrophagelysosomes",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.5.0.0",
+   "target_id": "micro-cell-dendritic_cell/celldendritic_cellmembrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.6.0.0",
+   "target_id": "micro-cell-dendritic_cell/celldendritic_celllysosomes",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.7.0.0",
+   "target_id": "micro-cell-t_lymphocyte/cellt_lymphocytemembrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.8.0.0",
+   "target_id": "micro-cell-nk_cell/cellnk_cellgranules",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.9.0.0",
+   "target_id": "micro-cell-nk_cell/cellnk_cellmembrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.10.0.0",
+   "target_id": "micro-cell-neutrophil/cellneutrophilmembrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.11.0.0",
+   "target_id": "micro-cell-t_lymphocyte/cellt_lymphocytenucleus",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.12.0.0",
+   "target_id": "micro-cell-t_lymphocyte/cellt_lymphocytechromatin",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.13.0.0",
+   "target_id": "micro-cell-t_lymphocyte/cellt_lymphocytemembrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.14.0.0",
+   "target_id": "micro-cell-mast_cell/cellmast_cellgranules",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.host_defense.15.0.0",
+   "target_id": "micro-cell-macrophage/cellmacrophagevesicles",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  }
+ ],
+ "structures": [],
+ "timelines": [
+  {
+   "timeline_id": "tl.host_defense.1",
+   "blocking": true,
+   "name_ko": "선천 방어 장벽",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.1.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.2",
+   "blocking": true,
+   "name_ko": "중성구",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.2.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.3",
+   "blocking": true,
+   "name_ko": "기생충을 약화·파괴한다",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.3.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.4",
+   "blocking": true,
+   "name_ko": "대식세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.4.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.5",
+   "blocking": true,
+   "name_ko": "수지상세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.5.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.6",
+   "blocking": true,
+   "name_ko": "MHC에 실린 항원 조각만 알아본다",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.6.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.7",
+   "blocking": true,
+   "name_ko": "MHC 짝",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.7.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.8",
+   "blocking": true,
+   "name_ko": "NK세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.8.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.9",
+   "blocking": true,
+   "name_ko": "감마 인터페론",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.9.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.10",
+   "blocking": true,
+   "name_ko": "백혈구 이동 순서",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.10.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.11",
+   "blocking": true,
+   "name_ko": "T: 가슴샘·세포면역, B: 골수·체액면역",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.11.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.12",
+   "blocking": true,
+   "name_ko": "조절 T세포",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.12.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.13",
+   "blocking": true,
+   "name_ko": "cd8",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.13.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.14",
+   "blocking": true,
+   "name_ko": "IgE와 비만세포 탈과립",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.14.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "timeline_id": "tl.host_defense.15",
+   "blocking": true,
+   "name_ko": "제IV형(지연형)",
+   "steps": [
+    {
+     "type": "parallel",
+     "steps": [
+      {
+       "type": "animation",
+       "animation_id": "an.host_defense.15.0.0",
+       "wait": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

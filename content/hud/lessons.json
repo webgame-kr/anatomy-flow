@@ -915,6 +915,443 @@
     }
    ],
    "note": ""
+  },
+  "rx.pharmacokinetics": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "흡수",
+     "nodes": [
+      "n.pharmacokinetics.1",
+      "n.pharmacokinetics.2",
+      "n.pharmacokinetics.3",
+      "n.pharmacokinetics.4"
+     ]
+    },
+    {
+     "name": "분포",
+     "nodes": [
+      "n.pharmacokinetics.5",
+      "n.pharmacokinetics.6",
+      "n.pharmacokinetics.7"
+     ]
+    },
+    {
+     "name": "대사·배설",
+     "nodes": [
+      "n.pharmacokinetics.8",
+      "n.pharmacokinetics.9",
+      "n.pharmacokinetics.10",
+      "n.pharmacokinetics.11"
+     ]
+    },
+    {
+     "name": "시간과 용량",
+     "nodes": [
+      "n.pharmacokinetics.12",
+      "n.pharmacokinetics.13",
+      "n.pharmacokinetics.14"
+     ]
+    },
+    {
+     "name": "수용체·안전",
+     "nodes": [
+      "n.pharmacokinetics.15",
+      "n.pharmacokinetics.16"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "rx.cns": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "마취",
+     "nodes": [
+      "n.cns.1",
+      "n.cns.2",
+      "n.cns.3",
+      "n.cns.4",
+      "n.cns.5"
+     ]
+    },
+    {
+     "name": "정신약물",
+     "nodes": [
+      "n.cns.6",
+      "n.cns.7",
+      "n.cns.8",
+      "n.cns.9",
+      "n.cns.10"
+     ]
+    },
+    {
+     "name": "신경질환",
+     "nodes": [
+      "n.cns.11",
+      "n.cns.12",
+      "n.cns.13"
+     ]
+    },
+    {
+     "name": "진통",
+     "nodes": [
+      "n.cns.14",
+      "n.cns.15"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "rx.cardiovascular": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "심부전 보상",
+     "nodes": [
+      "n.cardiovascular.1"
+     ]
+    },
+    {
+     "name": "협심증·질산염",
+     "nodes": [
+      "n.cardiovascular.2",
+      "n.cardiovascular.3",
+      "n.cardiovascular.4"
+     ]
+    },
+    {
+     "name": "심부전 약",
+     "nodes": [
+      "n.cardiovascular.5",
+      "n.cardiovascular.6",
+      "n.cardiovascular.7",
+      "n.cardiovascular.8"
+     ]
+    },
+    {
+     "name": "지질",
+     "nodes": [
+      "n.cardiovascular.9",
+      "n.cardiovascular.10",
+      "n.cardiovascular.11"
+     ]
+    },
+    {
+     "name": "항혈전",
+     "nodes": [
+      "n.cardiovascular.12",
+      "n.cardiovascular.13",
+      "n.cardiovascular.14",
+      "n.cardiovascular.15",
+      "n.cardiovascular.16"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "rx.respiratory_gi": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "히스타민",
+     "nodes": [
+      "n.respiratory_gi.1",
+      "n.respiratory_gi.2"
+     ]
+    },
+    {
+     "name": "기관지 확장",
+     "nodes": [
+      "n.respiratory_gi.3",
+      "n.respiratory_gi.4",
+      "n.respiratory_gi.5",
+      "n.respiratory_gi.6",
+      "n.respiratory_gi.7"
+     ]
+    },
+    {
+     "name": "기도 염증",
+     "nodes": [
+      "n.respiratory_gi.8",
+      "n.respiratory_gi.9",
+      "n.respiratory_gi.10"
+     ]
+    },
+    {
+     "name": "코",
+     "nodes": [
+      "n.respiratory_gi.11"
+     ]
+    },
+    {
+     "name": "위산",
+     "nodes": [
+      "n.respiratory_gi.12",
+      "n.respiratory_gi.13",
+      "n.respiratory_gi.14",
+      "n.respiratory_gi.15"
+     ]
+    },
+    {
+     "name": "구토",
+     "nodes": [
+      "n.respiratory_gi.16"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "rx.anticancer": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "세포주기",
+     "nodes": [
+      "n.anticancer.1",
+      "n.anticancer.2",
+      "n.anticancer.3",
+      "n.anticancer.4"
+     ]
+    },
+    {
+     "name": "세포독성 약",
+     "nodes": [
+      "n.anticancer.5",
+      "n.anticancer.6",
+      "n.anticancer.7",
+      "n.anticancer.8",
+      "n.anticancer.9",
+      "n.anticancer.10"
+     ]
+    },
+    {
+     "name": "병용",
+     "nodes": [
+      "n.anticancer.11"
+     ]
+    },
+    {
+     "name": "호르몬·표적",
+     "nodes": [
+      "n.anticancer.12",
+      "n.anticancer.13"
+     ]
+    },
+    {
+     "name": "면역",
+     "nodes": [
+      "n.anticancer.14"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "rx.endocrine": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "당뇨 병태",
+     "nodes": [
+      "n.endocrine.1",
+      "n.endocrine.2"
+     ]
+    },
+    {
+     "name": "인슐린",
+     "nodes": [
+      "n.endocrine.3",
+      "n.endocrine.4",
+      "n.endocrine.5"
+     ]
+    },
+    {
+     "name": "경구 혈당강하제",
+     "nodes": [
+      "n.endocrine.6",
+      "n.endocrine.7",
+      "n.endocrine.8",
+      "n.endocrine.9",
+      "n.endocrine.10",
+      "n.endocrine.11",
+      "n.endocrine.12"
+     ]
+    },
+    {
+     "name": "갑상샘저하",
+     "nodes": [
+      "n.endocrine.13",
+      "n.endocrine.14"
+     ]
+    },
+    {
+     "name": "갑상샘항진",
+     "nodes": [
+      "n.endocrine.15",
+      "n.endocrine.16"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "rx.antimicrobial": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "선택적 독성",
+     "nodes": [
+      "n.antimicrobial.1"
+     ]
+    },
+    {
+     "name": "세포벽",
+     "nodes": [
+      "n.antimicrobial.2",
+      "n.antimicrobial.3",
+      "n.antimicrobial.4",
+      "n.antimicrobial.5",
+      "n.antimicrobial.6"
+     ]
+    },
+    {
+     "name": "리보솜",
+     "nodes": [
+      "n.antimicrobial.7",
+      "n.antimicrobial.8",
+      "n.antimicrobial.9",
+      "n.antimicrobial.10"
+     ]
+    },
+    {
+     "name": "엽산·DNA",
+     "nodes": [
+      "n.antimicrobial.11",
+      "n.antimicrobial.12"
+     ]
+    },
+    {
+     "name": "혐기·내성",
+     "nodes": [
+      "n.antimicrobial.13",
+      "n.antimicrobial.14",
+      "n.antimicrobial.15"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mi.host_defense": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "장벽",
+     "nodes": [
+      "n.host_defense.1"
+     ]
+    },
+    {
+     "name": "선천면역 세포",
+     "nodes": [
+      "n.host_defense.2",
+      "n.host_defense.3",
+      "n.host_defense.4"
+     ]
+    },
+    {
+     "name": "항원제시",
+     "nodes": [
+      "n.host_defense.5",
+      "n.host_defense.6",
+      "n.host_defense.7"
+     ]
+    },
+    {
+     "name": "선천 분자",
+     "nodes": [
+      "n.host_defense.8",
+      "n.host_defense.9",
+      "n.host_defense.10"
+     ]
+    },
+    {
+     "name": "적응면역",
+     "nodes": [
+      "n.host_defense.11",
+      "n.host_defense.12",
+      "n.host_defense.13"
+     ]
+    },
+    {
+     "name": "과민반응",
+     "nodes": [
+      "n.host_defense.14",
+      "n.host_defense.15"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "mi.microbes": {
+   "type": "CAUSAL",
+   "title": "원인과 결과",
+   "groups": [
+    {
+     "name": "원핵세포",
+     "nodes": [
+      "n.microbes.1"
+     ]
+    },
+    {
+     "name": "세균 세포벽",
+     "nodes": [
+      "n.microbes.2",
+      "n.microbes.3",
+      "n.microbes.4"
+     ]
+    },
+    {
+     "name": "세균 부속 구조",
+     "nodes": [
+      "n.microbes.5",
+      "n.microbes.6",
+      "n.microbes.7",
+      "n.microbes.8"
+     ]
+    },
+    {
+     "name": "바이러스",
+     "nodes": [
+      "n.microbes.9",
+      "n.microbes.10",
+      "n.microbes.11",
+      "n.microbes.12",
+      "n.microbes.13"
+     ]
+    },
+    {
+     "name": "진균",
+     "nodes": [
+      "n.microbes.14",
+      "n.microbes.15"
+     ]
+    },
+    {
+     "name": "정상균무리",
+     "nodes": [
+      "n.microbes.16"
+     ]
+    }
+   ],
+   "note": ""
   }
  }
 }

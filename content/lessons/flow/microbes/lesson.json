@@ -1,0 +1,922 @@
+{
+ "version": 2,
+ "id": "mi.microbes",
+ "content_version": "1.0.0",
+ "title": "감염성 미생물: 세균·바이러스·진균의 구조",
+ "system": "미생물",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/microbes/scene.json",
+  "animations": "content/lessons/flow/microbes/animations.json"
+ },
+ "actor_id": "act.microbes",
+ "start": "n.microbes.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "microbe": "그람음성 막대균"
+ },
+ "variable_labels": {
+  "microbe": "지금 미생물"
+ },
+ "mechanism_id": "mi.microbes",
+ "objectives": [
+  "세균·바이러스·진균의 구조 차이(핵양체·세포벽·외막·리보솜·캡시드·외피·ergosterol)를 3D 개념 모형에서 찾고, 그 차이가 병원성과 치료제 선택으로 이어지는 까닭을 설명한다."
+ ],
+ "subjects": [
+  "미생물학",
+  "약리학",
+  "성인간호학"
+ ],
+ "limits": "세균·바이러스·진균 모형은 구조 종류만 보여 주는 교육용 개념 모형(CONCEPTUAL)이다. 실제 종의 크기·두께·개수 비율이 아니다. 배양·실험 절차는 다루지 않는다.",
+ "required_models": [
+  "mic.gram_negative_bacillus",
+  "mic.gram_positive_coccus",
+  "mic.enveloped_virus",
+  "mic.nonenveloped_virus",
+  "mic.yeast"
+ ],
+ "evidence_refs": [
+  "R.M p6",
+  "R.MI p10",
+  "R.MI p11",
+  "R.MI p12",
+  "R.MI p13",
+  "R.MI p14",
+  "R.MI p15",
+  "R.MI p19",
+  "R.MI p20",
+  "R.MI p21",
+  "R.MI p22",
+  "R.MI p24",
+  "R.MI p29",
+  "R.MI p30",
+  "R.MI p32",
+  "R.MI p4",
+  "R.MI p7",
+  "R.P13 p10",
+  "R.P13 p38",
+  "R.P13 p9"
+ ],
+ "verification_note": "학습 목표: 세균·바이러스·진균의 구조 차이(핵양체·세포벽·외막·리보솜·캡시드·외피·ergosterol)를 3D 개념 모형에서 찾고, 그 차이가 병원성과 치료제 선택으로 이어지는 까닭을 설명한다. 제한: 세균·바이러스·진균 모형은 구조 종류만 보여 주는 교육용 개념 모형(CONCEPTUAL)이다. 실제 종의 크기·두께·개수 비율이 아니다. 배양·실험 절차는 다루지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.M p6, R.MI p10, R.MI p11, R.MI p12, R.MI p13, R.MI p14, R.MI p15, R.MI p19, R.MI p20, R.MI p21, R.MI p22, R.MI p24, R.MI p29, R.MI p30, R.MI p32, R.MI p4, R.MI p7, R.P13 p10, R.P13 p38, R.P13 p9",
+ "nodes": [
+  {
+   "node_id": "n.microbes.1",
+   "name_ko": "핵양체",
+   "name_en": "nucleoid",
+   "accepted_answers": [
+    "핵양체",
+    "nucleoid",
+    "핵양부"
+   ],
+   "prompt": "[구조 찾기] 세균에서 핵막 없이 DNA가 모여 있는 곳은?",
+   "reason_prompt": "[구조 찾기] 원핵세포에서 진짜 핵 대신 DNA가 있는 자리는?",
+   "explanation": "원핵세포인 세균은 핵막이 없어 DNA가 핵양체에 모여 있고, 막으로 싸인 세포소기관도 없다. 진균·사람 세포 같은 진핵세포는 핵막으로 싸인 핵이 있다.",
+   "hint": "핵 \"모양\"",
+   "anatomical_id": "mic.gram_negative_bacillus.nucleoid",
+   "checkpoint_id": "cp.microbes.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p4"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.microbes.1"
+     }
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "structure"
+   }
+  },
+  {
+   "node_id": "n.microbes.2",
+   "name_ko": "외막",
+   "name_en": "outer membrane",
+   "accepted_answers": [
+    "외막",
+    "outer membrane",
+    "바깥막",
+    "mic.gram_negative_bacillus.outer_membrane"
+   ],
+   "prompt": "[구조 찾기] 그람음성균에서 내독소(지질다당질)를 가진 구조를 누르세요.",
+   "reason_prompt": "[구조 찾기] 그람양성균에는 없고 그람음성균의 세포벽 바깥에만 있는 막은?",
+   "explanation": "그람음성균은 얇은 펩티도글리칸 층 바깥에 외막이 있고, 외막의 지질다당질(LPS)이 곧 내독소다.",
+   "hint": "가장 바깥 막",
+   "anatomical_id": "mic.gram_negative_bacillus.outer_membrane",
+   "checkpoint_id": "cp.microbes.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p11",
+     "R.MI p15"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "microbe",
+     "value": "그람음성 막대균"
+    }
+   ],
+   "question": {
+    "input": "pick",
+    "kind": "structure",
+    "wrong": {
+     "mic.gram_negative_bacillus.cell_wall": "얇은 펩티도글리칸 세포벽이다.",
+     "mic.gram_negative_bacillus.membrane": "세포막(세포질막)이다.",
+     "mic.gram_negative_bacillus.pili": "부착에 쓰는 선모다."
+    }
+   }
+  },
+  {
+   "node_id": "n.microbes.3",
+   "name_ko": "펩티도글리칸",
+   "name_en": "peptidoglycan",
+   "accepted_answers": [
+    "펩티도글리칸",
+    "peptidoglycan",
+    "펩티도글라이칸"
+   ],
+   "prompt": "세균 세포벽의 기본 구조물은? (영문 가능)",
+   "reason_prompt": "β-lactam 항생제가 약화시키는 세균 세포벽의 성분은?",
+   "explanation": "세포벽은 세균의 형태를 정하고 삼투압으로부터 세균을 보호하며, 기본 구조는 펩티도글리칸이다. β-lactam 항생제의 작용 부위다. Mycoplasma는 세포벽이 없다.",
+   "hint": "펩티도...",
+   "anatomical_id": "mic.gram_positive_coccus.cell_wall",
+   "checkpoint_id": "cp.microbes.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p10"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "microbe",
+     "value": "그람양성 알균"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "type_en"
+   }
+  },
+  {
+   "node_id": "n.microbes.4",
+   "name_ko": "그람양성: 두꺼운 펩티도글리칸, 외막 없음",
+   "name_en": "그람양성: 두꺼운 펩티도글리칸, 외막 없음",
+   "accepted_answers": [
+    "두꺼운 펩티도글리칸, 외막 없음",
+    "그람양성: 두꺼운 펩티도글리칸, 외막 없음"
+   ],
+   "prompt": "[비교] 그람양성균의 세포벽에 맞는 설명은?",
+   "reason_prompt": "[비교] 그람염색에서 보라색으로 보이는 세균의 세포벽 구조는?",
+   "explanation": "그람양성균은 두꺼운 펩티도글리칸 층(20~80 nm)이 있고 외막이 없어 보라색으로 보인다. 그람음성균은 얇은 층(2~3 nm)과 외막이 있어 붉은색으로 보인다. 색 차이는 세포벽 구조 차이 때문이다.",
+   "hint": "두껍고 단순하다",
+   "anatomical_id": "mic.gram_positive_coccus.cell_wall",
+   "checkpoint_id": "cp.microbes.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p7",
+     "R.MI p11"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "microbe",
+     "value": "그람양성 알균"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "두꺼운 펩티도글리칸, 외막 없음",
+      "correct": true,
+      "why": "그람양성균이다."
+     },
+     {
+      "text": "얇은 펩티도글리칸, 바깥에 외막",
+      "correct": false,
+      "why": "그람음성균이다."
+     },
+     {
+      "text": "세포벽이 없다",
+      "correct": false,
+      "why": "Mycoplasma의 특징이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.5",
+   "name_ko": "항생제 내성 유전자 전달",
+   "name_en": "항생제 내성 유전자 전달",
+   "accepted_answers": [
+    "항생제 내성 유전자를 다른 세균에 전달할 수 있어서",
+    "항생제 내성 유전자 전달"
+   ],
+   "prompt": "[원인 추론] 세균의 플라스미드가 임상에서 중요한 까닭은?",
+   "reason_prompt": "[원인 추론] 세균끼리 접합할 때 옮겨 가는 작은 DNA가 문제가 되는 까닭은?",
+   "explanation": "플라스미드에는 항생제 내성 유전자가 들어 있을 수 있고, 접합으로 복제되어 다른 세균에 전달된다. 정상 균무리가 내성을 가지면 병원체에 넘겨줄 수도 있다.",
+   "hint": "접합",
+   "anatomical_id": "mic.gram_negative_bacillus.plasmid",
+   "checkpoint_id": "cp.microbes.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p12",
+     "R.P13 p9",
+     "R.P13 p10"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "항생제 내성 유전자를 다른 세균에 전달할 수 있어서",
+      "correct": true,
+      "why": "접합으로 전달된다."
+     },
+     {
+      "text": "세균의 형태를 결정해서",
+      "correct": false,
+      "why": "세포벽의 역할이다."
+     },
+     {
+      "text": "숙주 조직에 붙게 해서",
+      "correct": false,
+      "why": "협막·선모의 역할이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.6",
+   "name_ko": "70s",
+   "name_en": "70 s",
+   "accepted_answers": [
+    "70s",
+    "70 s",
+    "70에스"
+   ],
+   "prompt": "세균 리보솜의 크기 단위는? (진핵세포는 80S)",
+   "reason_prompt": "항생제 개발 전략에 쓰이는, 세균 리보솜의 침강계수는?",
+   "explanation": "세균 리보솜은 70S(30S + 50S)이고 진핵세포는 80S(40S + 60S)다. 이 차이 덕분에 세균의 단백질 합성만 골라 막는 항생제를 만들 수 있다. 진균은 80S, 바이러스는 리보솜이 없다.",
+   "hint": "80보다 작다",
+   "anatomical_id": "mic.gram_negative_bacillus.ribosomes_70s",
+   "checkpoint_id": "cp.microbes.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p12",
+     "R.MI p32"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.microbes.7",
+   "name_ko": "협막의 역할",
+   "name_en": "협막의 역할",
+   "accepted_answers": [
+    "숙주 조직에 붙는다 | 옵소닌 작용을 방해해 포식을 피한다",
+    "협막의 역할"
+   ],
+   "prompt": "협막이 세균의 병원성에 하는 일을 모두 고르세요.",
+   "reason_prompt": "협막을 잃은 세균이 병원성을 잃는 까닭은?",
+   "explanation": "협막은 감염 첫 단계에 숙주 조직에 붙는 부착소 역할을 하고, 옵소닌 작용을 방해해 포식을 피하게 한다. 협막 생산 능력을 잃으면 병원성이 없어진다.",
+   "hint": "붙고, 숨는다",
+   "anatomical_id": "mic.gram_positive_coccus.capsule",
+   "checkpoint_id": "cp.microbes.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p12",
+     "R.MI p14"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "microbe",
+     "value": "그람양성 알균"
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "숙주 조직에 붙는다",
+      "correct": true,
+      "why": "부착소 역할이다."
+     },
+     {
+      "text": "옵소닌 작용을 방해해 포식을 피한다",
+      "correct": true,
+      "why": "생존 인자다."
+     },
+     {
+      "text": "세포벽을 대신해 삼투압을 견딘다",
+      "correct": false,
+      "why": "세포벽의 역할이다."
+     },
+     {
+      "text": "단백질을 합성한다",
+      "correct": false,
+      "why": "리보솜의 역할이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.8",
+   "name_ko": "선모",
+   "name_en": "선모",
+   "accepted_answers": [
+    "선모(섬모)",
+    "선모"
+   ],
+   "prompt": "[비교] 세포막에서 나와 세포벽 밖으로 뻗고, 편모보다 짧고 곧으며 주로 그람음성균에 있는 구조는?",
+   "reason_prompt": "[비교] 숙주 세포 수용체에 붙는 부착 인자 가운데 짧은 털 모양 구조는?",
+   "explanation": "선모(섬모)는 편모보다 짧고 곧은 부속기관으로 주로 그람음성균에서 보이며 부착 인자로 쓰인다. 편모는 운동에 쓰이고 막대균에 많으며 대부분의 알균에는 없다.",
+   "hint": "짧고 곧다",
+   "anatomical_id": "mic.gram_negative_bacillus.pili",
+   "checkpoint_id": "cp.microbes.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p13",
+     "R.MI p14"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "선모(섬모)",
+      "correct": true,
+      "why": "짧고 곧은 부착 구조다."
+     },
+     {
+      "text": "편모",
+      "correct": false,
+      "why": "길고 운동에 쓰인다."
+     },
+     {
+      "text": "협막",
+      "correct": false,
+      "why": "털 모양이 아니다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.9",
+   "name_ko": "바이러스의 특징",
+   "name_en": "바이러스의 특징",
+   "accepted_answers": [
+    "숙주세포 안에서만 증식한다 | 항생제에 반응하지 않는다",
+    "바이러스의 특징"
+   ],
+   "prompt": "바이러스에 맞는 설명을 모두 고르세요.",
+   "reason_prompt": "바이러스가 세균과 달리 항생제에 반응하지 않는 까닭이 되는 특징은?",
+   "explanation": "바이러스는 20~300 nm로 세균보다 훨씬 작고, DNA나 RNA 가운데 하나와 단백질 껍질로 이루어진다. 세포 구조와 대사효소가 없어 숙주세포 없이 증식하지 못하며 항생제에 반응하지 않는다.",
+   "hint": "세포가 아니다",
+   "anatomical_id": "mic.enveloped_virus.capsid",
+   "checkpoint_id": "cp.microbes.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p19",
+     "R.MI p32"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "microbe",
+     "value": "외피 바이러스"
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "숙주세포 안에서만 증식한다",
+      "correct": true,
+      "why": "절대세포내기생체다."
+     },
+     {
+      "text": "항생제에 반응하지 않는다",
+      "correct": true,
+      "why": "항바이러스제가 필요하다."
+     },
+     {
+      "text": "70S 리보솜을 가진다",
+      "correct": false,
+      "why": "리보솜이 없다."
+     },
+     {
+      "text": "DNA와 RNA를 함께 가진다",
+      "correct": false,
+      "why": "둘 가운데 하나만 가진다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.10",
+   "name_ko": "숙주세포막",
+   "name_en": "숙주세포막",
+   "accepted_answers": [
+    "숙주세포막"
+   ],
+   "prompt": "바이러스 외피(지질이중층)는 어디에서 온 것인가?",
+   "reason_prompt": "외피 바이러스가 세포를 떠날 때 얻는 지질막의 출처는?",
+   "explanation": "외피는 숙주세포막에서 온 지질이중층이다. 그 안에 핵산과 캡시드가 합쳐진 뉴클레오캡시드가 있다.",
+   "hint": "빌린 막",
+   "anatomical_id": "mic.enveloped_virus.envelope",
+   "checkpoint_id": "cp.microbes.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "숙주세포막",
+      "correct": true,
+      "why": "지질이중층을 숙주에서 얻는다."
+     },
+     {
+      "text": "바이러스가 직접 만든 세포벽",
+      "correct": false,
+      "why": "바이러스에는 세포벽이 없다."
+     },
+     {
+      "text": "캡시드 단백질",
+      "correct": false,
+      "why": "캡시드는 외피 안쪽의 단백질 껍질이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.11",
+   "name_ko": "스파이크",
+   "name_en": "spike",
+   "accepted_answers": [
+    "스파이크",
+    "spike",
+    "스파이크 단백질",
+    "외피 돌기",
+    "표면 당단백질",
+    "당단백질"
+   ],
+   "prompt": "[구조 찾기] 바이러스가 숙주세포 수용체에 붙을 때 쓰는 표면 당단백질은?",
+   "reason_prompt": "[구조 찾기] 바이러스 증식의 첫 단계 \"부착\"에 쓰이는 외피 위의 돌기는?",
+   "explanation": "외피 위의 스파이크는 표면 당단백질로, 숙주세포의 정상 수용체에 결합해 부착을 일으킨다.",
+   "hint": "뾰족한 돌기",
+   "anatomical_id": "mic.enveloped_virus.spikes",
+   "checkpoint_id": "cp.microbes.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p20",
+     "R.MI p21",
+     "R.MI p22"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "typing",
+    "kind": "structure"
+   }
+  },
+  {
+   "node_id": "n.microbes.12",
+   "name_ko": "바이러스 증식 순서",
+   "name_en": "바이러스 증식 순서",
+   "accepted_answers": [
+    "부착 > 침입 > 탈각 > 합성 > 조립 > 방출",
+    "바이러스 증식 순서"
+   ],
+   "prompt": "바이러스 증식 과정의 순서대로 누르세요.",
+   "reason_prompt": "바이러스가 숙주세포에 붙어 새 입자를 내보내기까지의 순서는?",
+   "explanation": "부착 → 침입 → 탈각(캡시드 제거, 핵산 방출) → 합성 → 조립 → 방출(숙주세포 파괴 또는 출아) 순서다.",
+   "hint": "붙고 들어가 벗는다",
+   "anatomical_id": "mic.nonenveloped_virus.capsid",
+   "checkpoint_id": "cp.microbes.12",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p21"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "microbe",
+     "value": "외피 없는 바이러스"
+    }
+   ],
+   "question": {
+    "input": "order",
+    "kind": "order",
+    "items": [
+     "부착",
+     "침입",
+     "탈각",
+     "합성",
+     "조립",
+     "방출"
+    ],
+    "why": [
+     "스파이크가 숙주 수용체에 붙는다.",
+     "숙주세포 안으로 들어간다.",
+     "캡시드를 벗고 핵산을 내놓는다.",
+     "바이러스 핵산과 단백질을 만든다.",
+     "새 입자를 짜 맞춘다.",
+     "세포를 깨거나 출아로 나간다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.13",
+   "name_ko": "잠복감염",
+   "name_en": "잠복감염",
+   "accepted_answers": [
+    "잠복감염"
+   ],
+   "prompt": "[비교] 숙주 유전체에 통합되어 증상 없이 지내다가 다시 활성화될 수 있는 감염 유형은?",
+   "reason_prompt": "[비교] herpes·VZV처럼 무증상으로 지내다 재활성화되는 감염은?",
+   "explanation": "잠복감염은 바이러스가 숙주 게놈에 통합되어 무증상 상태를 유지하다 재활성화될 수 있다(herpes, VZV). 급성감염은 빠르게 증식해 면역반응으로 제거되고, 만성감염은 바이러스가 계속 만들어진다(HBV, HCV, HIV).",
+   "hint": "숨어 있다",
+   "anatomical_id": "mic.nonenveloped_virus.genome",
+   "checkpoint_id": "cp.microbes.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p24"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "잠복감염",
+      "correct": true,
+      "why": "재활성화가 가능하다."
+     },
+     {
+      "text": "급성감염",
+      "correct": false,
+      "why": "빠르게 증식하고 제거된다."
+     },
+     {
+      "text": "만성감염",
+      "correct": false,
+      "why": "바이러스가 계속 만들어진다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.microbes.14",
+   "name_ko": "ERGOSTEROL",
+   "name_en": "ergosterol",
+   "accepted_answers": [
+    "ergosterol",
+    "에르고스테롤",
+    "어고스테롤"
+   ],
+   "prompt": "진균 세포막의 특징적인 성분은? (영문 가능)",
+   "reason_prompt": "세균·사람 세포와 다른, 진균 세포막의 스테롤은?",
+   "explanation": "진균은 진핵생물로 세포벽은 chitin·β-glucan, 세포막은 ergosterol로 되어 있다. 핵막과 미토콘드리아, 80S 리보솜이 있다. 항진균제는 세포막·세포벽을 손상시킨다.",
+   "hint": "에르...",
+   "anatomical_id": "mic.yeast.membrane",
+   "checkpoint_id": "cp.microbes.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p29",
+     "R.MI p32"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "microbe",
+     "value": "효모형 진균"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "type_en"
+   }
+  },
+  {
+   "node_id": "n.microbes.15",
+   "name_ko": "출아",
+   "name_en": "budding",
+   "accepted_answers": [
+    "출아",
+    "budding",
+    "싹",
+    "싹트기",
+    "출아법"
+   ],
+   "prompt": "[구조 찾기] 효모(예: Candida)가 무성생식으로 번식하는 방법은?",
+   "reason_prompt": "[구조 찾기] 효모 옆에 작게 돋아난 부분이 보여 주는 번식 방법은?",
+   "explanation": "효모는 단세포로 출아로 번식한다. 사상균은 균사를 만들고 포자로 번식한다. 일부 병원성 진균은 조건에 따라 두 형태를 오간다.",
+   "hint": "싹",
+   "anatomical_id": "mic.yeast.bud",
+   "checkpoint_id": "cp.microbes.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.MI p30"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.microbes.16",
+   "name_ko": "정상균무리 파괴",
+   "name_en": "정상균무리 파괴",
+   "accepted_answers": [
+    "정상균무리가 파괴되어 병원균이 자랄 수 있어서",
+    "정상균무리 파괴"
+   ],
+   "prompt": "[원인 추론] 항균제를 쓴 뒤 오히려 다른 질병이 생길 수 있는 까닭은?",
+   "reason_prompt": "[원인 추론] 장의 정상균무리가 병원균 정착을 막던 역할을 잃으면?",
+   "explanation": "정상균무리는 음식물 대사에 참여하고 선천면역을 자극하며 병원균의 정착을 억제한다. 항균제로 균무리가 파괴되면 필요한 균이 사라지거나 부적절한 세균이 자라 질병이 생길 수 있다(예: C. difficile 과증식).",
+   "hint": "좋은 균도 죽는다",
+   "anatomical_id": "mic.gram_positive_coccus.membrane",
+   "checkpoint_id": "cp.microbes.16",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p6",
+     "R.P13 p38"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "정상균무리가 파괴되어 병원균이 자랄 수 있어서",
+      "correct": true,
+      "why": "균무리 변화가 질병을 일으킨다."
+     },
+     {
+      "text": "항균제가 바이러스를 늘려서",
+      "correct": false,
+      "why": "자료의 설명이 아니다."
+     },
+     {
+      "text": "항균제가 면역세포를 직접 죽여서",
+      "correct": false,
+      "why": "자료의 설명이 아니다."
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.microbes.1",
+   "source_node": "n.microbes.1",
+   "target_node": "n.microbes.2",
+   "path_id": "p.microbes.1",
+   "checkpoint_id": "cp.microbes.2",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.2"
+  },
+  {
+   "edge_id": "e.microbes.2",
+   "source_node": "n.microbes.2",
+   "target_node": "n.microbes.3",
+   "path_id": "p.microbes.2",
+   "checkpoint_id": "cp.microbes.3",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.3"
+  },
+  {
+   "edge_id": "e.microbes.3",
+   "source_node": "n.microbes.3",
+   "target_node": "n.microbes.4",
+   "path_id": "p.microbes.3",
+   "checkpoint_id": "cp.microbes.4",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.4"
+  },
+  {
+   "edge_id": "e.microbes.4",
+   "source_node": "n.microbes.4",
+   "target_node": "n.microbes.5",
+   "path_id": "p.microbes.4",
+   "checkpoint_id": "cp.microbes.5",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.5"
+  },
+  {
+   "edge_id": "e.microbes.5",
+   "source_node": "n.microbes.5",
+   "target_node": "n.microbes.6",
+   "path_id": "p.microbes.5",
+   "checkpoint_id": "cp.microbes.6",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.6"
+  },
+  {
+   "edge_id": "e.microbes.6",
+   "source_node": "n.microbes.6",
+   "target_node": "n.microbes.7",
+   "path_id": "p.microbes.6",
+   "checkpoint_id": "cp.microbes.7",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.7"
+  },
+  {
+   "edge_id": "e.microbes.7",
+   "source_node": "n.microbes.7",
+   "target_node": "n.microbes.8",
+   "path_id": "p.microbes.7",
+   "checkpoint_id": "cp.microbes.8",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.8"
+  },
+  {
+   "edge_id": "e.microbes.8",
+   "source_node": "n.microbes.8",
+   "target_node": "n.microbes.9",
+   "path_id": "p.microbes.8",
+   "checkpoint_id": "cp.microbes.9",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.9"
+  },
+  {
+   "edge_id": "e.microbes.9",
+   "source_node": "n.microbes.9",
+   "target_node": "n.microbes.10",
+   "path_id": "p.microbes.9",
+   "checkpoint_id": "cp.microbes.10",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.10"
+  },
+  {
+   "edge_id": "e.microbes.10",
+   "source_node": "n.microbes.10",
+   "target_node": "n.microbes.11",
+   "path_id": "p.microbes.10",
+   "checkpoint_id": "cp.microbes.11",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.11"
+  },
+  {
+   "edge_id": "e.microbes.11",
+   "source_node": "n.microbes.11",
+   "target_node": "n.microbes.12",
+   "path_id": "p.microbes.11",
+   "checkpoint_id": "cp.microbes.12",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.12"
+  },
+  {
+   "edge_id": "e.microbes.12",
+   "source_node": "n.microbes.12",
+   "target_node": "n.microbes.13",
+   "path_id": "p.microbes.12",
+   "checkpoint_id": "cp.microbes.13",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.13"
+  },
+  {
+   "edge_id": "e.microbes.13",
+   "source_node": "n.microbes.13",
+   "target_node": "n.microbes.14",
+   "path_id": "p.microbes.13",
+   "checkpoint_id": "cp.microbes.14",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.14"
+  },
+  {
+   "edge_id": "e.microbes.14",
+   "source_node": "n.microbes.14",
+   "target_node": "n.microbes.15",
+   "path_id": "p.microbes.14",
+   "checkpoint_id": "cp.microbes.15",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.15"
+  },
+  {
+   "edge_id": "e.microbes.15",
+   "source_node": "n.microbes.15",
+   "target_node": "n.microbes.16",
+   "path_id": "p.microbes.15",
+   "checkpoint_id": "cp.microbes.16",
+   "duration": 1500,
+   "timeline_id": "tl.microbes.16"
+  }
+ ],
+ "complete": {
+  "node": "n.microbes.16"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

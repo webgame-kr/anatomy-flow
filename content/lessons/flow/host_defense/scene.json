@@ -1,0 +1,449 @@
+{
+ "scene_id": "flow:mi.host_defense",
+ "scene_name": "숙주의 방어: 선천면역·적응면역·과민반응",
+ "title_ko": "숙주의 방어: 선천면역·적응면역·과민반응",
+ "anatomical_system": "multiple",
+ "description": "선천면역과 적응면역의 세포·분자를 구분하고, 항원제시·MHC·T세포 유형·과민반응 유형이 감염 방어와 질병으로 이어지는 과정을 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/host_defense/structures.json",
+ "anchors": "content/lessons/flow/host_defense/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/host_defense/paths.json",
+  "actors": "content/lessons/flow/host_defense/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-cell-neutrophil",
+   "url": "assets/anatomy/micro/cells/cell.neutrophil.glb",
+   "load": "initial",
+   "layers": [
+    "cell.neutrophil:surface",
+    "cell.neutrophil:nucleus",
+    "cell.neutrophil:organelles",
+    "cell.neutrophil:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -4.35,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-eosinophil",
+   "url": "assets/anatomy/micro/cells/cell.eosinophil.glb",
+   "load": "initial",
+   "layers": [
+    "cell.eosinophil:surface",
+    "cell.eosinophil:nucleus",
+    "cell.eosinophil:organelles",
+    "cell.eosinophil:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.9,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-macrophage",
+   "url": "assets/anatomy/micro/cells/cell.macrophage.glb",
+   "load": "initial",
+   "layers": [
+    "cell.macrophage:surface",
+    "cell.macrophage:nucleus",
+    "cell.macrophage:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-dendritic_cell",
+   "url": "assets/anatomy/micro/cells/cell.dendritic_cell.glb",
+   "load": "initial",
+   "layers": [
+    "cell.dendritic_cell:surface",
+    "cell.dendritic_cell:nucleus",
+    "cell.dendritic_cell:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-nk_cell",
+   "url": "assets/anatomy/micro/cells/cell.nk_cell.glb",
+   "load": "initial",
+   "layers": [
+    "cell.nk_cell:surface",
+    "cell.nk_cell:nucleus",
+    "cell.nk_cell:organelles",
+    "cell.nk_cell:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-t_lymphocyte",
+   "url": "assets/anatomy/micro/cells/cell.t_lymphocyte.glb",
+   "load": "initial",
+   "layers": [
+    "cell.t_lymphocyte:surface",
+    "cell.t_lymphocyte:nucleus",
+    "cell.t_lymphocyte:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.9,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-mast_cell",
+   "url": "assets/anatomy/micro/cells/cell.mast_cell.glb",
+   "load": "initial",
+   "layers": [
+    "cell.mast_cell:surface",
+    "cell.mast_cell:nucleus",
+    "cell.mast_cell:organelles",
+    "cell.mast_cell:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    4.35,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "cell.neutrophil:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.neutrophil:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.neutrophil:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.neutrophil:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.neutrophil:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.neutrophil:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.neutrophil:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.neutrophil:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.eosinophil:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.eosinophil:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.eosinophil:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.eosinophil:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.eosinophil:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.eosinophil:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.eosinophil:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.eosinophil:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.macrophage:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.macrophage:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.macrophage:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.macrophage:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.macrophage:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.macrophage:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.dendritic_cell:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.dendritic_cell:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.dendritic_cell:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.dendritic_cell:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.dendritic_cell:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.dendritic_cell:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.nk_cell:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.nk_cell:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.nk_cell:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.nk_cell:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.nk_cell:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.nk_cell:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.nk_cell:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.nk_cell:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.t_lymphocyte:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.t_lymphocyte:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.t_lymphocyte:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.t_lymphocyte:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.t_lymphocyte:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.t_lymphocyte:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.mast_cell:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.mast_cell:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.mast_cell:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.mast_cell:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   9.700000000000001
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

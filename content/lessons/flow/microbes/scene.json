@@ -1,0 +1,329 @@
+{
+ "scene_id": "flow:mi.microbes",
+ "scene_name": "감염성 미생물: 세균·바이러스·진균의 구조",
+ "title_ko": "감염성 미생물: 세균·바이러스·진균의 구조",
+ "anatomical_system": "multiple",
+ "description": "세균·바이러스·진균의 구조 차이(핵양체·세포벽·외막·리보솜·캡시드·외피·ergosterol)를 3D 개념 모형에서 찾고, 그 차이가 병원성과 치료제 선택으로 이어지는 까닭을 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/microbes/structures.json",
+ "anchors": "content/lessons/flow/microbes/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/microbes/paths.json",
+  "actors": "content/lessons/flow/microbes/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-mic-gram_negative_bacillus",
+   "url": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb",
+   "load": "initial",
+   "layers": [
+    "mic.gram_negative_bacillus:surface",
+    "mic.gram_negative_bacillus:nucleus",
+    "mic.gram_negative_bacillus:organelles",
+    "mic.gram_negative_bacillus:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.9,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mic-gram_positive_coccus",
+   "url": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb",
+   "load": "initial",
+   "layers": [
+    "mic.gram_positive_coccus:surface",
+    "mic.gram_positive_coccus:nucleus",
+    "mic.gram_positive_coccus:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mic-enveloped_virus",
+   "url": "assets/anatomy/micro/cells/mic.enveloped_virus.glb",
+   "load": "initial",
+   "layers": [
+    "mic.enveloped_virus:surface",
+    "mic.enveloped_virus:nucleus",
+    "mic.enveloped_virus:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mic-nonenveloped_virus",
+   "url": "assets/anatomy/micro/cells/mic.nonenveloped_virus.glb",
+   "load": "initial",
+   "layers": [
+    "mic.nonenveloped_virus:surface",
+    "mic.nonenveloped_virus:nucleus"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mic-yeast",
+   "url": "assets/anatomy/micro/cells/mic.yeast.glb",
+   "load": "initial",
+   "layers": [
+    "mic.yeast:surface",
+    "mic.yeast:nucleus",
+    "mic.yeast:organelles",
+    "mic.yeast:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.9,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "mic.gram_negative_bacillus:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "mic.gram_negative_bacillus:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_negative_bacillus:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "mic.gram_negative_bacillus:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_negative_bacillus:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "mic.gram_negative_bacillus:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_negative_bacillus:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "mic.gram_negative_bacillus:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_positive_coccus:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "mic.gram_positive_coccus:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_positive_coccus:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "mic.gram_positive_coccus:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_positive_coccus:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "mic.gram_positive_coccus:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.enveloped_virus:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "mic.enveloped_virus:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.enveloped_virus:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "mic.enveloped_virus:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.enveloped_virus:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "mic.enveloped_virus:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.nonenveloped_virus:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "mic.nonenveloped_virus:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.nonenveloped_virus:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "mic.nonenveloped_virus:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.yeast:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "mic.yeast:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.yeast:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "mic.yeast:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.yeast:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "mic.yeast:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.yeast:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "mic.yeast:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   7.5
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

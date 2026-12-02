@@ -1,0 +1,61 @@
+{
+ "asset_id": "micro-mic-yeast",
+ "micro_id": "mic.yeast",
+ "file": "assets/anatomy/micro/cells/mic.yeast.glb",
+ "sha256": "32770534f84e12e6e91e592aa0d54e2228779fd1694b78f04b37186074a58835",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 7 µm · 실제 크기 약 5 µm",
+ "generator": {
+  "seed": 1074,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "mic.yeast.membrane",
+   "nodes": [
+    "micyeastmembrane"
+   ]
+  },
+  {
+   "id": "mic.yeast.fungal_cell_wall",
+   "nodes": [
+    "micyeastfungal_cell_wall"
+   ]
+  },
+  {
+   "id": "mic.yeast.bud",
+   "nodes": [
+    "micyeastbud"
+   ]
+  },
+  {
+   "id": "mic.yeast.nucleus",
+   "nodes": [
+    "micyeastnucleus"
+   ]
+  },
+  {
+   "id": "mic.yeast.vacuole",
+   "nodes": [
+    "micyeastvacuole"
+   ]
+  },
+  {
+   "id": "mic.yeast.mitochondria",
+   "nodes": [
+    "micyeastmitochondria"
+   ]
+  },
+  {
+   "id": "mic.yeast.ribosomes_80s",
+   "nodes": [
+    "micyeastribosomes_80s"
+   ]
+  }
+ ]
+}

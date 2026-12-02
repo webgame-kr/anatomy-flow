@@ -9,6 +9,7 @@ import bmesh
 from mathutils import Matrix, Vector
 
 import lib
+import microbes  # STEP 08-B1 미생물 개념 모형
 
 # ---------- 세포 안 작은 세포소기관 (세포 맥락용, 상세 모델은 organelles.py) ----------
 
@@ -574,6 +575,9 @@ def hair_cell(prefix, p, rng):
 ARCH = {'photoreceptor': photoreceptor, 'hair_cell': hair_cell, 'rbc': rbc, 'platelet': platelet, 'round': round_cell, 'prism': prism_cell, 'goblet': goblet, 'spindle': spindle, 'adipocyte': adipocyte,
         'neuron': neuron, 'branched': branched, 'muscle_fiber': muscle_fiber, 'cardiomyocyte': cardiomyocyte, 'osteoclast': osteoclast,
         'podocyte': podocyte, 'sperm': sperm, 'oocyte': oocyte}
+
+
+ARCH.update(microbes.ARCH)
 
 
 def build(cell_id, spec, seed):

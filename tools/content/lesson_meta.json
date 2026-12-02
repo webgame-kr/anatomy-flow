@@ -304,7 +304,120 @@
    ],
    "difficulty": 3,
    "prerequisites": [
+    "rx.pharmacokinetics"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.pharmacokinetics": {
+   "chapter": "약리 총론",
+   "flow_types": [
+    "ROUTE_FLOW",
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [
     "mx.bbb"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.cns": {
+   "chapter": "중추신경 약물",
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "difficulty": 3,
+   "prerequisites": [
+    "rx.autonomic"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.cardiovascular": {
+   "chapter": "심혈관 약물",
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "difficulty": 3,
+   "prerequisites": [
+    "rx.antihypertensive"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.respiratory_gi": {
+   "chapter": "호흡기·소화기 약물",
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [
+    "rx.autonomic"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.endocrine": {
+   "chapter": "내분비 약물",
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "difficulty": 3,
+   "prerequisites": [
+    "mx.insulin",
+    "rx.pharmacokinetics"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.anticancer": {
+   "chapter": "항암제",
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "STATE_FLOW"
+   ],
+   "difficulty": 3,
+   "prerequisites": [
+    "rx.pharmacokinetics"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "mi.microbes": {
+   "chapter": "감염성 미생물",
+   "flow_types": [
+    "STATE_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 1,
+   "prerequisites": [],
+   "visual": "ANIMATED_3D"
+  },
+  "mi.host_defense": {
+   "chapter": "숙주의 방어",
+   "flow_types": [
+    "PARALLEL_FLOW",
+    "CAUSAL_FLOW",
+    "PATHOLOGY_FLOW"
+   ],
+   "difficulty": 2,
+   "prerequisites": [
+    "mx.inflammation"
+   ],
+   "visual": "ANIMATED_3D"
+  },
+  "rx.antimicrobial": {
+   "chapter": "항균제",
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "difficulty": 3,
+   "prerequisites": [
+    "mi.microbes",
+    "rx.pharmacokinetics"
    ],
    "visual": "ANIMATED_3D"
   }

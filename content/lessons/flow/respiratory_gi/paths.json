@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "scene_id": "flow:rx.respiratory_gi",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.respiratory_gi.1",
+   "name_ko": "비만세포 → 1세대 항히스타민제 작용",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellgranules",
+     "position": [
+      0.0374,
+      -0.011,
+      0.3615
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellmembrane",
+     "position": [
+      0.0025,
+      -0.0046,
+      0.5107
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.respiratory_gi.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "1세대 항히스타민제 작용",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.2",
+   "name_ko": "1세대 항히스타민제 작용 → 천식의 기도 변화",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellmembrane",
+     "position": [
+      0.0025,
+      -0.0046,
+      0.5107
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
+     "position": [
+      0.0,
+      0.0,
+      0.9567
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "천식의 기도 변화",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.3",
+   "name_ko": "천식의 기도 변화 → 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
+     "position": [
+      0.0,
+      0.0,
+      0.9567
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicligands",
+     "position": [
+      -0.4326,
+      0.5413,
+      1.9433
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.4",
+   "name_ko": "증가 → 흡입 SABA",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicligands",
+     "position": [
+      -0.4326,
+      0.5413,
+      1.9433
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
+     "position": [
+      0.0,
+      0.0,
+      0.9567
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "흡입 SABA",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.5",
+   "name_ko": "흡입 SABA → LABA만 단독으로 쓴다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
+     "position": [
+      0.0,
+      0.0,
+      0.9567
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "LABA만 단독으로 쓴다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.6",
+   "name_ko": "LABA만 단독으로 쓴다 → 무스카린 수용체 차단",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
+     "position": [
+      0.0,
+      0.0,
+      0.9567
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "무스카린 수용체 차단",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.7",
+   "name_ko": "무스카린 수용체 차단 → 효과가 느리다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
+     "position": [
+      0.0,
+      0.0,
+      0.9567
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "효과가 느리다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.8",
+   "name_ko": "효과가 느리다 → 흡입 글루코코티코이드 유해효과",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.02,
+      0.02,
+      0.8167
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "흡입 글루코코티코이드 유해효과",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.9",
+   "name_ko": "흡입 글루코코티코이드 유해효과 → 류코트리엔",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-eosinophil/celleosinophilgranules",
+     "position": [
+      0.0036,
+      0.0478,
+      0.3428
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "류코트리엔",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.10",
+   "name_ko": "류코트리엔 → 반동 충혈",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-eosinophil/celleosinophilgranules",
+     "position": [
+      0.0036,
+      0.0478,
+      0.3428
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "반동 충혈",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.11",
+   "name_ko": "반동 충혈 → 벽세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-parietal/cellparietalmembrane",
+     "position": [
+      0.0066,
+      0.0007,
+      0.7766
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "벽세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.12",
+   "name_ko": "벽세포 → 양성자 펌프",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-parietal/cellparietalmembrane",
+     "position": [
+      0.0066,
+      0.0007,
+      0.7766
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-parietal/cellparietalvesicles",
+     "position": [
+      0.0868,
+      0.0205,
+      0.5359
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "양성자 펌프",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.13",
+   "name_ko": "양성자 펌프 → H. pylori 제균",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-parietal/cellparietalvesicles",
+     "position": [
+      0.0868,
+      0.0205,
+      0.5359
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/mucosa",
+     "position": [
+      -0.0154,
+      0.5797,
+      0.189
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "H. pylori 제균",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.14",
+   "name_ko": "H. pylori 제균 → 제산제 짝",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/mucosa",
+     "position": [
+      -0.0154,
+      0.5797,
+      0.189
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/lumen",
+     "position": [
+      -0.0156,
+      0.5864,
+      0.182
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "제산제 짝",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.15"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.15",
+   "name_ko": "제산제 짝 → 세로토닌 수용체 대항제",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/lumen",
+     "position": [
+      -0.0156,
+      0.5864,
+      0.182
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/pyloric_sphincter",
+     "position": [
+      -0.6001,
+      0.2842,
+      0.0686
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.16",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "세로토닌 수용체 대항제",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

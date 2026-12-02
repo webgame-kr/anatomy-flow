@@ -32,7 +32,7 @@ def items_for(kind, specs, cells, asm=None):
         for i, c in enumerate(cells['cells']):
             it = dict(c)
             it['seed'] = 1000 + i
-            it['um_per_m'] = 10.0 if c['size_um'] <= 40 else 50.0
+            it['um_per_m'] = c.get('um_per_m') or (10.0 if c['size_um'] <= 40 else 50.0)
             out.append(it)
         return out
     if kind == 'molecules':

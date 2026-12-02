@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "scene_id": "flow:rx.pharmacokinetics",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.pharmacokinetics.1",
+   "name_ko": "ADME 순서 → 세포막을 잘 지나는 약",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/aquaporin1",
+     "position": [
+      -0.5,
+      0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/aquaporin1",
+     "position": [
+      -0.48,
+      0.77,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.pharmacokinetics.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "세포막을 잘 지나는 약",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.2",
+   "name_ko": "세포막을 잘 지나는 약 → 위에서 더 잘 흡수",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/aquaporin1",
+     "position": [
+      -0.5,
+      0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/aquaporin1",
+     "position": [
+      -0.48,
+      0.77,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "위에서 더 잘 흡수",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.3",
+   "name_ko": "위에서 더 잘 흡수 → 간",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/aquaporin1",
+     "position": [
+      -0.5,
+      0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/interlobular_veins",
+     "position": [
+      0.0,
+      0.0,
+      1.071
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "간",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.4",
+   "name_ko": "간 → 알부민",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/interlobular_veins",
+     "position": [
+      0.0,
+      0.0,
+      1.071
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "알부민",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.5",
+   "name_ko": "알부민 → 유리형만 작용",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_wall",
+     "position": [
+      0.0,
+      0.0,
+      2.21
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "유리형만 작용",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.6",
+   "name_ko": "유리형만 작용 → 치밀결합이 막는다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/continuous_bm",
+     "position": [
+      0.0,
+      0.0,
+      2.224
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/tight_junctions",
+     "position": [
+      0.0,
+      0.0133,
+      0.2436
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "치밀결합이 막는다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.7",
+   "name_ko": "치밀결합이 막는다 → CYP",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/tight_junctions",
+     "position": [
+      0.0,
+      0.0133,
+      0.2436
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/hepatic_sinusoids",
+     "position": [
+      0.0,
+      -0.0,
+      1.0967
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "CYP",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.8",
+   "name_ko": "CYP → 수용성으로 바꾸어 배설",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/hepatic_sinusoids",
+     "position": [
+      0.0,
+      -0.0,
+      1.0967
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/proximal_convoluted_tubule_0",
+     "position": [
+      -0.2675,
+      2.8881,
+      -0.0223
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "수용성으로 바꾸어 배설",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.9",
+   "name_ko": "수용성으로 바꾸어 배설 → 신장 배설 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/proximal_convoluted_tubule_0",
+     "position": [
+      -0.2675,
+      2.8881,
+      -0.0223
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/renal_corpuscle_0",
+     "position": [
+      -0.5,
+      3.0,
+      0.0642
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "신장 배설 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.10",
+   "name_ko": "신장 배설 순서 → 알칼리 소변에서 이온화",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/renal_corpuscle_0",
+     "position": [
+      -0.5,
+      3.0,
+      0.0642
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/distal_convoluted_tubule_0",
+     "position": [
+      -0.1275,
+      2.8623,
+      0.1195
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "알칼리 소변에서 이온화",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.11",
+   "name_ko": "알칼리 소변에서 이온화 → 4번",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/distal_convoluted_tubule_0",
+     "position": [
+      -0.1275,
+      2.8623,
+      0.1195
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "4번",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.12",
+   "name_ko": "4번 → 치료지수 큰 약이 안전",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/fenestrated_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.21
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "치료지수 큰 약이 안전",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.13",
+   "name_ko": "치료지수 큰 약이 안전 → 효력이 큰 약",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/fenestrated_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.21
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicsurface",
+     "position": [
+      -0.3513,
+      0.5057,
+      3.6646
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "효력이 큰 약",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.14",
+   "name_ko": "효력이 큰 약 → 길항제",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicsurface",
+     "position": [
+      -0.3513,
+      0.5057,
+      3.6646
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicligands",
+     "position": [
+      -0.4326,
+      0.5413,
+      1.9433
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "길항제",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.15"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.15",
+   "name_ko": "길항제 → 처음부터 많은 용량",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicligands",
+     "position": [
+      -0.4326,
+      0.5413,
+      1.9433
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/afferent_arteriole_0",
+     "position": [
+      -0.7042,
+      3.05,
+      0.0093
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.16",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "처음부터 많은 용량",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

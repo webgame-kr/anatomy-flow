@@ -1,6 +1,6 @@
 # 미세 해부학 라이브러리 확보 현황 (STEP 05-C)
 
-생성: `tools/anatomy/make_micro_catalog.py` (2026-11-30).
+생성: `tools/anatomy/make_micro_catalog.py` (2026-12-02).
 - 모든 미세 모델은 독립 확대 장면이다.
 - 절차 생성 모델은 교육용 개념 모델이며, 분자는 PDB 실험 구조 또는 CCD 표준 좌표다.
 - 전문가 검토 전이다.
@@ -10,8 +10,8 @@
 
 | 항목 | 값 |
 |---|---|
-| 미세 모델(장면) | 185 |
-| 수준 CELL | 70 |
+| 미세 모델(장면) | 190 |
+| 수준 CELL | 75 |
 | 수준 ORGANELLE | 8 |
 | 수준 MEMBRANE | 2 |
 | 수준 TISSUE | 19 |
@@ -19,20 +19,20 @@
 | 수준 ORGAN_PART | 9 |
 | 수준 MOLECULAR_COMPLEX | 20 |
 | 수준 MOLECULE | 18 |
-| 관찰·선택 가능한 구성 요소 | 1,578 |
+| 관찰·선택 가능한 구성 요소 | 1,605 |
 | Registry 개념에 연결된 모델 | 139 |
-| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 632 |
+| Registry 개념(GO·CL·Uberon)에 연결된 구성 요소 | 636 |
 | 실험 구조(PDB) | 20 |
 | 표준 좌표(CCD) | 18 |
-| 절차 생성 개념 모델 | 143 |
+| 절차 생성 개념 모델 | 148 |
 | 예측 구조(AlphaFold) | 0 |
 | 영상 기반 | 0 |
 | 전문가 검토 완료 | 0 |
 | JSON 조립 사양 장면 | 6 |
 | 상호작용 지점(Anchor) | 156 |
-| GLB 파일 | 185 |
-| 파일 크기(byte) | 18,333,108 |
-| 저장 삼각형 | 3,197,027 |
+| GLB 파일 | 190 |
+| 파일 크기(byte) | 18,442,060 |
+| 저장 삼각형 | 3,222,347 |
 | 기준 목록 항목 | 139 |
 |   └ 모델 있음 | 131 |
 
@@ -142,7 +142,7 @@
 | 인슐린 | 있음 | fu.pancreas_islet, mol.insulin |
 | ATP | 있음 | mol.atp |
 | 포도당 | 있음 | mem.plasma_membrane_transport, mol.glucose_alpha, mol.glucose_beta |
-| DNA | 있음 | org.mitochondrion |
+| DNA | 있음 | mic.gram_negative_bacillus, mic.gram_positive_coccus, org.mitochondrion |
 | 항체 | 있음 | mol.igg_antibody |
 | 효소 | 있음 | mol.ace, org.mitochondrion |
 | 신경전달물질 | 있음 | mol.acetylcholine, mol.acetylcholinesterase, mol.nachr |
@@ -332,6 +332,11 @@
 | `cell.pituitary_acidophil` | 뇌하수체 앞엽 호산성세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,424 | 17 |
 | `cell.pituitary_basophil` | 뇌하수체 앞엽 호염기성세포 | CELL | PROCEDURAL_CONCEPTUAL | 5 | 3,424 | 16 |
 | `cell.g_cell` | G세포(위, gastrin) | CELL | PROCEDURAL_CONCEPTUAL | 5 | 2,792 | 14 |
+| `mic.gram_positive_coccus` | 그람양성 알균(개념) | CELL | PROCEDURAL_CONCEPTUAL | 6 | 5,704 | 23 |
+| `mic.gram_negative_bacillus` | 그람음성 막대균(개념) | CELL | PROCEDURAL_CONCEPTUAL | 8 | 8,592 | 33 |
+| `mic.enveloped_virus` | 외피 바이러스(개념) | CELL | PROCEDURAL_CONCEPTUAL | 4 | 4,312 | 20 |
+| `mic.nonenveloped_virus` | 외피 없는 바이러스(개념) | CELL | PROCEDURAL_CONCEPTUAL | 2 | 1,792 | 8 |
+| `mic.yeast` | 효모형 진균(개념) | CELL | PROCEDURAL_CONCEPTUAL | 7 | 4,920 | 22 |
 | `org.cell_overview` | 세포 내부(일반 동물세포, 잘라 본 모습) | ORGANELLE | PROCEDURAL_CONCEPTUAL | 17 | 19,388 | 91 |
 | `org.nucleus` | 핵(핵막·핵공·핵소체·염색질) | ORGANELLE | PROCEDURAL_CONCEPTUAL | 7 | 7,052 | 31 |
 | `org.mitochondrion` | 미토콘드리아(능선·ATP 합성효소) | ORGANELLE | PROCEDURAL_CONCEPTUAL | 6 | 2,420 | 20 |

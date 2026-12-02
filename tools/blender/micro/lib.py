@@ -54,6 +54,11 @@ PALETTE = {
     # 05-C+ 손상 피부·감각 (의사색)
     'renal_cortex': ('#b4654e', 1.0), 'renal_medulla': ('#d89a80', 1.0), 'renal_ray': ('#8f4a38', 1.0), 'renal_stripe': ('#a85f4a', 1.0), 'renal_pelvis': ('#e6c878', 1.0), 'renal_capsule': ('#6e312b', 1.0),
     'epidermis': ('#e6bfa6', 1.0), 'adipose': ('#f3dfa0', 1.0), 'bone': ('#e6dcc3', 1.0), 'erythema': ('#c8555a', 1.0), 'eschar': ('#4a3a32', 1.0),
+    # 08-B1 미생물 개념 모형 (의사색, 그람 염색 색이 아님)
+    'bact_membrane': ('#d9b48a', 0.55), 'peptidoglycan': ('#8fb06a', 0.45), 'outer_membrane': ('#c89a6a', 0.35), 'mycolic': ('#d8c890', 0.4),
+    'bact_capsule': ('#cfe0ea', 0.18), 'nucleoid': ('#4b4688', 1.0), 'flagellum_b': ('#b0a080', 1.0), 'pili': ('#a89878', 1.0),
+    'capsid': ('#6a9ac8', 1.0), 'genome': ('#c84a5a', 1.0), 'viral_envelope': ('#d8b8a0', 0.35), 'spike': ('#c86a4a', 1.0),
+    'fungal_wall': ('#a8b878', 0.4), 'fungal_membrane': ('#e0c070', 0.5), 'vacuole': ('#a8c8e0', 0.6),
     'bruise': ('#6b3f6e', 0.8), 'fibrin': ('#d8c070', 0.85), 'scar': ('#e9cfc4', 1.0),
 }
 _MATS = {}

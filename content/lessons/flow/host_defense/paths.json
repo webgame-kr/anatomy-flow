@@ -1,0 +1,633 @@
+{
+ "version": 1,
+ "scene_id": "flow:mi.host_defense",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.host_defense.1",
+   "name_ko": "선천 방어 장벽 → 중성구",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilmembrane",
+     "position": [
+      0.0042,
+      -0.0106,
+      0.4431
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.host_defense.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "중성구",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.2",
+   "name_ko": "중성구 → 기생충을 약화·파괴한다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilnucleus",
+     "position": [
+      -0.0838,
+      0.0164,
+      0.2316
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-eosinophil/celleosinophilgranules",
+     "position": [
+      0.0036,
+      0.0478,
+      0.3428
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "기생충을 약화·파괴한다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.3",
+   "name_ko": "기생충을 약화·파괴한다 → 대식세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-eosinophil/celleosinophilgranules",
+     "position": [
+      0.0036,
+      0.0478,
+      0.3428
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagelysosomes",
+     "position": [
+      -0.0301,
+      -0.0468,
+      0.4617
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "대식세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.4",
+   "name_ko": "대식세포 → 수지상세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagelysosomes",
+     "position": [
+      -0.0301,
+      -0.0468,
+      0.4617
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-dendritic_cell/celldendritic_cellmembrane",
+     "position": [
+      0.0601,
+      0.1829,
+      0.7569
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "수지상세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.5",
+   "name_ko": "수지상세포 → MHC에 실린 항원 조각만 알아본다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-dendritic_cell/celldendritic_cellmembrane",
+     "position": [
+      0.0601,
+      0.1829,
+      0.7569
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-dendritic_cell/celldendritic_celllysosomes",
+     "position": [
+      -0.0704,
+      -0.0669,
+      0.2052
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "MHC에 실린 항원 조각만 알아본다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.6",
+   "name_ko": "MHC에 실린 항원 조각만 알아본다 → MHC 짝",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-dendritic_cell/celldendritic_celllysosomes",
+     "position": [
+      -0.0704,
+      -0.0669,
+      0.2052
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytemembrane",
+     "position": [
+      0.0009,
+      -0.0005,
+      0.2434
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "MHC 짝",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.7",
+   "name_ko": "MHC 짝 → NK세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytemembrane",
+     "position": [
+      0.0009,
+      -0.0005,
+      0.2434
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-nk_cell/cellnk_cellgranules",
+     "position": [
+      -0.0595,
+      0.024,
+      0.2416
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "NK세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.8",
+   "name_ko": "NK세포 → 감마 인터페론",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-nk_cell/cellnk_cellgranules",
+     "position": [
+      -0.0595,
+      0.024,
+      0.2416
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-nk_cell/cellnk_cellmembrane",
+     "position": [
+      0.0078,
+      0.0024,
+      0.3566
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감마 인터페론",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.9",
+   "name_ko": "감마 인터페론 → 백혈구 이동 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-nk_cell/cellnk_cellmembrane",
+     "position": [
+      0.0078,
+      0.0024,
+      0.3566
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilmembrane",
+     "position": [
+      0.0042,
+      -0.0106,
+      0.4431
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "백혈구 이동 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.10",
+   "name_ko": "백혈구 이동 순서 → T: 가슴샘·세포면역, B: 골수·체액면역",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-neutrophil/cellneutrophilmembrane",
+     "position": [
+      0.0042,
+      -0.0106,
+      0.4431
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytenucleus",
+     "position": [
+      0.0175,
+      0.0,
+      0.0931
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "T: 가슴샘·세포면역, B: 골수·체액면역",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.11",
+   "name_ko": "T: 가슴샘·세포면역, B: 골수·체액면역 → 조절 T세포",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytenucleus",
+     "position": [
+      0.0175,
+      0.0,
+      0.0931
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytechromatin",
+     "position": [
+      0.0235,
+      0.0019,
+      0.0411
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "조절 T세포",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.12",
+   "name_ko": "조절 T세포 → cd8",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytechromatin",
+     "position": [
+      0.0235,
+      0.0019,
+      0.0411
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytemembrane",
+     "position": [
+      0.0009,
+      -0.0005,
+      0.2434
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "cd8",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.13",
+   "name_ko": "cd8 → IgE와 비만세포 탈과립",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-t_lymphocyte/cellt_lymphocytemembrane",
+     "position": [
+      0.0009,
+      -0.0005,
+      0.2434
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellgranules",
+     "position": [
+      0.0374,
+      -0.011,
+      0.3615
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "IgE와 비만세포 탈과립",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.host_defense.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.host_defense.14",
+   "name_ko": "IgE와 비만세포 탈과립 → 제IV형(지연형)",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-mast_cell/cellmast_cellgranules",
+     "position": [
+      0.0374,
+      -0.011,
+      0.3615
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-macrophage/cellmacrophagevesicles",
+     "position": [
+      -0.0999,
+      -0.0628,
+      0.3678
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.host_defense.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "제IV형(지연형)",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

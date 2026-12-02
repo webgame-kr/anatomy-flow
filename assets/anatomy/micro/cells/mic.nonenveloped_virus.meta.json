@@ -1,0 +1,31 @@
+{
+ "asset_id": "micro-mic-nonenveloped_virus",
+ "micro_id": "mic.nonenveloped_virus",
+ "file": "assets/anatomy/micro/cells/mic.nonenveloped_virus.glb",
+ "sha256": "3c833c4c430d7f336b190768e87ee401d77cdd19b504a91b4306263414d40a58",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.08 µm · 실제 크기 약 0.06 µm",
+ "generator": {
+  "seed": 1073,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "mic.nonenveloped_virus.capsid",
+   "nodes": [
+    "micnonenveloped_viruscapsid"
+   ]
+  },
+  {
+   "id": "mic.nonenveloped_virus.genome",
+   "nodes": [
+    "micnonenveloped_virusgenome"
+   ]
+  }
+ ]
+}

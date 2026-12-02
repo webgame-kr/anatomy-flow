@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "scene_id": "flow:rx.endocrine",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.endocrine.1",
+   "name_ko": "1형: 자가면역으로 베타세포 파괴 → 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betanucleus",
+     "position": [
+      0.0,
+      0.5,
+      0.147
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betagranules",
+     "position": [
+      -0.0143,
+      0.5218,
+      0.2222
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.endocrine.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.2",
+   "name_ko": "증가 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betagranules",
+     "position": [
+      -0.0143,
+      0.5218,
+      0.2222
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
+     "position": [
+      0.0,
+      0.5,
+      0.3353
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.3",
+   "name_ko": "감소 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
+     "position": [
+      0.0,
+      0.5,
+      0.3353
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytemembrane",
+     "position": [
+      0.0,
+      1.1,
+      0.8048
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.4",
+   "name_ko": "감소 → 비선택적 베타 차단제",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytemembrane",
+     "position": [
+      0.0,
+      1.1,
+      0.8048
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytemitochondria",
+     "position": [
+      -0.024,
+      1.0861,
+      0.5557
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "비선택적 베타 차단제",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.5",
+   "name_ko": "비선택적 베타 차단제 → metformin 기전",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytemitochondria",
+     "position": [
+      -0.024,
+      1.0861,
+      0.5557
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytenucleus",
+     "position": [
+      0.0,
+      1.1,
+      0.2688
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "metformin 기전",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.6",
+   "name_ko": "metformin 기전 → 조영제 검사 당일까지 계속 먹는다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytenucleus",
+     "position": [
+      0.0,
+      1.1,
+      0.2688
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytemitochondria",
+     "position": [
+      -0.024,
+      1.0861,
+      0.5557
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "조영제 검사 당일까지 계속 먹는다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.7",
+   "name_ko": "조영제 검사 당일까지 계속 먹는다 → 세관의 포도당 재흡수",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytemitochondria",
+     "position": [
+      -0.024,
+      1.0861,
+      0.5557
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-proximal_tubule/cellproximal_tubulemicrovilli",
+     "position": [
+      0.0091,
+      1.525,
+      0.3094
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "세관의 포도당 재흡수",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.8",
+   "name_ko": "세관의 포도당 재흡수 → sulfonylurea 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-proximal_tubule/cellproximal_tubulemicrovilli",
+     "position": [
+      0.0091,
+      1.525,
+      0.3094
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
+     "position": [
+      0.0,
+      0.5,
+      0.3353
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "sulfonylurea 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.9",
+   "name_ko": "sulfonylurea 순서 → dpp-4",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
+     "position": [
+      0.0,
+      0.5,
+      0.3353
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/intestinal_lumen",
+     "position": [
+      0.0,
+      3.8667,
+      0.4667
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "dpp-4",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.10",
+   "name_ko": "dpp-4 → 심부전",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/intestinal_lumen",
+     "position": [
+      0.0,
+      3.8667,
+      0.4667
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytenucleus",
+     "position": [
+      0.0,
+      1.1,
+      0.2688
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "심부전",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.11",
+   "name_ko": "심부전 → 탄수화물 흡수 지연",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-cell-hepatocyte/cellhepatocytenucleus",
+     "position": [
+      0.0,
+      1.1,
+      0.2688
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/intestinal_lumen",
+     "position": [
+      0.0,
+      3.8667,
+      0.4667
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "탄수화물 흡수 지연",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.12",
+   "name_ko": "탄수화물 흡수 지연 → 아침 식사와 함께 먹는다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-villus/intestinal_lumen",
+     "position": [
+      0.0,
+      3.8667,
+      0.4667
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/colloid_0",
+     "position": [
+      -0.0,
+      0.0,
+      0.3183
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "아침 식사와 함께 먹는다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.13",
+   "name_ko": "아침 식사와 함께 먹는다 → 반감기가 길어서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/colloid_0",
+     "position": [
+      -0.0,
+      0.0,
+      0.3183
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
+     "position": [
+      -0.045,
+      0.0013,
+      0.9093
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "반감기가 길어서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.14",
+   "name_ko": "반감기가 길어서 → METHIMAZOLE",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
+     "position": [
+      -0.045,
+      0.0013,
+      0.9093
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/colloid_1",
+     "position": [
+      1.3,
+      0.0,
+      0.0805
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "METHIMAZOLE",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.endocrine.15"
+    }
+   ]
+  },
+  {
+   "path_id": "p.endocrine.15",
+   "name_ko": "METHIMAZOLE → 증상을 빨리 억제한다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/colloid_1",
+     "position": [
+      1.3,
+      0.0,
+      0.0805
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
+     "position": [
+      -0.045,
+      0.0013,
+      0.9093
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.endocrine.16",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증상을 빨리 억제한다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

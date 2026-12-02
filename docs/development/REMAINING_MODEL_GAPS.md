@@ -1,20 +1,94 @@
-# 남은 모형 부족 (STEP 06-C)
+# 남은 모형 부족 (STEP 08)
 
-| 구조 | 상태 |
-|---|---|
-| 목동맥팽대·대동맥활 압력수용체 | 모형 없음. 근사 위치만 |
-| 척수(목 아래) | BodyParts3D는 숨뇌 아래 3.5 cm뿐 |
-| 심장신경·콩팥신경·혈관 교감신경 | 없음(교감신경줄기까지) |
-| 세동맥(전신) | 없음 → 개념 관 |
-| 동방결절·전도계 | 없음 |
-| 심방 수축 변형 | 없음 |
-| 사구체옆세포·토리쪽 장치 | 절차 개념 모형(`fu.renal_corpuscle`) |
-| 부신겉질 층·네프론·뇌하수체 안 | 절차 개념 모형 |
-| 허파 실질 | 엽 표면만(Z-Anatomy) |
-| 전신 여성 모형 | 없음(골반 HRA 장면만) |
+생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-02
 
-요구서 11장의 구조(콩팥 안, 위 안, 방광 안, 코르티기관, 성장판, 여성 생식기관, 심장벽·판막, 허파엽, 사구체옆장치)는 이미 확보돼 있다. 새로 받은 모형은 없다.
+## 단원이 쓰는 모형
 
-## STEP 07 FINAL
+단원이 요구한 모형 57건 가운데 없는 것 0건.
 
-새로 확보한 모형은 없다. 대표 콘텐츠에서 개념 모형으로 보이는 것: 세동맥·혈관벽, 콩팥소체·네프론, 부신겉질, 뇌하수체 확대, 폐포·호흡막, 조직 모세혈관, 신경근접합부·근절, 피부 손상. 목동맥팽대 모형 없음.
+## 표적 모형이 없는 것 (73개)
+
+약물 표적 가운데 3D 모형이 없는 것. 문제는 이 표적을 3D로 가리키지 않고 세포·조직 모형이나 글자로 물었다. 분자 구조를 받으려면 PDB 등 외부 파일을 받아야 하므로 승인이 필요하다.
+
+- rec.alpha1 (receptor)
+- rec.alpha2 (receptor)
+- rec.alpha (receptor)
+- rec.beta1 (receptor)
+- rec.beta3 (receptor)
+- rec.beta (receptor)
+- rec.muscarinic (receptor)
+- rec.nicotinic_n (receptor)
+- rec.dopamine (receptor)
+- rec.h1 (receptor)
+- rec.h2 (receptor)
+- rec.h3 (receptor)
+- rec.h4 (receptor)
+- rec.5ht (receptor)
+- rec.gaba_a (receptor)
+- rec.glutamate (receptor)
+- rec.opioid (receptor)
+- rec.at1 (receptor)
+- rec.aldosterone (receptor)
+- rec.insulin (receptor)
+- rec.glp1 (receptor)
+- rec.gnrh (receptor)
+- rec.nuclear_hormone (receptor)
+- rec.leukotriene (receptor)
+- rec.adenosine (receptor)
+- rec.p2y12 (receptor)
+- rec.gp2b3a (receptor)
+- rec.par1 (receptor)
+- rec.npr (receptor)
+- tr.sert (transporter)
+- tr.net (transporter)
+- tr.gaba (transporter)
+- tr.vmat (transporter)
+- tr.nkcc2 (transporter)
+- tr.ncc (transporter)
+- tr.sglt2 (transporter)
+- enz.proton_pump (enzyme)
+- enz.mao (enzyme)
+- enz.comt (enzyme)
+- enz.catecholamine_synthesis (enzyme)
+- enz.gaba_t (enzyme)
+- enz.cox (enzyme)
+- enz.neprilysin (enzyme)
+- enz.hmg_coa (enzyme)
+- enz.pde (enzyme)
+- enz.gc (enzyme)
+- enz.ca (enzyme)
+- enz.dpp4 (enzyme)
+- enz.alpha_glucosidase (enzyme)
+- enz.tpo (enzyme)
+- enz.aromatase (enzyme)
+- enz.vkor (enzyme)
+- enz.coag (enzyme)
+- enz.dhfr (enzyme)
+- enz.ts (enzyme)
+- enz.topo2 (enzyme)
+- enz.kinase (enzyme)
+- enz.proteasome_hdac (enzyme)
+- enz.pcsk9 (other)
+- other.dna (other)
+- other.microtubule (other)
+- other.immune_surface (other)
+- other.growth_factor (other)
+- other.sv2a (other)
+- other.release (other)
+- other.cell_target (other)
+- mic.beta_lactamase (enzyme)
+- mic.gyrase (enzyme)
+- mic.rna_pol (enzyme)
+- mic.folate (other)
+- mic.membrane (other)
+- mic.renal_dipeptidase (enzyme)
+- mic.activation (other)
+
+## 미생물 모형에 없는 것
+
+- 나선균
+- 항산성 막대균(결핵균) 세포벽 성분
+- 세균 아포
+- 사상균(균사)
+- 원충·기생충
+- 바이러스별 실제 캡시드 대칭·크기

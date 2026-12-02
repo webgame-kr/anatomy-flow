@@ -1,0 +1,349 @@
+{
+ "scene_id": "flow:rx.endocrine",
+ "scene_name": "혈당과 갑상샘을 맞추는 약: 인슐린·경구 혈당강하제·갑상샘 약물",
+ "title_ko": "혈당과 갑상샘을 맞추는 약: 인슐린·경구 혈당강하제·갑상샘 약물",
+ "anatomical_system": "multiple",
+ "description": "당뇨병 유형과 인슐린의 작용, 경구 혈당강하제의 작용 부위, 갑상샘저하증·항진증 약물의 작용과 간호에서 살필 위험을 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/endocrine/structures.json",
+ "anchors": "content/lessons/flow/endocrine/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/endocrine/paths.json",
+  "actors": "content/lessons/flow/endocrine/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록) + NURSE FLOW 절차 모델(직접 제작)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-cell-pancreatic_beta",
+   "url": "assets/anatomy/micro/cells/cell.pancreatic_beta.glb",
+   "load": "initial",
+   "layers": [
+    "cell.pancreatic_beta:surface",
+    "cell.pancreatic_beta:nucleus",
+    "cell.pancreatic_beta:organelles",
+    "cell.pancreatic_beta:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.9,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-hepatocyte",
+   "url": "assets/anatomy/micro/cells/cell.hepatocyte.glb",
+   "load": "initial",
+   "layers": [
+    "cell.hepatocyte:surface",
+    "cell.hepatocyte:nucleus",
+    "cell.hepatocyte:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-proximal_tubule",
+   "url": "assets/anatomy/micro/cells/cell.proximal_tubule.glb",
+   "load": "initial",
+   "layers": [
+    "cell.proximal_tubule:surface",
+    "cell.proximal_tubule:nucleus",
+    "cell.proximal_tubule:organelles",
+    "cell.proximal_tubule:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-villus",
+   "url": "assets/anatomy/micro/functional-units/fu.villus.glb",
+   "load": "initial",
+   "layers": [
+    "fu.villus:core",
+    "fu.villus:vessels",
+    "fu.villus:nerves",
+    "fu.villus:epithelium"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-thyroid-follicles",
+   "url": "assets/anatomy/micro/functional-units/fu.thyroid_follicles.glb",
+   "load": "initial",
+   "layers": [
+    "fu.thyroid_follicles:follicles",
+    "fu.thyroid_follicles:cells",
+    "fu.thyroid_follicles:vessels"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.9,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "cell.pancreatic_beta:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.pancreatic_beta:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.pancreatic_beta:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.pancreatic_beta:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.pancreatic_beta:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.pancreatic_beta:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.pancreatic_beta:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.hepatocyte:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.hepatocyte:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.hepatocyte:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.hepatocyte:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.hepatocyte:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.proximal_tubule:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.proximal_tubule:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.proximal_tubule:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.proximal_tubule:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.proximal_tubule:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.proximal_tubule:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.proximal_tubule:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.proximal_tubule:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:core",
+   "name_ko": "창자융모 속·창자샘",
+   "groups": [
+    "fu.villus:core"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "fu.villus:vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:nerves",
+   "name_ko": "신경얼기",
+   "groups": [
+    "fu.villus:nerves"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.villus:epithelium",
+   "name_ko": "상피",
+   "groups": [
+    "fu.villus:epithelium"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.thyroid_follicles:follicles",
+   "name_ko": "소포",
+   "groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.thyroid_follicles:cells",
+   "name_ko": "세포",
+   "groups": [
+    "fu.thyroid_follicles:cells"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.thyroid_follicles:vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "fu.thyroid_follicles:vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   7.5
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

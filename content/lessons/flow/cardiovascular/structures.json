@@ -1,0 +1,3533 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "tis.cardiac_muscle",
+   "name_ko": "심근 조직",
+   "name_en": "cardiac muscle tissue",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.cardiac_muscle_tissue",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:cells",
+   "layer_groups": [
+    "tis.cardiac_muscle:cells",
+    "tis.cardiac_muscle:vessels"
+   ],
+   "parent_id": null,
+   "children": [
+    "tis.cardiac_muscle.cells_cardiomyocyte",
+    "tis.cardiac_muscle.capillaries"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemembrane"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleolus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocyteintercalated_discs"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemitochondria"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytez_lines"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 9348,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 2
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle.cells_cardiomyocyte",
+   "name_ko": "심근세포(가지·사이원반으로 이어짐)",
+   "name_en": "cardiac muscle cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:cells",
+   "layer_groups": [
+    "tis.cardiac_muscle:cells"
+   ],
+   "parent_id": "tis.cardiac_muscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemembrane"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleolus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocyteintercalated_discs"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemitochondria"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytez_lines"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 9264,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 24개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.cardiomyocyte"
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "name_ko": "모세혈관",
+   "name_en": "capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:vessels",
+   "layer_groups": [
+    "tis.cardiac_muscle:vessels"
+   ],
+   "parent_id": "tis.cardiac_muscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 84,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls",
+   "name_ko": "혈관벽(동맥·정맥·세동맥·세정맥)",
+   "name_en": "blood vessel walls",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.wall_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery",
+    "fu.vessel_walls:vein",
+    "fu.vessel_walls:arteriole",
+    "fu.vessel_walls:venule"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.vessel_walls.artery_intima",
+    "fu.vessel_walls.artery_media",
+    "fu.vessel_walls.artery_adventitia",
+    "fu.vessel_walls.vein_intima",
+    "fu.vessel_walls.vein_media",
+    "fu.vessel_walls.vein_adventitia",
+    "fu.vessel_walls.vein_valve",
+    "fu.vessel_walls.arteriole_intima",
+    "fu.vessel_walls.arteriole_media",
+    "fu.vessel_walls.arteriole_adventitia",
+    "fu.vessel_walls.venule_intima",
+    "fu.vessel_walls.venule_adventitia"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterymedia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryadventitia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinmedia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinadventitia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinvalve"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteriolemedia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleadventitia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1108,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 12
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.artery_intima",
+   "name_ko": "근육형 동맥: 내막",
+   "name_en": "artery intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.artery_media",
+   "name_ko": "근육형 동맥: 중막(평활근 두꺼움)",
+   "name_en": "artery media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterymedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.artery_adventitia",
+   "name_ko": "근육형 동맥: 외막",
+   "name_en": "artery adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_intima",
+   "name_ko": "정맥: 내막",
+   "name_en": "vein intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_media",
+   "name_ko": "정맥: 중막(얇음)",
+   "name_en": "vein media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinmedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_adventitia",
+   "name_ko": "정맥: 외막(두꺼움)",
+   "name_en": "vein adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_valve",
+   "name_ko": "정맥: 정맥판막",
+   "name_en": "vein valve",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.venous_valve",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinvalve"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 448,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.arteriole_intima",
+   "name_ko": "세동맥: 내막",
+   "name_en": "arteriole intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:arteriole",
+   "layer_groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.arteriole_media",
+   "name_ko": "세동맥: 평활근 1~2층",
+   "name_en": "arteriole media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:arteriole",
+   "layer_groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteriolemedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.arteriole_adventitia",
+   "name_ko": "세동맥: 얇은 외막",
+   "name_en": "arteriole adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:arteriole",
+   "layer_groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.venule_intima",
+   "name_ko": "세정맥: 내피",
+   "name_en": "venule intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:venule",
+   "layer_groups": [
+    "fu.vessel_walls:venule"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.venule_adventitia",
+   "name_ko": "세정맥: 얇은 벽",
+   "name_en": "venule adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:venule",
+   "layer_groups": [
+    "fu.vessel_walls:venule"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport",
+   "name_ko": "세포막과 물질 수송(인지질 이중층·통로·운반체·펌프)",
+   "name_en": "plasma membrane and transport",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:bilayer",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:bilayer",
+    "mem.plasma_membrane_transport:proteins",
+    "mem.plasma_membrane_transport:arrows",
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": null,
+   "children": [
+    "mem.plasma_membrane_transport.phospholipids",
+    "mem.plasma_membrane_transport.cholesterol",
+    "mem.plasma_membrane_transport.na_k_atpase",
+    "mem.plasma_membrane_transport.sglt1",
+    "mem.plasma_membrane_transport.glut1",
+    "mem.plasma_membrane_transport.aquaporin1",
+    "mem.plasma_membrane_transport.nav15",
+    "mem.plasma_membrane_transport.kv_chimera",
+    "mem.plasma_membrane_transport.cav11",
+    "mem.plasma_membrane_transport.arrows_ion_na",
+    "mem.plasma_membrane_transport.arrows_ion_k",
+    "mem.plasma_membrane_transport.arrows_glucose",
+    "mem.plasma_membrane_transport.arrows_water",
+    "mem.plasma_membrane_transport.arrows_ion_ca",
+    "mem.plasma_membrane_transport.ions_Na",
+    "mem.plasma_membrane_transport.ions_K",
+    "mem.plasma_membrane_transport.ions_Ca",
+    "mem.plasma_membrane_transport.ions_Cl"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_head"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_a"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_b"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cholesterol"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "na_k_atpase"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "sglt1"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "glut1"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "aquaporin1"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "nav15"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "kv_chimera"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cav11"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_na"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_k"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_glucose"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_water"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_ca"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Na"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_K"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Ca"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Cl"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 168180,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 18
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.phospholipids",
+   "name_ko": "인지질 이중층(머리·꼬리)",
+   "name_en": "phospholipids",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:bilayer",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:bilayer"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_head"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_a"
+    },
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "lipid_tail_b"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 3664개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.cholesterol",
+   "name_ko": "콜레스테롤",
+   "name_en": "cholesterol",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:bilayer",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:bilayer"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cholesterol"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 490개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.na_k_atpase",
+   "name_ko": "Na⁺/K⁺-ATPase (능동수송·역수송: Na⁺ 3개 밖, K⁺ 2개 안)",
+   "name_en": "na k atpase",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "na_k_atpase"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 23704,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 3KDP 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "primary_active_antiport"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.sglt1",
+   "name_ko": "Na⁺-포도당 공동수송체 SGLT1 (이차 능동수송·공동수송)",
+   "name_en": "sglt1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "sglt1"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 33796,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 7WMV 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "secondary_active_symport"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.glut1",
+   "name_ko": "포도당 운반체 GLUT1 (촉진 확산)",
+   "name_en": "glut1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "glut1"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 26124,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 4PYP 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "facilitated_diffusion"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.aquaporin1",
+   "name_ko": "아쿠아포린-1 (물 통로·삼투)",
+   "name_en": "aquaporin1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "aquaporin1"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 26152,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 1FQY 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "osmosis_channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.nav15",
+   "name_ko": "전압개폐 나트륨통로 Nav1.5 (통로·촉진 확산)",
+   "name_en": "nav15",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "nav15"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 23708,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 6LQA 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.kv_chimera",
+   "name_ko": "전압개폐 칼륨통로 Kv1.2/2.1 (통로)",
+   "name_en": "kv chimera",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "kv_chimera"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 7396,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 2R9R 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.cav11",
+   "name_ko": "전압개폐 칼슘통로 Cav1.1 α1 (통로)",
+   "name_en": "cav11",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:proteins",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "cav11"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 26564,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "실제 구조: PDB 5GJV 표면(근사). 막 안 높이·방향은 교육용 배치(막 배치 데이터 미사용).",
+   "transport": "channel"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_ion_na",
+   "name_ko": "이동 방향: Na⁺",
+   "name_en": "arrows ion na",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_na"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 192,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_ion_k",
+   "name_ko": "이동 방향: K⁺",
+   "name_en": "arrows ion k",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_k"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 128,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_glucose",
+   "name_ko": "이동 방향: 포도당",
+   "name_en": "arrows glucose",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_glucose"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 128,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_water",
+   "name_ko": "이동 방향: 물",
+   "name_en": "arrows water",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_water"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.arrows_ion_ca",
+   "name_ko": "이동 방향: Ca²⁺",
+   "name_en": "arrows ion ca",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:arrows",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "direction_arrows_ion_ca"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_Na",
+   "name_ko": "Na⁺ (세포 밖에 많음) — 표시용 구",
+   "name_en": "ions_Na",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Na"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 32개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_K",
+   "name_ko": "K⁺ (세포 안에 많음) — 표시용 구",
+   "name_en": "ions_K",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_K"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 31개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_Ca",
+   "name_ko": "Ca²⁺ (세포 밖에 많음) — 표시용 구",
+   "name_en": "ions_Ca",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Ca"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 9개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mem.plasma_membrane_transport.ions_Cl",
+   "name_ko": "Cl⁻ — 표시용 구",
+   "name_en": "ions_Cl",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mem.plasma_membrane_transport:ions",
+   "layer_groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "parent_id": "mem.plasma_membrane_transport",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mem-plasma-membrane-transport",
+     "node": "ion_Cl"
+    }
+   ],
+   "asset_ids": [
+    "micro-mem-plasma-membrane-transport"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 22개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule",
+   "name_ko": "간소엽",
+   "name_en": "hepatic lobule",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.liver_lobule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:vessels",
+   "layer_groups": [
+    "fu.hepatic_lobule:vessels",
+    "fu.hepatic_lobule:bile",
+    "fu.hepatic_lobule:structure",
+    "fu.hepatic_lobule:cells"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.hepatic_lobule.central_vein",
+    "fu.hepatic_lobule.portal_vein",
+    "fu.hepatic_lobule.hepatic_artery",
+    "fu.hepatic_lobule.bile_ductules",
+    "fu.hepatic_lobule.interlobular_septum",
+    "fu.hepatic_lobule.sinusoids",
+    "fu.hepatic_lobule.bile_canaliculi",
+    "fu.hepatic_lobule.cells_hepatocyte",
+    "fu.hepatic_lobule.cells_kupffer"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "central_vein"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_veins"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_arteries"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_bile_ducts"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_septum"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "hepatic_sinusoids"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "bile_canaliculi"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulehepatocytemembrane"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulehepatocytenucleus"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulehepatocytenucleolus"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulekupffermembrane"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulekupffernucleus"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulekupffernucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 6284,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 9
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.central_vein",
+   "name_ko": "중심정맥",
+   "name_en": "central vein",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.central_vein_of_liver",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:vessels",
+   "layer_groups": [
+    "fu.hepatic_lobule:vessels"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "central_vein"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 76,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.portal_vein",
+   "name_ko": "소엽사이정맥(간문맥의 가지)",
+   "name_en": "portal vein",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.renal_interlobular_vein",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:vessels",
+   "layer_groups": [
+    "fu.hepatic_lobule:vessels"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_veins"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.hepatic_artery",
+   "name_ko": "소엽사이동맥(고유간동맥의 가지)",
+   "name_en": "hepatic artery",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.interlobular_artery",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:vessels",
+   "layer_groups": [
+    "fu.hepatic_lobule:vessels"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_arteries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 216,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.bile_ductules",
+   "name_ko": "소엽사이쓸개관",
+   "name_en": "bile ductules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.interlobular_bile_duct",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:bile",
+   "layer_groups": [
+    "fu.hepatic_lobule:bile"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_bile_ducts"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 216,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.interlobular_septum",
+   "name_ko": "소엽사이막",
+   "name_en": "interlobular septum",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:structure",
+   "layer_groups": [
+    "fu.hepatic_lobule:structure"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "interlobular_septum"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 72,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.sinusoids",
+   "name_ko": "굴모세혈관(간세동이 → 중심정맥)",
+   "name_en": "sinusoids",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.hepatic_sinusoid",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:vessels",
+   "layer_groups": [
+    "fu.hepatic_lobule:vessels"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "hepatic_sinusoids"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 480,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.bile_canaliculi",
+   "name_ko": "쓸개모세관(중심 → 간세동이, 혈류와 반대 방향)",
+   "name_en": "bile canaliculi",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.bile_canaliculus",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:bile",
+   "layer_groups": [
+    "fu.hepatic_lobule:bile"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "bile_canaliculi"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 480,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.cells_hepatocyte",
+   "name_ko": "간세포",
+   "name_en": "hepatocyte (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:cells",
+   "layer_groups": [
+    "fu.hepatic_lobule:cells"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulehepatocytemembrane"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulehepatocytenucleus"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulehepatocytenucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1712,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 576개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.hepatocyte"
+  },
+  {
+   "anatomical_id": "fu.hepatic_lobule.cells_kupffer",
+   "name_ko": "별큰포식세포(쿠퍼세포, 굴모세혈관 안)",
+   "name_en": "Kupffer cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.hepatic_lobule:cells",
+   "layer_groups": [
+    "fu.hepatic_lobule:cells"
+   ],
+   "parent_id": "fu.hepatic_lobule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulekupffermembrane"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulekupffernucleus"
+    },
+    {
+     "asset_id": "micro-fu-hepatic-lobule",
+     "node": "arrfuhepatic_lobulekupffernucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-hepatic-lobule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2720,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 16개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.kupffer"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages",
+   "name_ko": "죽상경화 진행 4단계 — 병태 동맥",
+   "name_en": "atherosclerosis progression (stages A–D)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.artery",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury",
+    "fu.atherosclerosis_stages:b_fatty_streak",
+    "fu.atherosclerosis_stages:c_fibrous_plaque",
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.atherosclerosis_stages.a_injury_intima",
+    "fu.atherosclerosis_stages.a_injury_media",
+    "fu.atherosclerosis_stages.a_injury_adventitia",
+    "fu.atherosclerosis_stages.a_endothelium_damage",
+    "fu.atherosclerosis_stages.cells_a_monocytes",
+    "fu.atherosclerosis_stages.cells_a_platelets",
+    "fu.atherosclerosis_stages.a_lipid_entry",
+    "fu.atherosclerosis_stages.b_fatty_streak_intima",
+    "fu.atherosclerosis_stages.b_fatty_streak_media",
+    "fu.atherosclerosis_stages.b_fatty_streak_adventitia",
+    "fu.atherosclerosis_stages.b_lipid_streak",
+    "fu.atherosclerosis_stages.cells_b_foam_cells",
+    "fu.atherosclerosis_stages.cells_b_smc",
+    "fu.atherosclerosis_stages.c_fibrous_plaque_intima",
+    "fu.atherosclerosis_stages.c_fibrous_plaque_media",
+    "fu.atherosclerosis_stages.c_fibrous_plaque_adventitia",
+    "fu.atherosclerosis_stages.c_lipid_core",
+    "fu.atherosclerosis_stages.c_fibrous_cap",
+    "fu.atherosclerosis_stages.cells_c_fibroblasts",
+    "fu.atherosclerosis_stages.d_complicated_intima",
+    "fu.atherosclerosis_stages.d_complicated_media",
+    "fu.atherosclerosis_stages.d_complicated_adventitia",
+    "fu.atherosclerosis_stages.d_lipid_core",
+    "fu.atherosclerosis_stages.d_thin_cap",
+    "fu.atherosclerosis_stages.d_thrombus",
+    "fu.atherosclerosis_stages.cells_d_platelets"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_injuryintima"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_injurymedia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_injuryadventitia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_endothelium_damage"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_monocytesmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_monocytesnucleus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsgranules"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsmicrotubule_ring"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_lipid_entry"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_fatty_streakintima"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_fatty_streakmedia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_fatty_streakadventitia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_lipid_streak"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_foam_cellsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_foam_cellsnucleus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_foam_cellsnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcnucleus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcfilaments"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_plaqueintima"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_plaquemedia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_plaqueadventitia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_lipid_core"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_cap"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesc_fibroblastsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesc_fibroblastsnucleus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesc_fibroblastsnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_complicatedintima"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_complicatedmedia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_complicatedadventitia"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_lipid_core"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_thin_cap"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_thrombus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsgranules"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsmicrotubule_ring"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 19220,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면 · 근거: 약리학 강의(심혈관계 약물2) p5 그림 40.2, p24. 정상 혈관벽 모델(fu.vessel_walls)과 별도 모델",
+   "leaf_count": 26
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.a_injury_intima",
+   "name_ko": "A 내피 손상: 내피·속막",
+   "name_en": "a injury intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_injuryintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.a_injury_media",
+   "name_ko": "A 내피 손상: 중간막(민무늬근육)",
+   "name_en": "a injury media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_injurymedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.a_injury_adventitia",
+   "name_ko": "A 내피 손상: 바깥막",
+   "name_en": "a injury adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_injuryadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.a_endothelium_damage",
+   "name_ko": "A: 손상된 내피(고혈압·흡연·고지혈증 등 만성 손상)",
+   "name_en": "a endothelium damage",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.endothelium",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_endothelium_damage"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.cells_a_monocytes",
+   "name_ko": "A: 내피에 붙는 단핵구(확대)",
+   "name_en": "monocyte (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_monocytesmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_monocytesnucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1240,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 4개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.monocyte"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.cells_a_platelets",
+   "name_ko": "A: 손상 부위 혈소판(확대)",
+   "name_en": "platelet (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsgranules"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesa_plateletsmicrotubule_ring"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1344,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 16개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.platelet"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.a_lipid_entry",
+   "name_ko": "A: 속막으로 들어가는 지질(표시)",
+   "name_en": "a lipid entry",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:a_injury",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:a_injury"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "a_lipid_entry"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.b_fatty_streak_intima",
+   "name_ko": "B 지방줄무늬: 내피·속막",
+   "name_en": "b fatty streak intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:b_fatty_streak",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:b_fatty_streak"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_fatty_streakintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.b_fatty_streak_media",
+   "name_ko": "B 지방줄무늬: 중간막(민무늬근육)",
+   "name_en": "b fatty streak media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:b_fatty_streak",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:b_fatty_streak"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_fatty_streakmedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.b_fatty_streak_adventitia",
+   "name_ko": "B 지방줄무늬: 바깥막",
+   "name_en": "b fatty streak adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:b_fatty_streak",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:b_fatty_streak"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_fatty_streakadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.b_lipid_streak",
+   "name_ko": "B: 지질 축적(지방줄무늬)",
+   "name_en": "b lipid streak",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:b_fatty_streak",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:b_fatty_streak"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "b_lipid_streak"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.cells_b_foam_cells",
+   "name_ko": "B: 지질을 포식한 거품세포(대식세포, 확대)",
+   "name_en": "macrophage (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:b_fatty_streak",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:b_fatty_streak"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_foam_cellsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_foam_cellsnucleus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_foam_cellsnucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3128,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 6개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.macrophage"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.cells_b_smc",
+   "name_ko": "B: 속막으로 이동하는 민무늬근육세포(확대)",
+   "name_en": "smooth muscle cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:b_fatty_streak",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:b_fatty_streak"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcnucleus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesb_smcfilaments"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1976,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 3개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.smooth_muscle"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.c_fibrous_plaque_intima",
+   "name_ko": "C 섬유판: 내피·속막",
+   "name_en": "c fibrous plaque intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:c_fibrous_plaque",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:c_fibrous_plaque"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_plaqueintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.c_fibrous_plaque_media",
+   "name_ko": "C 섬유판: 중간막(민무늬근육)",
+   "name_en": "c fibrous plaque media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:c_fibrous_plaque",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:c_fibrous_plaque"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_plaquemedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.c_fibrous_plaque_adventitia",
+   "name_ko": "C 섬유판: 바깥막",
+   "name_en": "c fibrous plaque adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:c_fibrous_plaque",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:c_fibrous_plaque"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_plaqueadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.c_lipid_core",
+   "name_ko": "C: 지질 고임(판의 중심)",
+   "name_en": "c lipid core",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:c_fibrous_plaque",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:c_fibrous_plaque"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_lipid_core"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.c_fibrous_cap",
+   "name_ko": "C: 콜라겐 덮개(섬유 조직) — 내강이 좁아짐(오른쪽 절반은 속이 보이게 잘라 냄)",
+   "name_en": "c fibrous cap",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:c_fibrous_plaque",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:c_fibrous_plaque"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "c_fibrous_cap"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 496,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.cells_c_fibroblasts",
+   "name_ko": "C: 섬유모세포(확대)",
+   "name_en": "fibroblast (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:c_fibrous_plaque",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:c_fibrous_plaque"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesc_fibroblastsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesc_fibroblastsnucleus"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesc_fibroblastsnucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1688,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 3개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.fibroblast"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.d_complicated_intima",
+   "name_ko": "D 복합 병변: 내피·속막",
+   "name_en": "d complicated intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:d_complicated",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_complicatedintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.d_complicated_media",
+   "name_ko": "D 복합 병변: 중간막(민무늬근육)",
+   "name_en": "d complicated media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:d_complicated",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_complicatedmedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.d_complicated_adventitia",
+   "name_ko": "D 복합 병변: 바깥막",
+   "name_en": "d complicated adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:d_complicated",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_complicatedadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.d_lipid_core",
+   "name_ko": "D: 커진 지질 고임",
+   "name_en": "d lipid core",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:d_complicated",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_lipid_core"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.d_thin_cap",
+   "name_ko": "D: 얇아진 콜라겐 덮개(파열 — 오른쪽이 열려 있음)",
+   "name_en": "d thin cap",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:d_complicated",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_thin_cap"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 568,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.d_thrombus",
+   "name_ko": "D: 혈전(파열 부위, 내강을 더 좁힘)",
+   "name_en": "d thrombus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.blood_clot",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:d_complicated",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "d_thrombus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 676,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.atherosclerosis_stages.cells_d_platelets",
+   "name_ko": "D: 혈소판 응집(확대)",
+   "name_en": "platelet (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.atherosclerosis_stages:d_complicated",
+   "layer_groups": [
+    "fu.atherosclerosis_stages:d_complicated"
+   ],
+   "parent_id": "fu.atherosclerosis_stages",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsmembrane"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsgranules"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsmitochondria"
+    },
+    {
+     "asset_id": "micro-fu-atherosclerosis-stages",
+     "node": "arrfuatherosclerosis_stagesd_plateletsmicrotubule_ring"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-atherosclerosis-stages"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1344,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 12개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.platelet"
+  },
+  {
+   "anatomical_id": "cell.platelet",
+   "name_ko": "혈소판",
+   "name_en": "platelet",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.platelet",
+   "anatomical_system": "cardiovascular",
+   "anatomical_group": "cell.platelet:surface",
+   "layer_groups": [
+    "cell.platelet:organelles",
+    "cell.platelet:specialized",
+    "cell.platelet:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.platelet.membrane",
+    "cell.platelet.granules",
+    "cell.platelet.mitochondria",
+    "cell.platelet.cytoskeleton"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletmembrane"
+    },
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletgranules"
+    },
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletmitochondria"
+    },
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletmicrotubule_ring"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-platelet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1344,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 4,
+   "notes": "완전한 세포가 아닌 거핵세포 세포질 조각: 핵 없음 · 과립·가장자리 미세관 고리"
+  },
+  {
+   "anatomical_id": "cell.platelet.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.platelet:surface",
+   "layer_groups": [
+    "cell.platelet:surface"
+   ],
+   "parent_id": "cell.platelet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletmembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-platelet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 360,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.platelet.granules",
+   "name_ko": "혈소판 과립",
+   "name_en": "granules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.platelet:specialized",
+   "layer_groups": [
+    "cell.platelet:specialized"
+   ],
+   "parent_id": "cell.platelet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletgranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-platelet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 240,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.platelet.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.platelet:organelles",
+   "layer_groups": [
+    "cell.platelet:organelles"
+   ],
+   "parent_id": "cell.platelet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletmitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-platelet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 360,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.platelet.cytoskeleton",
+   "name_ko": "세포골격(미세관 고리)",
+   "name_en": "cytoskeleton",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.cytoskeleton",
+   "go_id": "GO:0005856",
+   "anatomical_system": null,
+   "anatomical_group": "cell.platelet:organelles",
+   "layer_groups": [
+    "cell.platelet:organelles"
+   ],
+   "parent_id": "cell.platelet",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-platelet",
+     "node": "cellplateletmicrotubule_ring"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-platelet"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

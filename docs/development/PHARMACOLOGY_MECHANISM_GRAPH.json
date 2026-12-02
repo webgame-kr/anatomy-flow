@@ -6231,77 +6231,77 @@
    "label": "혐기균 안에서 활성형 전환"
   },
   {
-   "id": "organ.470720",
+   "id": "organ.247034",
    "type": "organ",
    "label": "눈(동공산대근/홍채 방사근)"
   },
   {
-   "id": "organ.820042",
+   "id": "organ.327633",
    "type": "organ",
    "label": "혈관(세동맥: 피부·내장·점막·골격근·신장)"
   },
   {
-   "id": "organ.60739",
+   "id": "organ.55135",
    "type": "organ",
    "label": "정맥"
   },
   {
-   "id": "organ.486909",
+   "id": "organ.989798",
    "type": "organ",
    "label": "소화관 민무늬근"
   },
   {
-   "id": "organ.527688",
+   "id": "organ.834502",
    "type": "organ",
    "label": "소화관 조임근"
   },
   {
-   "id": "organ.371198",
+   "id": "organ.557493",
    "type": "organ",
    "label": "방광(삼각·내요도괄약근)"
   },
   {
-   "id": "organ.984194",
+   "id": "organ.879839",
    "type": "organ",
    "label": "전립샘 피막(주머니)"
   },
   {
-   "id": "organ.607390",
+   "id": "organ.785018",
    "type": "organ",
    "label": "남성 생식기관"
   },
   {
-   "id": "organ.867988",
+   "id": "organ.941232",
    "type": "organ",
    "label": "기관지샘"
   },
   {
-   "id": "organ.713608",
+   "id": "organ.42872",
    "type": "organ",
    "label": "자궁(임신)"
   },
   {
-   "id": "organ.620126",
+   "id": "organ.523654",
    "type": "organ",
    "label": "콩팥"
   },
   {
-   "id": "organ.821752",
+   "id": "organ.508785",
    "type": "organ",
    "label": "털세움근"
   },
   {
-   "id": "organ.12294",
+   "id": "organ.453938",
    "type": "organ",
    "label": "침샘"
   },
   {
-   "id": "organ.248010",
+   "id": "organ.823304",
    "type": "organ",
    "label": "시냅스이전 신경종말"
   },
   {
-   "id": "organ.961574",
+   "id": "organ.260269",
    "type": "organ",
    "label": "췌장"
   },
@@ -6311,99 +6311,109 @@
    "label": "CNS"
   },
   {
-   "id": "organ.202315",
+   "id": "organ.97897",
    "type": "organ",
    "label": "심장"
   },
   {
-   "id": "organ.723001",
+   "id": "organ.317695",
    "type": "organ",
    "label": "신장 혈관"
   },
   {
-   "id": "organ.195153",
+   "id": "organ.452290",
    "type": "organ",
    "label": "눈(모양체근)"
   },
   {
-   "id": "organ.555340",
+   "id": "organ.536820",
    "type": "organ",
    "label": "혈관(골격근·신장·관상동맥 / 세동맥: 심장·허파·뼈대근육)"
   },
   {
-   "id": "organ.61766",
+   "id": "organ.183525",
    "type": "organ",
    "label": "기관지"
   },
   {
-   "id": "organ.978029",
+   "id": "organ.850428",
    "type": "organ",
    "label": "간"
   },
   {
-   "id": "organ.286250",
+   "id": "organ.9567",
    "type": "organ",
    "label": "뼈대근육"
   },
   {
-   "id": "organ.184768",
+   "id": "organ.442966",
    "type": "organ",
    "label": "방광 배뇨근"
   },
   {
-   "id": "organ.659122",
+   "id": "organ.985312",
    "type": "organ",
    "label": "콩팥 혈관"
   },
   {
-   "id": "organ.347910",
+   "id": "organ.7637",
    "type": "organ",
    "label": "부신속질"
   },
   {
-   "id": "organ.408502",
+   "id": "organ.382453",
    "type": "organ",
    "label": "모든 자율신경 신경절"
   },
   {
-   "id": "organ.786533",
+   "id": "organ.75025",
    "type": "organ",
    "label": "신경근육 이음부(뼈대근육)"
   },
   {
-   "id": "organ.522950",
+   "id": "organ.506356",
    "type": "organ",
    "label": "눈(동공괄약근)"
   },
   {
-   "id": "organ.744150",
+   "id": "organ.502434",
    "type": "organ",
    "label": "눈물샘"
   },
   {
-   "id": "organ.49660",
+   "id": "organ.666268",
    "type": "organ",
    "label": "소화관(분비)"
   },
   {
-   "id": "organ.863460",
+   "id": "organ.46387",
    "type": "organ",
    "label": "방광"
   },
   {
-   "id": "organ.118996",
+   "id": "organ.964671",
    "type": "organ",
    "label": "생식기"
   },
   {
-   "id": "organ.968226",
+   "id": "organ.739230",
    "type": "organ",
    "label": "땀샘"
   },
   {
-   "id": "organ.723409",
+   "id": "organ.125819",
    "type": "organ",
    "label": "혈관"
+  },
+  {
+   "id": "mic.gram_positive_coccus",
+   "type": "unresolved",
+   "label": "mic.gram_positive_coccus"
+  },
+  {
+   "id": "mic.gram_negative_bacillus",
+   "type": "unresolved",
+   "label": "mic.gram_negative_bacillus"
   }
  ],
  "edges": [
@@ -16083,18 +16093,28 @@
    "type": "SHOWN_BY_MODEL"
   },
   {
+   "from": "mic.pbp",
+   "to": "mic.gram_positive_coccus",
+   "type": "SHOWN_BY_MODEL"
+  },
+  {
+   "from": "mic.cell_wall",
+   "to": "mic.gram_positive_coccus",
+   "type": "SHOWN_BY_MODEL"
+  },
+  {
    "from": "mic.ribosome_50s",
-   "to": "org.ribosome",
+   "to": "mic.gram_negative_bacillus",
    "type": "SHOWN_BY_MODEL"
   },
   {
    "from": "mic.ribosome_30s",
-   "to": "org.ribosome",
+   "to": "mic.gram_negative_bacillus",
    "type": "SHOWN_BY_MODEL"
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.470720",
+   "to": "organ.247034",
    "type": "LOCATED_IN",
    "response": "수축 → 산동",
    "refs": [
@@ -16108,7 +16128,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.820042",
+   "to": "organ.327633",
    "type": "LOCATED_IN",
    "response": "수축 → 혈압 상승",
    "refs": [
@@ -16120,7 +16140,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.60739",
+   "to": "organ.55135",
    "type": "LOCATED_IN",
    "response": "수축",
    "refs": [
@@ -16129,7 +16149,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.486909",
+   "to": "organ.989798",
    "type": "LOCATED_IN",
    "response": "이완 → 연동운동 감소",
    "refs": [
@@ -16139,7 +16159,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.527688",
+   "to": "organ.834502",
    "type": "LOCATED_IN",
    "response": "수축",
    "refs": [
@@ -16150,7 +16170,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.371198",
+   "to": "organ.557493",
    "type": "LOCATED_IN",
    "response": "수축 → 소변 저장",
    "refs": [
@@ -16162,7 +16182,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.984194",
+   "to": "organ.879839",
    "type": "LOCATED_IN",
    "response": "수축",
    "refs": [
@@ -16173,7 +16193,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.607390",
+   "to": "organ.785018",
    "type": "LOCATED_IN",
    "response": "사정",
    "refs": [
@@ -16186,7 +16206,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.867988",
+   "to": "organ.941232",
    "type": "LOCATED_IN",
    "response": "점액 분비 감소",
    "refs": [
@@ -16196,7 +16216,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.713608",
+   "to": "organ.42872",
    "type": "LOCATED_IN",
    "response": "수축",
    "refs": [
@@ -16207,7 +16227,7 @@
   },
   {
    "from": "rec.alpha1",
-   "to": "organ.620126",
+   "to": "organ.523654",
    "type": "LOCATED_IN",
    "response": "레닌 분비 감소",
    "refs": [
@@ -16216,7 +16236,7 @@
   },
   {
    "from": "rec.alpha",
-   "to": "organ.821752",
+   "to": "organ.508785",
    "type": "LOCATED_IN",
    "response": "털세움(piloerection)",
    "refs": [
@@ -16225,7 +16245,7 @@
   },
   {
    "from": "rec.alpha",
-   "to": "organ.12294",
+   "to": "organ.453938",
    "type": "LOCATED_IN",
    "response": "진한(끈적한) 침 분비",
    "refs": [
@@ -16235,7 +16255,7 @@
   },
   {
    "from": "rec.alpha2",
-   "to": "organ.248010",
+   "to": "organ.823304",
    "type": "LOCATED_IN",
    "response": "전달물질(NE) 방출 억제",
    "refs": [
@@ -16248,7 +16268,7 @@
   },
   {
    "from": "rec.alpha2",
-   "to": "organ.961574",
+   "to": "organ.260269",
    "type": "LOCATED_IN",
    "response": "인슐린 분비 감소",
    "refs": [
@@ -16268,7 +16288,7 @@
   },
   {
    "from": "rec.beta1",
-   "to": "organ.202315",
+   "to": "organ.97897",
    "type": "LOCATED_IN",
    "response": "심박수·수축력·방실결절 전도 증가 → 심박출량 증가",
    "refs": [
@@ -16283,7 +16303,7 @@
   },
   {
    "from": "rec.beta1",
-   "to": "organ.620126",
+   "to": "organ.523654",
    "type": "LOCATED_IN",
    "response": "레닌 분비 증가",
    "refs": [
@@ -16295,7 +16315,7 @@
   },
   {
    "from": "rec.beta1",
-   "to": "organ.723001",
+   "to": "organ.317695",
    "type": "LOCATED_IN",
    "response": "확장",
    "refs": [
@@ -16305,7 +16325,7 @@
   },
   {
    "from": "rec.beta1",
-   "to": "organ.486909",
+   "to": "organ.989798",
    "type": "LOCATED_IN",
    "response": "이완",
    "refs": [
@@ -16315,7 +16335,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.195153",
+   "to": "organ.452290",
    "type": "LOCATED_IN",
    "response": "이완 → 원거리 조절",
    "refs": [
@@ -16325,7 +16345,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.555340",
+   "to": "organ.536820",
    "type": "LOCATED_IN",
    "response": "확장(이완)",
    "refs": [
@@ -16337,7 +16357,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.61766",
+   "to": "organ.183525",
    "type": "LOCATED_IN",
    "response": "이완 → 기관지 확장",
    "refs": [
@@ -16351,7 +16371,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.486909",
+   "to": "organ.989798",
    "type": "LOCATED_IN",
    "response": "이완 → 연동운동 감소",
    "refs": [
@@ -16362,7 +16382,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.713608",
+   "to": "organ.42872",
    "type": "LOCATED_IN",
    "response": "이완(조산 지연)",
    "refs": [
@@ -16376,7 +16396,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.978029",
+   "to": "organ.850428",
    "type": "LOCATED_IN",
    "response": "글리코겐 분해 → 혈당 상승",
    "refs": [
@@ -16388,7 +16408,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.286250",
+   "to": "organ.9567",
    "type": "LOCATED_IN",
    "response": "수축 강화(떨림), 글리코겐 분해",
    "refs": [
@@ -16400,7 +16420,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.961574",
+   "to": "organ.260269",
    "type": "LOCATED_IN",
    "response": "글루카곤 분비 증가",
    "refs": [
@@ -16410,7 +16430,7 @@
   },
   {
    "from": "rec.beta2",
-   "to": "organ.184768",
+   "to": "organ.442966",
    "type": "LOCATED_IN",
    "response": "이완",
    "refs": [
@@ -16420,7 +16440,7 @@
   },
   {
    "from": "rec.beta3",
-   "to": "organ.184768",
+   "to": "organ.442966",
    "type": "LOCATED_IN",
    "response": "이완 → 소변 저장",
    "refs": [
@@ -16430,7 +16450,7 @@
   },
   {
    "from": "rec.dopamine",
-   "to": "organ.659122",
+   "to": "organ.985312",
    "type": "LOCATED_IN",
    "response": "이완(확장)",
    "refs": [
@@ -16441,7 +16461,7 @@
   },
   {
    "from": "rec.nicotinic_n",
-   "to": "organ.347910",
+   "to": "organ.7637",
    "type": "LOCATED_IN",
    "response": "에피네프린·노르에피네프린 분비(Epi 80%, NE 20%)",
    "refs": [
@@ -16454,7 +16474,7 @@
   },
   {
    "from": "rec.nicotinic_n",
-   "to": "organ.408502",
+   "to": "organ.382453",
    "type": "LOCATED_IN",
    "response": "절후 신경 자극",
    "refs": [
@@ -16465,7 +16485,7 @@
   },
   {
    "from": "rec.nicotinic_m",
-   "to": "organ.786533",
+   "to": "organ.75025",
    "type": "LOCATED_IN",
    "response": "뼈대근육 수축",
    "refs": [
@@ -16477,7 +16497,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.522950",
+   "to": "organ.506356",
    "type": "LOCATED_IN",
    "response": "수축 → 축동",
    "refs": [
@@ -16491,7 +16511,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.195153",
+   "to": "organ.452290",
    "type": "LOCATED_IN",
    "response": "수축 → 근거리 조절, 방수 배출 증가",
    "refs": [
@@ -16505,7 +16525,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.744150",
+   "to": "organ.502434",
    "type": "LOCATED_IN",
    "response": "눈물 분비 증가",
    "refs": [
@@ -16517,7 +16537,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.12294",
+   "to": "organ.453938",
    "type": "LOCATED_IN",
    "response": "다량의 묽은 타액 분비",
    "refs": [
@@ -16530,7 +16550,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.202315",
+   "to": "organ.97897",
    "type": "LOCATED_IN",
    "response": "심박수 감소, 심방 수축력 저하, 방실결절 전도 감소",
    "refs": [
@@ -16544,7 +16564,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.61766",
+   "to": "organ.183525",
    "type": "LOCATED_IN",
    "response": "수축(기도 폐쇄)",
    "refs": [
@@ -16557,7 +16577,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.867988",
+   "to": "organ.941232",
    "type": "LOCATED_IN",
    "response": "점액 분비 증가",
    "refs": [
@@ -16569,7 +16589,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.486909",
+   "to": "organ.989798",
    "type": "LOCATED_IN",
    "response": "수축 → 연동운동 증가",
    "refs": [
@@ -16582,7 +16602,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.527688",
+   "to": "organ.834502",
    "type": "LOCATED_IN",
    "response": "이완",
    "refs": [
@@ -16593,7 +16613,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.49660",
+   "to": "organ.666268",
    "type": "LOCATED_IN",
    "response": "분비 증가(위산 등)",
    "refs": [
@@ -16605,7 +16625,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.961574",
+   "to": "organ.260269",
    "type": "LOCATED_IN",
    "response": "소화효소(외분비)·인슐린 분비 증가",
    "refs": [
@@ -16616,7 +16636,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.863460",
+   "to": "organ.46387",
    "type": "LOCATED_IN",
    "response": "배뇨근 수축, 내요도괄약근 이완 → 배뇨",
    "refs": [
@@ -16629,7 +16649,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.713608",
+   "to": "organ.42872",
    "type": "LOCATED_IN",
    "response": "가변적",
    "refs": [
@@ -16638,7 +16658,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.118996",
+   "to": "organ.964671",
    "type": "LOCATED_IN",
    "response": "발기 촉진, 질 분비 증가",
    "refs": [
@@ -16651,7 +16671,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.968226",
+   "to": "organ.739230",
    "type": "LOCATED_IN",
    "response": "전신 땀남(교감신경이 ACh로 지배)",
    "refs": [
@@ -16662,7 +16682,7 @@
   },
   {
    "from": "rec.muscarinic",
-   "to": "organ.723409",
+   "to": "organ.125819",
    "type": "LOCATED_IN",
    "response": "혈관 확장(신경계와 무관한 수용체)",
    "refs": [
@@ -16672,7 +16692,7 @@
   }
  ],
  "counts": {
-  "nodes": 1280,
-  "edges": 1987
+  "nodes": 1282,
+  "edges": 1989
  }
 }

@@ -1,6 +1,6 @@
 {
  "generated_by": "tools/anatomy/make_micro_catalog.py",
- "date": "2026-11-30",
+ "date": "2026-12-02",
  "note": "미세 구조 공통 규격(STEP 05-C). 등록 구조 수 ≠ 모델 수 ≠ 관찰 가능한 구성 요소 수. model_origin과 verification_status는 따로 적는다. 전문가 검토 전.",
  "levels": [
   "ORGAN_PART",
@@ -8553,6 +8553,555 @@
    "triangles_drawn": 2792,
    "generator": {
     "seed": 1069,
+    "factory_version": "05c-1",
+    "params": {}
+   }
+  },
+  {
+   "anatomical_id": "mic.gram_positive_coccus",
+   "level": "CELL",
+   "name_ko": "그람양성 알균(개념)",
+   "name_en": "Gram-positive coccus (concept)",
+   "synonyms": [],
+   "anatomical_systems": [],
+   "parent_structure_ids": [],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": null,
+   "external_database_ids": {},
+   "related_mechanisms": [],
+   "real_dimensions": {
+    "size_um": 1.0,
+    "note": "교과서 일반 수치(강의자료 대조 전)"
+   },
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm · 실제 크기 약 1 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-mic-gram_positive_coccus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "mic.gram_positive_coccus.membrane",
+     "name_ko": "세포막",
+     "layer": "surface",
+     "registry_concept_id": "ana.plasma_membrane",
+     "go_id": "GO:0005886",
+     "cell_id": null,
+     "nodes": [
+      "micgram_positive_coccusmembrane"
+     ],
+     "triangles": 624
+    },
+    {
+     "id": "mic.gram_positive_coccus.cell_wall",
+     "name_ko": "세포벽(펩티도글리칸)",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_positive_coccuscell_wall"
+     ],
+     "triangles": 624
+    },
+    {
+     "id": "mic.gram_positive_coccus.capsule",
+     "name_ko": "협막",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_positive_coccuscapsule"
+     ],
+     "triangles": 624
+    },
+    {
+     "id": "mic.gram_positive_coccus.nucleoid",
+     "name_ko": "핵양체(DNA, 막 없음)",
+     "layer": "nucleus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_positive_coccusnucleoid"
+     ],
+     "triangles": 2492
+    },
+    {
+     "id": "mic.gram_positive_coccus.ribosomes_70s",
+     "name_ko": "리보솜(70S)",
+     "layer": "organelles",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_positive_coccusribosomes_70s"
+     ],
+     "triangles": 1100
+    },
+    {
+     "id": "mic.gram_positive_coccus.plasmid",
+     "name_ko": "플라스미드",
+     "layer": "nucleus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_positive_coccusplasmid"
+     ],
+     "triangles": 240
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 23988,
+   "triangles_stored": 5704,
+   "triangles_drawn": 5704,
+   "generator": {
+    "seed": 1070,
+    "factory_version": "05c-1",
+    "params": {}
+   }
+  },
+  {
+   "anatomical_id": "mic.gram_negative_bacillus",
+   "level": "CELL",
+   "name_ko": "그람음성 막대균(개념)",
+   "name_en": "Gram-negative bacillus (concept)",
+   "synonyms": [],
+   "anatomical_systems": [],
+   "parent_structure_ids": [],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": null,
+   "external_database_ids": {},
+   "related_mechanisms": [],
+   "real_dimensions": {
+    "size_um": 2.0,
+    "note": "교과서 일반 수치(강의자료 대조 전)"
+   },
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm · 실제 크기 약 2 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-mic-gram_negative_bacillus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "mic.gram_negative_bacillus.membrane",
+     "name_ko": "세포막",
+     "layer": "surface",
+     "registry_concept_id": "ana.plasma_membrane",
+     "go_id": "GO:0005886",
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacillusmembrane"
+     ],
+     "triangles": 624
+    },
+    {
+     "id": "mic.gram_negative_bacillus.cell_wall",
+     "name_ko": "세포벽(펩티도글리칸)",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacilluscell_wall"
+     ],
+     "triangles": 624
+    },
+    {
+     "id": "mic.gram_negative_bacillus.outer_membrane",
+     "name_ko": "외막(그람음성)",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacillusouter_membrane"
+     ],
+     "triangles": 624
+    },
+    {
+     "id": "mic.gram_negative_bacillus.nucleoid",
+     "name_ko": "핵양체(DNA, 막 없음)",
+     "layer": "nucleus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacillusnucleoid"
+     ],
+     "triangles": 2492
+    },
+    {
+     "id": "mic.gram_negative_bacillus.ribosomes_70s",
+     "name_ko": "리보솜(70S)",
+     "layer": "organelles",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacillusribosomes_70s"
+     ],
+     "triangles": 1400
+    },
+    {
+     "id": "mic.gram_negative_bacillus.plasmid",
+     "name_ko": "플라스미드",
+     "layer": "nucleus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacillusplasmid"
+     ],
+     "triangles": 240
+    },
+    {
+     "id": "mic.gram_negative_bacillus.bact_flagellum",
+     "name_ko": "편모",
+     "layer": "specialized",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacillusbact_flagellum"
+     ],
+     "triangles": 2148
+    },
+    {
+     "id": "mic.gram_negative_bacillus.pili",
+     "name_ko": "선모",
+     "layer": "specialized",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micgram_negative_bacilluspili"
+     ],
+     "triangles": 440
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 33864,
+   "triangles_stored": 8592,
+   "triangles_drawn": 8592,
+   "generator": {
+    "seed": 1071,
+    "factory_version": "05c-1",
+    "params": {}
+   }
+  },
+  {
+   "anatomical_id": "mic.enveloped_virus",
+   "level": "CELL",
+   "name_ko": "외피 바이러스(개념)",
+   "name_en": "Enveloped virus (concept)",
+   "synonyms": [],
+   "anatomical_systems": [],
+   "parent_structure_ids": [],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": null,
+   "external_database_ids": {},
+   "related_mechanisms": [],
+   "real_dimensions": {
+    "size_um": 0.12,
+    "note": "교과서 일반 수치(강의자료 대조 전)"
+   },
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.15 µm · 실제 크기 약 0.12 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-mic-enveloped_virus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/mic.enveloped_virus.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "mic.enveloped_virus.capsid",
+     "name_ko": "캡시드(단백질 껍질)",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micenveloped_viruscapsid"
+     ],
+     "triangles": 20
+    },
+    {
+     "id": "mic.enveloped_virus.genome",
+     "name_ko": "유전체(핵산)",
+     "layer": "nucleus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micenveloped_virusgenome"
+     ],
+     "triangles": 1772
+    },
+    {
+     "id": "mic.enveloped_virus.envelope",
+     "name_ko": "외피(지질막)",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micenveloped_virusenvelope"
+     ],
+     "triangles": 840
+    },
+    {
+     "id": "mic.enveloped_virus.spikes",
+     "name_ko": "외피 돌기(당단백질)",
+     "layer": "specialized",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micenveloped_virusspikes"
+     ],
+     "triangles": 1680
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 20452,
+   "triangles_stored": 4312,
+   "triangles_drawn": 4312,
+   "generator": {
+    "seed": 1072,
+    "factory_version": "05c-1",
+    "params": {}
+   }
+  },
+  {
+   "anatomical_id": "mic.nonenveloped_virus",
+   "level": "CELL",
+   "name_ko": "외피 없는 바이러스(개념)",
+   "name_en": "Non-enveloped virus (concept)",
+   "synonyms": [],
+   "anatomical_systems": [],
+   "parent_structure_ids": [],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": null,
+   "external_database_ids": {},
+   "related_mechanisms": [],
+   "real_dimensions": {
+    "size_um": 0.06,
+    "note": "교과서 일반 수치(강의자료 대조 전)"
+   },
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 0.08 µm · 실제 크기 약 0.06 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-mic-nonenveloped_virus"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/mic.nonenveloped_virus.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "mic.nonenveloped_virus.capsid",
+     "name_ko": "캡시드(단백질 껍질)",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micnonenveloped_viruscapsid"
+     ],
+     "triangles": 20
+    },
+    {
+     "id": "mic.nonenveloped_virus.genome",
+     "name_ko": "유전체(핵산)",
+     "layer": "nucleus",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micnonenveloped_virusgenome"
+     ],
+     "triangles": 1772
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 8000,
+   "triangles_stored": 1792,
+   "triangles_drawn": 1792,
+   "generator": {
+    "seed": 1073,
+    "factory_version": "05c-1",
+    "params": {}
+   }
+  },
+  {
+   "anatomical_id": "mic.yeast",
+   "level": "CELL",
+   "name_ko": "효모형 진균(개념)",
+   "name_en": "Yeast-form fungus (concept)",
+   "synonyms": [],
+   "anatomical_systems": [],
+   "parent_structure_ids": [],
+   "child_structure_ids": [],
+   "cell_type_ids": [],
+   "registry_concept_id": null,
+   "external_database_ids": {},
+   "related_mechanisms": [],
+   "real_dimensions": {
+    "size_um": 5.0,
+    "note": "교과서 일반 수치(강의자료 대조 전)"
+   },
+   "display_scale": "독립 확대 장면 · 1 장면 m = 실제 7 µm · 실제 크기 약 5 µm",
+   "coordinate_frame": "INDEPENDENT_MICRO_SCENE (장기 안 위치에 정합하지 않은 독립 확대 장면, 단위 m)",
+   "asset_ids": [
+    "micro-mic-yeast"
+   ],
+   "asset_url": "assets/anatomy/micro/cells/mic.yeast.glb",
+   "animation_ids": [],
+   "interaction_points": [],
+   "components": [
+    {
+     "id": "mic.yeast.membrane",
+     "name_ko": "세포막",
+     "layer": "surface",
+     "registry_concept_id": "ana.plasma_membrane",
+     "go_id": "GO:0005886",
+     "cell_id": null,
+     "nodes": [
+      "micyeastmembrane"
+     ],
+     "triangles": 840
+    },
+    {
+     "id": "mic.yeast.fungal_cell_wall",
+     "name_ko": "세포벽(진균)",
+     "layer": "surface",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micyeastfungal_cell_wall"
+     ],
+     "triangles": 840
+    },
+    {
+     "id": "mic.yeast.bud",
+     "name_ko": "출아(싹)",
+     "layer": "specialized",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micyeastbud"
+     ],
+     "triangles": 440
+    },
+    {
+     "id": "mic.yeast.nucleus",
+     "name_ko": "핵",
+     "layer": "nucleus",
+     "registry_concept_id": "ana.nucleus",
+     "go_id": "GO:0005634",
+     "cell_id": null,
+     "nodes": [
+      "micyeastnucleus"
+     ],
+     "triangles": 440
+    },
+    {
+     "id": "mic.yeast.vacuole",
+     "name_ko": "액포",
+     "layer": "organelles",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micyeastvacuole"
+     ],
+     "triangles": 440
+    },
+    {
+     "id": "mic.yeast.mitochondria",
+     "name_ko": "미토콘드리아",
+     "layer": "organelles",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micyeastmitochondria"
+     ],
+     "triangles": 720
+    },
+    {
+     "id": "mic.yeast.ribosomes_80s",
+     "name_ko": "리보솜(80S)",
+     "layer": "organelles",
+     "registry_concept_id": null,
+     "go_id": null,
+     "cell_id": null,
+     "nodes": [
+      "micyeastribosomes_80s"
+     ],
+     "triangles": 1200
+    }
+   ],
+   "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+   "license": "CC-BY-4.0 (프로젝트 제작)",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING",
+   "verification_checks": [
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "condition": "NORMAL",
+   "expert_reviewed": false,
+   "file_size": 22648,
+   "triangles_stored": 4920,
+   "triangles_drawn": 4920,
+   "generator": {
+    "seed": 1074,
     "factory_version": "05c-1",
     "params": {}
    }

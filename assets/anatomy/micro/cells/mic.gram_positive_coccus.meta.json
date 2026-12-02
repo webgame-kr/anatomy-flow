@@ -1,0 +1,55 @@
+{
+ "asset_id": "micro-mic-gram_positive_coccus",
+ "micro_id": "mic.gram_positive_coccus",
+ "file": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb",
+ "sha256": "157ac08fb54978e0258b29229e6e5cb287c4ad8774238c338e9234328f6143bb",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm · 실제 크기 약 1 µm",
+ "generator": {
+  "seed": 1070,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "mic.gram_positive_coccus.membrane",
+   "nodes": [
+    "micgram_positive_coccusmembrane"
+   ]
+  },
+  {
+   "id": "mic.gram_positive_coccus.cell_wall",
+   "nodes": [
+    "micgram_positive_coccuscell_wall"
+   ]
+  },
+  {
+   "id": "mic.gram_positive_coccus.capsule",
+   "nodes": [
+    "micgram_positive_coccuscapsule"
+   ]
+  },
+  {
+   "id": "mic.gram_positive_coccus.nucleoid",
+   "nodes": [
+    "micgram_positive_coccusnucleoid"
+   ]
+  },
+  {
+   "id": "mic.gram_positive_coccus.ribosomes_70s",
+   "nodes": [
+    "micgram_positive_coccusribosomes_70s"
+   ]
+  },
+  {
+   "id": "mic.gram_positive_coccus.plasmid",
+   "nodes": [
+    "micgram_positive_coccusplasmid"
+   ]
+  }
+ ]
+}

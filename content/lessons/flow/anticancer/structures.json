@@ -1,0 +1,2572 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "org.cell_overview",
+   "name_ko": "세포 내부(일반 동물세포, 잘라 본 모습)",
+   "name_en": "generic animal cell (cutaway)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.cell",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:membrane",
+   "layer_groups": [
+    "org.cell_overview:membrane",
+    "org.cell_overview:nucleus",
+    "org.cell_overview:endomembrane",
+    "org.cell_overview:ribosomes",
+    "org.cell_overview:energy",
+    "org.cell_overview:digestion",
+    "org.cell_overview:cytoskeleton"
+   ],
+   "parent_id": null,
+   "children": [
+    "org.cell_overview.plasma_membrane",
+    "org.cell_overview.nuclear_envelope",
+    "org.cell_overview.nuclear_pores",
+    "org.cell_overview.nucleolus",
+    "org.cell_overview.chromatin",
+    "org.cell_overview.rough_er",
+    "org.cell_overview.ribosomes",
+    "org.cell_overview.smooth_er",
+    "org.cell_overview.golgi",
+    "org.cell_overview.transport_vesicles",
+    "org.cell_overview.secretory_vesicles",
+    "org.cell_overview.mitochondria",
+    "org.cell_overview.lysosomes",
+    "org.cell_overview.peroxisomes",
+    "org.cell_overview.centrosome",
+    "org.cell_overview.microtubules",
+    "org.cell_overview.actin_cortex"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "plasma_membrane"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "nuclear_envelope"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "nuclear_pores"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "nucleolus"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "chromatin"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "rough_er"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "ribosomes"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "smooth_er"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "golgi_apparatus"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "transport_vesicles"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "secretory_vesicles"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "mitochondria"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "lysosomes"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "peroxisomes"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "centrosome"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "microtubules"
+    },
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "actin_filaments"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 19388,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 17
+  },
+  {
+   "anatomical_id": "org.cell_overview.plasma_membrane",
+   "name_ko": "세포막",
+   "name_en": "plasma membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:membrane",
+   "layer_groups": [
+    "org.cell_overview:membrane"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "plasma_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1880,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.nuclear_envelope",
+   "name_ko": "핵막(이중막)",
+   "name_en": "nuclear envelope",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nuclear_envelope",
+   "go_id": "GO:0005635",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:nucleus",
+   "layer_groups": [
+    "org.cell_overview:nucleus"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "nuclear_envelope"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2448,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.nuclear_pores",
+   "name_ko": "핵공",
+   "name_en": "nuclear_pores",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:nucleus",
+   "layer_groups": [
+    "org.cell_overview:nucleus"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "nuclear_pores"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 144,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 60개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "org.cell_overview.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:nucleus",
+   "layer_groups": [
+    "org.cell_overview:nucleus"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "nucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.chromatin",
+   "name_ko": "염색질",
+   "name_en": "chromatin",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.chromatin",
+   "go_id": "GO:0000785",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:nucleus",
+   "layer_groups": [
+    "org.cell_overview:nucleus"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "chromatin"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.rough_er",
+   "name_ko": "거친면소포체",
+   "name_en": "rough er",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:endomembrane",
+   "layer_groups": [
+    "org.cell_overview:endomembrane"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "rough_er"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2680,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.ribosomes",
+   "name_ko": "리보솜(부착·자유)",
+   "name_en": "ribosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.ribosome",
+   "go_id": "GO:0005840",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:ribosomes",
+   "layer_groups": [
+    "org.cell_overview:ribosomes"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "ribosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 480개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "org.cell_overview.smooth_er",
+   "name_ko": "매끈면소포체",
+   "name_en": "smooth er",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:endomembrane",
+   "layer_groups": [
+    "org.cell_overview:endomembrane"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "smooth_er"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1880,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.golgi",
+   "name_ko": "골지체",
+   "name_en": "golgi",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.golgi_apparatus",
+   "go_id": "GO:0005794",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:endomembrane",
+   "layer_groups": [
+    "org.cell_overview:endomembrane"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "golgi_apparatus"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 552,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.transport_vesicles",
+   "name_ko": "수송소포",
+   "name_en": "transport vesicles",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.transport_vesicle",
+   "go_id": "GO:0030133",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:endomembrane",
+   "layer_groups": [
+    "org.cell_overview:endomembrane"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "transport_vesicles"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1120,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.secretory_vesicles",
+   "name_ko": "분비소포",
+   "name_en": "secretory vesicles",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.secretory_vesicle",
+   "go_id": "GO:0099503",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:endomembrane",
+   "layer_groups": [
+    "org.cell_overview:endomembrane"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "secretory_vesicles"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:energy",
+   "layer_groups": [
+    "org.cell_overview:energy"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "mitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 224,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 22개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "org.cell_overview.lysosomes",
+   "name_ko": "리소좀",
+   "name_en": "lysosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lysosome",
+   "go_id": "GO:0005764",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:digestion",
+   "layer_groups": [
+    "org.cell_overview:digestion"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "lysosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 640,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.peroxisomes",
+   "name_ko": "과산화소체",
+   "name_en": "peroxisomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:digestion",
+   "layer_groups": [
+    "org.cell_overview:digestion"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "peroxisomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 640,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.centrosome",
+   "name_ko": "중심체(중심소체 2개)",
+   "name_en": "centrosome",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:cytoskeleton",
+   "layer_groups": [
+    "org.cell_overview:cytoskeleton"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "centrosome"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.microtubules",
+   "name_ko": "미세관",
+   "name_en": "microtubules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.microtubule",
+   "go_id": "GO:0005874",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:cytoskeleton",
+   "layer_groups": [
+    "org.cell_overview:cytoskeleton"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "microtubules"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4256,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cell_overview.actin_cortex",
+   "name_ko": "액틴 미세섬유(세포 피질)",
+   "name_en": "actin cortex",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "org.cell_overview:cytoskeleton",
+   "layer_groups": [
+    "org.cell_overview:cytoskeleton"
+   ],
+   "parent_id": "org.cell_overview",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cell-overview",
+     "node": "actin_filaments"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cell-overview"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.nucleus",
+   "name_ko": "핵(핵막·핵공·핵소체·염색질)",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:envelope",
+   "layer_groups": [
+    "org.nucleus:envelope",
+    "org.nucleus:interior"
+   ],
+   "parent_id": null,
+   "children": [
+    "org.nucleus.outer_nuclear_membrane",
+    "org.nucleus.inner_nuclear_membrane",
+    "org.nucleus.nuclear_lamina",
+    "org.nucleus.nuclear_pores",
+    "org.nucleus.nucleolus",
+    "org.nucleus.heterochromatin",
+    "org.nucleus.euchromatin"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "outer_nuclear_membrane"
+    },
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "inner_nuclear_membrane"
+    },
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "nuclear_lamina"
+    },
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "nuclear_pore_complexes"
+    },
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "nucleolus"
+    },
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "heterochromatin"
+    },
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "euchromatin"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 7052,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 7
+  },
+  {
+   "anatomical_id": "org.nucleus.outer_nuclear_membrane",
+   "name_ko": "바깥 핵막",
+   "name_en": "outer nuclear membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nuclear_outer_membrane",
+   "go_id": "GO:0005640",
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:envelope",
+   "layer_groups": [
+    "org.nucleus:envelope"
+   ],
+   "parent_id": "org.nucleus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "outer_nuclear_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1104,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.nucleus.inner_nuclear_membrane",
+   "name_ko": "안쪽 핵막",
+   "name_en": "inner nuclear membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:envelope",
+   "layer_groups": [
+    "org.nucleus:envelope"
+   ],
+   "parent_id": "org.nucleus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "inner_nuclear_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1104,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.nucleus.nuclear_lamina",
+   "name_ko": "핵라미나",
+   "name_en": "nuclear lamina",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:envelope",
+   "layer_groups": [
+    "org.nucleus:envelope"
+   ],
+   "parent_id": "org.nucleus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "nuclear_lamina"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1104,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.nucleus.nuclear_pores",
+   "name_ko": "핵공 복합체",
+   "name_en": "nuclear_pores",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:envelope",
+   "layer_groups": [
+    "org.nucleus:envelope"
+   ],
+   "parent_id": "org.nucleus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "nuclear_pore_complexes"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 256,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "org.nucleus.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:interior",
+   "layer_groups": [
+    "org.nucleus:interior"
+   ],
+   "parent_id": "org.nucleus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "nucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.nucleus.heterochromatin",
+   "name_ko": "이질염색질(핵막 가까이 응축)",
+   "name_en": "heterochromatin",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.heterochromatin",
+   "go_id": "GO:0000792",
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:interior",
+   "layer_groups": [
+    "org.nucleus:interior"
+   ],
+   "parent_id": "org.nucleus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "heterochromatin"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 900,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.nucleus.euchromatin",
+   "name_ko": "진정염색질(풀린 섬유)",
+   "name_en": "euchromatin",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.euchromatin",
+   "go_id": "GO:0000791",
+   "anatomical_system": null,
+   "anatomical_group": "org.nucleus:interior",
+   "layer_groups": [
+    "org.nucleus:interior"
+   ],
+   "parent_id": "org.nucleus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-nucleus",
+     "node": "euchromatin"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-nucleus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2144,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "org.cytoskeleton",
+   "name_ko": "세포골격(미세관·액틴·중간섬유)",
+   "name_en": "cytoskeleton",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.cytoskeleton",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "org.cytoskeleton:microtubule",
+   "layer_groups": [
+    "org.cytoskeleton:microtubule",
+    "org.cytoskeleton:actin",
+    "org.cytoskeleton:intermediate"
+   ],
+   "parent_id": null,
+   "children": [
+    "org.cytoskeleton.microtubule",
+    "org.cytoskeleton.actin",
+    "org.cytoskeleton.intermediate_filament"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-org-cytoskeleton",
+     "node": "tubulin_dimers"
+    },
+    {
+     "asset_id": "micro-org-cytoskeleton",
+     "node": "actin_monomers"
+    },
+    {
+     "asset_id": "micro-org-cytoskeleton",
+     "node": "intermediate_filament"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cytoskeleton"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5768,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 3
+  },
+  {
+   "anatomical_id": "org.cytoskeleton.microtubule",
+   "name_ko": "미세관(지름 약 25 nm, 13원섬유)",
+   "name_en": "microtubule",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.microtubule",
+   "go_id": "GO:0005874",
+   "anatomical_system": null,
+   "anatomical_group": "org.cytoskeleton:microtubule",
+   "layer_groups": [
+    "org.cytoskeleton:microtubule"
+   ],
+   "parent_id": "org.cytoskeleton",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cytoskeleton",
+     "node": "tubulin_dimers"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cytoskeleton"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 520개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "org.cytoskeleton.actin",
+   "name_ko": "액틴 미세섬유(지름 약 7 nm, 이중 나선)",
+   "name_en": "actin",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.actin_filament",
+   "go_id": "GO:0005884",
+   "anatomical_system": null,
+   "anatomical_group": "org.cytoskeleton:actin",
+   "layer_groups": [
+    "org.cytoskeleton:actin"
+   ],
+   "parent_id": "org.cytoskeleton",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cytoskeleton",
+     "node": "actin_monomers"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cytoskeleton"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 120개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "org.cytoskeleton.intermediate_filament",
+   "name_ko": "중간섬유(지름 약 10 nm, 밧줄 모양)",
+   "name_en": "intermediate filament",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.intermediate_filament",
+   "go_id": "GO:0005882",
+   "anatomical_system": null,
+   "anatomical_group": "org.cytoskeleton:intermediate",
+   "layer_groups": [
+    "org.cytoskeleton:intermediate"
+   ],
+   "parent_id": "org.cytoskeleton",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-org-cytoskeleton",
+     "node": "intermediate_filament"
+    }
+   ],
+   "asset_ids": [
+    "micro-org-cytoskeleton"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5728,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section",
+   "name_ko": "방광 내부(벽 층·방광삼각·조임근)",
+   "name_en": "urinary bladder, opened",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.urinary_bladder",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall",
+    "fu.bladder_section:bladder_inside",
+    "fu.bladder_section:ureters",
+    "fu.bladder_section:sphincters",
+    "fu.bladder_section:female",
+    "fu.bladder_section:male",
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.bladder_section.adventitia",
+    "fu.bladder_section.detrusor",
+    "fu.bladder_section.submucosa",
+    "fu.bladder_section.mucosa",
+    "fu.bladder_section.trigone",
+    "fu.bladder_section.ureteral_orifice_l",
+    "fu.bladder_section.ureter_l",
+    "fu.bladder_section.ureteral_orifice_r",
+    "fu.bladder_section.ureter_r",
+    "fu.bladder_section.internal_orifice",
+    "fu.bladder_section.neck",
+    "fu.bladder_section.internal_sphincter",
+    "fu.bladder_section.urethra_f",
+    "fu.bladder_section.external_sphincter_f",
+    "fu.bladder_section.external_orifice_f",
+    "fu.bladder_section.urethra_m",
+    "fu.bladder_section.prostate",
+    "fu.bladder_section.external_sphincter_m",
+    "fu.bladder_section.lumen"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "adventitia"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "detrusor"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "submucosa"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "mucosa"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "trigone"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_l"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_l"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_r"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_r"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_orifice"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "neck"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_sphincter"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_orifice_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_m"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "prostate"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_m"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 30716,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면 · 교육용 개념 모델. 근거: 배뇨요구 강의 p4(바닥의 세 구멍과 방광삼각, 배뇨근 신전수용체), 교재 그림 19-6·19-8. 용량·압력 수치는 넣지 않았다. 남성 요도는 레이어에서 켠다",
+   "leaf_count": 19
+  },
+  {
+   "anatomical_id": "fu.bladder_section.adventitia",
+   "name_ko": "바깥막(장막·외막)",
+   "name_en": "serosa of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "adventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.detrusor",
+   "name_ko": "배뇨근(민무늬근육)",
+   "name_en": "detrusor muscle",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "detrusor"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.submucosa",
+   "name_ko": "점막밑층",
+   "name_en": "submucosa",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "submucosa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.mucosa",
+   "name_ko": "방광점막(이행상피)",
+   "name_en": "mucosa of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "mucosa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.trigone",
+   "name_ko": "방광삼각",
+   "name_en": "trigone of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "trigone"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 320,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureteral_orifice_l",
+   "name_ko": "왼요관구멍",
+   "name_en": "ureteral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_l"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureter_l",
+   "name_ko": "왼요관(방광벽을 비스듬히 지남)",
+   "name_en": "ureter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:ureters",
+   "layer_groups": [
+    "fu.bladder_section:ureters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_l"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureteral_orifice_r",
+   "name_ko": "오른요관구멍",
+   "name_en": "ureteral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_r"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureter_r",
+   "name_ko": "오른요관(방광벽을 비스듬히 지남)",
+   "name_en": "ureter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:ureters",
+   "layer_groups": [
+    "fu.bladder_section:ureters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_r"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.internal_orifice",
+   "name_ko": "속요도구멍(내요도구)",
+   "name_en": "internal urethral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_orifice"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.neck",
+   "name_ko": "방광목",
+   "name_en": "neck of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "neck"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 368,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.internal_sphincter",
+   "name_ko": "속요도조임근(민무늬근육)",
+   "name_en": "internal urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:sphincters",
+   "layer_groups": [
+    "fu.bladder_section:sphincters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_sphincter"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.urethra_f",
+   "name_ko": "요도(여성)",
+   "name_en": "female urethra",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1112,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_sphincter_f",
+   "name_ko": "바깥요도조임근(뼈대근육, 여성)",
+   "name_en": "external urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_orifice_f",
+   "name_ko": "바깥요도구멍(여성)",
+   "name_en": "external urethral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_orifice_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.urethra_m",
+   "name_ko": "요도(남성: 전립샘·막·해면체 부분)",
+   "name_en": "male urethra",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_m"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2496,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.prostate",
+   "name_ko": "전립샘",
+   "name_en": "prostate gland",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "prostate"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 492,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_sphincter_m",
+   "name_ko": "바깥요도조임근(뼈대근육, 남성)",
+   "name_en": "external urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_m"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.lumen",
+   "name_ko": "방광 내강(속 공간 표시)",
+   "name_en": "lumen of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_lumen",
+   "layer_groups": [
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3072,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle",
+   "name_ko": "심근 조직",
+   "name_en": "cardiac muscle tissue",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.cardiac_muscle_tissue",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:cells",
+   "layer_groups": [
+    "tis.cardiac_muscle:cells",
+    "tis.cardiac_muscle:vessels"
+   ],
+   "parent_id": null,
+   "children": [
+    "tis.cardiac_muscle.cells_cardiomyocyte",
+    "tis.cardiac_muscle.capillaries"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemembrane"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleolus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocyteintercalated_discs"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemitochondria"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytez_lines"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 9348,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 2
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle.cells_cardiomyocyte",
+   "name_ko": "심근세포(가지·사이원반으로 이어짐)",
+   "name_en": "cardiac muscle cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:cells",
+   "layer_groups": [
+    "tis.cardiac_muscle:cells"
+   ],
+   "parent_id": "tis.cardiac_muscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemembrane"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleolus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocyteintercalated_discs"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemitochondria"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytez_lines"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 9264,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 24개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.cardiomyocyte"
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "name_ko": "모세혈관",
+   "name_en": "capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:vessels",
+   "layer_groups": [
+    "tis.cardiac_muscle:vessels"
+   ],
+   "parent_id": "tis.cardiac_muscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 84,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.t_lymphocyte",
+   "name_ko": "T림프구",
+   "name_en": "T cell",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.t_cell",
+   "anatomical_system": "lymphatic_immune",
+   "anatomical_group": "cell.t_lymphocyte:surface",
+   "layer_groups": [
+    "cell.t_lymphocyte:nucleus",
+    "cell.t_lymphocyte:organelles",
+    "cell.t_lymphocyte:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.t_lymphocyte.membrane",
+    "cell.t_lymphocyte.nucleus",
+    "cell.t_lymphocyte.nucleolus",
+    "cell.t_lymphocyte.chromatin",
+    "cell.t_lymphocyte.mitochondria"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytemembrane"
+    },
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytenucleus"
+    },
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytenucleolus"
+    },
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytechromatin"
+    },
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytemitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-t_lymphocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2664,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 5,
+   "notes": "큰 둥근 핵, 얇은 세포질 · B세포와 광학현미경 모양으로는 구분 어려움(표면 수용체로 구분) → TCR 표시는 Test C/면역 장면에서"
+  },
+  {
+   "anatomical_id": "cell.t_lymphocyte.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.t_lymphocyte:surface",
+   "layer_groups": [
+    "cell.t_lymphocyte:surface"
+   ],
+   "parent_id": "cell.t_lymphocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytemembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-t_lymphocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 840,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.t_lymphocyte.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.t_lymphocyte:nucleus",
+   "layer_groups": [
+    "cell.t_lymphocyte:nucleus"
+   ],
+   "parent_id": "cell.t_lymphocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytenucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-t_lymphocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.t_lymphocyte.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "cell.t_lymphocyte:nucleus",
+   "layer_groups": [
+    "cell.t_lymphocyte:nucleus"
+   ],
+   "parent_id": "cell.t_lymphocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytenucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-t_lymphocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.t_lymphocyte.chromatin",
+   "name_ko": "염색질",
+   "name_en": "chromatin",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.chromatin",
+   "go_id": "GO:0000785",
+   "anatomical_system": null,
+   "anatomical_group": "cell.t_lymphocyte:nucleus",
+   "layer_groups": [
+    "cell.t_lymphocyte:nucleus"
+   ],
+   "parent_id": "cell.t_lymphocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytechromatin"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-t_lymphocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 280,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.t_lymphocyte.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.t_lymphocyte:organelles",
+   "layer_groups": [
+    "cell.t_lymphocyte:organelles"
+   ],
+   "parent_id": "cell.t_lymphocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-t_lymphocyte",
+     "node": "cellt_lymphocytemitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-t_lymphocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 480,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}

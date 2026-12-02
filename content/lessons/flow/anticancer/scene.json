@@ -1,0 +1,424 @@
+{
+ "scene_id": "flow:rx.anticancer",
+ "scene_name": "암세포를 겨누는 약: 세포주기·세포독성·표적·면역",
+ "title_ko": "암세포를 겨누는 약: 세포주기·세포독성·표적·면역",
+ "anatomical_system": "multiple",
+ "description": "세포주기와 성장분율로 항암제의 효과를 설명하고, 세포독성 약물·호르몬제·표적항암제·면역항암제의 작용 위치와 대표 독성을 연결한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/anticancer/structures.json",
+ "anchors": "content/lessons/flow/anticancer/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/anticancer/paths.json",
+  "actors": "content/lessons/flow/anticancer/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(직접 제작) + NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-org-cell-overview",
+   "url": "assets/anatomy/micro/organelles/org.cell_overview.glb",
+   "load": "initial",
+   "layers": [
+    "org.cell_overview:membrane",
+    "org.cell_overview:nucleus",
+    "org.cell_overview:endomembrane",
+    "org.cell_overview:ribosomes",
+    "org.cell_overview:energy",
+    "org.cell_overview:digestion",
+    "org.cell_overview:cytoskeleton"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -3.625,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-org-nucleus",
+   "url": "assets/anatomy/micro/organelles/org.nucleus.glb",
+   "load": "initial",
+   "layers": [
+    "org.nucleus:envelope",
+    "org.nucleus:interior"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-org-cytoskeleton",
+   "url": "assets/anatomy/micro/organelles/org.cytoskeleton.glb",
+   "load": "initial",
+   "layers": [
+    "org.cytoskeleton:microtubule",
+    "org.cytoskeleton:actin",
+    "org.cytoskeleton:intermediate"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-bladder-section",
+   "url": "assets/anatomy/micro/functional-units/fu.bladder_section.glb",
+   "load": "initial",
+   "layers": [
+    "fu.bladder_section:bladder_wall",
+    "fu.bladder_section:bladder_inside",
+    "fu.bladder_section:ureters",
+    "fu.bladder_section:sphincters",
+    "fu.bladder_section:female",
+    "fu.bladder_section:male",
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-tis-cardiac-muscle",
+   "url": "assets/anatomy/micro/tissues/tis.cardiac_muscle.glb",
+   "load": "initial",
+   "layers": [
+    "tis.cardiac_muscle:cells",
+    "tis.cardiac_muscle:vessels"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-t_lymphocyte",
+   "url": "assets/anatomy/micro/cells/cell.t_lymphocyte.glb",
+   "load": "initial",
+   "layers": [
+    "cell.t_lymphocyte:surface",
+    "cell.t_lymphocyte:nucleus",
+    "cell.t_lymphocyte:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    3.625,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "org.cell_overview:membrane",
+   "name_ko": "세포막",
+   "groups": [
+    "org.cell_overview:membrane"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cell_overview:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "org.cell_overview:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cell_overview:endomembrane",
+   "name_ko": "내막계(소포체·골지·소포)",
+   "groups": [
+    "org.cell_overview:endomembrane"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cell_overview:ribosomes",
+   "name_ko": "리보솜",
+   "groups": [
+    "org.cell_overview:ribosomes"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cell_overview:energy",
+   "name_ko": "에너지(미토콘드리아)",
+   "groups": [
+    "org.cell_overview:energy"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cell_overview:digestion",
+   "name_ko": "분해(리소좀·과산화소체)",
+   "groups": [
+    "org.cell_overview:digestion"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cell_overview:cytoskeleton",
+   "name_ko": "세포골격",
+   "groups": [
+    "org.cell_overview:cytoskeleton"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.nucleus:envelope",
+   "name_ko": "핵막·핵공",
+   "groups": [
+    "org.nucleus:envelope"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.nucleus:interior",
+   "name_ko": "핵 안(핵소체·염색질)",
+   "groups": [
+    "org.nucleus:interior"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cytoskeleton:microtubule",
+   "name_ko": "미세관",
+   "groups": [
+    "org.cytoskeleton:microtubule"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cytoskeleton:actin",
+   "name_ko": "액틴",
+   "groups": [
+    "org.cytoskeleton:actin"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "org.cytoskeleton:intermediate",
+   "name_ko": "중간섬유",
+   "groups": [
+    "org.cytoskeleton:intermediate"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bladder_section:bladder_wall",
+   "name_ko": "방광벽 층",
+   "groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bladder_section:bladder_inside",
+   "name_ko": "방광삼각·구멍",
+   "groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bladder_section:ureters",
+   "name_ko": "요관",
+   "groups": [
+    "fu.bladder_section:ureters"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bladder_section:sphincters",
+   "name_ko": "조임근",
+   "groups": [
+    "fu.bladder_section:sphincters"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bladder_section:female",
+   "name_ko": "여성 요도",
+   "groups": [
+    "fu.bladder_section:female"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bladder_section:male",
+   "name_ko": "남성 요도·전립샘",
+   "groups": [
+    "fu.bladder_section:male"
+   ],
+   "visible": false,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bladder_section:bladder_lumen",
+   "name_ko": "내강(표시)",
+   "groups": [
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "tis.cardiac_muscle:cells",
+   "name_ko": "세포",
+   "groups": [
+    "tis.cardiac_muscle:cells"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "tis.cardiac_muscle:vessels",
+   "name_ko": "혈관·림프관",
+   "groups": [
+    "tis.cardiac_muscle:vessels"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.t_lymphocyte:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.t_lymphocyte:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.t_lymphocyte:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.t_lymphocyte:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.t_lymphocyte:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.t_lymphocyte:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   8.600000000000001
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

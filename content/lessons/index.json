@@ -1186,8 +1186,489 @@
     "EXPERT_REVIEW_PENDING"
    ],
    "prerequisites": [
+    "rx.pharmacokinetics"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.pharmacokinetics",
+   "url": "content/lessons/flow/pharmacokinetics/lesson.json",
+   "system": "약리",
+   "title": "약이 몸을 지나는 길: 흡수·분포·대사·배설과 수용체",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "생리학"
+   ],
+   "chapter": "약리 총론",
+   "mechanism_ids": [
+    "rx.pharmacokinetics"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "ROUTE_FLOW",
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "mem.plasma_membrane_transport",
+    "fu.hepatic_lobule",
+    "fu.capillary_types",
+    "fu.blood_brain_barrier",
+    "fu.nephron",
+    "mol.beta2_adrenergic"
+   ],
+   "question_types": {
+    "order": 2,
+    "choice": 2,
+    "direction": 1,
+    "structure": 2,
+    "cause": 4,
+    "type_en": 2,
+    "compare": 2,
+    "find_error": 1
+   },
+   "questions": 16,
+   "evidence": {
+    "sourced": 16,
+    "total": 16
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
     "mx.bbb"
    ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.cns",
+   "url": "content/lessons/flow/cns/lesson.json",
+   "system": "약리",
+   "title": "중추신경계 약물: 통로·수용체·효소로 보는 마취·정신약물·진통",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "생리학"
+   ],
+   "chapter": "중추신경 약물",
+   "mechanism_ids": [
+    "rx.cns"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "mem.plasma_membrane_transport",
+    "fu.vessel_walls",
+    "fu.synapse",
+    "fu.blood_brain_barrier",
+    "mol.acetylcholinesterase"
+   ],
+   "question_types": {
+    "structure": 1,
+    "order": 1,
+    "cause": 3,
+    "choice": 5,
+    "find_error": 2,
+    "type_en": 1,
+    "compare": 2
+   },
+   "questions": 15,
+   "evidence": {
+    "sourced": 15,
+    "total": 15
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "rx.autonomic"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.cardiovascular",
+   "url": "content/lessons/flow/cardiovascular/lesson.json",
+   "system": "약리",
+   "title": "심장을 돕는 약: 심부전·협심증·지질·항혈전",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "생리학",
+    "성인간호학"
+   ],
+   "chapter": "심혈관 약물",
+   "mechanism_ids": [
+    "rx.cardiovascular"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "tis.cardiac_muscle",
+    "fu.vessel_walls",
+    "mem.plasma_membrane_transport",
+    "fu.hepatic_lobule",
+    "fu.atherosclerosis_stages",
+    "cell.platelet"
+   ],
+   "question_types": {
+    "choice": 3,
+    "direction": 2,
+    "cause": 3,
+    "find_error": 3,
+    "structure": 1,
+    "type_en": 2,
+    "compare": 2
+   },
+   "questions": 16,
+   "evidence": {
+    "sourced": 16,
+    "total": 16
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "rx.antihypertensive"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.respiratory_gi",
+   "url": "content/lessons/flow/respiratory_gi/lesson.json",
+   "system": "약리",
+   "title": "숨길과 위를 돕는 약: 천식·COPD·알레르기·위산·구토",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "성인간호학",
+    "생리학"
+   ],
+   "chapter": "호흡기·소화기 약물",
+   "mechanism_ids": [
+    "rx.respiratory_gi"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "cell.mast_cell",
+    "fu.bronchiole_wall",
+    "mol.beta2_adrenergic",
+    "cell.eosinophil",
+    "cell.parietal",
+    "fu.stomach_section"
+   ],
+   "question_types": {
+    "typing": 1,
+    "choice": 6,
+    "direction": 1,
+    "compare": 3,
+    "find_error": 2,
+    "cause": 1,
+    "type_en": 1,
+    "structure": 1
+   },
+   "questions": 16,
+   "evidence": {
+    "sourced": 16,
+    "total": 16
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "rx.autonomic"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.anticancer",
+   "url": "content/lessons/flow/anticancer/lesson.json",
+   "system": "약리",
+   "title": "암세포를 겨누는 약: 세포주기·세포독성·표적·면역",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "성인간호학",
+    "병태생리학"
+   ],
+   "chapter": "항암제",
+   "mechanism_ids": [
+    "rx.anticancer"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "STATE_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "org.cell_overview",
+    "org.nucleus",
+    "org.cytoskeleton",
+    "fu.bladder_section",
+    "tis.cardiac_muscle",
+    "cell.t_lymphocyte"
+   ],
+   "question_types": {
+    "order": 1,
+    "compare": 3,
+    "typing": 1,
+    "choice": 9
+   },
+   "questions": 14,
+   "evidence": {
+    "sourced": 14,
+    "total": 14
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "rx.pharmacokinetics"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.endocrine",
+   "url": "content/lessons/flow/endocrine/lesson.json",
+   "system": "약리",
+   "title": "혈당과 갑상샘을 맞추는 약: 인슐린·경구 혈당강하제·갑상샘 약물",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "생리학",
+    "성인간호학"
+   ],
+   "chapter": "내분비 약물",
+   "mechanism_ids": [
+    "rx.endocrine"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "cell.pancreatic_beta",
+    "cell.hepatocyte",
+    "cell.proximal_tubule",
+    "fu.villus",
+    "fu.thyroid_follicles"
+   ],
+   "question_types": {
+    "compare": 1,
+    "direction": 3,
+    "cause": 4,
+    "choice": 4,
+    "find_error": 2,
+    "order": 1,
+    "type_en": 1
+   },
+   "questions": 16,
+   "evidence": {
+    "sourced": 16,
+    "total": 16
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "mx.insulin",
+    "rx.pharmacokinetics"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "rx.antimicrobial",
+   "url": "content/lessons/flow/antimicrobial/lesson.json",
+   "system": "약리",
+   "title": "세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "미생물학",
+    "성인간호학"
+   ],
+   "chapter": "항균제",
+   "mechanism_ids": [
+    "rx.antimicrobial"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "MOLECULAR_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "mic.gram_positive_coccus",
+    "mic.gram_negative_bacillus"
+   ],
+   "question_types": {
+    "choice": 2,
+    "structure": 1,
+    "type_en": 2,
+    "find_error": 3,
+    "compare": 2,
+    "typing": 2,
+    "order": 1,
+    "cause": 2
+   },
+   "questions": 15,
+   "evidence": {
+    "sourced": 15,
+    "total": 15
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "mi.microbes",
+    "rx.pharmacokinetics"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "mi.host_defense",
+   "url": "content/lessons/flow/host_defense/lesson.json",
+   "system": "미생물",
+   "title": "숙주의 방어: 선천면역·적응면역·과민반응",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "미생물학",
+    "병태생리학",
+    "성인간호학"
+   ],
+   "chapter": "숙주의 방어",
+   "mechanism_ids": [
+    "mi.host_defense"
+   ],
+   "difficulty": 2,
+   "flow_types": [
+    "PARALLEL_FLOW",
+    "CAUSAL_FLOW",
+    "PATHOLOGY_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "cell.neutrophil",
+    "cell.eosinophil",
+    "cell.macrophage",
+    "cell.dendritic_cell",
+    "cell.nk_cell",
+    "cell.t_lymphocyte",
+    "cell.mast_cell"
+   ],
+   "question_types": {
+    "choice": 4,
+    "typing": 3,
+    "compare": 5,
+    "cause": 2,
+    "order": 1
+   },
+   "questions": 15,
+   "evidence": {
+    "sourced": 15,
+    "total": 15
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "mx.inflammation"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
+   "id": "mi.microbes",
+   "url": "content/lessons/flow/microbes/lesson.json",
+   "system": "미생물",
+   "title": "감염성 미생물: 세균·바이러스·진균의 구조",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "미생물학",
+    "약리학",
+    "성인간호학"
+   ],
+   "chapter": "감염성 미생물",
+   "mechanism_ids": [
+    "mi.microbes"
+   ],
+   "difficulty": 1,
+   "flow_types": [
+    "STATE_FLOW",
+    "CAUSAL_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "mic.gram_negative_bacillus",
+    "mic.gram_positive_coccus",
+    "mic.enveloped_virus",
+    "mic.nonenveloped_virus",
+    "mic.yeast"
+   ],
+   "question_types": {
+    "structure": 3,
+    "type_en": 2,
+    "compare": 3,
+    "cause": 2,
+    "typing": 2,
+    "choice": 3,
+    "order": 1
+   },
+   "questions": 16,
+   "evidence": {
+    "sourced": 16,
+    "total": 16
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [],
    "status": "PLAYABLE",
    "playable": true
   },

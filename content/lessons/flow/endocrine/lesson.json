@@ -1,0 +1,1018 @@
+{
+ "version": 2,
+ "id": "rx.endocrine",
+ "content_version": "1.0.0",
+ "title": "혈당과 갑상샘을 맞추는 약: 인슐린·경구 혈당강하제·갑상샘 약물",
+ "system": "약리",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/endocrine/scene.json",
+  "animations": "content/lessons/flow/endocrine/animations.json"
+ },
+ "actor_id": "act.endocrine",
+ "start": "n.endocrine.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "drug": "없음"
+ },
+ "variable_labels": {
+  "drug": "지금 약물"
+ },
+ "mechanism_id": "rx.endocrine",
+ "objectives": [
+  "당뇨병 유형과 인슐린의 작용, 경구 혈당강하제의 작용 부위, 갑상샘저하증·항진증 약물의 작용과 간호에서 살필 위험을 설명한다."
+ ],
+ "subjects": [
+  "약리학",
+  "생리학",
+  "성인간호학"
+ ],
+ "limits": "작용 부위와 방향만 다루는 교육용 개념이다. 혈당·호르몬 농도·인슐린 용량은 계산하지 않는다. 베타세포·간세포·세관세포·융모·갑상샘 여포 모형은 교육용 개념 모형이다. 치료 단계와 처방 비율은 문제로 내지 않는다.",
+ "required_models": [
+  "cell.pancreatic_beta",
+  "cell.hepatocyte",
+  "cell.proximal_tubule",
+  "fu.villus",
+  "fu.thyroid_follicles"
+ ],
+ "evidence_refs": [
+  "R.P1 p31",
+  "R.P5 p37",
+  "R.P5 p38",
+  "R.P5 p40",
+  "R.P5 p45",
+  "R.P5 p49",
+  "R.P5 p50",
+  "R.P5 p51",
+  "R.P5 p53",
+  "R.P5 p54",
+  "R.P5 p55",
+  "R.P5 p56",
+  "R.P5 p62",
+  "R.P5 p66",
+  "R.P5 p67",
+  "R.P5 p70"
+ ],
+ "verification_note": "학습 목표: 당뇨병 유형과 인슐린의 작용, 경구 혈당강하제의 작용 부위, 갑상샘저하증·항진증 약물의 작용과 간호에서 살필 위험을 설명한다. 제한: 작용 부위와 방향만 다루는 교육용 개념이다. 혈당·호르몬 농도·인슐린 용량은 계산하지 않는다. 베타세포·간세포·세관세포·융모·갑상샘 여포 모형은 교육용 개념 모형이다. 치료 단계와 처방 비율은 문제로 내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.P1 p31, R.P5 p37, R.P5 p38, R.P5 p40, R.P5 p45, R.P5 p49, R.P5 p50, R.P5 p51, R.P5 p53, R.P5 p54, R.P5 p55, R.P5 p56, R.P5 p62, R.P5 p66, R.P5 p67, R.P5 p70",
+ "nodes": [
+  {
+   "node_id": "n.endocrine.1",
+   "name_ko": "1형: 자가면역으로 베타세포 파괴",
+   "name_en": "1형: 자가면역으로 베타세포 파괴",
+   "accepted_answers": [
+    "자가면역으로 베타세포가 파괴된다",
+    "1형: 자가면역으로 베타세포 파괴"
+   ],
+   "prompt": "[비교] 1형 당뇨병의 주된 장애를 고르세요.",
+   "reason_prompt": "[비교] 인슐린이 \"절대적으로\" 부족해지는 당뇨병의 원인은?",
+   "explanation": "1형 당뇨병은 자가면역으로 췌장 베타세포가 파괴되어 인슐린이 점점 나오지 않게 된다. 2형은 인슐린 저항과 분비 장애가 함께 있다.",
+   "hint": "공장이 부서진다",
+   "anatomical_id": "cell.pancreatic_beta.nucleus",
+   "checkpoint_id": "cp.endocrine.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p37",
+     "R.P5 p38"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.endocrine.1"
+     }
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "자가면역으로 베타세포가 파괴된다",
+      "correct": true,
+      "why": "1형의 주된 장애다."
+     },
+     {
+      "text": "간·근육·지방의 인슐린 저항이 먼저 생긴다",
+      "correct": false,
+      "why": "2형의 설명이다."
+     },
+     {
+      "text": "인슐린은 많은데 수용체가 반응하지 않는다",
+      "correct": false,
+      "why": "인슐린 저항의 설명이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.2",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "빨라진다",
+    "increase"
+   ],
+   "prompt": "[방향 예측] 인슐린 저항이 오래되어 췌장이 인슐린을 더 많이 내보내면 혈중 인슐린은?",
+   "reason_prompt": "[방향 예측] 인슐린 저항 상태에서 혈당과 함께 혈중 인슐린 농도는?",
+   "explanation": "수용체가 잘 반응하지 않으면 췌장이 인슐린을 더 내보내 혈중 인슐린과 혈당이 함께 높다. 오래가면 베타세포가 지쳐 2형 당뇨 후기에는 인슐린이 상대적으로 부족해진다.",
+   "hint": "열쇠를 더 만든다",
+   "anatomical_id": "cell.pancreatic_beta.granules",
+   "checkpoint_id": "cp.endocrine.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p38"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
+   "node_id": "n.endocrine.3",
+   "name_ko": "감소",
+   "name_en": "decrease",
+   "accepted_answers": [
+    "감소",
+    "감소한다",
+    "줄어든다",
+    "하강",
+    "내려간다",
+    "낮아진다",
+    "느려진다",
+    "decrease"
+   ],
+   "prompt": "[방향 예측] 췌장의 알파 아드레날린 수용체가 활성화되면 인슐린 분비는?",
+   "reason_prompt": "[방향 예측] 교감신경이 췌장의 알파 수용체를 자극하면 인슐린 분비는?",
+   "explanation": "인슐린 분비의 주된 자극은 혈당 상승이다. 교감신경도 조절하는데, 췌장의 β2 수용체는 분비를 늘리고 알파 수용체는 분비를 억제한다.",
+   "hint": "β2와 반대",
+   "anatomical_id": "cell.pancreatic_beta.membrane",
+   "checkpoint_id": "cp.endocrine.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p40"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
+   "node_id": "n.endocrine.4",
+   "name_ko": "감소",
+   "name_en": "decrease",
+   "accepted_answers": [
+    "감소",
+    "감소한다",
+    "줄어든다",
+    "하강",
+    "내려간다",
+    "낮아진다",
+    "느려진다",
+    "decrease"
+   ],
+   "prompt": "[방향 예측] 인슐린이 세포 안으로 칼륨을 들여보내면 혈장 칼륨은?",
+   "reason_prompt": "[방향 예측] 고칼륨혈증 치료에 인슐린을 쓰면 혈장 칼륨 농도는?",
+   "explanation": "인슐린은 포도당·아미노산과 함께 칼륨의 세포 흡수를 자극한다. 그래서 고칼륨혈증 치료에 쓰고, 합병증으로 저칼륨혈증이 생길 수 있다.",
+   "hint": "세포 안으로 들어간다",
+   "anatomical_id": "cell.hepatocyte.membrane",
+   "checkpoint_id": "cp.endocrine.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p40",
+     "R.P5 p45"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "인슐린"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
+   "node_id": "n.endocrine.5",
+   "name_ko": "비선택적 베타 차단제",
+   "name_en": "비선택적 베타 차단제",
+   "accepted_answers": [
+    "propranolol(비선택적 베타 차단제)",
+    "비선택적 베타 차단제"
+   ],
+   "prompt": "[원인 추론] 인슐린을 쓰는 환자의 저혈당을 더 악화시킬 수 있는 함께 먹는 약은?",
+   "reason_prompt": "[원인 추론] 저혈당에 대한 몸의 자연스러운 반응을 방해하는 약은?",
+   "explanation": "propranolol 같은 비선택적 베타 차단제는 저혈당에 대한 몸의 반응을 방해해 인슐린 저혈당을 악화시킬 수 있다. 글루코코티코이드·교감신경 작용제는 반대로 인슐린 효과를 떨어뜨린다. 저혈당은 70 mg/dL 미만이다.",
+   "hint": "경고 신호를 가린다",
+   "anatomical_id": "cell.hepatocyte.mitochondria",
+   "checkpoint_id": "cp.endocrine.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p45"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "인슐린 + propranolol"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "propranolol(비선택적 베타 차단제)",
+      "correct": true,
+      "why": "저혈당 반응을 방해한다."
+     },
+     {
+      "text": "글루코코티코이드",
+      "correct": false,
+      "why": "혈당을 올려 인슐린 효과를 떨어뜨린다."
+     },
+     {
+      "text": "교감신경 작용제",
+      "correct": false,
+      "why": "혈당을 올리는 쪽이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.6",
+   "name_ko": "metformin 기전",
+   "name_en": "metformin 기전",
+   "accepted_answers": [
+    "간의 포도당 생성 억제 | 인슐린 민감성 증가 | 장의 포도당 흡수 조금 감소",
+    "metformin 기전"
+   ],
+   "prompt": "metformin이 혈당을 낮추는 방법을 모두 고르세요.",
+   "reason_prompt": "2형 당뇨병 초기 치료약인 biguanide 계열의 작용은?",
+   "explanation": "metformin은 간의 포도당 생성을 억제하고, 근육·지방의 인슐린 민감성을 높이며, 장의 포도당 흡수를 조금 줄인다. 인슐린 분비를 늘리지 않아 단독으로는 저혈당 위험이 크지 않다.",
+   "hint": "간이 핵심",
+   "anatomical_id": "cell.hepatocyte.nucleus",
+   "checkpoint_id": "cp.endocrine.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p49"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "metformin"
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "간의 포도당 생성 억제",
+      "correct": true,
+      "why": "주된 작용이다."
+     },
+     {
+      "text": "인슐린 민감성 증가",
+      "correct": true,
+      "why": "근육·지방의 흡수를 늘린다."
+     },
+     {
+      "text": "장의 포도당 흡수 조금 감소",
+      "correct": true,
+      "why": "작은 작용이다."
+     },
+     {
+      "text": "베타세포의 인슐린 분비 촉진",
+      "correct": false,
+      "why": "sulfonylurea의 작용이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.7",
+   "name_ko": "조영제 검사 당일까지 계속 먹는다",
+   "name_en": "조영제 검사 당일까지 계속 먹는다",
+   "accepted_answers": [
+    "촬영 당일 아침까지 평소처럼 먹게 한다",
+    "조영제 검사 당일까지 계속 먹는다"
+   ],
+   "prompt": "[잘못된 수행 찾기] metformin을 먹는 환자의 요오드 조영제 CT 검사 준비에서 잘못된 것은?",
+   "reason_prompt": "[잘못된 수행 찾기] 젖산산증 위험을 높이는 metformin 관리는?",
+   "explanation": "요오드 조영제는 콩팥 기능상실을 일으킬 수 있고, metformin은 콩팥으로 그대로 배설되므로 독성이 쌓여 젖산산증이 생길 수 있다. 촬영 1~2일 전에 복용을 멈춘다.",
+   "hint": "콩팥으로 나간다",
+   "anatomical_id": "cell.hepatocyte.mitochondria",
+   "checkpoint_id": "cp.endocrine.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p49"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "metformin"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "촬영 당일 아침까지 평소처럼 먹게 한다",
+      "correct": true,
+      "why": "잘못이다. 1~2일 전에 멈춘다."
+     },
+     {
+      "text": "콩팥 기능을 확인한다",
+      "correct": false,
+      "why": "맞는 관리다."
+     },
+     {
+      "text": "젖산산증 증상을 알려 준다",
+      "correct": false,
+      "why": "맞는 교육이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.8",
+   "name_ko": "세관의 포도당 재흡수",
+   "name_en": "세관의 포도당 재흡수",
+   "accepted_answers": [
+    "세뇨관의 포도당 재흡수",
+    "세관의 포도당 재흡수"
+   ],
+   "prompt": "dapagliflozin(SGLT2 억제제)이 막아 소변으로 포도당이 나가게 하는 과정은?",
+   "reason_prompt": "SGLT2 억제제를 먹으면 당뇨(glucosuria)와 생식기 감염이 생기는 까닭은?",
+   "explanation": "SGLT2는 세뇨관에서 포도당을 다시 흡수하는 운반체로 콩팥 포도당 재흡수의 90%를 맡는다. 이를 막으면 포도당이 소변으로 나가 혈당과 체중이 줄고, 생식기 감염·다뇨가 생길 수 있다.",
+   "hint": "세관 상피의 솔가장자리",
+   "anatomical_id": "cell.proximal_tubule.microvilli",
+   "checkpoint_id": "cp.endocrine.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p50"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "dapagliflozin"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "세뇨관의 포도당 재흡수",
+      "correct": true,
+      "why": "SGLT가 맡는 일이다."
+     },
+     {
+      "text": "간의 포도당 생성",
+      "correct": false,
+      "why": "metformin의 작용 부위다."
+     },
+     {
+      "text": "장의 탄수화물 분해",
+      "correct": false,
+      "why": "acarbose의 작용 부위다."
+     },
+     {
+      "text": "베타세포의 인슐린 분비",
+      "correct": false,
+      "why": "sulfonylurea의 작용 부위다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.9",
+   "name_ko": "sulfonylurea 순서",
+   "name_en": "sulfonylurea 순서",
+   "accepted_answers": [
+    "ATP 민감 칼륨 통로 차단 > 세포막 탈분극 > 칼슘 유입 > 인슐린 분비",
+    "sulfonylurea 순서"
+   ],
+   "prompt": "sulfonylurea가 인슐린 분비를 일으키는 순서대로 누르세요.",
+   "reason_prompt": "glimepiride가 베타세포에서 인슐린을 내보내기까지의 순서는?",
+   "explanation": "sulfonylurea는 ATP 민감 칼륨 통로를 막고, 막이 탈분극해 칼슘이 들어오면서 인슐린이 분비된다. 혈당과 관계없이 분비시키므로 저혈당을 일으킬 수 있고, 1형에는 효과가 없다.",
+   "hint": "K⁺ 통로부터",
+   "anatomical_id": "cell.pancreatic_beta.membrane",
+   "checkpoint_id": "cp.endocrine.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p54"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "glimepiride"
+    }
+   ],
+   "question": {
+    "input": "order",
+    "kind": "order",
+    "items": [
+     "ATP 민감 칼륨 통로 차단",
+     "세포막 탈분극",
+     "칼슘 유입",
+     "인슐린 분비"
+    ],
+    "why": [
+     "약이 통로에 붙어 막는다.",
+     "K⁺가 나가지 못해 막전위가 오른다.",
+     "탈분극으로 칼슘이 들어온다.",
+     "칼슘이 분비를 일으킨다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.10",
+   "name_ko": "dpp-4",
+   "name_en": "dipeptidyl peptidase 4",
+   "accepted_answers": [
+    "dpp-4",
+    "dpp4",
+    "dpp-iv",
+    "dipeptidyl peptidase-4",
+    "dipeptidyl peptidase 4",
+    "디펩티딜 펩티드 분해효소-4",
+    "디펩티딜펩티드분해효소-4"
+   ],
+   "prompt": "sitagliptin이 억제해 장에서 나온 인크레틴의 작용을 늘리는 효소는? (영문 약자 가능)",
+   "reason_prompt": "GLP-1을 비활성화하는 분해효소의 이름은?",
+   "explanation": "sitagliptin은 인크레틴을 비활성화하는 DPP-4를 억제한다. 고혈당일 때만 인슐린 분비가 늘고 혈당이 정상에 가까우면 줄어든다. GLP-1 작용제는 DPP-4에 분해되지 않는 인크레틴 유사체다.",
+   "hint": "D...",
+   "anatomical_id": "fu.villus.lumen",
+   "checkpoint_id": "cp.endocrine.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p51",
+     "R.P5 p53"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "sitagliptin"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "type_en"
+   }
+  },
+  {
+   "node_id": "n.endocrine.11",
+   "name_ko": "심부전",
+   "name_en": "심부전",
+   "accepted_answers": [
+    "수분 잔류로 인한 심부전",
+    "심부전"
+   ],
+   "prompt": "pioglitazone(TZD)의 가장 심각한 유해효과는?",
+   "reason_prompt": "세포핵 수용체를 활성화해 인슐린 저항을 낮추는 약에서 수분 잔류로 생기는 위험은?",
+   "explanation": "pioglitazone은 세포핵의 특정 수용체를 활성화해 인슐린 반응성 유전자를 켜고 근육·지방의 포도당 흡수를 늘린다. 가장 심각한 유해효과는 콩팥의 수분 잔류로 인한 심부전이다.",
+   "hint": "물이 고인다",
+   "anatomical_id": "cell.hepatocyte.nucleus",
+   "checkpoint_id": "cp.endocrine.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p55"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "pioglitazone"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "수분 잔류로 인한 심부전",
+      "correct": true,
+      "why": "가장 심각한 유해효과다."
+     },
+     {
+      "text": "젖산산증",
+      "correct": false,
+      "why": "metformin의 위험이다."
+     },
+     {
+      "text": "생식기 감염",
+      "correct": false,
+      "why": "SGLT2 억제제의 유해효과다."
+     },
+     {
+      "text": "고창·설사",
+      "correct": false,
+      "why": "acarbose의 유해효과다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.12",
+   "name_ko": "탄수화물 흡수 지연",
+   "name_en": "탄수화물 흡수 지연",
+   "accepted_answers": [
+    "흡수되지 않은 탄수화물이 대장에서 발효되어서",
+    "탄수화물 흡수 지연"
+   ],
+   "prompt": "acarbose를 먹은 환자에게 고창·복부 경련·설사가 생기는 까닭은?",
+   "reason_prompt": "장의 미세융모 효소를 막아 식후 혈당 상승을 조절하는 약의 작용은?",
+   "explanation": "acarbose는 장 미세융모의 알파 포도당 분해효소를 막아 탄수화물을 단당류로 나누는 것을 늦춘다. 흡수되지 않은 탄수화물이 대장에서 세균에 발효되어 고창·경련·설사가 생긴다. 흡수율이 낮아 전신 영향은 작다.",
+   "hint": "대장까지 내려간다",
+   "anatomical_id": "fu.villus.lumen",
+   "checkpoint_id": "cp.endocrine.12",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p56"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "acarbose"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "흡수되지 않은 탄수화물이 대장에서 발효되어서",
+      "correct": true,
+      "why": "자료의 설명이다."
+     },
+     {
+      "text": "간의 포도당 생성이 늘어서",
+      "correct": false,
+      "why": "관계없다."
+     },
+     {
+      "text": "인슐린이 지나치게 분비되어서",
+      "correct": false,
+      "why": "acarbose는 인슐린 분비를 늘리지 않는다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.13",
+   "name_ko": "아침 식사와 함께 먹는다",
+   "name_en": "아침 식사와 함께 먹는다",
+   "accepted_answers": [
+    "아침 식사와 함께 먹게 한다",
+    "아침 식사와 함께 먹는다"
+   ],
+   "prompt": "[잘못된 수행 찾기] levothyroxine 복용 교육에서 잘못된 것은?",
+   "reason_prompt": "[잘못된 수행 찾기] 경구 levothyroxine의 흡수를 줄이는 복용법은?",
+   "explanation": "음식은 경구 levothyroxine의 흡수를 줄인다. 아침 공복에, 아침 식사 30분~1시간 전에 먹는다. 치료 범위가 좁아 혈장 농도를 엄격히 맞춘다.",
+   "hint": "공복",
+   "anatomical_id": "fu.thyroid_follicles.colloid_0",
+   "checkpoint_id": "cp.endocrine.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p62"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "levothyroxine"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "아침 식사와 함께 먹게 한다",
+      "correct": true,
+      "why": "잘못이다. 음식이 흡수를 줄인다."
+     },
+     {
+      "text": "아침 공복에 먹게 한다",
+      "correct": false,
+      "why": "맞는 교육이다."
+     },
+     {
+      "text": "평생 하루 한 번 먹을 수 있다고 알린다",
+      "correct": false,
+      "why": "반감기가 길어 맞는 설명이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.14",
+   "name_ko": "반감기가 길어서",
+   "name_en": "반감기가 길어서",
+   "accepted_answers": [
+    "반감기가 길어서"
+   ],
+   "prompt": "[원인 추론] levothyroxine을 시작하거나 용량을 바꾼 뒤 효과가 완전히 나타나기까지 약 1개월이 걸리는 까닭은?",
+   "reason_prompt": "[원인 추론] levothyroxine을 하루 한 번만 먹어도 농도가 일정한 까닭과 같은 성질은?",
+   "explanation": "levothyroxine은 반감기가 약 7일로 길다. 정상 상태에 이르는 데 반감기 네 번, 약 1개월이 걸린다. 같은 성질 덕분에 하루 한 번으로 농도가 일정하다.",
+   "hint": "반감기 네 번",
+   "anatomical_id": "fu.thyroid_follicles.capillaries",
+   "checkpoint_id": "cp.endocrine.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p62",
+     "R.P1 p31"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "levothyroxine"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "반감기가 길어서",
+      "correct": true,
+      "why": "정상 상태까지 반감기 네 번이 걸린다."
+     },
+     {
+      "text": "간에서 첫 통과 효과가 커서",
+      "correct": false,
+      "why": "자료가 든 까닭이 아니다."
+     },
+     {
+      "text": "갑상샘에 쌓였다가 천천히 나와서",
+      "correct": false,
+      "why": "자료가 든 까닭이 아니다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.15",
+   "name_ko": "METHIMAZOLE",
+   "name_en": "methimazole",
+   "accepted_answers": [
+    "갑상샘호르몬 합성을 억제한다 | 무과립구증이 가장 심각한 유해효과다",
+    "methimazole"
+   ],
+   "prompt": "methimazole에 대해 맞는 것을 모두 고르세요.",
+   "reason_prompt": "갑상샘항진증 일차 선택약인 thionamide 계열의 작용과 위험은?",
+   "explanation": "methimazole은 과산화효소를 막아 요오드의 산화와 결합을 억제해 호르몬 합성을 막는다. 이미 만들어진 호르몬은 없애지 못한다. 가장 심각한 유해효과는 무과립구증이며, 생기면 중단한다.",
+   "hint": "새로 만드는 것만 막는다",
+   "anatomical_id": "fu.thyroid_follicles.colloid_1",
+   "checkpoint_id": "cp.endocrine.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p66",
+     "R.P5 p67"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "methimazole"
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "갑상샘호르몬 합성을 억제한다",
+      "correct": true,
+      "why": "과산화효소를 막는다."
+     },
+     {
+      "text": "무과립구증이 가장 심각한 유해효과다",
+      "correct": true,
+      "why": "생기면 중단한다."
+     },
+     {
+      "text": "이미 혈중에 있는 호르몬을 파괴한다",
+      "correct": false,
+      "why": "이미 있는 호르몬은 없애지 못한다."
+     },
+     {
+      "text": "갑상샘 조직을 파괴한다",
+      "correct": false,
+      "why": "방사성 요오드의 작용이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.16",
+   "name_ko": "증상을 빨리 억제한다",
+   "name_en": "증상을 빨리 억제한다",
+   "accepted_answers": [
+    "빈맥 같은 증상을 빠르게 억제해서",
+    "증상을 빨리 억제한다"
+   ],
+   "prompt": "[원인 추론] 그레이브스병 환자에게 금기가 없으면 베타 차단제를 바로 주는 까닭은?",
+   "reason_prompt": "[원인 추론] thionamide·방사성 요오드와 달리 베타 차단제가 하는 일은?",
+   "explanation": "베타 차단제는 T₄·T₃ 농도를 낮추지 않지만 빈맥 같은 증상을 빠르게 억제한다. 갑상샘 중독 위기에도 효과가 있다. 천식·심부전이 있으면 금기다.",
+   "hint": "호르몬이 아니라 증상",
+   "anatomical_id": "fu.thyroid_follicles.capillaries",
+   "checkpoint_id": "cp.endocrine.16",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p70"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "베타 차단제"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "빈맥 같은 증상을 빠르게 억제해서",
+      "correct": true,
+      "why": "호르몬 농도를 낮추는 것은 아니다."
+     },
+     {
+      "text": "T₄·T₃ 농도를 빨리 낮춰서",
+      "correct": false,
+      "why": "호르몬 농도를 낮추는 작용이 아니다."
+     },
+     {
+      "text": "갑상샘 조직을 줄여서",
+      "correct": false,
+      "why": "방사성 요오드의 작용이다."
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.endocrine.1",
+   "source_node": "n.endocrine.1",
+   "target_node": "n.endocrine.2",
+   "path_id": "p.endocrine.1",
+   "checkpoint_id": "cp.endocrine.2",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.2"
+  },
+  {
+   "edge_id": "e.endocrine.2",
+   "source_node": "n.endocrine.2",
+   "target_node": "n.endocrine.3",
+   "path_id": "p.endocrine.2",
+   "checkpoint_id": "cp.endocrine.3",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.3"
+  },
+  {
+   "edge_id": "e.endocrine.3",
+   "source_node": "n.endocrine.3",
+   "target_node": "n.endocrine.4",
+   "path_id": "p.endocrine.3",
+   "checkpoint_id": "cp.endocrine.4",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.4"
+  },
+  {
+   "edge_id": "e.endocrine.4",
+   "source_node": "n.endocrine.4",
+   "target_node": "n.endocrine.5",
+   "path_id": "p.endocrine.4",
+   "checkpoint_id": "cp.endocrine.5",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.5"
+  },
+  {
+   "edge_id": "e.endocrine.5",
+   "source_node": "n.endocrine.5",
+   "target_node": "n.endocrine.6",
+   "path_id": "p.endocrine.5",
+   "checkpoint_id": "cp.endocrine.6",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.6"
+  },
+  {
+   "edge_id": "e.endocrine.6",
+   "source_node": "n.endocrine.6",
+   "target_node": "n.endocrine.7",
+   "path_id": "p.endocrine.6",
+   "checkpoint_id": "cp.endocrine.7",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.7"
+  },
+  {
+   "edge_id": "e.endocrine.7",
+   "source_node": "n.endocrine.7",
+   "target_node": "n.endocrine.8",
+   "path_id": "p.endocrine.7",
+   "checkpoint_id": "cp.endocrine.8",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.8"
+  },
+  {
+   "edge_id": "e.endocrine.8",
+   "source_node": "n.endocrine.8",
+   "target_node": "n.endocrine.9",
+   "path_id": "p.endocrine.8",
+   "checkpoint_id": "cp.endocrine.9",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.9"
+  },
+  {
+   "edge_id": "e.endocrine.9",
+   "source_node": "n.endocrine.9",
+   "target_node": "n.endocrine.10",
+   "path_id": "p.endocrine.9",
+   "checkpoint_id": "cp.endocrine.10",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.10"
+  },
+  {
+   "edge_id": "e.endocrine.10",
+   "source_node": "n.endocrine.10",
+   "target_node": "n.endocrine.11",
+   "path_id": "p.endocrine.10",
+   "checkpoint_id": "cp.endocrine.11",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.11"
+  },
+  {
+   "edge_id": "e.endocrine.11",
+   "source_node": "n.endocrine.11",
+   "target_node": "n.endocrine.12",
+   "path_id": "p.endocrine.11",
+   "checkpoint_id": "cp.endocrine.12",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.12"
+  },
+  {
+   "edge_id": "e.endocrine.12",
+   "source_node": "n.endocrine.12",
+   "target_node": "n.endocrine.13",
+   "path_id": "p.endocrine.12",
+   "checkpoint_id": "cp.endocrine.13",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.13"
+  },
+  {
+   "edge_id": "e.endocrine.13",
+   "source_node": "n.endocrine.13",
+   "target_node": "n.endocrine.14",
+   "path_id": "p.endocrine.13",
+   "checkpoint_id": "cp.endocrine.14",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.14"
+  },
+  {
+   "edge_id": "e.endocrine.14",
+   "source_node": "n.endocrine.14",
+   "target_node": "n.endocrine.15",
+   "path_id": "p.endocrine.14",
+   "checkpoint_id": "cp.endocrine.15",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.15"
+  },
+  {
+   "edge_id": "e.endocrine.15",
+   "source_node": "n.endocrine.15",
+   "target_node": "n.endocrine.16",
+   "path_id": "p.endocrine.15",
+   "checkpoint_id": "cp.endocrine.16",
+   "duration": 1500,
+   "timeline_id": "tl.endocrine.16"
+  }
+ ],
+ "complete": {
+  "node": "n.endocrine.16"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

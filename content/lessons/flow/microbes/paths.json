@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "scene_id": "flow:mi.microbes",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.microbes.1",
+   "name_ko": "핵양체 → 외막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusnucleoid",
+     "position": [
+      -0.1253,
+      0.0003,
+      0.0702
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
+     "position": [
+      0.0,
+      -0.0,
+      0.168
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.microbes.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "외막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.2",
+   "name_ko": "외막 → 펩티도글리칸",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
+     "position": [
+      0.0,
+      -0.0,
+      0.168
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.2065
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "펩티도글리칸",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.3",
+   "name_ko": "펩티도글리칸 → 그람양성: 두꺼운 펩티도글리칸, 외막 없음",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.2065
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+     "position": [
+      0.02,
+      0.02,
+      0.2065
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "그람양성: 두꺼운 펩티도글리칸, 외막 없음",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.4",
+   "name_ko": "그람양성: 두꺼운 펩티도글리칸, 외막 없음 → 항생제 내성 유전자 전달",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.2065
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusplasmid",
+     "position": [
+      0.275,
+      0.0,
+      -0.0341
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "항생제 내성 유전자 전달",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.5",
+   "name_ko": "항생제 내성 유전자 전달 → 70s",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusplasmid",
+     "position": [
+      0.275,
+      0.0,
+      -0.0341
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
+     "position": [
+      -0.0284,
+      0.0048,
+      0.1062
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "70s",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.6",
+   "name_ko": "70s → 협막의 역할",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
+     "position": [
+      -0.0284,
+      0.0048,
+      0.1062
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscapsule",
+     "position": [
+      0.0,
+      0.0,
+      0.2625
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "협막의 역할",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.7",
+   "name_ko": "협막의 역할 → 선모",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscapsule",
+     "position": [
+      0.0,
+      0.0,
+      0.2625
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacilluspili",
+     "position": [
+      -0.0078,
+      0.0106,
+      0.2486
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "선모",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.8",
+   "name_ko": "선모 → 바이러스의 특징",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacilluspili",
+     "position": [
+      -0.0078,
+      0.0106,
+      0.2486
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-enveloped_virus/micenveloped_viruscapsid",
+     "position": [
+      0.0,
+      0.0,
+      0.1715
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "바이러스의 특징",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.9",
+   "name_ko": "바이러스의 특징 → 숙주세포막",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-enveloped_virus/micenveloped_viruscapsid",
+     "position": [
+      0.0,
+      0.0,
+      0.1715
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-enveloped_virus/micenveloped_virusenvelope",
+     "position": [
+      0.0,
+      0.0,
+      0.28
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "숙주세포막",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.10",
+   "name_ko": "숙주세포막 → 스파이크",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-enveloped_virus/micenveloped_virusenvelope",
+     "position": [
+      0.0,
+      0.0,
+      0.28
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-enveloped_virus/micenveloped_virusspikes",
+     "position": [
+      0.0014,
+      0.0068,
+      0.3478
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "스파이크",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.11",
+   "name_ko": "스파이크 → 바이러스 증식 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-enveloped_virus/micenveloped_virusspikes",
+     "position": [
+      0.0014,
+      0.0068,
+      0.3478
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-nonenveloped_virus/micnonenveloped_viruscapsid",
+     "position": [
+      0.0,
+      0.0,
+      0.2233
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "바이러스 증식 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.12",
+   "name_ko": "바이러스 증식 순서 → 잠복감염",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-nonenveloped_virus/micnonenveloped_viruscapsid",
+     "position": [
+      0.0,
+      0.0,
+      0.2233
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-nonenveloped_virus/micnonenveloped_virusgenome",
+     "position": [
+      0.0002,
+      0.0967,
+      0.1456
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "잠복감염",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.13",
+   "name_ko": "잠복감염 → ERGOSTEROL",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-nonenveloped_virus/micnonenveloped_virusgenome",
+     "position": [
+      0.0002,
+      0.0967,
+      0.1456
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-yeast/micyeastmembrane",
+     "position": [
+      0.0,
+      0.0,
+      0.2125
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "ERGOSTEROL",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.14",
+   "name_ko": "ERGOSTEROL → 출아",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-yeast/micyeastmembrane",
+     "position": [
+      0.0,
+      0.0,
+      0.2125
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-yeast/micyeastbud",
+     "position": [
+      0.4107,
+      0.0,
+      0.1125
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "출아",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.microbes.15"
+    }
+   ]
+  },
+  {
+   "path_id": "p.microbes.15",
+   "name_ko": "출아 → 정상균무리 파괴",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-yeast/micyeastbud",
+     "position": [
+      0.4107,
+      0.0,
+      0.1125
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccusmembrane",
+     "position": [
+      0.0,
+      0.0,
+      0.175
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.microbes.16",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "정상균무리 파괴",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "scene_id": "flow:rx.respiratory_gi",
+ "scene_name": "숨길과 위를 돕는 약: 천식·COPD·알레르기·위산·구토",
+ "title_ko": "숨길과 위를 돕는 약: 천식·COPD·알레르기·위산·구토",
+ "anatomical_system": "multiple",
+ "description": "히스타민·기관지 평활근·기도 염증·위벽세포·구토 경로에서 각 약물이 어디에 작용하는지, 그리고 간호에서 살필 유해효과를 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/respiratory_gi/structures.json",
+ "anchors": "content/lessons/flow/respiratory_gi/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/respiratory_gi/paths.json",
+  "actors": "content/lessons/flow/respiratory_gi/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록) + NURSE FLOW 절차 모델(직접 제작) + RCSB PDB 2RH1 (mmCIF, CC0)",
+ "license": "CC-BY-4.0 (프로젝트 제작) + CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전. · 분자 구조: RCSB PDB (rcsb.org, CC0) — PDB 2RH1 원저자 구조. Berman et al. (2000) Nucleic Acids Res. 28:235. 표면은 원자 반지름 기반 근사. 색은 교육용.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-cell-mast_cell",
+   "url": "assets/anatomy/micro/cells/cell.mast_cell.glb",
+   "load": "initial",
+   "layers": [
+    "cell.mast_cell:surface",
+    "cell.mast_cell:nucleus",
+    "cell.mast_cell:organelles",
+    "cell.mast_cell:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -3.625,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-bronchiole-wall",
+   "url": "assets/anatomy/micro/functional-units/fu.bronchiole_wall.glb",
+   "load": "initial",
+   "layers": [
+    "fu.bronchiole_wall:support",
+    "fu.bronchiole_wall:muscle",
+    "fu.bronchiole_wall:epithelium"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mol-beta2-adrenergic",
+   "url": "assets/anatomy/micro/molecules/mol.beta2_adrenergic.glb",
+   "load": "initial",
+   "layers": [
+    "mol.beta2_adrenergic:ribbon",
+    "mol.beta2_adrenergic:spacefill",
+    "mol.beta2_adrenergic:ligands",
+    "mol.beta2_adrenergic:surface"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-eosinophil",
+   "url": "assets/anatomy/micro/cells/cell.eosinophil.glb",
+   "load": "initial",
+   "layers": [
+    "cell.eosinophil:surface",
+    "cell.eosinophil:nucleus",
+    "cell.eosinophil:organelles",
+    "cell.eosinophil:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-cell-parietal",
+   "url": "assets/anatomy/micro/cells/cell.parietal.glb",
+   "load": "initial",
+   "layers": [
+    "cell.parietal:surface",
+    "cell.parietal:nucleus",
+    "cell.parietal:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.175,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-stomach-section",
+   "url": "assets/anatomy/micro/functional-units/fu.stomach_section.glb",
+   "load": "initial",
+   "layers": [
+    "fu.stomach_section:stomach_wall_layers",
+    "fu.stomach_section:stomach_regions",
+    "fu.stomach_section:stomach_mucosa",
+    "fu.stomach_section:stomach_tubes",
+    "fu.stomach_section:stomach_lumen"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    3.625,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "cell.mast_cell:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.mast_cell:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.mast_cell:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.mast_cell:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.mast_cell:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.mast_cell:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bronchiole_wall:support",
+   "name_ko": "바닥막·결합조직",
+   "groups": [
+    "fu.bronchiole_wall:support"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bronchiole_wall:muscle",
+   "name_ko": "근육",
+   "groups": [
+    "fu.bronchiole_wall:muscle"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.bronchiole_wall:epithelium",
+   "name_ko": "상피",
+   "groups": [
+    "fu.bronchiole_wall:epithelium"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.beta2_adrenergic:ribbon",
+   "name_ko": "주사슬(리본)",
+   "groups": [
+    "mol.beta2_adrenergic:ribbon"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.beta2_adrenergic:spacefill",
+   "name_ko": "원자(공간 채움)",
+   "groups": [
+    "mol.beta2_adrenergic:spacefill"
+   ],
+   "visible": false,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.beta2_adrenergic:ligands",
+   "name_ko": "결합 분자",
+   "groups": [
+    "mol.beta2_adrenergic:ligands"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.beta2_adrenergic:surface",
+   "name_ko": "분자 표면(근사)",
+   "groups": [
+    "mol.beta2_adrenergic:surface"
+   ],
+   "visible": true,
+   "opacity": 0.5
+  },
+  {
+   "id": "cell.eosinophil:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.eosinophil:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.eosinophil:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.eosinophil:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.eosinophil:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.eosinophil:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.eosinophil:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "cell.eosinophil:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.parietal:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "cell.parietal:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.parietal:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "cell.parietal:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "cell.parietal:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "cell.parietal:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.stomach_section:stomach_wall_layers",
+   "name_ko": "위벽 층",
+   "groups": [
+    "fu.stomach_section:stomach_wall_layers"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.stomach_section:stomach_regions",
+   "name_ko": "위 부위(바깥면)",
+   "groups": [
+    "fu.stomach_section:stomach_regions"
+   ],
+   "visible": true,
+   "opacity": 0.92
+  },
+  {
+   "id": "fu.stomach_section:stomach_mucosa",
+   "name_ko": "위주름·위샘 입구",
+   "groups": [
+    "fu.stomach_section:stomach_mucosa"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.stomach_section:stomach_tubes",
+   "name_ko": "식도·샘창자",
+   "groups": [
+    "fu.stomach_section:stomach_tubes"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.stomach_section:stomach_lumen",
+   "name_ko": "내강(표시)",
+   "groups": [
+    "fu.stomach_section:stomach_lumen"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   8.600000000000001
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

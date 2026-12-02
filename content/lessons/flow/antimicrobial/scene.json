@@ -1,0 +1,194 @@
+{
+ "scene_id": "flow:rx.antimicrobial",
+ "scene_name": "세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성",
+ "title_ko": "세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성",
+ "anatomical_system": "multiple",
+ "description": "선택적 독성의 원리로 항균제의 표적(세포벽·70S 리보솜·엽산 합성·DNA 선회효소)을 세균 모형에서 찾고, 내성 기전과 간호에서 살필 유해효과·상호작용을 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/antimicrobial/structures.json",
+ "anchors": "content/lessons/flow/antimicrobial/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/antimicrobial/paths.json",
+  "actors": "content/lessons/flow/antimicrobial/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-mic-gram_positive_coccus",
+   "url": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb",
+   "load": "initial",
+   "layers": [
+    "mic.gram_positive_coccus:surface",
+    "mic.gram_positive_coccus:nucleus",
+    "mic.gram_positive_coccus:organelles"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -0.725,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mic-gram_negative_bacillus",
+   "url": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb",
+   "load": "initial",
+   "layers": [
+    "mic.gram_negative_bacillus:surface",
+    "mic.gram_negative_bacillus:nucleus",
+    "mic.gram_negative_bacillus:organelles",
+    "mic.gram_negative_bacillus:specialized"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.725,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "mic.gram_positive_coccus:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "mic.gram_positive_coccus:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_positive_coccus:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "mic.gram_positive_coccus:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_positive_coccus:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "mic.gram_positive_coccus:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_negative_bacillus:surface",
+   "name_ko": "세포 표면(막)",
+   "groups": [
+    "mic.gram_negative_bacillus:surface"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_negative_bacillus:nucleus",
+   "name_ko": "핵",
+   "groups": [
+    "mic.gram_negative_bacillus:nucleus"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_negative_bacillus:organelles",
+   "name_ko": "세포소기관",
+   "groups": [
+    "mic.gram_negative_bacillus:organelles"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mic.gram_negative_bacillus:specialized",
+   "name_ko": "세포 특수 구조",
+   "groups": [
+    "mic.gram_negative_bacillus:specialized"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   4.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

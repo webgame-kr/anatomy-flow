@@ -1,0 +1,67 @@
+{
+ "asset_id": "micro-mic-gram_negative_bacillus",
+ "micro_id": "mic.gram_negative_bacillus",
+ "file": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb",
+ "sha256": "30041acb382ec3acb071ca0576b41b23a321fc6e1c6cdbab6d46f43c4e34d978",
+ "level": "CELL",
+ "model_origin": "PROCEDURAL_CONCEPTUAL",
+ "verification_status": "EXPERT_REVIEW_PENDING",
+ "source": "NURSE FLOW 절차 모델(Blender, 매개변수·seed 기록)",
+ "license": "CC-BY-4.0 (프로젝트 제작)",
+ "display_scale": "독립 확대 장면 · 1 장면 m = 실제 2 µm · 실제 크기 약 2 µm",
+ "generator": {
+  "seed": 1071,
+  "factory_version": "05c-1",
+  "params": {}
+ },
+ "components": [
+  {
+   "id": "mic.gram_negative_bacillus.membrane",
+   "nodes": [
+    "micgram_negative_bacillusmembrane"
+   ]
+  },
+  {
+   "id": "mic.gram_negative_bacillus.cell_wall",
+   "nodes": [
+    "micgram_negative_bacilluscell_wall"
+   ]
+  },
+  {
+   "id": "mic.gram_negative_bacillus.outer_membrane",
+   "nodes": [
+    "micgram_negative_bacillusouter_membrane"
+   ]
+  },
+  {
+   "id": "mic.gram_negative_bacillus.nucleoid",
+   "nodes": [
+    "micgram_negative_bacillusnucleoid"
+   ]
+  },
+  {
+   "id": "mic.gram_negative_bacillus.ribosomes_70s",
+   "nodes": [
+    "micgram_negative_bacillusribosomes_70s"
+   ]
+  },
+  {
+   "id": "mic.gram_negative_bacillus.plasmid",
+   "nodes": [
+    "micgram_negative_bacillusplasmid"
+   ]
+  },
+  {
+   "id": "mic.gram_negative_bacillus.bact_flagellum",
+   "nodes": [
+    "micgram_negative_bacillusbact_flagellum"
+   ]
+  },
+  {
+   "id": "mic.gram_negative_bacillus.pili",
+   "nodes": [
+    "micgram_negative_bacilluspili"
+   ]
+  }
+ ]
+}

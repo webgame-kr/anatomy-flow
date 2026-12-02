@@ -27,7 +27,9 @@ export async function run({ only = 'ABCDEFGHI', onStep = null } = {}) {
       await open('index.html?reset=1#/home');
       ok('첫 방문 시작점 세 가지', await until(() => d().querySelectorAll('.v3-home .h-pri, .v3-home .h-sec, .v3-home .h-atlas').length === 3, 8000));   // V3: 시작하기 · 기전 목록 · Atlas
       click([...d().querySelectorAll('.h-subs a')].find((a) => a.textContent.includes('생리학')));
-      ok('과목 목록', await until(() => d().querySelectorAll('#ls .item').length === 18, 6000), d().querySelectorAll('#ls .item').length);
+      // 기대 수는 공개 목록(index.json)에서 센다. 콘텐츠가 늘어도 시험을 고치지 않는다.
+      const phys = (await (await fetch('content/lessons/index.json')).json()).lessons.filter((l) => !l.id.startsWith('test.') && l.playable !== false && (l.subjects || []).includes('생리학')).length;
+      ok('과목 목록', phys > 0 && await until(() => d().querySelectorAll('#ls .item').length === phys, 6000), d().querySelectorAll('#ls .item').length + '/' + phys);
       ok('장면 종류 표시', d().querySelectorAll('#ls .sc-body').length >= 4 && d().querySelectorAll('#ls .sc-models').length >= 1);
       click([...d().querySelectorAll('#ls .item')].find((a) => a.textContent.includes('압력수용체')));
       ok('상세', await until(() => d().querySelector('#go'), 8000));

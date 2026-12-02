@@ -109,11 +109,11 @@ T = [
     ('other.release', '전달물질 방출(NE·도파민)', 'transmitter release', 'other', 'human', None, r'release$'),
     ('other.cell_target', '세포·막 표적(파골세포·비만세포막·세동맥 민무늬근·담즙산)', 'cell-level targets', 'other', 'human', None, r'^osteoclast|^mast cell|^arteriolar|^bile acids'),
     # 미생물 표적
-    ('mic.pbp', '페니실린 결합 단백(PBP)', 'penicillin-binding proteins', 'enzyme', 'microbial', None, r'^pbp'),
-    ('mic.cell_wall', '세포벽 합성(전구체 포함)', 'cell wall synthesis', 'other', 'microbial', None, r'^cell wall'),
+    ('mic.pbp', '페니실린 결합 단백(PBP)', 'penicillin-binding proteins', 'enzyme', 'microbial', 'mic.gram_positive_coccus', r'^pbp'),
+    ('mic.cell_wall', '세포벽 합성(전구체 포함)', 'cell wall synthesis', 'other', 'microbial', 'mic.gram_positive_coccus', r'^cell wall'),
     ('mic.beta_lactamase', 'β-락타메이스', 'beta-lactamase', 'enzyme', 'microbial', None, r'^beta-lactamase'),
-    ('mic.ribosome_50s', '세균 리보솜 50S', 'bacterial 50S subunit', 'other', 'microbial', 'org.ribosome', r'^50s'),
-    ('mic.ribosome_30s', '세균 리보솜 30S·tRNA', 'bacterial 30S subunit', 'other', 'microbial', 'org.ribosome', r'^30s|^trna'),
+    ('mic.ribosome_50s', '세균 리보솜 50S', 'bacterial 50S subunit', 'other', 'microbial', 'mic.gram_negative_bacillus', r'^50s'),
+    ('mic.ribosome_30s', '세균 리보솜 30S·tRNA', 'bacterial 30S subunit', 'other', 'microbial', 'mic.gram_negative_bacillus', r'^30s|^trna'),
     ('mic.gyrase', 'DNA 자이레이스·토포아이소머레이스 IV', 'DNA gyrase / topoisomerase IV', 'enzyme', 'microbial', None, r'^dna gyrase'),
     ('mic.rna_pol', 'DNA 의존 RNA 중합효소·RNA 신장', 'bacterial RNA polymerase', 'enzyme', 'microbial', None, r'rna polymerase|^rna elongation'),
     ('mic.folate', '세균 엽산 합성 단계', 'bacterial folate synthesis', 'other', 'microbial', None, r'folate|dihydropteroate'),
@@ -140,7 +140,15 @@ EMPH = {'slide_marked_important': 'SLIDE_ASTERISK_MEANING_UNEXPLAINED', 'represe
 IN_LESSON = {
     'rx.autonomic': ['bethanechol', 'atropine', 'neostigmine', 'propranolol', 'metoprolol', 'prazosin'],
     'rx.antihypertensive': ['spironolactone', 'nifedipine', 'amlodipine', 'verapamil', 'furosemide'],
+    'rx.pharmacokinetics': ['aspirin', 'neostigmine', 'secobarbital'],
+    'rx.cns': ['propofol', 'clozapine', 'levodopa', 'carbidopa', 'donepezil', 'morphine', 'acetaminophen'],
+    'rx.cardiovascular': ['nitroglycerin', 'sildenafil', 'digoxin', 'clopidogrel', 'aspirin', 'warfarin', 'heparin'],
+    'rx.respiratory_gi': ['montelukast', 'ipratropium', 'tiotropium', 'amoxicillin', 'clarithromycin', 'metoclopramide', 'scopolamine', 'sucralfate'],
+    'rx.endocrine': ['metformin', 'dapagliflozin', 'glimepiride', 'sitagliptin', 'pioglitazone', 'acarbose', 'levothyroxine', 'methimazole', 'propranolol'],
+    'rx.anticancer': ['cyclophosphamide', 'cisplatin', 'carboplatin', 'oxaliplatin', 'fluorouracil', 'doxorubicin', 'paclitaxel', 'tamoxifen', 'trastuzumab', 'pembrolizumab', 'mesna'],
+    'rx.antimicrobial': ['penicillin_g', 'amoxicillin', 'amoxicillin_clavulanate', 'clavulanic_acid_clavulanate', 'ceftriaxone', 'cefazolin', 'vancomycin', 'tetracycline', 'doxycycline', 'erythromycin', 'linezolid', 'gentamicin', 'sulfamethoxazole', 'trimethoprim', 'ciprofloxacin', 'metronidazole'],
 }
+CLASS_MODEL = [('그람양성', '알균', 'mic.gram_positive_coccus'), ('그람음성', '막대균', 'mic.gram_negative_bacillus')]
 LESSON_OF = collections.defaultdict(list)
 for lid, ds in IN_LESSON.items():
     for d in ds:
@@ -228,7 +236,6 @@ def main():
     # ---------------- 표적
     tinfo = {t[0]: {'target_id': t[0], 'name_ko': t[1], 'name_en': t[2], 'target_type': t[3], 'organism_scope': t[4], 'model': t[5] or None,
                     'model_status': 'EXPERIMENTAL_STRUCTURE' if (t[5] or '').startswith('mol.') else ('CONCEPTUAL_MODEL' if t[5] else 'MISSING'), 'drugs': [], 'actions': collections.Counter(), 'refs': []} for t in T}
-    tinfo['mic.ribosome_50s']['model_status'] = tinfo['mic.ribosome_30s']['model_status'] = 'CONCEPTUAL_MODEL'
     for D in drug_list:
         for e in D['targets']:
             if e['target_id'] in tinfo:
@@ -293,6 +300,12 @@ def main():
                       'structural_features': m.get('structural_features') or [], 'disease_count': len(m.get('diseases') or []),
                       'related_drugs': [slug(x) for x in (m.get('related_drugs') or [])], 'refs': refs(m.get('refs')),
                       'model': None, 'model_status': 'MISSING', 'evidence_status': 'SOURCE_LISTED'})
+        mm = micro[-1]
+        for g, mo, mid in CLASS_MODEL:
+            if mm['type'] == 'bacterium' and mm['gram_as_stated'].startswith(g) and mm['morphology_as_stated'].startswith(mo):
+                mm['model'], mm['model_status'] = mid, 'CLASS_CONCEPT_MODEL'
+        if mm['type'] == 'fungus' and mm['morphology_as_stated'].startswith('효모'):
+            mm['model'], mm['model_status'] = 'mic.yeast', 'CLASS_CONCEPT_MODEL'
     # ---------------- 항균제 기전
     anti = []
     for c in Cm['drug_classes']:
@@ -332,8 +345,14 @@ def main():
     with open(os.path.join(OUT, 'MICROBIOLOGY_CONTENT_INVENTORY.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f)
         w.writerow(['kind', 'id', 'name', 'name_ko', 'type', 'refs', 'model_status', 'status'])
+        # 공개 단원(PLAYABLE) 글에 학명·한글명이 나오면 MENTIONED_IN_LESSON (이름이 나온다는 뜻일 뿐 깊이 다룬다는 뜻이 아니다)
+        ltext = ''
+        for l in json.load(open(os.path.join(ROOT, 'content', 'lessons', 'index.json'), encoding='utf-8'))['lessons']:
+            if l.get('status') == 'PLAYABLE':
+                ltext += json.dumps(json.load(open(os.path.join(ROOT, *l['url'].split('/')), encoding='utf-8')), ensure_ascii=False).lower()
         for m in micro:
-            w.writerow(['organism', m['organism_id'], m['scientific_name'], m['name_ko'], m['type'], ';'.join(m['refs'][:6]), m['model_status'], 'REGISTERED_NOT_TAUGHT'])
+            hit = m['scientific_name'].lower() in ltext or (len(m['name_ko'] or '') >= 3 and m['name_ko'] in ltext)
+            w.writerow(['organism', m['organism_id'], m['scientific_name'], m['name_ko'], m['type'], ';'.join(m['refs'][:6]), m['model_status'], 'MENTIONED_IN_LESSON' if hit else 'REGISTERED_NOT_TAUGHT'])
         for c in Cm['concepts']:
             w.writerow(['concept', c['concept_id'], c.get('name_en') or '', c.get('name_ko') or '', c.get('type') or '', ';'.join(refs(c.get('refs'))[:6]), '', 'REGISTERED_NOT_TAUGHT'])
         for k, kind in (('structures', 'structure'), ('immunity', 'immunity'), ('infection_control', 'infection_control'), ('resistance_concepts', 'resistance_concept')):

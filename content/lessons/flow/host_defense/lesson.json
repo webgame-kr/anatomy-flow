@@ -1,0 +1,882 @@
+{
+ "version": 2,
+ "id": "mi.host_defense",
+ "content_version": "1.0.0",
+ "title": "숙주의 방어: 선천면역·적응면역·과민반응",
+ "system": "미생물",
+ "scene": {
+  "type": "anatomy",
+  "url": "content/lessons/flow/host_defense/scene.json",
+  "animations": "content/lessons/flow/host_defense/animations.json"
+ },
+ "actor_id": "act.host_defense",
+ "start": "n.host_defense.1",
+ "max_steps": 60,
+ "options": {
+  "ignore_spaces": true
+ },
+ "variables": {
+  "phase": "선천면역"
+ },
+ "variable_labels": {
+  "phase": "지금 단계"
+ },
+ "mechanism_id": "mi.host_defense",
+ "objectives": [
+  "선천면역과 적응면역의 세포·분자를 구분하고, 항원제시·MHC·T세포 유형·과민반응 유형이 감염 방어와 질병으로 이어지는 과정을 설명한다."
+ ],
+ "subjects": [
+  "미생물학",
+  "병태생리학",
+  "성인간호학"
+ ],
+ "limits": "면역세포 모형은 교육용 개념 모형(CONCEPTUAL)이다. 세포 수·크기·이동 경로는 실제 비율이 아니다. 항체 구조·보체 경로의 세부 단계는 다루지 않는다.",
+ "required_models": [
+  "cell.neutrophil",
+  "cell.eosinophil",
+  "cell.macrophage",
+  "cell.dendritic_cell",
+  "cell.nk_cell",
+  "cell.t_lymphocyte",
+  "cell.mast_cell"
+ ],
+ "evidence_refs": [
+  "R.M p10",
+  "R.M p11",
+  "R.M p12",
+  "R.M p14",
+  "R.M p15",
+  "R.M p16",
+  "R.M p17",
+  "R.M p20",
+  "R.M p22",
+  "R.M p23",
+  "R.M p27",
+  "R.M p32",
+  "R.M p34",
+  "R.M p35",
+  "R.M p39",
+  "R.M p5"
+ ],
+ "verification_note": "학습 목표: 선천면역과 적응면역의 세포·분자를 구분하고, 항원제시·MHC·T세포 유형·과민반응 유형이 감염 방어와 질병으로 이어지는 과정을 설명한다. 제한: 면역세포 모형은 교육용 개념 모형(CONCEPTUAL)이다. 세포 수·크기·이동 경로는 실제 비율이 아니다. 항체 구조·보체 경로의 세부 단계는 다루지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
+ "source": "직접 작성. 대조 자료: R.M p10, R.M p11, R.M p12, R.M p14, R.M p15, R.M p16, R.M p17, R.M p20, R.M p22, R.M p23, R.M p27, R.M p32, R.M p34, R.M p35, R.M p39, R.M p5",
+ "nodes": [
+  {
+   "node_id": "n.host_defense.1",
+   "name_ko": "선천 방어 장벽",
+   "name_en": "선천 방어 장벽",
+   "accepted_answers": [
+    "피부와 점막 | 위의 산성 체액 | 소변의 흐름",
+    "선천 방어 장벽"
+   ],
+   "prompt": "선천면역의 일차 방어에 해당하는 것을 모두 고르세요.",
+   "reason_prompt": "태어날 때부터 가진, 모든 침입자를 똑같이 막는 방어는?",
+   "explanation": "피부와 점막이 일차 방어선이다. 점액·섬모, 리소자임·분비형 IgA, 위·방광의 산성 체액, 소변의 흐름, 발열도 선천 방어에 든다. 특정 병원체에 맞춘 기억은 적응면역이다.",
+   "hint": "타고난 벽",
+   "anatomical_id": "cell.neutrophil.membrane",
+   "checkpoint_id": "cp.host_defense.1",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p5",
+     "R.M p11"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "phase",
+     "value": "선천면역"
+    },
+    {
+     "type": "scene",
+     "mode": "parallel",
+     "command": {
+      "action": "timeline_play",
+      "target": "tl.host_defense.1"
+     }
+    }
+   ],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "피부와 점막",
+      "correct": true,
+      "why": "일차 방어선이다."
+     },
+     {
+      "text": "위의 산성 체액",
+      "correct": true,
+      "why": "미생물을 불활성화한다."
+     },
+     {
+      "text": "소변의 흐름",
+      "correct": true,
+      "why": "점막 부착을 방해한다."
+     },
+     {
+      "text": "기억 B세포의 항체 생산",
+      "correct": false,
+      "why": "적응면역이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.2",
+   "name_ko": "중성구",
+   "name_en": "neutrophil",
+   "accepted_answers": [
+    "중성구",
+    "호중구",
+    "neutrophil"
+   ],
+   "prompt": "감염 부위로 대규모로 이동해 특히 세균을 인식하고 파괴하는 백혈구는?",
+   "reason_prompt": "염증 부위에 화학주성으로 모여 병원체를 포식하는 다핵 백혈구는?",
+   "explanation": "중성구는 감염 부위로 대규모로 이동해 세균을 포식·파괴한다. 호산구는 기생충, 호염기구는 히스타민·헤파린 분비를 맡는다.",
+   "hint": "가장 많이 모인다",
+   "anatomical_id": "cell.neutrophil.nucleus",
+   "checkpoint_id": "cp.host_defense.2",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p10",
+     "R.M p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.host_defense.3",
+   "name_ko": "기생충을 약화·파괴한다",
+   "name_en": "기생충을 약화·파괴한다",
+   "accepted_answers": [
+    "기생충을 약화·파괴한다"
+   ],
+   "prompt": "[비교] 호산구의 역할로 맞는 것은?",
+   "reason_prompt": "[비교] 포식하기에 너무 큰 병원체를 다루는 백혈구의 일은?",
+   "explanation": "호산구는 너무 커서 포식할 수 없는 기생충을 약화·파괴하고, 알레르기항원에 반응하며, 항원-항체복합체를 포식한다.",
+   "hint": "큰 적",
+   "anatomical_id": "cell.eosinophil.granules",
+   "checkpoint_id": "cp.host_defense.3",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p10"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "기생충을 약화·파괴한다",
+      "correct": true,
+      "why": "호산구의 역할이다."
+     },
+     {
+      "text": "히스타민과 헤파린을 분비한다",
+      "correct": false,
+      "why": "호염기구의 역할이다."
+     },
+     {
+      "text": "항체를 분비한다",
+      "correct": false,
+      "why": "형질세포(B림프구)의 역할이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.4",
+   "name_ko": "대식세포",
+   "name_en": "macrophage",
+   "accepted_answers": [
+    "대식세포",
+    "큰포식세포",
+    "macrophage",
+    "마크로파지"
+   ],
+   "prompt": "단핵구가 결합조직으로 나가 분화하는, 수명이 길고 포식작용을 하는 세포는?",
+   "reason_prompt": "IgG의 Fc 부위와 보체 C3b를 인지하는 수용체로 포식을 돕는 세포는?",
+   "explanation": "단핵구는 조직에서 큰포식세포(대식세포)나 수지상세포로 분화한다. 큰포식세포는 포식, T림프구로 항원 전달, 사이토카인 분비를 한다.",
+   "hint": "큰 포식",
+   "anatomical_id": "cell.macrophage.lysosomes",
+   "checkpoint_id": "cp.host_defense.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p10",
+     "R.M p12"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.host_defense.5",
+   "name_ko": "수지상세포",
+   "name_en": "수지상세포",
+   "accepted_answers": [
+    "수지상세포"
+   ],
+   "prompt": "naive T림프구와 함께 면역반응을 시작할 수 있는 주된 항원제시세포는?",
+   "reason_prompt": "성숙하면 림프절로 이동해 T세포 반응의 성격을 정하는 세포는?",
+   "explanation": "수지상세포는 넓은 표면적의 촉수를 가지고, 성숙하면 림프절로 가서 naive T림프구에 항원을 제시해 면역반응을 시작한다. 피부의 랑게르한스세포도 여기에 든다.",
+   "hint": "문어발",
+   "anatomical_id": "cell.dendritic_cell.membrane",
+   "checkpoint_id": "cp.host_defense.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p14"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "수지상세포",
+      "correct": true,
+      "why": "주된 항원제시세포다."
+     },
+     {
+      "text": "중성구",
+      "correct": false,
+      "why": "항원제시세포가 아니다."
+     },
+     {
+      "text": "NK세포",
+      "correct": false,
+      "why": "감염된 세포를 직접 죽인다."
+     },
+     {
+      "text": "호염기구",
+      "correct": false,
+      "why": "히스타민을 분비한다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.6",
+   "name_ko": "MHC에 실린 항원 조각만 알아본다",
+   "name_en": "MHC에 실린 항원 조각만 알아본다",
+   "accepted_answers": [
+    "MHC에 실린 항원 조각만 알아보기 때문",
+    "MHC에 실린 항원 조각만 알아본다"
+   ],
+   "prompt": "[원인 추론] T림프구가 항원제시세포를 꼭 거쳐야 하는 까닭은?",
+   "reason_prompt": "[원인 추론] T세포가 세균 표면 항원을 직접 보고 반응하지 못하는 까닭은?",
+   "explanation": "T림프구는 처리되지 않은 항원을 알아보지 못하고, MHC 분자에 결합된 항원 조각과만 상호작용한다. 항원제시세포가 항원을 포식·소화해 표면 단백질에 조각을 실어 보여 준다.",
+   "hint": "접시에 담아야",
+   "anatomical_id": "cell.dendritic_cell.lysosomes",
+   "checkpoint_id": "cp.host_defense.6",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p15",
+     "R.M p23"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "MHC에 실린 항원 조각만 알아보기 때문",
+      "correct": true,
+      "why": "항원 처리·제시가 필요하다."
+     },
+     {
+      "text": "T림프구는 혈액에 없기 때문",
+      "correct": false,
+      "why": "사실이 아니다."
+     },
+     {
+      "text": "항원이 너무 작기 때문",
+      "correct": false,
+      "why": "자료의 설명이 아니다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.7",
+   "name_ko": "MHC 짝",
+   "name_en": "MHC 짝",
+   "accepted_answers": [
+    "class I - 세포독성 T세포, class II - 도움 T세포",
+    "MHC 짝"
+   ],
+   "prompt": "[비교] MHC 분자와 T세포의 짝으로 맞는 것은?",
+   "reason_prompt": "[비교] 거의 모든 유핵세포에 있는 MHC와 항원제시세포에만 있는 MHC는 각각 어떤 T세포와 만나는가?",
+   "explanation": "class I MHC는 거의 모든 유핵세포의 표면에 있고 naive 세포독성 T세포와 만난다. class II MHC는 수지상세포·대식세포·B림프구 같은 항원제시세포에만 있고 naive 도움 T세포와 만난다.",
+   "hint": "I은 어디나",
+   "anatomical_id": "cell.t_lymphocyte.membrane",
+   "checkpoint_id": "cp.host_defense.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p23"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "class I - 세포독성 T세포, class II - 도움 T세포",
+      "correct": true,
+      "why": "자료와 같다."
+     },
+     {
+      "text": "class I - 도움 T세포, class II - 세포독성 T세포",
+      "correct": false,
+      "why": "짝이 바뀌었다."
+     },
+     {
+      "text": "class I·II 모두 B세포",
+      "correct": false,
+      "why": "자료의 설명이 아니다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.8",
+   "name_ko": "NK세포",
+   "name_en": "NK세포",
+   "accepted_answers": [
+    "퍼포린을 분비해 세포자멸사를 일으킨다 | 미리 노출되지 않아도 작용한다",
+    "NK세포"
+   ],
+   "prompt": "NK세포에 맞는 설명을 모두 고르세요.",
+   "reason_prompt": "미리 노출되지 않아도 감염된 세포와 암세포를 죽이는 림프구의 특징은?",
+   "explanation": "NK세포는 선천면역에 기여하는 림프구로, 감염된 세포·암세포에 붙어 퍼포린과 단백질분해효소로 세포자멸사를 일으킨다. 미리 노출될 필요가 없고 노출을 기억하지 않는다.",
+   "hint": "타고난 살해자",
+   "anatomical_id": "cell.nk_cell.granules",
+   "checkpoint_id": "cp.host_defense.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p16"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "multi",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "퍼포린을 분비해 세포자멸사를 일으킨다",
+      "correct": true,
+      "why": "자료의 기전이다."
+     },
+     {
+      "text": "미리 노출되지 않아도 작용한다",
+      "correct": true,
+      "why": "선천면역이다."
+     },
+     {
+      "text": "노출을 기억해 다음에 더 강해진다",
+      "correct": false,
+      "why": "노출은 기억되지 않는다."
+     },
+     {
+      "text": "항체를 분비한다",
+      "correct": false,
+      "why": "B림프구 계열의 일이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.9",
+   "name_ko": "감마 인터페론",
+   "name_en": "감마 인터페론",
+   "accepted_answers": [
+    "감마 인터페론"
+   ],
+   "prompt": "[비교] T림프구와 NK세포에서만 합성되는 인터페론은?",
+   "reason_prompt": "[비교] 바이러스에 감염된 대부분의 세포가 만드는 것과 달리, 특정 림프구만 만드는 인터페론은?",
+   "explanation": "인터페론은 바이러스 감염에 반응해 분비되는 단백질이다. 알파·베타는 감염된 대부분의 세포가, 감마는 T림프구와 NK세포만 만든다.",
+   "hint": "세 번째",
+   "anatomical_id": "cell.nk_cell.membrane",
+   "checkpoint_id": "cp.host_defense.9",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p17"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "감마 인터페론",
+      "correct": true,
+      "why": "T림프구·NK세포만 합성한다."
+     },
+     {
+      "text": "알파 인터페론",
+      "correct": false,
+      "why": "감염된 대부분의 세포가 만든다."
+     },
+     {
+      "text": "베타 인터페론",
+      "correct": false,
+      "why": "감염된 대부분의 세포가 만든다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.10",
+   "name_ko": "백혈구 이동 순서",
+   "name_en": "백혈구 이동 순서",
+   "accepted_answers": [
+    "부착 > 혈구누출 > 화학주성 > 포식",
+    "백혈구 이동 순서"
+   ],
+   "prompt": "염증 부위로 백혈구가 나가 병원체를 처리하는 순서대로 누르세요.",
+   "reason_prompt": "혈관 속 백혈구가 손상 부위에 도착해 병원체를 삼키기까지의 순서는?",
+   "explanation": "내피세포가 부착 분자로 백혈구를 붙잡고(부착), 넓어진 내피 틈으로 빠져나가며(혈구누출), 화학주성으로 모여 병원체를 포식한다.",
+   "hint": "붙고 빠져나가 따라간다",
+   "anatomical_id": "cell.neutrophil.membrane",
+   "checkpoint_id": "cp.host_defense.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p20"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "order",
+    "kind": "order",
+    "items": [
+     "부착",
+     "혈구누출",
+     "화학주성",
+     "포식"
+    ],
+    "why": [
+     "내피세포가 백혈구를 붙잡는다.",
+     "내피세포 틈으로 빠져나간다.",
+     "화학물질을 따라 모인다.",
+     "병원체를 삼켜 소화한다."
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.11",
+   "name_ko": "T: 가슴샘·세포면역, B: 골수·체액면역",
+   "name_en": "T: 가슴샘·세포면역, B: 골수·체액면역",
+   "accepted_answers": [
+    "T: 가슴샘·세포면역, B: 골수·체액면역"
+   ],
+   "prompt": "[비교] T림프구와 B림프구의 성숙 장소와 주된 역할의 짝은?",
+   "reason_prompt": "[비교] 가슴샘과 골수에서 각각 성숙하는 림프구의 역할은?",
+   "explanation": "T림프구는 골수에서 태어나 가슴샘에서 성숙하며 주로 세포면역을 맡는다. B림프구는 골수에서 성숙하며 주로 체액면역(항체)을 맡는다.",
+   "hint": "T는 Thymus",
+   "anatomical_id": "cell.t_lymphocyte.nucleus",
+   "checkpoint_id": "cp.host_defense.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p22"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "T: 가슴샘·세포면역, B: 골수·체액면역",
+      "correct": true,
+      "why": "자료와 같다."
+     },
+     {
+      "text": "T: 골수·체액면역, B: 가슴샘·세포면역",
+      "correct": false,
+      "why": "짝이 바뀌었다."
+     },
+     {
+      "text": "둘 다 림프절에서 성숙한다",
+      "correct": false,
+      "why": "자료의 설명이 아니다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.12",
+   "name_ko": "조절 T세포",
+   "name_en": "조절 T세포",
+   "accepted_answers": [
+    "조절 T세포"
+   ],
+   "prompt": "병원체가 없어진 뒤 면역반응을 잠잠하게 하고 자기 몸을 공격하지 않게 하는 T세포는?",
+   "reason_prompt": "다른 T세포의 반응을 억제하는 T세포 유형은?",
+   "explanation": "조절T세포(TR)는 다른 T세포의 반응을 억제해 면역반응을 가라앉히고 자가면역을 막는다. 세포독성T세포는 감염·암세포를 공격하고, 도움T세포는 이를 돕고, 기억T세포는 병원체를 기억한다.",
+   "hint": "브레이크",
+   "anatomical_id": "cell.t_lymphocyte.chromatin",
+   "checkpoint_id": "cp.host_defense.12",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p27"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "조절 T세포",
+      "correct": true,
+      "why": "반응을 억제한다."
+     },
+     {
+      "text": "세포독성 T세포",
+      "correct": false,
+      "why": "감염·암세포를 공격한다."
+     },
+     {
+      "text": "도움 T세포",
+      "correct": false,
+      "why": "세포독성T세포의 작용을 촉진한다."
+     },
+     {
+      "text": "기억 T세포",
+      "correct": false,
+      "why": "병원체를 기억한다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.13",
+   "name_ko": "cd8",
+   "name_en": "cd8+ t",
+   "accepted_answers": [
+    "cd8",
+    "cd8+",
+    "cd8 t",
+    "cd8+ t",
+    "cd8 t세포",
+    "cd8+ t세포",
+    "cd8+t림프구",
+    "cd8 t림프구",
+    "세포독성 t세포",
+    "세포독성t세포",
+    "세포독성 t림프구"
+   ],
+   "prompt": "바이러스에 감염된 세포를 직접 죽이는 T림프구는? (CD 번호 가능)",
+   "reason_prompt": "바이러스 방어에서 CD4+와 달리 감염 세포를 사멸시키는 T림프구는?",
+   "explanation": "CD8+ T림프구(세포독성 T세포)가 바이러스에 감염된 세포를 죽인다. CD4+ T림프구는 항체 생산과 염증을 촉진한다. 많은 바이러스 증상은 사이토카인과 과도한 면역반응의 결과다.",
+   "hint": "CD 8",
+   "anatomical_id": "cell.t_lymphocyte.membrane",
+   "checkpoint_id": "cp.host_defense.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p27",
+     "R.M p32"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": []
+  },
+  {
+   "node_id": "n.host_defense.14",
+   "name_ko": "IgE와 비만세포 탈과립",
+   "name_en": "IgE와 비만세포 탈과립",
+   "accepted_answers": [
+    "비만세포에 붙은 IgE가 항원과 결합해 탈과립한다",
+    "IgE와 비만세포 탈과립"
+   ],
+   "prompt": "[원인 추론] 페니실린에 감작된 사람이 다시 노출되어 아나필락시스가 생기는 기전은?",
+   "reason_prompt": "[원인 추론] 제I형(즉시형) 과민반응에서 히스타민이 갑자기 쏟아지는 까닭은?",
+   "explanation": "TH2의 도움으로 만들어진 IgE가 비만세포의 Fc 수용체에 붙어 감작된다. 다시 노출되면 비만세포가 빠르게 탈과립해 히스타민 등을 내놓아 기관지 수축·혈압 저하가 생긴다.",
+   "hint": "감작 → 재노출",
+   "anatomical_id": "cell.mast_cell.granules",
+   "checkpoint_id": "cp.host_defense.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p34",
+     "R.M p35"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "비만세포에 붙은 IgE가 항원과 결합해 탈과립한다",
+      "correct": true,
+      "why": "제I형의 기전이다."
+     },
+     {
+      "text": "면역복합체가 혈관에 침착한다",
+      "correct": false,
+      "why": "제III형이다."
+     },
+     {
+      "text": "T세포 사이토카인이 대식세포를 모은다",
+      "correct": false,
+      "why": "제IV형이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.host_defense.15",
+   "name_ko": "제IV형(지연형)",
+   "name_en": "제IV형(지연형)",
+   "accepted_answers": [
+    "제IV형(지연형)"
+   ],
+   "prompt": "[비교] 투베르쿨린 반응·결핵 육아종·접촉성 피부염처럼 24~72시간 뒤 T세포가 일으키는 과민반응은?",
+   "reason_prompt": "[비교] 항체가 아니라 T세포가 매개하는 과민반응 유형은?",
+   "explanation": "제IV형(지연형)은 CD4+ T세포의 사이토카인이 대식세포를 모으거나 CD8+ T세포가 표적을 직접 죽여 24~72시간 뒤에 나타난다. 제I형은 IgE, 제II형은 IgG·IgM, 제III형은 면역복합체가 매개한다.",
+   "hint": "늦게, T세포",
+   "anatomical_id": "cell.macrophage.vesicles",
+   "checkpoint_id": "cp.host_defense.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.M p34",
+     "R.M p39"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "제IV형(지연형)",
+      "correct": true,
+      "why": "T세포가 매개한다."
+     },
+     {
+      "text": "제I형(즉시형)",
+      "correct": false,
+      "why": "IgE·비만세포다."
+     },
+     {
+      "text": "제III형(면역복합체형)",
+      "correct": false,
+      "why": "면역복합체 침착이다."
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "e.host_defense.1",
+   "source_node": "n.host_defense.1",
+   "target_node": "n.host_defense.2",
+   "path_id": "p.host_defense.1",
+   "checkpoint_id": "cp.host_defense.2",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.2"
+  },
+  {
+   "edge_id": "e.host_defense.2",
+   "source_node": "n.host_defense.2",
+   "target_node": "n.host_defense.3",
+   "path_id": "p.host_defense.2",
+   "checkpoint_id": "cp.host_defense.3",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.3"
+  },
+  {
+   "edge_id": "e.host_defense.3",
+   "source_node": "n.host_defense.3",
+   "target_node": "n.host_defense.4",
+   "path_id": "p.host_defense.3",
+   "checkpoint_id": "cp.host_defense.4",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.4"
+  },
+  {
+   "edge_id": "e.host_defense.4",
+   "source_node": "n.host_defense.4",
+   "target_node": "n.host_defense.5",
+   "path_id": "p.host_defense.4",
+   "checkpoint_id": "cp.host_defense.5",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.5"
+  },
+  {
+   "edge_id": "e.host_defense.5",
+   "source_node": "n.host_defense.5",
+   "target_node": "n.host_defense.6",
+   "path_id": "p.host_defense.5",
+   "checkpoint_id": "cp.host_defense.6",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.6"
+  },
+  {
+   "edge_id": "e.host_defense.6",
+   "source_node": "n.host_defense.6",
+   "target_node": "n.host_defense.7",
+   "path_id": "p.host_defense.6",
+   "checkpoint_id": "cp.host_defense.7",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.7"
+  },
+  {
+   "edge_id": "e.host_defense.7",
+   "source_node": "n.host_defense.7",
+   "target_node": "n.host_defense.8",
+   "path_id": "p.host_defense.7",
+   "checkpoint_id": "cp.host_defense.8",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.8"
+  },
+  {
+   "edge_id": "e.host_defense.8",
+   "source_node": "n.host_defense.8",
+   "target_node": "n.host_defense.9",
+   "path_id": "p.host_defense.8",
+   "checkpoint_id": "cp.host_defense.9",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.9"
+  },
+  {
+   "edge_id": "e.host_defense.9",
+   "source_node": "n.host_defense.9",
+   "target_node": "n.host_defense.10",
+   "path_id": "p.host_defense.9",
+   "checkpoint_id": "cp.host_defense.10",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.10"
+  },
+  {
+   "edge_id": "e.host_defense.10",
+   "source_node": "n.host_defense.10",
+   "target_node": "n.host_defense.11",
+   "path_id": "p.host_defense.10",
+   "checkpoint_id": "cp.host_defense.11",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.11"
+  },
+  {
+   "edge_id": "e.host_defense.11",
+   "source_node": "n.host_defense.11",
+   "target_node": "n.host_defense.12",
+   "path_id": "p.host_defense.11",
+   "checkpoint_id": "cp.host_defense.12",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.12"
+  },
+  {
+   "edge_id": "e.host_defense.12",
+   "source_node": "n.host_defense.12",
+   "target_node": "n.host_defense.13",
+   "path_id": "p.host_defense.12",
+   "checkpoint_id": "cp.host_defense.13",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.13"
+  },
+  {
+   "edge_id": "e.host_defense.13",
+   "source_node": "n.host_defense.13",
+   "target_node": "n.host_defense.14",
+   "path_id": "p.host_defense.13",
+   "checkpoint_id": "cp.host_defense.14",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.14"
+  },
+  {
+   "edge_id": "e.host_defense.14",
+   "source_node": "n.host_defense.14",
+   "target_node": "n.host_defense.15",
+   "path_id": "p.host_defense.14",
+   "checkpoint_id": "cp.host_defense.15",
+   "duration": 1500,
+   "timeline_id": "tl.host_defense.15"
+  }
+ ],
+ "complete": {
+  "node": "n.host_defense.15"
+ },
+ "generator": "tools/content/make_flow_lessons.py"
+}

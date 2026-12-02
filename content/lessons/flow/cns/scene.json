@@ -1,0 +1,349 @@
+{
+ "scene_id": "flow:rx.cns",
+ "scene_name": "중추신경계 약물: 통로·수용체·효소로 보는 마취·정신약물·진통",
+ "title_ko": "중추신경계 약물: 통로·수용체·효소로 보는 마취·정신약물·진통",
+ "anatomical_system": "multiple",
+ "description": "마취제·항우울제·항정신병약·항뇌전증약·파킨슨·알츠하이머 약·진통제가 어느 통로·수용체·효소에 작용해 효과와 부작용을 내는지 설명한다.",
+ "coordinate_system": {
+  "up": "+Y",
+  "front": "+Z",
+  "unit": "m (장면 배율, 실제 크기 아님)"
+ },
+ "unit": "m",
+ "object_mapping": "content/lessons/flow/cns/structures.json",
+ "anchors": "content/lessons/flow/cns/anchors.json",
+ "motion": {
+  "paths": "content/lessons/flow/cns/paths.json",
+  "actors": "content/lessons/flow/cns/actors.json"
+ },
+ "flow": true,
+ "flow_view": [
+  0.22,
+  0.18,
+  1
+ ],
+ "unit_note": "여러 확대 모형을 나란히 놓은 학습 장면입니다. 모형끼리 크기·위치가 이어져 있지 않습니다(공간 정합 아님).",
+ "magnification_note": "이동 입자는 표시용이며 실제 크기·속도·개수가 아닙니다.",
+ "source": "NURSE FLOW 절차 모델 + 막단백질 표면은 RCSB PDB 실험 구조(3KDP·7WMV·4PYP·1FQY·6LQA·2R9R·5GJV, CC0) + NURSE FLOW 절차 모델(직접 제작) + RCSB PDB 4EY4 (mmCIF, CC0)",
+ "license": "CC-BY-4.0 (프로젝트 제작) + CC0 원본(RCSB PDB) → 프로젝트 가공(CC-BY-4.0 표기)",
+ "credits": "미세 구조 모델: NURSE FLOW 3D 절차 모델(교육용 개념 모델, PROCEDURAL_CONCEPTUAL). 형태·크기는 교과서 일반 수치를 단순화했으며 현미경 영상에서 만든 것이 아니다. 색은 교육용 의사색(염색 색 아님). 전문가 검토 전. · 분자 구조: RCSB PDB (rcsb.org, CC0) — PDB 4EY4 원저자 구조. Berman et al. (2000) Nucleic Acids Res. 28:235. 표면은 원자 반지름 기반 근사. 색은 교육용.",
+ "lighting": "soft",
+ "background": "#20262e",
+ "assets": [
+  {
+   "asset_id": "micro-mem-plasma-membrane-transport",
+   "url": "assets/anatomy/micro/membranes/mem.plasma_membrane_transport.glb",
+   "load": "initial",
+   "layers": [
+    "mem.plasma_membrane_transport:bilayer",
+    "mem.plasma_membrane_transport:proteins",
+    "mem.plasma_membrane_transport:arrows",
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -2.9,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-vessel-walls",
+   "url": "assets/anatomy/micro/functional-units/fu.vessel_walls.glb",
+   "load": "initial",
+   "layers": [
+    "fu.vessel_walls:artery",
+    "fu.vessel_walls:vein",
+    "fu.vessel_walls:arteriole",
+    "fu.vessel_walls:venule"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    -1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-synapse",
+   "url": "assets/anatomy/micro/functional-units/fu.synapse.glb",
+   "load": "initial",
+   "layers": [
+    "fu.synapse:pre",
+    "fu.synapse:cleft",
+    "fu.synapse:post"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-fu-blood-brain-barrier",
+   "url": "assets/anatomy/micro/functional-units/fu.blood_brain_barrier.glb",
+   "load": "initial",
+   "layers": [
+    "fu.blood_brain_barrier:vessel",
+    "fu.blood_brain_barrier:glia",
+    "fu.blood_brain_barrier:neurons"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    1.45,
+    0,
+    0
+   ]
+  },
+  {
+   "asset_id": "micro-mol-acetylcholinesterase",
+   "url": "assets/anatomy/micro/molecules/mol.acetylcholinesterase.glb",
+   "load": "initial",
+   "layers": [
+    "mol.acetylcholinesterase:ribbon",
+    "mol.acetylcholinesterase:spacefill",
+    "mol.acetylcholinesterase:ligands",
+    "mol.acetylcholinesterase:surface"
+   ],
+   "fit": {
+    "size": 1.1
+   },
+   "position": [
+    2.9,
+    0,
+    0
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "mem.plasma_membrane_transport:bilayer",
+   "name_ko": "인지질 이중층",
+   "groups": [
+    "mem.plasma_membrane_transport:bilayer"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mem.plasma_membrane_transport:proteins",
+   "name_ko": "막단백질(PDB 구조)",
+   "groups": [
+    "mem.plasma_membrane_transport:proteins"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mem.plasma_membrane_transport:arrows",
+   "name_ko": "이동 방향(교육용 화살표)",
+   "groups": [
+    "mem.plasma_membrane_transport:arrows"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mem.plasma_membrane_transport:ions",
+   "name_ko": "이온(표시용 구)",
+   "groups": [
+    "mem.plasma_membrane_transport:ions"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:artery",
+   "name_ko": "근육형 동맥",
+   "groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:vein",
+   "name_ko": "정맥",
+   "groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:arteriole",
+   "name_ko": "세동맥",
+   "groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.vessel_walls:venule",
+   "name_ko": "세정맥",
+   "groups": [
+    "fu.vessel_walls:venule"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.synapse:pre",
+   "name_ko": "시냅스전",
+   "groups": [
+    "fu.synapse:pre"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.synapse:cleft",
+   "name_ko": "시냅스 틈",
+   "groups": [
+    "fu.synapse:cleft"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.synapse:post",
+   "name_ko": "시냅스후",
+   "groups": [
+    "fu.synapse:post"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.blood_brain_barrier:vessel",
+   "name_ko": "모세혈관 벽(내피·치밀결합·바닥막)",
+   "groups": [
+    "fu.blood_brain_barrier:vessel"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.blood_brain_barrier:glia",
+   "name_ko": "신경아교세포",
+   "groups": [
+    "fu.blood_brain_barrier:glia"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "fu.blood_brain_barrier:neurons",
+   "name_ko": "뉴런",
+   "groups": [
+    "fu.blood_brain_barrier:neurons"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.acetylcholinesterase:ribbon",
+   "name_ko": "주사슬(리본)",
+   "groups": [
+    "mol.acetylcholinesterase:ribbon"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.acetylcholinesterase:spacefill",
+   "name_ko": "원자(공간 채움)",
+   "groups": [
+    "mol.acetylcholinesterase:spacefill"
+   ],
+   "visible": false,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.acetylcholinesterase:ligands",
+   "name_ko": "결합 분자",
+   "groups": [
+    "mol.acetylcholinesterase:ligands"
+   ],
+   "visible": true,
+   "opacity": 1.0
+  },
+  {
+   "id": "mol.acetylcholinesterase:surface",
+   "name_ko": "분자 표면(근사)",
+   "groups": [
+    "mol.acetylcholinesterase:surface"
+   ],
+   "visible": true,
+   "opacity": 0.5
+  }
+ ],
+ "default_camera": {
+  "position": [
+   0,
+   0.5,
+   7.5
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40
+ },
+ "views": [
+  {
+   "id": "whole",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  },
+  {
+   "id": "heart",
+   "name_ko": "전체",
+   "targets": "loaded",
+   "direction": "front"
+  }
+ ],
+ "directions": [
+  {
+   "id": "front",
+   "name_ko": "앞"
+  },
+  {
+   "id": "back",
+   "name_ko": "뒤"
+  },
+  {
+   "id": "left",
+   "name_ko": "왼쪽"
+  },
+  {
+   "id": "right",
+   "name_ko": "오른쪽"
+  },
+  {
+   "id": "top",
+   "name_ko": "위"
+  },
+  {
+   "id": "iso",
+   "name_ko": "사선"
+  }
+ ],
+ "labels": {
+  "default_mode": "ko",
+  "default_scope": "major",
+  "major": []
+ }
+}

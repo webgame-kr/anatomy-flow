@@ -2570,8 +2570,8 @@
    "name_en": "penicillin-binding proteins",
    "target_type": "enzyme",
    "organism_scope": "microbial",
-   "model": null,
-   "model_status": "MISSING",
+   "model": "mic.gram_positive_coccus",
+   "model_status": "CONCEPTUAL_MODEL",
    "drugs": [
     "drug.amoxicillin",
     "drug.ampicillin",
@@ -2619,8 +2619,8 @@
    "name_en": "cell wall synthesis",
    "target_type": "other",
    "organism_scope": "microbial",
-   "model": null,
-   "model_status": "MISSING",
+   "model": "mic.gram_positive_coccus",
+   "model_status": "CONCEPTUAL_MODEL",
    "drugs": [
     "drug.amoxicillin_clavulanate",
     "drug.ampicillin_sulbactam",
@@ -2664,7 +2664,7 @@
    "name_en": "bacterial 50S subunit",
    "target_type": "other",
    "organism_scope": "microbial",
-   "model": "org.ribosome",
+   "model": "mic.gram_negative_bacillus",
    "model_status": "CONCEPTUAL_MODEL",
    "drugs": [
     "drug.azithromycin",
@@ -2703,7 +2703,7 @@
    "name_en": "bacterial 30S subunit",
    "target_type": "other",
    "organism_scope": "microbial",
-   "model": "org.ribosome",
+   "model": "mic.gram_negative_bacillus",
    "model_status": "CONCEPTUAL_MODEL",
    "drugs": [
     "drug.amikacin",

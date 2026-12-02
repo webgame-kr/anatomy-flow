@@ -57,3 +57,27 @@
 | 반복 뒤 GPU 자원 | 증가 0 | 24개 × 3회 |
 
 원인은 모형 22개를 하나씩 받고 그 뒤에 Python을 시작한 것이었다. 지금은 여섯 개까지 함께 받고 Python도 먼저 시작한다. 휴대전화 FPS는 NOT TESTED.
+
+
+## STEP 08 새 단원 9개 (2026-12-02)
+
+개발 PC, 헤드리스 Edge(GPU 옵션 없이 실행), 서버는 로컬 `python -m http.server`. 첫 화면이 `window.__play` 준비까지 걸린 시간만 쟀다. FPS·프레임 시간·Draw Call은 이번에 재지 않았다(NOT TESTED). 휴대전화 성능이 아니다.
+
+| 단원 | 폭 | 준비까지(ms) | 콘솔 오류 |
+|---|---|---|---|
+| rx.pharmacokinetics | 1300 | 3812 | 0 |
+| rx.cns | 1300 | 2638 | 0 |
+| rx.cardiovascular | 1300 | 5786 | 0 |
+| rx.respiratory_gi | 1300 | 4529 | 0 |
+| rx.endocrine | 1300 | 3186 | 0 |
+| rx.anticancer | 1300 | 1900 | 0 |
+| mi.microbes | 1300 | 3667 | 0 |
+| mi.host_defense | 1300 | 2159 | 0 |
+| rx.antimicrobial | 1300 | 3037 | 0 |
+| mi.microbes | 390 | 2673 | 0 |
+| rx.antimicrobial | 390 | 2625 | 0 |
+| rx.endocrine | 390 | 1809 | 0 |
+| mi.host_defense | 390 | 3126 | 0 |
+
+- 새 미생물 모형 5종 GLB 크기·삼각형 수는 `MICROORGANISM_ASSET_MANIFEST.json`에 있다.
+- 브라우저 봇 완주(9개)는 모두 콘솔 오류 0이었다(`tools/out/s08/run9`, 로컬).

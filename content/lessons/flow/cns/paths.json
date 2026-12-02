@@ -1,0 +1,633 @@
+{
+ "version": 1,
+ "scene_id": "flow:rx.cns",
+ "description": "교육용 이동선",
+ "marker_size": 0.012,
+ "follow": {
+  "distance": 1.0,
+  "height": 0.25,
+  "side": 0.1,
+  "smooth": 4
+ },
+ "paths": [
+  {
+   "path_id": "p.cns.1",
+   "name_ko": "나트륨 통로 → 감각 소실 순서",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/nav15",
+     "position": [
+      1.5,
+      0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/nav15",
+     "position": [
+      1.5,
+      -0.75,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.1",
+     "path_progress": 0,
+     "stop_on_arrival": false,
+     "label": "시작",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    },
+    {
+     "checkpoint_id": "cp.cns.2",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감각 소실 순서",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.2"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.2",
+   "name_ko": "감각 소실 순서 → 흡수를 늦춰 오래·안전하게",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/nav15",
+     "position": [
+      1.5,
+      -0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/arteriolemedia",
+     "position": [
+      0.0,
+      0.0,
+      1.7537
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "흡수를 늦춰 오래·안전하게",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.3",
+   "name_ko": "흡수를 늦춰 오래·안전하게 → 전신마취 세 요소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/arteriolemedia",
+     "position": [
+      0.0,
+      0.0,
+      1.7537
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/presynaptic_terminal",
+     "position": [
+      -0.0,
+      1.3,
+      0.7592
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.4",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "전신마취 세 요소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.4"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.4",
+   "name_ko": "전신마취 세 요소 → propofol은 진통 작용이 없다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/presynaptic_terminal",
+     "position": [
+      -0.0,
+      1.3,
+      0.7592
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_membrane",
+     "position": [
+      0.0,
+      -0.375,
+      0.9625
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.5",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "propofol은 진통 작용이 없다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.5"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.5",
+   "name_ko": "propofol은 진통 작용이 없다 → 티라민이 분해되지 않는다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_membrane",
+     "position": [
+      0.0,
+      -0.375,
+      0.9625
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/presynaptic_terminal",
+     "position": [
+      -0.0,
+      1.3,
+      0.7592
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "티라민이 분해되지 않는다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.6",
+   "name_ko": "티라민이 분해되지 않는다 → 재흡수",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/presynaptic_terminal",
+     "position": [
+      -0.0,
+      1.3,
+      0.7592
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/synaptic_cleft",
+     "position": [
+      0.0,
+      0.025,
+      0.7875
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "재흡수",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.7",
+   "name_ko": "재흡수 → d2",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/synaptic_cleft",
+     "position": [
+      0.0,
+      0.025,
+      0.7875
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_density",
+     "position": [
+      0.0,
+      -0.0375,
+      0.3325
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "d2",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.8",
+   "name_ko": "d2 → 지연이상운동증",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_density",
+     "position": [
+      0.0,
+      -0.0375,
+      0.3325
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_membrane",
+     "position": [
+      0.0,
+      -0.375,
+      0.9625
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "지연이상운동증",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.9",
+   "name_ko": "지연이상운동증 → 무과립구증",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_membrane",
+     "position": [
+      0.0,
+      -0.375,
+      0.9625
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_density",
+     "position": [
+      0.0,
+      -0.0375,
+      0.3325
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "무과립구증",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.10",
+   "name_ko": "무과립구증 → 항뇌전증약 작용",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_density",
+     "position": [
+      0.0,
+      -0.0375,
+      0.3325
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/nav15",
+     "position": [
+      1.5,
+      0.75,
+      -0.0
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "항뇌전증약 작용",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.11",
+   "name_ko": "항뇌전증약 작용 → 말초 분해를 막아 뇌로",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mem-plasma-membrane-transport/nav15",
+     "position": [
+      1.5,
+      0.75,
+      -0.0
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/endothelial_cells",
+     "position": [
+      0.0,
+      0.0,
+      0.5017
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "말초 분해를 막아 뇌로",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.12",
+   "name_ko": "말초 분해를 막아 뇌로 → 항콜린 약물은 피한다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-blood-brain-barrier/endothelial_cells",
+     "position": [
+      0.0,
+      0.0,
+      0.5017
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-acetylcholinesterase/molacetylcholinesteraseligands",
+     "position": [
+      0.0364,
+      -1.5597,
+      0.6529
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "항콜린 약물은 피한다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.13",
+   "name_ko": "항콜린 약물은 피한다 → 호흡 억제",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-acetylcholinesterase/molacetylcholinesteraseligands",
+     "position": [
+      0.0364,
+      -1.5597,
+      0.6529
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_membrane",
+     "position": [
+      0.0,
+      -0.375,
+      0.9625
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "호흡 억제",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cns.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cns.14",
+   "name_ko": "호흡 억제 → ACETAMINOPHEN",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-synapse/postsynaptic_membrane",
+     "position": [
+      0.0,
+      -0.375,
+      0.9625
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/arteryintima",
+     "position": [
+      0.0,
+      0.0,
+      0.448
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cns.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "ACETAMINOPHEN",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다."
+  }
+ ]
+}

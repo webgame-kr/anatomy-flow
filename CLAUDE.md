@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합), 07-B(Scientific Immersion 통합 디자인·사용성·평가 설정), STEP 07 FINAL(기전별 HUD·병렬 불러오기·이어하기·복습 이력·확장성 시험)까지 끝났다. 다음은 STEP 08 콘텐츠 확장이며 UI·엔진은 안정적으로 유지한다. 콘텐츠 확장은 사용자의 플레이 피드백을 받은 뒤에 시작한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합), 07-B(Scientific Immersion 통합 디자인·사용성·평가 설정), STEP 07 FINAL(기전별 HUD·병렬 불러오기·이어하기·복습 이력·확장성 시험)까지 끝났다. STEP 08(약리학·미생물학 콘텐츠, 강의자료 기준)도 끝났다(`docs/development/STEP_08_PHARMACOLOGY_MICROBIOLOGY_REPORT.md`). UI·엔진은 안정적으로 유지한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -598,3 +598,17 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **글꼴:** `assets/fonts/`(Pretendard 한글 서브셋, IBM Plex Mono 400·500·600, OFL, `assets/licenses/fonts.md`). 외부 CDN에서 불러오지 않는다.
 - **결정(사용자):** 질문 글자 21px(`--fs-21`), 왼쪽 메뉴 72px(`--rail`, 펼침 208px).
 - **학습 질문판(갈림길, 2026-12-02):** 갈래가 둘 이상이면 갈래 탭 한 줄 + 고른 갈래 질문 하나만(`gameplay-ui.js` `renderBranch`). 답 줄·입력 일치 강조·자동 탭 선택은 가이드 모드에서만. 도움말은 [힌트]를 눌렀을 때만. 질문판 높이는 데스크톱 화면의 25%, 모바일 240px 이하.
+
+## 약리학·미생물학 콘텐츠 (STEP 08, 2026-12-02)
+- **분모는 받은 강의자료다:** 약리 강의자료 9개(R.P1·P2·P3·P5·P6·P7·P9·P10·P13)와 수용체 표(R.PA), 미생물 강의자료 2개(R.MI 11주차, R.M 12주차). 교재·전사본은 없다. 교재가 들어오면 범위를 다시 센다. 기록은 `docs/development/STEP_08_PROGRESS.md`.
+- **Registry 생성기:** `python tools/content/pharm/make_step08_registries.py`(비공개 추출본이 있어야 돈다) → `DRUG_REGISTRY`·`DRUG_TARGET_REGISTRY`·`RECEPTOR_REGISTRY`·`MICROORGANISM_REGISTRY`·`ANTIMICROBIAL_MECHANISM_REGISTRY`·`PHARMACOLOGY_MECHANISM_GRAPH`·인벤토리 CSV. 직접 고치지 않는다. 단원에 쓴 약물은 `IN_LESSON`, 미생물 → 계열 모형은 `CLASS_MODEL`에 적는다.
+- **공개하지 않는 것:** 부작용·금기·상호작용·간호 목록, 상품명, 원문 문장(개수만 공개). 용량·투여 간격은 콘텐츠에 넣지 않는다.
+- **교수님 강조:** 전사본이 없으므로 0건이다. 슬라이드 별표·반복 등장은 따로 세고 강조로 적지 않는다.
+- **미생물 모형:** `tools/blender/micro/microbes.py`(bacterium·virus·yeast 원형) + `cell_specs.json`의 `mic.*` → `python tools/anatomy/micro_build.py --kinds cells --only "^mic\."` → `make_micro_scenes` → `make_micro_catalog` → `make_asset_manifest` → `tools/content/pharm/make_microbe_manifest.py`.
+  - PROCEDURAL_CONCEPTUAL이고 형태·염색 계열의 대표다. 특정 종 모형이라고 쓰지 않는다. 크기·두께·개수는 근사다.
+  - 자료에 성분 설명이 없는 구조(항산성균 세포벽 등)는 만들지 않는다.
+  - 배양·배지·실험 절차·병원성 강화·내성 유도·유전자 조작은 다루지 않는다.
+- **리보솜:** 세균 50S/30S 문제는 세균 모형의 70S 리보솜만 가리킨다. 진핵 `org.ribosome`을 쓰지 않는다.
+- **구조 고르기 대상:** 반복(인스턴스) 노드는 대상이 될 수 없다(`org.cytoskeleton.microtubule`, `org.nucleus.nuclear_pores`, 단위 장면의 `cells_*`). 검사 오류 "반복 구조라 위치를 정할 수 없음"이 나면 대상을 바꾼다.
+- **보고서:** `python tools/content/pharm/make_step08_reports.py --leaks <건수 JSON>`(문제 검증·약리/미생물 범위·항균제 검증·필요 모형·게임 동기화). 브라우저·성능·회귀 보고서는 실제 실행 결과만 손으로 적는다.
+- **시험:** `ux-scenarios` A의 과목 목록 수는 `index.json`에서 센다(콘텐츠가 늘어도 시험을 고치지 않는다).

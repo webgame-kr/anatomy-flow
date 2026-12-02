@@ -3066,6 +3066,185 @@
    "asset_url": "assets/anatomy/micro/cells/cell.g_cell.glb",
    "model_origin": "PROCEDURAL_CONCEPTUAL",
    "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "mic.gram_positive_coccus",
+   "name_ko": "그람양성 알균(개념)",
+   "name_en": "Gram-positive coccus (concept)",
+   "group": "microbe",
+   "archetype": "bacterium",
+   "size_um": 1.0,
+   "params": {
+    "shape": "coccus",
+    "r": 0.5,
+    "gram": "pos",
+    "capsule": true,
+    "plasmid": true,
+    "ribosomes": 55
+   },
+   "features": [
+    "원핵세포: 핵막 없는 핵양체, 막으로 싸인 세포소기관 없음",
+    "두꺼운 펩티도글리칸 세포벽, 외막 없음",
+    "리보솜 70S",
+    "협막은 일부 세균에만 있음(표시용)",
+    "대부분의 알균은 편모가 없음",
+    "교육용 개념 모형: 실제 종의 크기·두께 비율이 아님"
+   ],
+   "parts": [
+    "membrane",
+    "cell_wall",
+    "capsule",
+    "nucleoid",
+    "ribosomes_70s",
+    "plasmid"
+   ],
+   "has_nucleus": false,
+   "has_mitochondria": false,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "mic.gram_negative_bacillus",
+   "name_ko": "그람음성 막대균(개념)",
+   "name_en": "Gram-negative bacillus (concept)",
+   "group": "microbe",
+   "archetype": "bacterium",
+   "size_um": 2.0,
+   "params": {
+    "shape": "rod",
+    "r": 0.4,
+    "L": 2.0,
+    "gram": "neg",
+    "plasmid": true,
+    "flagella": 3,
+    "pili": 22,
+    "ribosomes": 70
+   },
+   "features": [
+    "원핵세포: 핵막 없는 핵양체",
+    "얇은 펩티도글리칸 세포벽 + 바깥 외막(지질다당질 = 내독소)",
+    "리보솜 70S, 플라스미드(내성 유전자 전달)",
+    "편모·선모(선모는 주로 그람음성균)",
+    "교육용 개념 모형: 실제 종의 크기·두께 비율이 아님"
+   ],
+   "parts": [
+    "membrane",
+    "cell_wall",
+    "outer_membrane",
+    "nucleoid",
+    "ribosomes_70s",
+    "plasmid",
+    "bact_flagellum",
+    "pili"
+   ],
+   "has_nucleus": false,
+   "has_mitochondria": false,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "mic.enveloped_virus",
+   "name_ko": "외피 바이러스(개념)",
+   "name_en": "Enveloped virus (concept)",
+   "group": "microbe",
+   "archetype": "virus",
+   "size_um": 0.12,
+   "params": {
+    "r": 0.06,
+    "envelope": true,
+    "spikes": 42
+   },
+   "features": [
+    "세포가 아닌 입자: 핵산(DNA 또는 RNA) + 단백질 캡시드",
+    "외피는 숙주세포막에서 온 지질이중층, 스파이크는 표면 당단백질(숙주 부착)",
+    "리보솜·대사효소 없음, 항생제에 반응하지 않음",
+    "교육용 개념 모형: 캡시드 모양은 정이십면체 근사"
+   ],
+   "parts": [
+    "capsid",
+    "genome",
+    "envelope",
+    "spikes"
+   ],
+   "has_nucleus": false,
+   "has_mitochondria": false,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/mic.enveloped_virus.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "mic.nonenveloped_virus",
+   "name_ko": "외피 없는 바이러스(개념)",
+   "name_en": "Non-enveloped virus (concept)",
+   "group": "microbe",
+   "archetype": "virus",
+   "size_um": 0.06,
+   "params": {
+    "r": 0.03,
+    "envelope": false
+   },
+   "features": [
+    "핵산 + 캡시드(뉴클레오캡시드)만 있음",
+    "리보솜·대사효소 없음",
+    "교육용 개념 모형: 캡시드 모양은 정이십면체 근사"
+   ],
+   "parts": [
+    "capsid",
+    "genome"
+   ],
+   "has_nucleus": false,
+   "has_mitochondria": false,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/mic.nonenveloped_virus.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
+  },
+  {
+   "id": "mic.yeast",
+   "name_ko": "효모형 진균(개념)",
+   "name_en": "Yeast-form fungus (concept)",
+   "group": "microbe",
+   "archetype": "yeast",
+   "size_um": 5.0,
+   "params": {
+    "r": 2.5
+   },
+   "features": [
+    "진핵세포: 핵막 있는 핵, 미토콘드리아, 리보솜 80S",
+    "세포벽(chitin·β-glucan), 세포막(ergosterol)",
+    "출아로 번식(단세포 효모형)",
+    "교육용 개념 모형: 실제 종의 크기 비율이 아님"
+   ],
+   "parts": [
+    "membrane",
+    "fungal_cell_wall",
+    "bud",
+    "nucleus",
+    "vacuole",
+    "mitochondria",
+    "ribosomes_80s"
+   ],
+   "has_nucleus": true,
+   "has_mitochondria": true,
+   "registry_concept_id": null,
+   "cl_id": null,
+   "used_in": [],
+   "asset_url": "assets/anatomy/micro/cells/mic.yeast.glb",
+   "model_origin": "PROCEDURAL_CONCEPTUAL",
+   "verification_status": "EXPERT_REVIEW_PENDING"
   }
  ]
 }

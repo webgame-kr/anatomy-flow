@@ -2252,6 +2252,561 @@
      "type": "mechanism"
     }
    }
+  },
+  "rx.pharmacokinetics": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "mem.plasma_membrane_transport": "body",
+    "fu.hepatic_lobule": "liver",
+    "fu.capillary_types": "forearm",
+    "fu.blood_brain_barrier": "brain",
+    "fu.nephron": "kidneys",
+    "mol.beta2_adrenergic": "lungs"
+   },
+   "asks": {
+    "n.pharmacokinetics.1": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.2": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.3": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.4": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.5": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.6": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.7": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.8": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.9": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.10": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.11": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.12": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.13": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.14": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.15": {
+     "type": "mechanism"
+    },
+    "n.pharmacokinetics.16": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "rx.cns": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "mem.plasma_membrane_transport": "body",
+    "fu.vessel_walls": "arteries",
+    "fu.synapse": "body",
+    "fu.blood_brain_barrier": "brain",
+    "mol.acetylcholinesterase": "biceps"
+   },
+   "asks": {
+    "n.cns.1": {
+     "type": "mechanism"
+    },
+    "n.cns.2": {
+     "type": "mechanism"
+    },
+    "n.cns.3": {
+     "type": "mechanism"
+    },
+    "n.cns.4": {
+     "type": "mechanism"
+    },
+    "n.cns.5": {
+     "type": "mechanism"
+    },
+    "n.cns.6": {
+     "type": "mechanism"
+    },
+    "n.cns.7": {
+     "type": "mechanism"
+    },
+    "n.cns.8": {
+     "type": "mechanism"
+    },
+    "n.cns.9": {
+     "type": "mechanism"
+    },
+    "n.cns.10": {
+     "type": "mechanism"
+    },
+    "n.cns.11": {
+     "type": "mechanism"
+    },
+    "n.cns.12": {
+     "type": "mechanism"
+    },
+    "n.cns.13": {
+     "type": "mechanism"
+    },
+    "n.cns.14": {
+     "type": "mechanism"
+    },
+    "n.cns.15": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "rx.cardiovascular": {
+   "kind": "models",
+   "system": [],
+   "start": "heart",
+   "stage_heart": true,
+   "models": {
+    "tis.cardiac_muscle": "heart",
+    "fu.vessel_walls": "arteries",
+    "mem.plasma_membrane_transport": "body",
+    "fu.hepatic_lobule": "liver",
+    "fu.atherosclerosis_stages": "arteries",
+    "cell.platelet": "arteries"
+   },
+   "asks": {
+    "n.cardiovascular.1": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.2": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.3": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.4": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.5": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.6": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.7": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.8": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.9": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.10": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.11": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.12": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.13": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.14": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.15": {
+     "type": "mechanism"
+    },
+    "n.cardiovascular.16": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "rx.respiratory_gi": {
+   "kind": "models",
+   "system": [],
+   "start": "forearm",
+   "stage_heart": true,
+   "models": {
+    "cell.mast_cell": "forearm",
+    "fu.bronchiole_wall": "lungs",
+    "mol.beta2_adrenergic": "lungs",
+    "cell.eosinophil": "lungs",
+    "cell.parietal": "stomach",
+    "fu.stomach_section": "stomach"
+   },
+   "asks": {
+    "n.respiratory_gi.1": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.2": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.3": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.4": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.5": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.6": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.7": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.8": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.9": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.10": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.11": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.12": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.13": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.14": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.15": {
+     "type": "mechanism"
+    },
+    "n.respiratory_gi.16": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "rx.anticancer": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "org.cell_overview": "body",
+    "org.nucleus": "body",
+    "org.cytoskeleton": "body",
+    "fu.bladder_section": "bladder",
+    "tis.cardiac_muscle": "heart",
+    "cell.t_lymphocyte": "body"
+   },
+   "asks": {
+    "n.anticancer.1": {
+     "type": "mechanism"
+    },
+    "n.anticancer.2": {
+     "type": "mechanism"
+    },
+    "n.anticancer.3": {
+     "type": "mechanism"
+    },
+    "n.anticancer.4": {
+     "type": "mechanism"
+    },
+    "n.anticancer.5": {
+     "type": "mechanism"
+    },
+    "n.anticancer.6": {
+     "type": "mechanism"
+    },
+    "n.anticancer.7": {
+     "type": "mechanism"
+    },
+    "n.anticancer.8": {
+     "type": "mechanism"
+    },
+    "n.anticancer.9": {
+     "type": "mechanism"
+    },
+    "n.anticancer.10": {
+     "type": "mechanism"
+    },
+    "n.anticancer.11": {
+     "type": "mechanism"
+    },
+    "n.anticancer.12": {
+     "type": "mechanism"
+    },
+    "n.anticancer.13": {
+     "type": "mechanism"
+    },
+    "n.anticancer.14": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "rx.endocrine": {
+   "kind": "models",
+   "system": [],
+   "start": "pancreas",
+   "stage_heart": true,
+   "models": {
+    "cell.pancreatic_beta": "pancreas",
+    "cell.hepatocyte": "liver",
+    "cell.proximal_tubule": "kidneys",
+    "fu.villus": "small_intestine",
+    "fu.thyroid_follicles": "thyroid"
+   },
+   "asks": {
+    "n.endocrine.1": {
+     "type": "mechanism"
+    },
+    "n.endocrine.2": {
+     "type": "mechanism"
+    },
+    "n.endocrine.3": {
+     "type": "mechanism"
+    },
+    "n.endocrine.4": {
+     "type": "mechanism"
+    },
+    "n.endocrine.5": {
+     "type": "mechanism"
+    },
+    "n.endocrine.6": {
+     "type": "mechanism"
+    },
+    "n.endocrine.7": {
+     "type": "mechanism"
+    },
+    "n.endocrine.8": {
+     "type": "mechanism"
+    },
+    "n.endocrine.9": {
+     "type": "mechanism"
+    },
+    "n.endocrine.10": {
+     "type": "mechanism"
+    },
+    "n.endocrine.11": {
+     "type": "mechanism"
+    },
+    "n.endocrine.12": {
+     "type": "mechanism"
+    },
+    "n.endocrine.13": {
+     "type": "mechanism"
+    },
+    "n.endocrine.14": {
+     "type": "mechanism"
+    },
+    "n.endocrine.15": {
+     "type": "mechanism"
+    },
+    "n.endocrine.16": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "rx.antimicrobial": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "mic.gram_positive_coccus": "body",
+    "mic.gram_negative_bacillus": "body"
+   },
+   "asks": {
+    "n.antimicrobial.1": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.2": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.3": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.4": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.5": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.6": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.7": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.8": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.9": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.10": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.11": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.12": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.13": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.14": {
+     "type": "mechanism"
+    },
+    "n.antimicrobial.15": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "mi.host_defense": {
+   "kind": "models",
+   "system": [],
+   "start": "forearm",
+   "stage_heart": true,
+   "models": {
+    "cell.neutrophil": "forearm",
+    "cell.eosinophil": "lungs",
+    "cell.macrophage": "forearm",
+    "cell.dendritic_cell": "skin",
+    "cell.nk_cell": "body",
+    "cell.t_lymphocyte": "body",
+    "cell.mast_cell": "forearm"
+   },
+   "asks": {
+    "n.host_defense.1": {
+     "type": "mechanism"
+    },
+    "n.host_defense.2": {
+     "type": "mechanism"
+    },
+    "n.host_defense.3": {
+     "type": "mechanism"
+    },
+    "n.host_defense.4": {
+     "type": "mechanism"
+    },
+    "n.host_defense.5": {
+     "type": "mechanism"
+    },
+    "n.host_defense.6": {
+     "type": "mechanism"
+    },
+    "n.host_defense.7": {
+     "type": "mechanism"
+    },
+    "n.host_defense.8": {
+     "type": "mechanism"
+    },
+    "n.host_defense.9": {
+     "type": "mechanism"
+    },
+    "n.host_defense.10": {
+     "type": "mechanism"
+    },
+    "n.host_defense.11": {
+     "type": "mechanism"
+    },
+    "n.host_defense.12": {
+     "type": "mechanism"
+    },
+    "n.host_defense.13": {
+     "type": "mechanism"
+    },
+    "n.host_defense.14": {
+     "type": "mechanism"
+    },
+    "n.host_defense.15": {
+     "type": "mechanism"
+    }
+   }
+  },
+  "mi.microbes": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "mic.gram_negative_bacillus": "body",
+    "mic.gram_positive_coccus": "body",
+    "mic.enveloped_virus": "body",
+    "mic.nonenveloped_virus": "body",
+    "mic.yeast": "body"
+   },
+   "asks": {
+    "n.microbes.1": {
+     "type": "here"
+    },
+    "n.microbes.2": {
+     "type": "here"
+    },
+    "n.microbes.3": {
+     "type": "here"
+    },
+    "n.microbes.4": {
+     "type": "here"
+    },
+    "n.microbes.5": {
+     "type": "here"
+    },
+    "n.microbes.6": {
+     "type": "here"
+    },
+    "n.microbes.7": {
+     "type": "here"
+    },
+    "n.microbes.8": {
+     "type": "here"
+    },
+    "n.microbes.9": {
+     "type": "here"
+    },
+    "n.microbes.10": {
+     "type": "here"
+    },
+    "n.microbes.11": {
+     "type": "here"
+    },
+    "n.microbes.12": {
+     "type": "here"
+    },
+    "n.microbes.13": {
+     "type": "here"
+    },
+    "n.microbes.14": {
+     "type": "here"
+    },
+    "n.microbes.15": {
+     "type": "here"
+    },
+    "n.microbes.16": {
+     "type": "here"
+    }
+   }
   }
  }
 }

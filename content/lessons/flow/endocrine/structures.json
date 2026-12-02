@@ -1,0 +1,3278 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "cell.pancreatic_beta",
+   "name_ko": "이자섬 베타세포",
+   "name_en": "pancreatic B cell",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.type_b_pancreatic_cell",
+   "anatomical_system": "endocrine",
+   "anatomical_group": "cell.pancreatic_beta:surface",
+   "layer_groups": [
+    "cell.pancreatic_beta:nucleus",
+    "cell.pancreatic_beta:organelles",
+    "cell.pancreatic_beta:specialized",
+    "cell.pancreatic_beta:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.pancreatic_beta.membrane",
+    "cell.pancreatic_beta.nucleus",
+    "cell.pancreatic_beta.nucleolus",
+    "cell.pancreatic_beta.mitochondria",
+    "cell.pancreatic_beta.granules",
+    "cell.pancreatic_beta.rough_er",
+    "cell.pancreatic_beta.ribosomes",
+    "cell.pancreatic_beta.golgi"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamembrane"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleus"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleolus"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamitochondria"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagranules"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer_ribosomes"
+    },
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 8,
+   "notes": "인슐린 분비 과립"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:surface",
+   "layer_groups": [
+    "cell.pancreatic_beta:surface"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 648,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:nucleus",
+   "layer_groups": [
+    "cell.pancreatic_beta:nucleus"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:nucleus",
+   "layer_groups": [
+    "cell.pancreatic_beta:nucleus"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betanucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betamitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 960,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.granules",
+   "name_ko": "인슐린 과립",
+   "name_en": "granules",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:specialized",
+   "layer_groups": [
+    "cell.pancreatic_beta:specialized"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagranules"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.rough_er",
+   "name_ko": "거친면소포체",
+   "name_en": "rough er",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 424,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.ribosomes",
+   "name_ko": "리보솜",
+   "name_en": "ribosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.ribosome",
+   "go_id": "GO:0005840",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betarer_ribosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 720,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.pancreatic_beta.golgi",
+   "name_ko": "골지체",
+   "name_en": "golgi",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.golgi_apparatus",
+   "go_id": "GO:0005794",
+   "anatomical_system": null,
+   "anatomical_group": "cell.pancreatic_beta:organelles",
+   "layer_groups": [
+    "cell.pancreatic_beta:organelles"
+   ],
+   "parent_id": "cell.pancreatic_beta",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-pancreatic_beta",
+     "node": "cellpancreatic_betagolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-pancreatic_beta"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 300,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte",
+   "name_ko": "간세포",
+   "name_en": "hepatocyte",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.hepatocyte",
+   "anatomical_system": "digestive",
+   "anatomical_group": "cell.hepatocyte:surface",
+   "layer_groups": [
+    "cell.hepatocyte:nucleus",
+    "cell.hepatocyte:organelles",
+    "cell.hepatocyte:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.hepatocyte.membrane",
+    "cell.hepatocyte.nucleus",
+    "cell.hepatocyte.nucleolus",
+    "cell.hepatocyte.mitochondria",
+    "cell.hepatocyte.lysosomes",
+    "cell.hepatocyte.peroxisomes",
+    "cell.hepatocyte.lipid_droplets",
+    "cell.hepatocyte.rough_er",
+    "cell.hepatocyte.ribosomes",
+    "cell.hepatocyte.golgi"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytemembrane"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytenucleus"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytenucleolus"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytemitochondria"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytelysosomes"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocyteperoxisomes"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytelipid"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocyterer"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocyterer_ribosomes"
+    },
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytegolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 10508,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 10,
+   "notes": "다면체 세포, 많은 미토콘드리아·과산화소체 · 실제로는 두핵 세포도 흔함(여기서는 한 핵)"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:surface",
+   "layer_groups": [
+    "cell.hepatocyte:surface"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytemembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 648,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:nucleus",
+   "layer_groups": [
+    "cell.hepatocyte:nucleus"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytenucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:nucleus",
+   "layer_groups": [
+    "cell.hepatocyte:nucleus"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytenucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:organelles",
+   "layer_groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytemitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 6000,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.lysosomes",
+   "name_ko": "리소좀",
+   "name_en": "lysosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lysosome",
+   "go_id": "GO:0005764",
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:organelles",
+   "layer_groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytelysosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.peroxisomes",
+   "name_ko": "과산화소체",
+   "name_en": "peroxisomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:organelles",
+   "layer_groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocyteperoxisomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 500,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.lipid_droplets",
+   "name_ko": "지방 방울",
+   "name_en": "lipid droplets",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lipid_droplet",
+   "go_id": "GO:0005811",
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:organelles",
+   "layer_groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytelipid"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 80,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.rough_er",
+   "name_ko": "거친면소포체",
+   "name_en": "rough er",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:organelles",
+   "layer_groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocyterer"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 636,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.ribosomes",
+   "name_ko": "리보솜",
+   "name_en": "ribosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.ribosome",
+   "go_id": "GO:0005840",
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:organelles",
+   "layer_groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocyterer_ribosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1080,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.hepatocyte.golgi",
+   "name_ko": "골지체",
+   "name_en": "golgi",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.golgi_apparatus",
+   "go_id": "GO:0005794",
+   "anatomical_system": null,
+   "anatomical_group": "cell.hepatocyte:organelles",
+   "layer_groups": [
+    "cell.hepatocyte:organelles"
+   ],
+   "parent_id": "cell.hepatocyte",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-hepatocyte",
+     "node": "cellhepatocytegolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-hepatocyte"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 300,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule",
+   "name_ko": "토리쪽세관(근위세관) 상피세포",
+   "name_en": "proximal tubule epithelial cell",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.epithelial_cell_of_proximal_tubule",
+   "anatomical_system": "urinary",
+   "anatomical_group": "cell.proximal_tubule:surface",
+   "layer_groups": [
+    "cell.proximal_tubule:nucleus",
+    "cell.proximal_tubule:organelles",
+    "cell.proximal_tubule:specialized",
+    "cell.proximal_tubule:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "cell.proximal_tubule.membrane",
+    "cell.proximal_tubule.nucleus",
+    "cell.proximal_tubule.nucleolus",
+    "cell.proximal_tubule.mitochondria",
+    "cell.proximal_tubule.lysosomes",
+    "cell.proximal_tubule.vesicles",
+    "cell.proximal_tubule.microvilli"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulemembrane"
+    },
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulenucleus"
+    },
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulenucleolus"
+    },
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulemitochondria"
+    },
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulelysosomes"
+    },
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulevesicles"
+    },
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulemicrovilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 9512,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": true,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "leaf_count": 7,
+   "notes": "솔가장자리(미세융모) · 바닥 쪽 많은 미토콘드리아(능동수송)"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule.membrane",
+   "name_ko": "세포막",
+   "name_en": "membrane",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.plasma_membrane",
+   "go_id": "GO:0005886",
+   "anatomical_system": null,
+   "anatomical_group": "cell.proximal_tubule:surface",
+   "layer_groups": [
+    "cell.proximal_tubule:surface"
+   ],
+   "parent_id": "cell.proximal_tubule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulemembrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 648,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule.nucleus",
+   "name_ko": "핵",
+   "name_en": "nucleus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleus",
+   "go_id": "GO:0005634",
+   "anatomical_system": null,
+   "anatomical_group": "cell.proximal_tubule:nucleus",
+   "layer_groups": [
+    "cell.proximal_tubule:nucleus"
+   ],
+   "parent_id": "cell.proximal_tubule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulenucleus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 624,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule.nucleolus",
+   "name_ko": "핵소체",
+   "name_en": "nucleolus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nucleolus",
+   "go_id": "GO:0005730",
+   "anatomical_system": null,
+   "anatomical_group": "cell.proximal_tubule:nucleus",
+   "layer_groups": [
+    "cell.proximal_tubule:nucleus"
+   ],
+   "parent_id": "cell.proximal_tubule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulenucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 440,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.proximal_tubule:organelles",
+   "layer_groups": [
+    "cell.proximal_tubule:organelles"
+   ],
+   "parent_id": "cell.proximal_tubule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulemitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5400,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule.lysosomes",
+   "name_ko": "리소좀",
+   "name_en": "lysosomes",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lysosome",
+   "go_id": "GO:0005764",
+   "anatomical_system": null,
+   "anatomical_group": "cell.proximal_tubule:organelles",
+   "layer_groups": [
+    "cell.proximal_tubule:organelles"
+   ],
+   "parent_id": "cell.proximal_tubule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulelysosomes"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule.vesicles",
+   "name_ko": "소포",
+   "name_en": "vesicles",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "cell.proximal_tubule:organelles",
+   "layer_groups": [
+    "cell.proximal_tubule:organelles"
+   ],
+   "parent_id": "cell.proximal_tubule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulevesicles"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 400,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "cell.proximal_tubule.microvilli",
+   "name_ko": "미세융모",
+   "name_en": "microvilli",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.microvillus",
+   "go_id": "GO:0005902",
+   "anatomical_system": null,
+   "anatomical_group": "cell.proximal_tubule:specialized",
+   "layer_groups": [
+    "cell.proximal_tubule:specialized"
+   ],
+   "parent_id": "cell.proximal_tubule",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-cell-proximal_tubule",
+     "node": "cellproximal_tubulemicrovilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-cell-proximal_tubule"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1800,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "CC-BY-4.0 (프로젝트 제작, 출처 표기)",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus",
+   "name_ko": "창자융모·창자샘",
+   "name_en": "intestinal villus",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.intestinal_villus",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core",
+    "fu.villus:vessels",
+    "fu.villus:nerves",
+    "fu.villus:epithelium"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.villus.lamina_0",
+    "fu.villus.lacteal_0",
+    "fu.villus.capillaries_0",
+    "fu.villus.arteriole_0",
+    "fu.villus.venule_0",
+    "fu.villus.nerve_0",
+    "fu.villus.lamina_1",
+    "fu.villus.lacteal_1",
+    "fu.villus.capillaries_1",
+    "fu.villus.arteriole_1",
+    "fu.villus.venule_1",
+    "fu.villus.nerve_1",
+    "fu.villus.lamina_2",
+    "fu.villus.lacteal_2",
+    "fu.villus.capillaries_2",
+    "fu.villus.arteriole_2",
+    "fu.villus.venule_2",
+    "fu.villus.nerve_2",
+    "fu.villus.cells_entero",
+    "fu.villus.cells_goblet",
+    "fu.villus.cells_smc",
+    "fu.villus.crypt_0",
+    "fu.villus.crypt_1",
+    "fu.villus.lymphoid_nodule",
+    "fu.villus.lymphatic_vessel",
+    "fu.villus.muscularis_mucosae",
+    "fu.villus.submucosa",
+    "fu.villus.lumen"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_lamina_propria_0"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lacteal_0"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_capillary_network_0"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_arteriole_0"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_venule_0"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_nerve_0"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_lamina_propria_1"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lacteal_1"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_capillary_network_1"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_arteriole_1"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_venule_1"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_nerve_1"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_lamina_propria_2"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lacteal_2"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_capillary_network_2"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_arteriole_2"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_venule_2"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_nerve_2"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteromembrane"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteronucleus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteronucleolus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteromicrovilli"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletmembrane"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletnucleus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletmucus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletrer"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletrer_ribosomes"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletgolgi"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcmembrane"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcnucleus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcfilaments"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "intestinal_gland_0"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "intestinal_gland_1"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lymphoid_nodule"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "submucosal_lymphatic_vessel"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "muscularis_mucosae"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "submucosa"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "intestinal_lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 12236,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 28
+  },
+  {
+   "anatomical_id": "fu.villus.lamina_0",
+   "name_ko": "창자융모 1: 고유판",
+   "name_en": "lamina 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lamina_propria",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_lamina_propria_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lacteal_0",
+   "name_ko": "창자융모 1: 암죽관(지질 → 암죽미립 → 림프)",
+   "name_en": "lacteal 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lacteal",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lacteal_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 44,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.capillaries_0",
+   "name_ko": "창자융모 1: 모세혈관그물(단당류·아미노산 → 혈액)",
+   "name_en": "capillaries 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_capillary_network_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 696,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.arteriole_0",
+   "name_ko": "창자융모 1: 세동맥",
+   "name_en": "arteriole 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_arteriole_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.venule_0",
+   "name_ko": "창자융모 1: 세정맥",
+   "name_en": "venule 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.venule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_venule_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.nerve_0",
+   "name_ko": "창자융모 1: 신경",
+   "name_en": "nerve 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nerve_fiber",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:nerves",
+   "layer_groups": [
+    "fu.villus:nerves"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_nerve_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 204,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lamina_1",
+   "name_ko": "창자융모 2: 고유판",
+   "name_en": "lamina 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lamina_propria",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_lamina_propria_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lacteal_1",
+   "name_ko": "창자융모 2: 암죽관(지질 → 암죽미립 → 림프)",
+   "name_en": "lacteal 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lacteal",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lacteal_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 44,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.capillaries_1",
+   "name_ko": "창자융모 2: 모세혈관그물(단당류·아미노산 → 혈액)",
+   "name_en": "capillaries 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_capillary_network_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 696,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.arteriole_1",
+   "name_ko": "창자융모 2: 세동맥",
+   "name_en": "arteriole 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_arteriole_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.venule_1",
+   "name_ko": "창자융모 2: 세정맥",
+   "name_en": "venule 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.venule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_venule_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.nerve_1",
+   "name_ko": "창자융모 2: 신경",
+   "name_en": "nerve 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nerve_fiber",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:nerves",
+   "layer_groups": [
+    "fu.villus:nerves"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_nerve_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 204,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lamina_2",
+   "name_ko": "창자융모 3: 고유판",
+   "name_en": "lamina 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lamina_propria",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_lamina_propria_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 92,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lacteal_2",
+   "name_ko": "창자융모 3: 암죽관(지질 → 암죽미립 → 림프)",
+   "name_en": "lacteal 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lacteal",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lacteal_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 44,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.capillaries_2",
+   "name_ko": "창자융모 3: 모세혈관그물(단당류·아미노산 → 혈액)",
+   "name_en": "capillaries 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_capillary_network_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 696,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.arteriole_2",
+   "name_ko": "창자융모 3: 세동맥",
+   "name_en": "arteriole 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.arteriole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_arteriole_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.venule_2",
+   "name_ko": "창자융모 3: 세정맥",
+   "name_en": "venule 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.venule",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_venule_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.nerve_2",
+   "name_ko": "창자융모 3: 신경",
+   "name_en": "nerve 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.nerve_fiber",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:nerves",
+   "layer_groups": [
+    "fu.villus:nerves"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "villus_nerve_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 204,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.cells_entero",
+   "name_ko": "상피세포(흡수세포, 솔가장자리)",
+   "name_en": "enterocyte (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:epithelium",
+   "layer_groups": [
+    "fu.villus:epithelium"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteromembrane"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteronucleus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteronucleolus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusenteromicrovilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3112,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 738개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.enterocyte"
+  },
+  {
+   "anatomical_id": "fu.villus.cells_goblet",
+   "name_ko": "술잔세포",
+   "name_en": "goblet cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:epithelium",
+   "layer_groups": [
+    "fu.villus:epithelium"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletmembrane"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletnucleus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletmucus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletrer"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletrer_ribosomes"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillusgobletgolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2888,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 126개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.goblet"
+  },
+  {
+   "anatomical_id": "fu.villus.cells_smc",
+   "name_ko": "민무늬근육세포(창자융모 속)",
+   "name_en": "smooth muscle cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcmembrane"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcnucleus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "arrfuvillussmcfilaments"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1976,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 15개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.smooth_muscle"
+  },
+  {
+   "anatomical_id": "fu.villus.crypt_0",
+   "name_ko": "창자샘",
+   "name_en": "crypt 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.intestinal_gland",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "intestinal_gland_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 76,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.crypt_1",
+   "name_ko": "창자샘",
+   "name_en": "crypt 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.intestinal_gland",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "intestinal_gland_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 76,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lymphoid_nodule",
+   "name_ko": "림프소절",
+   "name_en": "lymphoid nodule",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "lymphoid_nodule"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 324,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lymphatic_vessel",
+   "name_ko": "림프관(암죽관에서 이어짐)",
+   "name_en": "lymphatic vessel",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lymphatic_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:vessels",
+   "layer_groups": [
+    "fu.villus:vessels"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "submucosal_lymphatic_vessel"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.muscularis_mucosae",
+   "name_ko": "점막근육판",
+   "name_en": "muscularis mucosae",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.muscularis_mucosa",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "muscularis_mucosae"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 192,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.submucosa",
+   "name_ko": "점막밑층(일부)",
+   "name_en": "submucosa",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.submucosa",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "submucosa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 192,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.villus.lumen",
+   "name_ko": "창자 내강",
+   "name_en": "lumen",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lumen_of_intestine",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.villus:core",
+   "layer_groups": [
+    "fu.villus:core"
+   ],
+   "parent_id": "fu.villus",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-villus",
+     "node": "intestinal_lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-villus"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 96,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles",
+   "name_ko": "갑상샘소포",
+   "name_en": "thyroid follicles",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles",
+    "fu.thyroid_follicles:cells",
+    "fu.thyroid_follicles:vessels"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.thyroid_follicles.cells_fc0",
+    "fu.thyroid_follicles.colloid_0",
+    "fu.thyroid_follicles.cells_fc1",
+    "fu.thyroid_follicles.colloid_1",
+    "fu.thyroid_follicles.cells_fc2",
+    "fu.thyroid_follicles.colloid_2",
+    "fu.thyroid_follicles.cells_fc3",
+    "fu.thyroid_follicles.colloid_3",
+    "fu.thyroid_follicles.cells_fc4",
+    "fu.thyroid_follicles.colloid_4",
+    "fu.thyroid_follicles.cells_parafollicular",
+    "fu.thyroid_follicles.capillaries"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_0"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_1"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_2"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_3"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4microvilli"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_4"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularmembrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "thyroid_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20284,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 12
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc0",
+   "name_ko": "갑상샘소포세포",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc0microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_0",
+   "name_ko": "콜로이드(티로글로불린 저장)",
+   "name_en": "colloid 0",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_0"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc1",
+   "name_ko": "갑상샘소포세포 (2)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc1microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_1",
+   "name_ko": "콜로이드 2",
+   "name_en": "colloid 1",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_1"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc2",
+   "name_ko": "갑상샘소포세포 (3)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc2microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_2",
+   "name_ko": "콜로이드 3",
+   "name_en": "colloid 2",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_2"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc3",
+   "name_ko": "갑상샘소포세포 (4)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc3microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_3",
+   "name_ko": "콜로이드 4",
+   "name_en": "colloid 3",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_3"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_fc4",
+   "name_ko": "갑상샘소포세포 (5)",
+   "name_en": "thyroid follicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4membrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4nucleolus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4vesicles"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesfc4microvilli"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2312,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 70개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.thyroid_follicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.colloid_4",
+   "name_ko": "콜로이드 5",
+   "name_en": "colloid 4",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.colloid_of_thyroid_follicle",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:follicles",
+   "layer_groups": [
+    "fu.thyroid_follicles:follicles"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "colloid_4"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.cells_parafollicular",
+   "name_ko": "소포곁세포(C세포, 칼시토닌)",
+   "name_en": "parafollicular cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:cells",
+   "layer_groups": [
+    "fu.thyroid_follicles:cells"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularmembrane"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleus"
+    },
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "arrfuthyroid_folliclesparafollicularnucleolus"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1904,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 3개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.parafollicular"
+  },
+  {
+   "anatomical_id": "fu.thyroid_follicles.capillaries",
+   "name_ko": "모세혈관",
+   "name_en": "capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.thyroid_follicles:vessels",
+   "layer_groups": [
+    "fu.thyroid_follicles:vessels"
+   ],
+   "parent_id": "fu.thyroid_follicles",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-thyroid-follicles",
+     "node": "thyroid_capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-thyroid-follicles"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4400,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}
