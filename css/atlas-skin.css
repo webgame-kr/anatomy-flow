@@ -25,7 +25,7 @@ body.explorer .ex-side { transition: none; }
 .at-back { position: absolute; left: 28px; top: 40px; z-index: 5; background: rgba(16, 21, 27, .72) !important; color: var(--d-text) !important; border: 1px solid rgba(145, 161, 170, .4) !important; min-height: 34px; padding: 4px 12px; font-size: 13px; } .at-back[hidden] { display: none; }
 .crumbs { left: 28px; }
 @media (max-width: 900px) { .at-back { left: 8px; top: 34px; min-height: 40px; } .crumbs { left: 8px; } }
-@media (max-width: 700px) { body.explorer.has-rail { padding-bottom: calc(52px + env(safe-area-inset-bottom)); } .ex-side { border-radius: 8px 8px 0 0; } }
+@media (max-width: 700px) { body.explorer.has-rail { padding-bottom: calc(56px + env(safe-area-inset-bottom)); } .ex-side { border-radius: 8px 8px 0 0; } }
 .ex-side .lt-tabs button { border-radius: 0; }
 @media (min-width: 701px) and (max-width: 900px) { .ex-side.left { left: 0; } }
 body.atlas .fatal { background: var(--c-bg); color: var(--c-text); z-index: 9; } body.atlas .fatal a { color: var(--c-primary); }
@@ -187,3 +187,4 @@ body.atlas.explorer .at-toolbar:not(.adv-open) button.adv, body.atlas.explorer .
   body.atlas.explorer .crumbs { max-width: calc(100% - 90px); top: 8px; left: 8px; }
   body.atlas.explorer .mode-banner { left: 8px; top: 48px; max-width: calc(100% - 16px); font-size: 12px; }
 }
+@media (max-width: 700px) { body.atlas.explorer .at-top :is(.only-mobile, .ex-actions > button) { min-width: 44px; min-height: 44px; } body.atlas.explorer .at-search input { height: 44px; } }

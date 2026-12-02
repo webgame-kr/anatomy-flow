@@ -597,3 +597,4 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **토큰:** 기획서 이름(`--accent`, `--d-hud`, `--fs-21`, `--font-mono` …)은 `css/tokens.css`에 있다. 기존 이름(`--c-*`, `--b-*`)은 남겨 두고, 새 CSS는 기획서 이름만 쓴다. 경로는 기획서의 `src/styles/`가 아니라 기존 `css/`를 쓴다.
 - **글꼴:** `assets/fonts/`(Pretendard 한글 서브셋, IBM Plex Mono 400·500·600, OFL, `assets/licenses/fonts.md`). 외부 CDN에서 불러오지 않는다.
 - **결정(사용자):** 질문 글자 21px(`--fs-21`), 왼쪽 메뉴 72px(`--rail`, 펼침 208px).
+- **학습 질문판(갈림길, 2026-12-02):** 갈래가 둘 이상이면 갈래 탭 한 줄 + 고른 갈래 질문 하나만(`gameplay-ui.js` `renderBranch`). 답 줄·입력 일치 강조·자동 탭 선택은 가이드 모드에서만. 도움말은 [힌트]를 눌렀을 때만. 질문판 높이는 데스크톱 화면의 25%, 모바일 240px 이하.

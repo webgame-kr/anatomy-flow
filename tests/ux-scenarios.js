@@ -25,8 +25,8 @@ export async function run({ only = 'ABCDEFGHI', onStep = null } = {}) {
   const T = {
     async A() {
       await open('index.html?reset=1#/home');
-      ok('첫 방문 시작점 세 가지', await until(() => d().querySelectorAll('.begin a').length === 3, 8000));
-      click([...d().querySelectorAll('.subs a')].find((a) => a.textContent.includes('생리학')));
+      ok('첫 방문 시작점 세 가지', await until(() => d().querySelectorAll('.v3-home .h-pri, .v3-home .h-sec, .v3-home .h-atlas').length === 3, 8000));   // V3: 시작하기 · 기전 목록 · Atlas
+      click([...d().querySelectorAll('.h-subs a')].find((a) => a.textContent.includes('생리학')));
       ok('과목 목록', await until(() => d().querySelectorAll('#ls .item').length === 18, 6000), d().querySelectorAll('#ls .item').length);
       ok('장면 종류 표시', d().querySelectorAll('#ls .sc-body').length >= 4 && d().querySelectorAll('#ls .sc-models').length >= 1);
       click([...d().querySelectorAll('#ls .item')].find((a) => a.textContent.includes('압력수용체')));
@@ -37,8 +37,8 @@ export async function run({ only = 'ABCDEFGHI', onStep = null } = {}) {
       ok('고른 모드', w().__play.mode.id === 'memory');
       ok('입력창 초점', d().activeElement === $('answer') || !w().matchMedia('(pointer: fine)').matches);
       ok('나가기 → 상세', $('pl-back').getAttribute('href').includes('cv.baroreflex'));
-      click('#pl-back'); await loaded(/index\.html/); await until(() => d().querySelector('.crumb a'));
-      click('.crumb a'); ok('목록으로 돌아오면 고른 과목이 남음', await until(() => d().querySelector('[role=tab][aria-selected=true]') && d().querySelector('[role=tab][aria-selected=true]').textContent === '생리학', 6000));
+      click('#pl-back'); await loaded(/index\.html/); await until(() => d().querySelector('.d-crumb a'));
+      click('.d-crumb a'); ok('목록으로 돌아오면 고른 과목이 남음', await until(() => d().querySelector('.l-chips [role=tab][aria-selected=true]') && d().querySelector('.l-chips [role=tab][aria-selected=true]').textContent === '생리학', 6000));
     },
     async B() {
       await open('explorer.html'); ok('Atlas 준비', await until(() => d().body.dataset.ready === '1', 90000));
@@ -96,12 +96,12 @@ export async function run({ only = 'ABCDEFGHI', onStep = null } = {}) {
       await open('play.html?lesson=mx.lymph&mode=guide&pace=simple&autostart=1&reset=1'); await until(waiting, 60000); w().nfEval.speed(6);
       await w().nfEval.answer('틀린 답'); await w().nfEval.finish();
       ok('결과', await until(() => !$('ov-done').hidden)); const txt = $('ov-done').innerText;
-      ok('실제 기록(오답 1)', /오답 횟수\s*1/.test(txt), txt.slice(0, 120));
+      ok('실제 기록(오답 1)', /오답\s*1\s*회/.test(txt), txt.slice(0, 120));
       ok('핵심 행동', /오답만 다시 풀기/.test(txt) && /콘텐츠 목록/.test(txt) && /처음부터 다시/.test(txt));
       click([...$('ov-done').querySelectorAll('button')].find((b) => /오답만 다시/.test(b.textContent)));
       ok('오답 복습', await until(() => !$('ov-review').hidden, 8000));
       await open('index.html#/wrong'); ok('오답 노트', await until(() => d().querySelector('#app input[type=checkbox]'), 8000));
-      await open('index.html#/lesson/cv.raas'); const a = await until(() => d().querySelector('.links a'), 8000); ok('관련 구조 링크', !!a); click(a); await loaded(/explorer/); ok('구조 보기', await until(() => d().body.dataset.ready === '1' && w().__nfx.manager.selected, 90000));
+      await open('index.html#/lesson/cv.raas'); const a = await until(() => d().querySelector('.d-chips a'), 8000); ok('관련 구조 링크', !!a); click(a); await loaded(/explorer/); ok('구조 보기', await until(() => d().body.dataset.ready === '1' && w().__nfx.manager.selected, 90000));
     },
     async F() {
       await open('index.html#/library', 390, 844); await until(() => d().querySelector('#ls .item'));

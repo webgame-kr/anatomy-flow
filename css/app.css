@@ -403,3 +403,8 @@ body.app .ui-btn-primary, body.app .ui-btn-primary:hover { color: var(--u-on-acc
   .nf-bottom a[aria-current] { color: var(--accent); font-weight: 650; }
   .nf-bottom a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 }
+@media (max-width: 760px) {
+  .v3-lib .l-sel select { height: 44px; }
+  .v3-det .d-chips a { height: 44px; }
+  .v3-home .h-lk, .v3-det .d-crumb a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
+}

@@ -163,3 +163,10 @@
 
 @media (prefers-reduced-motion: reduce) { .ui-progress > span > i, .ui-switch .ui-track, .ui-switch .ui-track::after { transition: none; } }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* 휴대전화 폭: 누르는 대상 44px 이상 (데스크톱은 시안 크기 유지) */
+@media (max-width: 760px) {
+  .ui-seg button { height: 44px; }
+  .ui-chip { height: 44px; border-radius: 22px; }
+  .ui-btn.xs, .ui-btn.sm { height: 44px; }
+  .ui-btn-icon.sm, .ui-btn-icon.xs { width: 44px; height: 44px; }
+}

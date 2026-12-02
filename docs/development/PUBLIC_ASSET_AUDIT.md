@@ -13,4 +13,4 @@
 
 - 정적 사이트의 파일은 주소를 알면 누구나 열 수 있다. 화면에서 숨기는 것은 보호가 아니므로 파일 자체를 Git에 넣지 않는다.
 - 정보 패널 문장은 자체 작성한 요약이다. 근거는 자료 별칭·쪽 번호만 적는다.
-- 공개 HTML: tests/components.html, coverage.html, evaluate.html, explorer.html, home.html, index.html, network-editor.html, play.html, prototypes/clinical/index.html, prototypes/immersive/index.html, prototypes/index.html, prototypes/modern/index.html, sandbox.html, term-review.html, tests/animation-tests.html, tests/motion-tests.html, tests/network-tests.html, tests/particle-tests.html, tests/perf-bench.html, tests/physiology-tests.html
+- 공개 HTML: coverage.html, evaluate.html, explorer.html, home.html, index.html, network-editor.html, play.html, prototypes/clinical/index.html, prototypes/immersive/index.html, prototypes/index.html, prototypes/modern/index.html, sandbox.html, term-review.html, tests/animation-tests.html, tests/components.html, tests/motion-tests.html, tests/network-tests.html, tests/particle-tests.html, tests/perf-bench.html, tests/physiology-tests.html

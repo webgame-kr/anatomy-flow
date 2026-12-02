@@ -126,17 +126,102 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
     renderCue(arriving);
     document.querySelector('.pl-typing').classList.toggle('arriving', arriving);
     const hints = new Map((game.hints || []).map((h) => [h.node, h.hint]));
-    for (const line of q.lines) {
+    // V3 질문판: 갈림길이면 갈래 탭 한 줄 + 선택한 갈래 질문 하나만. 도움말은 [힌트]를 눌렀을 때만(지금 갈래 것만)
+    const key = q.lines.map((l) => l.node).join('|');
+    if (key !== br.key) { br.key = key; br.sel = 0; br.lines = q.lines; }
+    br.lines = q.lines;
+    br.lastMany = q.lines.length > 1 ? q.lines.map((l) => l.node) : null;
+    renderBranch(q.lines);
+    q.lines.forEach((line, i) => {
       const li = el('li');
+      li.dataset.node = line.node;
+      if (q.lines.length > 1) { li.id = `q-br-${i}`; li.setAttribute('role', 'tabpanel'); li.setAttribute('aria-labelledby', `q-tab-${i}`); li.hidden = i !== br.sel; }
       li.appendChild(document.createTextNode(line.text));
-      if (line.answer) li.appendChild(el('span', 'ans', `→ ${line.answer}`));
-      if (line.tip && !hints.has(line.node)) li.appendChild(el('span', 'tip', `도움말: ${line.tip}`));
+      if (line.answer) { const a = el('span', 'ans'); a.append(el('small', 'ans-k', '답'), el('b', 'ans-v', line.answer)); li.appendChild(a); }
       if (line.seen) li.appendChild(el('span', 'vs', '다시 방문'));
       if (hints.has(line.node)) li.appendChild(el('span', 'hint', `힌트: ${hints.get(line.node)}`));
       box.appendChild(li);
-    }
+    });
+    $('q-title').textContent = '';
     panel.render(v.candidates);
+    matchTyped();
   }
+
+  // ---------- 갈림길: 갈래 탭 · 모두 보기 · 입력 일치(가이드 모드만) ----------
+  const br = { key: '', sel: 0, lines: [], lastMany: null, answered: null };
+  const LET = 'ABCDEFGH';
+  function selectBranch(i, focus = false) {
+    br.sel = i;
+    for (const t of document.querySelectorAll('#q-branch [role=tab]')) { const on = Number(t.dataset.i) === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); }
+    for (const li of document.querySelectorAll('#q-lines li[role=tabpanel]')) li.hidden = li.id !== `q-br-${i}`;
+  }
+  function renderBranch(lines) {
+    let box = $('q-branch');
+    if (!box) { box = el('div', 'q-branch'); box.id = 'q-branch'; $('q-lines').before(box); }
+    box.innerHTML = ''; box.hidden = lines.length < 2;
+    if (lines.length < 2) return;
+    const head = el('p', 'qb-h'); head.innerHTML = '<svg class="ui-ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14L6 6M12 14l6-8M12 14V4"/></svg>';
+    head.append(el('b', '', '갈림길'), ` ${lines.length}개 중 하나만 답하면 됩니다`);
+    const row = el('div', 'qb-row');
+    const tl = el('div', 'qb-tabs'); tl.setAttribute('role', 'tablist'); tl.setAttribute('aria-label', '갈래');
+    lines.forEach((l, i) => {
+      const t = el('button', 'qb-tab'); t.type = 'button'; t.id = `q-tab-${i}`; t.dataset.i = String(i);
+      t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', `q-br-${i}`); t.setAttribute('aria-selected', String(i === br.sel)); t.tabIndex = i === br.sel ? 0 : -1;
+      t.append(el('span', 'qb-l', LET[i] || String(i + 1)), el('span', 'qb-n', `갈래 ${LET[i] || i + 1}`));
+      t.addEventListener('click', () => selectBranch(i));
+      tl.append(t);
+    });
+    tl.addEventListener('keydown', (e) => {
+      const n = lines.length; let k = null;
+      if (e.key === 'ArrowRight') k = (br.sel + 1) % n; else if (e.key === 'ArrowLeft') k = (br.sel + n - 1) % n; else if (e.key === 'Home') k = 0; else if (e.key === 'End') k = n - 1;
+      if (k !== null) { e.preventDefault(); selectBranch(k, true); }
+    });
+    const all = el('button', 'qb-all'); all.type = 'button'; all.setAttribute('aria-haspopup', 'dialog'); all.setAttribute('aria-label', '갈래 모두 펼치기');
+    all.innerHTML = '<svg class="ui-ic s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>모두';
+    all.addEventListener('click', () => openAll(lines, all));
+    row.append(tl, all); box.append(head, row);
+  }
+  function openAll(lines, opener) {
+    let sh = $('q-all');
+    if (!sh) { sh = el('div', 'q-all'); sh.id = 'q-all'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '갈래 모두 보기'); document.body.append(sh); }
+    sh.innerHTML = ''; sh.hidden = false;
+    const card = el('div', 'qa-sheet');
+    const hd = el('div', 'qa-h'); hd.append(el('b', '', `갈래 ${lines.length}개`));
+    const x = el('button', 'qa-x'); x.type = 'button'; x.setAttribute('aria-label', '닫기'); x.innerHTML = '<svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    hd.append(x); card.append(hd);
+    const close = () => { sh.hidden = true; opener.focus(); };
+    lines.forEach((l, i) => {
+      const b = el('button', 'qa-card'); b.type = 'button';
+      b.append(el('span', 'qb-l', LET[i] || String(i + 1)));
+      const t = el('span', 'qa-t'); t.append(el('span', 'qa-q', l.text)); if (l.answer) t.append(el('small', 'qa-a', `답 ${l.answer}`)); b.append(t);
+      b.addEventListener('click', () => { selectBranch(i); close(); $('answer').focus(); });
+      card.append(b);
+    });
+    x.addEventListener('click', close);
+    sh.onclick = (e) => { if (e.target === sh) close(); };
+    sh.onkeydown = (e) => { if (e.key === 'Escape') close(); };
+    sh.append(card);
+    (card.querySelector('.qa-card') || x).focus();
+  }
+  // 입력과 맞는 갈래를 자동으로 고르고, 맞은 글자만 강조한다. 가이드 모드에서만(다른 모드에서는 강조가 곧 정답 노출)
+  function matchTyped() {
+    if (mode.id !== 'guide' || br.lines.length < 2) return;
+    const v = game.view; if (!v) return;
+    const typed = ($('answer').value || '').trim().toLowerCase();
+    const hits = [];
+    v.candidates.forEach((c, i) => { const all = [c.ko, c.en, ...(c.answers || [])].filter(Boolean); if (typed && all.some((a) => String(a).toLowerCase().startsWith(typed))) hits.push(i); });
+    if (hits.length === 1 && hits[0] !== br.sel) selectBranch(hits[0]);
+    for (const t of document.querySelectorAll('#q-branch [role=tab]')) t.classList.toggle('dim', !!typed && hits.length === 1 && Number(t.dataset.i) !== hits[0]);
+    for (const li of document.querySelectorAll('#q-lines li[role=tabpanel]')) {
+      const a = li.querySelector('.ans'); if (!a) continue;
+      const k = a.querySelector('.ans-k'); const val = a.querySelector('.ans-v'); const full = br.lines.find((l) => l.node === li.dataset.node).answer;
+      const on = !!typed && full.toLowerCase().startsWith(typed);
+      k.textContent = on ? '입력과 일치' : '답';
+      val.textContent = '';
+      if (on) { const m = el('mark', '', full.slice(0, typed.length)); val.append(m, el('span', 'rest', full.slice(typed.length))); } else val.textContent = full;
+    }
+  }
+  $('answer').addEventListener('input', matchTyped);
 
   const said = (n) => { const t = nameOf(n); return /^[\d.\s]+$/.test(t) ? '계산' : t; };
   const renderCueNow = () => { if (['waiting_input', 'waiting_choice'].includes(game.state)) renderCue(false); };
@@ -153,10 +238,20 @@ export function createGameplayUi({ game, mode, session, engine, isLocked = () =>
       const n = game.lastExplain; const en = n.name_en || n.en || '';
       const card = el('div', 'q-right');
       card.innerHTML = '<span class="qr-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-      const t = el('div', 'qr-t'); t.append(el('span', 'qr-k', '정답 · 도착')); const nm = el('span', 'qr-n'); nm.append(el('b', '', said(n))); if (en && en !== said(n)) nm.append(el('i', '', en)); t.append(nm); card.append(t);
+      const many = br.lastMany && br.lastMany.length > 1 && br.lastMany.includes(game.lastExplain && (game.lastExplain.node_id || game.lastExplain.id));
+      const bi = many ? br.lastMany.indexOf(game.lastExplain.node_id || game.lastExplain.id) : -1;
+      const t = el('div', 'qr-t'); t.append(el('span', 'qr-k', many ? `정답 · 갈래 ${LET[bi] || bi + 1}` : '정답 · 도착')); const nm = el('span', 'qr-n'); nm.append(el('b', '', said(n))); if (en && en !== said(n)) nm.append(el('i', '', en)); t.append(nm); card.append(t);
+      if (many) {
+        const other = br.lastMany.length - 1; const ob = el('button', 'qr-other', `다른 갈래 ${other}`); ob.type = 'button'; ob.setAttribute('aria-expanded', 'false');
+        ob.addEventListener('click', () => { const on = ob.getAttribute('aria-expanded') !== 'true'; ob.setAttribute('aria-expanded', String(on)); const lst = box.querySelector('.qr-ol'); if (lst) lst.hidden = !on; });
+        card.append(ob);
+      }
       box.append(card);
+      if (many) { const ol = el('ul', 'qr-ol'); ol.hidden = true; br.lastMany.forEach((id, i) => { if (i === bi) return; const ln = br.lines.find((l) => l.node === id); ol.append(el('li', '', `갈래 ${LET[i] || i + 1}: ${ln ? ln.text : ''}`)); }); box.append(ol); }
       if (n.explanation) box.append(el('p', 'qr-x', n.explanation));
-      const row = el('div', 'qr-b'); b.classList.add('primary'); row.append(b); box.append(row);
+      const row = el('div', 'qr-b');
+      if (n.anatomical_id && engine.director && engine.director.lookAt) { const sb = el('button', 'cue-next'); sb.type = 'button'; sb.innerHTML = '<svg class="ui-ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>구조'; sb.addEventListener('click', () => engine.director.lookAt(n.anatomical_id)); row.append(sb); }
+      b.classList.add('primary'); row.append(b); box.append(row);
       return;
     }
     if (!v || !v.candidates.length || !engine.director || !engine.director.active) return;
