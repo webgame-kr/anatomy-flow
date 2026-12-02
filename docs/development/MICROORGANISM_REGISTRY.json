@@ -1,0 +1,1960 @@
+{
+ "generated_by": "tools/content/pharm/make_step08_registries.py",
+ "date": "2026-12-02",
+ "basis": "강의자료(약리 9개 + 자율신경 표 1개, 미생물 2개). 교재 없음.",
+ "privacy": "이름·분류·표적·작용 종류·근거(별칭+쪽)만 공개. 상세 임상 목록은 비공개 추출본에만 있고 여기에는 개수만.",
+ "reviewer": "NOT_EXPERT_REVIEWED",
+ "count": 96,
+ "by_type": {
+  "bacterium": 50,
+  "fungus": 20,
+  "virus": 24,
+  "other": 1,
+  "protozoan": 1
+ },
+ "organisms": [
+  {
+   "organism_id": "mo.staphylococcus_aureus",
+   "scientific_name": "Staphylococcus aureus",
+   "name_ko": "황색포도알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균(포도상 배열)",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "일부가 피브린용해소 생산"
+   ],
+   "disease_count": 3,
+   "related_drugs": [
+    "nafcillin",
+    "vancomycin",
+    "daptomycin",
+    "linezolid",
+    "ceftaroline",
+    "cephalosporins",
+    "imipenem"
+   ],
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12",
+    "R.P13 p23",
+    "R.P13 p26",
+    "R.P13 p43",
+    "R.MI p6",
+    "R.MI p11",
+    "R.MI p14",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.staphylococcus_epidermidis",
+   "scientific_name": "Staphylococcus epidermidis",
+   "name_ko": "표피포도알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [
+    "vancomycin",
+    "nafcillin"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p33",
+    "R.MI p6"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.staphylococcus_haemolyticus",
+   "scientific_name": "Staphylococcus haemolyticus",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p6"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.staphylococcus_genus",
+   "scientific_name": "Staphylococcus (genus)",
+   "name_ko": "포도알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균, 포도상 배열",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p6",
+    "R.MI p8",
+    "R.MI p11",
+    "R.MI p14",
+    "R.MI p17"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.enterococcus_faecium",
+   "scientific_name": "Enterococcus faecium",
+   "name_ko": "장알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "linezolid"
+   ],
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p43"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.enterococcus_genus",
+   "scientific_name": "Enterococcus (genus)",
+   "name_ko": "장알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 3,
+   "related_drugs": [
+    "penicillin_g",
+    "ampicillin",
+    "gentamicin",
+    "streptomycin",
+    "amoxicillin",
+    "vancomycin"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_pyogenes_group_a",
+   "scientific_name": "Streptococcus pyogenes (group A)",
+   "name_ko": "고름사슬알균, A군사슬알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균, 사슬 배열",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 2,
+   "related_drugs": [
+    "penicillin_g",
+    "clindamycin",
+    "penicillin_v",
+    "linezolid"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p43",
+    "R.MI p17",
+    "R.M p38"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_group_c_group_g",
+   "scientific_name": "Streptococcus group C / group G",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [
+    "penicillin_g"
+   ],
+   "refs": [
+    "R.P13 p12"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_agalactiae_group_b",
+   "scientific_name": "Streptococcus agalactiae (group B)",
+   "name_ko": "B군사슬알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [
+    "penicillin_g",
+    "ampicillin"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_viridans_group",
+   "scientific_name": "Streptococcus viridans group",
+   "name_ko": "스트렙토코쿠스 비리단스 군",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [
+    "penicillin_g",
+    "ampicillin"
+   ],
+   "refs": [
+    "R.P13 p12"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_bovis",
+   "scientific_name": "Streptococcus bovis",
+   "name_ko": "스트렙토코쿠스 보비스",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [
+    "penicillin_g",
+    "ampicillin"
+   ],
+   "refs": [
+    "R.P13 p12"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_anaerobic",
+   "scientific_name": "Streptococcus, anaerobic",
+   "name_ko": "혐기성 사슬알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [
+    "cephalosporins",
+    "clindamycin",
+    "vancomycin"
+   ],
+   "refs": [
+    "R.P13 p12"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_pneumoniae",
+   "scientific_name": "Streptococcus pneumoniae",
+   "name_ko": "폐렴사슬알균, 폐렴구균, 폐렴알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 4,
+   "related_drugs": [
+    "penicillin_g",
+    "penicillin_v",
+    "amoxicillin",
+    "cephalosporins",
+    "linezolid"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p43",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.streptococcus_genus",
+   "scientific_name": "Streptococcus (genus)",
+   "name_ko": "사슬알균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균, 사슬 배열",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "일부가 피브린용해소 생산"
+   ],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p8",
+    "R.MI p11",
+    "R.MI p14",
+    "R.MI p17"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.neisseria_gonorrhoeae",
+   "scientific_name": "Neisseria gonorrhoeae",
+   "name_ko": "임균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 2,
+   "related_drugs": [],
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.neisseria_meningitidis",
+   "scientific_name": "Neisseria meningitidis",
+   "name_ko": "수막염균",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "3_cephalosporin",
+    "penicillin_g",
+    "chloramphenicol",
+    "sulfonamide",
+    "fluoroquinolone"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.neisseria_genus",
+   "scientific_name": "Neisseria (genus)",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "알균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p17"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.clostridioides_clostridium_difficile",
+   "scientific_name": "Clostridioides/Clostridium difficile",
+   "name_ko": "클로스트리듐 디피실",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균, 아포 형성",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "아포(spore) 형성",
+    "혐기성",
+    "독소 생산 가능 균주"
+   ],
+   "disease_count": 3,
+   "related_drugs": [
+    "vancomycin"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p33",
+    "R.P13 p38",
+    "R.P13 p39",
+    "R.MI p18"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.clostridium_perfringens",
+   "scientific_name": "Clostridium perfringens",
+   "name_ko": "클로스트리듐 퍼프린젠스",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "레시틴분해효소 생산(침입 인자)"
+   ],
+   "disease_count": 1,
+   "related_drugs": [
+    "penicillin_g",
+    "clindamycin",
+    "metronidazole"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p14",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.clostridium_tetani",
+   "scientific_name": "Clostridium tetani",
+   "name_ko": "클로스트리듐 테타니",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "metronidazole",
+    "penicillin_g",
+    "doxycycline"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.clostridium_genus",
+   "scientific_name": "Clostridium (genus)",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "불리한 환경에서 아포 형성"
+   ],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p13"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.bacillus_genus",
+   "scientific_name": "Bacillus (genus)",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "불리한 환경에서 아포 형성"
+   ],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p13",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.corynebacterium_diphtheriae",
+   "scientific_name": "Corynebacterium diphtheriae",
+   "name_ko": "디프테리아균",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "erythromycin",
+    "penicillin_g"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.listeria_monocytogenes",
+   "scientific_name": "Listeria monocytogenes",
+   "name_ko": "리스테리아 모노사이토제네스",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "ampicillin",
+    "penicillin_g",
+    "gentamicin",
+    "trimethoprim_sulfamethoxazole"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.nocardia",
+   "scientific_name": "Nocardia",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p17"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.erysipelothrix",
+   "scientific_name": "Erysipelothrix",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람양성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p17"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.campylobacter_jejuni",
+   "scientific_name": "Campylobacter jejuni",
+   "name_ko": "캄필로박터 제주니",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성(장내)",
+   "structural_features": [
+    "미산소성 세균(Campylobacter)"
+   ],
+   "disease_count": 1,
+   "related_drugs": [
+    "fluoroquinolone",
+    "azithromycin"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.MI p18",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.escherichia_coli",
+   "scientific_name": "Escherichia coli",
+   "name_ko": "대장균",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 4,
+   "related_drugs": [
+    "cefotaxime",
+    "ceftazidime",
+    "cefepime",
+    "ceftriaxone",
+    "trimethoprim_sulfamethoxazole"
+   ],
+   "refs": [
+    "R.P13 p12",
+    "R.P13 p30",
+    "R.P13 p53",
+    "R.MI p11",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.enterobacter_species",
+   "scientific_name": "Enterobacter species",
+   "name_ko": "엔테로박터",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성(장내)",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "imipenem",
+    "meropenem",
+    "cefepime"
+   ],
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.klebsiella_pneumoniae_klebsiella_species",
+   "scientific_name": "Klebsiella pneumoniae / Klebsiella species",
+   "name_ko": "폐렴막대균, 클렙시엘라",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성(장내)",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "cefotaxime",
+    "ceftriaxone",
+    "cefepime",
+    "ceftazidime"
+   ],
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p12"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.proteus_incl_providencia_rettgeri_morganella_morganii",
+   "scientific_name": "Proteus (incl. Providencia rettgeri, Morganella morganii)",
+   "name_ko": "인돌 양성 프로테우스",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성(장내)",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [
+    "cefotaxime",
+    "ceftriaxone",
+    "cefepime",
+    "ceftazidime"
+   ],
+   "refs": [
+    "R.P13 p12"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.enterobacteriaceae",
+   "scientific_name": "Enterobacteriaceae",
+   "name_ko": "장내세균",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.pseudomonas_aeruginosa",
+   "scientific_name": "Pseudomonas aeruginosa",
+   "name_ko": "녹농균",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균(비발효)",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "3_cephalosporin",
+    "tobramycin",
+    "doripenem",
+    "piperacillin_tazobactam"
+   ],
+   "refs": [
+    "R.P13 p7",
+    "R.P13 p23",
+    "R.P13 p27",
+    "R.P13 p31",
+    "R.P13 p48",
+    "R.MI p11",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.acinetobacter_baumannii",
+   "scientific_name": "Acinetobacter baumannii",
+   "name_ko": "아시네토박터 바우마니",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균(비발효)",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.P13 p7",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.vibrio_cholerae",
+   "scientific_name": "Vibrio cholerae",
+   "name_ko": "콜레라균",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "tetracycline"
+   ],
+   "refs": [
+    "R.P13 p37",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.aeromonas",
+   "scientific_name": "Aeromonas",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p17"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.haemophilus_influenzae",
+   "scientific_name": "Haemophilus influenzae",
+   "name_ko": "인플루엔자균",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 2,
+   "related_drugs": [],
+   "refs": [
+    "R.P13 p30",
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.legionella",
+   "scientific_name": "Legionella",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.brucella",
+   "scientific_name": "Brucella",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p17",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.helicobacter_pylori",
+   "scientific_name": "Helicobacter pylori",
+   "name_ko": "헬리코박터",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "미산소성 세균"
+   ],
+   "disease_count": 1,
+   "related_drugs": [
+    "tetracycline",
+    "metronidazole",
+    "bismuth_subsalicylate"
+   ],
+   "refs": [
+    "R.P13 p37",
+    "R.P13 p58",
+    "R.MI p18"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.bacteroides_fragilis_complex",
+   "scientific_name": "Bacteroides fragilis complex",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "막대균",
+   "gram_as_stated": "그람음성",
+   "structural_features": [
+    "무산소성",
+    "위장관·요로생식기 정상균무리"
+   ],
+   "disease_count": 4,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p18"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.propionibacterium_acnes",
+   "scientific_name": "Propionibacterium acnes",
+   "name_ko": "프로피오니박테륨 아크네스",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [
+    "tetracycline",
+    "minocycline"
+   ],
+   "refs": [
+    "R.P13 p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.mycobacterium_tuberculosis",
+   "scientific_name": "Mycobacterium tuberculosis",
+   "name_ko": "결핵균",
+   "type": "bacterium",
+   "morphology_as_stated": "얇은 간균",
+   "gram_as_stated": "",
+   "structural_features": [
+    "산에 강함"
+   ],
+   "disease_count": 2,
+   "related_drugs": [
+    "isoniazid",
+    "rifampin",
+    "ethambutol",
+    "pyrazinamide",
+    "streptomycin",
+    "bedaquiline"
+   ],
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p60",
+    "R.P13 p62",
+    "R.MI p5",
+    "R.MI p18",
+    "R.MI p32",
+    "R.MI p37",
+    "R.M p34",
+    "R.M p39"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.mycobacterium_leprae",
+   "scientific_name": "Mycobacterium leprae",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p5",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.mycoplasma",
+   "scientific_name": "Mycoplasma",
+   "name_ko": "마이코플라스마",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "세포벽 없음",
+    "인공배지 증식 무",
+    "항생제 감수성 유"
+   ],
+   "disease_count": 1,
+   "related_drugs": [
+    "tetracycline"
+   ],
+   "refs": [
+    "R.P13 p37",
+    "R.MI p10",
+    "R.MI p18",
+    "R.MI p19",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.rickettsia",
+   "scientific_name": "Rickettsia",
+   "name_ko": "리케치아",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "인공배지 증식 무",
+    "항생제 감수성 유"
+   ],
+   "disease_count": 0,
+   "related_drugs": [
+    "tetracycline"
+   ],
+   "refs": [
+    "R.P13 p37",
+    "R.MI p18",
+    "R.MI p19"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.chlamydia",
+   "scientific_name": "Chlamydia",
+   "name_ko": "클라미디아",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "인공배지 증식 무",
+    "항생제 감수성 유",
+    "인터페론 감수성 유"
+   ],
+   "disease_count": 1,
+   "related_drugs": [
+    "tetracycline"
+   ],
+   "refs": [
+    "R.P13 p37",
+    "R.MI p18",
+    "R.MI p19",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.spirochetes",
+   "scientific_name": "Spirochetes",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "나선균",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p8",
+    "R.MI p18"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.bifidobacterium",
+   "scientific_name": "Bifidobacterium",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "프로바이오틱스"
+   ],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.M p8"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.lactobacillus",
+   "scientific_name": "Lactobacillus",
+   "name_ko": "",
+   "type": "bacterium",
+   "morphology_as_stated": "",
+   "gram_as_stated": "그람양성",
+   "structural_features": [
+    "프로바이오틱스"
+   ],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.M p8"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.saccharomyces",
+   "scientific_name": "Saccharomyces",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "효모",
+   "gram_as_stated": "",
+   "structural_features": [
+    "프로바이오틱스"
+   ],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.M p8"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.influenza_virus",
+   "scientific_name": "Influenza virus",
+   "name_ko": "인플루엔자 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 3,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p24",
+    "R.MI p26",
+    "R.MI p27",
+    "R.MI p37",
+    "R.M p32"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.sars_cov_2",
+   "scientific_name": "SARS-CoV-2",
+   "name_ko": "",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p27",
+    "R.MI p32",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.respiratory_syncytial_virus_rsv",
+   "scientific_name": "Respiratory syncytial virus (RSV)",
+   "name_ko": "호흡기세포융합바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 2,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p27",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.norovirus",
+   "scientific_name": "Norovirus",
+   "name_ko": "노로바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p27",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.rotavirus",
+   "scientific_name": "Rotavirus",
+   "name_ko": "로타바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p27",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.hepatitis_a_virus_hav",
+   "scientific_name": "Hepatitis A virus (HAV)",
+   "name_ko": "A형간염 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p27",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.hepatitis_e_virus_hev",
+   "scientific_name": "Hepatitis E virus (HEV)",
+   "name_ko": "E형간염 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p27",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.hepatitis_b_virus_hbv",
+   "scientific_name": "Hepatitis B virus (HBV)",
+   "name_ko": "B형간염 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "DNA 바이러스(Hepadnaviruses)"
+   ],
+   "disease_count": 2,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p22",
+    "R.MI p23",
+    "R.MI p24",
+    "R.MI p26",
+    "R.MI p27",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.hepatitis_c_virus_hcv",
+   "scientific_name": "Hepatitis C virus (HCV)",
+   "name_ko": "C형간염 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 2,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p23",
+    "R.MI p24",
+    "R.MI p27",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.herpes_simplex_virus_hsv",
+   "scientific_name": "Herpes simplex virus (HSV)",
+   "name_ko": "단순포진 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "DNA 바이러스(Herpesviruses)"
+   ],
+   "disease_count": 3,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p24",
+    "R.MI p26",
+    "R.MI p28",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.varicella_zoster_virus_vzv",
+   "scientific_name": "Varicella-zoster virus (VZV)",
+   "name_ko": "수두·대상포진 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "DNA 바이러스(Herpesviruses)"
+   ],
+   "disease_count": 3,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p24",
+    "R.MI p26",
+    "R.MI p28",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.human_papillomavirus_hpv",
+   "scientific_name": "Human papillomavirus (HPV)",
+   "name_ko": "인유두종바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "DNA 바이러스(Papovaviruses)"
+   ],
+   "disease_count": 3,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p23",
+    "R.MI p26",
+    "R.MI p28",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.human_immunodeficiency_virus_hiv",
+   "scientific_name": "Human immunodeficiency virus (HIV)",
+   "name_ko": "사람면역결핍 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 3,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p23",
+    "R.MI p24",
+    "R.MI p26",
+    "R.MI p28",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.epstein_barr_virus_ebv",
+   "scientific_name": "Epstein-Barr virus (EBV)",
+   "name_ko": "엡스타인바 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "DNA 바이러스(Herpesviruses)"
+   ],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p28"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.cytomegalovirus_cmv",
+   "scientific_name": "Cytomegalovirus (CMV)",
+   "name_ko": "거대세포바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p28"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.variola_major",
+   "scientific_name": "Variola major",
+   "name_ko": "두창 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "DNA 바이러스(Poxviruses)"
+   ],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.canine_parvovirus",
+   "scientific_name": "Canine parvovirus",
+   "name_ko": "캐나인 파르보 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [
+    "DNA 바이러스(Parvoviruses)"
+   ],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.poliovirus",
+   "scientific_name": "Poliovirus",
+   "name_ko": "폴리오 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 2,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p23",
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.rhinovirus",
+   "scientific_name": "Rhinovirus",
+   "name_ko": "리노 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.rubella_virus",
+   "scientific_name": "Rubella virus",
+   "name_ko": "풍진 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.yellow_fever_virus",
+   "scientific_name": "Yellow fever virus",
+   "name_ko": "황열 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.rabies_virus",
+   "scientific_name": "Rabies virus",
+   "name_ko": "광견병 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.measles_virus",
+   "scientific_name": "Measles virus",
+   "name_ko": "홍역 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.mumps_virus",
+   "scientific_name": "Mumps virus",
+   "name_ko": "이하선염 바이러스",
+   "type": "virus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p26",
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.candida",
+   "scientific_name": "Candida",
+   "name_ko": "칸디다",
+   "type": "fungus",
+   "morphology_as_stated": "효모(단세포, 출아)",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p30",
+    "R.MI p32"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.candida_albicans",
+   "scientific_name": "Candida albicans",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.candida_auris",
+   "scientific_name": "Candida auris",
+   "name_ko": "칸디다 오리스",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p37"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.cryptococcus",
+   "scientific_name": "Cryptococcus",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "효모",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p30"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.cryptococcus_neoformans",
+   "scientific_name": "Cryptococcus neoformans",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.aspergillus",
+   "scientific_name": "Aspergillus",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "사상균(균사)",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p30",
+    "R.MI p32"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.aspergillus_fumigatus",
+   "scientific_name": "Aspergillus fumigatus",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.penicillium",
+   "scientific_name": "Penicillium",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "사상균",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p30"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.microsporum",
+   "scientific_name": "Microsporum",
+   "name_ko": "소포자균",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.microsporum_audouinii",
+   "scientific_name": "Microsporum audouinii",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.epidermophyton",
+   "scientific_name": "Epidermophyton",
+   "name_ko": "표피균",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.epidermophyton_floccosum",
+   "scientific_name": "Epidermophyton floccosum",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.trichophyton",
+   "scientific_name": "Trichophyton",
+   "name_ko": "백선균",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.trichophyton_mentagrophytes",
+   "scientific_name": "Trichophyton mentagrophytes",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.fonsecaea_pedrosoi",
+   "scientific_name": "Fonsecaea pedrosoi",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.histoplasma_capsulatum",
+   "scientific_name": "Histoplasma capsulatum",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.blastomyces_dermatitidis",
+   "scientific_name": "Blastomyces dermatitidis",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.coccidioides_immitis",
+   "scientific_name": "Coccidioides immitis",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.mucor_and_rhizopus_spp",
+   "scientific_name": "Mucor and Rhizopus spp.",
+   "name_ko": "",
+   "type": "fungus",
+   "morphology_as_stated": "",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p31"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.prion",
+   "scientific_name": "Prion",
+   "name_ko": "프리온",
+   "type": "other",
+   "morphology_as_stated": "1-10nm 범위(크기 그림)",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 0,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p3"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  },
+  {
+   "organism_id": "mo.protozoa_general",
+   "scientific_name": "Protozoa (general)",
+   "name_ko": "원생동물",
+   "type": "protozoan",
+   "morphology_as_stated": "크기 그림에 범위 표시",
+   "gram_as_stated": "",
+   "structural_features": [],
+   "disease_count": 1,
+   "related_drugs": [],
+   "refs": [
+    "R.MI p3",
+    "R.P13 p58"
+   ],
+   "model": null,
+   "model_status": "MISSING",
+   "evidence_status": "SOURCE_LISTED"
+  }
+ ],
+ "biosecurity": "구조·질병·숙주 반응의 개념 교육만 다룬다. 배양·증식 조건·실험 절차·내성 유도·유전자 조작은 다루지 않는다."
+}

@@ -1,0 +1,831 @@
+{
+ "generated_by": "tools/content/pharm/make_step08_registries.py",
+ "date": "2026-12-02",
+ "basis": "강의자료(약리 9개 + 자율신경 표 1개, 미생물 2개). 교재 없음.",
+ "privacy": "이름·분류·표적·작용 종류·근거(별칭+쪽)만 공개. 상세 임상 목록은 비공개 추출본에만 있고 여기에는 개수만.",
+ "reviewer": "NOT_EXPERT_REVIEWED",
+ "count": 33,
+ "classes": [
+  {
+   "class_id": "cell_wall_synthesis_inhibitors",
+   "name_ko": "세포벽 합성 억제제",
+   "name_en": "cell wall synthesis inhibitors",
+   "parent_class_id": null,
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "세균 세포벽을 약화시켜 용해를 유도.",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "일반적 분류로 모두 살균제",
+   "refs": [
+    "R.P13 p4",
+    "R.P13 p6",
+    "R.P13 p14"
+   ],
+   "drugs": [
+    "drug.bacitracin",
+    "drug.cycloserine"
+   ]
+  },
+  {
+   "class_id": "beta_lactams",
+   "name_ko": "베타락탐 항생제",
+   "name_en": "beta-lactam antibiotics",
+   "parent_class_id": "cell_wall_synthesis_inhibitors",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis (PBP)",
+   "mechanism_own_words": "베타락탐 고리를 가지며 PBP에 결합해 세포벽 합성 방해·자가용해소 활성화.",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "살균제",
+   "refs": [
+    "R.P13 p15",
+    "R.P13 p17",
+    "R.P13 p25",
+    "R.P13 p31"
+   ],
+   "drugs": []
+  },
+  {
+   "class_id": "penicillins",
+   "name_ko": "페니실린계",
+   "name_en": "penicillins",
+   "parent_class_id": "beta_lactams",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis (PBP: transpeptidase, autolysin)",
+   "mechanism_own_words": "트랜스펩티다아제 억제와 자가용해소 활성화로 세포벽을 약화, 수분 흡수로 파열. 성장·분화 중인 세균에만.",
+   "spectrum_as_stated": "다양한 세균에 작용",
+   "cidal_static_as_stated": "살균제(성장 중인 세균에만)",
+   "refs": [
+    "R.P13 p15",
+    "R.P13 p16",
+    "R.P13 p17",
+    "R.P13 p19"
+   ],
+   "drugs": []
+  },
+  {
+   "class_id": "narrow_penicillins_pcase_sensitive",
+   "name_ko": "좁은 범위 페니실린(분해효소 감수성)",
+   "name_en": "narrow-spectrum penicillins, penicillinase-sensitive",
+   "parent_class_id": "penicillins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p23"
+   ],
+   "drugs": [
+    "drug.benzathine_penicillin_g",
+    "drug.penicillin_g",
+    "drug.penicillin_v",
+    "drug.potassium_penicillin_g_sodium_penicillin_g",
+    "drug.procaine_penicillin_g"
+   ]
+  },
+  {
+   "class_id": "antistaphylococcal_penicillins",
+   "name_ko": "페니실린 분해효소 저항 페니실린(항포도알균)",
+   "name_en": "penicillinase-resistant (antistaphylococcal) penicillins",
+   "parent_class_id": "penicillins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "좁은 범위: 그람양성 알균·막대균",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p23"
+   ],
+   "drugs": [
+    "drug.dicloxacillin",
+    "drug.nafcillin",
+    "drug.oxacillin"
+   ]
+  },
+  {
+   "class_id": "aminopenicillins",
+   "name_ko": "광범위 페니실린(아미노페니실린)",
+   "name_en": "broad-spectrum penicillins (aminopenicillins)",
+   "parent_class_id": "penicillins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "그람음성 세포외피 관통력이 커서 범위가 넓음. 베타락탐분해효소에 쉽게 비활성화.",
+   "spectrum_as_stated": "넓은 범위; 대부분의 황색포도알균에는 효과 없음",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p23"
+   ],
+   "drugs": [
+    "drug.amoxicillin",
+    "drug.amoxicillin_clavulanate",
+    "drug.ampicillin",
+    "drug.ampicillin_sulbactam"
+   ]
+  },
+  {
+   "class_id": "extended_spectrum_penicillins",
+   "name_ko": "확장 범위 페니실린(항녹농균)",
+   "name_en": "extended-spectrum (antipseudomonal) penicillins",
+   "parent_class_id": "penicillins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "넓은 범위",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p23"
+   ],
+   "drugs": [
+    "drug.piperacillin",
+    "drug.piperacillin_tazobactam"
+   ]
+  },
+  {
+   "class_id": "beta_lactamase_inhibitor_combos",
+   "name_ko": "베타락탐분해효소 억제제 병용 페니실린",
+   "name_en": "penicillins combined with beta-lactamase inhibitor",
+   "parent_class_id": "penicillins",
+   "target_id": "mic.beta_lactamase",
+   "target_as_stated": "beta-lactamase (enzyme) + cell wall",
+   "mechanism_own_words": "억제제가 세균 베타락탐분해효소를 막아 penicillin 범위를 넓힘. 억제제 자체 독성은 적음.",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p24"
+   ],
+   "drugs": [
+    "drug.amoxicillin_clavulanate",
+    "drug.ampicillin_sulbactam",
+    "drug.clavulanic_acid_clavulanate",
+    "drug.piperacillin_tazobactam",
+    "drug.sulbactam",
+    "drug.tazobactam",
+    "drug.ticarcillin_clavulanic_acid"
+   ]
+  },
+  {
+   "class_id": "cephalosporins",
+   "name_ko": "세팔로스포린계",
+   "name_en": "cephalosporins",
+   "parent_class_id": "beta_lactams",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis (PBP)",
+   "mechanism_own_words": "PBP에 결합해 세포벽 합성 방해, 자가용해소 활성화. 성장·분화 중 세포에 가장 효과적.",
+   "spectrum_as_stated": "다양한 병원체; 세대마다 다름",
+   "cidal_static_as_stated": "살균제",
+   "refs": [
+    "R.P13 p25",
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ],
+   "drugs": [
+    "drug.cefaclor",
+    "drug.cefadroxil",
+    "drug.cefazolin",
+    "drug.cefdinir",
+    "drug.cefditoren",
+    "drug.cefepime",
+    "drug.cefixime",
+    "drug.cefotaxime",
+    "drug.cefotetan",
+    "drug.cefoxitin",
+    "drug.cefpodoxime",
+    "drug.cefprozil",
+    "drug.ceftaroline",
+    "drug.ceftazidime",
+    "drug.ceftibuten",
+    "drug.ceftriaxone",
+    "drug.cefuroxime",
+    "drug.cephalexin"
+   ]
+  },
+  {
+   "class_id": "cephalosporin_gen1",
+   "name_ko": "1세대 세팔로스포린",
+   "name_en": "1st-generation cephalosporins",
+   "parent_class_id": "cephalosporins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "그람양성균에 가장 효과; 베타락탐분해효소에 파괴됨",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ],
+   "drugs": [
+    "drug.cefadroxil",
+    "drug.cefazolin",
+    "drug.cephalexin"
+   ]
+  },
+  {
+   "class_id": "cephalosporin_gen2",
+   "name_ko": "2세대 세팔로스포린",
+   "name_en": "2nd-generation cephalosporins",
+   "parent_class_id": "cephalosporins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "적응 제한적",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ],
+   "drugs": [
+    "drug.cefaclor",
+    "drug.cefotetan",
+    "drug.cefoxitin",
+    "drug.cefprozil",
+    "drug.cefuroxime"
+   ]
+  },
+  {
+   "class_id": "cephalosporin_gen3",
+   "name_ko": "3세대 세팔로스포린",
+   "name_en": "3rd-generation cephalosporins",
+   "parent_class_id": "cephalosporins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "그람음성균(예: 녹농균)에 효과, 뇌척수액 침투",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28",
+    "R.P13 p30"
+   ],
+   "drugs": [
+    "drug.cefdinir",
+    "drug.cefditoren",
+    "drug.cefixime",
+    "drug.cefotaxime",
+    "drug.cefpodoxime",
+    "drug.ceftazidime",
+    "drug.ceftibuten",
+    "drug.ceftriaxone"
+   ]
+  },
+  {
+   "class_id": "cephalosporin_gen4",
+   "name_ko": "4세대 세팔로스포린",
+   "name_en": "4th-generation cephalosporins",
+   "parent_class_id": "cephalosporins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "의료·병원 연관 폐렴에 흔히 사용",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ],
+   "drugs": [
+    "drug.cefepime"
+   ]
+  },
+  {
+   "class_id": "cephalosporin_gen5",
+   "name_ko": "5세대 세팔로스포린",
+   "name_en": "5th-generation cephalosporins",
+   "parent_class_id": "cephalosporins",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "MRSA 연관 감염을 치료할 수 있는 유일한 세팔로스포린",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p26",
+    "R.P13 p27",
+    "R.P13 p28"
+   ],
+   "drugs": [
+    "drug.ceftaroline"
+   ]
+  },
+  {
+   "class_id": "carbapenems",
+   "name_ko": "카바페넴계",
+   "name_en": "carbapenems",
+   "parent_class_id": "beta_lactams",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall synthesis (PBP)",
+   "mechanism_own_words": "PBP에 결합해 세포벽을 약화, 용해·사멸.",
+   "spectrum_as_stated": "매우 넓음, MRSA에는 효과 없음",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p31",
+    "R.P13 p32"
+   ],
+   "drugs": [
+    "drug.doripenem",
+    "drug.ertapenem",
+    "drug.imipenem",
+    "drug.meropenem"
+   ]
+  },
+  {
+   "class_id": "other_cell_wall_inhibitors",
+   "name_ko": "그 외의 세포벽 합성 억제제",
+   "name_en": "other cell wall synthesis inhibitors",
+   "parent_class_id": "cell_wall_synthesis_inhibitors",
+   "target_id": "mic.cell_wall",
+   "target_as_stated": "cell wall precursor",
+   "mechanism_own_words": "Vancomycin: 세포벽 전구체 분자에 결합. PBP와 상호작용하지 않음.",
+   "spectrum_as_stated": "그람양성균에만",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p33"
+   ],
+   "drugs": [
+    "drug.vancomycin"
+   ]
+  },
+  {
+   "class_id": "protein_synthesis_inhibitors",
+   "name_ko": "단백질 합성 억제제",
+   "name_en": "protein synthesis inhibitors",
+   "parent_class_id": null,
+   "target_id": null,
+   "target_as_stated": "ribosome (30S/50S)",
+   "mechanism_own_words": "세균 리보솜(70S)과 포유류 리보솜(80S) 차이를 이용.",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p4",
+    "R.P13 p6",
+    "R.P13 p34"
+   ],
+   "drugs": [
+    "drug.chloramphenicol",
+    "drug.clindamycin",
+    "drug.lincomycin",
+    "drug.nitrofurans",
+    "drug.spectinomycin"
+   ]
+  },
+  {
+   "class_id": "protein_synthesis_bacteriostatic",
+   "name_ko": "단백질 합성을 억제하는 정균제",
+   "name_en": "bacteriostatic protein synthesis inhibitors",
+   "parent_class_id": "protein_synthesis_inhibitors",
+   "target_id": null,
+   "target_as_stated": "ribosome",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "정균제",
+   "refs": [
+    "R.P13 p34",
+    "R.P13 p43"
+   ],
+   "drugs": []
+  },
+  {
+   "class_id": "tetracyclines",
+   "name_ko": "테트라사이클린계",
+   "name_en": "tetracyclines",
+   "parent_class_id": "protein_synthesis_bacteriostatic",
+   "target_id": "mic.ribosome_30s",
+   "target_as_stated": "30S",
+   "mechanism_own_words": "에너지 의존 운반체계로 세균 안에 들어가 30S에 결합, tRNA가 mRNA-리보솜 복합체에 붙지 못하게 해 아미노산 추가 차단.",
+   "spectrum_as_stated": "광범위: 그람양성·음성, Rickettsia, Chlamydia, Mycoplasma, H. pylori, 콜레라균",
+   "cidal_static_as_stated": "정균제",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p36",
+    "R.P13 p37"
+   ],
+   "drugs": [
+    "drug.demeclocycline",
+    "drug.doxycycline",
+    "drug.minocycline",
+    "drug.tetracycline"
+   ]
+  },
+  {
+   "class_id": "macrolides",
+   "name_ko": "마크로라이드계",
+   "name_en": "macrolides",
+   "parent_class_id": "protein_synthesis_bacteriostatic",
+   "target_id": "mic.ribosome_50s",
+   "target_as_stated": "50S",
+   "mechanism_own_words": "50S에 결합해 펩티드 사슬 연장 차단. 숙주 미토콘드리아 막은 통과 못함.",
+   "spectrum_as_stated": "penicillin과 비슷(대부분 그람양성균, 일부 그람음성균)",
+   "cidal_static_as_stated": "대개 정균, 고농도·고감수성이면 살균",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p41",
+    "R.P13 p42"
+   ],
+   "drugs": [
+    "drug.azithromycin",
+    "drug.clarithromycin",
+    "drug.dirithromycin",
+    "drug.erythromycin",
+    "drug.flurithromycin",
+    "drug.gamithromycin",
+    "drug.josamycin",
+    "drug.midecamycin",
+    "drug.miokamycin",
+    "drug.oleandomycin",
+    "drug.rokitamycin",
+    "drug.roxithromycin",
+    "drug.spiramycin",
+    "drug.tildipirosin",
+    "drug.tilmicosin",
+    "drug.tulathromycin",
+    "drug.tylosin",
+    "drug.tylvalosin"
+   ]
+  },
+  {
+   "class_id": "oxazolidinones",
+   "name_ko": "옥사졸리디논계",
+   "name_en": "oxazolidinones",
+   "parent_class_id": "protein_synthesis_bacteriostatic",
+   "target_id": "mic.ribosome_50s",
+   "target_as_stated": "50S (23S, initiation complex)",
+   "mechanism_own_words": "50S의 23S 부분에 결합해 개시복합체 생성 차단. 이렇게 작용하는 것은 linezolid뿐이라 교차내성 가능성 낮음.",
+   "spectrum_as_stated": "VRE, MRSA 등",
+   "cidal_static_as_stated": "정균제(단원 제목 기준)",
+   "refs": [
+    "R.P13 p43"
+   ],
+   "drugs": [
+    "drug.linezolid",
+    "drug.tedizolid"
+   ]
+  },
+  {
+   "class_id": "aminoglycosides",
+   "name_ko": "아미노글리코사이드계",
+   "name_en": "aminoglycosides",
+   "parent_class_id": "protein_synthesis_inhibitors",
+   "target_id": "mic.ribosome_30s",
+   "target_as_stated": "30S",
+   "mechanism_own_words": "30S에 결합해 단백질 합성 억제, 조기 종결, 유전부호 오독으로 비정상 단백질 → 세포막 삽입 → 내용물 누출.",
+   "spectrum_as_stated": "거의 호기성 그람음성 막대균에 한정; 대부분 그람양성균·혐기균에는 효과 없음",
+   "cidal_static_as_stated": "살균제",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p45",
+    "R.P13 p46",
+    "R.P13 p47",
+    "R.P13 p48"
+   ],
+   "drugs": [
+    "drug.amikacin",
+    "drug.gentamicin",
+    "drug.kanamycin",
+    "drug.neomycin",
+    "drug.streptomycin",
+    "drug.tobramycin"
+   ]
+  },
+  {
+   "class_id": "folate_synthesis_inhibitors",
+   "name_ko": "엽산 합성 억제제",
+   "name_en": "folate synthesis inhibitors",
+   "parent_class_id": null,
+   "target_id": "mic.folate",
+   "target_as_stated": "folate synthesis",
+   "mechanism_own_words": "테트라히드로엽산 합성 단계를 억제. 세균은 엽산을 직접 합성해야 함.",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p51",
+    "R.P13 p52",
+    "R.P13 p53"
+   ],
+   "drugs": [
+    "drug.trimethoprim",
+    "drug.trimethoprim_sulfamethoxazole"
+   ]
+  },
+  {
+   "class_id": "sulfonamides",
+   "name_ko": "설폰아마이드계",
+   "name_en": "sulfonamides",
+   "parent_class_id": "folate_synthesis_inhibitors",
+   "target_id": "mic.folate",
+   "target_as_stated": "folate synthesis (dihydropteroate synthase step)",
+   "mechanism_own_words": "PABA 구조 유사체로, PABA+프테리딘 결합 단계를 경쟁적으로 차단. 최초의 합성 항균제.",
+   "spectrum_as_stated": "넓은 범위(표 62.1)",
+   "cidal_static_as_stated": "대개 정균제",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p49",
+    "R.P13 p51"
+   ],
+   "drugs": [
+    "drug.sulfamethoxazole",
+    "drug.sulfisoxazole",
+    "drug.sulfonamides_class_drugs",
+    "drug.trimethoprim_sulfamethoxazole"
+   ]
+  },
+  {
+   "class_id": "fluoroquinolones",
+   "name_ko": "플루오로퀴놀론계",
+   "name_en": "fluoroquinolones",
+   "parent_class_id": null,
+   "target_id": "mic.gyrase",
+   "target_as_stated": "DNA gyrase / topoisomerase IV",
+   "mechanism_own_words": "DNA 선회효소와 국소이성화효소 IV를 억제해 DNA 복제·세포분열 억제. 포유류 효소는 둔감.",
+   "spectrum_as_stated": "대부분 호기성 그람음성균과 일부 그람양성균; 혐기균엔 약함",
+   "cidal_static_as_stated": "빠른 살균",
+   "refs": [
+    "R.P13 p6",
+    "R.P13 p54",
+    "R.P13 p56",
+    "R.P13 p57"
+   ],
+   "drugs": [
+    "drug.ciprofloxacin",
+    "drug.gemifloxacin",
+    "drug.levofloxacin",
+    "drug.moxifloxacin",
+    "drug.ofloxacin"
+   ]
+  },
+  {
+   "class_id": "nucleic_acid_synthesis_inhibitors",
+   "name_ko": "핵산 합성 억제제",
+   "name_en": "nucleic acid synthesis inhibitors",
+   "parent_class_id": null,
+   "target_id": "mic.gyrase",
+   "target_as_stated": "DNA gyrase / RNA elongation / DNA-directed RNA polymerase",
+   "mechanism_own_words": "그림에서 DNA gyrase(퀴놀론, novobiocin), RNA 연장(actinomycin), RNA 중합효소(rifampin, streptovaricins)로 구분.",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p6"
+   ],
+   "drugs": [
+    "drug.actinomycin",
+    "drug.nalidixic_acid",
+    "drug.novobiocin",
+    "drug.rifampin_rif",
+    "drug.streptovaricins"
+   ]
+  },
+  {
+   "class_id": "cell_membrane_disruptors",
+   "name_ko": "세포막 투과 변화 약물",
+   "name_en": "cytoplasmic membrane structure",
+   "parent_class_id": null,
+   "target_id": "mic.membrane",
+   "target_as_stated": "cell membrane",
+   "mechanism_own_words": "세포막 구조를 바꾸는 약물군(그림).",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p6"
+   ],
+   "drugs": [
+    "drug.daptomycin",
+    "drug.polymyxins"
+   ]
+  },
+  {
+   "class_id": "trna_inhibitors",
+   "name_ko": "tRNA 관련 단백질 합성 억제",
+   "name_en": "protein synthesis (tRNA) inhibitors",
+   "parent_class_id": "protein_synthesis_inhibitors",
+   "target_id": "mic.ribosome_30s",
+   "target_as_stated": "tRNA",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p6"
+   ],
+   "drugs": [
+    "drug.mupirocin",
+    "drug.puromycin"
+   ]
+  },
+  {
+   "class_id": "other_antibacterials",
+   "name_ko": "그 외의 항균제",
+   "name_en": "other antibacterials",
+   "parent_class_id": null,
+   "target_id": null,
+   "target_as_stated": "",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p54"
+   ],
+   "drugs": [
+    "drug.daptomycin",
+    "drug.fidaxomicin",
+    "drug.metronidazole",
+    "drug.rifaximin"
+   ]
+  },
+  {
+   "class_id": "antimycobacterials",
+   "name_ko": "항마이코박테리아 약물(항결핵제)",
+   "name_en": "antimycobacterial / antituberculosis drugs",
+   "parent_class_id": null,
+   "target_id": null,
+   "target_as_stated": "",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "결핵균",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p5",
+    "R.P13 p59",
+    "R.P13 p62",
+    "R.P13 p63",
+    "R.P13 p64"
+   ],
+   "drugs": [
+    "drug.bedaquiline_bdq",
+    "drug.capreomycin",
+    "drug.clofazimine",
+    "drug.delamanid",
+    "drug.ethambutol_emb",
+    "drug.ethionamide_eto",
+    "drug.isoniazid_inh",
+    "drug.para_aminosalicylic_acid_pas",
+    "drug.pretomanid",
+    "drug.pyrazinamide_pza",
+    "drug.rifabutin",
+    "drug.rifampin_rif",
+    "drug.rifapentine"
+   ]
+  },
+  {
+   "class_id": "tb_first_line",
+   "name_ko": "1차 선택 항결핵제",
+   "name_en": "first-line TB drugs",
+   "parent_class_id": "antimycobacterials",
+   "target_id": null,
+   "target_as_stated": "",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p62"
+   ],
+   "drugs": [
+    "drug.ethambutol_emb",
+    "drug.isoniazid_inh",
+    "drug.pyrazinamide_pza",
+    "drug.rifabutin",
+    "drug.rifampin_rif",
+    "drug.rifapentine"
+   ]
+  },
+  {
+   "class_id": "tb_second_line",
+   "name_ko": "2차 선택 항결핵제",
+   "name_en": "second-line TB drugs",
+   "parent_class_id": "antimycobacterials",
+   "target_id": null,
+   "target_as_stated": "",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p62"
+   ],
+   "drugs": [
+    "drug.amikacin",
+    "drug.capreomycin",
+    "drug.cycloserine",
+    "drug.ethionamide_eto",
+    "drug.levofloxacin",
+    "drug.moxifloxacin",
+    "drug.para_aminosalicylic_acid_pas",
+    "drug.streptomycin"
+   ]
+  },
+  {
+   "class_id": "mdr_tb_drugs",
+   "name_ko": "다제내성 항결핵제",
+   "name_en": "MDR-TB drugs",
+   "parent_class_id": "antimycobacterials",
+   "target_id": null,
+   "target_as_stated": "",
+   "mechanism_own_words": "",
+   "spectrum_as_stated": "",
+   "cidal_static_as_stated": "",
+   "refs": [
+    "R.P13 p63",
+    "R.P13 p64"
+   ],
+   "drugs": [
+    "drug.bedaquiline_bdq",
+    "drug.clofazimine",
+    "drug.delamanid",
+    "drug.levofloxacin",
+    "drug.linezolid",
+    "drug.moxifloxacin",
+    "drug.pretomanid"
+   ]
+  }
+ ],
+ "resistance_concepts": [
+  {
+   "concept": "내성은 미생물에 생긴다",
+   "refs": [
+    "R.P13 p7"
+   ]
+  },
+  {
+   "concept": "주요 내성균",
+   "refs": [
+    "R.P13 p7",
+    "R.MI p37"
+   ]
+  },
+  {
+   "concept": "내성 기전 4가지",
+   "refs": [
+    "R.P13 p8"
+   ]
+  },
+  {
+   "concept": "내성 획득 원인",
+   "refs": [
+    "R.P13 p9"
+   ]
+  },
+  {
+   "concept": "플라스미드와 접합",
+   "refs": [
+    "R.MI p12"
+   ]
+  },
+  {
+   "concept": "항생제에 의한 선택",
+   "refs": [
+    "R.P13 p10"
+   ]
+  },
+  {
+   "concept": "페니실린 내성",
+   "refs": [
+    "R.P13 p18"
+   ]
+  },
+  {
+   "concept": "세팔로스포린 내성",
+   "refs": [
+    "R.P13 p26"
+   ]
+  },
+  {
+   "concept": "베타락탐분해효소 억제제",
+   "refs": [
+    "R.P13 p24"
+   ]
+  },
+  {
+   "concept": "Linezolid 교차내성 낮음",
+   "refs": [
+    "R.P13 p43"
+   ]
+  },
+  {
+   "concept": "테트라사이클린 내성 증가",
+   "refs": [
+    "R.P13 p37"
+   ]
+  },
+  {
+   "concept": "아미노글리코사이드 내성 양상",
+   "refs": [
+    "R.P13 p48"
+   ]
+  },
+  {
+   "concept": "결핵 RIF 내성",
+   "refs": [
+    "R.P13 p62",
+    "R.P13 p63",
+    "R.P13 p64"
+   ]
+  },
+  {
+   "concept": "감수성 검사",
+   "refs": [
+    "R.P13 p11"
+   ]
+  }
+ ]
+}

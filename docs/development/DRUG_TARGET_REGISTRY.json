@@ -1,0 +1,2846 @@
+{
+ "generated_by": "tools/content/pharm/make_step08_registries.py",
+ "date": "2026-12-02",
+ "basis": "강의자료(약리 9개 + 자율신경 표 1개, 미생물 2개). 교재 없음.",
+ "privacy": "이름·분류·표적·작용 종류·근거(별칭+쪽)만 공개. 상세 임상 목록은 비공개 추출본에만 있고 여기에는 개수만.",
+ "reviewer": "NOT_EXPERT_REVIEWED",
+ "count": 87,
+ "targets": [
+  {
+   "target_id": "rec.alpha1",
+   "name_ko": "α1 아드레날린 수용체",
+   "name_en": "alpha1 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alfuzosin",
+    "drug.amitriptyline",
+    "drug.carvedilol",
+    "drug.clomipramine",
+    "drug.clozapine",
+    "drug.dopamine",
+    "drug.doxazosin",
+    "drug.doxepin",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.imipramine",
+    "drug.labetalol",
+    "drug.norepinephrine",
+    "drug.phenoxybenzamine",
+    "drug.phentolamine",
+    "drug.phenylephrine",
+    "drug.prazosin",
+    "drug.pseudoephedrine",
+    "drug.silodosin",
+    "drug.tamsulosin",
+    "drug.terazosin",
+    "drug.trimipramine"
+   ],
+   "actions": {
+    "ANTAGONIST": 16,
+    "OTHER": 1,
+    "AGONIST": 5
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p36",
+    "R.PA p1",
+    "R.PA p2"
+   ],
+   "drug_count": 22,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "눈(동공산대근/홍채 방사근)",
+     "response": "수축 → 산동",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p9",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "혈관(세동맥: 피부·내장·점막·골격근·신장)",
+     "response": "수축 → 혈압 상승",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "정맥",
+     "response": "수축",
+     "refs": [
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "소화관 민무늬근",
+     "response": "이완 → 연동운동 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "소화관 조임근",
+     "response": "수축",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "방광(삼각·내요도괄약근)",
+     "response": "수축 → 소변 저장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "전립샘 피막(주머니)",
+     "response": "수축",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "남성 생식기관",
+     "response": "사정",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "기관지샘",
+     "response": "점액 분비 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "자궁(임신)",
+     "response": "수축",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "콩팥",
+     "response": "레닌 분비 감소",
+     "refs": [
+      "R.P7 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.alpha2",
+   "name_ko": "α2 아드레날린 수용체",
+   "name_en": "alpha2 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clonidine",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.guanabenz",
+    "drug.guanfacine",
+    "drug.methyldopa",
+    "drug.norepinephrine",
+    "drug.phenoxybenzamine",
+    "drug.phentolamine"
+   ],
+   "actions": {
+    "AGONIST": 7,
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P7 p16",
+    "R.P7 p36",
+    "R.P7 p44",
+    "R.P7 p53",
+    "R.PA p2"
+   ],
+   "drug_count": 9,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "alpha2",
+     "organ": "시냅스이전 신경종말",
+     "response": "전달물질(NE) 방출 억제",
+     "refs": [
+      "R.PA p2",
+      "R.P7 p16",
+      "R.P7 p18",
+      "R.P7 p36",
+      "R.P7 p44"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha2",
+     "organ": "췌장",
+     "response": "인슐린 분비 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha2 (central)",
+     "organ": "CNS",
+     "response": "심장·혈관으로 가는 교감 자극 감소, 심한 통증 완화",
+     "refs": [
+      "R.P7 p36",
+      "R.P7 p53"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.alpha",
+   "name_ko": "α 아드레날린 수용체(하위유형 미표기)",
+   "name_en": "alpha adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.phenoxybenzamine",
+    "drug.phentolamine"
+   ],
+   "actions": {
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P9 p40",
+    "R.P6 p35",
+    "R.P5 p40",
+    "R.P9 p13"
+   ],
+   "drug_count": 2,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "alpha",
+     "organ": "털세움근",
+     "response": "털세움(piloerection)",
+     "refs": [
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha",
+     "organ": "침샘",
+     "response": "진한(끈적한) 침 분비",
+     "refs": [
+      "R.P7 p8",
+      "R.P7 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta1",
+   "name_ko": "β1 아드레날린 수용체",
+   "name_en": "beta1 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.acebutolol",
+    "drug.atenolol",
+    "drug.beta_blockers",
+    "drug.betaxolol",
+    "drug.bisoprolol",
+    "drug.carteolol",
+    "drug.carvedilol",
+    "drug.dobutamine",
+    "drug.dopamine",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.esmolol",
+    "drug.isoproterenol",
+    "drug.labetalol",
+    "drug.metoprolol",
+    "drug.nadolol",
+    "drug.nebivolol",
+    "drug.norepinephrine",
+    "drug.pindolol",
+    "drug.propranolol",
+    "drug.sotalol",
+    "drug.timolol"
+   ],
+   "actions": {
+    "ANTAGONIST": 16,
+    "AGONIST": 6
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p16",
+    "R.P7 p37",
+    "R.PA p1",
+    "R.PA p2",
+    "R.P3 p24"
+   ],
+   "drug_count": 22,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "심장",
+     "response": "심박수·수축력·방실결절 전도 증가 → 심박출량 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p12",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "콩팥",
+     "response": "레닌 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "신장 혈관",
+     "response": "확장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "소화관 민무늬근",
+     "response": "이완",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta2",
+   "name_ko": "β2 아드레날린 수용체",
+   "name_en": "beta2 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": "mol.beta2_adrenergic",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.albuterol",
+    "drug.arformoterol",
+    "drug.carteolol",
+    "drug.carvedilol",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.formoterol",
+    "drug.indacaterol",
+    "drug.isoproterenol",
+    "drug.labetalol",
+    "drug.levalbuterol",
+    "drug.nadolol",
+    "drug.olodaterol",
+    "drug.pindolol",
+    "drug.propranolol",
+    "drug.salmeterol",
+    "drug.sotalol",
+    "drug.terbutaline",
+    "drug.timolol"
+   ],
+   "actions": {
+    "AGONIST": 11,
+    "ANTAGONIST": 8
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p16",
+    "R.P7 p37",
+    "R.PA p1",
+    "R.PA p2"
+   ],
+   "drug_count": 19,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "눈(모양체근)",
+     "response": "이완 → 원거리 조절",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "혈관(골격근·신장·관상동맥 / 세동맥: 심장·허파·뼈대근육)",
+     "response": "확장(이완)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "기관지",
+     "response": "이완 → 기관지 확장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "소화관 민무늬근",
+     "response": "이완 → 연동운동 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "자궁(임신)",
+     "response": "이완(조산 지연)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "간",
+     "response": "글리코겐 분해 → 혈당 상승",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "뼈대근육",
+     "response": "수축 강화(떨림), 글리코겐 분해",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "췌장",
+     "response": "글루카곤 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "방광 배뇨근",
+     "response": "이완",
+     "refs": [
+      "R.P7 p8",
+      "R.P7 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta3",
+   "name_ko": "β3 아드레날린 수용체",
+   "name_en": "beta3 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [],
+   "actions": {},
+   "refs": [
+    "R.PA p1",
+    "R.PA p2"
+   ],
+   "drug_count": 0,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "beta3",
+     "organ": "방광 배뇨근",
+     "response": "이완 → 소변 저장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta",
+   "name_ko": "β 아드레날린 수용체(비선택)",
+   "name_en": "beta adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.carvedilol",
+    "drug.labetalol",
+    "drug.propranolol"
+   ],
+   "actions": {
+    "ANTAGONIST": 3
+   },
+   "refs": [
+    "R.P9 p18",
+    "R.P9 p29",
+    "R.P6 p23",
+    "R.P5 p40"
+   ],
+   "drug_count": 3,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.muscarinic",
+   "name_ko": "무스카린 수용체",
+   "name_en": "muscarinic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.aclidinium_bromide",
+    "drug.amantadine",
+    "drug.amitriptyline",
+    "drug.atropine",
+    "drug.bethanechol",
+    "drug.carbachol",
+    "drug.clomipramine",
+    "drug.clozapine",
+    "drug.cyclopentolate",
+    "drug.doxepin",
+    "drug.glycopyrronium_bromide",
+    "drug.imipramine",
+    "drug.ipratropium",
+    "drug.muscarine",
+    "drug.orphenadrine",
+    "drug.pilocarpine",
+    "drug.procyclidine",
+    "drug.scopolamine",
+    "drug.tiotropium",
+    "drug.trimipramine",
+    "drug.tropicamide",
+    "drug.umeclidinium"
+   ],
+   "actions": {
+    "ANTAGONIST": 18,
+    "AGONIST": 4
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p20",
+    "R.PA p3",
+    "R.P6 p28",
+    "R.P6 p42",
+    "R.P6 p23"
+   ],
+   "drug_count": 22,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "눈(동공괄약근)",
+     "response": "수축 → 축동",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p9",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "눈(모양체근)",
+     "response": "수축 → 근거리 조절, 방수 배출 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p9",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "눈물샘",
+     "response": "눈물 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "침샘",
+     "response": "다량의 묽은 타액 분비",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "심장",
+     "response": "심박수 감소, 심방 수축력 저하, 방실결절 전도 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p12",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "기관지",
+     "response": "수축(기도 폐쇄)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "기관지샘",
+     "response": "점액 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "소화관 민무늬근",
+     "response": "수축 → 연동운동 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "소화관 조임근",
+     "response": "이완",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "소화관(분비)",
+     "response": "분비 증가(위산 등)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "췌장",
+     "response": "소화효소(외분비)·인슐린 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "방광",
+     "response": "배뇨근 수축, 내요도괄약근 이완 → 배뇨",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "자궁(임신)",
+     "response": "가변적",
+     "refs": [
+      "R.PA p3"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "생식기",
+     "response": "발기 촉진, 질 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic (sympathetic cholinergic)",
+     "organ": "땀샘",
+     "response": "전신 땀남(교감신경이 ACh로 지배)",
+     "refs": [
+      "R.P7 p10",
+      "R.P7 p14",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic (non-innervated)",
+     "organ": "혈관",
+     "response": "혈관 확장(신경계와 무관한 수용체)",
+     "refs": [
+      "R.P7 p16",
+      "R.P7 p20"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.nicotinic_m",
+   "name_ko": "니코틴 M 수용체(신경근접합부)",
+   "name_en": "nicotinic M receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": "mol.nachr",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.atracurium",
+    "drug.cisatracurium",
+    "drug.d_tubocurarine",
+    "drug.mivacurium",
+    "drug.nicotine",
+    "drug.pancuronium",
+    "drug.rocuronium",
+    "drug.succinylcholine",
+    "drug.vecuronium"
+   ],
+   "actions": {
+    "ANTAGONIST": 7,
+    "AGONIST": 1,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p20",
+    "R.P7 p27",
+    "R.P7 p31"
+   ],
+   "drug_count": 9,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "nicotinic M",
+     "organ": "신경근육 이음부(뼈대근육)",
+     "response": "뼈대근육 수축",
+     "refs": [
+      "R.P7 p14",
+      "R.P7 p16",
+      "R.P7 p20",
+      "R.P7 p27"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.nicotinic_n",
+   "name_ko": "니코틴 N 수용체(신경절)",
+   "name_en": "nicotinic N receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.mecamylamine",
+    "drug.nicotine"
+   ],
+   "actions": {
+    "ANTAGONIST": 1,
+    "AGONIST": 1
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p20",
+    "R.P1 p39"
+   ],
+   "drug_count": 2,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "nicotinic N",
+     "organ": "부신속질",
+     "response": "에피네프린·노르에피네프린 분비(Epi 80%, NE 20%)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p13",
+      "R.P7 p14",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "nicotinic N",
+     "organ": "모든 자율신경 신경절",
+     "response": "절후 신경 자극",
+     "refs": [
+      "R.P7 p14",
+      "R.P7 p16",
+      "R.P7 p20"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.dopamine",
+   "name_ko": "도파민 수용체",
+   "name_en": "dopamine receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.apomorphine",
+    "drug.aripiprazole",
+    "drug.bromocriptine",
+    "drug.bupropion",
+    "drug.cabergoline",
+    "drug.chlorpromazine",
+    "drug.clozapine",
+    "drug.dopamine",
+    "drug.droperidol",
+    "drug.haloperidol",
+    "drug.metoclopramide",
+    "drug.pergolide",
+    "drug.pramipexole",
+    "drug.ropinirole",
+    "drug.rotigotine"
+   ],
+   "actions": {
+    "AGONIST": 8,
+    "PARTIAL_AGONIST": 1,
+    "OTHER": 2,
+    "ANTAGONIST": 4
+   },
+   "refs": [
+    "R.P2 p40",
+    "R.P2 p41",
+    "R.P2 p43",
+    "R.P3 p21",
+    "R.P3 p24",
+    "R.P6 p48",
+    "R.P6 p51"
+   ],
+   "drug_count": 15,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "dopamine",
+     "organ": "콩팥 혈관",
+     "response": "이완(확장)",
+     "refs": [
+      "R.P7 p16",
+      "R.P7 p37",
+      "R.P7 p41"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.h1",
+   "name_ko": "히스타민 H1 수용체",
+   "name_en": "histamine H1 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amitriptyline",
+    "drug.brompheniramine",
+    "drug.carbinoxamine",
+    "drug.cetirizine",
+    "drug.chlorpheniramine",
+    "drug.clomipramine",
+    "drug.clozapine",
+    "drug.cyclizine",
+    "drug.cyproheptadine",
+    "drug.desloratadine",
+    "drug.dimenhydrinate",
+    "drug.diphenhydramine",
+    "drug.doxepin",
+    "drug.fexofenadine",
+    "drug.histaprodifen",
+    "drug.hydroxyzine",
+    "drug.imipramine",
+    "drug.levocetirizine",
+    "drug.loratadine",
+    "drug.meclizine",
+    "drug.mepyramine",
+    "drug.promethazine",
+    "drug.trimipramine",
+    "drug.triprolidine"
+   ],
+   "actions": {
+    "ANTAGONIST": 23,
+    "PARTIAL_AGONIST": 1
+   },
+   "refs": [
+    "R.P2 p31",
+    "R.P2 p40",
+    "R.P2 p45"
+   ],
+   "drug_count": 24,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.h2",
+   "name_ko": "히스타민 H2 수용체",
+   "name_en": "histamine H2 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amthamine",
+    "drug.cimetidine",
+    "drug.famotidine",
+    "drug.nizatidine",
+    "drug.ranitidine",
+    "drug.tiotidine"
+   ],
+   "actions": {
+    "PARTIAL_AGONIST": 1,
+    "ANTAGONIST": 5
+   },
+   "refs": [
+    "R.P2 p19"
+   ],
+   "drug_count": 6,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.h3",
+   "name_ko": "히스타민 H3 수용체",
+   "name_en": "histamine H3 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clobenpropit",
+    "drug.imetit",
+    "drug.immepip",
+    "drug.iodophenpropit",
+    "drug.r_alpha_methylhistamine",
+    "drug.thioperamide",
+    "drug.tiprolisant"
+   ],
+   "actions": {
+    "ANTAGONIST": 4,
+    "PARTIAL_AGONIST": 3
+   },
+   "refs": [],
+   "drug_count": 7,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.h4",
+   "name_ko": "히스타민 H4 수용체",
+   "name_en": "histamine H4 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clobenpropit",
+    "drug.clozapine",
+    "drug.imetit",
+    "drug.thioperamide"
+   ],
+   "actions": {
+    "PARTIAL_AGONIST": 3,
+    "ANTAGONIST": 1
+   },
+   "refs": [],
+   "drug_count": 4,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.5ht",
+   "name_ko": "세로토닌 수용체",
+   "name_en": "serotonin receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clozapine",
+    "drug.eletriptan",
+    "drug.granisetron",
+    "drug.metoclopramide",
+    "drug.ondansetron",
+    "drug.palonosetron",
+    "drug.sumatriptan"
+   ],
+   "actions": {
+    "ANTAGONIST": 5,
+    "AGONIST": 3
+   },
+   "refs": [
+    "R.P2 p43",
+    "R.P2 p45",
+    "R.P1 p13"
+   ],
+   "drug_count": 7,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.gaba_a",
+   "name_ko": "GABA-A 수용체",
+   "name_en": "GABA-A receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alprazolam",
+    "drug.chlordiazepoxide",
+    "drug.clonazepam",
+    "drug.diazepam",
+    "drug.estazolam",
+    "drug.flumazenil",
+    "drug.flurazepam",
+    "drug.lorazepam",
+    "drug.lormetazepam",
+    "drug.midazolam",
+    "drug.nitrazepam",
+    "drug.oxazepam",
+    "drug.phenobarbital",
+    "drug.propofol",
+    "drug.temazepam",
+    "drug.thiopental",
+    "drug.triazolam",
+    "drug.zaleplon",
+    "drug.zolpidem",
+    "drug.zopiclone"
+   ],
+   "actions": {
+    "OTHER": 19,
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P2 p7",
+    "R.P2 p8",
+    "R.P2 p12",
+    "R.P3 p9",
+    "R.P3 p10"
+   ],
+   "drug_count": 20,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.glutamate",
+   "name_ko": "글루탐산 수용체(NMDA 포함)",
+   "name_en": "glutamate receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amantadine",
+    "drug.memantine"
+   ],
+   "actions": {
+    "OTHER": 1,
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P3 p32",
+    "R.P3 p33",
+    "R.P3 p34",
+    "R.P3 p9",
+    "R.P3 p10",
+    "R.P2 p8"
+   ],
+   "drug_count": 2,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.opioid",
+   "name_ko": "아편유사제 수용체",
+   "name_en": "opioid receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.codeine",
+    "drug.fentanyl",
+    "drug.hydrocodone",
+    "drug.hydromorphone",
+    "drug.levorphanol",
+    "drug.loperamide",
+    "drug.meperidine",
+    "drug.methadone",
+    "drug.morphine",
+    "drug.naloxone",
+    "drug.naltrexone",
+    "drug.oxycodone",
+    "drug.oxymorphone",
+    "drug.pentazocine",
+    "drug.tapentadol"
+   ],
+   "actions": {
+    "AGONIST": 13,
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P3 p36",
+    "R.P3 p37",
+    "R.P3 p40"
+   ],
+   "drug_count": 15,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.at1",
+   "name_ko": "안지오텐신 II 수용체(AT1)",
+   "name_en": "angiotensin II type 1 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.arbs",
+    "drug.azilsartan",
+    "drug.candesartan",
+    "drug.eprosartan",
+    "drug.irbesartan",
+    "drug.losartan",
+    "drug.olmesartan",
+    "drug.telmisartan",
+    "drug.valsartan",
+    "drug.valsartan_sacubitril"
+   ],
+   "actions": {
+    "ANTAGONIST": 10
+   },
+   "refs": [
+    "R.P1 p13",
+    "R.P9 p24"
+   ],
+   "drug_count": 10,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.aldosterone",
+   "name_ko": "알도스테론(무기질코르티코이드) 수용체",
+   "name_en": "mineralocorticoid receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.eplerenone",
+    "drug.spironolactone"
+   ],
+   "actions": {
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P9 p26",
+    "R.P9 p41"
+   ],
+   "drug_count": 2,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.insulin",
+   "name_ko": "인슐린 수용체",
+   "name_en": "insulin receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.insulin",
+    "drug.insulin_aspart",
+    "drug.insulin_degludec",
+    "drug.insulin_detemir",
+    "drug.insulin_glargine",
+    "drug.insulin_glulisine",
+    "drug.insulin_lispro",
+    "drug.nph_insulin",
+    "drug.regular_insulin"
+   ],
+   "actions": {
+    "AGONIST": 9
+   },
+   "refs": [
+    "R.P5 p31",
+    "R.P5 p40"
+   ],
+   "drug_count": 9,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.glp1",
+   "name_ko": "GLP-1 수용체",
+   "name_en": "GLP-1 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.albiglutide",
+    "drug.dulaglutide",
+    "drug.exenatide",
+    "drug.exenatide_extended_release",
+    "drug.liraglutide",
+    "drug.lixisenatide",
+    "drug.semaglutide",
+    "drug.tirzepatide"
+   ],
+   "actions": {
+    "AGONIST": 8
+   },
+   "refs": [
+    "R.P5 p51"
+   ],
+   "drug_count": 8,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.gnrh",
+   "name_ko": "GnRH 수용체",
+   "name_en": "GnRH receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.degarelix",
+    "drug.goserelin",
+    "drug.histrelin",
+    "drug.leuprolide",
+    "drug.triptorelin"
+   ],
+   "actions": {
+    "ANTAGONIST": 1,
+    "AGONIST": 4
+   },
+   "refs": [],
+   "drug_count": 5,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.nuclear_hormone",
+   "name_ko": "핵수용체(에스트로겐·안드로겐·갑상샘호르몬·레티노이드 등)",
+   "name_en": "nuclear hormone receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alitretinoin",
+    "drug.bicalutamide",
+    "drug.enzalutamide",
+    "drug.flutamide",
+    "drug.fulvestrant",
+    "drug.levothyroxine",
+    "drug.nilutamide",
+    "drug.pioglitazone",
+    "drug.tamoxifen",
+    "drug.toremifene"
+   ],
+   "actions": {
+    "AGONIST": 3,
+    "ANTAGONIST": 6,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P5 p28",
+    "R.P5 p27"
+   ],
+   "drug_count": 10,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.leukotriene",
+   "name_ko": "류코트리엔 수용체",
+   "name_en": "leukotriene receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.montelukast"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P6 p19",
+    "R.P6 p20"
+   ],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.adenosine",
+   "name_ko": "아데노신 수용체",
+   "name_en": "adenosine receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.theophylline"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P6 p27",
+    "R.P6 p23"
+   ],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.p2y12",
+   "name_ko": "P2Y12 ADP 수용체",
+   "name_en": "P2Y12 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clopidogrel"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P10 p35",
+    "R.P10 p41"
+   ],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.gp2b3a",
+   "name_ko": "당단백 IIb/IIIa 수용체",
+   "name_en": "GP IIb/IIIa",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.abciximab",
+    "drug.eptifibatide",
+    "drug.tirofiban"
+   ],
+   "actions": {
+    "ANTAGONIST": 3
+   },
+   "refs": [],
+   "drug_count": 3,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.par1",
+   "name_ko": "PAR-1(트롬빈 수용체)",
+   "name_en": "PAR-1",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.vorapaxar"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.npr",
+   "name_ko": "나트륨이뇨펩타이드 수용체",
+   "name_en": "natriuretic peptide receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.nesiritide"
+   ],
+   "actions": {
+    "AGONIST": 1
+   },
+   "refs": [],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "ch.nav",
+   "name_ko": "전압개폐 Na⁺ 통로",
+   "name_en": "voltage-gated sodium channel",
+   "target_type": "ion_channel",
+   "organism_scope": "human",
+   "model": "mol.nav15",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.bupivacaine",
+    "drug.carbamazepine",
+    "drug.chloroprocaine",
+    "drug.cocaine",
+    "drug.disopyramide",
+    "drug.flecainide",
+    "drug.lamotrigine",
+    "drug.lidocaine",
+    "drug.mepivacaine",
+    "drug.mexiletine",
+    "drug.oxcarbazepine",
+    "drug.phenobarbital",
+    "drug.phenytoin",
+    "drug.prilocaine",
+    "drug.procainamide",
+    "drug.procaine",
+    "drug.propafenone",
+    "drug.quinidine",
+    "drug.ranolazine",
+    "drug.ropivacaine",
+    "drug.tetracaine",
+    "drug.topiramate",
+    "drug.valproic_acid",
+    "drug.zonisamide"
+   ],
+   "actions": {
+    "CHANNEL_BLOCKER": 24
+   },
+   "refs": [
+    "R.P2 p27",
+    "R.P3 p9",
+    "R.P3 p10"
+   ],
+   "drug_count": 24
+  },
+  {
+   "target_id": "ch.cav",
+   "name_ko": "Ca²⁺ 통로(L·T·N형)",
+   "name_en": "calcium channel",
+   "target_type": "ion_channel",
+   "organism_scope": "human",
+   "model": "mol.cav11",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.amlodipine",
+    "drug.clevidipine",
+    "drug.diltiazem",
+    "drug.ethosuximide",
+    "drug.felodipine",
+    "drug.gabapentin",
+    "drug.isradipine",
+    "drug.lamotrigine",
+    "drug.nicardipine",
+    "drug.nifedipine",
+    "drug.nimodipine",
+    "drug.nisoldipine",
+    "drug.pregabalin",
+    "drug.topiramate",
+    "drug.valproic_acid",
+    "drug.verapamil"
+   ],
+   "actions": {
+    "CHANNEL_BLOCKER": 15,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P3 p9",
+    "R.P3 p10",
+    "R.P1 p13",
+    "R.P9 p28",
+    "R.P9 p29",
+    "R.P9 p32"
+   ],
+   "drug_count": 16
+  },
+  {
+   "target_id": "ch.k",
+   "name_ko": "K⁺ 통로(심장·혈관·β세포 KATP 포함)",
+   "name_en": "potassium channel",
+   "target_type": "ion_channel",
+   "organism_scope": "human",
+   "model": "mol.kv_chimera",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.amiodarone",
+    "drug.disopyramide",
+    "drug.dofetilide",
+    "drug.dronedarone",
+    "drug.glimepiride",
+    "drug.glipizide",
+    "drug.glyburide",
+    "drug.ibutilide",
+    "drug.minoxidil",
+    "drug.procainamide",
+    "drug.quinidine",
+    "drug.sotalol"
+   ],
+   "actions": {
+    "CHANNEL_BLOCKER": 11,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P5 p54",
+    "R.P9 p57",
+    "R.P9 p62"
+   ],
+   "drug_count": 12
+  },
+  {
+   "target_id": "tr.sert",
+   "name_ko": "세로토닌 재흡수 운반체",
+   "name_en": "serotonin transporter",
+   "target_type": "transporter",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amitriptyline",
+    "drug.citalopram",
+    "drug.clomipramine",
+    "drug.desvenlafaxine",
+    "drug.doxepin",
+    "drug.duloxetine",
+    "drug.escitalopram",
+    "drug.fluoxetine",
+    "drug.fluvoxamine",
+    "drug.imipramine",
+    "drug.levomilnacipran",
+    "drug.paroxetine",
+    "drug.sertraline",
+    "drug.trimipramine",
+    "drug.venlafaxine"
+   ],
+   "actions": {
+    "REUPTAKE_INHIBITOR": 15
+   },
+   "refs": [
+    "R.P2 p31",
+    "R.P2 p32"
+   ],
+   "drug_count": 15
+  },
+  {
+   "target_id": "tr.net",
+   "name_ko": "노르에피네프린 재흡수 운반체",
+   "name_en": "norepinephrine transporter",
+   "target_type": "transporter",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amitriptyline",
+    "drug.clomipramine",
+    "drug.cocaine",
+    "drug.desipramine",
+    "drug.desvenlafaxine",
+    "drug.doxepin",
+    "drug.duloxetine",
+    "drug.imipramine",
+    "drug.levomilnacipran",
+    "drug.maprotiline",
+    "drug.nortriptyline",
+    "drug.protriptyline",
+    "drug.trimipramine",
+    "drug.venlafaxine"
+   ],
+   "actions": {
+    "REUPTAKE_INHIBITOR": 14
+   },
+   "refs": [
+    "R.P7 p18",
+    "R.P7 p34",
+    "R.P2 p31"
+   ],
+   "drug_count": 14
+  },
+  {
+   "target_id": "tr.gaba",
+   "name_ko": "GABA 재흡수",
+   "name_en": "GABA reuptake",
+   "target_type": "transporter",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.tiagabine"
+   ],
+   "actions": {
+    "REUPTAKE_INHIBITOR": 1
+   },
+   "refs": [],
+   "drug_count": 1
+  },
+  {
+   "target_id": "tr.vmat",
+   "name_ko": "소포 모노아민 저장",
+   "name_en": "vesicular monoamine storage",
+   "target_type": "transporter",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.reserpine"
+   ],
+   "actions": {
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P7 p54"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "tr.nkcc2",
+   "name_ko": "Na⁺-K⁺-2Cl⁻ 공동수송체(헨레고리 오름다리)",
+   "name_en": "NKCC2",
+   "target_type": "transporter",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.furosemide"
+   ],
+   "actions": {
+    "TRANSPORTER_INHIBITOR": 1
+   },
+   "refs": [],
+   "drug_count": 1
+  },
+  {
+   "target_id": "tr.ncc",
+   "name_ko": "Na⁺-Cl⁻ 공동수송체(먼쪽세관)",
+   "name_en": "NCC",
+   "target_type": "transporter",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.hydrochlorothiazide"
+   ],
+   "actions": {
+    "TRANSPORTER_INHIBITOR": 1
+   },
+   "refs": [],
+   "drug_count": 1
+  },
+  {
+   "target_id": "tr.sglt2",
+   "name_ko": "SGLT2",
+   "name_en": "SGLT2",
+   "target_type": "transporter",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.canagliflozin",
+    "drug.dapagliflozin",
+    "drug.empagliflozin"
+   ],
+   "actions": {
+    "TRANSPORTER_INHIBITOR": 3
+   },
+   "refs": [
+    "R.P5 p50",
+    "R.P5 p48"
+   ],
+   "drug_count": 3
+  },
+  {
+   "target_id": "enz.na_k_atpase",
+   "name_ko": "Na⁺/K⁺-ATPase",
+   "name_en": "Na+/K+-ATPase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": "mol.na_k_atpase",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.digoxin"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.proton_pump",
+   "name_ko": "양성자 펌프(H⁺/K⁺-ATPase)",
+   "name_en": "proton pump",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.esomeprazole",
+    "drug.lansoprazole",
+    "drug.omeprazole",
+    "drug.pantoprazole",
+    "drug.rabeprazole"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 5
+   },
+   "refs": [
+    "R.P1 p13",
+    "R.P6 p42",
+    "R.P6 p46"
+   ],
+   "drug_count": 5
+  },
+  {
+   "target_id": "enz.ache",
+   "name_ko": "아세틸콜린에스터레이스",
+   "name_en": "acetylcholinesterase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": "mol.acetylcholinesterase",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.donepezil",
+    "drug.echothiophate",
+    "drug.galantamine",
+    "drug.malathion",
+    "drug.neostigmine",
+    "drug.physostigmine",
+    "drug.pyridostigmine",
+    "drug.rivastigmine",
+    "drug.tabun"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 6,
+    "OTHER": 3
+   },
+   "refs": [
+    "R.P7 p17",
+    "R.P7 p26",
+    "R.P7 p29",
+    "R.P7 p32",
+    "R.P3 p28",
+    "R.P3 p31"
+   ],
+   "drug_count": 9
+  },
+  {
+   "target_id": "enz.mao",
+   "name_ko": "모노아민 산화효소",
+   "name_en": "monoamine oxidase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.isocarboxazid",
+    "drug.moclobemide",
+    "drug.phenelzine",
+    "drug.rasagiline",
+    "drug.selegiline",
+    "drug.tranylcypromine"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 6
+   },
+   "refs": [
+    "R.P2 p34",
+    "R.P2 p35",
+    "R.P3 p21",
+    "R.P3 p25",
+    "R.P7 p18",
+    "R.P7 p35"
+   ],
+   "drug_count": 6
+  },
+  {
+   "target_id": "enz.comt",
+   "name_ko": "COMT",
+   "name_en": "COMT",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.entacapone",
+    "drug.tolcapone"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 2
+   },
+   "refs": [
+    "R.P3 p21",
+    "R.P3 p23",
+    "R.P3 p25",
+    "R.P7 p35"
+   ],
+   "drug_count": 2
+  },
+  {
+   "target_id": "enz.catecholamine_synthesis",
+   "name_ko": "카테콜아민 합성 효소(도파 탈카복실화효소·티로신 수산화효소)",
+   "name_en": "catecholamine synthesis enzymes",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.carbidopa",
+    "drug.levodopa",
+    "drug.metyrosine"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 2,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P3 p21",
+    "R.P3 p23",
+    "R.P7 p18"
+   ],
+   "drug_count": 3
+  },
+  {
+   "target_id": "enz.gaba_t",
+   "name_ko": "GABA 아미노기전이효소",
+   "name_en": "GABA transaminase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.valproic_acid"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [
+    "R.P2 p12",
+    "R.P3 p9",
+    "R.P3 p10"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.cox",
+   "name_ko": "사이클로옥시제네이스(COX)",
+   "name_en": "cyclooxygenase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.acetaminophen",
+    "drug.aspirin",
+    "drug.celecoxib",
+    "drug.dexamethasone",
+    "drug.ibuprofen",
+    "drug.indomethacin",
+    "drug.mefenamic_acid"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 6,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P3 p42",
+    "R.P3 p43",
+    "R.P3 p46",
+    "R.P3 p47",
+    "R.P10 p40",
+    "R.P6 p19"
+   ],
+   "drug_count": 7
+  },
+  {
+   "target_id": "enz.ace",
+   "name_ko": "안지오텐신 전환효소(ACE)",
+   "name_en": "angiotensin-converting enzyme",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": "mol.ace",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.ace_inhibitors",
+    "drug.benazepril",
+    "drug.captopril",
+    "drug.enalapril",
+    "drug.enalaprilat",
+    "drug.fosinopril",
+    "drug.lisinopril",
+    "drug.moexipril",
+    "drug.perindopril",
+    "drug.quinapril",
+    "drug.ramipril",
+    "drug.trandolapril"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 12
+   },
+   "refs": [
+    "R.P1 p13",
+    "R.P9 p19",
+    "R.P9 p22"
+   ],
+   "drug_count": 12
+  },
+  {
+   "target_id": "enz.renin",
+   "name_ko": "레닌",
+   "name_en": "renin",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": "mol.renin",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.aliskiren"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [
+    "R.P9 p19",
+    "R.P9 p22"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.neprilysin",
+   "name_ko": "네프릴리신",
+   "name_en": "neprilysin",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.valsartan_sacubitril"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [
+    "R.P10 p17"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.hmg_coa",
+   "name_ko": "HMG-CoA 환원효소",
+   "name_en": "HMG-CoA reductase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.atorvastatin",
+    "drug.fluvastatin",
+    "drug.lovastatin",
+    "drug.pitavastatin",
+    "drug.pravastatin",
+    "drug.rosuvastatin",
+    "drug.simvastatin",
+    "drug.statins"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 8
+   },
+   "refs": [
+    "R.P1 p13",
+    "R.P10 p28",
+    "R.P10 p27"
+   ],
+   "drug_count": 8
+  },
+  {
+   "target_id": "enz.pde",
+   "name_ko": "포스포다이에스터레이스(PDE3·4·5)",
+   "name_en": "phosphodiesterase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.milrinone",
+    "drug.roflumilast",
+    "drug.sildenafil",
+    "drug.tadalafil",
+    "drug.theophylline"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 5
+   },
+   "refs": [
+    "R.P1 p13",
+    "R.P10 p19",
+    "R.P6 p23",
+    "R.P9 p54",
+    "R.P6 p14"
+   ],
+   "drug_count": 5
+  },
+  {
+   "target_id": "enz.gc",
+   "name_ko": "구아닐산 고리화효소",
+   "name_en": "guanylate cyclase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.nitroglycerin",
+    "drug.sodium_nitroprusside"
+   ],
+   "actions": {
+    "OTHER": 2
+   },
+   "refs": [
+    "R.P9 p39",
+    "R.P9 p53"
+   ],
+   "drug_count": 2
+  },
+  {
+   "target_id": "enz.ca",
+   "name_ko": "탄산탈수효소",
+   "name_en": "carbonic anhydrase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.acetazolamide"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [
+    "R.P9 p14"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.dpp4",
+   "name_ko": "DPP-4",
+   "name_en": "DPP-4",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alogliptin",
+    "drug.linagliptin",
+    "drug.saxagliptin",
+    "drug.sitagliptin"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 4
+   },
+   "refs": [],
+   "drug_count": 4
+  },
+  {
+   "target_id": "enz.alpha_glucosidase",
+   "name_ko": "α-글루코시데이스",
+   "name_en": "alpha-glucosidase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.acarbose"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [
+    "R.P5 p56"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.tpo",
+   "name_ko": "갑상샘 과산화효소",
+   "name_en": "thyroid peroxidase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.methimazole",
+    "drug.propylthiouracil"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 2
+   },
+   "refs": [
+    "R.P5 p61",
+    "R.P5 p66"
+   ],
+   "drug_count": 2
+  },
+  {
+   "target_id": "enz.aromatase",
+   "name_ko": "아로마테이스·CYP17",
+   "name_en": "aromatase / CYP17",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.abiraterone",
+    "drug.anastrozole",
+    "drug.exemestane",
+    "drug.letrozole"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 4
+   },
+   "refs": [],
+   "drug_count": 4
+  },
+  {
+   "target_id": "enz.vkor",
+   "name_ko": "비타민 K 에폭사이드 환원효소",
+   "name_en": "vitamin K epoxide reductase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.warfarin"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [
+    "R.P10 p45",
+    "R.P10 p36"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.coag",
+   "name_ko": "응고 인자·항트롬빈·트롬빈·플라스미노겐",
+   "name_en": "coagulation / fibrinolysis proteins",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alteplase",
+    "drug.apixaban",
+    "drug.dabigatran",
+    "drug.edoxaban",
+    "drug.fondaparinux",
+    "drug.heparin",
+    "drug.low_molecular_weight_heparin",
+    "drug.reteplase",
+    "drug.rivaroxaban",
+    "drug.tenecteplase"
+   ],
+   "actions": {
+    "OTHER": 6,
+    "ENZYME_INHIBITOR": 4
+   },
+   "refs": [
+    "R.P10 p43",
+    "R.P10 p48"
+   ],
+   "drug_count": 10
+  },
+  {
+   "target_id": "enz.dhfr",
+   "name_ko": "다이하이드로엽산 환원효소(사람)",
+   "name_en": "dihydrofolate reductase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.methotrexate",
+    "drug.trimethoprim"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 2
+   },
+   "refs": [
+    "R.P5 p20"
+   ],
+   "drug_count": 2
+  },
+  {
+   "target_id": "enz.ts",
+   "name_ko": "티미딜산 합성효소",
+   "name_en": "thymidylate synthase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.fluorouracil"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [
+    "R.P5 p20"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.topo2",
+   "name_ko": "토포아이소머레이스 II(사람)",
+   "name_en": "topoisomerase II",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.doxorubicin"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [],
+   "drug_count": 1
+  },
+  {
+   "target_id": "enz.kinase",
+   "name_ko": "단백질 인산화효소(티로신 키네이스·CDK·mTOR·BRAF·MEK 등)",
+   "name_en": "protein kinases",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.ado_trastuzumab",
+    "drug.afatinib",
+    "drug.alectinib",
+    "drug.bosutinib",
+    "drug.ceritinib",
+    "drug.cetuximab",
+    "drug.cobimetinib",
+    "drug.crizotinib",
+    "drug.dabrafenib",
+    "drug.dasatinib",
+    "drug.erlotinib",
+    "drug.everolimus",
+    "drug.gefitinib",
+    "drug.imatinib",
+    "drug.lapatinib",
+    "drug.necitumumab",
+    "drug.nilotinib",
+    "drug.osimertinib",
+    "drug.palbociclib",
+    "drug.panitumumab",
+    "drug.pertuzumab",
+    "drug.ponatinib",
+    "drug.ribociclib",
+    "drug.temsirolimus",
+    "drug.trametinib",
+    "drug.trastuzumab",
+    "drug.vemurafenib"
+   ],
+   "actions": {
+    "ANTAGONIST": 6,
+    "ENZYME_INHIBITOR": 21
+   },
+   "refs": [
+    "R.P5 p29",
+    "R.P5 p27",
+    "R.P5 p30",
+    "R.P5 p31",
+    "R.P5 p14"
+   ],
+   "drug_count": 27
+  },
+  {
+   "target_id": "enz.proteasome_hdac",
+   "name_ko": "프로테아좀·HDAC",
+   "name_en": "proteasome / HDAC",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.bortezomib",
+    "drug.carfilzomib",
+    "drug.romidepsin",
+    "drug.vorinostat"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 4
+   },
+   "refs": [],
+   "drug_count": 4
+  },
+  {
+   "target_id": "enz.pcsk9",
+   "name_ko": "PCSK9",
+   "name_en": "PCSK9",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alirocumab",
+    "drug.evolocumab"
+   ],
+   "actions": {
+    "OTHER": 2
+   },
+   "refs": [
+    "R.P10 p33"
+   ],
+   "drug_count": 2
+  },
+  {
+   "target_id": "other.dna",
+   "name_ko": "DNA(사람 세포)",
+   "name_en": "DNA",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.carboplatin",
+    "drug.cisplatin",
+    "drug.cyclophosphamide",
+    "drug.doxorubicin",
+    "drug.oxaliplatin"
+   ],
+   "actions": {
+    "OTHER": 5
+   },
+   "refs": [],
+   "drug_count": 5
+  },
+  {
+   "target_id": "other.microtubule",
+   "name_ko": "미세관(튜불린)",
+   "name_en": "microtubule",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.paclitaxel"
+   ],
+   "actions": {
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P5 p23",
+    "R.P5 p24"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "other.immune_surface",
+   "name_ko": "면역세포 표면 표적(CD20·CD38·CD52·CD30·CD3/CD19·PD-1·PD-L1·CTLA-4)",
+   "name_en": "immune cell surface targets",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alemtuzumab",
+    "drug.atezolizumab",
+    "drug.blinatumomab",
+    "drug.brentuximab_vedotin",
+    "drug.daratumumab",
+    "drug.ibritumomab_tiuxetan_yttrium_90",
+    "drug.ipilimumab",
+    "drug.nivolumab",
+    "drug.obinutuzumab",
+    "drug.ofatumumab",
+    "drug.pembrolizumab",
+    "drug.rituximab"
+   ],
+   "actions": {
+    "OTHER": 12
+   },
+   "refs": [
+    "R.P5 p32",
+    "R.P5 p14"
+   ],
+   "drug_count": 12
+  },
+  {
+   "target_id": "other.growth_factor",
+   "name_ko": "성장인자(VEGF·PDGF)",
+   "name_en": "growth factors",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.bevacizumab",
+    "drug.olaratumab"
+   ],
+   "actions": {
+    "OTHER": 2
+   },
+   "refs": [],
+   "drug_count": 2
+  },
+  {
+   "target_id": "other.ige",
+   "name_ko": "유리 IgE",
+   "name_en": "free IgE",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": "mol.igg_antibody",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.omalizumab"
+   ],
+   "actions": {
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P6 p22",
+    "R.P6 p34"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "other.sv2a",
+   "name_ko": "SV2A(시냅스 소포 단백)",
+   "name_en": "SV2A",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.levetiracetam"
+   ],
+   "actions": {
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P3 p10"
+   ],
+   "drug_count": 1
+  },
+  {
+   "target_id": "other.release",
+   "name_ko": "전달물질 방출(NE·도파민)",
+   "name_en": "transmitter release",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amantadine",
+    "drug.amphetamine",
+    "drug.ephedrine",
+    "drug.tyramine"
+   ],
+   "actions": {
+    "OTHER": 4
+   },
+   "refs": [],
+   "drug_count": 4
+  },
+  {
+   "target_id": "other.cell_target",
+   "name_ko": "세포·막 표적(파골세포·비만세포막·세동맥 민무늬근·담즙산)",
+   "name_en": "cell-level targets",
+   "target_type": "other",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.colesevelam",
+    "drug.cromolyn",
+    "drug.denosumab",
+    "drug.hydralazine",
+    "drug.zoledronate"
+   ],
+   "actions": {
+    "OTHER": 5
+   },
+   "refs": [],
+   "drug_count": 5
+  },
+  {
+   "target_id": "mic.pbp",
+   "name_ko": "페니실린 결합 단백(PBP)",
+   "name_en": "penicillin-binding proteins",
+   "target_type": "enzyme",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amoxicillin",
+    "drug.ampicillin",
+    "drug.benzathine_penicillin_g",
+    "drug.cefaclor",
+    "drug.cefadroxil",
+    "drug.cefazolin",
+    "drug.cefdinir",
+    "drug.cefditoren",
+    "drug.cefepime",
+    "drug.cefixime",
+    "drug.cefotaxime",
+    "drug.cefotetan",
+    "drug.cefoxitin",
+    "drug.cefpodoxime",
+    "drug.cefprozil",
+    "drug.ceftaroline",
+    "drug.ceftazidime",
+    "drug.ceftibuten",
+    "drug.ceftriaxone",
+    "drug.cefuroxime",
+    "drug.cephalexin",
+    "drug.dicloxacillin",
+    "drug.doripenem",
+    "drug.ertapenem",
+    "drug.imipenem",
+    "drug.meropenem",
+    "drug.nafcillin",
+    "drug.oxacillin",
+    "drug.penicillin_g",
+    "drug.penicillin_v",
+    "drug.piperacillin",
+    "drug.potassium_penicillin_g_sodium_penicillin_g",
+    "drug.procaine_penicillin_g"
+   ],
+   "actions": {
+    "CELL_WALL_SYNTHESIS_INHIBITOR": 33
+   },
+   "refs": [],
+   "drug_count": 33
+  },
+  {
+   "target_id": "mic.cell_wall",
+   "name_ko": "세포벽 합성(전구체 포함)",
+   "name_en": "cell wall synthesis",
+   "target_type": "other",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amoxicillin_clavulanate",
+    "drug.ampicillin_sulbactam",
+    "drug.bacitracin",
+    "drug.cycloserine",
+    "drug.piperacillin_tazobactam",
+    "drug.ticarcillin_clavulanic_acid",
+    "drug.vancomycin"
+   ],
+   "actions": {
+    "CELL_WALL_SYNTHESIS_INHIBITOR": 7
+   },
+   "refs": [],
+   "drug_count": 7
+  },
+  {
+   "target_id": "mic.beta_lactamase",
+   "name_ko": "β-락타메이스",
+   "name_en": "beta-lactamase",
+   "target_type": "enzyme",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amoxicillin_clavulanate",
+    "drug.ampicillin_sulbactam",
+    "drug.clavulanic_acid_clavulanate",
+    "drug.piperacillin_tazobactam",
+    "drug.sulbactam",
+    "drug.tazobactam"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 6
+   },
+   "refs": [],
+   "drug_count": 6
+  },
+  {
+   "target_id": "mic.ribosome_50s",
+   "name_ko": "세균 리보솜 50S",
+   "name_en": "bacterial 50S subunit",
+   "target_type": "other",
+   "organism_scope": "microbial",
+   "model": "org.ribosome",
+   "model_status": "CONCEPTUAL_MODEL",
+   "drugs": [
+    "drug.azithromycin",
+    "drug.chloramphenicol",
+    "drug.clarithromycin",
+    "drug.clindamycin",
+    "drug.dirithromycin",
+    "drug.erythromycin",
+    "drug.flurithromycin",
+    "drug.gamithromycin",
+    "drug.josamycin",
+    "drug.lincomycin",
+    "drug.linezolid",
+    "drug.midecamycin",
+    "drug.miokamycin",
+    "drug.oleandomycin",
+    "drug.rokitamycin",
+    "drug.roxithromycin",
+    "drug.spiramycin",
+    "drug.tedizolid",
+    "drug.tildipirosin",
+    "drug.tilmicosin",
+    "drug.tulathromycin",
+    "drug.tylosin",
+    "drug.tylvalosin"
+   ],
+   "actions": {
+    "PROTEIN_SYNTHESIS_INHIBITOR": 23
+   },
+   "refs": [],
+   "drug_count": 23
+  },
+  {
+   "target_id": "mic.ribosome_30s",
+   "name_ko": "세균 리보솜 30S·tRNA",
+   "name_en": "bacterial 30S subunit",
+   "target_type": "other",
+   "organism_scope": "microbial",
+   "model": "org.ribosome",
+   "model_status": "CONCEPTUAL_MODEL",
+   "drugs": [
+    "drug.amikacin",
+    "drug.demeclocycline",
+    "drug.doxycycline",
+    "drug.gentamicin",
+    "drug.kanamycin",
+    "drug.minocycline",
+    "drug.mupirocin",
+    "drug.neomycin",
+    "drug.nitrofurans",
+    "drug.puromycin",
+    "drug.spectinomycin",
+    "drug.streptomycin",
+    "drug.tetracycline",
+    "drug.tobramycin"
+   ],
+   "actions": {
+    "PROTEIN_SYNTHESIS_INHIBITOR": 14
+   },
+   "refs": [],
+   "drug_count": 14
+  },
+  {
+   "target_id": "mic.gyrase",
+   "name_ko": "DNA 자이레이스·토포아이소머레이스 IV",
+   "name_en": "DNA gyrase / topoisomerase IV",
+   "target_type": "enzyme",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.ciprofloxacin",
+    "drug.gemifloxacin",
+    "drug.levofloxacin",
+    "drug.moxifloxacin",
+    "drug.nalidixic_acid",
+    "drug.novobiocin",
+    "drug.ofloxacin"
+   ],
+   "actions": {
+    "NUCLEIC_ACID_SYNTHESIS_INHIBITOR": 7
+   },
+   "refs": [],
+   "drug_count": 7
+  },
+  {
+   "target_id": "mic.rna_pol",
+   "name_ko": "DNA 의존 RNA 중합효소·RNA 신장",
+   "name_en": "bacterial RNA polymerase",
+   "target_type": "enzyme",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.actinomycin",
+    "drug.rifampin_rif",
+    "drug.streptovaricins"
+   ],
+   "actions": {
+    "NUCLEIC_ACID_SYNTHESIS_INHIBITOR": 3
+   },
+   "refs": [],
+   "drug_count": 3
+  },
+  {
+   "target_id": "mic.folate",
+   "name_ko": "세균 엽산 합성 단계",
+   "name_en": "bacterial folate synthesis",
+   "target_type": "other",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.sulfamethoxazole",
+    "drug.sulfisoxazole",
+    "drug.sulfonamides_class_drugs",
+    "drug.trimethoprim_sulfamethoxazole"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 4
+   },
+   "refs": [],
+   "drug_count": 4
+  },
+  {
+   "target_id": "mic.membrane",
+   "name_ko": "세포막(세균·진균)",
+   "name_en": "cell membrane",
+   "target_type": "other",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.daptomycin",
+    "drug.polymyxins"
+   ],
+   "actions": {
+    "MEMBRANE_DISRUPTION": 2
+   },
+   "refs": [],
+   "drug_count": 2
+  },
+  {
+   "target_id": "mic.renal_dipeptidase",
+   "name_ko": "콩팥 디펩티데이스(항균제 분해 효소, 사람)",
+   "name_en": "renal dipeptidase",
+   "target_type": "enzyme",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.cilastatin"
+   ],
+   "actions": {
+    "ENZYME_INHIBITOR": 1
+   },
+   "refs": [],
+   "drug_count": 1
+  },
+  {
+   "target_id": "mic.activation",
+   "name_ko": "혐기균 안에서 활성형 전환",
+   "name_en": "activation inside anaerobes",
+   "target_type": "other",
+   "organism_scope": "microbial",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.metronidazole"
+   ],
+   "actions": {
+    "OTHER": 1
+   },
+   "refs": [],
+   "drug_count": 1
+  }
+ ],
+ "unmapped_target_strings": {}
+}

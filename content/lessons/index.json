@@ -1134,6 +1134,64 @@
    "playable": true
   },
   {
+   "id": "rx.autonomic",
+   "url": "content/lessons/flow/autonomic/lesson.json",
+   "system": "약리",
+   "title": "자율신경계 약물: 수용체를 알면 약이 보인다",
+   "kind": "anatomy",
+   "version": "1.0.0",
+   "subjects": [
+    "약리학",
+    "생리학"
+   ],
+   "chapter": "자율신경 약물",
+   "mechanism_ids": [
+    "rx.autonomic"
+   ],
+   "difficulty": 3,
+   "flow_types": [
+    "CAUSAL_FLOW",
+    "MOLECULAR_FLOW",
+    "FEEDBACK_FLOW"
+   ],
+   "visual_level": "ANIMATED_3D",
+   "models": [
+    "fu.synapse",
+    "tis.cardiac_muscle",
+    "fu.bronchiole_wall",
+    "mol.beta2_adrenergic",
+    "fu.vessel_walls",
+    "fu.bladder_section",
+    "mol.acetylcholinesterase",
+    "fu.nmj",
+    "mol.nachr"
+   ],
+   "question_types": {
+    "choice": 3,
+    "order": 1,
+    "direction": 3,
+    "type_en": 1,
+    "cause": 2,
+    "structure": 1,
+    "compare": 2,
+    "find_error": 2
+   },
+   "questions": 15,
+   "evidence": {
+    "sourced": 15,
+    "total": 15
+   },
+   "verification_status": [
+    "LECTURE_CHECKED",
+    "EXPERT_REVIEW_PENDING"
+   ],
+   "prerequisites": [
+    "mx.bbb"
+   ],
+   "status": "PLAYABLE",
+   "playable": true
+  },
+  {
    "id": "test.branch_cycle",
    "url": "content/lessons/test/branch-cycle.json",
    "system": "테스트",

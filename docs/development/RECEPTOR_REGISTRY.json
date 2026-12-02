@@ -1,0 +1,1489 @@
+{
+ "generated_by": "tools/content/pharm/make_step08_registries.py",
+ "date": "2026-12-02",
+ "basis": "강의자료(약리 9개 + 자율신경 표 1개, 미생물 2개). 교재 없음.",
+ "privacy": "이름·분류·표적·작용 종류·근거(별칭+쪽)만 공개. 상세 임상 목록은 비공개 추출본에만 있고 여기에는 개수만.",
+ "reviewer": "NOT_EXPERT_REVIEWED",
+ "count": 31,
+ "receptors": [
+  {
+   "target_id": "rec.alpha1",
+   "name_ko": "α1 아드레날린 수용체",
+   "name_en": "alpha1 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alfuzosin",
+    "drug.amitriptyline",
+    "drug.carvedilol",
+    "drug.clomipramine",
+    "drug.clozapine",
+    "drug.dopamine",
+    "drug.doxazosin",
+    "drug.doxepin",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.imipramine",
+    "drug.labetalol",
+    "drug.norepinephrine",
+    "drug.phenoxybenzamine",
+    "drug.phentolamine",
+    "drug.phenylephrine",
+    "drug.prazosin",
+    "drug.pseudoephedrine",
+    "drug.silodosin",
+    "drug.tamsulosin",
+    "drug.terazosin",
+    "drug.trimipramine"
+   ],
+   "actions": {
+    "ANTAGONIST": 16,
+    "OTHER": 1,
+    "AGONIST": 5
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p36",
+    "R.PA p1",
+    "R.PA p2"
+   ],
+   "drug_count": 22,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "눈(동공산대근/홍채 방사근)",
+     "response": "수축 → 산동",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p9",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "혈관(세동맥: 피부·내장·점막·골격근·신장)",
+     "response": "수축 → 혈압 상승",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "정맥",
+     "response": "수축",
+     "refs": [
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "소화관 민무늬근",
+     "response": "이완 → 연동운동 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "소화관 조임근",
+     "response": "수축",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "방광(삼각·내요도괄약근)",
+     "response": "수축 → 소변 저장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "전립샘 피막(주머니)",
+     "response": "수축",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "남성 생식기관",
+     "response": "사정",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "기관지샘",
+     "response": "점액 분비 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "자궁(임신)",
+     "response": "수축",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha1",
+     "organ": "콩팥",
+     "response": "레닌 분비 감소",
+     "refs": [
+      "R.P7 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.alpha2",
+   "name_ko": "α2 아드레날린 수용체",
+   "name_en": "alpha2 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clonidine",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.guanabenz",
+    "drug.guanfacine",
+    "drug.methyldopa",
+    "drug.norepinephrine",
+    "drug.phenoxybenzamine",
+    "drug.phentolamine"
+   ],
+   "actions": {
+    "AGONIST": 7,
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P7 p16",
+    "R.P7 p36",
+    "R.P7 p44",
+    "R.P7 p53",
+    "R.PA p2"
+   ],
+   "drug_count": 9,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "alpha2",
+     "organ": "시냅스이전 신경종말",
+     "response": "전달물질(NE) 방출 억제",
+     "refs": [
+      "R.PA p2",
+      "R.P7 p16",
+      "R.P7 p18",
+      "R.P7 p36",
+      "R.P7 p44"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha2",
+     "organ": "췌장",
+     "response": "인슐린 분비 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha2 (central)",
+     "organ": "CNS",
+     "response": "심장·혈관으로 가는 교감 자극 감소, 심한 통증 완화",
+     "refs": [
+      "R.P7 p36",
+      "R.P7 p53"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.alpha",
+   "name_ko": "α 아드레날린 수용체(하위유형 미표기)",
+   "name_en": "alpha adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.phenoxybenzamine",
+    "drug.phentolamine"
+   ],
+   "actions": {
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P9 p40",
+    "R.P6 p35",
+    "R.P5 p40",
+    "R.P9 p13"
+   ],
+   "drug_count": 2,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "alpha",
+     "organ": "털세움근",
+     "response": "털세움(piloerection)",
+     "refs": [
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "alpha",
+     "organ": "침샘",
+     "response": "진한(끈적한) 침 분비",
+     "refs": [
+      "R.P7 p8",
+      "R.P7 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta1",
+   "name_ko": "β1 아드레날린 수용체",
+   "name_en": "beta1 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.acebutolol",
+    "drug.atenolol",
+    "drug.beta_blockers",
+    "drug.betaxolol",
+    "drug.bisoprolol",
+    "drug.carteolol",
+    "drug.carvedilol",
+    "drug.dobutamine",
+    "drug.dopamine",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.esmolol",
+    "drug.isoproterenol",
+    "drug.labetalol",
+    "drug.metoprolol",
+    "drug.nadolol",
+    "drug.nebivolol",
+    "drug.norepinephrine",
+    "drug.pindolol",
+    "drug.propranolol",
+    "drug.sotalol",
+    "drug.timolol"
+   ],
+   "actions": {
+    "ANTAGONIST": 16,
+    "AGONIST": 6
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p16",
+    "R.P7 p37",
+    "R.PA p1",
+    "R.PA p2",
+    "R.P3 p24"
+   ],
+   "drug_count": 22,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "심장",
+     "response": "심박수·수축력·방실결절 전도 증가 → 심박출량 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p12",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "콩팥",
+     "response": "레닌 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "신장 혈관",
+     "response": "확장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta1",
+     "organ": "소화관 민무늬근",
+     "response": "이완",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta2",
+   "name_ko": "β2 아드레날린 수용체",
+   "name_en": "beta2 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": "mol.beta2_adrenergic",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.albuterol",
+    "drug.arformoterol",
+    "drug.carteolol",
+    "drug.carvedilol",
+    "drug.ephedrine",
+    "drug.epinephrine",
+    "drug.formoterol",
+    "drug.indacaterol",
+    "drug.isoproterenol",
+    "drug.labetalol",
+    "drug.levalbuterol",
+    "drug.nadolol",
+    "drug.olodaterol",
+    "drug.pindolol",
+    "drug.propranolol",
+    "drug.salmeterol",
+    "drug.sotalol",
+    "drug.terbutaline",
+    "drug.timolol"
+   ],
+   "actions": {
+    "AGONIST": 11,
+    "ANTAGONIST": 8
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p16",
+    "R.P7 p37",
+    "R.PA p1",
+    "R.PA p2"
+   ],
+   "drug_count": 19,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "눈(모양체근)",
+     "response": "이완 → 원거리 조절",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "혈관(골격근·신장·관상동맥 / 세동맥: 심장·허파·뼈대근육)",
+     "response": "확장(이완)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "기관지",
+     "response": "이완 → 기관지 확장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "소화관 민무늬근",
+     "response": "이완 → 연동운동 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "자궁(임신)",
+     "response": "이완(조산 지연)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "간",
+     "response": "글리코겐 분해 → 혈당 상승",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "뼈대근육",
+     "response": "수축 강화(떨림), 글리코겐 분해",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p16",
+      "R.P7 p37"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "췌장",
+     "response": "글루카곤 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    },
+    {
+     "receptor_as_stated": "beta2",
+     "organ": "방광 배뇨근",
+     "response": "이완",
+     "refs": [
+      "R.P7 p8",
+      "R.P7 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta3",
+   "name_ko": "β3 아드레날린 수용체",
+   "name_en": "beta3 adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [],
+   "actions": {},
+   "refs": [
+    "R.PA p1",
+    "R.PA p2"
+   ],
+   "drug_count": 0,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "beta3",
+     "organ": "방광 배뇨근",
+     "response": "이완 → 소변 저장",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.beta",
+   "name_ko": "β 아드레날린 수용체(비선택)",
+   "name_en": "beta adrenergic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.carvedilol",
+    "drug.labetalol",
+    "drug.propranolol"
+   ],
+   "actions": {
+    "ANTAGONIST": 3
+   },
+   "refs": [
+    "R.P9 p18",
+    "R.P9 p29",
+    "R.P6 p23",
+    "R.P5 p40"
+   ],
+   "drug_count": 3,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.muscarinic",
+   "name_ko": "무스카린 수용체",
+   "name_en": "muscarinic receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.aclidinium_bromide",
+    "drug.amantadine",
+    "drug.amitriptyline",
+    "drug.atropine",
+    "drug.bethanechol",
+    "drug.carbachol",
+    "drug.clomipramine",
+    "drug.clozapine",
+    "drug.cyclopentolate",
+    "drug.doxepin",
+    "drug.glycopyrronium_bromide",
+    "drug.imipramine",
+    "drug.ipratropium",
+    "drug.muscarine",
+    "drug.orphenadrine",
+    "drug.pilocarpine",
+    "drug.procyclidine",
+    "drug.scopolamine",
+    "drug.tiotropium",
+    "drug.trimipramine",
+    "drug.tropicamide",
+    "drug.umeclidinium"
+   ],
+   "actions": {
+    "ANTAGONIST": 18,
+    "AGONIST": 4
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p20",
+    "R.PA p3",
+    "R.P6 p28",
+    "R.P6 p42",
+    "R.P6 p23"
+   ],
+   "drug_count": 22,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "눈(동공괄약근)",
+     "response": "수축 → 축동",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p9",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "눈(모양체근)",
+     "response": "수축 → 근거리 조절, 방수 배출 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p9",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "눈물샘",
+     "response": "눈물 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "침샘",
+     "response": "다량의 묽은 타액 분비",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "심장",
+     "response": "심박수 감소, 심방 수축력 저하, 방실결절 전도 감소",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p12",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "기관지",
+     "response": "수축(기도 폐쇄)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "기관지샘",
+     "response": "점액 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "소화관 민무늬근",
+     "response": "수축 → 연동운동 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "소화관 조임근",
+     "response": "이완",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "소화관(분비)",
+     "response": "분비 증가(위산 등)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "췌장",
+     "response": "소화효소(외분비)·인슐린 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p10"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "방광",
+     "response": "배뇨근 수축, 내요도괄약근 이완 → 배뇨",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "자궁(임신)",
+     "response": "가변적",
+     "refs": [
+      "R.PA p3"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic",
+     "organ": "생식기",
+     "response": "발기 촉진, 질 분비 증가",
+     "refs": [
+      "R.PA p1",
+      "R.PA p3",
+      "R.P7 p8",
+      "R.P7 p10",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic (sympathetic cholinergic)",
+     "organ": "땀샘",
+     "response": "전신 땀남(교감신경이 ACh로 지배)",
+     "refs": [
+      "R.P7 p10",
+      "R.P7 p14",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "muscarinic (non-innervated)",
+     "organ": "혈관",
+     "response": "혈관 확장(신경계와 무관한 수용체)",
+     "refs": [
+      "R.P7 p16",
+      "R.P7 p20"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.nicotinic_m",
+   "name_ko": "니코틴 M 수용체(신경근접합부)",
+   "name_en": "nicotinic M receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": "mol.nachr",
+   "model_status": "EXPERIMENTAL_STRUCTURE",
+   "drugs": [
+    "drug.atracurium",
+    "drug.cisatracurium",
+    "drug.d_tubocurarine",
+    "drug.mivacurium",
+    "drug.nicotine",
+    "drug.pancuronium",
+    "drug.rocuronium",
+    "drug.succinylcholine",
+    "drug.vecuronium"
+   ],
+   "actions": {
+    "ANTAGONIST": 7,
+    "AGONIST": 1,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p20",
+    "R.P7 p27",
+    "R.P7 p31"
+   ],
+   "drug_count": 9,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "nicotinic M",
+     "organ": "신경근육 이음부(뼈대근육)",
+     "response": "뼈대근육 수축",
+     "refs": [
+      "R.P7 p14",
+      "R.P7 p16",
+      "R.P7 p20",
+      "R.P7 p27"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.nicotinic_n",
+   "name_ko": "니코틴 N 수용체(신경절)",
+   "name_en": "nicotinic N receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.mecamylamine",
+    "drug.nicotine"
+   ],
+   "actions": {
+    "ANTAGONIST": 1,
+    "AGONIST": 1
+   },
+   "refs": [
+    "R.P7 p13",
+    "R.P7 p14",
+    "R.P7 p16",
+    "R.P7 p20",
+    "R.P1 p39"
+   ],
+   "drug_count": 2,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "nicotinic N",
+     "organ": "부신속질",
+     "response": "에피네프린·노르에피네프린 분비(Epi 80%, NE 20%)",
+     "refs": [
+      "R.PA p1",
+      "R.PA p2",
+      "R.P7 p13",
+      "R.P7 p14",
+      "R.P7 p16"
+     ]
+    },
+    {
+     "receptor_as_stated": "nicotinic N",
+     "organ": "모든 자율신경 신경절",
+     "response": "절후 신경 자극",
+     "refs": [
+      "R.P7 p14",
+      "R.P7 p16",
+      "R.P7 p20"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.dopamine",
+   "name_ko": "도파민 수용체",
+   "name_en": "dopamine receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.apomorphine",
+    "drug.aripiprazole",
+    "drug.bromocriptine",
+    "drug.bupropion",
+    "drug.cabergoline",
+    "drug.chlorpromazine",
+    "drug.clozapine",
+    "drug.dopamine",
+    "drug.droperidol",
+    "drug.haloperidol",
+    "drug.metoclopramide",
+    "drug.pergolide",
+    "drug.pramipexole",
+    "drug.ropinirole",
+    "drug.rotigotine"
+   ],
+   "actions": {
+    "AGONIST": 8,
+    "PARTIAL_AGONIST": 1,
+    "OTHER": 2,
+    "ANTAGONIST": 4
+   },
+   "refs": [
+    "R.P2 p40",
+    "R.P2 p41",
+    "R.P2 p43",
+    "R.P3 p21",
+    "R.P3 p24",
+    "R.P6 p48",
+    "R.P6 p51"
+   ],
+   "drug_count": 15,
+   "organ_responses": [
+    {
+     "receptor_as_stated": "dopamine",
+     "organ": "콩팥 혈관",
+     "response": "이완(확장)",
+     "refs": [
+      "R.P7 p16",
+      "R.P7 p37",
+      "R.P7 p41"
+     ]
+    }
+   ]
+  },
+  {
+   "target_id": "rec.h1",
+   "name_ko": "히스타민 H1 수용체",
+   "name_en": "histamine H1 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amitriptyline",
+    "drug.brompheniramine",
+    "drug.carbinoxamine",
+    "drug.cetirizine",
+    "drug.chlorpheniramine",
+    "drug.clomipramine",
+    "drug.clozapine",
+    "drug.cyclizine",
+    "drug.cyproheptadine",
+    "drug.desloratadine",
+    "drug.dimenhydrinate",
+    "drug.diphenhydramine",
+    "drug.doxepin",
+    "drug.fexofenadine",
+    "drug.histaprodifen",
+    "drug.hydroxyzine",
+    "drug.imipramine",
+    "drug.levocetirizine",
+    "drug.loratadine",
+    "drug.meclizine",
+    "drug.mepyramine",
+    "drug.promethazine",
+    "drug.trimipramine",
+    "drug.triprolidine"
+   ],
+   "actions": {
+    "ANTAGONIST": 23,
+    "PARTIAL_AGONIST": 1
+   },
+   "refs": [
+    "R.P2 p31",
+    "R.P2 p40",
+    "R.P2 p45"
+   ],
+   "drug_count": 24,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.h2",
+   "name_ko": "히스타민 H2 수용체",
+   "name_en": "histamine H2 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amthamine",
+    "drug.cimetidine",
+    "drug.famotidine",
+    "drug.nizatidine",
+    "drug.ranitidine",
+    "drug.tiotidine"
+   ],
+   "actions": {
+    "PARTIAL_AGONIST": 1,
+    "ANTAGONIST": 5
+   },
+   "refs": [
+    "R.P2 p19"
+   ],
+   "drug_count": 6,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.h3",
+   "name_ko": "히스타민 H3 수용체",
+   "name_en": "histamine H3 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clobenpropit",
+    "drug.imetit",
+    "drug.immepip",
+    "drug.iodophenpropit",
+    "drug.r_alpha_methylhistamine",
+    "drug.thioperamide",
+    "drug.tiprolisant"
+   ],
+   "actions": {
+    "ANTAGONIST": 4,
+    "PARTIAL_AGONIST": 3
+   },
+   "refs": [],
+   "drug_count": 7,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.h4",
+   "name_ko": "히스타민 H4 수용체",
+   "name_en": "histamine H4 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clobenpropit",
+    "drug.clozapine",
+    "drug.imetit",
+    "drug.thioperamide"
+   ],
+   "actions": {
+    "PARTIAL_AGONIST": 3,
+    "ANTAGONIST": 1
+   },
+   "refs": [],
+   "drug_count": 4,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.5ht",
+   "name_ko": "세로토닌 수용체",
+   "name_en": "serotonin receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clozapine",
+    "drug.eletriptan",
+    "drug.granisetron",
+    "drug.metoclopramide",
+    "drug.ondansetron",
+    "drug.palonosetron",
+    "drug.sumatriptan"
+   ],
+   "actions": {
+    "ANTAGONIST": 5,
+    "AGONIST": 3
+   },
+   "refs": [
+    "R.P2 p43",
+    "R.P2 p45",
+    "R.P1 p13"
+   ],
+   "drug_count": 7,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.gaba_a",
+   "name_ko": "GABA-A 수용체",
+   "name_en": "GABA-A receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alprazolam",
+    "drug.chlordiazepoxide",
+    "drug.clonazepam",
+    "drug.diazepam",
+    "drug.estazolam",
+    "drug.flumazenil",
+    "drug.flurazepam",
+    "drug.lorazepam",
+    "drug.lormetazepam",
+    "drug.midazolam",
+    "drug.nitrazepam",
+    "drug.oxazepam",
+    "drug.phenobarbital",
+    "drug.propofol",
+    "drug.temazepam",
+    "drug.thiopental",
+    "drug.triazolam",
+    "drug.zaleplon",
+    "drug.zolpidem",
+    "drug.zopiclone"
+   ],
+   "actions": {
+    "OTHER": 19,
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P2 p7",
+    "R.P2 p8",
+    "R.P2 p12",
+    "R.P3 p9",
+    "R.P3 p10"
+   ],
+   "drug_count": 20,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.glutamate",
+   "name_ko": "글루탐산 수용체(NMDA 포함)",
+   "name_en": "glutamate receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.amantadine",
+    "drug.memantine"
+   ],
+   "actions": {
+    "OTHER": 1,
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P3 p32",
+    "R.P3 p33",
+    "R.P3 p34",
+    "R.P3 p9",
+    "R.P3 p10",
+    "R.P2 p8"
+   ],
+   "drug_count": 2,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.opioid",
+   "name_ko": "아편유사제 수용체",
+   "name_en": "opioid receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.codeine",
+    "drug.fentanyl",
+    "drug.hydrocodone",
+    "drug.hydromorphone",
+    "drug.levorphanol",
+    "drug.loperamide",
+    "drug.meperidine",
+    "drug.methadone",
+    "drug.morphine",
+    "drug.naloxone",
+    "drug.naltrexone",
+    "drug.oxycodone",
+    "drug.oxymorphone",
+    "drug.pentazocine",
+    "drug.tapentadol"
+   ],
+   "actions": {
+    "AGONIST": 13,
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P3 p36",
+    "R.P3 p37",
+    "R.P3 p40"
+   ],
+   "drug_count": 15,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.at1",
+   "name_ko": "안지오텐신 II 수용체(AT1)",
+   "name_en": "angiotensin II type 1 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.arbs",
+    "drug.azilsartan",
+    "drug.candesartan",
+    "drug.eprosartan",
+    "drug.irbesartan",
+    "drug.losartan",
+    "drug.olmesartan",
+    "drug.telmisartan",
+    "drug.valsartan",
+    "drug.valsartan_sacubitril"
+   ],
+   "actions": {
+    "ANTAGONIST": 10
+   },
+   "refs": [
+    "R.P1 p13",
+    "R.P9 p24"
+   ],
+   "drug_count": 10,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.aldosterone",
+   "name_ko": "알도스테론(무기질코르티코이드) 수용체",
+   "name_en": "mineralocorticoid receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.eplerenone",
+    "drug.spironolactone"
+   ],
+   "actions": {
+    "ANTAGONIST": 2
+   },
+   "refs": [
+    "R.P9 p26",
+    "R.P9 p41"
+   ],
+   "drug_count": 2,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.insulin",
+   "name_ko": "인슐린 수용체",
+   "name_en": "insulin receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.insulin",
+    "drug.insulin_aspart",
+    "drug.insulin_degludec",
+    "drug.insulin_detemir",
+    "drug.insulin_glargine",
+    "drug.insulin_glulisine",
+    "drug.insulin_lispro",
+    "drug.nph_insulin",
+    "drug.regular_insulin"
+   ],
+   "actions": {
+    "AGONIST": 9
+   },
+   "refs": [
+    "R.P5 p31",
+    "R.P5 p40"
+   ],
+   "drug_count": 9,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.glp1",
+   "name_ko": "GLP-1 수용체",
+   "name_en": "GLP-1 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.albiglutide",
+    "drug.dulaglutide",
+    "drug.exenatide",
+    "drug.exenatide_extended_release",
+    "drug.liraglutide",
+    "drug.lixisenatide",
+    "drug.semaglutide",
+    "drug.tirzepatide"
+   ],
+   "actions": {
+    "AGONIST": 8
+   },
+   "refs": [
+    "R.P5 p51"
+   ],
+   "drug_count": 8,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.gnrh",
+   "name_ko": "GnRH 수용체",
+   "name_en": "GnRH receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.degarelix",
+    "drug.goserelin",
+    "drug.histrelin",
+    "drug.leuprolide",
+    "drug.triptorelin"
+   ],
+   "actions": {
+    "ANTAGONIST": 1,
+    "AGONIST": 4
+   },
+   "refs": [],
+   "drug_count": 5,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.nuclear_hormone",
+   "name_ko": "핵수용체(에스트로겐·안드로겐·갑상샘호르몬·레티노이드 등)",
+   "name_en": "nuclear hormone receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.alitretinoin",
+    "drug.bicalutamide",
+    "drug.enzalutamide",
+    "drug.flutamide",
+    "drug.fulvestrant",
+    "drug.levothyroxine",
+    "drug.nilutamide",
+    "drug.pioglitazone",
+    "drug.tamoxifen",
+    "drug.toremifene"
+   ],
+   "actions": {
+    "AGONIST": 3,
+    "ANTAGONIST": 6,
+    "OTHER": 1
+   },
+   "refs": [
+    "R.P5 p28",
+    "R.P5 p27"
+   ],
+   "drug_count": 10,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.leukotriene",
+   "name_ko": "류코트리엔 수용체",
+   "name_en": "leukotriene receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.montelukast"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P6 p19",
+    "R.P6 p20"
+   ],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.adenosine",
+   "name_ko": "아데노신 수용체",
+   "name_en": "adenosine receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.theophylline"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P6 p27",
+    "R.P6 p23"
+   ],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.p2y12",
+   "name_ko": "P2Y12 ADP 수용체",
+   "name_en": "P2Y12 receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.clopidogrel"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [
+    "R.P10 p35",
+    "R.P10 p41"
+   ],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.gp2b3a",
+   "name_ko": "당단백 IIb/IIIa 수용체",
+   "name_en": "GP IIb/IIIa",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.abciximab",
+    "drug.eptifibatide",
+    "drug.tirofiban"
+   ],
+   "actions": {
+    "ANTAGONIST": 3
+   },
+   "refs": [],
+   "drug_count": 3,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.par1",
+   "name_ko": "PAR-1(트롬빈 수용체)",
+   "name_en": "PAR-1",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.vorapaxar"
+   ],
+   "actions": {
+    "ANTAGONIST": 1
+   },
+   "refs": [],
+   "drug_count": 1,
+   "organ_responses": []
+  },
+  {
+   "target_id": "rec.npr",
+   "name_ko": "나트륨이뇨펩타이드 수용체",
+   "name_en": "natriuretic peptide receptor",
+   "target_type": "receptor",
+   "organism_scope": "human",
+   "model": null,
+   "model_status": "MISSING",
+   "drugs": [
+    "drug.nesiritide"
+   ],
+   "actions": {
+    "AGONIST": 1
+   },
+   "refs": [],
+   "drug_count": 1,
+   "organ_responses": []
+  }
+ ],
+ "unassigned_rows": [
+  {
+   "receptor_as_stated": "unclassified (sympathetic)",
+   "target_id": null,
+   "organ": "침샘",
+   "response": "소량의 끈적한 타액 → 구강건조",
+   "refs": [
+    "R.PA p1",
+    "R.PA p2"
+   ]
+  }
+ ],
+ "note": "반응 방향은 자율신경 기관별·수용체별 표(R.PA)와 7주차 강의 기준. 방광 배뇨근 이완 수용체는 두 자료가 다름(β2 vs β3, SOURCE_CONFLICT_REPORT)."
+}

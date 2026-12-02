@@ -4,6 +4,7 @@
 VES, NEP, ACE, HRT = 'fu.vessel_walls', 'fu.nephron', 'mol.ace', 'tis.cardiac_muscle'
 SAG, BLA = 'fu.female_sagittal', 'fu.bladder_section'
 CAP, MAST, NEU, MAC = 'fu.capillary_types', 'cell.mast_cell', 'cell.neutrophil', 'cell.macrophage'
+SYN, BRO, B2R, ACHE, NMJ, NACHR = 'fu.synapse', 'fu.bronchiole_wall', 'mol.beta2_adrenergic', 'mol.acetylcholinesterase', 'fu.nmj', 'mol.nachr'
 INC = '증가|증가한다|늘어난다|상승|올라간다|높아진다|빨라진다|increase'
 DEC = '감소|감소한다|줄어든다|하강|내려간다|낮아진다|느려진다|decrease'
 
@@ -101,6 +102,41 @@ LESSONS = [
             question=ch(('ACE 억제제', 1, '알도스테론이 줄어 칼륨이 남는다.'), ('ARB', 1, '부작용에 고칼륨혈증이 있다.'), ('알도스테론 길항제', 1, '칼륨이 정체된다.'), ('thiazide 이뇨제', 0, '저칼륨혈증을 살핀다.'), ('고리 이뇨제', 0, '저칼륨혈증과 이독성을 살핀다.'), multi=True, kind='compare')),
        dict(a='잘못된 복약 설명', q='[잘못된 수행 찾기] 환자 교육에서 잘못된 것은?', r='[잘못된 수행 찾기] 반동을 일으킬 수 있는 설명은?', e='β차단제는 갑자기 끊지 않고 의료진과 상의해 서서히 줄인다(자료는 2–3주에 걸쳐 감량).', h='갑자기', t='tis.cardiac_muscle.capillaries', v={'drug': '복약 교육'}, ref=['R.P9 p18', 'R.P9 p22', 'R.AS1 p52'],
             question=ch(('혈압이 좋아지면 β차단제를 스스로 바로 끊어도 된다고 설명한다', 1, '잘못이다. 점차 줄여야 한다.'), ('ACE 억제제를 먹고 마른기침이 계속되면 알리라고 한다', 0, '맞는 설명이다.'), ('이뇨제를 먹는 동안 근육 무력감·불규칙한 맥박을 살피라고 한다', 0, '맞는 설명이다. 저칼륨혈증을 찾는다.'), kind='find_error')),
+      ]),
+ # ------------------------------------------------------------------ STEP 08-A1 약리: 자율신경계 약물
+ # 근거: 약리학 7주차 자율신경계 약물(R.P7), 자율신경 기관별·수용체별 표(R.PA). 문장은 직접 씀.
+ # 방광 배뇨근 이완 수용체(β2 vs β3)는 두 자료가 달라 문제로 내지 않는다(SOURCE_CONFLICT_REPORT C9).
+ dict(id='rx.autonomic', mech='rx.autonomic', title='자율신경계 약물: 수용체를 알면 약이 보인다', system='약리', subjects=['약리학', '생리학'], actor='nerve_signal', models=[SYN, HRT, BRO, B2R, VES, BLA, ACHE, NMJ, NACHR],
+      goal='약물이 붙는 수용체, 그 수용체의 평상시 반응, 약이 그 반응을 늘리는지 줄이는지로 자율신경계 약물의 효과와 부작용을 추론한다.',
+      vars={'drug': '없음'}, labels={'drug': '지금 약물'},
+      limits='수용체 위치와 반응 방향만 다루는 교육용 개념이다. 용량·농도·작용 시간을 계산하지 않는다. 시냅스·신경근접합부·세포 모형은 교육용 개념 모형이고, 수용체·효소 분자는 실험 구조이지만 약물이 붙은 상태를 보여 주지는 않는다. 눈 근육 모형이 없어 눈 반응은 문제 글로만 다룬다.',
+      steps=[
+       dict(a='약 이해 3요소', q='말초신경계 약물을 이해하려면 알아야 할 세 가지를 모두 고르세요.', r='어떤 자율신경 약물이든 효과를 추론하려면 필요한 정보는?', e='약이 붙는 수용체의 종류, 그 수용체가 평상시 켜질 때의 반응, 약이 그 반응을 늘리는지 줄이는지를 알면 효과와 부작용을 거의 추론할 수 있다.', h='수용체에서 시작', t='fu.synapse.psd', fx=[('pulse', 'fu.synapse.receptors')], ref=['R.P7 p4'],
+            question=ch(('약이 작용하는 수용체의 종류', 1, '어디에 붙는지가 출발점이다.'), ('그 수용체가 평상시 활성화될 때의 반응', 1, '정상 반응을 알아야 약의 효과를 예측한다.'), ('약이 수용체 작용을 늘리는지 줄이는지', 1, '작용제인지 길항제인지다.'), ('약의 상품명', 0, '이름만으로는 작용을 알 수 없다.'), multi=True)),
+       dict(a='시냅스 전달 순서', q='신경 약물이 끼어들 수 있는 시냅스 전달 단계를 순서대로 누르세요.', r='전달물질이 만들어져 작용이 끝나기까지의 순서는?', e='합성 → 저장 → 방출 → 수용체 결합 → 종료(재흡수·분해) 순서다. 약은 이 가운데 어느 단계든 바꿀 수 있다.', h='만들고, 담고, 내보낸다', t='fu.synapse.presynaptic_terminal', fx=[('pulse', 'fu.synapse.synaptic_vesicles')], ref=['R.P7 p3'],
+            question=order(['전달물질 합성', '소포에 저장', '시냅스 틈으로 방출', '수용체 결합', '전달 종료'], ['신경 종말에서 전구물질로 만든다.', '소포에 담아 둔다.', '자극이 오면 내보낸다.', '시냅스 뒤 수용체에 붙어 반응을 일으킨다.', '재흡수되거나 분해되어 끝난다.'])),
+       dict(a='콜린 수용체', q='아세틸콜린에 반응하는 수용체의 주요 하위유형을 모두 고르세요.', r='ACh가 전달물질인 이음부의 수용체는?', e='콜린 수용체에는 니코틴 N, 니코틴 M, 무스카린이 있다. 알파·베타는 에피네프린·노르에피네프린에 반응하는 아드레날린 수용체다.', h='셋', t='mol.nachr.ribbon_A', fx=[('fade', 'mol.nachr.surface', 0.35)], ref=['R.P7 p13'],
+            question=ch(('니코틴 N', 1, '자율신경 신경절·부신속질에 있다.'), ('니코틴 M', 1, '신경근접합부(뼈대근육)에 있다.'), ('무스카린', 1, '부교감신경이 닿는 기관에 있다.'), ('베타1', 0, '노르에피네프린·에피네프린에 반응하는 아드레날린 수용체다.'), multi=True)),
+       dict(a=INC, q='[방향 예측] 심장의 베타1 수용체를 활성화하면 심박수는?', r='[방향 예측] 교감신경이 심장을 자극할 때 심박수는?', e='베타1 활성화는 심박수·수축력·방실결절 전도를 높여 심박출량을 늘린다. 그래서 심장 기능을 되살리는 데 쓰이고, 지나치면 빈맥·부정맥·협심증이 생긴다.', h='싸움-도피', t='tis.cardiac_muscle.capillaries', v={'drug': '베타1 작용'}, fx=[('pulse', 'tis.cardiac_muscle.cells_cardiomyocyte')], ref=['R.PA p2', 'R.P7 p37'], question=typing('direction')),
+       dict(a='β2|베타2|베타 2|beta2|beta 2|b2|β 2', q='천식 발작 때 기관지를 넓히려면 활성화할 아드레날린 수용체는? (하위유형까지)', r='기관지 민무늬근을 이완시키는 교감신경 수용체는?', e='베타2 수용체가 켜지면 기관지가 이완해 넓어진다. 같은 수용체가 뼈대근육에도 있어 가장 흔한 부작용은 떨림이다.', h='심장은 1번', t='fu.bronchiole_wall.smooth_muscle_layer', v={'drug': '베타2 작용'}, fx=[('scale', 'fu.bronchiole_wall.smooth_muscle_layer', 1.1)], ref=['R.PA p2', 'R.P7 p37'], question=typing('type_en')),
+       dict(a='뼈대근육 떨림', q='[원인 추론] 이 분자에 작용하는 약을 흡입한 환자가 손 떨림을 호소합니다. 까닭은?', r='[원인 추론] 기관지 확장약의 흔한 부작용이 근육에서 나타나는 까닭은?', e='이 수용체는 기관지뿐 아니라 뼈대근육에도 있어, 켜지면 근육 수축이 강해져 떨림이 생긴다. 당뇨병 환자에게는 간의 글리코겐 분해로 혈당이 오를 수 있다.', h='같은 수용체가 다른 곳에도', t='mol.beta2_adrenergic.ligands', fx=[('pulse', 'mol.beta2_adrenergic.ligands'), ('fade', 'mol.beta2_adrenergic.surface', 0.35)], ref=['R.P7 p37', 'R.PA p2'],
+            question=ch(('뼈대근육의 같은 수용체도 켜져 수축이 강해진다', 1, '떨림이 가장 흔한 부작용이다.'), ('심장 무스카린 수용체가 막힌다', 0, '이 약은 무스카린 수용체에 작용하지 않는다.'), ('신경근접합부의 니코틴 M 수용체가 막힌다', 0, '막히면 떨림이 아니라 이완마비가 된다.'), kind='cause')),
+       dict(a=DEC, q='[되먹임 예측] 알파1 작용제로 세동맥이 수축해 혈압이 오르면 심박수는?', r='[되먹임 예측] 혈관 수축으로 혈압이 오를 때 압력수용기 반사가 심박수를 바꾸는 방향은?', e='알파1이 세동맥을 수축시켜 혈압이 오르면 압력수용기 반사가 심박수를 낮춘다(반사 서맥).', h='반사', t='fu.vessel_walls.arteriole_media', v={'drug': '알파1 작용'}, fx=[('scale', 'fu.vessel_walls.arteriole_media', 0.9), ('scale', 'fu.vessel_walls.arteriole_intima', 0.9)], ref=['R.P7 p36', 'R.PA p2'], question=typing('direction')),
+       dict(a='배뇨근|방광배뇨근|방광 배뇨근|detrusor', q='[구조 찾기] 무스카린 작용제(bethanechol)가 소변 정체를 풀려고 수축시키는 근육을 3D에서 누르거나 이름을 쓰세요.', r='[구조 찾기] 부교감신경이 배뇨를 일으킬 때 수축하는 방광의 근육은?', e='무스카린 수용체가 켜지면 방광 배뇨근이 수축하고 속요도조임근이 이완해 소변이 나간다. bethanechol은 이 작용으로 소변 정체에 쓰인다.', h='방광 벽의 민무늬근육', t='fu.bladder_section.detrusor', v={'drug': 'bethanechol'}, fx=[('pulse', 'fu.bladder_section.detrusor')], ref=['R.P7 p21', 'R.PA p3'],
+            question={**PICK, 'wrong': {'fu.bladder_section.internal_sphincter': '속요도조임근이다. 무스카린 자극에는 오히려 이완한다.', 'fu.bladder_section.trigone': '방광삼각이다. 알파1 수용체가 있는 곳이다.', 'fu.bladder_section.external_sphincter_f': '바깥요도조임근은 뼈대근육이다.'}}),
+       dict(a='bethanechol 주의 대상', q='bethanechol을 주기 전에 특히 확인해야 할 환자를 모두 고르세요.', r='무스카린 수용체를 켜는 약이 위험할 수 있는 상태는?', e='기관지를 수축시켜 천식을 악화시키고, 배뇨근을 수축시켜 요로가 막힌 환자에게 해롭다. 위장관이 물리적으로 막혀 있으면 쓰지 않는다. 갑상샘 과다증 환자는 심박장애가 생길 수 있다.', h='수축시키면 안 되는 곳', t='fu.bladder_section.lumen', v={'drug': 'bethanechol'}, ref=['R.P7 p21', 'R.P7 p22'],
+            question=ch(('천식', 1, '기관지 무스카린 수용체가 켜져 수축한다.'), ('요로가 막힌 환자', 1, '배뇨근 수축으로 요로 압력이 오른다.'), ('위장관이 물리적으로 막힌 환자', 1, '사용하지 않는다.'), ('수술 후 소변이 나오지 않지만 요로는 막히지 않은 환자', 0, '이 약을 쓰는 대상이다.'), multi=True, kind='compare')),
+       dict(a=INC, q='[방향 예측] 무스카린 길항제 atropine을 주면 심박수는?', r='[방향 예측] 심장의 부교감 자극을 막았을 때 심박수는?', e='atropine은 무스카린 수용체를 경쟁적으로 막아 심박수를 높인다. 그래서 서맥 치료에 쓰이고, 부작용으로 빈맥이 나타난다.', h='브레이크를 뗀다', t='tis.cardiac_muscle.capillaries', v={'drug': 'atropine'}, fx=[('pulse', 'tis.cardiac_muscle.cells_cardiomyocyte')], ref=['R.P7 p23', 'R.P7 p24'], question=typing('direction')),
+       dict(a='atropine 부작용', q='atropine의 부작용으로 맞는 것을 모두 고르세요.', r='무스카린 수용체가 막혔을 때 나타나는 증상은?', e='침·땀 분비가 줄어 입이 마르고 땀이 줄며, 동공이 커지고 초점이 흐려지고, 빈맥·소변 정체가 생긴다. 축동·설사·침 과다는 반대로 무스카린이 지나치게 켜졌을 때다.', h='마르고, 막히고, 빨라진다', t='tis.cardiac_muscle.capillaries', v={'drug': 'atropine'}, ref=['R.P7 p24'],
+            question=ch(('구강건조', 1, '침샘 분비가 줄어든다.'), ('소변 정체', 1, '배뇨근 긴장이 줄어든다.'), ('빈맥', 1, '심장의 부교감 억제가 풀린다.'), ('축동(동공 수축)', 0, '무스카린 자극의 반응이다. atropine은 동공을 키운다.'), ('설사', 0, '무스카린 자극의 반응이다. atropine은 위장관 운동을 줄인다.'), multi=True)),
+       dict(a='분해 효소가 묶여 ACh가 남는다', q='[원인 추론] 중증 근무력증 환자에게 neostigmine을 주면 근력이 좋아지는 까닭은?', r='[원인 추론] 이 효소가 억제되면 신경근접합부에서 일어나는 일은?', e='neostigmine은 이 효소(콜린에스터분해효소)에 붙어 천천히 분해되므로, 그동안 아세틸콜린을 분해할 효소가 줄어 아세틸콜린이 더 오래 남아 수용체를 활성화한다.', h='분해가 늦어진다', t='mol.acetylcholinesterase.ligands', v={'drug': 'neostigmine'}, fx=[('pulse', 'mol.acetylcholinesterase.ligands'), ('fade', 'mol.acetylcholinesterase.surface', 0.35)], ref=['R.P7 p26', 'R.P7 p27'],
+            question=ch(('효소가 약에 묶여 아세틸콜린이 덜 분해된다', 1, '아세틸콜린이 쌓여 수용체를 더 활성화한다.'), ('니코틴 M 수용체를 직접 막는다', 0, '이는 신경근육 차단제의 작용이다.'), ('아세틸콜린 합성을 늘린다', 0, '합성이 아니라 분해 단계에 작용한다.'), kind='cause')),
+       dict(a='의식과 통증은 그대로', q='[잘못된 수행 찾기] 경쟁(비탈분극) 신경근육 차단제를 쓰는 환자 간호에서 잘못된 생각은?', r='[잘못된 수행 찾기] 뇌로 들어가지 못하는 근이완제에 대한 오해는?', e='이 약은 운동종판의 니코틴 M 수용체를 막아 이완마비를 일으키지만 혈액뇌장벽을 건너지 못한다. 완전히 마비돼도 의식과 통증 지각은 그대로이므로 진정·진통을 따로 고려하고, 호흡정지를 대비해야 한다.', h='뇌에는 닿지 않는다', t='fu.nmj.junctional_folds', v={'drug': '신경근육 차단제'}, fx=[('pulse', 'fu.nmj.junctional_folds')], ref=['R.P7 p31'],
+            question=ch(('마비되었으니 환자는 아픔을 느끼지 못한다고 여긴다', 1, '잘못이다. 의식·통증 지각은 약해지지 않는다.'), ('호흡이 멈출 수 있어 호흡 보조를 준비한다', 0, '맞는 생각이다. 유해효과에 호흡정지가 있다.'), ('혈압이 떨어질 수 있음을 살핀다', 0, '맞는 생각이다. 일부 약은 혈압을 낮춘다.'), kind='find_error')),
+       dict(a='propranolol', q='[비교] 천식 환자에게 고혈압 약으로 베타 차단제를 써야 한다면 더 피해야 할 약은?', r='[비교] 베타1과 베타2를 모두 막는 1세대 베타 차단제는?', e='propranolol은 베타1·베타2를 모두 막아 기관지 수축을 일으킬 수 있다. metoprolol은 보통 용량에서 베타1을 선택적으로 막아 기관지 수축 가능성이 낮다.', h='1세대', t='fu.bronchiole_wall.smooth_muscle_layer', v={'drug': '베타 차단제 비교'}, ref=['R.P7 p48', 'R.P7 p49', 'R.P7 p50'], u=['자료 p50의 약물명 표기(Metaprolol)는 metoprolol의 오기로 보고 표준 표기를 씀'],
+            question=ch(('propranolol', 1, '비선택적이라 기관지의 베타2도 막는다.'), ('metoprolol', 0, '심장 선택적이라 기관지 영향이 적다.'), kind='compare')),
+       dict(a='첫 투여 실신', q='[잘못된 수행 찾기] prazosin을 처음 먹는 환자 교육에서 잘못된 것은?', r='[잘못된 수행 찾기] 알파1 차단제 첫 투여 때 위험한 설명은?', e='prazosin은 알파1을 막아 혈관을 넓히므로 첫 투여 뒤 기립 저혈압으로 의식을 잃을 수 있다. 첫 용량을 적게 해 서서히 늘리고, 잠자기 직전에 먹고, 먹은 뒤 한동안 운전 같은 위험한 일을 피한다.', h='처음 먹은 날', t='fu.vessel_walls.vein_media', v={'drug': 'prazosin'}, ref=['R.P7 p44', 'R.P7 p45'],
+            question=ch(('첫 알을 먹고 바로 운전해도 된다고 설명한다', 1, '잘못이다. 먹은 뒤 한동안 위험한 활동을 피한다.'), ('잠자기 직전에 첫 알을 먹게 한다', 0, '맞는 설명이다.'), ('누웠다가 천천히 일어나라고 한다', 0, '맞는 설명이다. 기립 저혈압을 줄인다.'), kind='find_error')),
       ]),
  # ------------------------------------------------------------------ 병렬 기전
  dict(id='mx.inflammation', mech='mx.inflammation', title='염증 반응: 혈관반응과 세포반응이 함께', system='면역·병태', subjects=['성인간호학', '미생물학', '병태생리학'], actor='wbc', models=[MAST, CAP, NEU, MAC],

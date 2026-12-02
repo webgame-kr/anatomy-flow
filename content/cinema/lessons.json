@@ -2188,6 +2188,70 @@
      "type": "mechanism"
     }
    }
+  },
+  "rx.autonomic": {
+   "kind": "models",
+   "system": [],
+   "start": "body",
+   "stage_heart": true,
+   "models": {
+    "fu.synapse": "body",
+    "tis.cardiac_muscle": "heart",
+    "fu.bronchiole_wall": "lungs",
+    "mol.beta2_adrenergic": "lungs",
+    "fu.vessel_walls": "arteries",
+    "fu.bladder_section": "bladder",
+    "mol.acetylcholinesterase": "biceps",
+    "fu.nmj": "biceps",
+    "mol.nachr": "biceps"
+   },
+   "asks": {
+    "n.autonomic.1": {
+     "type": "mechanism"
+    },
+    "n.autonomic.2": {
+     "type": "mechanism"
+    },
+    "n.autonomic.3": {
+     "type": "mechanism"
+    },
+    "n.autonomic.4": {
+     "type": "mechanism"
+    },
+    "n.autonomic.5": {
+     "type": "mechanism"
+    },
+    "n.autonomic.6": {
+     "type": "mechanism"
+    },
+    "n.autonomic.7": {
+     "type": "mechanism"
+    },
+    "n.autonomic.8": {
+     "type": "mechanism"
+    },
+    "n.autonomic.9": {
+     "type": "mechanism"
+    },
+    "n.autonomic.10": {
+     "type": "mechanism"
+    },
+    "n.autonomic.11": {
+     "type": "mechanism"
+    },
+    "n.autonomic.12": {
+     "type": "mechanism"
+    },
+    "n.autonomic.13": {
+     "type": "mechanism"
+    },
+    "n.autonomic.14": {
+     "type": "mechanism"
+    },
+    "n.autonomic.15": {
+     "type": "mechanism"
+    }
+   }
   }
  }
 }

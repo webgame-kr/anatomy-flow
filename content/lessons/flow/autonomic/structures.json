@@ -1,0 +1,3800 @@
+{
+ "system": "flow",
+ "generated_by": "tools/content/make_flow_lessons.py",
+ "structures": [
+  {
+   "anatomical_id": "fu.synapse",
+   "name_ko": "화학적 시냅스",
+   "name_en": "chemical synapse",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:pre",
+   "layer_groups": [
+    "fu.synapse:pre",
+    "fu.synapse:cleft",
+    "fu.synapse:post"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.synapse.presynaptic_terminal",
+    "fu.synapse.synaptic_vesicles",
+    "fu.synapse.mitochondria",
+    "fu.synapse.active_zone",
+    "fu.synapse.ca_channels",
+    "fu.synapse.synaptic_cleft",
+    "fu.synapse.postsynaptic",
+    "fu.synapse.psd",
+    "fu.synapse.receptors",
+    "fu.synapse.neurotransmitter"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "presynaptic_terminal"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "synaptic_vesicle"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "presynaptic_mitochondria"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "active_zone"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "ca_channel"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "synaptic_cleft"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "postsynaptic_membrane"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "postsynaptic_density"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "nt_receptor"
+    },
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "neurotransmitter"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2740,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 10
+  },
+  {
+   "anatomical_id": "fu.synapse.presynaptic_terminal",
+   "name_ko": "축삭말단(시냅스전, 앞쪽 잘라냄)",
+   "name_en": "presynaptic terminal",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:pre",
+   "layer_groups": [
+    "fu.synapse:pre"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "presynaptic_terminal"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1120,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.synapse.synaptic_vesicles",
+   "name_ko": "시냅스 소포(신경전달물질 저장, 일부는 활성대에 대기)",
+   "name_en": "synaptic_vesicles",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:pre",
+   "layer_groups": [
+    "fu.synapse:pre"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "synaptic_vesicle"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 80,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 152개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "fu.synapse.mitochondria",
+   "name_ko": "미토콘드리아",
+   "name_en": "mitochondria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:pre",
+   "layer_groups": [
+    "fu.synapse:pre"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "presynaptic_mitochondria"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 504,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.synapse.active_zone",
+   "name_ko": "활성대(소포 융합 자리)",
+   "name_en": "active zone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.presynaptic_active_zone",
+   "go_id": "GO:0048786",
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:pre",
+   "layer_groups": [
+    "fu.synapse:pre"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "active_zone"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 192,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.synapse.ca_channels",
+   "name_ko": "전압개폐 Ca²⁺ 통로(위치 표시)",
+   "name_en": "ca_channels",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:pre",
+   "layer_groups": [
+    "fu.synapse:pre"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "ca_channel"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 14개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "fu.synapse.synaptic_cleft",
+   "name_ko": "시냅스 틈(약 20 nm)",
+   "name_en": "synaptic cleft",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.synaptic_cleft",
+   "go_id": "GO:0043083",
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:cleft",
+   "layer_groups": [
+    "fu.synapse:cleft"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "synaptic_cleft"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 96,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.synapse.postsynaptic",
+   "name_ko": "시냅스후 세포(가지돌기)",
+   "name_en": "postsynaptic",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.postsynaptic_membrane",
+   "go_id": "GO:0045211",
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:post",
+   "layer_groups": [
+    "fu.synapse:post"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "postsynaptic_membrane"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 480,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.synapse.psd",
+   "name_ko": "시냅스후 치밀질",
+   "name_en": "psd",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:post",
+   "layer_groups": [
+    "fu.synapse:post"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "postsynaptic_density"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 192,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.synapse.receptors",
+   "name_ko": "신경전달물질 수용체(위치 표시)",
+   "name_en": "receptors",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:post",
+   "layer_groups": [
+    "fu.synapse:post"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "nt_receptor"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 36개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "fu.synapse.neurotransmitter",
+   "name_ko": "신경전달물질(표시용 점: 실제 분자 크기·수 아님)",
+   "name_en": "neurotransmitter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.synapse:cleft",
+   "layer_groups": [
+    "fu.synapse:cleft"
+   ],
+   "parent_id": "fu.synapse",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-synapse",
+     "node": "neurotransmitter"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-synapse"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 60개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle",
+   "name_ko": "심근 조직",
+   "name_en": "cardiac muscle tissue",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.cardiac_muscle_tissue",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:cells",
+   "layer_groups": [
+    "tis.cardiac_muscle:cells",
+    "tis.cardiac_muscle:vessels"
+   ],
+   "parent_id": null,
+   "children": [
+    "tis.cardiac_muscle.cells_cardiomyocyte",
+    "tis.cardiac_muscle.capillaries"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemembrane"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleolus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocyteintercalated_discs"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemitochondria"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytez_lines"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 9348,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 2
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle.cells_cardiomyocyte",
+   "name_ko": "심근세포(가지·사이원반으로 이어짐)",
+   "name_en": "cardiac muscle cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:cells",
+   "layer_groups": [
+    "tis.cardiac_muscle:cells"
+   ],
+   "parent_id": "tis.cardiac_muscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemembrane"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytenucleolus"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocyteintercalated_discs"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytemitochondria"
+    },
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "arrtiscardiac_musclecardiomyocytez_lines"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 9264,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 24개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.cardiomyocyte"
+  },
+  {
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "name_ko": "모세혈관",
+   "name_en": "capillaries",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.capillary",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "tis.cardiac_muscle:vessels",
+   "layer_groups": [
+    "tis.cardiac_muscle:vessels"
+   ],
+   "parent_id": "tis.cardiac_muscle",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-tis-cardiac-muscle",
+     "node": "capillaries"
+    }
+   ],
+   "asset_ids": [
+    "micro-tis-cardiac-muscle"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 84,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bronchiole_wall",
+   "name_ko": "세기관지 벽(섬모상피·평활근)",
+   "name_en": "bronchiole wall",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.bronchiole",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bronchiole_wall:support",
+   "layer_groups": [
+    "fu.bronchiole_wall:support",
+    "fu.bronchiole_wall:muscle",
+    "fu.bronchiole_wall:epithelium"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.bronchiole_wall.lamina_propria",
+    "fu.bronchiole_wall.smooth_muscle_layer",
+    "fu.bronchiole_wall.cells_ciliated",
+    "fu.bronchiole_wall.cells_goblet"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "lamina_propria"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "smooth_muscle_layer"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatedmembrane"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatednucleus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatednucleolus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatedcilia"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletmembrane"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletnucleus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletmucus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletrer"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletrer_ribosomes"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletgolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bronchiole-wall"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 8888,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 4
+  },
+  {
+   "anatomical_id": "fu.bronchiole_wall.lamina_propria",
+   "name_ko": "고유판",
+   "name_en": "lamina propria",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.lamina_propria",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bronchiole_wall:support",
+   "layer_groups": [
+    "fu.bronchiole_wall:support"
+   ],
+   "parent_id": "fu.bronchiole_wall",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "lamina_propria"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bronchiole-wall"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bronchiole_wall.smooth_muscle_layer",
+   "name_ko": "평활근층(기관지 수축·확장)",
+   "name_en": "smooth muscle layer",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.smooth_muscle_tissue",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bronchiole_wall:muscle",
+   "layer_groups": [
+    "fu.bronchiole_wall:muscle"
+   ],
+   "parent_id": "fu.bronchiole_wall",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "smooth_muscle_layer"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bronchiole-wall"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 64,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bronchiole_wall.cells_ciliated",
+   "name_ko": "섬모원주세포(관 안쪽)",
+   "name_en": "ciliated epithelial cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bronchiole_wall:epithelium",
+   "layer_groups": [
+    "fu.bronchiole_wall:epithelium"
+   ],
+   "parent_id": "fu.bronchiole_wall",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatedmembrane"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatednucleus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatednucleolus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallciliatedcilia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bronchiole-wall"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5872,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 240개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.ciliated_epithelial"
+  },
+  {
+   "anatomical_id": "fu.bronchiole_wall.cells_goblet",
+   "name_ko": "술잔세포",
+   "name_en": "goblet cell (array)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bronchiole_wall:epithelium",
+   "layer_groups": [
+    "fu.bronchiole_wall:epithelium"
+   ],
+   "parent_id": "fu.bronchiole_wall",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletmembrane"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletnucleus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletmucus"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletrer"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletrer_ribosomes"
+    },
+    {
+     "asset_id": "micro-fu-bronchiole-wall",
+     "node": "arrfubronchiole_wallgobletgolgi"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bronchiole-wall"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2888,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 60개(GPU 인스턴싱). 교육용 배열 — 실제 세포 수·밀도가 아니다.",
+   "cell_id": "cell.goblet"
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic",
+   "name_ko": "β2 아드레날린 수용체",
+   "name_en": "beta-2 adrenergic receptor",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:ribbon",
+   "layer_groups": [
+    "mol.beta2_adrenergic:ribbon",
+    "mol.beta2_adrenergic:spacefill",
+    "mol.beta2_adrenergic:ligands",
+    "mol.beta2_adrenergic:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "mol.beta2_adrenergic.ribbon_A",
+    "mol.beta2_adrenergic.atoms_N",
+    "mol.beta2_adrenergic.atoms_C",
+    "mol.beta2_adrenergic.atoms_O",
+    "mol.beta2_adrenergic.atoms_S",
+    "mol.beta2_adrenergic.ligands",
+    "mol.beta2_adrenergic.surface"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicribbonA"
+    },
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsN"
+    },
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsC"
+    },
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsO"
+    },
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsS"
+    },
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicligands"
+    },
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicsurface"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 47292,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "PDB 2RH1 실험 구조(CC0) · 원자 3,804개 · 사슬 1개 · 크기 약 5.1 × 9.5 × 6.2 nm · 정적 구조: 결합·활성화 과정(분자 동역학)을 계산하지 않음 · 결정화를 위해 T4 라이소자임을 끼워 넣은 키메라(일부는 수용체가 아님).",
+   "leaf_count": 7
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic.ribbon_A",
+   "name_ko": "사슬 A 주사슬(리본)",
+   "name_en": "chain A backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:ribbon",
+   "layer_groups": [
+    "mol.beta2_adrenergic:ribbon"
+   ],
+   "parent_id": "mol.beta2_adrenergic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicribbonA"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 15884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic.atoms_N",
+   "name_ko": "원자 N (공간 채움)",
+   "name_en": "N atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:spacefill",
+   "layer_groups": [
+    "mol.beta2_adrenergic:spacefill"
+   ],
+   "parent_id": "mol.beta2_adrenergic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsN"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 593개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic.atoms_C",
+   "name_ko": "원자 C (공간 채움)",
+   "name_en": "C atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:spacefill",
+   "layer_groups": [
+    "mol.beta2_adrenergic:spacefill"
+   ],
+   "parent_id": "mol.beta2_adrenergic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsC"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 2466개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic.atoms_O",
+   "name_ko": "원자 O (공간 채움)",
+   "name_en": "O atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:spacefill",
+   "layer_groups": [
+    "mol.beta2_adrenergic:spacefill"
+   ],
+   "parent_id": "mol.beta2_adrenergic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsO"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 667개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic.atoms_S",
+   "name_ko": "원자 S (공간 채움)",
+   "name_en": "S atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:spacefill",
+   "layer_groups": [
+    "mol.beta2_adrenergic:spacefill"
+   ],
+   "parent_id": "mol.beta2_adrenergic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicatomsS"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 30개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic.ligands",
+   "name_ko": "결합 분자·보조인자(공-막대)",
+   "name_en": "ligands",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:ligands",
+   "layer_groups": [
+    "mol.beta2_adrenergic:ligands"
+   ],
+   "parent_id": "mol.beta2_adrenergic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicligands"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 8540,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.beta2_adrenergic.surface",
+   "name_ko": "분자 표면(근사)",
+   "name_en": "molecular surface (approx.)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.beta2_adrenergic:surface",
+   "layer_groups": [
+    "mol.beta2_adrenergic:surface"
+   ],
+   "parent_id": "mol.beta2_adrenergic",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-beta2-adrenergic",
+     "node": "molbeta2_adrenergicsurface"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-beta2-adrenergic"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 22788,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2RH1 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls",
+   "name_ko": "혈관벽(동맥·정맥·세동맥·세정맥)",
+   "name_en": "blood vessel walls",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.wall_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery",
+    "fu.vessel_walls:vein",
+    "fu.vessel_walls:arteriole",
+    "fu.vessel_walls:venule"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.vessel_walls.artery_intima",
+    "fu.vessel_walls.artery_media",
+    "fu.vessel_walls.artery_adventitia",
+    "fu.vessel_walls.vein_intima",
+    "fu.vessel_walls.vein_media",
+    "fu.vessel_walls.vein_adventitia",
+    "fu.vessel_walls.vein_valve",
+    "fu.vessel_walls.arteriole_intima",
+    "fu.vessel_walls.arteriole_media",
+    "fu.vessel_walls.arteriole_adventitia",
+    "fu.vessel_walls.venule_intima",
+    "fu.vessel_walls.venule_adventitia"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterymedia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryadventitia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinmedia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinadventitia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinvalve"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteriolemedia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleadventitia"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleintima"
+    },
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1108,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 12
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.artery_intima",
+   "name_ko": "근육형 동맥: 내막",
+   "name_en": "artery intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.artery_media",
+   "name_ko": "근육형 동맥: 중막(평활근 두꺼움)",
+   "name_en": "artery media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterymedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.artery_adventitia",
+   "name_ko": "근육형 동맥: 외막",
+   "name_en": "artery adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:artery",
+   "layer_groups": [
+    "fu.vessel_walls:artery"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteryadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_intima",
+   "name_ko": "정맥: 내막",
+   "name_en": "vein intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_media",
+   "name_ko": "정맥: 중막(얇음)",
+   "name_en": "vein media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinmedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_adventitia",
+   "name_ko": "정맥: 외막(두꺼움)",
+   "name_en": "vein adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.vein_valve",
+   "name_ko": "정맥: 정맥판막",
+   "name_en": "vein valve",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.venous_valve",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:vein",
+   "layer_groups": [
+    "fu.vessel_walls:vein"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "veinvalve"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 448,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.arteriole_intima",
+   "name_ko": "세동맥: 내막",
+   "name_en": "arteriole intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:arteriole",
+   "layer_groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.arteriole_media",
+   "name_ko": "세동맥: 평활근 1~2층",
+   "name_en": "arteriole media",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_media",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:arteriole",
+   "layer_groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arteriolemedia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.arteriole_adventitia",
+   "name_ko": "세동맥: 얇은 외막",
+   "name_en": "arteriole adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:arteriole",
+   "layer_groups": [
+    "fu.vessel_walls:arteriole"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "arterioleadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.venule_intima",
+   "name_ko": "세정맥: 내피",
+   "name_en": "venule intima",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_intima",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:venule",
+   "layer_groups": [
+    "fu.vessel_walls:venule"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleintima"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.vessel_walls.venule_adventitia",
+   "name_ko": "세정맥: 얇은 벽",
+   "name_en": "venule adventitia",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.tunica_adventitia_of_blood_vessel",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.vessel_walls:venule",
+   "layer_groups": [
+    "fu.vessel_walls:venule"
+   ],
+   "parent_id": "fu.vessel_walls",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-vessel-walls",
+     "node": "venuleadventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-vessel-walls"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 60,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section",
+   "name_ko": "방광 내부(벽 층·방광삼각·조임근)",
+   "name_en": "urinary bladder, opened",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.urinary_bladder",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall",
+    "fu.bladder_section:bladder_inside",
+    "fu.bladder_section:ureters",
+    "fu.bladder_section:sphincters",
+    "fu.bladder_section:female",
+    "fu.bladder_section:male",
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.bladder_section.adventitia",
+    "fu.bladder_section.detrusor",
+    "fu.bladder_section.submucosa",
+    "fu.bladder_section.mucosa",
+    "fu.bladder_section.trigone",
+    "fu.bladder_section.ureteral_orifice_l",
+    "fu.bladder_section.ureter_l",
+    "fu.bladder_section.ureteral_orifice_r",
+    "fu.bladder_section.ureter_r",
+    "fu.bladder_section.internal_orifice",
+    "fu.bladder_section.neck",
+    "fu.bladder_section.internal_sphincter",
+    "fu.bladder_section.urethra_f",
+    "fu.bladder_section.external_sphincter_f",
+    "fu.bladder_section.external_orifice_f",
+    "fu.bladder_section.urethra_m",
+    "fu.bladder_section.prostate",
+    "fu.bladder_section.external_sphincter_m",
+    "fu.bladder_section.lumen"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "adventitia"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "detrusor"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "submucosa"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "mucosa"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "trigone"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_l"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_l"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_r"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_r"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_orifice"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "neck"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_sphincter"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_orifice_f"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_m"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "prostate"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_m"
+    },
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 30716,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면 · 교육용 개념 모델. 근거: 배뇨요구 강의 p4(바닥의 세 구멍과 방광삼각, 배뇨근 신전수용체), 교재 그림 19-6·19-8. 용량·압력 수치는 넣지 않았다. 남성 요도는 레이어에서 켠다",
+   "leaf_count": 19
+  },
+  {
+   "anatomical_id": "fu.bladder_section.adventitia",
+   "name_ko": "바깥막(장막·외막)",
+   "name_en": "serosa of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "adventitia"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.detrusor",
+   "name_ko": "배뇨근(민무늬근육)",
+   "name_en": "detrusor muscle",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "detrusor"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.submucosa",
+   "name_ko": "점막밑층",
+   "name_en": "submucosa",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "submucosa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.mucosa",
+   "name_ko": "방광점막(이행상피)",
+   "name_en": "mucosa of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "mucosa"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 4884,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.trigone",
+   "name_ko": "방광삼각",
+   "name_en": "trigone of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "trigone"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 320,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureteral_orifice_l",
+   "name_ko": "왼요관구멍",
+   "name_en": "ureteral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_l"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureter_l",
+   "name_ko": "왼요관(방광벽을 비스듬히 지남)",
+   "name_en": "ureter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:ureters",
+   "layer_groups": [
+    "fu.bladder_section:ureters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_l"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureteral_orifice_r",
+   "name_ko": "오른요관구멍",
+   "name_en": "ureteral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureteral_orifice_r"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.ureter_r",
+   "name_ko": "오른요관(방광벽을 비스듬히 지남)",
+   "name_en": "ureter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:ureters",
+   "layer_groups": [
+    "fu.bladder_section:ureters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "ureter_r"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 316,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.internal_orifice",
+   "name_ko": "속요도구멍(내요도구)",
+   "name_en": "internal urethral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_inside",
+   "layer_groups": [
+    "fu.bladder_section:bladder_inside"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_orifice"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.neck",
+   "name_ko": "방광목",
+   "name_en": "neck of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_wall",
+   "layer_groups": [
+    "fu.bladder_section:bladder_wall"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "neck"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 368,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.internal_sphincter",
+   "name_ko": "속요도조임근(민무늬근육)",
+   "name_en": "internal urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:sphincters",
+   "layer_groups": [
+    "fu.bladder_section:sphincters"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "internal_sphincter"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.urethra_f",
+   "name_ko": "요도(여성)",
+   "name_en": "female urethra",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1112,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_sphincter_f",
+   "name_ko": "바깥요도조임근(뼈대근육, 여성)",
+   "name_en": "external urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_orifice_f",
+   "name_ko": "바깥요도구멍(여성)",
+   "name_en": "external urethral orifice",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:female",
+   "layer_groups": [
+    "fu.bladder_section:female"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_orifice_f"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.urethra_m",
+   "name_ko": "요도(남성: 전립샘·막·해면체 부분)",
+   "name_en": "male urethra",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "urethra_m"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2496,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.prostate",
+   "name_ko": "전립샘",
+   "name_en": "prostate gland",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "prostate"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 492,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.external_sphincter_m",
+   "name_ko": "바깥요도조임근(뼈대근육, 남성)",
+   "name_en": "external urethral sphincter",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:male",
+   "layer_groups": [
+    "fu.bladder_section:male"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "external_sphincter_m"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 384,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.bladder_section.lumen",
+   "name_ko": "방광 내강(속 공간 표시)",
+   "name_en": "lumen of urinary bladder",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.bladder_section:bladder_lumen",
+   "layer_groups": [
+    "fu.bladder_section:bladder_lumen"
+   ],
+   "parent_id": "fu.bladder_section",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-bladder-section",
+     "node": "lumen"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-bladder-section"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 3072,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase",
+   "name_ko": "아세틸콜린에스터레이스",
+   "name_en": "acetylcholinesterase",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:ribbon",
+   "layer_groups": [
+    "mol.acetylcholinesterase:ribbon",
+    "mol.acetylcholinesterase:spacefill",
+    "mol.acetylcholinesterase:ligands",
+    "mol.acetylcholinesterase:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "mol.acetylcholinesterase.ribbon_A",
+    "mol.acetylcholinesterase.ribbon_B",
+    "mol.acetylcholinesterase.atoms_N",
+    "mol.acetylcholinesterase.atoms_C",
+    "mol.acetylcholinesterase.atoms_O",
+    "mol.acetylcholinesterase.atoms_S",
+    "mol.acetylcholinesterase.ligands",
+    "mol.acetylcholinesterase.surface"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseribbonA"
+    },
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseribbonB"
+    },
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsN"
+    },
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsC"
+    },
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsO"
+    },
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsS"
+    },
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseligands"
+    },
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesterasesurface"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 67828,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "PDB 4EY4 실험 구조(CC0) · 원자 8,905개 · 사슬 2개 · 크기 약 6.2 × 8.9 × 13.1 nm · 정적 구조: 결합·활성화 과정(분자 동역학)을 계산하지 않음",
+   "leaf_count": 8
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.ribbon_A",
+   "name_ko": "사슬 A 주사슬(리본)",
+   "name_en": "chain A backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:ribbon",
+   "layer_groups": [
+    "mol.acetylcholinesterase:ribbon"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseribbonA"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 19212,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.ribbon_B",
+   "name_ko": "사슬 B 주사슬(리본)",
+   "name_en": "chain B backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:ribbon",
+   "layer_groups": [
+    "mol.acetylcholinesterase:ribbon"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseribbonB"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 19284,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.atoms_N",
+   "name_ko": "원자 N (공간 채움)",
+   "name_en": "N atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:spacefill",
+   "layer_groups": [
+    "mol.acetylcholinesterase:spacefill"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsN"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 1477개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.atoms_C",
+   "name_ko": "원자 C (공간 채움)",
+   "name_en": "C atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:spacefill",
+   "layer_groups": [
+    "mol.acetylcholinesterase:spacefill"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsC"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 5443개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.atoms_O",
+   "name_ko": "원자 O (공간 채움)",
+   "name_en": "O atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:spacefill",
+   "layer_groups": [
+    "mol.acetylcholinesterase:spacefill"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsO"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 1562개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.atoms_S",
+   "name_ko": "원자 S (공간 채움)",
+   "name_en": "S atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:spacefill",
+   "layer_groups": [
+    "mol.acetylcholinesterase:spacefill"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseatomsS"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 26개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.ligands",
+   "name_ko": "결합 분자·보조인자(공-막대)",
+   "name_en": "ligands",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:ligands",
+   "layer_groups": [
+    "mol.acetylcholinesterase:ligands"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesteraseligands"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 5320,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.acetylcholinesterase.surface",
+   "name_ko": "분자 표면(근사)",
+   "name_en": "molecular surface (approx.)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.acetylcholinesterase:surface",
+   "layer_groups": [
+    "mol.acetylcholinesterase:surface"
+   ],
+   "parent_id": "mol.acetylcholinesterase",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-acetylcholinesterase",
+     "node": "molacetylcholinesterasesurface"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-acetylcholinesterase"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 23932,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 4EY4 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj",
+   "name_ko": "신경근접합부",
+   "name_en": "neuromuscular junction",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.neuromuscular_junction",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:muscle",
+   "layer_groups": [
+    "fu.nmj:muscle",
+    "fu.nmj:nerve",
+    "fu.nmj:endplate"
+   ],
+   "parent_id": null,
+   "children": [
+    "fu.nmj.muscle_fiber",
+    "fu.nmj.motor_axon",
+    "fu.nmj.myelin",
+    "fu.nmj.terminal_boutons",
+    "fu.nmj.junctional_folds"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "muscle_fiber"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "motor_axon"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_myelin"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_terminal_boutons"
+    },
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "junctional_folds"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 2484,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "교육용 개념 모델(절차 생성): 형태·배열·개수는 단순화 · 실제 장기 안 위치에 맞춰 놓은 것이 아니라 독립 확대 장면",
+   "leaf_count": 5
+  },
+  {
+   "anatomical_id": "fu.nmj.muscle_fiber",
+   "name_ko": "골격근섬유",
+   "name_en": "muscle fiber",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.skeletal_muscle_fiber",
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:muscle",
+   "layer_groups": [
+    "fu.nmj:muscle"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "muscle_fiber"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 156,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.motor_axon",
+   "name_ko": "운동신경 축삭",
+   "name_en": "motor axon",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.axon",
+   "go_id": "GO:0030424",
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:nerve",
+   "layer_groups": [
+    "fu.nmj:nerve"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "motor_axon"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 172,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.myelin",
+   "name_ko": "수초(말단 앞에서 끝남)",
+   "name_en": "myelin",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": "ana.myelin_sheath",
+   "go_id": "GO:0043209",
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:nerve",
+   "layer_groups": [
+    "fu.nmj:nerve"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_myelin"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 28,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.terminal_boutons",
+   "name_ko": "축삭말단(아세틸콜린 소포)",
+   "name_en": "terminal boutons",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:nerve",
+   "layer_groups": [
+    "fu.nmj:nerve"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "axon_terminal_boutons"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 1848,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "fu.nmj.junctional_folds",
+   "name_ko": "접합 주름(운동종판, ACh 수용체 밀집)",
+   "name_en": "junctional folds",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "fu.nmj:endplate",
+   "layer_groups": [
+    "fu.nmj:endplate"
+   ],
+   "parent_id": "fu.nmj",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-fu-nmj",
+     "node": "junctional_folds"
+    }
+   ],
+   "asset_ids": [
+    "micro-fu-nmj"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 280,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "NURSE FLOW 절차 모델(직접 제작)",
+   "license": "",
+   "verification_status": "PROCEDURAL_CONCEPTUAL · EXPERT_REVIEW_PENDING",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.nachr",
+   "name_ko": "니코틴성 아세틸콜린 수용체",
+   "name_en": "nicotinic acetylcholine receptor",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:ribbon",
+   "layer_groups": [
+    "mol.nachr:ribbon",
+    "mol.nachr:spacefill",
+    "mol.nachr:surface"
+   ],
+   "parent_id": null,
+   "children": [
+    "mol.nachr.ribbon_A",
+    "mol.nachr.ribbon_B",
+    "mol.nachr.ribbon_C",
+    "mol.nachr.ribbon_D",
+    "mol.nachr.ribbon_E",
+    "mol.nachr.atoms_N",
+    "mol.nachr.atoms_C",
+    "mol.nachr.atoms_O",
+    "mol.nachr.atoms_S",
+    "mol.nachr.surface"
+   ],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonA"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonB"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonC"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonD"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonE"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsN"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsC"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsO"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsS"
+    },
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrsurface"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 97520,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "group",
+   "notes": "PDB 2BG9 실험 구조(CC0) · 원자 14,924개 · 사슬 5개 · 크기 약 8.3 × 7.9 × 15.9 nm · 정적 구조: 결합·활성화 과정(분자 동역학)을 계산하지 않음 · 전기가오리(Torpedo) 수용체, 4 Å. 사람 구조가 아니다.",
+   "leaf_count": 10
+  },
+  {
+   "anatomical_id": "mol.nachr.ribbon_A",
+   "name_ko": "사슬 A 주사슬(리본)",
+   "name_en": "chain A backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:ribbon",
+   "layer_groups": [
+    "mol.nachr:ribbon"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonA"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 13264,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.nachr.ribbon_B",
+   "name_ko": "사슬 B 주사슬(리본)",
+   "name_en": "chain B backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:ribbon",
+   "layer_groups": [
+    "mol.nachr:ribbon"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonB"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 13236,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.nachr.ribbon_C",
+   "name_ko": "사슬 C 주사슬(리본)",
+   "name_en": "chain C backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:ribbon",
+   "layer_groups": [
+    "mol.nachr:ribbon"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonC"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 13200,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.nachr.ribbon_D",
+   "name_ko": "사슬 D 주사슬(리본)",
+   "name_en": "chain D backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:ribbon",
+   "layer_groups": [
+    "mol.nachr:ribbon"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonD"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 13264,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.nachr.ribbon_E",
+   "name_ko": "사슬 E 주사슬(리본)",
+   "name_en": "chain E backbone",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:ribbon",
+   "layer_groups": [
+    "mol.nachr:ribbon"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrribbonE"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 13236,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  },
+  {
+   "anatomical_id": "mol.nachr.atoms_N",
+   "name_ko": "원자 N (공간 채움)",
+   "name_en": "N atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:spacefill",
+   "layer_groups": [
+    "mol.nachr:spacefill"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsN"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 2386개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.nachr.atoms_C",
+   "name_ko": "원자 C (공간 채움)",
+   "name_en": "C atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:spacefill",
+   "layer_groups": [
+    "mol.nachr:spacefill"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsC"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 9738개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.nachr.atoms_O",
+   "name_ko": "원자 O (공간 채움)",
+   "name_en": "O atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:spacefill",
+   "layer_groups": [
+    "mol.nachr:spacefill"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsO"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 2723개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.nachr.atoms_S",
+   "name_ko": "원자 S (공간 채움)",
+   "name_en": "S atoms",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:spacefill",
+   "layer_groups": [
+    "mol.nachr:spacefill"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachratomsS"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 20,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model",
+   "notes": "반복 구조 77개(GPU 인스턴싱). "
+  },
+  {
+   "anatomical_id": "mol.nachr.surface",
+   "name_ko": "분자 표면(근사)",
+   "name_en": "molecular surface (approx.)",
+   "aliases": [],
+   "fma_id": null,
+   "uberon_id": null,
+   "concept_id": null,
+   "go_id": null,
+   "anatomical_system": null,
+   "anatomical_group": "mol.nachr:surface",
+   "layer_groups": [
+    "mol.nachr:surface"
+   ],
+   "parent_id": "mol.nachr",
+   "children": [],
+   "objects": [
+    {
+     "asset_id": "micro-mol-nachr",
+     "node": "molnachrsurface"
+    }
+   ],
+   "asset_ids": [
+    "micro-mol-nachr"
+   ],
+   "element_file_ids": [],
+   "triangle_count": 31240,
+   "model_status": "AVAILABLE",
+   "selectable": true,
+   "internal_structure_available": false,
+   "source": "RCSB PDB 2BG9 (mmCIF, CC0)",
+   "license": "",
+   "verification_status": "EXPERIMENTAL_STRUCTURE · SOURCE_CONFIRMED",
+   "laterality": null,
+   "region": null,
+   "flags": [],
+   "kind": "model"
+  }
+ ]
+}
