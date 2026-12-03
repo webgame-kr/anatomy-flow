@@ -87,6 +87,7 @@ const S = {
     const MORE = ['chapter', 'scene', 'done', 'fav'];
     main.innerHTML = `<div class="v3-lib ui-scope ui"><header class="l-top"><div><span class="l-sub">생리 기전을 3D로 따라가며 학습</span><h1>기전 학습 <span class="ui-mono" id="l-n"></span></h1></div>
       <div class="ui-seg" role="tablist" aria-label="보기 방식"><button type="button" role="tab" data-v="list">${icon('list', 's15')}목록</button><button type="button" role="tab" data-v="grid">${icon('library', 's15')}그림</button></div></header>
+      <a class="l-flow" href="mechanisms.html"><span class="ic">${icon('view', 's16')}</span><span class="t"><small>약리·미생물 · 정상과 약물을 같은 장면에서 비교</small><b>기전 탐험(FLOW) 목록</b></span>${icon('chevronRight', 's16')}</a>
       <div class="l-filters"><label class="l-q">${icon('search', 's16')}<input id="q" type="search" placeholder="기전 이름으로 찾기" aria-label="기전 이름으로 찾기" value="${esc(st.q)}"></label>
         ${sel('system', '계통', [...new Set(data.lessons.map((l) => l.system))])}${sel('type', '방식', [...new Set(data.lessons.flatMap((l) => l.type))])}${sel('diff', '난이도', ['1', '2', '3'].filter((d) => data.lessons.some((l) => String(l.difficulty) === d)), (x) => DIFF[x])}
         <div class="l-more"><button type="button" class="ui-btn xs" id="l-more" aria-expanded="false" aria-controls="l-pop">${icon('filter', 's15')}필터 더 보기<span class="l-badge ui-mono" id="l-mc"></span></button>

@@ -231,6 +231,10 @@ body.app .v3-lib :is(h1, h2) { margin: 0; }
 body.app .v3-lib h1 { margin-top: 2px; font-size: var(--fs-26); line-height: 34px; font-weight: 700; letter-spacing: var(--ls-heading); }
 .v3-lib h1 .ui-mono { margin-left: 4px; font-size: var(--fs-16); font-weight: 500; color: var(--text-muted); }
 .v3-lib .ui-seg button .ui-ic { width: 15px; height: 15px; }
+.v3-lib .l-flow { box-sizing: border-box; padding: 12px 16px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.v3-lib .l-flow:hover { border-color: var(--line-strong); box-shadow: var(--shadow-card); }
+.v3-lib .l-flow .ic { width: 34px; height: 34px; border-radius: var(--r-md); background: var(--accent-soft, var(--warn-soft)); color: var(--accent, var(--warn)); display: flex; align-items: center; justify-content: center; flex: none; }
+.v3-lib .l-flow .t { flex: 1; display: flex; flex-direction: column; } .v3-lib .l-flow small { font-size: var(--fs-12); color: var(--text-muted); } .v3-lib .l-flow b { font-size: 14.5px; font-weight: 650; }
 .v3-lib .l-filters { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
 .v3-lib .l-q { flex: 1; height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
 .v3-lib .l-q:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
