@@ -32,6 +32,7 @@
     <div class="fx-modes" role="tablist" aria-label="학습 방식" hidden>
       <button type="button" data-mode="observe" role="tab">관찰</button>
       <button type="button" data-mode="guided" role="tab">가이드</button>
+      <button type="button" data-mode="memory" role="tab">암기</button>
       <button type="button" data-mode="reason" role="tab">추론</button>
       <button type="button" data-mode="lab" role="tab">실험</button>
     </div>
@@ -52,6 +53,7 @@
 
   <section id="fx-task" class="fx-task" hidden>
     <p id="fx-task-q" class="fx-task-q"></p>
+    <p id="fx-ans" class="fx-ans" hidden></p>
     <div id="fx-type" class="fx-type" hidden>
       <input id="fx-answer" type="text" autocomplete="off" spellcheck="false" aria-label="답 입력" placeholder="답을 입력하고 Enter">
       <button id="fx-submit" type="button">확인</button>

@@ -62,6 +62,8 @@ body[data-cond="drug"] .fx-cond-tag { background: #4a2f63; color: #f0e2ff; }
 /* 할 일(타이핑·예측): 장면 아래 가운데 */
 .fx-task { position: fixed; left: 50%; transform: translateX(-50%); bottom: 76px; width: min(520px, calc(100vw - 28px)); padding: 12px 14px; background: var(--d-surface); border: 1px solid var(--d-accent); border-radius: var(--r-m); z-index: calc(var(--z-panel) + 1); }
 .fx-task-q { margin: 0 0 8px; font-size: var(--fs-17); }
+.fx-ans { display: flex; align-items: baseline; gap: 6px; margin: -2px 0 8px; color: var(--d-accent); font-size: var(--fs-16); }
+.fx-ans .k { font-size: var(--fs-13); color: var(--d-text-2); } .fx-ans mark { background: rgba(164, 204, 187, .22); color: inherit; border-radius: 3px; }
 .fx-type { display: flex; gap: 6px; }
 .fx-type input { flex: 1; font: inherit; font-size: var(--fs-16); padding: 8px 10px; color: var(--d-text); background: var(--d-bg); border: 1px solid var(--d-line-strong); border-radius: var(--r-s); }
 .fx-choices { display: flex; gap: 8px; }

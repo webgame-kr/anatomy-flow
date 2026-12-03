@@ -10,8 +10,10 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const SCALES = [['BODY', '전신'], ['ORGAN', '장기'], ['TISSUE', '조직'], ['CELL', '세포'], ['MEMBRANE', '세포막'], ['RECEPTOR', '수용체·운반체'], ['MOLECULE', '분자']];
 const LABEL = { BASELINE: '기준', INCREASED: '증가 ↑', DECREASED: '감소 ↓', MARKEDLY_INCREASED: '크게 증가 ↑↑', MARKEDLY_DECREASED: '크게 감소 ↓↓', MIXED: '방향 혼합', UNKNOWN: '알 수 없음' };
-const DWELL = { observe: 7000, lab: 0, guided: 7000, reason: 7000 };
-const MODE_KO = { observe: '관찰', guided: '가이드', reason: '추론', lab: '실험' };
+const DWELL = { observe: 7000, lab: 0, guided: 7000, memory: 7000, reason: 7000 };
+// 가이드·암기는 QUIZ와 같은 뜻: 가이드 = 정답을 보면서 입력(입력과 맞는 글자 강조), 암기 = 정답을 숨기고 입력
+const MODE_KO = { observe: '관찰', guided: '가이드', memory: '암기', reason: '추론', lab: '실험' };
+const TYPING = (m) => m === 'guided' || m === 'memory';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // 오류 값이 Error가 아니어도(Python 준비 실패 {kind, detail} 등) 읽을 수 있는 글로 바꾼다
@@ -30,7 +32,7 @@ function fatal(msg) {
   $('fx-ready').hidden = true;
   const f = $('fx-fatal');
   f.hidden = false;
-  f.innerHTML = `<h2>기전 탐험을 시작하지 못했습니다</h2><p>${esc(msg)}</p><p><button type="button" onclick="location.reload()">다시 시도</button> <a class="btn" href="mechanisms.html">목록으로</a></p>`;
+  f.innerHTML = `<h2>기전 탐험을 시작하지 못했습니다</h2><p>${esc(msg)}</p><p><button type="button" onclick="location.reload()">다시 시도</button> <a class="btn" href="index.html#/library/%EC%95%BD%EB%A6%AC%ED%95%99">약리학 목록으로</a></p>`;
 }
 
 let engine = null; let stage = null; let world = null;
@@ -234,10 +236,10 @@ function renderBody(step, cond) {
 }
 
 // ---------- 타이핑 Checkpoint · 추론 ----------
-function hideTask() { $('fx-task').hidden = true; $('fx-type').hidden = true; $('fx-choices').hidden = true; $('fx-task-msg').textContent = ''; }
+function hideTask() { $('fx-task').hidden = true; $('fx-type').hidden = true; $('fx-ans').hidden = true; $('fx-choices').hidden = true; $('fx-task-msg').textContent = ''; }
 function taskFor(step, cond, my) {
   hideTask();
-  if (S.mode === 'guided' && step.checkpoint && !S.solved.has(step.id)) return askTyping(step, my);
+  if (TYPING(S.mode) && step.checkpoint && !S.solved.has(step.id)) return askTyping(step, my);
   if (S.mode === 'reason' && step.reason && !(step.id in S.predicted)) return askReason(step, my);
   if (S.mode === 'reason' && step.reason && step.id in S.predicted) showReasonResult(step);
   return Promise.resolve('ok');
@@ -247,6 +249,13 @@ function askTyping(step, my) {
   $('fx-task').hidden = false; $('fx-type').hidden = false;
   $('fx-task-q').textContent = cp.prompt;
   const input = $('fx-answer'); input.value = ''; input.disabled = false;
+  // 가이드 모드에서만 답 줄을 보이고 입력과 맞는 글자를 강조한다(QUIZ 가이드와 같음). 암기 모드는 숨긴다
+  const full = cp.answers[0]; const ans = $('fx-ans');
+  const showAns = () => {
+    const typed = input.value.trim().toLowerCase(); const on = !!typed && full.toLowerCase().startsWith(typed);
+    ans.innerHTML = `<span class="k">${on ? '입력과 일치' : '답'}</span><span class="v">${on ? `<mark>${esc(full.slice(0, typed.length))}</mark>${esc(full.slice(typed.length))}` : esc(full)}</span>`;
+  };
+  ans.hidden = S.mode !== 'guided'; if (!ans.hidden) showAns();
   setTimeout(() => input.focus({ preventScroll: true }), 50);
   let wrong = 0;
   return new Promise((resolve) => {
@@ -271,8 +280,9 @@ function askTyping(step, my) {
     };
     const onKey = (ev) => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); submit(); } };
     const onHint = () => { $('fx-task-msg').className = 'fx-task-msg'; $('fx-task-msg').textContent = `힌트: ${cp.hint || '-'}`; };
-    const cleanup = () => { input.removeEventListener('keydown', onKey); $('fx-submit').removeEventListener('click', submit); $('fx-hint').removeEventListener('click', onHint); };
-    input.addEventListener('keydown', onKey); $('fx-submit').addEventListener('click', submit); $('fx-hint').addEventListener('click', onHint);
+    const onInput = () => { if (!ans.hidden) showAns(); };
+    const cleanup = () => { input.removeEventListener('input', onInput); input.removeEventListener('keydown', onKey); $('fx-submit').removeEventListener('click', submit); $('fx-hint').removeEventListener('click', onHint); };
+    input.addEventListener('input', onInput); input.addEventListener('keydown', onKey); $('fx-submit').addEventListener('click', submit); $('fx-hint').addEventListener('click', onHint);
     S.cancelTask = () => { cleanup(); resolve('cancel'); };
   });
 }
@@ -346,7 +356,7 @@ async function renderPanel() {
   const titles = { list: '기전 흐름', compare: '정상 · 약물 비교', vars: '상태 변수', info: '근거와 한계' };
   $('fx-side-title').textContent = titles[p];
   if (p === 'list') {
-    body.innerHTML = `<ol class="fx-list">${S.doc.steps.map((s, i) => `<li><button type="button" data-step="${i}" class="${i === S.i ? 'on' : ''}"><span class="sc">${esc((SCALES.find(([k]) => k === s.scale) || ['', s.scale])[1])}</span>${esc(s.title)}${s.apply ? ' <b class="ap">약물</b>' : ''}${s.checkpoint && S.mode === 'guided' ? (S.solved.has(s.id) ? ' ✓' : ' ⌨') : ''}</button></li>`).join('')}</ol>`;
+    body.innerHTML = `<ol class="fx-list">${S.doc.steps.map((s, i) => `<li><button type="button" data-step="${i}" class="${i === S.i ? 'on' : ''}"><span class="sc">${esc((SCALES.find(([k]) => k === s.scale) || ['', s.scale])[1])}</span>${esc(s.title)}${s.apply ? ' <b class="ap">약물</b>' : ''}${s.checkpoint && TYPING(S.mode) ? (S.solved.has(s.id) ? ' ✓' : ' ⌨') : ''}</button></li>`).join('')}</ol>`;
   } else if (p === 'compare') {
     const rows = await compareRows();
     const drugs = S.doc.drugs.map((d, k) => `<li class="${k === S.drug ? 'on' : ''}"><button type="button" data-drug="${k}">${esc(d.name)}</button><span>${esc(d.class)}</span><p>${esc(d.note)}</p></li>`).join('');
@@ -391,7 +401,7 @@ function bind() {
   });
 }
 function setMode(m) {
-  if (!['observe', 'guided', 'reason', 'lab'].includes(m)) m = 'observe';
+  if (!['observe', 'guided', 'memory', 'reason', 'lab'].includes(m)) m = 'observe';
   S.mode = m;
   document.body.dataset.mode = m;
   document.querySelectorAll('.fx-modes button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));

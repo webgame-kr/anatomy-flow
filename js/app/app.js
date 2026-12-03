@@ -90,7 +90,6 @@ const S = {
     const MORE = ['chapter', 'scene', 'done', 'fav'];
     main.innerHTML = `<div class="v3-lib ui-scope ui"><header class="l-top"><div><span class="l-sub">생리 기전을 3D로 따라가며 학습</span><h1>기전 학습 <span class="ui-mono" id="l-n"></span></h1></div>
       <div class="ui-seg" role="tablist" aria-label="보기 방식"><button type="button" role="tab" data-v="list">${icon('list', 's15')}목록</button><button type="button" role="tab" data-v="grid">${icon('library', 's15')}그림</button></div></header>
-      <a class="l-flow" href="mechanisms.html"><span class="ic">${icon('view', 's16')}</span><span class="t"><small>약리·미생물 · 정상과 약물을 같은 장면에서 비교</small><b>기전 탐험(FLOW) 목록</b></span>${icon('chevronRight', 's16')}</a>
       <div class="l-filters"><label class="l-q">${icon('search', 's16')}<input id="q" type="search" placeholder="기전 이름으로 찾기" aria-label="기전 이름으로 찾기" value="${esc(st.q)}"></label>
         ${sel('system', '계통', [...new Set(data.lessons.map((l) => l.system))])}${sel('type', '방식', [...new Set(data.lessons.flatMap((l) => l.type))])}${sel('diff', '난이도', ['1', '2', '3'].filter((d) => data.lessons.some((l) => String(l.difficulty) === d)), (x) => DIFF[x])}
         <div class="l-more"><button type="button" class="ui-btn xs" id="l-more" aria-expanded="false" aria-controls="l-pop">${icon('filter', 's15')}필터 더 보기<span class="l-badge ui-mono" id="l-mc"></span></button>
@@ -187,9 +186,9 @@ const S = {
     let dm = 'observe'; try { dm = localStorage.getItem('nurseflow.flow.mode') || 'observe'; } catch (e) { /* 기본 */ }
     const pick = (name, k, n, s, ic, on) => `<label class="d-pick"><input type="radio" name="${name}" value="${k}" ${on ? 'checked' : ''}>${icon(ic, 's16')}<b>${n}</b><small>${s}</small></label>`;
     const kv = (k, v) => `<div class="d-kv"><span>${k}</span><span>${v}</span></div>`;
-    const modes = [['observe', '관찰', '자동으로 재생하며 본다', 'view'], ['guided', '가이드', `핵심 단계에서 직접 입력${nCheck ? ` · ${nCheck}문제` : ''}`, 'eye'], ['reason', '추론', `결과를 먼저 예측${nReason ? ` · ${nReason}문제` : ''}`, 'bulb'], ['lab', '실험', '정상과 약물을 나란히 비교', 'rotate']];
+    const modes = [['observe', '관찰', '자동으로 재생하며 본다', 'view'], ['guided', '가이드', `정답을 보면서 핵심 단계 입력${nCheck ? ` · ${nCheck}문제` : ''}`, 'eye'], ['memory', '암기', `정답을 숨기고 핵심 단계 입력${nCheck ? ` · ${nCheck}문제` : ''}`, 'hide'], ['reason', '추론', `결과를 먼저 예측${nReason ? ` · ${nReason}문제` : ''}`, 'bulb'], ['lab', '실험', '정상과 약물을 나란히 비교', 'rotate']];
     main.innerHTML = `<div class="v3-det ui-scope ui"><form class="d-grid" id="go"><div class="d-left">
-      <nav class="d-crumb" aria-label="경로"><a href="#/library">기전 학습</a><span>/</span><span>기전 탐험(FLOW)</span></nav>
+      <nav class="d-crumb" aria-label="경로"><a href="#/library">기전 학습</a><span>/</span><span>${esc((card && card.chapter) || (m.chapter) || '약리학')}</span></nav>
       <div class="d-title"><h1>${esc(card ? card.title : `${m.title} — ${m.card || (m.subtitle || '').split(' · ').slice(-1)[0] || ''}`)}</h1></div>
       ${pic ? `<div class="d-pic">${img(pic, true)}</div>` : ''}
       <details class="d-sec d-fold" ${matchMedia('(max-width: 760px)').matches ? '' : 'open'}><summary><h2>따라가는 순서 <span class="ui-mono">${steps.length}</span></h2></summary><ol class="d-steps">${steps.map((x) => `<li><span class="sc">${esc(SC[x.scale] || x.scale || '')}</span><b>${esc(x.title)}</b>${x.checkpoint ? '<span class="ui-tag">입력</span>' : ''}${x.reason ? '<span class="ui-tag">예측</span>' : ''}</li>`).join('')}</ol></details>

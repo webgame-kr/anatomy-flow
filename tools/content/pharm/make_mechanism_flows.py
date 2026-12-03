@@ -260,6 +260,13 @@ def main():
     if errs:
         raise SystemExit('기전 혼합 검사 실패:\n' + '\n'.join(errs))
     print('기전 혼합 검사 통과:', len(ALL), '개 FLOW')
+    # FLOW → 약리 단원 이름(앱 목록이 이 단원으로 묶는다)
+    chap = {}
+    for c in REG.PHARM_HIERARCHY['chapters']:
+        for cat in c['categories']:
+            for m in cat['modules']:
+                for fid in m['flows']:
+                    chap[fid] = c['name_ko']
     index = []
     for doc in ALL:
         doc = json.loads(json.dumps(doc))
@@ -274,7 +281,7 @@ def main():
             f.write('\n')
         cps = len([s for s in doc['steps'] if s.get('checkpoint')])
         rss = len([s for s in doc['steps'] if s.get('reason')])
-        index.append({'mechanism_class': doc.get('mechanism_class', ''), 'mechanism_id': doc['mechanism_id'], 'title': doc['title'], 'subtitle': doc['subtitle'], 'card': CARD.get(doc['mechanism_id'], doc['subtitle']), 'steps': len(doc['steps']), 'checkpoints': cps, 'reasoning': rss,
+        index.append({'mechanism_class': doc.get('mechanism_class', ''), 'mechanism_id': doc['mechanism_id'], 'title': doc['title'], 'subtitle': doc['subtitle'], 'card': CARD.get(doc['mechanism_id'], doc['subtitle']), 'chapter': chap.get(doc['mechanism_id'], ''), 'steps': len(doc['steps']), 'checkpoints': cps, 'reasoning': rss,
                       'drugs': [d['id'] for d in doc['drugs']], 'quiz_lessons': doc['quiz_lessons'], 'scales': sorted(set(s['scale'] for s in doc['steps']))})
         print(doc['mechanism_id'], len(doc['steps']), '단계', cps, '타이핑', rss, '추론')
     with open(os.path.join(out_dir, 'index.json'), 'w', encoding='utf-8') as f:
@@ -282,7 +289,7 @@ def main():
         # 퀴즈 원본(flow_lessons_rx.py)과 파일은 남긴다(기록·시험·되돌리기용).
         json.dump({'version': 1, 'replaces_quizzes': REPLACES_QUIZZES, 'mechanisms': index}, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    # 계층 탐색(과목 → 단원 → 분류 → 기전 모듈 → FLOW). 화면 mechanisms.html이 읽는다.
+    # 계층(과목 → 단원 → 분류 → 기전 모듈 → FLOW). 앱 목록은 단원 이름만 index.json chapter로 쓴다(FLOW 전용 목록 화면은 없앰).
     with open(os.path.join(out_dir, 'hierarchy.json'), 'w', encoding='utf-8') as f:
         json.dump({'version': 1, 'subjects': [REG.PHARM_HIERARCHY, REG.MICRO_HIERARCHY], 'note': '근거는 자료 별칭+쪽. 강의 원문 없음.'}, f, ensure_ascii=False, indent=1)
         f.write('\n')

@@ -616,8 +616,8 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **시험:** `ux-scenarios` A의 과목 목록 수는 `index.json`에서 센다(콘텐츠가 늘어도 시험을 고치지 않는다).
 
 ## 기전 우선 약리 학습 FLOW (STEP 08-R, 2026-12-03)
-- **QUIZ와 FLOW를 나눈다:** 기존 단원(`play.html`, 질문 → 정답)은 그대로 두고, 기전 탐험은 `flow.html?m=<id>&mode=observe|guided|reason|lab&drug=&step=`로 따로 연다. 목록·비교는 `mechanisms.html`, 단원 상세의 "기전 탐험(FLOW)" 링크는 `content/mechanisms/index.json`에서 만든다.
-- **같은 타임라인, 네 방식:** 관찰·가이드(타이핑)·추론(예측 → 결과)·실험(비교 패널, 자동 재생 없음). 정상 ↔ 약물은 표시 전환이 아니라 Python 모델을 다시 계산하고 애니메이션(박동 속도, 분자 무대)까지 바꿔야 한다.
+- **QUIZ와 FLOW를 나눈다:** 기존 단원(`play.html`, 질문 → 정답)은 그대로 두고, 기전 탐험은 `flow.html?m=<id>&mode=observe|guided|reason|lab&drug=&step=`로 따로 연다. FLOW는 기전 학습 목록의 **약리학 과목 칸**에 약리 단원별로 들어간다(사용자 결정 2026-12-04: FLOW만 모으는 칸·목록을 따로 만들지 않는다. `mechanisms.html`은 약리학 목록으로 넘기기만 한다). 단원 이름은 `index.json`의 `chapter`(약리 계층 단원)다.
+- **같은 타임라인, 다섯 방식:** 관찰·가이드·암기·추론(예측 → 결과)·실험(비교 패널, 자동 재생 없음). 가이드·암기는 QUIZ와 같은 뜻이다: 가이드 = 정답 줄을 보며 입력(입력과 맞는 글자 강조), 암기 = 정답을 숨기고 입력(사용자 지적 2026-12-04). 정상 ↔ 약물은 표시 전환이 아니라 Python 모델을 다시 계산하고 애니메이션(박동 속도, 분자 무대)까지 바꿔야 한다.
 - **데이터:** `content/mechanisms/*.json`은 `python tools/content/pharm/make_mechanism_flows.py`로 만든다(직접 고치지 않음). 추론 정답은 생리 엔진으로 계산하고 손으로 적지 않는다. 직접 효과와 2차 효과를 배지로 나눈다. 모델이 MIXED·UNKNOWN을 내면 고치지 않는다.
 - **Python:** `py/mechanism.py`(load·at·values·check, 수업 문법). Worker `WORKER_VERSION` 08r-1.
 - **분자 무대:** `js/mechanism/molecular-stage.js`(gpcr·transporter·wall·organs). PROCEDURAL_CONCEPTUAL이며 실험 구조가 아니다. 이름표는 캔버스 표시 크기로 투영한다. 장면을 바꿀 때는 veil + 준비 확인(`SCENE_NOT_READY` 경고)을 거친다.

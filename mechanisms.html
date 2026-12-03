@@ -2,83 +2,10 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NURSE FLOW · 약리 기전 탐험</title>
-  <script src="js/demo-storage.js"></script>
-  <script src="js/theme.js"></script>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="stylesheet" href="css/tokens.css">
-  <style>
-    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); }
-    main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
-    h1 { font-size: var(--fs-26); margin: 0 0 6px; }
-    .lead { color: var(--text-2); margin: 0 0 22px; line-height: 1.6; }
-    .m { border: 1px solid var(--line); border-radius: var(--r-m); padding: 16px 18px; margin-bottom: 14px; background: var(--surface); }
-    .m h2 { margin: 0; font-size: var(--fs-20); }
-    .m h2 small { font-weight: 400; color: var(--text-2); font-size: var(--fs-14); margin-left: 8px; }
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    .col { border: 1px solid var(--line); border-radius: var(--r-s); padding: 12px; }
-    .col h3 { margin: 0 0 6px; font-size: var(--fs-14); color: var(--text-2); font-weight: 600; }
-    .col p { margin: 4px 0 10px; font-size: var(--fs-13); color: var(--text-2); line-height: 1.5; }
-    .col.new { border-color: var(--accent); }
-    .links { display: flex; gap: 6px; flex-wrap: wrap; }
-    .links a { text-decoration: none; font-size: var(--fs-13); padding: 6px 10px; border-radius: var(--r-s); border: 1px solid var(--line-strong); color: var(--text); }
-    .links a.pri { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-    .cls { font-family: var(--font-mono); font-size: var(--fs-11); padding: 1px 6px; border-radius: 8px; background: var(--hover); }
-    .note { font-size: var(--fs-12); color: var(--text-muted); margin-top: 24px; line-height: 1.6; }
-    .tabs { display: flex; gap: 6px; margin: 0 0 14px; }
-    .tabs button { font: inherit; padding: 7px 14px; border-radius: var(--r-s); border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; }
-    .tabs button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-    details.m summary { cursor: pointer; font-size: var(--fs-16); }
-    .muted { color: var(--text-muted); font-size: var(--fs-12); font-weight: 400; }
-    .cat { margin-top: 12px; }
-    .cat h3 { margin: 0 0 6px; font-size: var(--fs-14); color: var(--text-2); }
-    .mod { border: 1px solid var(--line); border-radius: var(--r-s); padding: 10px 12px; margin-bottom: 8px; }
-    .mh { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-14); }
-    .st { font-size: var(--fs-11); padding: 1px 8px; border-radius: 8px; background: var(--hover); white-space: nowrap; }
-    .st-flow_playable, .st-browser_validated, .st-user_reviewed { background: var(--accent); color: var(--on-accent); }
-    .fl { margin-top: 8px; }
-    .fl .links { margin-top: 6px; }
-    .qz { margin-top: 10px; }
-    .links a.q { border-style: dashed; }
-    @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
-  </style>
+  <title>NURSE FLOW · 약리학</title>
+  <!-- 사용자 결정(2026-12-04): FLOW를 따로 모으는 목록을 두지 않는다. FLOW는 기전 학습의 약리학 과목 칸에 단원별로 들어간다. 옛 주소는 그쪽으로 보낸다. -->
+  <meta http-equiv="refresh" content="0; url=index.html#/library/%EC%95%BD%EB%A6%AC%ED%95%99">
+  <script>location.replace('index.html#/library/%EC%95%BD%EB%A6%AC%ED%95%99');</script>
 </head>
-<body>
-<main>
-  <a href="index.html#/library" style="color: var(--text-2); text-decoration: none;">← 기전 학습</a>
-  <h1>기전 탐험(FLOW)과 문제 풀이(QUIZ)</h1>
-  <p class="lead">과목 → 단원 → 분류 → 기전 모듈 순서로 찾아 들어갑니다. <b>FLOW</b>는 한 기전만 따라가는 탐험입니다(관찰 · 가이드 · 추론 · 실험). <b>QUIZ</b>는 기존 문제 풀이로 따로 둡니다. 알레르기·복용 교육 같은 간호 문제는 QUIZ에만 있습니다.</p>
-  <div id="tabs" class="tabs" role="tablist"></div>
-  <div id="list"><p class="lead">불러오는 중…</p></div>
-  <p class="note">교육용 단순화 모델입니다. 생리 값은 방향(증가·감소)만 보이며 실제 환자의 투여량·반응을 예측하지 않습니다. 세포막·수용체·세포벽·리보솜 그림은 절차 생성 개념 모형입니다. 근거는 받은 강의자료의 별칭과 쪽 번호이고, 강의자료에 없는 내용은 FLOW 화면에 "보충 설명", 확인하지 못한 단계는 "강의자료 미확인"으로 표시합니다.</p>
-</main>
-<script type="module">
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ST = { NOT_STARTED: '준비 전', SOURCE_REVIEWED: '근거 확인', MECHANISM_DEFINED: '기전 정의', ASSET_READY: '모형 준비', ANIMATION_READY: '움직임 준비', FLOW_PLAYABLE: 'FLOW 가능', SOURCE_VALIDATED: '근거 검증', BROWSER_VALIDATED: '브라우저 확인', USER_REVIEWED: '사용자 검토' };
-  const [hier, idx, lessons] = await Promise.all([fetch('content/mechanisms/hierarchy.json').then((r) => r.json()), fetch('content/mechanisms/index.json').then((r) => r.json()), fetch('content/lessons/index.json').then((r) => r.json())]);
-  const L = new Map((lessons.lessons || lessons).map((l) => [l.id, l]));
-  const F = new Map(idx.mechanisms.map((m) => [m.mechanism_id, m]));
-  const quiz = (ids) => ids.filter((id) => L.has(id)).map((id) => `<a class="q" href="play.html?lesson=${id}&mode=guide&autostart=1">QUIZ · ${esc(L.get(id).short || L.get(id).title)}</a>`).join('');
-  const flow = (id) => {
-    const m = F.get(id); if (!m) return '';
-    const f = () => `<a class="pri" href="index.html#/flow/${id}">열기 · 방식 고르기</a>`;   // 방식(관찰·가이드·추론·실험)은 QUIZ처럼 상세에서 3D를 불러오기 전에 고른다
-    return `<div class="fl"><b>${esc(m.title)}</b> <span class="muted">${m.steps}단계 · 타이핑 ${m.checkpoints} · 예측 ${m.reasoning}</span><div class="links">${f()}</div></div>`;
-  };
-  const want = new URLSearchParams(location.search).get('s') || 'pharmacology';
-  function draw(sid) {
-    const sub = hier.subjects.find((x) => x.subject === sid) || hier.subjects[0];
-    document.getElementById('tabs').innerHTML = hier.subjects.map((x) => `<button type="button" role="tab" data-s="${x.subject}" aria-selected="${x === sub}">${esc(x.name_ko)}</button>`).join('');
-    document.getElementById('list').innerHTML = sub.chapters.map((ch) => {
-      const mods = ch.categories.flatMap((c) => c.modules);
-      const ready = mods.filter((m) => m.flows.length).length;
-      const open = ready ? 'open' : '';
-      const cats = ch.categories.map((c) => `<div class="cat"><h3>${esc(c.name_ko)}</h3>${c.modules.map((m) => `<div class="mod"><div class="mh"><span>${esc(m.name_ko)}</span><span class="st st-${m.status.toLowerCase()}">${esc(ST[m.status] || m.status)}</span></div>${m.flows.map(flow).join('')}${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</div>`).join('')}</div>`).join('');
-      return `<details class="m" ${open}><summary><b>${esc(ch.name_ko)}</b> <span class="muted">${esc(ch.source)} · 기전 모듈 ${mods.length} · FLOW ${ready}</span></summary>${cats || '<p class="muted">아직 기전 모듈로 나누지 않았습니다(QUIZ만 있음).</p>'}<div class="links qz">${quiz(ch.quiz_lessons)}</div></details>`;
-    }).join('');
-  }
-  document.getElementById('tabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-s]'); if (!b) return; const u = new URL(location.href); u.searchParams.set('s', b.dataset.s); history.replaceState(null, '', u); draw(b.dataset.s); });
-  draw(want);
-</script>
-</body>
+<body><p><a href="index.html#/library/%EC%95%BD%EB%A6%AC%ED%95%99">약리학 목록으로 가기</a></p></body>
 </html>
