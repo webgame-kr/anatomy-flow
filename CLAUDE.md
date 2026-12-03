@@ -40,6 +40,7 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
   - 문자열: `.format()`, `split`/`join`
 - 사용하지 않는 것: class, try/except, 재귀, enumerate, zip, `sorted(key=)`, 딕셔너리 컴프리헨션, 타입 힌트, 데코레이터, 외부 라이브러리.
 - 오류는 예외 대신 검사(`in`, `dict.get`, `type(x) == list`)로 처리하고 `fail(메시지)`를 돌려준다.
+- 수업 자료(1~12장)에 없는 모듈·함수는 쓰지 않는다(`unicodedata`, `ord`/`chr` 포함). 유니코드 정규화(NFKC)는 `js/python/py-client.js`가 Python에 넘기기 전에 한다. `typing_engine.to_half`는 대응표로 전각 → 반각만 바꾼다.
 - 상태를 밖으로 보낼 때는 복사본을 만든다. 리스트를 그대로 넘기지 않는다.
 - 주석은 짧은 한국어로 쓴다.
 

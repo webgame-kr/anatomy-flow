@@ -114,7 +114,8 @@ export function createPythonClient({ onStatus, simulateFailure = false } = {}) {
         reject(new Error(`Python 응답 시간 초과: ${fn}`));
       }, CALL_TIMEOUT_MS);
       pending.set(id, { resolve, reject, timer });
-      worker.postMessage({ type: 'call', id, fn, args });
+      // 입력 글자는 여기서 한 번 유니코드 정규화(NFKC)한다: 자모 조합형 → 완성형, 전각 → 반각. Python(py/)은 수업 범위 문법만 쓰므로 unicodedata를 쓰지 않는다
+      worker.postMessage({ type: 'call', id, fn, args: args.map((a) => (typeof a === 'string' ? a.normalize('NFKC') : a)) });
     });
   }
 

@@ -1,14 +1,27 @@
 # 타이핑 엔진: 입력 정규화, 허용 정답 비교
 
-import unicodedata
+# 전각(ＡＢＣ·０１２) → 반각 대응표. 같은 자리 글자끼리 짝이다
+FULL = 'ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９－．，（）／＋　'
+HALF = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-.,()/+ '
+
+
+def to_half(text):
+    # 전각 글자를 반각으로 바꾼다 (자모 조합형 → 완성형은 화면 쪽 JS가 미리 바꿔서 보낸다)
+    result = ''
+    for ch in text:
+        i = FULL.find(ch)
+        if i >= 0:
+            result = result + HALF[i]
+        else:
+            result = result + ch
+    return result
 
 
 def normalize(text, ignore_spaces=False):
     # 앞뒤 공백 제거, 가운데 여러 칸 공백은 한 칸으로, 영문은 소문자로
     if text == None:
         return ''
-    # 유니코드 정규화(NFKC): 조합형·완성형 한글, 전각 문자 차이를 없앤다 (STEP 03-D)
-    words = unicodedata.normalize('NFKC', str(text)).split()
+    words = to_half(str(text)).split()
     if ignore_spaces:
         result = ''.join(words)      # 공백을 모두 없앤다
     else:

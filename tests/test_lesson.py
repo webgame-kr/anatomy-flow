@@ -42,7 +42,9 @@ def play(text, status='arrived'):
 
 # ---------- 타이핑 ----------
 check('유니코드 정규화(전각 영문)', typing_engine.normalize('ＲＡ') == 'ra')
-check('자모 조합형 → 완성형', typing_engine.normalize('상대정맥') == '상대정맥')
+# 자모 조합형 → 완성형은 js/python/py-client.js가 NFKC로 바꿔 보낸다(py/는 수업 범위 문법만 써서 unicodedata를 쓰지 않음)
+check('완성형 한글은 그대로', typing_engine.normalize(' 상대정맥 ') == '상대정맥')
+check('전각 숫자·공백', typing_engine.normalize('ＲＡ　１') == 'ra 1')
 check('비슷한 오타는 오답', not typing_engine.is_correct('상대정멕', ['상대정맥']))
 
 # ---------- 콘텐츠 검증 ----------
