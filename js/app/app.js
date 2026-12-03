@@ -24,6 +24,12 @@ const img = (l, eager) => `<img src="${thumb(l.id)}" alt="" ${eager ? '' : 'load
 const star = (id) => `<button type="button" class="star" data-fav="${id}" aria-pressed="${favLessons().includes(id)}" aria-label="즐겨찾기">${favLessons().includes(id) ? '★' : '☆'}</button>`;
 main.addEventListener('click', (e) => { const b = e.target.closest('[data-fav]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const on = toggleFav(b.dataset.fav); if (!b.querySelector('svg')) b.textContent = on ? '★' : '☆'; b.setAttribute('aria-pressed', String(on)); toast(on ? '즐겨찾기에 넣었습니다' : '즐겨찾기에서 뺐습니다'); });
 const item = (l) => { const r = recOf(l.id); const p = progressOf(l.id, l.version)[0]; return `<div class="iw">${star(l.id)}<a class="item" href="#/lesson/${l.id}">${img(l)}<div><b>${esc(l.short)}</b><small>${esc(l.type.slice(0, 2).join(' · '))} · 문제 ${l.questions}개 · ${DIFF[l.difficulty] || ''}${l.status === 'PARTIALLY_PLAYABLE' ? ' · 자료 근거 일부' : ''}</small>${l.scene ? `<small class="sc-${l.scene}">${SCENE_KO[l.scene]}</small>` : ''}</div><span class="mu">${p ? `진행 ${Math.round((p.progress || 0) * 100)}%` : r.some((x) => x.completion_status === 'completed') ? '완료' : ''}</span></a></div>`; };
+// STEP 08-R: 기전 탐험 목록(한 번만 받는다. 실패하면 링크 없이 그대로)
+let mechIndex = null;
+async function mechanismFlows(lessonId) {
+  if (!mechIndex) { try { mechIndex = (await (await fetch('content/mechanisms/index.json', { cache: 'no-cache' })).json()).mechanisms || []; } catch (e) { mechIndex = []; } }
+  return mechIndex.filter((m) => (m.quiz_lessons || []).includes(lessonId));
+}
 const line = (l, right, href) => `<a class="line" href="${href || `#/lesson/${l.id}`}"><span>${esc(l.short)}</span><span class="mu">${esc(right)}</span></a>`;
 
 const exportAll = () => { const o = {}; for (const k of ['nurseflow.records.v2', 'nurseflow.progress.v1', 'nurseflow.review.v1', 'nurseflow.atlas.v1', 'nurseflow.app.v1']) { try { o[k] = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { o[k] = null; } } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = 'nurseflow-records.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('파일로 저장했습니다'); };
@@ -128,6 +134,8 @@ const S = {
     let d;
     try { [d] = await Promise.all([lessonDoc(l), loadTerms(data)]); } catch (e) { main.innerHTML = '<div class="in"><h1>콘텐츠를 불러오지 못했습니다</h1><p class="mu">네트워크를 확인하고 다시 열어 주세요.</p><a class="btn" href="#/library">목록으로</a></div>'; return; }
     if (route().arg !== id) return;
+    const flows = await mechanismFlows(id);      // STEP 08-R: 이 단원의 기전 탐험(FLOW)
+    if (route().arg !== id) return;
     const org = [...new Set(d.nodes.map((n) => n.anatomical_id).filter((x) => x && data.terms[x]))].slice(0, 8);
     const rec = recOf(id); const ps = progressOf(id, d.content_version); const best = rec.filter((r) => r.completion_status === 'completed');
     const bt = (l.prerequisites || []).map((x) => data.byId.get(x)).filter(Boolean);
@@ -143,6 +151,7 @@ const S = {
       ${d.objectives && d.objectives.length ? `<section class="d-sec"><h2>배우는 것</h2><ul class="d-goal">${d.objectives.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></section>` : ''}
       ${d.verification_note ? `<section class="d-sec"><h2>알아 둘 점</h2><p class="d-note">${esc(d.verification_note)}</p></section>` : ''}
     </div><aside class="d-right">
+      ${flows.map((m) => `<a class="d-pre" href="flow.html?m=${m.mechanism_id}&mode=observe"><span class="ic">${icon('view', 's16')}</span><span class="t"><small>기전 탐험(FLOW) · 정상과 약물 비교</small><b>${esc(m.title)} — ${esc(m.subtitle.split(' · ')[0])}</b></span>${icon('chevronRight', 's16')}</a>`).join('')}
       ${bt.map((x) => `<a class="d-pre" href="#/lesson/${x.id}"><span class="ic">${icon('bulb', 's16')}</span><span class="t"><small>먼저 보면 좋은 것</small><b>${esc(x.short)}</b></span>${icon('chevronRight', 's16')}</a>`).join('')}
       <fieldset class="d-set"><legend>어떻게 공부할까요?</legend><div class="d-picks">${[['guide', '가이드', '정답과 설명을 보면서', 'eye'], ['memory', '암기', '정답을 숨기고', 'hide'], ['reasoning', '기전 추론', '왜 그런지 묻는 문제', 'bulb']].map(([k, n, s, ic]) => pick('m', k, n, s, ic, k === dm)).join('')}</div></fieldset>
       <fieldset class="d-set"><legend>화면</legend><div class="d-picks">${[['full', '몰입', '전신에서 따라가기', 'atlas'], ['simple', '빠른 학습', '짧은 카메라', 'arrowRight'], ['free', '자유 보기', '카메라를 직접', 'rotate']].map(([k, n, s, ic]) => pick('p', k, n, s, ic, k === pace)).join('')}</div></fieldset>

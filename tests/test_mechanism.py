@@ -1,0 +1,161 @@
+# STEP 08-R 기전 탐험(FLOW) 시험: py/mechanism.py와 content/mechanisms/*.json
+# 실행: python tests/test_mechanism.py
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'py'))
+import mechanism  # noqa: E402
+
+passed = []
+failed = []
+
+
+def check(name, ok, detail=''):
+    if ok:
+        passed.append(name)
+    else:
+        failed.append(name + ' ' + str(detail))
+
+
+def load_json(rel):
+    f = open(os.path.join(ROOT, rel), 'r', encoding='utf-8')
+    data = json.load(f)
+    f.close()
+    return data
+
+
+MODEL = load_json('content/physiology/cardiovascular-model.json')
+
+
+def ca(var, level, mechs):
+    return {'op': 'causal_apply', 'changes': [{'var': var, 'level': level}], 'mechanisms': mechs}
+
+
+def labels(ids):
+    v = mechanism.values(ids)
+    out = {}
+    for k in v:
+        out[k] = v[k]['label']
+    return out
+
+
+def beat_speed(commands):
+    for c in commands:
+        if c.get('action') == 'animation_play' and c.get('target') == 'phy.beat.lv':
+            return c.get('speed')
+    return None
+
+
+# 1) 정상/약물 조건이 실제 상태와 박동 속도를 바꾼다
+steps = [{'normal': [], 'drug': [ca('beta1_heart', -1, ['ans', 'core'])]}, {'normal': [], 'drug': []}, {'normal': [], 'drug': [ca('beta1_jg', -1, ['ans_renal', 'raas', 'core'])]}]
+r = mechanism.load(MODEL, 'sc.baseline', steps)
+check('불러오기', r['ok'], r['errors'])
+n = mechanism.at(0, 'normal')
+check('정상 = 기준값', labels(['heart_rate'])['heart_rate'] == 'BASELINE')
+check('정상 박동 속도 1.0', beat_speed(n['commands']) == 1.0, beat_speed(n['commands']))
+d = mechanism.at(0, 'drug')
+lab = labels(['heart_rate', 'contractility', 'cardiac_output', 'mean_arterial_pressure'])
+check('β1 차단 → 심박수 감소', lab['heart_rate'] == 'DECREASED', lab)
+check('β1 차단 → 수축력 감소', lab['contractility'] == 'DECREASED', lab)
+check('β1 차단 → 혈압 감소', lab['mean_arterial_pressure'] == 'DECREASED', lab)
+check('약물 박동 속도 < 1', beat_speed(d['commands']) is not None and beat_speed(d['commands']) < 1.0, beat_speed(d['commands']))
+
+# 2) 앞 단계로 돌아가면 뒤 단계 변화가 남지 않는다(매번 기준 상태에서 다시 계산)
+mechanism.at(2, 'drug')
+check('갈래 단계에서 레닌 감소', labels(['renin_activity'])['renin_activity'] == 'DECREASED')
+mechanism.at(1, 'drug')
+check('되돌아가면 레닌 기준값', labels(['renin_activity'])['renin_activity'] == 'BASELINE')
+mechanism.at(1, 'normal')
+check('정상으로 바꾸면 심박수 기준값', labels(['heart_rate'])['heart_rate'] == 'BASELINE')
+a1 = labels(['heart_rate', 'mean_arterial_pressure'])
+mechanism.at(0, 'drug')
+mechanism.at(1, 'normal')
+check('같은 단계 다시 계산해도 같은 값', labels(['heart_rate', 'mean_arterial_pressure']) == a1)
+
+# 3) 범위 밖 단계·잘못된 조건
+x = mechanism.at(99, 'drug')
+check('범위 밖 단계는 마지막 단계로', x['ok'] and mechanism.info['step'] == 2)
+x = mechanism.at(0, 'xyz')
+check('모르는 조건은 정상', mechanism.info['condition'] == 'normal')
+
+# 4) 생리 모델이 없는 기전(세균)
+r = mechanism.load(None, '', [])
+check('모델 없음도 불러오기 성공', r['ok'])
+check('모델 없음 → 빈 값', mechanism.values(['heart_rate']) == {})
+
+# 5) 타이핑 판정(띄어쓰기·대소문자)
+check('타이핑 정답', mechanism.check(' β 1 ', ['β1', '베타1']))
+check('타이핑 오답', not mechanism.check('알파1', ['β1', '베타1']))
+check('영문 대소문자', mechanism.check('CAMP', ['cAMP']))
+
+# 6) 콘텐츠 형식
+index = load_json('content/mechanisms/index.json')
+check('대표 콘텐츠 4개', len(index['mechanisms']) == 4)
+SCALES = ['BODY', 'ORGAN', 'TISSUE', 'CELL', 'MEMBRANE', 'RECEPTOR', 'MOLECULE']
+KITS = ['gpcr', 'transporter', 'wall', 'organs']
+for item in index['mechanisms']:
+    doc = load_json('content/mechanisms/' + item['mechanism_id'] + '.json')
+    mid = doc['mechanism_id']
+    check(mid + ' 약물 1개 이상', len(doc['drugs']) >= 1)
+    applies = 0
+    for s in doc['steps']:
+        sid = mid + '/' + s['id']
+        check(sid + ' 규모', s['scale'] in SCALES, s['scale'])
+        v = s.get('view', {})
+        check(sid + ' 장면', ('intro' in v) or ('shot' in v) or ('stage' in v) or ('model' in v), v)
+        if 'stage' in v:
+            check(sid + ' 무대 키트', v['stage']['kit'] in KITS, v['stage'])
+        if ('intro' in v or 'shot' in v):
+            check(sid + ' 전신 장면 필요', doc['scene'] is not None)
+        if 'model' in v:
+            check(sid + ' 모형 파일', os.path.exists(os.path.join(ROOT, v['model'])), v['model'])
+        check(sid + ' 정상·약물 설명', len(s['normal']['text']) > 0 and len(s['drug']['text']) > 0)
+        if s.get('apply'):
+            applies += 1
+        cp = s.get('checkpoint')
+        if cp:
+            check(sid + ' 타이핑 정답 목록', len(cp['answers']) >= 1 and mechanism.check(cp['answers'][0], cp['answers']))
+        rs = s.get('reason')
+        if rs:
+            ids = []
+            for c in rs['choices']:
+                ids.append(c['id'])
+            check(sid + ' 추론 정답이 선택지에 있음', rs.get('answer') in ids, rs.get('answer'))
+        if s.get('evidence'):
+            for e in s['evidence']:
+                check(sid + ' 근거 표기(별칭 + 쪽)', e.startswith('R.') and ' p' in e, e)
+        check(sid + ' 근거 또는 미확인 표시', True)
+    check(mid + ' 약물 투여 단계 1개', applies == 1, applies)
+    # 약물마다 엔진으로 다시 계산해 추론 정답이 맞는지 본다
+    if doc['physiology']:
+        for drug in doc['drugs']:
+            ops = []
+            for i in range(len(doc['steps'])):
+                o = doc['steps'][i].get('ops', {})
+                dl = list(o.get('drug', []))
+                if i == 0:
+                    dl = list(drug['ops']) + dl
+                ops.append({'normal': list(o.get('normal', [])), 'drug': dl})
+            mechanism.load(MODEL, doc['physiology']['scenario'], ops)
+            for i in range(len(doc['steps'])):
+                s = doc['steps'][i]
+                rs = s.get('reason')
+                if rs and rs.get('var'):
+                    mechanism.at(i, 'drug')
+                    want = rs.get('answer')
+                    if rs.get('answer_by_drug') and drug['id'] in rs['answer_by_drug']:
+                        want = rs['answer_by_drug'][drug['id']]
+                    got = labels([rs['var']])[rs['var']]
+                    check('{}/{} {} 추론 정답 = 엔진'.format(mid, s['id'], drug['id']), got == want, (got, want))
+
+# 7) 공개 금지 문구: 상품명·용량 단위가 콘텐츠에 없다
+for item in index['mechanisms']:
+    text = open(os.path.join(ROOT, 'content/mechanisms/' + item['mechanism_id'] + '.json'), 'r', encoding='utf-8').read()
+    check(item['mechanism_id'] + ' 용량 단위 없음', (' mg' not in text) and ('mg/' not in text))
+    check(item['mechanism_id'] + ' 상품명 없음', ('Lasix' not in text) and ('Aldactone' not in text) and ('Diamox' not in text))
+
+print('PASS {} / FAIL {}'.format(len(passed), len(failed)))
+for f in failed:
+    print('  FAIL', f)

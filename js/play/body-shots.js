@@ -217,6 +217,7 @@ export function createBodyShots({ engine, stage, h }) {
       return play(cands.length > 1 ? { ids, with: cur && cur.ids ? cur.ids : [], preset: 'vascular', place: '', pad: 1.1 } : strip(s0), t, { duration: 1000 });
     },
     async restored(node, t) { seq += 1; h.setActors(!!L.show_actors); const l = shotsOf(node); return play(l[l.length - 1], t, { instant: true }); },
+    async show(shot, t) { seq += 1; return play(shot, t, { duration: 1300 }); },
     async lookAt(sid, t) { seq += 1; return play({ ids: [sid], preset: 'organ', place: '' }, t, { duration: 1200 }); },
     positionOf(node) {
       const s = node && shotsOf(node).find((x) => x.ids && x.ids.length && x.preset !== 'body');

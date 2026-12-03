@@ -8,7 +8,7 @@
 
 지금 형태는 실시간 3D 인체 모델에서 기전을 타이핑과 시각적 이동으로 학습하는 웹게임이다.
 GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔드·DB·유료 API는 쓰지 않는다.
-현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합), 07-B(Scientific Immersion 통합 디자인·사용성·평가 설정), STEP 07 FINAL(기전별 HUD·병렬 불러오기·이어하기·복습 이력·확장성 시험)까지 끝났다. STEP 08(약리학·미생물학 콘텐츠, 강의자료 기준)도 끝났다(`docs/development/STEP_08_PHARMACOLOGY_MICROBIOLOGY_REPORT.md`). UI·엔진은 안정적으로 유지한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
+현재 단계는 STEP 06-C(실제 해부학 통합·한글 용어 병합)와 07-A(디자인 통합), 07-B(Scientific Immersion 통합 디자인·사용성·평가 설정), STEP 07 FINAL(기전별 HUD·병렬 불러오기·이어하기·복습 이력·확장성 시험)까지 끝났다. STEP 08(약리학·미생물학 콘텐츠, 강의자료 기준)도 끝났다(`docs/development/STEP_08_PHARMACOLOGY_MICROBIOLOGY_REPORT.md`). STEP 08-R(기전 우선 FLOW, R1~R3)은 사용자 평가 대기다(`docs/development/step08r/STEP_08R_REPORT.md`). UI·엔진은 안정적으로 유지한다. 보고서는 `docs/development/STEP_04A_REPORT.md`, `docs/development/STEP_04B_REPORT.md`, `docs/development/STEP_04B_ASSET_UPGRADE_REPORT.md`, `docs/development/STEP_04C_REPORT.md`, `docs/development/STEP_04D_REPORT.md`, `docs/development/STEP_05A_REPORT.md`, `docs/development/STEP_05B_REPORT.md`, `docs/development/STEP_05C_REPORT.md`, `docs/development/TEXTBOOK_BASED_MEDICAL_VALIDATION_REPORT.md`, `docs/development/STEP_05D_REPORT.md`, `docs/development/STEP_05E_REPORT.md`, `docs/development/STEP_05F_REPORT.md`, `docs/development/STEP_05G_REPORT.md`, `docs/development/STEP_06_REPORT.md`, `docs/development/STEP_06B_REPORT.md`, `docs/development/STEP_07_REPORT.md`, `docs/development/INTEGRATED_ANATOMY_UIUX_REPORT.md`다. 학습자 화면은 `play.html`이다. 엔진 구조는 `docs/ARCHITECTURE.md`, 사용법은 README의 "STEP 02 엔진", "STEP 03-B Anatomy Explorer", "STEP 03-C 이동 엔진"에 있다. 이동 데이터 형식은 `docs/development/MOTION_DATA_SPEC.md`에 있다.
 
 ## 아키텍처 원칙
 - **실시간 3D 전용:** Three.js 0.160.0(WebGL)만 쓴다. 2D SVG 엔진은 쓰지 않는다(기록은 태그 `v0.1-svg`).
@@ -614,3 +614,15 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **구조 고르기 대상:** 반복(인스턴스) 노드는 대상이 될 수 없다(`org.cytoskeleton.microtubule`, `org.nucleus.nuclear_pores`, 단위 장면의 `cells_*`). 검사 오류 "반복 구조라 위치를 정할 수 없음"이 나면 대상을 바꾼다.
 - **보고서:** `python tools/content/pharm/make_step08_reports.py --leaks <건수 JSON>`(문제 검증·약리/미생물 범위·항균제 검증·필요 모형·게임 동기화). 브라우저·성능·회귀 보고서는 실제 실행 결과만 손으로 적는다.
 - **시험:** `ux-scenarios` A의 과목 목록 수는 `index.json`에서 센다(콘텐츠가 늘어도 시험을 고치지 않는다).
+
+## 기전 우선 약리 학습 FLOW (STEP 08-R, 2026-12-03)
+- **QUIZ와 FLOW를 나눈다:** 기존 단원(`play.html`, 질문 → 정답)은 그대로 두고, 기전 탐험은 `flow.html?m=<id>&mode=observe|guided|reason|lab&drug=&step=`로 따로 연다. 목록·비교는 `mechanisms.html`, 단원 상세의 "기전 탐험(FLOW)" 링크는 `content/mechanisms/index.json`에서 만든다.
+- **같은 타임라인, 네 방식:** 관찰·가이드(타이핑)·추론(예측 → 결과)·실험(비교 패널, 자동 재생 없음). 정상 ↔ 약물은 표시 전환이 아니라 Python 모델을 다시 계산하고 애니메이션(박동 속도, 분자 무대)까지 바꿔야 한다.
+- **데이터:** `content/mechanisms/*.json`은 `python tools/content/pharm/make_mechanism_flows.py`로 만든다(직접 고치지 않음). 추론 정답은 생리 엔진으로 계산하고 손으로 적지 않는다. 직접 효과와 2차 효과를 배지로 나눈다. 모델이 MIXED·UNKNOWN을 내면 고치지 않는다.
+- **Python:** `py/mechanism.py`(load·at·values·check, 수업 문법). Worker `WORKER_VERSION` 08r-1.
+- **분자 무대:** `js/mechanism/molecular-stage.js`(gpcr·transporter·wall·organs). PROCEDURAL_CONCEPTUAL이며 실험 구조가 아니다. 이름표는 캔버스 표시 크기로 투영한다. 장면을 바꿀 때는 veil + 준비 확인(`SCENE_NOT_READY` 경고)을 거친다.
+- **엔진 확장(일반 기능만):** `engine.tickers`, `director.load({config})`, `director.show(shot)`. 콘텐츠별 코드를 엔진에 넣지 않는다.
+- **근거:** 강의자료에서 확인하지 못한 분자 단계(Gs·AC·cAMP·PKA, NKCC2·TAL, PBP)는 `unverified` 배지를 단다. 부작용·금기·상호작용·상품명·용량은 넣지 않는다.
+- **헤드리스 Edge 시험은 사용자 승인 뒤에만** 1~2개 작업으로 돌린다(PC가 멈춤). 멈출 때는 node·Edge 프로세스를 모두 끈다. 평소 확인은 앱 브라우저에서 한다.
+- **R4(나머지 단원 확대)는 사용자의 명시적 평가·승인 뒤에만** 한다. 문서는 `docs/development/step08r/`.
+- **테스트:** `python tests/test_mechanism.py`(287), test_lesson·test_physiology_lesson·test_question_types. 화면 작업 목록은 `tests/flow-scenarios.mjs`(승인 필요).

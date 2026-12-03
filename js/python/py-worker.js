@@ -35,6 +35,8 @@ const ALLOWED = new Set([
   'lesson.hint', 'lesson.restore', 'lesson.jump', 'lesson.review_start', 'lesson.review_submit', 'lesson.review_skip', 'lesson.record', 'lesson.records_csv', 'lesson.view', 'lesson.peek',
   // STEP 04-C 생리 상태 (학습 중 실험·관찰은 lesson.physiology가 문맥을 지킨다)
   'lesson.physiology',
+  // STEP 08-R 기전 탐험(FLOW)
+  'mechanism.load', 'mechanism.at', 'mechanism.values', 'mechanism.check',
   // STEP 04-C 개발자 편집기(Sandbox): 생리 엔진 직접 호출
   'physiology_commands.load', 'physiology_commands.view', 'physiology_commands.describe', 'physiology_commands.reset',
   'physiology_commands.switch_context', 'physiology_commands.state_set', 'physiology_commands.state_update',
@@ -85,6 +87,7 @@ async function init({ pyodideBase, pyBase, files }) {
     modules.anatomical_graph = py.pyimport('anatomical_graph');   // STEP 05-D
     modules.route_finder = py.pyimport('route_finder');
     modules.anatomy_quiz = py.pyimport('anatomy_quiz');           // STEP 05-E
+    modules.mechanism = py.pyimport('mechanism');                 // STEP 08-R
     ready = true;
     const info = toPlain(sandbox.ping());
     postMessage({ type: 'ready', python: info.python, pyodide: py.version, ping: info });

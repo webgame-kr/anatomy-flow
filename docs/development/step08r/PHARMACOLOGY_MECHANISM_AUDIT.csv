@@ -1,0 +1,16 @@
+lesson_id,title_short,nodes,choice_q,typing_q,animation_ops,physiology_state,drug_apply_remove,normal_vs_drug,multiscale,classification_before,flow_after,note
+rx.antihypertensive,항고혈압제,14,2,12,"material 22, visibility 1, transform 5",ops 9 (visual_bindings false),no,no,"organ models side by side",STATIC_VISUAL (partly ANIMATED),beta_blocker; loop_diuretic,생리 상태는 바뀌지만 화면에 반영하지 않음
+rx.autonomic,자율신경계 약물,15,3,12,"material 22, visibility 3, transform 3",none,no,no,"organ models side by side",STATIC_VISUAL (partly ANIMATED),beta_blocker; atropine,강조·표시 위주
+rx.pharmacokinetics,약동학·약력학,16,2,14,material only,none,no,no,no,STATIC_VISUAL,-,R4 후보
+rx.cns,중추신경계 약물,15,5,10,transform 1,none,no,no,no,STATIC_VISUAL,-,R4 후보
+rx.cardiovascular,심혈관 약물,16,3,13,transform 2,none,no,no,no,STATIC_VISUAL,loop_diuretic,
+rx.respiratory_gi,호흡기·위장관 약물,16,6,10,transform 2,none,no,no,no,STATIC_VISUAL,-,R4 후보
+rx.anticancer,항암제,14,9,5,material only,none,no,no,no,QUIZ_ONLY (choice-heavy),-,R4 후보
+rx.endocrine,내분비 약물,16,4,12,material only,none,no,no,no,STATIC_VISUAL,-,R4 후보
+rx.antimicrobial,항균제와 내성,15,2,13,material only,none,no,no,"microbe models",STATIC_VISUAL,beta_lactam,
+mi.host_defense,숙주 방어,15,4,11,material only,none,no,no,no,STATIC_VISUAL,-,미생물(약물 아님)
+mi.microbes,감염성 미생물,16,3,13,material only,none,no,no,"microbe models",STATIC_VISUAL,beta_lactam,미생물(약물 아님)
+flow:beta_blocker,β 차단제 FLOW,15 steps,3 reasoning,4 checkpoints,"heart beat speed + molecular stage (gpcr)",yes (cardiovascular model),yes (select / apply / remove),yes (toggle per step + replay),"BODY→ORGAN→CELL→MEMBRANE→RECEPTOR→MOLECULE",-,MULTISCALE_INTERACTIVE,STEP 08-R2 A
+flow:atropine,무스카린 차단제 FLOW,8 steps,1 reasoning,2 checkpoints,"heart beat speed + gpcr(Gi) + organ panels",yes,yes,yes,"BODY→ORGAN→MEMBRANE→RECEPTOR→MOLECULE",-,MULTISCALE_INTERACTIVE,STEP 08-R2 B
+flow:loop_diuretic,루프 이뇨제 FLOW,9 steps,2 reasoning,1 checkpoint,"nephron detail model + transporter stage (ions, water)",yes,yes,yes,"BODY→ORGAN→TISSUE→CELL→MEMBRANE→MOLECULE",-,MULTISCALE_INTERACTIVE,STEP 08-R2 C
+flow:beta_lactam,β-락탐 FLOW,9 steps,1 reasoning,2 checkpoints,"microbe model + wall stage (PBP, crosslinks, lysis concept)",no physiology (stage state only),yes,yes,"CELL→MEMBRANE→MOLECULE",-,INTERACTIVE_MECHANISM,STEP 08-R2 D (전신 장면 없음)

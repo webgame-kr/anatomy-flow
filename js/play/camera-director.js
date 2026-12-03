@@ -54,7 +54,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
   const organName = (k) => (k && canName() ? stage.nameOf(k) : k ? '학습 부위' : '');
 
   // ---------- 준비 ----------
-  async function load(content, { quality = 'high' } = {}) {
+  async function load(content, { quality = 'high', config = null } = {}) {
     token += 1;
     lesson = content;
     lowQuality = quality === 'low';
@@ -63,7 +63,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     try {
       if (!data) data = await (await fetch(URL, { cache: 'no-cache' })).json();
       await stage.define();
-      L = data.lessons[content.id] || null;
+      L = config || data.lessons[content.id] || null;      // STEP 08-R: 기전 탐험은 연출 설정을 직접 넘긴다
       if (!L) { stage.show(false); return false; }
       stage.setExcludeAorta(L.kind !== 'models');      // 심혈관 장면에는 실제 대동맥·대정맥이 있다(겹쳐 그리지 않음)
       const need = new Set(['skin', ...(L.system || [])]);
@@ -412,6 +412,13 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     return b ? b.getCenter(new THREE.Vector3()) : null;
   }
   // 결과 화면에서 구조 다시 보기
+  // STEP 08-R: 기전 탐험의 한 장면(ids·with·preset·detail …)을 그대로 보여 준다(전신 연출 장면만)
+  async function show(shot) {
+    const t = ++token;
+    userTook = false;
+    if (!L || L.kind !== 'body') return false;
+    return shots.show(shot, t);
+  }
   async function lookAt(structureId) {
     const t = ++token;
     userTook = false;
@@ -736,7 +743,7 @@ export function createCameraDirector({ engine, stage, ui = null, log = () => {} 
     dom.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > 0) take(); }, { passive: true }); }
 
   return {
-    setAskMode(m) { askMode = m; }, get introLong() { return !!L && pace === 'immersive' && !reduced && auto; }, ask, askOf, get cueCount() { return cue ? cue.count : 0; }, load, reset, cover, intro, restored, lookAt, positionOf, beforeMove, moveStart, arrived, beforeScale, scaleEntered, outro, tick,
+    setAskMode(m) { askMode = m; }, get introLong() { return !!L && pace === 'immersive' && !reduced && auto; }, ask, askOf, get cueCount() { return cue ? cue.count : 0; }, load, reset, show, cover, intro, restored, lookAt, positionOf, beforeMove, moveStart, arrived, beforeScale, scaleEntered, outro, tick,
     // 자유 보기에서 자동 카메라로
     resume(node) { userTook = false; emit('drive', { auto, userTook }); camera.resumeFollow(); if (!camera.followTarget) arrived({ node }); },
     setAuto(on) { auto = on; if (!on) camera.stopFly(); emit('drive', { auto, userTook }); },

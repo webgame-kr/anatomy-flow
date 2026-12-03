@@ -1,0 +1,523 @@
+{
+ "mechanism_id": "loop_diuretic",
+ "title": "루프 이뇨제",
+ "subtitle": "푸로세미드 · 굵은오름다리 재흡수 억제",
+ "quiz_lessons": [
+  "rx.antihypertensive",
+  "rx.cardiovascular"
+ ],
+ "scene": {
+  "url": "content/anatomy/regulation/scene-bp.json",
+  "animations": "content/animations/physiology-body.json"
+ },
+ "cinema": {
+  "kind": "body",
+  "system": [],
+  "start": "heart",
+  "stage_heart": false,
+  "start_ids": [
+   "reg.left_kidney",
+   "reg.right_kidney"
+  ],
+  "start_place": "콩팥",
+  "summary_ids": [
+   "reg.left_kidney",
+   "cv.heart"
+  ],
+  "start_shot": {
+   "ids": [
+    "reg.left_kidney",
+    "reg.right_kidney"
+   ],
+   "preset": "organ",
+   "place": "콩팥",
+   "pad": 1.2,
+   "dir": "front"
+  },
+  "nodes": {},
+  "asks": {}
+ },
+ "physiology": {
+  "model": "content/physiology/cardiovascular-model.json",
+  "scenario": "sc.baseline",
+  "visual_bindings": [
+   "b.hr_beat_lv",
+   "b.hr_beat_rv",
+   "b.svr_vessel",
+   "b.sig_symh",
+   "b.sig_symv",
+   "b.sig_symk",
+   "b.sig_vag",
+   "b.sig_renin",
+   "b.sig_ang1",
+   "b.sig_ang2v",
+   "b.sig_ang2a",
+   "b.sig_aldo",
+   "b.px_renin",
+   "b.px_ang2",
+   "b.px_aldo"
+  ]
+ },
+ "vars": [
+  "sodium_reabsorption",
+  "blood_volume",
+  "stroke_volume",
+  "cardiac_output",
+  "mean_arterial_pressure"
+ ],
+ "drugs": [
+  {
+   "id": "furosemide",
+   "name": "푸로세미드",
+   "class": "루프 이뇨제",
+   "ops": [
+    {
+     "op": "causal_apply",
+     "changes": [
+      {
+       "var": "sodium_reabsorption",
+       "level": -1
+      }
+     ],
+     "mechanisms": [
+      "raas",
+      "core"
+     ]
+    }
+   ],
+   "block": 0.9,
+   "note": "작용이 빠르고 전부하를 낮춘다(R.P9 p16). NKCC2 표적은 받은 강의자료에서 확인하지 못했다.",
+   "evidence": [
+    "R.P9 p14",
+    "R.P9 p16"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "body",
+   "title": "전신에서 시작",
+   "scale": "BODY",
+   "view": {
+    "intro": true
+   },
+   "normal": {
+    "text": "혈액량은 콩팥이 소금과 물을 얼마나 다시 거둬들이느냐에 달려 있다."
+   },
+   "drug": {
+    "text": "이뇨제가 들어간 몸. 콩팥부터 본다."
+   },
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "콩팥",
+   "scale": "ORGAN",
+   "view": {
+    "shot": {
+     "ids": [
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "preset": "organ",
+     "place": "콩팥",
+     "pad": 1.3,
+     "dir": "back"
+    }
+   },
+   "normal": {
+    "text": "콩팥은 걸러 낸 액체의 대부분을 다시 흡수한다."
+   },
+   "drug": {
+    "text": "같은 콩팥이지만 소변으로 나가는 소금과 물이 늘어난다."
+   },
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "nephron",
+   "title": "네프론과 헨레고리",
+   "scale": "TISSUE",
+   "view": {
+    "shot": {
+     "detail": "fu.nephron",
+     "detail_focus": "fu.nephron.tal_0",
+     "place": [
+      "콩팥",
+      "네프론"
+     ],
+     "preset": "organ",
+     "note": "네프론 상세 모형은 콩팥 안의 실제 위치에 놓인 것이 아니다."
+    }
+   },
+   "normal": {
+    "text": "네프론의 헨레고리 굵은오름다리(빛나는 부분)를 찾는다."
+   },
+   "drug": {
+    "text": "약물이 작용하는 곳도 이 굵은오름다리다."
+   },
+   "unverified": "굵은오름다리 위치·이름은 받은 약리 강의자료에서 확인하지 못했다(해부 모형 이름 기준).",
+   "checkpoint": {
+    "prompt": "루프 이뇨제의 \"루프\"는 네프론의 어느 부분을 말하나?",
+    "answers": [
+     "헨레고리",
+     "헨레",
+     "헨레루프",
+     "헨레고리굵은오름다리",
+     "굵은오름다리"
+    ],
+    "hint": "헨…"
+   },
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "cells",
+   "title": "굵은오름다리 상피",
+   "scale": "CELL",
+   "view": {
+    "stage": {
+     "kit": "transporter",
+     "phase": 0,
+     "focus": "all"
+    }
+   },
+   "normal": {
+    "text": "왼쪽은 세뇨관 안(소변이 될 액체), 오른쪽은 혈액 쪽. 가운데 상피세포가 둘을 가른다."
+   },
+   "drug": {
+    "text": "같은 두 공간. 내강 쪽 막에서 차이가 생긴다."
+   },
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "nkcc2",
+   "title": "NKCC2 공동수송체",
+   "scale": "MEMBRANE",
+   "view": {
+    "stage": {
+     "kit": "transporter",
+     "phase": 3,
+     "focus": "nkcc2"
+    }
+   },
+   "normal": {
+    "text": "NKCC2가 Na⁺ 1·K⁺ 1·Cl⁻ 2를 한꺼번에 세포 안으로 옮긴다. Na⁺는 기저측 펌프로 혈액 쪽에 나간다."
+   },
+   "drug": {
+    "text": "푸로세미드가 내강 쪽에서 NKCC2를 막아 이온이 들어가지 못한다."
+   },
+   "unverified": "강의자료 미확인(받은 강의자료에 이 단계 설명이 없음)",
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여: 재흡수 억제",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "transporter",
+     "phase": 3,
+     "focus": "ions"
+    }
+   },
+   "normal": {
+    "text": "(정상) 이온 묶음이 세포 안으로 들어간다."
+   },
+   "drug": {
+    "text": "[직접 효과] 이온이 세포로 들어가지 못하고 내강에 남아 아래로 흘러간다."
+   },
+   "effect": "direct",
+   "evidence": [
+    "R.P9 p16"
+   ],
+   "reason": {
+    "prompt": "이 부분의 Na⁺ 재흡수는?",
+    "var": "sodium_reabsorption",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "why": "운반체가 막히면 Na⁺가 세포 쪽으로 옮겨지지 않는다.",
+    "answer": "DECREASED"
+   },
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "water",
+   "title": "물 배설 증가",
+   "scale": "TISSUE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "transporter",
+     "phase": 5,
+     "focus": "lumen"
+    }
+   },
+   "normal": {
+    "text": "(정상) 남는 용질이 적어 하류에서 물이 다시 흡수된다."
+   },
+   "drug": {
+    "text": "[2차 효과] 내강에 남은 용질이 물을 붙잡아 소변량이 늘어난다(굵은오름다리 자체는 물을 통과시키지 않는다)."
+   },
+   "effect": "secondary",
+   "unverified": "강의자료 미확인(받은 강의자료에 이 단계 설명이 없음)",
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "volume",
+   "title": "혈액량·혈압",
+   "scale": "BODY",
+   "default": "drug",
+   "view": {
+    "shot": {
+     "ids": [
+      "cv.heart",
+      "reg.left_kidney",
+      "reg.right_kidney"
+     ],
+     "preset": "vascular",
+     "place": "심장·콩팥",
+     "pad": 1.3,
+     "dir": "front"
+    }
+   },
+   "normal": {
+    "text": "(정상) 혈액량 기준값."
+   },
+   "drug": {
+    "text": "[2차 효과] 혈액량이 줄어 심장으로 돌아오는 양(전부하)이 줄고 일회박출량·혈압이 내려간다."
+   },
+   "effect": "secondary",
+   "vars": [
+    "blood_volume",
+    "stroke_volume",
+    "cardiac_output",
+    "mean_arterial_pressure"
+   ],
+   "evidence": [
+    "R.P9 p16"
+   ],
+   "reason": {
+    "prompt": "재흡수가 줄면 혈액량은?",
+    "var": "blood_volume",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "why": "다시 거둬들이는 소금·물이 줄어 몸에 남는 액체가 줄어든다.",
+    "answer": "DECREASED"
+   },
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  },
+  {
+   "id": "outro",
+   "title": "정리",
+   "scale": "BODY",
+   "default": "drug",
+   "view": {
+    "shot": {
+     "ids": [
+      "reg.left_kidney",
+      "reg.right_kidney",
+      "cv.heart"
+     ],
+     "preset": "vascular",
+     "place": "전신",
+     "pad": 1.4,
+     "dir": "front"
+    }
+   },
+   "normal": {
+    "text": "정상: 굵은오름다리 NKCC2 → Na⁺·K⁺·Cl⁻ 재흡수 → 혈액량 유지."
+   },
+   "drug": {
+    "text": "약물: NKCC2 억제(직접) → 소금·물 배설 ↑ → 혈액량 ↓ → 전부하·혈압 ↓(2차). K⁺도 더 빠져나가 저칼륨혈증이 생길 수 있다(R.P9 p16)."
+   },
+   "expect": {
+    "furosemide": {
+     "normal": {
+      "sodium_reabsorption": "BASELINE",
+      "blood_volume": "BASELINE",
+      "stroke_volume": "BASELINE",
+      "cardiac_output": "BASELINE",
+      "mean_arterial_pressure": "BASELINE"
+     },
+     "drug": {
+      "sodium_reabsorption": "DECREASED",
+      "blood_volume": "DECREASED",
+      "stroke_volume": "DECREASED",
+      "cardiac_output": "DECREASED",
+      "mean_arterial_pressure": "DECREASED"
+     }
+    }
+   }
+  }
+ ],
+ "limitations": [
+  "NKCC2 표적과 굵은오름다리 위치는 받은 약리 강의자료에서 확인하지 못했다(미확인 표시).",
+  "생리 모델에는 NKCC2·칼륨 변수가 없다. \"Na⁺ 재흡수\" 변수를 낮춰 근사한다.",
+  "이온·물 알갱이 수와 속도는 개념 표현이다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

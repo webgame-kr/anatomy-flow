@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>NURSE FLOW · 기전 탐험</title>
+  <script src="js/demo-storage.js"></script>
+  <script src="js/theme.js"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/play.css">
+  <link rel="stylesheet" href="css/flow.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="flow-page">
+  <header class="fx-top">
+    <a id="fx-back" class="fx-back" href="mechanisms.html" aria-label="나가기">←</a>
+    <div class="fx-title"><b id="fx-drug">-</b><span id="fx-step">-</span></div>
+    <div class="fx-prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100"><i id="fx-prog"></i></div>
+    <span id="fx-count" class="fx-count"></span>
+    <ol id="fx-scale" class="fx-scale" aria-label="규모"></ol>
+    <div class="fx-modes" role="tablist" aria-label="학습 방식">
+      <button type="button" data-mode="observe" role="tab">관찰</button>
+      <button type="button" data-mode="guided" role="tab">가이드</button>
+      <button type="button" data-mode="reason" role="tab">추론</button>
+      <button type="button" data-mode="lab" role="tab">실험</button>
+    </div>
+  </header>
+
+  <main id="viewport" class="fx-view" aria-label="3D 기전 장면"></main>
+
+  <div id="fx-ready" class="fx-ready" hidden><b>장면을 준비하고 있습니다</b><span id="fx-ready-msg">3D 모형과 생리 모델을 불러오는 중</span></div>
+
+  <section id="fx-caption" class="fx-caption" aria-live="polite">
+    <div class="fx-cond-tag" id="fx-cond-tag">정상</div>
+    <p id="fx-text">-</p>
+    <div id="fx-tags" class="fx-tags"></div>
+    <div id="fx-chips" class="fx-chips"></div>
+    <div id="fx-focus" class="fx-focus" hidden></div>
+  </section>
+
+  <section id="fx-task" class="fx-task" hidden>
+    <p id="fx-task-q" class="fx-task-q"></p>
+    <div id="fx-type" class="fx-type" hidden>
+      <input id="fx-answer" type="text" autocomplete="off" spellcheck="false" aria-label="답 입력" placeholder="답을 입력하고 Enter">
+      <button id="fx-submit" type="button">확인</button>
+      <button id="fx-hint" type="button" class="ghost">힌트</button>
+    </div>
+    <div id="fx-choices" class="fx-choices" hidden></div>
+    <p id="fx-task-msg" class="fx-task-msg"></p>
+  </section>
+
+  <footer class="fx-bar">
+    <div class="fx-play">
+      <button id="fx-prev" type="button" aria-label="이전 단계">◀</button>
+      <button id="fx-toggle" type="button" class="primary" aria-label="재생">▶ 재생</button>
+      <button id="fx-next" type="button" aria-label="다음 단계">▶▶</button>
+      <button id="fx-repeat" type="button" aria-label="이 단계 다시 보기">↺</button>
+    </div>
+    <div class="fx-cond" role="group" aria-label="조건">
+      <button id="fx-normal" type="button" aria-pressed="true">정상</button>
+      <button id="fx-drugon" type="button" aria-pressed="false">약물 적용</button>
+    </div>
+    <div class="fx-drugsel">
+      <label>약물 <select id="fx-drugsel"></select></label>
+    </div>
+    <div class="fx-replay">
+      <button id="fx-play-normal" type="button" class="ghost">정상 재생</button>
+      <button id="fx-play-drug" type="button" class="ghost">약물 재생</button>
+    </div>
+    <div class="fx-panels" role="tablist" aria-label="패널">
+      <button type="button" data-panel="list">흐름</button>
+      <button type="button" data-panel="compare">비교</button>
+      <button type="button" data-panel="vars">변수</button>
+      <button type="button" data-panel="info">근거</button>
+    </div>
+  </footer>
+
+  <aside id="fx-side" class="fx-side" hidden>
+    <header><b id="fx-side-title"></b><button id="fx-side-close" type="button" aria-label="닫기">✕</button></header>
+    <div id="fx-side-body"></div>
+  </aside>
+
+  <div id="fx-fatal" class="fx-fatal" hidden></div>
+  <script type="module" src="js/mechanism/flow-main.js"></script>
+</body>
+</html>

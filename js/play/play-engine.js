@@ -41,7 +41,7 @@ export const DEFAULT_WALL_OPACITY = 0.55;
 const WALL_LAYERS = ['heart', 'heart_internal', 'arteries', 'veins'];
 
 export function createPlayEngine({ container, labelContainer, log, onStats = () => {}, onPythonStatus = () => {} }) {
-  const e = { kind: null, stats: { fps: 0 } };
+  const e = { kind: null, stats: { fps: 0 }, tickers: [] };
   e.status = createSceneStatus({ log });
   e.viewport = createViewport(container, {
     onFrame: (dt) => {
@@ -58,6 +58,7 @@ export function createPlayEngine({ container, labelContainer, log, onStats = () 
       viewTick(dt);
       e.pulse.tick(dt);        // STEP 06-C: 실제 신경·혈관 위의 신호 빛(장식)
       e.director.tick(dt);     // STEP 06-B: 전신 무대·구조 가시성
+      for (const f of e.tickers) f(dt, camera);   // STEP 08-R: 기전 무대 등 화면 쪽 추가 갱신(같은 루프)
       conceptLabelsTick();
     },
     onStats: (s) => { e.stats = s; onStats(s); },
