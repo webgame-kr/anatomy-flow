@@ -86,7 +86,11 @@ export function createQuestionPanel({ host, game, engine }) {
     if (sid) game.submit(sid);
   });
 
-  function clear() { key = ''; cand = null; picked = []; host.hidden = true; host.innerHTML = ''; }
+  // 객관식·여러 개·순서 문제는 버튼만 보인다. 같은 문제에 타이핑 입력창을 함께 띄우지 않는다(STEP 08 REBUILD).
+  function typingRow(on) {
+    for (const id of ['answer', 'btn-submit', 'btn-clear']) { const n = document.getElementById(id); if (n) n.hidden = !on; }
+  }
+  function clear() { key = ''; cand = null; picked = []; host.hidden = true; host.innerHTML = ''; typingRow(true); }
 
   function render(candidates) {
     const c = candidates.length === 1 && candidates[0].question && candidates[0].question.input !== 'typing' ? candidates[0] : null;
@@ -99,6 +103,7 @@ export function createQuestionPanel({ host, game, engine }) {
     const q = c.question;
     const off = !can();
     const button = (text, fn, cls) => { const b = el('button', cls, text); b.type = 'button'; b.disabled = off; b.addEventListener('click', fn); host.appendChild(b); return b; };
+    typingRow(q.input === 'pick');
     if (q.input === 'pick') { host.append(el('div', 'picked', '3D 화면에서 구조를 누르세요. 이름을 입력해도 됩니다.')); return; }
     const list = shuffled(q.input === 'order' ? q.items : q.choices, seed() + c.node);
     list.forEach(({ x, i }, n) => {

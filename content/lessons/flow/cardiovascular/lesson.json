@@ -259,72 +259,18 @@
   },
   {
    "node_id": "n.cardiovascular.5",
-   "name_ko": "급성 악화 때 고용량으로 시작",
-   "name_en": "급성 악화 때 고용량으로 시작",
-   "accepted_answers": [
-    "급성 악화로 입원했을 때 많은 양으로 바로 시작한다",
-    "급성 악화 때 고용량으로 시작"
-   ],
-   "prompt": "[심부전 약 1/2 · 잘못된 수행 찾기] 심부전 환자에게 β차단제를 시작할 때 잘못된 것은?",
-   "reason_prompt": "[심부전 약 1/2 · 잘못된 수행 찾기] 심부전에서 β차단제를 안전하게 쓰는 원칙에 어긋난 것은?",
-   "explanation": "β차단제는 교감신경 독성·RAAS·부정맥을 줄여 장기적으로 심장을 지키지만, 극소량에서 시작해 천천히 늘리고, 안정된 외래 환자에게만 쓰며 급성 악화 때는 쓰지 않는다. 처음에는 박출률이 떨어질 수 있다.",
-   "hint": "천천히, 안정된 때",
-   "anatomical_id": "tis.cardiac_muscle.capillaries",
-   "checkpoint_id": "cp.cardiovascular.5",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P10 p18",
-     "R.P10 p22"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "심부전 β차단제"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "급성 악화로 입원했을 때 많은 양으로 바로 시작한다",
-      "correct": true,
-      "why": "잘못이다. 급성 악화 때는 쓰지 않는다."
-     },
-     {
-      "text": "아주 적은 양에서 시작해 천천히 늘린다",
-      "correct": false,
-      "why": "맞는 원칙이다."
-     },
-     {
-      "text": "처음 몇 달은 오히려 숨참이 늘 수 있음을 살핀다",
-      "correct": false,
-      "why": "맞는 생각이다. 초기에는 박출률이 떨어질 수 있다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.cardiovascular.6",
    "name_ko": "ANP가 늘어 나트륨 배설",
    "name_en": "ANP가 늘어 나트륨 배설",
    "accepted_answers": [
     "ANP가 분해되지 않아 나트륨·물 배설이 는다",
     "ANP가 늘어 나트륨 배설"
    ],
-   "prompt": "[심부전 약 2/2 · 원인 추론] ARNI(valsartan/sacubitril)의 네프릴리신 억제가 전부하를 줄이는 까닭은?",
-   "reason_prompt": "[심부전 약 2/2 · 원인 추론] 나트륨이뇨펩타이드를 분해하는 효소를 막으면?",
+   "prompt": "[심부전 약 1/1 · 원인 추론] ARNI(valsartan/sacubitril)의 네프릴리신 억제가 전부하를 줄이는 까닭은?",
+   "reason_prompt": "[심부전 약 1/1 · 원인 추론] 나트륨이뇨펩타이드를 분해하는 효소를 막으면?",
    "explanation": "네프릴리신은 ANP와 브라디키닌을 분해한다. 억제하면 ANP가 늘어 콩팥에서 나트륨·물 배설이 늘고 혈액량(전부하)이 준다. cGMP도 늘어 혈관이 넓어진다. 브라디키닌 증가로 기침이 생길 수 있다.",
    "hint": "분해가 막힌 펩타이드",
    "anatomical_id": "fu.vessel_walls.arteriole_intima",
-   "checkpoint_id": "cp.cardiovascular.6",
+   "checkpoint_id": "cp.cardiovascular.5",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -365,7 +311,7 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.7",
+   "node_id": "n.cardiovascular.6",
    "name_ko": "감소",
    "name_en": "decrease",
    "accepted_answers": [
@@ -378,12 +324,12 @@
     "느려진다",
     "decrease"
    ],
-   "prompt": "[질산염 1/3 · 방향 예측] nitroglycerin이 주로 정맥을 넓히면 심장으로 돌아오는 혈액(전부하)은?",
-   "reason_prompt": "[질산염 1/3 · 방향 예측] 수용혈관인 정맥이 넓어지면 정맥귀환량은?",
+   "prompt": "[질산염 1/2 · 방향 예측] nitroglycerin이 주로 정맥을 넓히면 심장으로 돌아오는 혈액(전부하)은?",
+   "reason_prompt": "[질산염 1/2 · 방향 예측] 수용혈관인 정맥이 넓어지면 정맥귀환량은?",
    "explanation": "nitroglycerin은 주로 정맥을 넓혀 정맥귀환량, 곧 전부하를 줄인다. 심장의 산소 요구량이 줄고, 관상동맥 연축도 풀어 산소 공급을 늘린다.",
    "hint": "정맥에 고인다",
    "anatomical_id": "fu.vessel_walls.vein_media",
-   "checkpoint_id": "cp.cardiovascular.7",
+   "checkpoint_id": "cp.cardiovascular.6",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -408,19 +354,19 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.8",
+   "node_id": "n.cardiovascular.7",
    "name_ko": "약 없는 시간이 내성을 막는다",
    "name_en": "약 없는 시간이 내성을 막는다",
    "accepted_answers": [
     "내성을 막으려고",
     "약 없는 시간이 내성을 막는다"
    ],
-   "prompt": "[질산염 2/3 · 원인 추론] nitroglycerin 패치를 매일 밤 일정 시간 떼어 두는 까닭은?",
-   "reason_prompt": "[질산염 2/3 · 원인 추론] 질산염을 쉬지 않고 쓰면 생기는 문제는?",
+   "prompt": "[질산염 2/2 · 원인 추론] nitroglycerin 패치를 매일 밤 일정 시간 떼어 두는 까닭은?",
+   "reason_prompt": "[질산염 2/2 · 원인 추론] 질산염을 쉬지 않고 쓰면 생기는 문제는?",
    "explanation": "질산염은 하루 만에도 내성이 생길 수 있고 다른 질산염에도 교차내성을 보인다. 오래가는 제형은 밤에 적어도 8시간 약이 없는 시간을 둔다.",
    "hint": "쉬어야 다시 듣는다",
    "anatomical_id": "fu.vessel_walls.vein_intima",
-   "checkpoint_id": "cp.cardiovascular.8",
+   "checkpoint_id": "cp.cardiovascular.7",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -461,54 +407,7 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.9",
-   "name_ko": "PDE5 억제제와 함께 먹는다",
-   "name_en": "PDE5 억제제와 함께 먹는다",
-   "accepted_answers": [
-    "발기부전 약(PDE5 억제제)과 함께 먹어도 된다고 한다",
-    "PDE5 억제제와 함께 먹는다"
-   ],
-   "prompt": "[질산염 3/3 · 잘못된 수행 찾기] 협심증으로 nitroglycerin을 쓰는 환자 교육에서 잘못된 것은?",
-   "reason_prompt": "[질산염 3/3 · 잘못된 수행 찾기] 절대 함께 쓰면 안 되는 조합을 허용한 설명은?",
-   "explanation": "nitroglycerin과 PDE5 억제제(예: sildenafil)는 모두 cGMP를 늘려 심한 저혈압을 일으킬 수 있어 함께 쓰지 않는다. 두통·기립성 저혈압·반사성 빈맥은 흔한 부작용이다.",
-   "hint": "둘 다 cGMP",
-   "anatomical_id": "fu.vessel_walls.arteriole_media",
-   "checkpoint_id": "cp.cardiovascular.9",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P9 p54"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "발기부전 약(PDE5 억제제)과 함께 먹어도 된다고 한다",
-      "correct": true,
-      "why": "잘못이다. 절대 금기다."
-     },
-     {
-      "text": "처음 쓸 때 두통이 생길 수 있다고 알린다",
-      "correct": false,
-      "why": "맞는 설명이다."
-     },
-     {
-      "text": "일어설 때 천천히 일어나라고 한다",
-      "correct": false,
-      "why": "맞는 설명이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.cardiovascular.10",
+   "node_id": "n.cardiovascular.8",
    "name_ko": "hmg-coa 환원효소",
    "name_en": "hmg coa reductase",
    "accepted_answers": [
@@ -524,7 +423,7 @@
    "explanation": "statin은 HMG-CoA 환원효소를 억제해 간의 콜레스테롤 합성을 줄인다.",
    "hint": "약자 + 환원효소",
    "anatomical_id": "fu.hepatic_lobule.sinusoids",
-   "checkpoint_id": "cp.cardiovascular.10",
+   "checkpoint_id": "cp.cardiovascular.8",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -549,7 +448,7 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.11",
+   "node_id": "n.cardiovascular.9",
    "name_ko": "LDL 수용체 증가",
    "name_en": "LDL 수용체 증가",
    "accepted_answers": [
@@ -561,7 +460,7 @@
    "explanation": "간세포가 콜레스테롤 부족을 감지하면 LDL 수용체를 크게 늘려 혈중 LDL을 더 많이 거둬들인다. 그래서 혈중 LDL이 내려간다.",
    "hint": "거둬들이는 손",
    "anatomical_id": "fu.hepatic_lobule.central_vein",
-   "checkpoint_id": "cp.cardiovascular.11",
+   "checkpoint_id": "cp.cardiovascular.9",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -602,7 +501,7 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.12",
+   "node_id": "n.cardiovascular.10",
    "name_ko": "항혈소판제",
    "name_en": "항혈소판제",
    "accepted_answers": [
@@ -613,7 +512,7 @@
    "explanation": "동맥 혈전은 혈소판이 붙고 뭉쳐 시작되므로 항혈소판제를, 혈류가 느린 정맥·심방의 혈전은 응고 단계가 중심이라 항응고제를 주로 쓴다. 이미 생긴 혈전은 혈전용해제가 녹인다.",
    "hint": "동맥은 혈소판",
    "anatomical_id": "fu.atherosclerosis_stages.d_thrombus",
-   "checkpoint_id": "cp.cardiovascular.12",
+   "checkpoint_id": "cp.cardiovascular.10",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -649,7 +548,7 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.13",
+   "node_id": "n.cardiovascular.11",
    "name_ko": "txa2",
    "name_en": "thromboxane a2",
    "accepted_answers": [
@@ -666,7 +565,7 @@
    "explanation": "aspirin은 COX를 비가역적으로 억제해 혈소판의 TXA₂ 생성을 줄인다. 저용량이면 혈관벽의 프로스타사이클린 억제는 적게 하면서 TXA₂를 억제할 수 있다. 위장관 출혈 위험은 남는다.",
    "hint": "트롬...",
    "anatomical_id": "cell.platelet.granules",
-   "checkpoint_id": "cp.cardiovascular.13",
+   "checkpoint_id": "cp.cardiovascular.11",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -690,7 +589,7 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.14",
+   "node_id": "n.cardiovascular.12",
    "name_ko": "ADP 수용체 차단",
    "name_en": "ADP 수용체 차단",
    "accepted_answers": [
@@ -702,7 +601,7 @@
    "explanation": "clopidogrel은 혈소판의 P2Y₁₂ ADP 수용체에 ADP가 붙지 못하게 해 응집을 막는다. 스텐트 시술 뒤 aspirin과 함께 쓰기도 한다.",
    "hint": "ADP",
    "anatomical_id": "cell.platelet.membrane",
-   "checkpoint_id": "cp.cardiovascular.14",
+   "checkpoint_id": "cp.cardiovascular.12",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -744,18 +643,18 @@
    }
   },
   {
-   "node_id": "n.cardiovascular.15",
+   "node_id": "n.cardiovascular.13",
    "name_ko": "PT(INR)",
    "name_en": "PT(INR)",
    "accepted_answers": [
     "PT(INR)"
    ],
-   "prompt": "[항응고제 1/2 · 비교] warfarin의 효과를 확인하는 검사는?",
-   "reason_prompt": "[항응고제 1/2 · 비교] 비타민 K 의존 응고인자 합성을 줄이는 경구 항응고제는 어떤 검사로 조절할까요?",
+   "prompt": "[항응고제 1/1 · 비교] warfarin의 효과를 확인하는 검사는?",
+   "reason_prompt": "[항응고제 1/1 · 비교] 비타민 K 의존 응고인자 합성을 줄이는 경구 항응고제는 어떤 검사로 조절할까요?",
    "explanation": "warfarin은 비타민 K를 활성형으로 바꾸는 효소를 막아 비타민 K 의존 응고인자(VII·IX·X·프로트롬빈) 생성을 줄인다. 외인성 경로를 보는 PT(INR)로 조절한다. 이미 돌고 있는 인자에는 영향이 없어 효과가 늦게 나타난다. heparin은 aPTT로 본다.",
    "hint": "외인성",
    "anatomical_id": "fu.atherosclerosis_stages.d_lipid_core",
-   "checkpoint_id": "cp.cardiovascular.15",
+   "checkpoint_id": "cp.cardiovascular.13",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -797,6 +696,107 @@
    }
   },
   {
+   "node_id": "n.cardiovascular.14",
+   "name_ko": "급성 악화 때 고용량으로 시작",
+   "name_en": "급성 악화 때 고용량으로 시작",
+   "accepted_answers": [
+    "급성 악화로 입원했을 때 많은 양으로 바로 시작한다",
+    "급성 악화 때 고용량으로 시작"
+   ],
+   "prompt": "[간호 판단(기전과 별개) 1/3 · 잘못된 수행 찾기] 심부전 환자에게 β차단제를 시작할 때 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 1/3 · 잘못된 수행 찾기] 심부전에서 β차단제를 안전하게 쓰는 원칙에 어긋난 것은?",
+   "explanation": "β차단제는 교감신경 독성·RAAS·부정맥을 줄여 장기적으로 심장을 지키지만, 극소량에서 시작해 천천히 늘리고, 안정된 외래 환자에게만 쓰며 급성 악화 때는 쓰지 않는다. 처음에는 박출률이 떨어질 수 있다.",
+   "hint": "천천히, 안정된 때",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.cardiovascular.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P10 p18",
+     "R.P10 p22"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "심부전 β차단제"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "급성 악화로 입원했을 때 많은 양으로 바로 시작한다",
+      "correct": true,
+      "why": "잘못이다. 급성 악화 때는 쓰지 않는다."
+     },
+     {
+      "text": "아주 적은 양에서 시작해 천천히 늘린다",
+      "correct": false,
+      "why": "맞는 원칙이다."
+     },
+     {
+      "text": "처음 몇 달은 오히려 숨참이 늘 수 있음을 살핀다",
+      "correct": false,
+      "why": "맞는 생각이다. 초기에는 박출률이 떨어질 수 있다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.cardiovascular.15",
+   "name_ko": "PDE5 억제제와 함께 먹는다",
+   "name_en": "PDE5 억제제와 함께 먹는다",
+   "accepted_answers": [
+    "발기부전 약(PDE5 억제제)과 함께 먹어도 된다고 한다",
+    "PDE5 억제제와 함께 먹는다"
+   ],
+   "prompt": "[간호 판단(기전과 별개) 2/3 · 잘못된 수행 찾기] 협심증으로 nitroglycerin을 쓰는 환자 교육에서 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 2/3 · 잘못된 수행 찾기] 절대 함께 쓰면 안 되는 조합을 허용한 설명은?",
+   "explanation": "nitroglycerin과 PDE5 억제제(예: sildenafil)는 모두 cGMP를 늘려 심한 저혈압을 일으킬 수 있어 함께 쓰지 않는다. 두통·기립성 저혈압·반사성 빈맥은 흔한 부작용이다.",
+   "hint": "둘 다 cGMP",
+   "anatomical_id": "fu.vessel_walls.arteriole_media",
+   "checkpoint_id": "cp.cardiovascular.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P9 p54"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "발기부전 약(PDE5 억제제)과 함께 먹어도 된다고 한다",
+      "correct": true,
+      "why": "잘못이다. 절대 금기다."
+     },
+     {
+      "text": "처음 쓸 때 두통이 생길 수 있다고 알린다",
+      "correct": false,
+      "why": "맞는 설명이다."
+     },
+     {
+      "text": "일어설 때 천천히 일어나라고 한다",
+      "correct": false,
+      "why": "맞는 설명이다."
+     }
+    ]
+   }
+  },
+  {
    "node_id": "n.cardiovascular.16",
    "name_ko": "heparin 근육주사",
    "name_en": "heparin 근육주사",
@@ -804,8 +804,8 @@
     "흡수가 빠르도록 근육주사로 준다",
     "heparin 근육주사"
    ],
-   "prompt": "[항응고제 2/2 · 잘못된 수행 찾기] heparin 투여 간호에서 잘못된 것은?",
-   "reason_prompt": "[항응고제 2/2 · 잘못된 수행 찾기] 혈종을 일으킬 수 있는 heparin 투여 방법은?",
+   "prompt": "[간호 판단(기전과 별개) 3/3 · 잘못된 수행 찾기] heparin 투여 간호에서 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 3/3 · 잘못된 수행 찾기] 혈종을 일으킬 수 있는 heparin 투여 방법은?",
    "explanation": "heparin은 주사로만 주며, 근육주사는 혈종을 일으키므로 금기다. 단위로 처방되고 검사 결과로 용량을 정한다. 가장 흔한 위험은 출혈이다.",
    "hint": "근육 속 출혈",
    "anatomical_id": "cell.platelet.cytoskeleton",

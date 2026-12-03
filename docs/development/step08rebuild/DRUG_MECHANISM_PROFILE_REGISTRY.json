@@ -1,0 +1,401 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "근거는 자료 별칭+쪽. 강의 원문 없음.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "count": 10,
+ "profiles": [
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria.gram_positive"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "자라는 세균의 벽 약화",
+    "삼투압에 의한 용해(살균)"
+   ],
+   "drug_id": "drug.penicillin_g",
+   "generic_name_en": "penicillin G",
+   "name_ko": "페니실린 G",
+   "drug_class_ids": [
+    "beta_lactams",
+    "penicillins"
+   ],
+   "primary_target_ids": [
+    "tgt.pbp"
+   ],
+   "action_types": [
+    "enzyme_inhibition"
+   ],
+   "selectivity_profile": "세균 세포벽(사람 세포에는 없음). 자라고 분열하는 세균에 작용.",
+   "mechanism_ids": [
+    "beta_lactam"
+   ],
+   "direct_effects": [
+    "PBP 결합 → 교차결합 감소"
+   ],
+   "evidence_refs": [
+    "R.P13 p16",
+    "R.P13 p17",
+    "R.P13 p20"
+   ],
+   "validation_status": "BROWSER_VALIDATED"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria.gram_positive",
+    "bacteria.gram_negative"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [
+    "그람음성 바깥막 통과 비교(다음 단계 갈래)"
+   ],
+   "downstream_effects": [],
+   "drug_id": "drug.amoxicillin",
+   "generic_name_en": "amoxicillin",
+   "name_ko": "아목시실린",
+   "drug_class_ids": [
+    "beta_lactams",
+    "aminopenicillins"
+   ],
+   "primary_target_ids": [
+    "tgt.pbp"
+   ],
+   "action_types": [
+    "enzyme_inhibition"
+   ],
+   "selectivity_profile": "그람음성 세포외피를 더 잘 통과(광범위).",
+   "mechanism_ids": [
+    "beta_lactam"
+   ],
+   "direct_effects": [
+    "PBP 결합 → 교차결합 감소"
+   ],
+   "evidence_refs": [
+    "R.P13 p23"
+   ],
+   "validation_status": "BROWSER_VALIDATED"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria.gram_positive"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "용해·사멸"
+   ],
+   "drug_id": "drug.vancomycin",
+   "generic_name_en": "vancomycin",
+   "name_ko": "반코마이신",
+   "drug_class_ids": [
+    "glycopeptides"
+   ],
+   "primary_target_ids": [
+    "tgt.wall_precursor"
+   ],
+   "action_types": [
+    "substrate_binding"
+   ],
+   "selectivity_profile": "그람양성균에만 효과. PBP와 상호작용하지 않음.",
+   "mechanism_ids": [
+    "vancomycin"
+   ],
+   "direct_effects": [
+    "전구체 결합 → 벽 합성 차단"
+   ],
+   "evidence_refs": [
+    "R.P13 p33"
+   ],
+   "validation_status": "BROWSER_VALIDATED"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "단백질 합성 감소",
+    "증식 억제(정균)"
+   ],
+   "drug_id": "drug.tetracycline",
+   "generic_name_en": "tetracycline",
+   "name_ko": "테트라사이클린",
+   "drug_class_ids": [
+    "tetracyclines",
+    "protein_synthesis_inhibitors"
+   ],
+   "primary_target_ids": [
+    "tgt.ribosome_30s"
+   ],
+   "action_types": [
+    "binding_blocks_trna"
+   ],
+   "selectivity_profile": "에너지 의존 운반계로 세균 안에 축적(사람 세포에는 없음). 세균 70S ≠ 사람 80S.",
+   "mechanism_ids": [
+    "tetracycline"
+   ],
+   "direct_effects": [
+    "30S 결합 → tRNA 결합 차단"
+   ],
+   "evidence_refs": [
+    "R.P13 p36",
+    "R.MI p12"
+   ],
+   "validation_status": "BROWSER_VALIDATED"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "살균"
+   ],
+   "drug_id": "drug.gentamicin",
+   "generic_name_en": "gentamicin",
+   "name_ko": "젠타마이신",
+   "drug_class_ids": [
+    "aminoglycosides",
+    "protein_synthesis_inhibitors"
+   ],
+   "primary_target_ids": [
+    "tgt.ribosome_30s"
+   ],
+   "action_types": [
+    "binding_misreading"
+   ],
+   "selectivity_profile": "세균 30S.",
+   "mechanism_ids": [
+    "aminoglycoside"
+   ],
+   "direct_effects": [
+    "30S 결합 → 조기 종결·잘못 읽기"
+   ],
+   "evidence_refs": [
+    "R.P13 p46"
+   ],
+   "validation_status": "SOURCE_REVIEWED"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [],
+   "drug_id": "drug.erythromycin",
+   "generic_name_en": "erythromycin",
+   "name_ko": "에리트로마이신",
+   "drug_class_ids": [
+    "macrolides",
+    "protein_synthesis_inhibitors"
+   ],
+   "primary_target_ids": [
+    "tgt.ribosome_50s"
+   ],
+   "action_types": [
+    "binding"
+   ],
+   "selectivity_profile": "세균 50S.",
+   "mechanism_ids": [
+    "macrolide"
+   ],
+   "direct_effects": [
+    "50S 결합"
+   ],
+   "evidence_refs": [
+    "R.P13 p41"
+   ],
+   "validation_status": "SOURCE_REVIEWED"
+  },
+  {
+   "receptor_subtypes": [
+    "β1"
+   ],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "cardiomyocyte",
+    "juxtaglomerular_cell"
+   ],
+   "affected_anatomical_ids": [
+    "cv.heart",
+    "reg.left_kidney"
+   ],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "심박수·수축력 감소",
+    "레닌 감소"
+   ],
+   "drug_id": "drug.metoprolol",
+   "generic_name_en": "metoprolol",
+   "name_ko": "메토프롤롤",
+   "drug_class_ids": [
+    "beta_blockers"
+   ],
+   "primary_target_ids": [
+    "tgt.beta1"
+   ],
+   "action_types": [
+    "antagonist"
+   ],
+   "selectivity_profile": "β1 선택",
+   "mechanism_ids": [
+    "beta_blocker"
+   ],
+   "direct_effects": [
+    "β1 차단"
+   ],
+   "evidence_refs": [
+    "R.P7",
+    "R.P9"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [
+    "β1",
+    "β2"
+   ],
+   "secondary_target_ids": [
+    "tgt.beta2"
+   ],
+   "affected_cell_types": [
+    "cardiomyocyte",
+    "bronchial_smooth_muscle"
+   ],
+   "affected_anatomical_ids": [
+    "cv.heart"
+   ],
+   "drug_specific_branches": [
+    "기관지 β2 차단"
+   ],
+   "downstream_effects": [],
+   "drug_id": "drug.propranolol",
+   "generic_name_en": "propranolol",
+   "name_ko": "프로프라놀롤",
+   "drug_class_ids": [
+    "beta_blockers"
+   ],
+   "primary_target_ids": [
+    "tgt.beta1"
+   ],
+   "action_types": [
+    "antagonist"
+   ],
+   "selectivity_profile": "비선택(β1·β2)",
+   "mechanism_ids": [
+    "beta_blocker"
+   ],
+   "direct_effects": [
+    "β1·β2 차단"
+   ],
+   "evidence_refs": [
+    "R.P7"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "pacemaker_cell",
+    "smooth_muscle",
+    "gland_cell"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "장기별 부교감 반응 감소"
+   ],
+   "drug_id": "drug.atropine",
+   "generic_name_en": "atropine",
+   "name_ko": "아트로핀",
+   "drug_class_ids": [
+    "antimuscarinics"
+   ],
+   "primary_target_ids": [
+    "tgt.muscarinic"
+   ],
+   "action_types": [
+    "antagonist"
+   ],
+   "selectivity_profile": "무스카린 수용체",
+   "mechanism_ids": [
+    "atropine"
+   ],
+   "direct_effects": [
+    "무스카린 차단"
+   ],
+   "evidence_refs": [
+    "R.P7"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "tal_epithelium"
+   ],
+   "affected_anatomical_ids": [
+    "reg.left_kidney",
+    "reg.right_kidney"
+   ],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "소금·물 배설 증가",
+    "혈액량·혈압 감소"
+   ],
+   "drug_id": "drug.furosemide",
+   "generic_name_en": "furosemide",
+   "name_ko": "푸로세미드",
+   "drug_class_ids": [
+    "loop_diuretics"
+   ],
+   "primary_target_ids": [
+    "tgt.nkcc2"
+   ],
+   "action_types": [
+    "transporter_inhibition"
+   ],
+   "selectivity_profile": "헨레고리 굵은오름다리",
+   "mechanism_ids": [
+    "loop_diuretic"
+   ],
+   "direct_effects": [
+    "NKCC2 억제"
+   ],
+   "evidence_refs": [
+    "R.P9 p16"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  }
+ ],
+ "privacy": "이름·분류·표적·작용 종류·근거(별칭+쪽)만. 부작용·금기·상호작용 목록, 상품명, 용량은 넣지 않는다."
+}

@@ -66,3 +66,18 @@
 8. 화면을 눈으로 보고 `make_final_reports.py`.
 
 HTML·CSS·JS·Python 엔진을 고치지 않는다. 고쳐야 한다면 콘텐츠가 아니라 공통 기능의 문제로 따로 다룬다.
+
+## 기전 우선 원칙 (STEP 08 REBUILD, 2026-12-03)
+
+약리·미생물 콘텐츠는 아래를 지킨다. 자세한 명세는 `docs/development/step08rebuild/MECHANISM_FIRST_CONTENT_SPEC.md`.
+
+1. **FLOW와 QUIZ를 나눈다.** FLOW(`content/mechanisms/`)는 기전 하나를 따라가는 3D 탐험, QUIZ(`content/lessons/`)는 문제 풀이다.
+2. **한 FLOW에는 한 기전만.** 다른 기전·내성·간호·부작용을 섞지 않는다. 비교는 끝의 `contrast` 단계 하나.
+3. **QUIZ 사슬도 한 묶음에 한 기전.** 간호 판단(알레르기·투여·복용 교육) 문제는 단원 끝 "간호 판단(기전과 별개)" 묶음으로. 문제·정답·ID는 지우지 않고 옮긴다.
+4. **계층에 먼저 단다:** 과목 → 단원 → 분류 → 기전 모듈 → FLOW(`mechanism_registry.py`). 약물은 프로필(필수 칸 17개)을 먼저 만든다.
+5. **순서:** 정상 구조 → 정상 기능 → 표적 → 약물 → 표적 변화 → 결과 → 정상↔약물 비교 → 2차 결과 → 정리.
+6. **질문:** 타이핑은 핵심 연결에서만(FLOW당 4개까지), 선택지와 입력창을 한 문제에 함께 두지 않는다.
+7. **근거:** 실제로 읽은 강의 쪽만(별칭 + 쪽). 강의에 없으면 `supplementary`, 강의끼리 다르면 SOURCE_CONFLICT. 교수님 강조는 전사본 없이는 0건.
+8. **검사:** `python tools/content/pharm/make_mechanism_flows.py`가 기전 혼합 검사기를 통과해야 한다. 그다음 `python tests/test_mechanism.py`, 앱 브라우저 창에서 단계별 장면 준비 확인.
+9. **안전:** 배양·병원성·내성 유도·유전자 조작·실험 절차 없음. 내성은 개념 시각화만.
+10. **승인:** 다른 단원으로 넓히기, 대량 재생성, 커밋·푸시는 사용자 승인 뒤.

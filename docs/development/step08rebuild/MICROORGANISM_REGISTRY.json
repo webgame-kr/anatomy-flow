@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "이번 FLOW에서 쓴 세균 모형만. 전체 목록은 docs/development/MICROORGANISM_REGISTRY.json. 배양·병원성·내성 유도 내용 없음.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "organisms": [
+  {
+   "organism_id": "mic.gram_positive_coccus",
+   "name_ko": "그람양성 알균(계열 대표)",
+   "model": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb",
+   "model_status": "PROCEDURAL_CONCEPTUAL",
+   "used_in": [
+    "beta_lactam"
+   ],
+   "evidence_refs": [
+    "R.MI p11"
+   ],
+   "note": "특정 종이 아님"
+  },
+  {
+   "organism_id": "mic.gram_negative_bacillus",
+   "name_ko": "그람음성 막대균(계열 대표)",
+   "model": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb",
+   "model_status": "PROCEDURAL_CONCEPTUAL",
+   "used_in": [
+    "tetracycline"
+   ],
+   "evidence_refs": [
+    "R.MI p11"
+   ],
+   "note": "특정 종이 아님"
+  }
+ ]
+}

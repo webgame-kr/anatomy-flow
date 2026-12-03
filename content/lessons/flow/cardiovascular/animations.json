@@ -289,37 +289,6 @@
   },
   {
    "animation_id": "an.cardiovascular.5.0.0",
-   "target_id": "micro-tis-cardiac-muscle/capillaries",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.cardiovascular.6.0.0",
    "target_id": "micro-fu-vessel-walls/arterioleintima",
    "duration_ms": 1100,
    "loop": false,
@@ -350,7 +319,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.7.0.0",
+   "animation_id": "an.cardiovascular.6.0.0",
    "target_id": "micro-fu-vessel-walls/veinmedia",
    "duration_ms": 1100,
    "loop": false,
@@ -375,7 +344,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.7.1.0",
+   "animation_id": "an.cardiovascular.6.1.0",
    "target_id": "micro-fu-vessel-walls/veinintima",
    "duration_ms": 1100,
    "loop": false,
@@ -400,7 +369,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.8.0.0",
+   "animation_id": "an.cardiovascular.7.0.0",
    "target_id": "micro-fu-vessel-walls/veinintima",
    "duration_ms": 1100,
    "loop": false,
@@ -431,38 +400,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.9.0.0",
-   "target_id": "micro-fu-vessel-walls/arteriolemedia",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.cardiovascular.10.0.0",
+   "animation_id": "an.cardiovascular.8.0.0",
    "target_id": "micro-fu-hepatic-lobule/hepatic_sinusoids",
    "duration_ms": 1100,
    "loop": false,
@@ -493,7 +431,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.11.0.0",
+   "animation_id": "an.cardiovascular.9.0.0",
    "target_id": "micro-fu-hepatic-lobule/central_vein",
    "duration_ms": 1100,
    "loop": false,
@@ -524,7 +462,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.12.0.0",
+   "animation_id": "an.cardiovascular.10.0.0",
    "target_id": "micro-fu-atherosclerosis-stages/d_thrombus",
    "duration_ms": 1100,
    "loop": false,
@@ -555,7 +493,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.13.0.0",
+   "animation_id": "an.cardiovascular.11.0.0",
    "target_id": "micro-cell-platelet/cellplateletgranules",
    "duration_ms": 1100,
    "loop": false,
@@ -586,7 +524,7 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.14.0.0",
+   "animation_id": "an.cardiovascular.12.0.0",
    "target_id": "micro-cell-platelet/cellplateletmembrane",
    "duration_ms": 1100,
    "loop": false,
@@ -617,8 +555,70 @@
    ]
   },
   {
-   "animation_id": "an.cardiovascular.15.0.0",
+   "animation_id": "an.cardiovascular.13.0.0",
    "target_id": "micro-fu-atherosclerosis-stages/d_lipid_core",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.cardiovascular.14.0.0",
+   "target_id": "micro-tis-cardiac-muscle/capillaries",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.cardiovascular.15.0.0",
+   "target_id": "micro-fu-vessel-walls/arteriolemedia",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -777,7 +777,7 @@
   {
    "timeline_id": "tl.cardiovascular.5",
    "blocking": true,
-   "name_ko": "급성 악화 때 고용량으로 시작",
+   "name_ko": "ANP가 늘어 나트륨 배설",
    "steps": [
     {
      "type": "parallel",
@@ -794,7 +794,7 @@
   {
    "timeline_id": "tl.cardiovascular.6",
    "blocking": true,
-   "name_ko": "ANP가 늘어 나트륨 배설",
+   "name_ko": "감소",
    "steps": [
     {
      "type": "parallel",
@@ -802,6 +802,11 @@
       {
        "type": "animation",
        "animation_id": "an.cardiovascular.6.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.cardiovascular.6.1.0",
        "wait": true
       }
      ]
@@ -811,7 +816,7 @@
   {
    "timeline_id": "tl.cardiovascular.7",
    "blocking": true,
-   "name_ko": "감소",
+   "name_ko": "약 없는 시간이 내성을 막는다",
    "steps": [
     {
      "type": "parallel",
@@ -819,11 +824,6 @@
       {
        "type": "animation",
        "animation_id": "an.cardiovascular.7.0.0",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.cardiovascular.7.1.0",
        "wait": true
       }
      ]
@@ -833,7 +833,7 @@
   {
    "timeline_id": "tl.cardiovascular.8",
    "blocking": true,
-   "name_ko": "약 없는 시간이 내성을 막는다",
+   "name_ko": "hmg-coa 환원효소",
    "steps": [
     {
      "type": "parallel",
@@ -850,7 +850,7 @@
   {
    "timeline_id": "tl.cardiovascular.9",
    "blocking": true,
-   "name_ko": "PDE5 억제제와 함께 먹는다",
+   "name_ko": "LDL 수용체 증가",
    "steps": [
     {
      "type": "parallel",
@@ -867,7 +867,7 @@
   {
    "timeline_id": "tl.cardiovascular.10",
    "blocking": true,
-   "name_ko": "hmg-coa 환원효소",
+   "name_ko": "항혈소판제",
    "steps": [
     {
      "type": "parallel",
@@ -884,7 +884,7 @@
   {
    "timeline_id": "tl.cardiovascular.11",
    "blocking": true,
-   "name_ko": "LDL 수용체 증가",
+   "name_ko": "txa2",
    "steps": [
     {
      "type": "parallel",
@@ -901,7 +901,7 @@
   {
    "timeline_id": "tl.cardiovascular.12",
    "blocking": true,
-   "name_ko": "항혈소판제",
+   "name_ko": "ADP 수용체 차단",
    "steps": [
     {
      "type": "parallel",
@@ -918,7 +918,7 @@
   {
    "timeline_id": "tl.cardiovascular.13",
    "blocking": true,
-   "name_ko": "txa2",
+   "name_ko": "PT(INR)",
    "steps": [
     {
      "type": "parallel",
@@ -935,7 +935,7 @@
   {
    "timeline_id": "tl.cardiovascular.14",
    "blocking": true,
-   "name_ko": "ADP 수용체 차단",
+   "name_ko": "급성 악화 때 고용량으로 시작",
    "steps": [
     {
      "type": "parallel",
@@ -952,7 +952,7 @@
   {
    "timeline_id": "tl.cardiovascular.15",
    "blocking": true,
-   "name_ko": "PT(INR)",
+   "name_ko": "PDE5 억제제와 함께 먹는다",
    "steps": [
     {
      "type": "parallel",

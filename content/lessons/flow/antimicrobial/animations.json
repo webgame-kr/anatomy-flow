@@ -72,7 +72,7 @@
   },
   {
    "animation_id": "an.antimicrobial.3.0.0",
-   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
+   "target_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -103,7 +103,7 @@
   },
   {
    "animation_id": "an.antimicrobial.4.0.0",
-   "target_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -134,7 +134,7 @@
   },
   {
    "animation_id": "an.antimicrobial.5.0.0",
-   "target_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -165,7 +165,7 @@
   },
   {
    "animation_id": "an.antimicrobial.6.0.0",
-   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
+   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusnucleoid",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -196,7 +196,7 @@
   },
   {
    "animation_id": "an.antimicrobial.7.0.0",
-   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
+   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusnucleoid",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -227,99 +227,6 @@
   },
   {
    "animation_id": "an.antimicrobial.8.0.0",
-   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.antimicrobial.9.0.0",
-   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusnucleoid",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.antimicrobial.10.0.0",
-   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusnucleoid",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.antimicrobial.11.0.0",
    "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusmembrane",
    "duration_ms": 1100,
    "loop": false,
@@ -350,7 +257,38 @@
    ]
   },
   {
-   "animation_id": "an.antimicrobial.12.0.0",
+   "animation_id": "an.antimicrobial.9.0.0",
+   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.antimicrobial.10.0.0",
    "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusplasmid",
    "duration_ms": 1100,
    "loop": false,
@@ -381,8 +319,70 @@
    ]
   },
   {
-   "animation_id": "an.antimicrobial.13.0.0",
+   "animation_id": "an.antimicrobial.11.0.0",
    "target_id": "micro-mic-gram_positive_coccus/micgram_positive_coccusmembrane",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.antimicrobial.12.0.0",
+   "target_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.antimicrobial.13.0.0",
+   "target_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -451,7 +451,7 @@
   {
    "timeline_id": "tl.antimicrobial.3",
    "blocking": true,
-   "name_ko": "베타락탐분해효소",
+   "name_ko": "세포벽 전구체에 결합",
    "steps": [
     {
      "type": "parallel",
@@ -468,7 +468,7 @@
   {
    "timeline_id": "tl.antimicrobial.4",
    "blocking": true,
-   "name_ko": "세포벽 전구체에 결합",
+   "name_ko": "30s",
    "steps": [
     {
      "type": "parallel",
@@ -485,7 +485,7 @@
   {
    "timeline_id": "tl.antimicrobial.5",
    "blocking": true,
-   "name_ko": "모든 penicillin에 알레르기가 있다고 본다",
+   "name_ko": "50s",
    "steps": [
     {
      "type": "parallel",
@@ -502,7 +502,7 @@
   {
    "timeline_id": "tl.antimicrobial.6",
    "blocking": true,
-   "name_ko": "30s",
+   "name_ko": "엽산 합성 순서",
    "steps": [
     {
      "type": "parallel",
@@ -519,7 +519,7 @@
   {
    "timeline_id": "tl.antimicrobial.7",
    "blocking": true,
-   "name_ko": "50s",
+   "name_ko": "DNA 선회효소",
    "steps": [
     {
      "type": "parallel",
@@ -536,7 +536,7 @@
   {
    "timeline_id": "tl.antimicrobial.8",
    "blocking": true,
-   "name_ko": "유제품과 함께 먹는다",
+   "name_ko": "혐기성균",
    "steps": [
     {
      "type": "parallel",
@@ -553,7 +553,7 @@
   {
    "timeline_id": "tl.antimicrobial.9",
    "blocking": true,
-   "name_ko": "엽산 합성 순서",
+   "name_ko": "베타락탐분해효소",
    "steps": [
     {
      "type": "parallel",
@@ -570,7 +570,7 @@
   {
    "timeline_id": "tl.antimicrobial.10",
    "blocking": true,
-   "name_ko": "DNA 선회효소",
+   "name_ko": "항생제가 내성균에 유리한 환경을 만든다",
    "steps": [
     {
      "type": "parallel",
@@ -587,7 +587,7 @@
   {
    "timeline_id": "tl.antimicrobial.11",
    "blocking": true,
-   "name_ko": "혐기성균",
+   "name_ko": "좁은 범위 약으로 바꾼다",
    "steps": [
     {
      "type": "parallel",
@@ -604,7 +604,7 @@
   {
    "timeline_id": "tl.antimicrobial.12",
    "blocking": true,
-   "name_ko": "항생제가 내성균에 유리한 환경을 만든다",
+   "name_ko": "모든 penicillin에 알레르기가 있다고 본다",
    "steps": [
     {
      "type": "parallel",
@@ -621,7 +621,7 @@
   {
    "timeline_id": "tl.antimicrobial.13",
    "blocking": true,
-   "name_ko": "좁은 범위 약으로 바꾼다",
+   "name_ko": "유제품과 함께 먹는다",
    "steps": [
     {
      "type": "parallel",

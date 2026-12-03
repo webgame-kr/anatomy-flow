@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "근거는 자료 별칭+쪽. 강의 원문 없음.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "mechanisms": [
+  {
+   "mechanism_id": "mic.peptidoglycan_wall",
+   "name_ko": "세균 세포벽(펩티도글리칸)",
+   "normal_function": "모양 유지·삼투압으로부터 보호",
+   "gram_difference": "양성: 두꺼운 층·외막 없음 / 음성: 얇은 층 + 외막(LPS)",
+   "evidence_refs": [
+    "R.MI p10",
+    "R.MI p11"
+   ],
+   "stage_kit": "wall",
+   "used_by_flows": [
+    "beta_lactam",
+    "vancomycin"
+   ],
+   "status": "BROWSER_VALIDATED"
+  },
+  {
+   "mechanism_id": "mic.ribosome_70s",
+   "name_ko": "세균 리보솜 70S(30S+50S)",
+   "normal_function": "번역(단백질 합성)",
+   "host_difference": "사람 80S(40S+60S)",
+   "evidence_refs": [
+    "R.MI p12",
+    "R.P13 p36"
+   ],
+   "stage_kit": "ribosome",
+   "used_by_flows": [
+    "tetracycline"
+   ],
+   "status": "BROWSER_VALIDATED"
+  },
+  {
+   "mechanism_id": "mic.plasmid_resistance",
+   "name_ko": "플라스미드와 내성 유전자",
+   "normal_function": "-",
+   "evidence_refs": [
+    "R.MI p12"
+   ],
+   "stage_kit": null,
+   "used_by_flows": [],
+   "status": "SOURCE_REVIEWED",
+   "note": "개념 시각화만 허용. 내성 획득 절차·유전자 조작은 만들지 않는다."
+  }
+ ]
+}

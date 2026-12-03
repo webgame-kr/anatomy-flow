@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "STEP 08 REBUILD에서 FLOW에 쓰는 표적만. 이전 전체 목록은 docs/development/DRUG_TARGET_REGISTRY.json.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "count": 8,
+ "targets": [
+  {
+   "target_id": "tgt.pbp",
+   "name_ko": "PBP(페니실린 결합 단백질)",
+   "name_en": "penicillin-binding proteins",
+   "kind": "enzyme",
+   "organism": "bacteria",
+   "location": "세포막 바깥·세포벽 자라는 구역",
+   "normal_role": "펩티도글리칸 사슬 사이 교차결합(트랜스펩티다아제), 자가용해효소 포함",
+   "evidence_refs": [
+    "R.P13 p16",
+    "R.P13 p17"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.wall_precursor",
+   "name_ko": "세포벽 합성 전구체",
+   "name_en": "cell-wall precursor",
+   "kind": "substrate",
+   "organism": "bacteria",
+   "location": "세포막 → 세포벽",
+   "normal_role": "벽 그물에 이어 붙는 재료 단위",
+   "evidence_refs": [
+    "R.P13 p33"
+   ],
+   "supplementary": false,
+   "detail_supplementary": "D-Ala-D-Ala 끝부분(강의자료 없음, SOURCE_REVIEW_NEEDED)"
+  },
+  {
+   "target_id": "tgt.ribosome_30s",
+   "name_ko": "세균 리보솜 30S 소단위",
+   "name_en": "bacterial 30S subunit",
+   "kind": "ribonucleoprotein",
+   "organism": "bacteria",
+   "location": "세포질",
+   "normal_role": "mRNA와 tRNA를 맞춰 번역 시작·진행",
+   "evidence_refs": [
+    "R.MI p12",
+    "R.P13 p36",
+    "R.P13 p46"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.ribosome_50s",
+   "name_ko": "세균 리보솜 50S 소단위",
+   "name_en": "bacterial 50S subunit",
+   "kind": "ribonucleoprotein",
+   "organism": "bacteria",
+   "location": "세포질",
+   "normal_role": "펩타이드 사슬 잇기",
+   "evidence_refs": [
+    "R.MI p12",
+    "R.P13 p41"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.beta1",
+   "name_ko": "β1 아드레날린 수용체",
+   "name_en": "beta-1 adrenergic receptor",
+   "kind": "GPCR",
+   "organism": "human",
+   "location": "심근세포·콩팥 사구체옆세포",
+   "normal_role": "심박수·수축력 증가, 레닌 분비",
+   "evidence_refs": [
+    "R.PA p2",
+    "R.P7 p13"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.beta2",
+   "name_ko": "β2 아드레날린 수용체",
+   "name_en": "beta-2 adrenergic receptor",
+   "kind": "GPCR",
+   "organism": "human",
+   "location": "기관지 평활근 등",
+   "normal_role": "기관지 확장",
+   "evidence_refs": [
+    "R.PA p2"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.muscarinic",
+   "name_ko": "무스카린 수용체",
+   "name_en": "muscarinic receptors",
+   "kind": "GPCR",
+   "organism": "human",
+   "location": "부교감 효과기 장기",
+   "normal_role": "부교감 반응",
+   "evidence_refs": [
+    "R.P7"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.nkcc2",
+   "name_ko": "NKCC2(Na⁺-K⁺-2Cl⁻ 공동운반체)",
+   "name_en": "NKCC2",
+   "kind": "transporter",
+   "organism": "human",
+   "location": "헨레고리 굵은오름다리",
+   "normal_role": "Na⁺·K⁺·Cl⁻ 재흡수",
+   "evidence_refs": [],
+   "supplementary": true,
+   "note": "강의자료 미확인(R.P9 p16은 고리 이뇨제 분류만)"
+  }
+ ]
+}

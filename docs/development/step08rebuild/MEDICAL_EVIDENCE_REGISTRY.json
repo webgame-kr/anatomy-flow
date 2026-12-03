@@ -1,0 +1,363 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "근거는 자료 별칭+쪽. 강의 원문 없음.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "claims": [
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "cell",
+   "claim": "정상 구조: 세균",
+   "evidence_refs": [
+    "R.MI p10"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "wall",
+   "claim": "세포벽",
+   "evidence_refs": [
+    "R.MI p10",
+    "R.P13 p17"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "pg",
+   "claim": "펩티도글리칸",
+   "evidence_refs": [
+    "R.MI p10",
+    "R.MI p11"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "crosslink",
+   "claim": "정상: 교차결합이 생긴다",
+   "evidence_refs": [
+    "R.P13 p16"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "pbp",
+   "claim": "PBP: 다리를 놓는 효소",
+   "evidence_refs": [
+    "R.P13 p16",
+    "R.P13 p17"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "apply",
+   "claim": "약물 투여",
+   "evidence_refs": [
+    "R.P13 p16"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "pbp_off",
+   "claim": "PBP가 묶임",
+   "evidence_refs": [
+    "R.P13 p16"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "fewer",
+   "claim": "교차결합 감소",
+   "evidence_refs": [
+    "R.P13 p16"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "compare",
+   "claim": "비교: 정상 ↔ 약물",
+   "evidence_refs": [
+    "R.P13 p16"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "weaken",
+   "claim": "벽 약화 → 터질 수 있음",
+   "evidence_refs": [
+    "R.P13 p16",
+    "R.P13 p4",
+    "R.P13 p20"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "beta_lactam",
+   "step_id": "summary",
+   "claim": "정리",
+   "evidence_refs": [],
+   "basis": "CONNECTOR",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "wall",
+   "claim": "정상: 세포벽 그물",
+   "evidence_refs": [
+    "R.MI p10",
+    "R.MI p11"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "synth",
+   "claim": "정상: 벽 재료가 올라온다",
+   "evidence_refs": [
+    "R.P13 p33",
+    "R.P13 p16"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "terminus",
+   "claim": "재료의 끝부분",
+   "evidence_refs": [],
+   "basis": "SUPPLEMENTARY",
+   "supplementary_note": "강의자료에 없음. 일반 약리학 지식으로 보충한 설명이며 출처 대조가 더 필요하다(SOURCE_REVIEW_NEEDED).",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "apply",
+   "claim": "약물 투여: 재료 끝에 붙음",
+   "evidence_refs": [
+    "R.P13 p33"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "blocked",
+   "claim": "벽 합성 차단",
+   "evidence_refs": [
+    "R.P13 p33"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "vs_lactam",
+   "claim": "비교: β-lactam과 무엇이 다른가",
+   "evidence_refs": [
+    "R.P13 p33",
+    "R.P13 p16"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "lysis",
+   "claim": "결과: 용해·사멸",
+   "evidence_refs": [
+    "R.P13 p33"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "gram",
+   "claim": "그람양성균에만",
+   "evidence_refs": [
+    "R.P13 p33",
+    "R.MI p11"
+   ],
+   "basis": "SUPPLEMENTARY",
+   "supplementary_note": "\"그람양성균에만 효과\"는 강의자료(R.P13 p33)에 있다. 바깥막을 지나지 못한다는 까닭은 강의자료에 없는 보충 설명이다.",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "vancomycin",
+   "step_id": "summary",
+   "claim": "정리",
+   "evidence_refs": [],
+   "basis": "CONNECTOR",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "cell",
+   "claim": "정상 구조: 세균",
+   "evidence_refs": [
+    "R.MI p12"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "ribosome",
+   "claim": "세균 리보솜 70S",
+   "evidence_refs": [
+    "R.MI p12",
+    "R.P13 p36"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "mrna",
+   "claim": "mRNA",
+   "evidence_refs": [],
+   "basis": "CONNECTOR",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "trna",
+   "claim": "tRNA가 아미노산을 싣고 온다",
+   "evidence_refs": [
+    "R.P13 p36"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "translate",
+   "claim": "정상: 단백질 사슬이 길어진다",
+   "evidence_refs": [
+    "R.P13 p36"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "apply",
+   "claim": "약물 투여: 30S에 붙음",
+   "evidence_refs": [
+    "R.P13 p36"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "block",
+   "claim": "tRNA가 붙지 못함",
+   "evidence_refs": [
+    "R.P13 p36"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "less",
+   "claim": "단백질 합성 감소",
+   "evidence_refs": [
+    "R.P13 p36"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "static",
+   "claim": "결과: 정균",
+   "evidence_refs": [
+    "R.P13 p36"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "vs_ag",
+   "claim": "비교: 같은 30S, 다른 결과",
+   "evidence_refs": [
+    "R.P13 p36",
+    "R.P13 p46",
+    "R.P13 p41"
+   ],
+   "basis": "LECTURE",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  },
+  {
+   "mechanism_id": "tetracycline",
+   "step_id": "summary",
+   "claim": "정리",
+   "evidence_refs": [],
+   "basis": "CONNECTOR",
+   "supplementary_note": "",
+   "professor_emphasis": null
+  }
+ ],
+ "reviewer": "AI 자료 대조(Claude) — 전문가 검토 아님",
+ "professor_emphasis_note": "녹음 전사본이 없어 교수님 강조 표시는 0건이다. 임의로 만들지 않았다."
+}

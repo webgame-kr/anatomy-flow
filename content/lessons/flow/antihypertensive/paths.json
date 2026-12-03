@@ -152,7 +152,7 @@
   },
   {
    "path_id": "p.antihypertensive.4",
-   "name_ko": "레닌 → 잘못된 복약 설명",
+   "name_ko": "레닌 → 안지오텐신 I이 II로 바뀌는 단계",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -162,50 +162,6 @@
       -0.7042,
       3.05,
       0.0093
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-tis-cardiac-muscle/capillaries",
-     "position": [
-      0.0,
-      0.15,
-      0.0958
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antihypertensive.5",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "잘못된 복약 설명",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antihypertensive.5"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antihypertensive.5",
-   "name_ko": "잘못된 복약 설명 → 안지오텐신 I이 II로 바뀌는 단계",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-tis-cardiac-muscle/capillaries",
-     "position": [
-      0.0,
-      0.15,
-      0.0958
      ]
     },
     {
@@ -221,7 +177,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.6",
+     "checkpoint_id": "cp.antihypertensive.5",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "안지오텐신 I이 II로 바뀌는 단계",
@@ -234,12 +190,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.6"
+     "to": "p.antihypertensive.5"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.6",
+   "path_id": "p.antihypertensive.5",
    "name_ko": "안지오텐신 I이 II로 바뀌는 단계 → 감소",
    "curve_type": "catmull_rom",
    "points": [
@@ -265,7 +221,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.7",
+     "checkpoint_id": "cp.antihypertensive.6",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "감소",
@@ -278,12 +234,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.7"
+     "to": "p.antihypertensive.6"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.7",
+   "path_id": "p.antihypertensive.6",
    "name_ko": "감소 → 브라디키닌 증가",
    "curve_type": "catmull_rom",
    "points": [
@@ -309,7 +265,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.8",
+     "checkpoint_id": "cp.antihypertensive.7",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "브라디키닌 증가",
@@ -322,12 +278,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.8"
+     "to": "p.antihypertensive.7"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.8",
+   "path_id": "p.antihypertensive.7",
    "name_ko": "브라디키닌 증가 → at1 수용체",
    "curve_type": "catmull_rom",
    "points": [
@@ -353,7 +309,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.9",
+     "checkpoint_id": "cp.antihypertensive.8",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "at1 수용체",
@@ -366,12 +322,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.9"
+     "to": "p.antihypertensive.8"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.9",
+   "path_id": "p.antihypertensive.8",
    "name_ko": "at1 수용체 → 헨레고리",
    "curve_type": "catmull_rom",
    "points": [
@@ -397,7 +353,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.10",
+     "checkpoint_id": "cp.antihypertensive.9",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "헨레고리",
@@ -410,12 +366,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.10"
+     "to": "p.antihypertensive.9"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.10",
+   "path_id": "p.antihypertensive.9",
    "name_ko": "헨레고리 → 감소",
    "curve_type": "catmull_rom",
    "points": [
@@ -441,7 +397,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.11",
+     "checkpoint_id": "cp.antihypertensive.10",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "감소",
@@ -454,12 +410,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.11"
+     "to": "p.antihypertensive.10"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.11",
+   "path_id": "p.antihypertensive.10",
    "name_ko": "감소 → 먼쪽세관",
    "curve_type": "catmull_rom",
    "points": [
@@ -485,7 +441,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.12",
+     "checkpoint_id": "cp.antihypertensive.11",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "먼쪽세관",
@@ -498,12 +454,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.12"
+     "to": "p.antihypertensive.11"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.12",
+   "path_id": "p.antihypertensive.11",
    "name_ko": "먼쪽세관 → 증가",
    "curve_type": "catmull_rom",
    "points": [
@@ -529,7 +485,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.13",
+     "checkpoint_id": "cp.antihypertensive.12",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "증가",
@@ -542,12 +498,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.13"
+     "to": "p.antihypertensive.12"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.13",
+   "path_id": "p.antihypertensive.12",
    "name_ko": "증가 → 칼슘통로",
    "curve_type": "catmull_rom",
    "points": [
@@ -573,7 +529,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.14",
+     "checkpoint_id": "cp.antihypertensive.13",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "칼슘통로",
@@ -586,12 +542,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.14"
+     "to": "p.antihypertensive.13"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.14",
+   "path_id": "p.antihypertensive.13",
    "name_ko": "칼슘통로 → 증가",
    "curve_type": "catmull_rom",
    "points": [
@@ -617,10 +573,54 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.15",
+     "checkpoint_id": "cp.antihypertensive.14",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.14",
+   "name_ko": "증가 → 심장 억제가 반사를 상쇄",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.0,
+      0.15,
+      0.0958
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.02,
+      0.16999999999999998,
+      0.0958
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "심장 억제가 반사를 상쇄",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -636,7 +636,7 @@
   },
   {
    "path_id": "p.antihypertensive.15",
-   "name_ko": "증가 → 심장 억제가 반사를 상쇄",
+   "name_ko": "심장 억제가 반사를 상쇄 → 잘못된 복약 설명",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -664,7 +664,7 @@
      "checkpoint_id": "cp.antihypertensive.16",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "심장 억제가 반사를 상쇄",
+     "label": "잘못된 복약 설명",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }

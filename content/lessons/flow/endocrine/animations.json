@@ -196,7 +196,7 @@
   },
   {
    "animation_id": "an.endocrine.7.0.0",
-   "target_id": "micro-cell-hepatocyte/cellhepatocytemitochondria",
+   "target_id": "micro-cell-proximal_tubule/cellproximal_tubulemicrovilli",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -227,7 +227,7 @@
   },
   {
    "animation_id": "an.endocrine.8.0.0",
-   "target_id": "micro-cell-proximal_tubule/cellproximal_tubulemicrovilli",
+   "target_id": "micro-fu-villus/intestinal_lumen",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -289,7 +289,7 @@
   },
   {
    "animation_id": "an.endocrine.10.0.0",
-   "target_id": "micro-fu-villus/intestinal_lumen",
+   "target_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -320,7 +320,7 @@
   },
   {
    "animation_id": "an.endocrine.11.0.0",
-   "target_id": "micro-fu-thyroid-follicles/colloid_0",
+   "target_id": "micro-fu-thyroid-follicles/colloid_1",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -382,7 +382,7 @@
   },
   {
    "animation_id": "an.endocrine.13.0.0",
-   "target_id": "micro-fu-thyroid-follicles/colloid_1",
+   "target_id": "micro-cell-hepatocyte/cellhepatocytemitochondria",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -413,7 +413,7 @@
   },
   {
    "animation_id": "an.endocrine.14.0.0",
-   "target_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
+   "target_id": "micro-fu-thyroid-follicles/colloid_0",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -550,7 +550,7 @@
   {
    "timeline_id": "tl.endocrine.7",
    "blocking": true,
-   "name_ko": "조영제 검사 당일까지 계속 먹는다",
+   "name_ko": "세관의 포도당 재흡수",
    "steps": [
     {
      "type": "parallel",
@@ -567,7 +567,7 @@
   {
    "timeline_id": "tl.endocrine.8",
    "blocking": true,
-   "name_ko": "세관의 포도당 재흡수",
+   "name_ko": "dpp-4",
    "steps": [
     {
      "type": "parallel",
@@ -584,7 +584,7 @@
   {
    "timeline_id": "tl.endocrine.9",
    "blocking": true,
-   "name_ko": "dpp-4",
+   "name_ko": "탄수화물 흡수 지연",
    "steps": [
     {
      "type": "parallel",
@@ -601,7 +601,7 @@
   {
    "timeline_id": "tl.endocrine.10",
    "blocking": true,
-   "name_ko": "탄수화물 흡수 지연",
+   "name_ko": "반감기가 길어서",
    "steps": [
     {
      "type": "parallel",
@@ -618,7 +618,7 @@
   {
    "timeline_id": "tl.endocrine.11",
    "blocking": true,
-   "name_ko": "아침 식사와 함께 먹는다",
+   "name_ko": "METHIMAZOLE",
    "steps": [
     {
      "type": "parallel",
@@ -635,7 +635,7 @@
   {
    "timeline_id": "tl.endocrine.12",
    "blocking": true,
-   "name_ko": "반감기가 길어서",
+   "name_ko": "증상을 빨리 억제한다",
    "steps": [
     {
      "type": "parallel",
@@ -652,7 +652,7 @@
   {
    "timeline_id": "tl.endocrine.13",
    "blocking": true,
-   "name_ko": "METHIMAZOLE",
+   "name_ko": "조영제 검사 당일까지 계속 먹는다",
    "steps": [
     {
      "type": "parallel",
@@ -669,7 +669,7 @@
   {
    "timeline_id": "tl.endocrine.14",
    "blocking": true,
-   "name_ko": "증상을 빨리 억제한다",
+   "name_ko": "아침 식사와 함께 먹는다",
    "steps": [
     {
      "type": "parallel",

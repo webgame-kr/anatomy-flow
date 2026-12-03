@@ -206,7 +206,9 @@ function transporterKit(P) {
 
 // ---------------- 키트 3: 세균 세포벽(펩티도글리칸)과 β-락탐 ----------------
 function wallKit(P) {
-  const p = { gram: 'pos', drugName: '페니실린 G', reach: 1, ...P };
+  // mode 'lactam': PBP(효소)가 약물에 묶인다. mode 'vanco': 효소는 그대로이고 약물이 벽 재료(전구체)의 끝에 붙는다.
+  const p = { gram: 'pos', drugName: '페니실린 G', reach: 1, mode: 'lactam', hl: '', ...P };
+  const vanco = p.mode === 'vanco';
   const g = new THREE.Group(); const L = [];
   const pos = p.gram !== 'neg';
   const mem = part(new THREE.Group(), 0); mem.add(box(12, 0.5, 5, C.head), box(12, 0.25, 5, C.tail)); mem.children[1].position.y = -0.4; g.add(mem);
@@ -219,7 +221,7 @@ function wallKit(P) {
     const y = 0.75 + l * 0.42;
     for (let zi = 0; zi < 5; zi += 1) { const z = -2 + zi; const s = rod(0.08, 11.2, C.glycan); s.rotation.z = Math.PI / 2; s.position.set(-0.2, y, z); pg.add(s); }
     for (let xi = 0; xi < 12; xi += 1) for (let zi = 0; zi < 4; zi += 1) {
-      const x = -5.4 + xi * 0.95; const c = rod(0.05, 0.92, C.cross); c.rotation.x = Math.PI / 2; c.position.set(x, y, -1.5 + zi); pg.add(c);
+      const x = -5.4 + xi * 0.95; const c = rod(l === layers - 1 && xi >= 8 ? 0.09 : 0.05, 0.92, C.cross); c.rotation.x = Math.PI / 2; c.position.set(x, y, -1.5 + zi); pg.add(c);
       cross.push({ m: c, grow: l === layers - 1 && xi >= 8, x, z: -1.5 + zi, y });
     }
   }
@@ -227,39 +229,70 @@ function wallKit(P) {
   L.push({ text: pos ? '두꺼운 펩티도글리칸(그람양성)' : '얇은 펩티도글리칸(그람음성)', at: [-3.5, topY + 0.8, 2.8], phase: 1, key: 'pg' }, { text: '글리칸 사슬', at: [-5.8, topY + 0.3, -2.4], phase: 1, cls: 'small' }, { text: '펩타이드 교차결합', at: [3.0, topY + 0.7, 2.3], phase: 1, cls: 'small' });
   // 그람음성: 바깥막과 포린
   const om = part(new THREE.Group(), 0, { gram: 'neg' }); if (!pos) { const o = box(12, 0.4, 5, C.om, { opacity: 0.8 }); o.position.y = 2.4; om.add(o); for (const x of [-3, 0.5, 3.6]) { const r = rod(0.32, 0.6, C.porin); r.position.set(x, 2.4, 0.5); om.add(r); } g.add(om); L.push({ text: '바깥막(그람음성)', at: [-6.4, 2.4, 0], phase: 0 }, { text: '포린', at: [0.5, 3.1, 1.2], phase: 3, cls: 'small' }); }
-  // PBP(교차결합을 만드는 효소) — 새로 자라는 구역에서 움직인다
-  const pbp = part(new THREE.Group(), 2); const pbpM = ball(0.42, C.pbp); pbp.add(pbpM); g.add(pbp);
-  L.push({ text: 'PBP(페니실린 결합 단백질)', at: [4.0, topY + 1.4, 0], phase: 2, key: 'pbp' });
+  // 새로 자라는 구역(교차결합이 새로 생기는 곳)
+  const growZone = part(new THREE.Group(), 2); const gz = box(3.6, 0.5, 4.4, C.cross, { opacity: 0.12 }); gz.position.set(3.25, topY, 0); growZone.add(gz); g.add(growZone);
   L.push({ text: '새로 자라는 벽 구역', at: [4.4, topY - 0.6, -2.6], phase: 2, cls: 'side' });
+  // PBP(교차결합을 만드는 효소)
+  const pbp = part(new THREE.Group(), 2); const pbpM = ball(p.hl === 'pbp' ? 0.55 : 0.42, C.pbp); pbp.add(pbpM); g.add(pbp);
+  L.push({ text: 'PBP(교차결합을 만드는 효소)', at: [4.0, topY + 1.4, 0], phase: 2, key: 'pbp' });
+  // 전구체(반코마이신 갈래): 세포 안에서 만든 벽 재료 한 단위. 끝에 D-Ala-D-Ala(보충 설명)
+  const pre = []; const preG = part(new THREE.Group(), 2); g.add(preG);
+  if (vanco) {
+    for (let i = 0; i < 6; i += 1) {
+      const u = new THREE.Group(); const sug = ball(0.2, C.glycan); const stem = rod(0.05, 0.45, C.cross); stem.position.set(0, 0.28, 0);
+      const t1 = ball(0.09, '#8fd0f0'); t1.position.set(0, 0.55, 0); const t2 = ball(0.09, '#8fd0f0'); t2.position.set(0, 0.7, 0);
+      const vb = ball(0.22, C.drug); vb.position.set(0, 0.68, 0); vb.visible = false;
+      u.add(sug, stem, t1, t2, vb); u.scale.setScalar(1.5); u.visible = false; preG.add(u); pre.push({ u, vb, t: i / 6, x: 2.0 + (i % 3) * 1.0, z: -1.5 + (i % 4) });
+    }
+    L.push({ text: '전구체(벽 재료 한 단위)', at: [0.2, 0.3, 2.6], phase: 2, key: 'precursor' }, { text: '끝부분 D-Ala-D-Ala(보충 설명)', at: [-1.4, 1.5, 2.2], phase: 3, key: 'term', cls: 'small' });
+  }
   // 약물 분자
   const dpool = pool(g, 24, 0.16, C.drug);
-  const bound = part(new THREE.Group(), 3, { only: 'drug' }); const bm = ball(0.2, C.drug); bm.position.set(0, 0.42, 0); bound.add(bm); pbp.add(bound);
-  L.push({ text: `${p.drugName}(β-락탐)`, at: [1.8, 4.4, 0], phase: 3, only: 'drug', cls: 'drug' });
-  // 결손 → 막이 밀려 나옴 → 터짐(개념)
-  const bulge = part(new THREE.Group(), 4, { only: 'drug' }); const bb = ball(1, C.head, { opacity: 0.85 }); bulge.add(bb); bulge.position.set(4.3, 0.2, 0); g.add(bulge);
+  const bound = part(new THREE.Group(), 3, { only: 'drug' }); if (!vanco) { const bm = ball(0.2, C.drug); bm.position.set(0, 0.42, 0); bound.add(bm); pbp.add(bound); }
+  L.push({ text: vanco ? `${p.drugName}: 전구체 끝에 붙음` : `${p.drugName}(β-락탐): PBP에 붙음`, at: [1.8, 4.4, 0], phase: vanco ? 4 : 3, only: 'drug', cls: 'drug' });
+  if (vanco) L.push({ text: 'PBP는 묶이지 않음 — 붙일 재료가 오지 않음', at: [5.0, topY + 2.2, -1.0], phase: 5, only: 'drug', cls: 'drug' });
+  // 교차결합 결손(4) → 벽 약화·막 돌출(5) → 용해(6, 개념)
+  L.push({ text: '새 교차결합이 빠짐(빨강)', at: [2.0, topY + 0.2, 2.9], phase: 4, only: 'drug', cls: 'drug' });
+  const BP = vanco ? 6 : 5;   // 반코마이신은 5단계가 '합성 차단'이라 돌출을 한 단계 늦춘다
+  const bulge = part(new THREE.Group(), BP, { only: 'drug' }); const bb = ball(1, C.head, { opacity: 0.85 }); bulge.add(bb); bulge.position.set(4.3, 0.2, 0); g.add(bulge);
   const burst = pool(g, 40, 0.12, '#e8d6b0');
-  L.push({ text: '교차결합이 빠진 자리 → 벽이 약해짐', at: [4.3, topY + 2.0, 1.6], phase: 4, only: 'drug', cls: 'drug' }, { text: '삼투압을 버티지 못함(개념)', at: [4.3, -2.0, 1.6], phase: 5, only: 'drug', cls: 'drug' });
+  L.push({ text: '벽이 약해져 막이 밀려 나옴', at: [4.3, topY + 2.0, 1.6], phase: BP, only: 'drug', cls: 'drug' }, { text: '자라는 세균: 삼투압을 버티지 못하고 터질 수 있음(개념)', at: [4.3, -2.0, 1.6], phase: 6, only: 'drug', cls: 'drug' });
   let t = 0; let dacc = 0; let pop = 0;
-  const focus = { all: () => [mem, pg, om], envelope: () => [mem, pg, om], pg: () => [pg], pbp: () => [pbp, pg], drug: () => [pbp, pg, om], bulge: () => [bulge, pg] };
+  const vals = { made: 0, total: 0 };
+  const focus = { all: () => [mem, pg, om], envelope: () => [mem, pg, om], pg: () => [pg], grow: () => [growZone, pbp], pbp: () => [pbp, growZone], drug: () => [pbp, pg, om], bulge: () => [bulge, pg], precursor: () => [preG, growZone] };
   return {
-    group: g, labels: L, focus,
+    group: g, labels: L, focus, vals,
     update(dt, s) {
       t += dt;
       const blocked = s.drug ? s.block : 0;
-      // 새 구역 교차결합: 정상이면 PBP가 차례로 이어 주고(주기), 약물이면 비어 있다
+      // 새 구역 교차결합: 정상이면 PBP가 차례로 이어 준다(주기). 약물이면 그만큼 비어 있다.
       const cycle = (t * 0.35) % 1;
       const growing = cross.filter((c) => c.grow);
+      let made = 0;
       growing.forEach((c, i) => {
-        const made = s.phase >= 2 ? (i / growing.length < cycle * (1 - blocked) || (s.phase < 2)) : true;
-        c.m.visible = made || s.phase < 2;
-        if (!made && s.drug && s.phase >= 4) { c.m.visible = Math.sin(t * 6 + i) > 0; c.m.material.color.set(C.gap); } else c.m.material.color.set(C.cross);
+        const on = s.phase < 2 || i / growing.length < cycle * (1 - blocked) || (!s.drug && s.phase >= 2 && i / growing.length < cycle);
+        const show = s.phase < 2 ? true : on;
+        if (show) made += 1;
+        if (!show && s.drug && s.phase >= 4) { c.m.visible = true; c.m.material.color.set(C.gap); c.m.material.emissive.set(C.gap); c.m.material.emissiveIntensity = 0.25 + 0.25 * Math.sin(t * 5 + i); } else { c.m.visible = show; c.m.material.color.set(C.cross); c.m.material.emissiveIntensity = 0; }
       });
+      vals.made = made; vals.total = growing.length;
       const tgt = growing.length ? growing[Math.min(growing.length - 1, Math.floor(cycle * growing.length))] : null;
       if (tgt) pbp.position.set(tgt.x, tgt.y + 0.55, tgt.z);
-      pbpM.material.color.set(blocked > 0.5 ? '#9a8a86' : C.pbp);
-      pbpM.material.emissive.set(C.pbp); pbpM.material.emissiveIntensity = blocked > 0.5 ? 0 : 0.35;
-      // 약물 분자가 PBP로(그람음성은 바깥막의 포린을 지나야 한다: 도달 비율 reach)
-      if (s.drug && s.phase >= 3) {
+      // 반코마이신 갈래: PBP는 늘 켜져 있다(효소는 막히지 않음)
+      const pbpOff = !vanco && blocked > 0.5;
+      pbpM.material.color.set(pbpOff ? '#9a8a86' : C.pbp);
+      pbpM.material.emissive.set(C.pbp); pbpM.material.emissiveIntensity = pbpOff ? 0 : (p.hl === 'pbp' ? 0.5 + 0.3 * Math.sin(t * 4) : 0.35);
+      // 전구체가 막에서 자라는 구역으로 올라간다. 약물이 끝에 붙으면 올라가지 못하고 막 위에 머문다.
+      if (vanco) for (const q of pre) {
+        q.u.visible = s.phase >= 2;
+        const k = (t * 0.3 + q.t) % 1;
+        const caught = s.drug && s.phase >= 4;
+        q.vb.visible = caught;
+        if (caught) q.u.position.set(q.x - 3.2 + Math.sin(t + q.t * 6) * 0.08, 0.45, q.z);
+        else q.u.position.set(lerp(q.x - 3.2, q.x, smooth(k)), lerp(0.45, topY + 0.2, smooth(k)), q.z);
+      }
+      // β-락탐 약물 분자가 PBP로(그람음성은 바깥막의 포린을 지나야 한다: 도달 비율 reach)
+      if (!vanco && s.drug && s.phase >= 3) {
         dacc += dt * 2.2;
         while (dacc >= 1) {
           dacc -= 1;
@@ -269,14 +302,82 @@ function wallKit(P) {
           dpool.spawn(a, pbp.position.clone(), 2.0, through);
         }
       }
+      // 반코마이신 분자는 전구체 쪽으로
+      if (vanco && s.drug && s.phase >= 4) {
+        dacc += dt * 1.6;
+        while (dacc >= 1) { dacc -= 1; const q = pre[Math.floor(Math.random() * pre.length)]; dpool.spawn(new THREE.Vector3(-4 + Math.random() * 6, 4.6, q.z), q.u.position.clone().add(new THREE.Vector3(0, 0.68, 0)), 2.0); }
+      }
       dpool.tick(dt);
       // 막 돌출과 터짐(개념)
-      const grow = s.drug && s.phase >= 4 ? (s.phase >= 5 ? Math.min(1, (t % 4) / 2.5) : 0.45 + 0.08 * Math.sin(t * 2)) : 0;
+      const grow = s.drug && s.phase >= BP ? (s.phase >= 6 ? Math.min(1, (t % 4) / 2.5) : 0.45 + 0.08 * Math.sin(t * 2)) : 0;
       bb.scale.set(0.6 + grow * 1.4, 0.4 + grow * 1.6, 0.6 + grow * 1.2); bulge.position.y = 0.2 + grow * (topY + 0.4);
-      if (s.drug && s.phase >= 5 && (t % 4) > 2.5) { bb.visible = false; if (pop <= 0) { for (let i = 0; i < 18; i += 1) burst.spawn(bulge.position, bulge.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 5, Math.random() * 3, (Math.random() - 0.5) * 4)), 1.2); pop = 1; } } else { bb.visible = true; pop = 0; }
+      if (s.drug && s.phase >= 6 && (t % 4) > 2.5) { bb.visible = false; if (pop <= 0) { for (let i = 0; i < 18; i += 1) burst.spawn(bulge.position, bulge.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 5, Math.random() * 3, (Math.random() - 0.5) * 4)), 1.2); pop = 1; } } else { bb.visible = s.drug && s.phase >= BP; pop = 0; }
       burst.tick(dt);
     },
     reset() { dpool.clear(); burst.clear(); },
+  };
+}
+
+// ---------------- 키트 5: 세균 리보솜(70S)과 단백질 합성 ----------------
+// 30S·50S 모양과 tRNA 'L' 모양은 개념 표현이다(실제 구조 아님).
+function ribosomeKit(P) {
+  const p = { drugName: '테트라사이클린', ...P };
+  const g = new THREE.Group(); const L = [];
+  // 50S(큰 소단위) 위, 30S(작은 소단위) 아래
+  const rib = part(new THREE.Group(), 0); g.add(rib);
+  const ZF = 1.55;   // 움직이는 분자는 리보솜 앞면에 둔다(가리지 않게)
+  const big = ball(1, '#6c8fd0', { opacity: 0.8 }); big.scale.set(3.0, 1.7, 1.3); big.position.set(0, 1.1, 0);
+  const small = ball(1, '#e0a24a', { opacity: 0.9 }); small.scale.set(2.8, 0.9, 1.2); small.position.set(0, -0.9, 0);
+  rib.add(big, small);
+  L.push({ text: '50S(큰 소단위)', at: [-3.8, 2.2, 0], phase: 0, key: 'big' }, { text: '30S(작은 소단위)', at: [-3.8, -1.4, 0], phase: 0, key: 'small' }, { text: '세균 리보솜 70S', at: [0, 3.4, 0], phase: 0, cls: 'side' });
+  // mRNA: 30S 위를 지나는 염기 줄
+  const mrna = part(new THREE.Group(), 1); g.add(mrna);
+  const COD = ['#e05a5a', '#5aa572', '#f0c84a', '#5a8fe0'];
+  const beads = [];
+  for (let i = 0; i < 30; i += 1) { const b = ball(0.13, COD[i % 4]); mrna.add(b); beads.push(b); }
+  L.push({ text: 'mRNA(유전 정보)', at: [5.2, -0.3, 1.0], phase: 1, key: 'mrna' });
+  // 자리: A(들어오는 자리), P(펩타이드가 붙어 있는 자리)
+  const A = new THREE.Vector3(0.65, 0.15, ZF); const Pp = new THREE.Vector3(-0.65, 0.15, ZF);
+  // tRNA(아미노산을 실어 온다)
+  function trna(color) { const q = new THREE.Group(); const s1 = rod(0.12, 1.0, '#c9a0e0'); s1.position.set(0, 0.5, 0); const s2 = rod(0.1, 0.55, '#c9a0e0'); s2.rotation.z = Math.PI / 2; s2.position.set(0.25, 1.0, 0); const aa = ball(0.2, color); aa.position.set(0.55, 1.05, 0); q.add(s1, s2, aa); q.userData.aa = aa; return q; }
+  const tin = part(new THREE.Group(), 2); g.add(tin); const T1 = trna('#f2994a'); tin.add(T1);
+  const tP = part(new THREE.Group(), 3); g.add(tP); const T2 = trna('#9bd06a'); T2.position.copy(Pp); tP.add(T2);
+  L.push({ text: 'tRNA + 아미노산', at: [3.2, 3.2, 0.8], phase: 2, key: 'trna' }, { text: 'A 자리', at: [1.4, -0.6, ZF + 0.3], phase: 2, cls: 'small' });
+  // 자라는 펩타이드 사슬(50S 위로 빠져나온다)
+  const pep = part(new THREE.Group(), 3); g.add(pep); const chain = [];
+  for (let i = 0; i < 14; i += 1) { const b = ball(0.17, ['#f2994a', '#9bd06a', '#e07ad0', '#6ac0e0'][i % 4]); b.visible = false; pep.add(b); chain.push(b); }
+  L.push({ text: '자라는 단백질(펩타이드)', at: [-2.6, 3.6, 0.6], phase: 3, key: 'pep' });
+  // 약물: 30S에 붙어 A 자리를 막는다
+  const drugM = part(new THREE.Group(), 4, { only: 'drug' }); const dm = ball(0.32, C.drug); dm.position.set(0.65, -0.35, ZF + 0.15); drugM.add(dm); g.add(drugM);
+  const dpool = pool(g, 16, 0.14, C.drug);
+  L.push({ text: `${p.drugName}: 30S에 붙음`, at: [2.6, -2.4, 1.4], phase: 4, only: 'drug', cls: 'drug' }, { text: 'tRNA가 A 자리에 붙지 못함', at: [3.6, 2.2, 1.4], phase: 5, only: 'drug', cls: 'drug' }, { text: '단백질 합성 감소 → 세균 증식 억제(정균)', at: [-2.6, 4.4, 0.6], phase: 6, only: 'drug', cls: 'drug' });
+  let t = 0; let n = 4; let dacc = 0;
+  const vals = { length: 4 };
+  const focus = { all: () => [rib, mrna, tin, pep], ribosome: () => [rib], mrna: () => [rib, mrna], trna: () => [rib, tin, tP], pep: () => [rib, pep, tP], drug: () => [rib, drugM, tin] };
+  return {
+    group: g, labels: L, focus, vals,
+    update(dt, s) {
+      t += dt;
+      const blocked = s.drug && s.phase >= 4;
+      // mRNA는 한 칸씩 흐른다(정상 번역일 때만)
+      const shift = s.phase >= 3 && !blocked ? (t * 0.45) % 1 : 0;
+      beads.forEach((b, i) => b.position.set(-5.2 + (i - shift) * 0.36, -0.05, ZF));
+      // tRNA 들어오기: 정상이면 A 자리에 들어가 자리 잡고, 약물이면 가까이 왔다가 튕겨 나간다
+      const k = (t * 0.45) % 1;
+      const from = new THREE.Vector3(3.6, 2.6, ZF + 0.4);
+      if (s.phase >= 2) {
+        if (!blocked) T1.position.lerpVectors(from, A, smooth(Math.min(1, k * 1.6)));
+        else { const kk = Math.min(1, k * 1.6); const near = A.clone().add(new THREE.Vector3(0.9, 0.7, 0.4)); T1.position.lerpVectors(from, near, kk < 0.6 ? smooth(kk / 0.6) : 1 - smooth((kk - 0.6) / 0.4)); }
+      }
+      // 펩타이드: 정상이면 주기마다 한 알씩 늘어난다. 약물이면 멈춘다.
+      if (s.phase >= 3 && !blocked) { n = 4 + Math.floor((t * 0.45) % 10); }
+      vals.length = n;
+      chain.forEach((b, i) => { b.visible = s.phase >= 3 && i < n; b.position.set(-0.65 + 0.15 - Math.sin(i * 0.7) * 0.4, 1.35 + i * 0.3, ZF + 0.1 + Math.cos(i * 0.7) * 0.2); });
+      dm.scale.setScalar(0.32 + (blocked ? 0.04 * Math.sin(t * 5) : 0));
+      if (s.drug && s.phase >= 4) { dacc += dt * 1.2; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(5 + Math.random(), -2.5 + Math.random(), 1), dm.position.clone(), 1.8); } }
+      dpool.tick(dt);
+    },
+    reset() { dpool.clear(); n = 4; },
   };
 }
 
@@ -316,7 +417,7 @@ function organsKit(P) {
   };
 }
 
-const KITS = { gpcr: gpcrKit, transporter: transporterKit, wall: wallKit, organs: organsKit };
+const KITS = { gpcr: gpcrKit, transporter: transporterKit, wall: wallKit, organs: organsKit, ribosome: ribosomeKit };
 
 export function createMolecularStage({ scene, camera, container, loader, log = () => {} }) {
   const root = new THREE.Group(); root.name = 'mechanism-stage'; root.position.set(60, 0, 0); root.visible = false; scene.add(root);

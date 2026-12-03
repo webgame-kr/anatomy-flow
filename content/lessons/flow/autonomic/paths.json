@@ -372,7 +372,7 @@
   },
   {
    "path_id": "p.autonomic.9",
-   "name_ko": "감소 → 첫 투여 실신",
+   "name_ko": "감소 → 배뇨근",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -382,50 +382,6 @@
       0.0,
       0.15,
       0.0958
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/veinmedia",
-     "position": [
-      0.0,
-      0.0,
-      -2.1945
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.autonomic.10",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "첫 투여 실신",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.autonomic.10"
-    }
-   ]
-  },
-  {
-   "path_id": "p.autonomic.10",
-   "name_ko": "첫 투여 실신 → 배뇨근",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/veinmedia",
-     "position": [
-      0.0,
-      0.0,
-      -2.1945
      ]
     },
     {
@@ -441,7 +397,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.11",
+     "checkpoint_id": "cp.autonomic.10",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "배뇨근",
@@ -454,12 +410,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.11"
+     "to": "p.autonomic.10"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.11",
+   "path_id": "p.autonomic.10",
    "name_ko": "배뇨근 → 천식",
    "curve_type": "catmull_rom",
    "points": [
@@ -485,7 +441,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.12",
+     "checkpoint_id": "cp.autonomic.11",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "천식",
@@ -498,12 +454,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.12"
+     "to": "p.autonomic.11"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.12",
+   "path_id": "p.autonomic.11",
    "name_ko": "천식 → 증가",
    "curve_type": "catmull_rom",
    "points": [
@@ -529,7 +485,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.13",
+     "checkpoint_id": "cp.autonomic.12",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "증가",
@@ -542,12 +498,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.13"
+     "to": "p.autonomic.12"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.13",
+   "path_id": "p.autonomic.12",
    "name_ko": "증가 → 소변 정체",
    "curve_type": "catmull_rom",
    "points": [
@@ -573,7 +529,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.14",
+     "checkpoint_id": "cp.autonomic.13",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "소변 정체",
@@ -586,12 +542,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.14"
+     "to": "p.autonomic.13"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.14",
+   "path_id": "p.autonomic.13",
    "name_ko": "소변 정체 → 아세틸콜린에스터분해효소",
    "curve_type": "catmull_rom",
    "points": [
@@ -617,7 +573,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.15",
+     "checkpoint_id": "cp.autonomic.14",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "아세틸콜린에스터분해효소",
@@ -630,12 +586,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.15"
+     "to": "p.autonomic.14"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.15",
+   "path_id": "p.autonomic.14",
    "name_ko": "아세틸콜린에스터분해효소 → 분해 효소가 묶여 ACh가 남는다",
    "curve_type": "catmull_rom",
    "points": [
@@ -661,10 +617,54 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.16",
+     "checkpoint_id": "cp.autonomic.15",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "분해 효소가 묶여 ACh가 남는다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.autonomic.15"
+    }
+   ]
+  },
+  {
+   "path_id": "p.autonomic.15",
+   "name_ko": "분해 효소가 묶여 ACh가 남는다 → 첫 투여 실신",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-acetylcholinesterase/molacetylcholinesteraseligands",
+     "position": [
+      0.0364,
+      -1.5597,
+      0.6529
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/veinmedia",
+     "position": [
+      0.0,
+      0.0,
+      -2.1945
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.autonomic.16",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "첫 투여 실신",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -680,16 +680,16 @@
   },
   {
    "path_id": "p.autonomic.16",
-   "name_ko": "분해 효소가 묶여 ACh가 남는다 → 의식과 통증은 그대로",
+   "name_ko": "첫 투여 실신 → 의식과 통증은 그대로",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-mol-acetylcholinesterase/molacetylcholinesteraseligands",
+     "object_id": "micro-fu-vessel-walls/veinmedia",
      "position": [
-      0.0364,
-      -1.5597,
-      0.6529
+      0.0,
+      0.0,
+      -2.1945
      ]
     },
     {

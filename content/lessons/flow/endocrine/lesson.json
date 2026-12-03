@@ -287,8 +287,8 @@
     "간의 포도당 생성 억제 | 인슐린 민감성 증가 | 장의 포도당 흡수 조금 감소",
     "metformin 기전"
    ],
-   "prompt": "[간에서 작용하는 약 1/2] metformin이 혈당을 낮추는 방법을 모두 고르세요.",
-   "reason_prompt": "[간에서 작용하는 약 1/2] 2형 당뇨병 초기 치료약인 biguanide 계열의 작용은?",
+   "prompt": "[간에서 작용하는 약 1/1] metformin이 혈당을 낮추는 방법을 모두 고르세요.",
+   "reason_prompt": "[간에서 작용하는 약 1/1] 2형 당뇨병 초기 치료약인 biguanide 계열의 작용은?",
    "explanation": "metformin은 간의 포도당 생성을 억제하고, 근육·지방의 인슐린 민감성을 높이며, 장의 포도당 흡수를 조금 줄인다. 인슐린 분비를 늘리지 않아 단독으로는 저혈당 위험이 크지 않다.",
    "hint": "간이 핵심",
    "anatomical_id": "cell.hepatocyte.nucleus",
@@ -339,59 +339,6 @@
   },
   {
    "node_id": "n.endocrine.7",
-   "name_ko": "조영제 검사 당일까지 계속 먹는다",
-   "name_en": "조영제 검사 당일까지 계속 먹는다",
-   "accepted_answers": [
-    "촬영 당일 아침까지 평소처럼 먹게 한다",
-    "조영제 검사 당일까지 계속 먹는다"
-   ],
-   "prompt": "[간에서 작용하는 약 2/2 · 잘못된 수행 찾기] metformin을 먹는 환자의 요오드 조영제 CT 검사 준비에서 잘못된 것은?",
-   "reason_prompt": "[간에서 작용하는 약 2/2 · 잘못된 수행 찾기] 젖산산증 위험을 높이는 metformin 관리는?",
-   "explanation": "요오드 조영제는 콩팥 기능상실을 일으킬 수 있고, metformin은 콩팥으로 그대로 배설되므로 독성이 쌓여 젖산산증이 생길 수 있다. 촬영 1~2일 전에 복용을 멈춘다.",
-   "hint": "콩팥으로 나간다",
-   "anatomical_id": "cell.hepatocyte.mitochondria",
-   "checkpoint_id": "cp.endocrine.7",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P5 p49"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "metformin"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "촬영 당일 아침까지 평소처럼 먹게 한다",
-      "correct": true,
-      "why": "잘못이다. 1~2일 전에 멈춘다."
-     },
-     {
-      "text": "콩팥 기능을 확인한다",
-      "correct": false,
-      "why": "맞는 관리다."
-     },
-     {
-      "text": "젖산산증 증상을 알려 준다",
-      "correct": false,
-      "why": "맞는 교육이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.endocrine.8",
    "name_ko": "세관의 포도당 재흡수",
    "name_en": "세관의 포도당 재흡수",
    "accepted_answers": [
@@ -403,7 +350,7 @@
    "explanation": "SGLT2는 세뇨관에서 포도당을 다시 흡수하는 운반체로 콩팥 포도당 재흡수의 90%를 맡는다. 이를 막으면 포도당이 소변으로 나가 혈당과 체중이 줄고, 생식기 감염·다뇨가 생길 수 있다.",
    "hint": "세관 상피의 솔가장자리",
    "anatomical_id": "cell.proximal_tubule.microvilli",
-   "checkpoint_id": "cp.endocrine.8",
+   "checkpoint_id": "cp.endocrine.7",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -449,7 +396,7 @@
    }
   },
   {
-   "node_id": "n.endocrine.9",
+   "node_id": "n.endocrine.8",
    "name_ko": "dpp-4",
    "name_en": "dipeptidyl peptidase 4",
    "accepted_answers": [
@@ -466,7 +413,7 @@
    "explanation": "sitagliptin은 인크레틴을 비활성화하는 DPP-4를 억제한다. 고혈당일 때만 인슐린 분비가 늘고 혈당이 정상에 가까우면 줄어든다. GLP-1 작용제는 DPP-4에 분해되지 않는 인크레틴 유사체다.",
    "hint": "D...",
    "anatomical_id": "fu.villus.lumen",
-   "checkpoint_id": "cp.endocrine.9",
+   "checkpoint_id": "cp.endocrine.8",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -491,7 +438,7 @@
    }
   },
   {
-   "node_id": "n.endocrine.10",
+   "node_id": "n.endocrine.9",
    "name_ko": "탄수화물 흡수 지연",
    "name_en": "탄수화물 흡수 지연",
    "accepted_answers": [
@@ -503,7 +450,7 @@
    "explanation": "acarbose는 장 미세융모의 알파 포도당 분해효소를 막아 탄수화물을 단당류로 나누는 것을 늦춘다. 흡수되지 않은 탄수화물이 대장에서 세균에 발효되어 고창·경련·설사가 생긴다. 흡수율이 낮아 전신 영향은 작다.",
    "hint": "대장까지 내려간다",
    "anatomical_id": "fu.villus.lumen",
-   "checkpoint_id": "cp.endocrine.10",
+   "checkpoint_id": "cp.endocrine.9",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -544,71 +491,18 @@
    }
   },
   {
-   "node_id": "n.endocrine.11",
-   "name_ko": "아침 식사와 함께 먹는다",
-   "name_en": "아침 식사와 함께 먹는다",
-   "accepted_answers": [
-    "아침 식사와 함께 먹게 한다",
-    "아침 식사와 함께 먹는다"
-   ],
-   "prompt": "[갑상샘 호르몬 보충 1/2 · 잘못된 수행 찾기] levothyroxine 복용 교육에서 잘못된 것은?",
-   "reason_prompt": "[갑상샘 호르몬 보충 1/2 · 잘못된 수행 찾기] 경구 levothyroxine의 흡수를 줄이는 복용법은?",
-   "explanation": "음식은 경구 levothyroxine의 흡수를 줄인다. 아침 공복에, 아침 식사 30분~1시간 전에 먹는다. 치료 범위가 좁아 혈장 농도를 엄격히 맞춘다.",
-   "hint": "공복",
-   "anatomical_id": "fu.thyroid_follicles.colloid_0",
-   "checkpoint_id": "cp.endocrine.11",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P5 p62"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "levothyroxine"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "아침 식사와 함께 먹게 한다",
-      "correct": true,
-      "why": "잘못이다. 음식이 흡수를 줄인다."
-     },
-     {
-      "text": "아침 공복에 먹게 한다",
-      "correct": false,
-      "why": "맞는 교육이다."
-     },
-     {
-      "text": "평생 하루 한 번 먹을 수 있다고 알린다",
-      "correct": false,
-      "why": "반감기가 길어 맞는 설명이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.endocrine.12",
+   "node_id": "n.endocrine.10",
    "name_ko": "반감기가 길어서",
    "name_en": "반감기가 길어서",
    "accepted_answers": [
     "반감기가 길어서"
    ],
-   "prompt": "[갑상샘 호르몬 보충 2/2 · 원인 추론] levothyroxine을 시작하거나 용량을 바꾼 뒤 효과가 완전히 나타나기까지 약 1개월이 걸리는 까닭은?",
-   "reason_prompt": "[갑상샘 호르몬 보충 2/2 · 원인 추론] levothyroxine을 하루 한 번만 먹어도 농도가 일정한 까닭과 같은 성질은?",
+   "prompt": "[갑상샘 호르몬 보충 1/1 · 원인 추론] levothyroxine을 시작하거나 용량을 바꾼 뒤 효과가 완전히 나타나기까지 약 1개월이 걸리는 까닭은?",
+   "reason_prompt": "[갑상샘 호르몬 보충 1/1 · 원인 추론] levothyroxine을 하루 한 번만 먹어도 농도가 일정한 까닭과 같은 성질은?",
    "explanation": "levothyroxine은 반감기가 약 7일로 길다. 정상 상태에 이르는 데 반감기 네 번, 약 1개월이 걸린다. 같은 성질 덕분에 하루 한 번으로 농도가 일정하다.",
    "hint": "반감기 네 번",
    "anatomical_id": "fu.thyroid_follicles.capillaries",
-   "checkpoint_id": "cp.endocrine.12",
+   "checkpoint_id": "cp.endocrine.10",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -650,7 +544,7 @@
    }
   },
   {
-   "node_id": "n.endocrine.13",
+   "node_id": "n.endocrine.11",
    "name_ko": "METHIMAZOLE",
    "name_en": "methimazole",
    "accepted_answers": [
@@ -662,7 +556,7 @@
    "explanation": "methimazole은 과산화효소를 막아 요오드의 산화와 결합을 억제해 호르몬 합성을 막는다. 이미 만들어진 호르몬은 없애지 못한다. 가장 심각한 유해효과는 무과립구증이며, 생기면 중단한다.",
    "hint": "새로 만드는 것만 막는다",
    "anatomical_id": "fu.thyroid_follicles.colloid_1",
-   "checkpoint_id": "cp.endocrine.13",
+   "checkpoint_id": "cp.endocrine.11",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -709,7 +603,7 @@
    }
   },
   {
-   "node_id": "n.endocrine.14",
+   "node_id": "n.endocrine.12",
    "name_ko": "증상을 빨리 억제한다",
    "name_en": "증상을 빨리 억제한다",
    "accepted_answers": [
@@ -721,7 +615,7 @@
    "explanation": "베타 차단제는 T₄·T₃ 농도를 낮추지 않지만 빈맥 같은 증상을 빠르게 억제한다. 갑상샘 중독 위기에도 효과가 있다. 천식·심부전이 있으면 금기다.",
    "hint": "호르몬이 아니라 증상",
    "anatomical_id": "fu.thyroid_follicles.capillaries",
-   "checkpoint_id": "cp.endocrine.14",
+   "checkpoint_id": "cp.endocrine.12",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -757,6 +651,112 @@
       "text": "갑상샘 조직을 줄여서",
       "correct": false,
       "why": "방사성 요오드의 작용이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.13",
+   "name_ko": "조영제 검사 당일까지 계속 먹는다",
+   "name_en": "조영제 검사 당일까지 계속 먹는다",
+   "accepted_answers": [
+    "촬영 당일 아침까지 평소처럼 먹게 한다",
+    "조영제 검사 당일까지 계속 먹는다"
+   ],
+   "prompt": "[간호 판단(기전과 별개) 1/2 · 잘못된 수행 찾기] metformin을 먹는 환자의 요오드 조영제 CT 검사 준비에서 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 1/2 · 잘못된 수행 찾기] 젖산산증 위험을 높이는 metformin 관리는?",
+   "explanation": "요오드 조영제는 콩팥 기능상실을 일으킬 수 있고, metformin은 콩팥으로 그대로 배설되므로 독성이 쌓여 젖산산증이 생길 수 있다. 촬영 1~2일 전에 복용을 멈춘다.",
+   "hint": "콩팥으로 나간다",
+   "anatomical_id": "cell.hepatocyte.mitochondria",
+   "checkpoint_id": "cp.endocrine.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p49"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "metformin"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "촬영 당일 아침까지 평소처럼 먹게 한다",
+      "correct": true,
+      "why": "잘못이다. 1~2일 전에 멈춘다."
+     },
+     {
+      "text": "콩팥 기능을 확인한다",
+      "correct": false,
+      "why": "맞는 관리다."
+     },
+     {
+      "text": "젖산산증 증상을 알려 준다",
+      "correct": false,
+      "why": "맞는 교육이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.endocrine.14",
+   "name_ko": "아침 식사와 함께 먹는다",
+   "name_en": "아침 식사와 함께 먹는다",
+   "accepted_answers": [
+    "아침 식사와 함께 먹게 한다",
+    "아침 식사와 함께 먹는다"
+   ],
+   "prompt": "[간호 판단(기전과 별개) 2/2 · 잘못된 수행 찾기] levothyroxine 복용 교육에서 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 2/2 · 잘못된 수행 찾기] 경구 levothyroxine의 흡수를 줄이는 복용법은?",
+   "explanation": "음식은 경구 levothyroxine의 흡수를 줄인다. 아침 공복에, 아침 식사 30분~1시간 전에 먹는다. 치료 범위가 좁아 혈장 농도를 엄격히 맞춘다.",
+   "hint": "공복",
+   "anatomical_id": "fu.thyroid_follicles.colloid_0",
+   "checkpoint_id": "cp.endocrine.14",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p62"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "levothyroxine"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "아침 식사와 함께 먹게 한다",
+      "correct": true,
+      "why": "잘못이다. 음식이 흡수를 줄인다."
+     },
+     {
+      "text": "아침 공복에 먹게 한다",
+      "correct": false,
+      "why": "맞는 교육이다."
+     },
+     {
+      "text": "평생 하루 한 번 먹을 수 있다고 알린다",
+      "correct": false,
+      "why": "반감기가 길어 맞는 설명이다."
      }
     ]
    }

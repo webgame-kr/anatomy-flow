@@ -79,7 +79,6 @@ LESSONS = [
         ops=[base, causal([('alpha1_vessel', 1)], 'ans', 'core')], hide=['systemic_vascular_resistance', 'mean_arterial_pressure'], ref=['R.P7 p36', 'R.PA p2'], question=typing('direction')),
    old(A, 6, q='[되먹임 예측] 이렇게 혈압이 오르면 압력수용기 반사로 심박수는?', r='[되먹임 예측] 높아진 혈압을 감지한 반사가 심박수를 바꾸는 방향은?', t=HRT_T, fx=PULSE,
        ops=[{'op': 'scenario_start', 'scenario_id': 'sc.bp_rise'}, {'op': 'feedback_step', 'loop_id': 'fb.baroreflex'}], hide=['heart_rate']),
-   old(A, 14, q='[잘못된 수행 찾기] 반대로 알파1을 막는 prazosin을 처음 먹는 환자 교육에서 잘못된 것은?'),
   ]),
   ('부교감 → 방광·기도', [
    old(A, 7, q='[구조 찾기] 무스카린 작용제 bethanechol이 수축시켜 소변 정체를 푸는 방광 근육을 3D에서 누르거나 이름을 쓰세요.'),
@@ -99,8 +98,8 @@ LESSONS = [
         r='수용체에 붙었던 아세틸콜린이 치워지는 단계에서 일하는 효소는?', e='아세틸콜린에스터분해효소(콜린에스터분해효소)가 아세틸콜린을 분해해 전달을 끝낸다. 이 효소를 막는 약은 아세틸콜린을 오래 남긴다.', h='콜린 + 분해',
         t='mol.acetylcholinesterase.surface', v={'drug': '없음'}, fx=[('fade', 'mol.acetylcholinesterase.surface', 0.35)], ref=['R.P7 p26'], question=typing('structure')),
    old(A, 11, q='[원인 추론] neostigmine이 이 효소를 붙잡아 두면 중증 근무력증 환자의 근력이 좋아지는 까닭은?'),
-   old(A, 12),
   ]),
+  ('간호 판단(기전과 별개)', [old(A, 14, q='[잘못된 수행 찾기] 알파1을 막는 prazosin을 처음 먹는 환자 교육에서 잘못된 것은?'), old(A, 12)]),
  ], physiology=AUTO_PHYS, vars={'drug': '없음'}, labels={'drug': '지금 약물'},
     goal='약이 붙는 수용체에서 출발해 세포·장기·전신 반응까지 한 줄로 따라가며, 같은 수용체가 다른 장기에 있을 때 생기는 일을 추론한다.',
     limits=OLD[A]['limits'] + ' 생리 모델은 약물마다 기준 상태에서 다시 시작하는 교육용 방향 모델이며 용량·수치를 계산하지 않는다.'),
@@ -113,7 +112,6 @@ LESSONS = [
    dict(a=DEC, q='[방향 예측] 심박수·수축력이 줄어 심박출량이 줄면 평균동맥압은?', r='[방향 예측] 심장이 내보내는 양이 줄 때 혈압은?', e='심박출량이 줄면 혈압이 내려간다. β 차단제가 혈압을 낮추는 첫 번째 길이다.', h='기본변수 하나가 줄었다',
         t=HRT_T, v={'drug': 'β차단제(심장)'}, fx=PULSE, ops=[base, causal([('beta1_heart', -1)], 'ans', 'core')], hide=['cardiac_output', 'mean_arterial_pressure'], ref=['R.P9 p4', 'R.P9 p18'], question=typing('direction')),
    old(H, 2, q='[다른 길] β 차단제가 콩팥의 β₁ 수용체도 막으면 분비가 줄어드는 효소는?'),
-   old(H, 13, q='[잘못된 수행 찾기] 이렇게 심장을 누르던 β 차단제에 대한 환자 교육에서 잘못된 것은?'),
   ]),
   ('ACE 억제제·ARB', [
    old(H, 3),
@@ -130,6 +128,7 @@ LESSONS = [
    old(H, 6, q='[방향 예측] 마지막 자리 집합관: 알도스테론 길항제(spironolactone)를 쓰면 혈중 칼륨은?'),
   ]),
   ('칼슘통로차단제', [old(H, 9), old(H, 10, ops=[{'op': 'scenario_start', 'scenario_id': 'sc.bp_drop'}, {'op': 'feedback_step', 'loop_id': 'fb.baroreflex'}], hide=['heart_rate']), old(H, 11)]),
+  ('간호 판단(기전과 별개)', [old(H, 13, q='[잘못된 수행 찾기] β 차단제를 먹는 환자 교육에서 잘못된 것은?')]),
  ], goal='약물마다 작용 부위에서 출발해 심박출량·혈액량·저항 가운데 무엇이 바뀌어 혈압이 내려가는지, 그 뒤 반사와 간호 판단까지 따라간다.'),
 
  # ------------------------------------------------------------------ 약동학·약력학 (R.P1)
@@ -151,8 +150,8 @@ LESSONS = [
   ('항정신병약', [old('rx.cns', 7), old('rx.cns', 8, q='[비교] 이 수용체가 오래 막혀 생기는 추체외로 증상 가운데 되돌릴 수 없는 것은?')]),
   ('파킨슨병 약', [old('rx.cns', 11)]),
   ('항뇌전증약', [old('rx.cns', 10)]),
-  ('알츠하이머병 약', [old('rx.cns', 12)]),
-  ('진통제', [old('rx.cns', 13), old('rx.cns', 14)]),
+  ('진통제', [old('rx.cns', 13)]),
+  ('간호 판단(기전과 별개)', [old('rx.cns', 12), old('rx.cns', 14)]),
  ], goal='약이 막거나 늘리는 자리(통로·수용체·재흡수·분해·혈액뇌장벽)에서 출발해 신경 신호가 어떻게 바뀌고 어떤 효과와 위험이 생기는지 따라간다.'),
 
  # ------------------------------------------------------------------ 심혈관계 약물 (R.P9, R.P10)
@@ -164,31 +163,34 @@ LESSONS = [
         h='칼슘은 수축의 신호', t='tis.cardiac_muscle.capillaries', v={'drug': 'digoxin'}, fx=PULSE, ref=['R.P10 p19', 'R.P10 p20'], question=typing('direction')),
    old('rx.cardiovascular', 5, q='[방향 예측] 같은 효소 자리에서 칼륨과 경쟁합니다. 혈중 칼륨이 낮아지면 digoxin 독성 위험은?'),
   ]),
-  ('심부전 약', [old('rx.cardiovascular', 6), old('rx.cardiovascular', 7)]),
-  ('질산염', [old('rx.cardiovascular', 1, v={'drug': 'nitroglycerin'}), old('rx.cardiovascular', 2), old('rx.cardiovascular', 3)]),
+  ('심부전 약', [old('rx.cardiovascular', 7)]),
+  ('질산염', [old('rx.cardiovascular', 1, v={'drug': 'nitroglycerin'}), old('rx.cardiovascular', 2)]),
   ('스타틴', [old('rx.cardiovascular', 8), old('rx.cardiovascular', 9, q='[원인 추론] 간에서 이 효소가 막히면 혈중 LDL이 내려가는 까닭은?')]),
   ('항혈소판제', [old('rx.cardiovascular', 11), old('rx.cardiovascular', 12), old('rx.cardiovascular', 13)]),
-  ('항응고제', [old('rx.cardiovascular', 14), old('rx.cardiovascular', 15)]),
+  ('항응고제', [old('rx.cardiovascular', 14)]),
+  ('간호 판단(기전과 별개)', [old('rx.cardiovascular', 6), old('rx.cardiovascular', 3), old('rx.cardiovascular', 15)]),
  ], goal='약이 작용하는 효소·통로·혈관에서 출발해 심근 수축력·전부하·콜레스테롤·혈전이 어떻게 바뀌는지, 그 결과 살필 것까지 따라간다.'),
 
  # ------------------------------------------------------------------ 호흡기·위장관 약물 (R.P6)
  lesson('rx.respiratory_gi', [
   ('알레르기', [old('rx.respiratory_gi', 0), old('rx.respiratory_gi', 1)]),
-  ('천식: 기관지 수축', [old('rx.respiratory_gi', 2), old('rx.respiratory_gi', 3), old('rx.respiratory_gi', 4), old('rx.respiratory_gi', 5), old('rx.respiratory_gi', 6)]),
+  ('천식: 기관지 수축', [old('rx.respiratory_gi', 2), old('rx.respiratory_gi', 3), old('rx.respiratory_gi', 4), old('rx.respiratory_gi', 6)]),
   ('천식: 기도 염증', [old('rx.respiratory_gi', 7), old('rx.respiratory_gi', 9)]),
   ('위산', [old('rx.respiratory_gi', 11), old('rx.respiratory_gi', 12, q='[다음 단계] 같은 세포 안에서 위산 분비의 마지막 단계를 PPI가 비가역적으로 막는 효소는?'), old('rx.respiratory_gi', 13)]),
   ('구토', [old('rx.respiratory_gi', 15)]),
+  ('간호 판단(기전과 별개)', [old('rx.respiratory_gi', 5)]),
  ], goal='매개물질·수용체·효소에서 출발해 기관지 평활근·기도 염증·위산 분비가 어떻게 바뀌는지 따라가고, 언제 어떤 약을 쓰는지 판단한다.'),
 
  # ------------------------------------------------------------------ 내분비 약물 (R.P5)
  lesson('rx.endocrine', [
   ('인슐린 분비', [old('rx.endocrine', 0), old('rx.endocrine', 1), old('rx.endocrine', 8), old('rx.endocrine', 2)]),
   ('인슐린 작용', [old('rx.endocrine', 3)]),
-  ('간에서 작용하는 약', [old('rx.endocrine', 5), old('rx.endocrine', 6)]),
+  ('간에서 작용하는 약', [old('rx.endocrine', 5)]),
   ('콩팥에서 작용하는 약', [old('rx.endocrine', 7)]),
   ('장에서 작용하는 약', [old('rx.endocrine', 9), old('rx.endocrine', 11)]),
-  ('갑상샘 호르몬 보충', [old('rx.endocrine', 12), old('rx.endocrine', 13)]),
+  ('갑상샘 호르몬 보충', [old('rx.endocrine', 13)]),
   ('갑상샘 항진 치료', [old('rx.endocrine', 14), old('rx.endocrine', 15)]),
+  ('간호 판단(기전과 별개)', [old('rx.endocrine', 6), old('rx.endocrine', 12)]),
  ], goal='혈당 약을 췌장 → 표적세포 → 간 → 콩팥 → 장의 작용 자리 순서로, 갑상샘 약을 호르몬 보충과 생성 억제로 따라가며 효과와 살필 것을 설명한다.'),
 
  # ------------------------------------------------------------------ 항암제 (R.P5)
@@ -206,11 +208,14 @@ LESSONS = [
  # ------------------------------------------------------------------ 항균제 (R.P13)
  lesson('rx.antimicrobial', [
   ('왜 세균만', [old('rx.antimicrobial', 0)]),
-  ('β-lactam', [old('rx.antimicrobial', 1), old('rx.antimicrobial', 2), old('rx.antimicrobial', 5), old('rx.antimicrobial', 3)]),
-  ('단백질 합성 억제제', [old('rx.antimicrobial', 6), old('rx.antimicrobial', 8), old('rx.antimicrobial', 7)]),
+  # STEP 08 REBUILD: 한 사슬에 한 기전만. 알레르기·복용 교육 같은 간호 문제는 기전 사슬에서 빼 마지막 '간호 판단' 묶음으로 옮겼다(문제·정답은 그대로).
+  ('β-lactam', [old('rx.antimicrobial', 1)]),
+  ('vancomycin', [old('rx.antimicrobial', 5)]),
+  ('단백질 합성 억제제', [old('rx.antimicrobial', 6), old('rx.antimicrobial', 8)]),
   ('엽산 합성 억제제', [old('rx.antimicrobial', 10)]),
   ('DNA 복제 억제제', [old('rx.antimicrobial', 11)]),
   ('혐기균', [old('rx.antimicrobial', 12)]),
-  ('내성', [old('rx.antimicrobial', 13), old('rx.antimicrobial', 14)]),
+  ('내성', [old('rx.antimicrobial', 2), old('rx.antimicrobial', 13), old('rx.antimicrobial', 14)]),
+  ('간호 판단(기전과 별개)', [old('rx.antimicrobial', 3), old('rx.antimicrobial', 7)]),
  ], goal='세균에만 있는 표적(세포벽·70S 리보솜·엽산 합성·DNA 복제 효소)에서 출발해 약이 세균을 멈추는 길과 내성이 생기는 까닭을 따라간다.'),
 ]

@@ -92,9 +92,9 @@ check('영문 대소문자', mechanism.check('CAMP', ['cAMP']))
 
 # 6) 콘텐츠 형식
 index = load_json('content/mechanisms/index.json')
-check('대표 콘텐츠 4개', len(index['mechanisms']) == 4)
+check('대표 콘텐츠 6개', len(index['mechanisms']) == 6)
 SCALES = ['BODY', 'ORGAN', 'TISSUE', 'CELL', 'MEMBRANE', 'RECEPTOR', 'MOLECULE']
-KITS = ['gpcr', 'transporter', 'wall', 'organs']
+KITS = ['gpcr', 'transporter', 'wall', 'organs', 'ribosome']
 for item in index['mechanisms']:
     doc = load_json('content/mechanisms/' + item['mechanism_id'] + '.json')
     mid = doc['mechanism_id']
@@ -155,6 +155,77 @@ for item in index['mechanisms']:
     text = open(os.path.join(ROOT, 'content/mechanisms/' + item['mechanism_id'] + '.json'), 'r', encoding='utf-8').read()
     check(item['mechanism_id'] + ' 용량 단위 없음', (' mg' not in text) and ('mg/' not in text))
     check(item['mechanism_id'] + ' 상품명 없음', ('Lasix' not in text) and ('Aldactone' not in text) and ('Diamox' not in text))
+
+
+# 8) STEP 08 REBUILD: 한 FLOW에 한 기전, 간호 문제 분리, 계층 탐색
+import copy  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'content', 'pharm'))
+import mechanism_registry as REG  # noqa: E402
+docs = [load_json('content/mechanisms/' + it['mechanism_id'] + '.json') for it in index['mechanisms']]
+check('기전 혼합 검사기: 생성된 FLOW 통과', REG.validate(docs) == [], REG.validate(docs))
+by = {d['mechanism_id']: d for d in docs}
+lac, van, tet = by['beta_lactam'], by['vancomycin'], by['tetracycline']
+check('β-lactam 11단계', len(lac['steps']) == 11, len(lac['steps']))
+check('β-lactam 타이핑은 펩티도글리칸·교차결합·PBP·방향에서만', sorted(s['key'] for s in lac['steps'] if s.get('checkpoint')) == ['crosslink', 'direction', 'pbp', 'peptidoglycan'])
+for d in (lac, van, tet):
+    t = json.dumps(d['steps'], ensure_ascii=False)
+    check(d['mechanism_id'] + ' FLOW에 알레르기 문제 없음', '알레르기' not in t and '과민' not in t)
+check('vancomycin 표적 = 전구체(PBP 아님)', van['primary_target'] == 'tgt.wall_precursor')
+check('vancomycin 무대 모드 vanco', all(s['view']['stage']['params'].get('mode') == 'vanco' for s in van['steps'] if 'stage' in s['view']))
+check('tetracycline 표적 = 30S', tet['primary_target'] == 'tgt.ribosome_30s')
+check('D-Ala-D-Ala는 보충 표시', all(s.get('supplementary') for s in van['steps'] if 'D-Ala' in json.dumps(s, ensure_ascii=False) and not s.get('contrast')))
+# 일부러 섞은 문서는 잡아야 한다
+bad = copy.deepcopy(van)
+bad['steps'][3]['drug']['text'] = '반코마이신이 PBP에 결합해 효소를 막는다.'
+check('검사기: vancomycin에 PBP 결합 주장 → 실패', any('잘못된 기전 주장' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(lac)
+bad['steps'][5]['drug']['text'] += ' 페니실린 알레르기 환자를 확인한다.'
+check('검사기: β-lactam FLOW에 알레르기 → 실패', any('알레르기' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(tet)
+bad['steps'][1]['drug']['text'] = '30S와 PBP에 붙는다.'
+check('검사기: tetracycline에 PBP → 실패', any('PBP' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(lac)
+bad['steps'][7]['reason']['prompt'] = bad['steps'][7]['checkpoint']['prompt']
+check('검사기: 같은 문제에 타이핑+선택지 → 실패', any('함께' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(van)
+bad['steps'][1]['view']['stage']['params']['mode'] = 'lactam'
+check('검사기: vancomycin에 β-lactam 무대 → 실패', any('무대 모드' in e for e in REG.validate([bad])))
+# 약물 프로필 필수 칸
+NEED = ['drug_id', 'generic_name_en', 'name_ko', 'drug_class_ids', 'primary_target_ids', 'secondary_target_ids', 'receptor_subtypes', 'action_types', 'selectivity_profile',
+        'mechanism_ids', 'affected_anatomical_ids', 'affected_cell_types', 'direct_effects', 'downstream_effects', 'drug_specific_branches', 'evidence_refs', 'validation_status']
+for p in REG.PROFILES:
+    check(p['drug_id'] + ' 프로필 필수 칸', all(k in p for k in NEED), [k for k in NEED if k not in p])
+    check(p['drug_id'] + ' 상태 값', p['validation_status'] in REG.STATUSES)
+# 계층: 모든 FLOW가 약리 계층의 어느 모듈에 들어 있다
+hier = load_json('content/mechanisms/hierarchy.json')
+linked = set()
+for sub in hier['subjects']:
+    for ch in sub['chapters']:
+        for cat in ch['categories']:
+            for m in cat['modules']:
+                check(m['module_id'] + ' 상태 값', m['status'] in REG.STATUSES)
+                if sub['subject'] == 'pharmacology':
+                    linked.update(m['flows'])
+check('모든 FLOW가 약리 계층에 연결', linked == set(by), sorted(set(by) - linked))
+# QUIZ 분리: 항균제 퀴즈의 알레르기·복용 문제는 '간호 판단' 묶음에만
+lesson = load_json('content/lessons/flow/antimicrobial/lesson.json')
+def strings(o, out):
+    if isinstance(o, dict):
+        for v in o.values():
+            strings(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            strings(v, out)
+    elif isinstance(o, str) and o.startswith('['):
+        out.append(o)
+    return out
+
+
+qs = sorted(set(strings(lesson.get('nodes'), [])))
+allergy = [q for q in qs if '알레르기가 있는 환자' in q]
+check('항균제 QUIZ: 알레르기 문제 보존', len(allergy) == 1, allergy)
+check('항균제 QUIZ: 알레르기 문제는 간호 판단 묶음', all(q.startswith('[간호 판단') for q in allergy), allergy)
+check('항균제 QUIZ: β-lactam 묶음에 vancomycin 없음', not any(q.startswith('[β-lactam') and 'vancomycin' in q for q in qs))
 
 print('PASS {} / FAIL {}'.format(len(passed), len(failed)))
 for f in failed:

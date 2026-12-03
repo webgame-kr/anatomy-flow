@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "근거는 자료 별칭+쪽. 강의 원문 없음.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "mechanisms": [
+  {
+   "mechanism_id": "imm.type1_hypersensitivity",
+   "name_ko": "제I형(즉시형) 과민반응",
+   "linked_drug_topic": "페니실린 과민반응(QUIZ에서 분리 예정 FLOW)",
+   "evidence_refs": [
+    "R.M p34",
+    "R.M p35",
+    "R.M p36",
+    "R.P13 p22"
+   ],
+   "status": "SOURCE_REVIEWED",
+   "flow": null,
+   "note": "세포벽 FLOW와 섞지 않는다. 다음 단계에서 IgE·비만세포 단계로 별도 FLOW를 만든다(사용자 승인 후)."
+  },
+  {
+   "mechanism_id": "imm.hypersensitivity_types",
+   "name_ko": "과민반응 1~4형 구분",
+   "evidence_refs": [
+    "R.M p34",
+    "R.M p37",
+    "R.M p38",
+    "R.M p39"
+   ],
+   "status": "SOURCE_REVIEWED",
+   "flow": null
+  }
+ ]
+}

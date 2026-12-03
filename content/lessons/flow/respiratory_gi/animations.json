@@ -153,37 +153,6 @@
   },
   {
    "animation_id": "an.respiratory_gi.6.0.0",
-   "target_id": "micro-fu-bronchiole-wall/lamina_propria",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.respiratory_gi.7.0.0",
    "target_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
    "duration_ms": 1100,
    "loop": false,
@@ -214,7 +183,7 @@
    ]
   },
   {
-   "animation_id": "an.respiratory_gi.8.0.0",
+   "animation_id": "an.respiratory_gi.7.0.0",
    "target_id": "micro-fu-bronchiole-wall/lamina_propria",
    "duration_ms": 1100,
    "loop": false,
@@ -245,7 +214,7 @@
    ]
   },
   {
-   "animation_id": "an.respiratory_gi.9.0.0",
+   "animation_id": "an.respiratory_gi.8.0.0",
    "target_id": "micro-cell-eosinophil/celleosinophilgranules",
    "duration_ms": 1100,
    "loop": false,
@@ -276,7 +245,7 @@
    ]
   },
   {
-   "animation_id": "an.respiratory_gi.10.0.0",
+   "animation_id": "an.respiratory_gi.9.0.0",
    "target_id": "micro-cell-parietal/cellparietalmembrane",
    "duration_ms": 1100,
    "loop": false,
@@ -307,7 +276,7 @@
    ]
   },
   {
-   "animation_id": "an.respiratory_gi.11.0.0",
+   "animation_id": "an.respiratory_gi.10.0.0",
    "target_id": "micro-cell-parietal/cellparietalvesicles",
    "duration_ms": 1100,
    "loop": false,
@@ -338,7 +307,7 @@
    ]
   },
   {
-   "animation_id": "an.respiratory_gi.12.0.0",
+   "animation_id": "an.respiratory_gi.11.0.0",
    "target_id": "micro-fu-stomach-section/mucosa",
    "duration_ms": 1100,
    "loop": false,
@@ -369,8 +338,39 @@
    ]
   },
   {
-   "animation_id": "an.respiratory_gi.13.0.0",
+   "animation_id": "an.respiratory_gi.12.0.0",
    "target_id": "micro-fu-stomach-section/pyloric_sphincter",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.respiratory_gi.13.0.0",
+   "target_id": "micro-fu-bronchiole-wall/lamina_propria",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -490,7 +490,7 @@
   {
    "timeline_id": "tl.respiratory_gi.6",
    "blocking": true,
-   "name_ko": "LABA만 단독으로 쓴다",
+   "name_ko": "무스카린 수용체 차단",
    "steps": [
     {
      "type": "parallel",
@@ -507,7 +507,7 @@
   {
    "timeline_id": "tl.respiratory_gi.7",
    "blocking": true,
-   "name_ko": "무스카린 수용체 차단",
+   "name_ko": "효과가 느리다",
    "steps": [
     {
      "type": "parallel",
@@ -524,7 +524,7 @@
   {
    "timeline_id": "tl.respiratory_gi.8",
    "blocking": true,
-   "name_ko": "효과가 느리다",
+   "name_ko": "류코트리엔",
    "steps": [
     {
      "type": "parallel",
@@ -541,7 +541,7 @@
   {
    "timeline_id": "tl.respiratory_gi.9",
    "blocking": true,
-   "name_ko": "류코트리엔",
+   "name_ko": "벽세포",
    "steps": [
     {
      "type": "parallel",
@@ -558,7 +558,7 @@
   {
    "timeline_id": "tl.respiratory_gi.10",
    "blocking": true,
-   "name_ko": "벽세포",
+   "name_ko": "양성자 펌프",
    "steps": [
     {
      "type": "parallel",
@@ -575,7 +575,7 @@
   {
    "timeline_id": "tl.respiratory_gi.11",
    "blocking": true,
-   "name_ko": "양성자 펌프",
+   "name_ko": "H. pylori 제균",
    "steps": [
     {
      "type": "parallel",
@@ -592,7 +592,7 @@
   {
    "timeline_id": "tl.respiratory_gi.12",
    "blocking": true,
-   "name_ko": "H. pylori 제균",
+   "name_ko": "세로토닌 수용체 대항제",
    "steps": [
     {
      "type": "parallel",
@@ -609,7 +609,7 @@
   {
    "timeline_id": "tl.respiratory_gi.13",
    "blocking": true,
-   "name_ko": "세로토닌 수용체 대항제",
+   "name_ko": "LABA만 단독으로 쓴다",
    "steps": [
     {
      "type": "parallel",

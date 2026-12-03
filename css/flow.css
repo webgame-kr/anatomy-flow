@@ -109,3 +109,7 @@ body[data-cond="drug"] #fx-drugon { background: #4a2f63; color: #f0e2ff; }
   body:has(.fx-task:not([hidden])) .fx-caption { display: none; }
   .fx-side { top: auto; height: 50dvh; bottom: 112px; right: 8px; left: 8px; width: auto; }
 }
+/* STEP 08 REBUILD: 무대에서 센 값(교차결합 수·펩타이드 길이) */
+.fx-live { margin-top: 6px; font-family: var(--font-mono); font-size: var(--fs-13); font-weight: 600; color: #f0e2b8; }
+.fx-live[hidden] { display: none; }
+.tag.supp { border-color: #c98a2a; color: #e0b070; }

@@ -947,7 +947,7 @@
   },
   {
    "animation_id": "an.autonomic.10.0.0",
-   "target_id": "micro-fu-vessel-walls/veinmedia",
+   "target_id": "micro-fu-bladder-section/detrusor",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -978,37 +978,6 @@
   },
   {
    "animation_id": "an.autonomic.11.0.0",
-   "target_id": "micro-fu-bladder-section/detrusor",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.autonomic.12.0.0",
    "target_id": "micro-fu-bladder-section/lumen",
    "duration_ms": 1100,
    "loop": false,
@@ -1039,7 +1008,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.13.0.0",
+   "animation_id": "an.autonomic.12.0.0",
    "target_id": "micro-tis-cardiac-muscle/arrtiscardiac_musclecardiomyocytemembrane",
    "duration_ms": 1100,
    "loop": false,
@@ -1070,7 +1039,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.13.0.1",
+   "animation_id": "an.autonomic.12.0.1",
    "target_id": "micro-tis-cardiac-muscle/arrtiscardiac_musclecardiomyocytenucleus",
    "duration_ms": 1100,
    "loop": false,
@@ -1101,7 +1070,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.13.0.2",
+   "animation_id": "an.autonomic.12.0.2",
    "target_id": "micro-tis-cardiac-muscle/arrtiscardiac_musclecardiomyocytenucleolus",
    "duration_ms": 1100,
    "loop": false,
@@ -1132,7 +1101,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.13.0.3",
+   "animation_id": "an.autonomic.12.0.3",
    "target_id": "micro-tis-cardiac-muscle/arrtiscardiac_musclecardiomyocyteintercalated_discs",
    "duration_ms": 1100,
    "loop": false,
@@ -1163,7 +1132,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.13.0.4",
+   "animation_id": "an.autonomic.12.0.4",
    "target_id": "micro-tis-cardiac-muscle/arrtiscardiac_musclecardiomyocytemitochondria",
    "duration_ms": 1100,
    "loop": false,
@@ -1194,7 +1163,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.13.0.5",
+   "animation_id": "an.autonomic.12.0.5",
    "target_id": "micro-tis-cardiac-muscle/arrtiscardiac_musclecardiomyocytez_lines",
    "duration_ms": 1100,
    "loop": false,
@@ -1225,7 +1194,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.14.0.0",
+   "animation_id": "an.autonomic.13.0.0",
    "target_id": "micro-fu-bladder-section/detrusor",
    "duration_ms": 1100,
    "loop": false,
@@ -1256,7 +1225,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.15.0.0",
+   "animation_id": "an.autonomic.14.0.0",
    "target_id": "micro-mol-acetylcholinesterase/molacetylcholinesterasesurface",
    "duration_ms": 1100,
    "loop": false,
@@ -1281,7 +1250,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.16.0.0",
+   "animation_id": "an.autonomic.15.0.0",
    "target_id": "micro-mol-acetylcholinesterase/molacetylcholinesteraseligands",
    "duration_ms": 1100,
    "loop": false,
@@ -1312,7 +1281,7 @@
    ]
   },
   {
-   "animation_id": "an.autonomic.16.1.0",
+   "animation_id": "an.autonomic.15.1.0",
    "target_id": "micro-mol-acetylcholinesterase/molacetylcholinesterasesurface",
    "duration_ms": 1100,
    "loop": false,
@@ -1332,6 +1301,37 @@
      "time": 1,
      "value": {
       "opacity": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.autonomic.16.0.0",
+   "target_id": "micro-fu-vessel-walls/veinmedia",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
      }
     }
    ]
@@ -1636,7 +1636,7 @@
   {
    "timeline_id": "tl.autonomic.10",
    "blocking": true,
-   "name_ko": "첫 투여 실신",
+   "name_ko": "배뇨근",
    "steps": [
     {
      "type": "parallel",
@@ -1653,7 +1653,7 @@
   {
    "timeline_id": "tl.autonomic.11",
    "blocking": true,
-   "name_ko": "배뇨근",
+   "name_ko": "천식",
    "steps": [
     {
      "type": "parallel",
@@ -1670,7 +1670,7 @@
   {
    "timeline_id": "tl.autonomic.12",
    "blocking": true,
-   "name_ko": "천식",
+   "name_ko": "증가",
    "steps": [
     {
      "type": "parallel",
@@ -1678,6 +1678,31 @@
       {
        "type": "animation",
        "animation_id": "an.autonomic.12.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.autonomic.12.0.1",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.autonomic.12.0.2",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.autonomic.12.0.3",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.autonomic.12.0.4",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.autonomic.12.0.5",
        "wait": true
       }
      ]
@@ -1687,7 +1712,7 @@
   {
    "timeline_id": "tl.autonomic.13",
    "blocking": true,
-   "name_ko": "증가",
+   "name_ko": "소변 정체",
    "steps": [
     {
      "type": "parallel",
@@ -1695,31 +1720,6 @@
       {
        "type": "animation",
        "animation_id": "an.autonomic.13.0.0",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.autonomic.13.0.1",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.autonomic.13.0.2",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.autonomic.13.0.3",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.autonomic.13.0.4",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.autonomic.13.0.5",
        "wait": true
       }
      ]
@@ -1729,7 +1729,7 @@
   {
    "timeline_id": "tl.autonomic.14",
    "blocking": true,
-   "name_ko": "소변 정체",
+   "name_ko": "아세틸콜린에스터분해효소",
    "steps": [
     {
      "type": "parallel",
@@ -1746,7 +1746,7 @@
   {
    "timeline_id": "tl.autonomic.15",
    "blocking": true,
-   "name_ko": "아세틸콜린에스터분해효소",
+   "name_ko": "분해 효소가 묶여 ACh가 남는다",
    "steps": [
     {
      "type": "parallel",
@@ -1754,6 +1754,11 @@
       {
        "type": "animation",
        "animation_id": "an.autonomic.15.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.autonomic.15.1.0",
        "wait": true
       }
      ]
@@ -1763,7 +1768,7 @@
   {
    "timeline_id": "tl.autonomic.16",
    "blocking": true,
-   "name_ko": "분해 효소가 묶여 ACh가 남는다",
+   "name_ko": "첫 투여 실신",
    "steps": [
     {
      "type": "parallel",
@@ -1771,11 +1776,6 @@
       {
        "type": "animation",
        "animation_id": "an.autonomic.16.0.0",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.autonomic.16.1.0",
        "wait": true
       }
      ]

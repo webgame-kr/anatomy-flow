@@ -396,8 +396,8 @@
     "빨라진다",
     "increase"
    ],
-   "prompt": "[교감 → 혈관 1/3 · 방향 예측] 알파1 작용제가 세동맥 민무늬근을 수축시키면 혈류 저항은?",
-   "reason_prompt": "[교감 → 혈관 1/3 · 방향 예측] 세동맥이 좁아질 때 혈액이 받는 저항은?",
+   "prompt": "[교감 → 혈관 1/2 · 방향 예측] 알파1 작용제가 세동맥 민무늬근을 수축시키면 혈류 저항은?",
+   "reason_prompt": "[교감 → 혈관 1/2 · 방향 예측] 세동맥이 좁아질 때 혈액이 받는 저항은?",
    "explanation": "알파1이 켜지면 세동맥이 수축해 혈류 저항이 커지고, 자료는 그래서 혈압이 오른다고 설명한다. 이 교육용 모델은 저항 증가와 함께 심박출량 감소도 계산해 평균동맥압을 \"방향 혼합\"으로 보인다.",
    "hint": "좁아진다",
    "anatomical_id": "fu.vessel_walls.arteriole_media",
@@ -439,8 +439,8 @@
     "느려진다",
     "decrease"
    ],
-   "prompt": "[교감 → 혈관 2/3 · 되먹임 예측] 이렇게 혈압이 오르면 압력수용기 반사로 심박수는?",
-   "reason_prompt": "[교감 → 혈관 2/3 · 되먹임 예측] 높아진 혈압을 감지한 반사가 심박수를 바꾸는 방향은?",
+   "prompt": "[교감 → 혈관 2/2 · 되먹임 예측] 이렇게 혈압이 오르면 압력수용기 반사로 심박수는?",
+   "reason_prompt": "[교감 → 혈관 2/2 · 되먹임 예측] 높아진 혈압을 감지한 반사가 심박수를 바꾸는 방향은?",
    "explanation": "알파1이 세동맥을 수축시켜 혈압이 오르면 압력수용기 반사가 심박수를 낮춘다(반사 서맥).",
    "hint": "반사",
    "anatomical_id": "tis.cardiac_muscle.capillaries",
@@ -470,60 +470,6 @@
   },
   {
    "node_id": "n.autonomic.10",
-   "name_ko": "첫 투여 실신",
-   "name_en": "첫 투여 실신",
-   "accepted_answers": [
-    "첫 알을 먹고 바로 운전해도 된다고 설명한다",
-    "첫 투여 실신"
-   ],
-   "prompt": "[교감 → 혈관 3/3 · 잘못된 수행 찾기] 반대로 알파1을 막는 prazosin을 처음 먹는 환자 교육에서 잘못된 것은?",
-   "reason_prompt": "[교감 → 혈관 3/3 · 잘못된 수행 찾기] 알파1 차단제 첫 투여 때 위험한 설명은?",
-   "explanation": "prazosin은 알파1을 막아 혈관을 넓히므로 첫 투여 뒤 기립 저혈압으로 의식을 잃을 수 있다. 첫 용량을 적게 해 서서히 늘리고, 잠자기 직전에 먹고, 먹은 뒤 한동안 운전 같은 위험한 일을 피한다.",
-   "hint": "처음 먹은 날",
-   "anatomical_id": "fu.vessel_walls.vein_media",
-   "checkpoint_id": "cp.autonomic.10",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P7 p44",
-     "R.P7 p45"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "prazosin"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "첫 알을 먹고 바로 운전해도 된다고 설명한다",
-      "correct": true,
-      "why": "잘못이다. 먹은 뒤 한동안 위험한 활동을 피한다."
-     },
-     {
-      "text": "잠자기 직전에 첫 알을 먹게 한다",
-      "correct": false,
-      "why": "맞는 설명이다."
-     },
-     {
-      "text": "누웠다가 천천히 일어나라고 한다",
-      "correct": false,
-      "why": "맞는 설명이다. 기립 저혈압을 줄인다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.autonomic.11",
    "name_ko": "배뇨근",
    "name_en": "detrusor",
    "accepted_answers": [
@@ -538,7 +484,7 @@
    "explanation": "무스카린 수용체가 켜지면 방광 배뇨근이 수축하고 속요도조임근이 이완해 소변이 나간다. bethanechol은 이 작용으로 소변 정체에 쓰인다.",
    "hint": "방광 벽의 민무늬근육",
    "anatomical_id": "fu.bladder_section.detrusor",
-   "checkpoint_id": "cp.autonomic.11",
+   "checkpoint_id": "cp.autonomic.10",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -568,7 +514,7 @@
    }
   },
   {
-   "node_id": "n.autonomic.12",
+   "node_id": "n.autonomic.11",
    "name_ko": "천식",
    "name_en": "천식",
    "accepted_answers": [
@@ -580,7 +526,7 @@
    "explanation": "기관지의 무스카린 수용체가 켜지면 기관지가 수축해 천식이 나빠질 수 있다. 같은 약이 방광과 기도에 함께 작용하기 때문이다.",
    "hint": "숨길이 좁아진다",
    "anatomical_id": "fu.bladder_section.lumen",
-   "checkpoint_id": "cp.autonomic.12",
+   "checkpoint_id": "cp.autonomic.11",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -622,7 +568,7 @@
    }
   },
   {
-   "node_id": "n.autonomic.13",
+   "node_id": "n.autonomic.12",
    "name_ko": "증가",
    "name_en": "increase",
    "accepted_answers": [
@@ -640,7 +586,7 @@
    "explanation": "atropine은 무스카린 수용체를 경쟁적으로 막아 심박수를 높인다. 그래서 서맥 치료에 쓰이고, 부작용으로 빈맥이 나타난다.",
    "hint": "브레이크를 뗀다",
    "anatomical_id": "tis.cardiac_muscle.capillaries",
-   "checkpoint_id": "cp.autonomic.13",
+   "checkpoint_id": "cp.autonomic.12",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -665,7 +611,7 @@
    }
   },
   {
-   "node_id": "n.autonomic.14",
+   "node_id": "n.autonomic.13",
    "name_ko": "소변 정체",
    "name_en": "소변 정체",
    "accepted_answers": [
@@ -676,7 +622,7 @@
    "explanation": "배뇨근의 무스카린 수용체가 막혀 수축이 약해지고 소변이 남는다. 같은 원리로 침이 줄어 입이 마르고, 동공이 커지고, 심박수가 빨라진다.",
    "hint": "짜는 힘이 약해진다",
    "anatomical_id": "fu.bladder_section.detrusor",
-   "checkpoint_id": "cp.autonomic.14",
+   "checkpoint_id": "cp.autonomic.13",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -718,7 +664,7 @@
    }
   },
   {
-   "node_id": "n.autonomic.15",
+   "node_id": "n.autonomic.14",
    "name_ko": "아세틸콜린에스터분해효소",
    "name_en": "ache",
    "accepted_answers": [
@@ -730,12 +676,12 @@
     "acetylcholinesterase",
     "ache"
    ],
-   "prompt": "[신경근접합부 1/3] 신경근접합부에서 아세틸콜린을 분해해 신호를 끝내는 효소는?",
-   "reason_prompt": "[신경근접합부 1/3] 수용체에 붙었던 아세틸콜린이 치워지는 단계에서 일하는 효소는?",
+   "prompt": "[신경근접합부 1/2] 신경근접합부에서 아세틸콜린을 분해해 신호를 끝내는 효소는?",
+   "reason_prompt": "[신경근접합부 1/2] 수용체에 붙었던 아세틸콜린이 치워지는 단계에서 일하는 효소는?",
    "explanation": "아세틸콜린에스터분해효소(콜린에스터분해효소)가 아세틸콜린을 분해해 전달을 끝낸다. 이 효소를 막는 약은 아세틸콜린을 오래 남긴다.",
    "hint": "콜린 + 분해",
    "anatomical_id": "mol.acetylcholinesterase.surface",
-   "checkpoint_id": "cp.autonomic.15",
+   "checkpoint_id": "cp.autonomic.14",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -759,19 +705,19 @@
    }
   },
   {
-   "node_id": "n.autonomic.16",
+   "node_id": "n.autonomic.15",
    "name_ko": "분해 효소가 묶여 ACh가 남는다",
    "name_en": "분해 효소가 묶여 ACh가 남는다",
    "accepted_answers": [
     "효소가 약에 묶여 아세틸콜린이 덜 분해된다",
     "분해 효소가 묶여 ACh가 남는다"
    ],
-   "prompt": "[신경근접합부 2/3 · 원인 추론] neostigmine이 이 효소를 붙잡아 두면 중증 근무력증 환자의 근력이 좋아지는 까닭은?",
-   "reason_prompt": "[신경근접합부 2/3 · 원인 추론] 이 효소가 억제되면 신경근접합부에서 일어나는 일은?",
+   "prompt": "[신경근접합부 2/2 · 원인 추론] neostigmine이 이 효소를 붙잡아 두면 중증 근무력증 환자의 근력이 좋아지는 까닭은?",
+   "reason_prompt": "[신경근접합부 2/2 · 원인 추론] 이 효소가 억제되면 신경근접합부에서 일어나는 일은?",
    "explanation": "neostigmine은 이 효소(콜린에스터분해효소)에 붙어 천천히 분해되므로, 그동안 아세틸콜린을 분해할 효소가 줄어 아세틸콜린이 더 오래 남아 수용체를 활성화한다.",
    "hint": "분해가 늦어진다",
    "anatomical_id": "mol.acetylcholinesterase.ligands",
-   "checkpoint_id": "cp.autonomic.16",
+   "checkpoint_id": "cp.autonomic.15",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -813,6 +759,60 @@
    }
   },
   {
+   "node_id": "n.autonomic.16",
+   "name_ko": "첫 투여 실신",
+   "name_en": "첫 투여 실신",
+   "accepted_answers": [
+    "첫 알을 먹고 바로 운전해도 된다고 설명한다",
+    "첫 투여 실신"
+   ],
+   "prompt": "[간호 판단(기전과 별개) 1/2 · 잘못된 수행 찾기] 알파1을 막는 prazosin을 처음 먹는 환자 교육에서 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 1/2 · 잘못된 수행 찾기] 알파1 차단제 첫 투여 때 위험한 설명은?",
+   "explanation": "prazosin은 알파1을 막아 혈관을 넓히므로 첫 투여 뒤 기립 저혈압으로 의식을 잃을 수 있다. 첫 용량을 적게 해 서서히 늘리고, 잠자기 직전에 먹고, 먹은 뒤 한동안 운전 같은 위험한 일을 피한다.",
+   "hint": "처음 먹은 날",
+   "anatomical_id": "fu.vessel_walls.vein_media",
+   "checkpoint_id": "cp.autonomic.16",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P7 p44",
+     "R.P7 p45"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "prazosin"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "첫 알을 먹고 바로 운전해도 된다고 설명한다",
+      "correct": true,
+      "why": "잘못이다. 먹은 뒤 한동안 위험한 활동을 피한다."
+     },
+     {
+      "text": "잠자기 직전에 첫 알을 먹게 한다",
+      "correct": false,
+      "why": "맞는 설명이다."
+     },
+     {
+      "text": "누웠다가 천천히 일어나라고 한다",
+      "correct": false,
+      "why": "맞는 설명이다. 기립 저혈압을 줄인다."
+     }
+    ]
+   }
+  },
+  {
    "node_id": "n.autonomic.17",
    "name_ko": "의식과 통증은 그대로",
    "name_en": "의식과 통증은 그대로",
@@ -820,8 +820,8 @@
     "마비되었으니 환자는 아픔을 느끼지 못한다고 여긴다",
     "의식과 통증은 그대로"
    ],
-   "prompt": "[신경근접합부 3/3 · 잘못된 수행 찾기] 경쟁(비탈분극) 신경근육 차단제를 쓰는 환자 간호에서 잘못된 생각은?",
-   "reason_prompt": "[신경근접합부 3/3 · 잘못된 수행 찾기] 뇌로 들어가지 못하는 근이완제에 대한 오해는?",
+   "prompt": "[간호 판단(기전과 별개) 2/2 · 잘못된 수행 찾기] 경쟁(비탈분극) 신경근육 차단제를 쓰는 환자 간호에서 잘못된 생각은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 2/2 · 잘못된 수행 찾기] 뇌로 들어가지 못하는 근이완제에 대한 오해는?",
    "explanation": "이 약은 운동종판의 니코틴 M 수용체를 막아 이완마비를 일으키지만 혈액뇌장벽을 건너지 못한다. 완전히 마비돼도 의식과 통증 지각은 그대로이므로 진정·진통을 따로 고려하고, 호흡정지를 대비해야 한다.",
    "hint": "뇌에는 닿지 않는다",
    "anatomical_id": "fu.nmj.junctional_folds",
@@ -1035,16 +1035,7 @@
    "path_id": "p.autonomic.11",
    "checkpoint_id": "cp.autonomic.12",
    "duration": 1500,
-   "timeline_id": "tl.autonomic.12"
-  },
-  {
-   "edge_id": "e.autonomic.12",
-   "source_node": "n.autonomic.12",
-   "target_node": "n.autonomic.13",
-   "path_id": "p.autonomic.12",
-   "checkpoint_id": "cp.autonomic.13",
-   "duration": 1500,
-   "timeline_id": "tl.autonomic.13",
+   "timeline_id": "tl.autonomic.12",
    "physiology": {
     "ops": [
      {
@@ -1070,6 +1061,15 @@
     "heart_rate",
     "cardiac_output"
    ]
+  },
+  {
+   "edge_id": "e.autonomic.12",
+   "source_node": "n.autonomic.12",
+   "target_node": "n.autonomic.13",
+   "path_id": "p.autonomic.12",
+   "checkpoint_id": "cp.autonomic.13",
+   "duration": 1500,
+   "timeline_id": "tl.autonomic.13"
   },
   {
    "edge_id": "e.autonomic.13",

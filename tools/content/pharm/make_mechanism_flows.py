@@ -87,7 +87,7 @@ BETA = {
          'drug': {'text': '수축 단위의 움직임이 작고 느려진다.'}, 'unverified': UNVERIFIED},
         {'id': 'hr', 'title': '심장: 박동 수·수축력', 'scale': 'ORGAN', 'default': 'drug', 'view': {'shot': {'ids': ['cv.heart'], 'with': ['cv.aorta'], 'preset': 'organ', 'place': '심장', 'pad': 1.3, 'dir': 'front'}},
          'normal': {'text': '(정상) 박동 수와 수축력이 기준값.'},
-         'drug': {'text': '박동이 느려지고 수축력이 약해진다. 서맥은 이 약의 대표적인 유해효과이기도 하다.'}, 'vars': ['heart_rate', 'contractility'], 'evidence': ['R.P7 p16', 'R.P7 p50'],
+         'drug': {'text': '박동이 느려지고 수축력이 약해진다.'}, 'vars': ['heart_rate', 'contractility'], 'evidence': ['R.P7 p16', 'R.P7 p50'],
          'reason': {'prompt': '메토프롤롤을 준 뒤 심박수는?', 'var': 'heart_rate', 'choices': DIR3, 'why': '심장의 β1 자극이 빠지므로 박동 속도가 내려간다.'}},
         {'id': 'co', 'title': '심박출량과 혈압', 'scale': 'ORGAN', 'default': 'drug', 'view': {'shot': {'ids': ['cv.heart', 'cv.aorta'], 'preset': 'vascular', 'place': '심장·대동맥', 'pad': 1.1, 'dir': 'front'}},
          'normal': {'text': '(정상) 심박출량 = 심박수 × 일회박출량.'},
@@ -137,7 +137,7 @@ ATRO = {
          'normal': {'text': '(정상) ACh가 수용체를 켠다.'}, 'drug': {'text': '아트로핀: ACh와 경쟁해 수용체를 막는다. 수용체를 켜지는 않는다.'}, 'evidence': ['R.P7 p23'],
          'reason': {'prompt': '심장의 부교감 브레이크가 빠지면 심박수는?', 'var': 'heart_rate', 'choices': DIR3, 'why': '박동을 늦추던 ACh 작용이 막히므로 박동이 빨라진다.'}},
         {'id': 'heart', 'title': '심장: 박동 수 증가', 'scale': 'ORGAN', 'default': 'drug', 'view': {'shot': {'ids': ['cv.heart'], 'with': ['cv.aorta'], 'preset': 'organ', 'place': '심장', 'pad': 1.3, 'dir': 'front'}},
-         'normal': {'text': '(정상) 미주신경이 박동을 늦춘 상태.'}, 'drug': {'text': '박동이 빨라진다(빈맥은 유해효과로도 나타난다).'}, 'vars': ['heart_rate', 'cardiac_output'], 'evidence': ['R.P7 p23', 'R.P7 p24']},
+         'normal': {'text': '(정상) 미주신경이 박동을 늦춘 상태.'}, 'drug': {'text': '박동이 빨라진다(미주신경의 브레이크가 풀림).'}, 'vars': ['heart_rate', 'cardiac_output'], 'evidence': ['R.P7 p23', 'R.P7 p24']},
         {'id': 'organs', 'title': '장기별 반응 비교', 'scale': 'ORGAN', 'default': 'drug', 'view': {'stage': {'kit': 'organs', 'phase': 0, 'focus': 'all'}},
          'focus_choices': [{'id': 'all', 'text': '전체'}, {'id': 'heart', 'text': '심장'}, {'id': 'eye', 'text': '눈'}, {'id': 'gland', 'text': '분비샘'}, {'id': 'bronchus', 'text': '기관지'}, {'id': 'gut', 'text': '위장관'}, {'id': 'bladder', 'text': '방광'}],
          'normal': {'text': '(정상) 부교감 작용: 박동 느림, 동공 작음, 분비 많음, 장 운동 활발, 방광 배뇨근 수축.'},
@@ -191,47 +191,13 @@ LOOP = {
     'limitations': ['NKCC2 표적과 굵은오름다리 위치는 받은 약리 강의자료에서 확인하지 못했다(미확인 표시).', '생리 모델에는 NKCC2·칼륨 변수가 없다. "Na⁺ 재흡수" 변수를 낮춰 근사한다.', '이온·물 알갱이 수와 속도는 개념 표현이다.'],
 }
 
-# ---------------- D. β-락탐 ----------------
-WALL_P = {'gram': 'pos'}
-LACTAM = {
-    'mechanism_id': 'beta_lactam', 'title': 'β-락탐 항생제', 'subtitle': '페니실린 · 세포벽 합성 억제',
-    'quiz_lessons': ['rx.antimicrobial', 'mi.microbes'],
-    'scene': None, 'cinema': None, 'physiology': None, 'vars': [],
-    'drugs': [
-        {'id': 'penicillin_g', 'name': '페니실린 G', 'class': '페니실린', 'ops': [], 'block': 0.95, 'stage_params': {'drugName': '페니실린 G', 'reach': 0.3},
-         'note': '많은 그람양성균에 살균 작용(R.P13 p20). 그람음성균 바깥막은 잘 지나가지 못하는 것으로 표현했다(아미노페니실린과 비교, R.P13 p23).', 'evidence': ['R.P13 p6', 'R.P13 p20']},
-        {'id': 'amoxicillin', 'name': '아목시실린', 'class': '광범위 페니실린(아미노페니실린)', 'ops': [], 'block': 0.95, 'stage_params': {'drugName': '아목시실린', 'reach': 0.8},
-         'note': '그람음성 세포외피를 더 잘 통과해 범위가 넓다. β-락탐분해효소에 쉽게 비활성화된다(R.P13 p23).', 'evidence': ['R.P13 p23']},
-    ],
-    'steps': [
-        {'id': 'cell', 'title': '세균(그람양성 알균)', 'scale': 'CELL', 'view': {'model': 'assets/anatomy/micro/cells/mic.gram_positive_coccus.glb'},
-         'normal': {'text': '그람양성 알균의 계열 대표 모형(특정 종이 아님). 세포 밖을 두꺼운 벽이 감싼다.'}, 'drug': {'text': '약물은 사람 세포에는 없는 이 벽을 만드는 과정을 노린다.'}},
-        {'id': 'envelope', 'title': '세포외피', 'scale': 'MEMBRANE', 'view': {'stage': {'kit': 'wall', 'phase': 0, 'focus': 'envelope', 'params': WALL_P}},
-         'normal': {'text': '세포막 바깥에 펩티도글리칸 벽이 겹겹이 있다.'}, 'drug': {'text': '같은 외피. 새로 자라는 부분에서 차이가 생긴다.'}},
-        {'id': 'pg', 'title': '펩티도글리칸', 'scale': 'MOLECULE', 'view': {'stage': {'kit': 'wall', 'phase': 1, 'focus': 'pg', 'params': WALL_P}},
-         'normal': {'text': '긴 글리칸 사슬(초록)을 짧은 펩타이드 다리(노랑)가 그물처럼 엮는다.'}, 'drug': {'text': '이미 만들어진 그물은 그대로다.'}, 'unverified': UNVERIFIED},
-        {'id': 'pbp', 'title': '교차결합(PBP)', 'scale': 'MOLECULE', 'view': {'stage': {'kit': 'wall', 'phase': 2, 'focus': 'pbp', 'params': WALL_P}},
-         'normal': {'text': '세균이 자랄 때 PBP 효소가 새 사슬 사이에 다리를 하나씩 놓는다.'}, 'drug': {'text': 'PBP가 약물에 묶여 다리를 놓지 못한다.'}, 'unverified': UNVERIFIED,
-         'checkpoint': {'prompt': '페니실린 계열이 억제하는 것은 세균의 무엇의 합성인가?', 'answers': ['세포벽', '세포벽합성', '벽', 'cellwall', '펩티도글리칸'], 'hint': '사람 세포에는 없다'}},
-        {'id': 'apply', 'title': '약물 투여: PBP 결합', 'scale': 'MOLECULE', 'default': 'drug', 'apply': True, 'view': {'stage': {'kit': 'wall', 'phase': 3, 'focus': 'drug', 'params': WALL_P}},
-         'normal': {'text': '(정상) PBP가 자유롭게 움직인다.'}, 'drug': {'text': '약물 분자가 PBP에 붙어 효소가 멈춘다.'}, 'evidence': ['R.P13 p6'],
-         'reason': {'prompt': '새로 자라는 벽의 교차결합 수는?', 'choices': DIR3, 'answer': 'DECREASED', 'why': '다리를 놓는 효소가 묶였으므로 새 다리가 생기지 않는다.'}},
-        {'id': 'defect', 'title': '벽의 결손', 'scale': 'MOLECULE', 'default': 'drug', 'view': {'stage': {'kit': 'wall', 'phase': 4, 'focus': 'bulge', 'params': WALL_P}},
-         'normal': {'text': '(정상) 새 벽도 촘촘하다.'}, 'drug': {'text': '다리가 빠진 자리(빨강)로 벽이 약해지고 막이 밀려 나온다.'}, 'unverified': UNVERIFIED},
-        {'id': 'lysis', 'title': '결과: 살균', 'scale': 'CELL', 'default': 'drug', 'view': {'stage': {'kit': 'wall', 'phase': 5, 'focus': 'bulge', 'params': WALL_P}},
-         'normal': {'text': '(정상) 세균이 벽을 넓히며 자란다.'}, 'drug': {'text': '약한 벽이 안쪽 압력을 버티지 못해 세균이 터진다(개념 표현). 페니실린 G는 살균 작용을 한다.'}, 'evidence': ['R.P13 p20'],
-         'checkpoint': {'prompt': '세균을 직접 죽이는 작용을 무엇이라 하나? (살균/정균)', 'answers': ['살균', '살균작용', 'bactericidal'], 'hint': '죽일 살'}},
-        {'id': 'gramneg', 'title': '비교: 그람음성균', 'scale': 'MEMBRANE', 'default': 'drug', 'view': {'stage': {'kit': 'wall', 'phase': 3, 'focus': 'drug', 'params': {'gram': 'neg'}}},
-         'normal': {'text': '(정상) 그람음성균은 얇은 벽 바깥에 바깥막이 하나 더 있다. 통로(포린)로만 물질이 들어간다.'},
-         'drug': {'text': '약물이 바깥막을 지나야 PBP에 닿는다. 약물 선택에서 페니실린 G와 아목시실린을 바꿔 도착하는 양을 비교한다.'}, 'evidence': ['R.P13 p23']},
-        {'id': 'outro', 'title': '정리', 'scale': 'CELL', 'default': 'drug', 'view': {'model': 'assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb'},
-         'normal': {'text': '정상: PBP가 교차결합 → 단단한 벽 → 세균 성장.'},
-         'drug': {'text': '약물: β-락탐이 PBP에 결합 → 교차결합 결손 → 벽 약화 → 세균 파괴. 그람음성균은 바깥막 통과가 관건.'}},
-    ],
-    'limitations': ['PBP·교차결합·용해 과정은 받은 강의자료에서 확인하지 못했다(작용기전 분류 "세포벽 합성 억제"만 확인, R.P13 p6).', '세균 모형은 형태·염색 계열 대표(PROCEDURAL_CONCEPTUAL)다. 특정 종이 아니다.', '내성(β-락탐분해효소)의 작용 모습은 만들지 않았다. 배양·실험 절차는 다루지 않는다.', '"도착 비율"은 비교를 위한 교육용 값이다.'],
-}
+# ---------------- D. 항균제(β-lactam · vancomycin · tetracycline): STEP 08 REBUILD ----------------
+# 원본은 antimicrobial_flows.py. 한 FLOW에 한 기전만 넣고, 간호 문제는 QUIZ로 뺐다.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import antimicrobial_flows as AM  # noqa: E402
+import mechanism_registry as REG  # noqa: E402
 
-ALL = [BETA, ATRO, LOOP, LACTAM]
+ALL = [BETA, ATRO, LOOP] + AM.DOCS
 
 
 def step_ops(doc, drug):
@@ -280,6 +246,10 @@ def main():
     model = json.load(open(os.path.join(ROOT, MODEL), encoding='utf-8'))
     out_dir = os.path.join(ROOT, 'content', 'mechanisms')
     os.makedirs(out_dir, exist_ok=True)
+    errs = REG.validate(ALL)
+    if errs:
+        raise SystemExit('기전 혼합 검사 실패:\n' + '\n'.join(errs))
+    print('기전 혼합 검사 통과:', len(ALL), '개 FLOW')
     index = []
     for doc in ALL:
         doc = json.loads(json.dumps(doc))
@@ -294,11 +264,15 @@ def main():
             f.write('\n')
         cps = len([s for s in doc['steps'] if s.get('checkpoint')])
         rss = len([s for s in doc['steps'] if s.get('reason')])
-        index.append({'mechanism_id': doc['mechanism_id'], 'title': doc['title'], 'subtitle': doc['subtitle'], 'steps': len(doc['steps']), 'checkpoints': cps, 'reasoning': rss,
+        index.append({'mechanism_class': doc.get('mechanism_class', ''), 'mechanism_id': doc['mechanism_id'], 'title': doc['title'], 'subtitle': doc['subtitle'], 'steps': len(doc['steps']), 'checkpoints': cps, 'reasoning': rss,
                       'drugs': [d['id'] for d in doc['drugs']], 'quiz_lessons': doc['quiz_lessons'], 'scales': sorted(set(s['scale'] for s in doc['steps']))})
         print(doc['mechanism_id'], len(doc['steps']), '단계', cps, '타이핑', rss, '추론')
     with open(os.path.join(out_dir, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump({'version': 1, 'mechanisms': index}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    # 계층 탐색(과목 → 단원 → 분류 → 기전 모듈 → FLOW). 화면 mechanisms.html이 읽는다.
+    with open(os.path.join(out_dir, 'hierarchy.json'), 'w', encoding='utf-8') as f:
+        json.dump({'version': 1, 'subjects': [REG.PHARM_HIERARCHY, REG.MICRO_HIERARCHY], 'note': '근거는 자료 별칭+쪽. 강의 원문 없음.'}, f, ensure_ascii=False, indent=1)
         f.write('\n')
 
 

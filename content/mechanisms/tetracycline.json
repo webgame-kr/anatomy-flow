@@ -1,0 +1,403 @@
+{
+ "mechanism_id": "tetracycline",
+ "title": "테트라사이클린",
+ "subtitle": "30S 결합 · tRNA가 붙지 못함 · 정균",
+ "mechanism_class": "ribosome.30s_trna_block",
+ "primary_target": "tgt.ribosome_30s",
+ "forbid": [
+  "PBP",
+  "펩티도글리칸",
+  "세포벽",
+  "전구체",
+  "D-Ala"
+ ],
+ "forbid_claims": [
+  "50S에 붙",
+  "50S에 결합",
+  "잘못 읽",
+  "살균 작용을 한다"
+ ],
+ "quiz_lessons": [
+  "rx.antimicrobial"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "tetracycline",
+   "name": "테트라사이클린",
+   "class": "테트라사이클린계",
+   "ops": [],
+   "block": 0.95,
+   "stage_params": {
+    "drugName": "테트라사이클린"
+   },
+   "note": "에너지가 드는 운반계로 세균 안에 들어가 30S에 결합, tRNA가 mRNA-리보솜 복합체에 붙지 못하게 한다. 정균(R.P13 p36).",
+   "evidence": [
+    "R.P13 p36"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cell",
+   "title": "정상 구조: 세균",
+   "scale": "CELL",
+   "view": {
+    "model": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb"
+   },
+   "normal": {
+    "text": "막대균의 계열 대표 모형(특정 종이 아님). 세포질에는 단백질을 만드는 리보솜이 많다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.MI p12"
+   ]
+  },
+  {
+   "id": "ribosome",
+   "title": "세균 리보솜 70S",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 0,
+     "focus": "ribosome",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "세균 리보솜은 70S로, 작은 소단위 30S(주황)와 큰 소단위 50S(파랑)로 이루어진다. 사람 리보솜은 80S(40S+60S)라 다르다."
+   },
+   "drug": {
+    "text": "이 차이가 약물이 세균을 고르는 근거 가운데 하나다."
+   },
+   "evidence": [
+    "R.MI p12",
+    "R.P13 p36"
+   ],
+   "key": "30s",
+   "checkpoint": {
+    "prompt": "세균 리보솜의 작은 소단위는? (숫자+S)",
+    "answers": [
+     "30S",
+     "30s",
+     "30 S",
+     "30에스",
+     "30S소단위",
+     "30S 소단위"
+    ],
+    "hint": "70 = ? + 50"
+   }
+  },
+  {
+   "id": "mrna",
+   "title": "mRNA",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 1,
+     "focus": "mrna",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "mRNA(색 구슬 줄)가 30S 위를 지난다. 구슬 세 개마다 아미노산 하나의 정보다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   }
+  },
+  {
+   "id": "trna",
+   "title": "tRNA가 아미노산을 싣고 온다",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 2,
+     "focus": "trna",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "아미노산(주황 공)을 실은 tRNA가 리보솜의 들어오는 자리(A 자리)로 들어와 mRNA에 맞춰 자리 잡는다."
+   },
+   "drug": {
+    "text": "약물이 막는 것이 바로 이 들어오기다."
+   },
+   "evidence": [
+    "R.P13 p36"
+   ],
+   "key": "trna",
+   "checkpoint": {
+    "prompt": "아미노산을 리보솜으로 실어 오는 RNA는?",
+    "answers": [
+     "tRNA",
+     "trna",
+     "운반RNA",
+     "운반 RNA",
+     "전달RNA",
+     "transferrna",
+     "t-rna"
+    ],
+    "hint": "영문 소문자 한 글자 + RNA"
+   }
+  },
+  {
+   "id": "translate",
+   "title": "정상: 단백질 사슬이 길어진다",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 3,
+     "focus": "pep",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "tRNA가 들어올 때마다 아미노산이 하나씩 이어져 단백질 사슬이 길어진다. 숫자가 늘어난다."
+   },
+   "drug": {
+    "text": "약물을 넣으면 이 숫자가 어떻게 되는지 뒤에서 본다."
+   },
+   "evidence": [
+    "R.P13 p36"
+   ],
+   "live": [
+    {
+     "key": "length",
+     "label": "사슬 길이(아미노산 수)"
+    }
+   ]
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여: 30S에 붙음",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 4,
+     "focus": "drug",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "(정상) 30S의 A 자리가 비어 tRNA를 받는다."
+   },
+   "drug": {
+    "text": "테트라사이클린(보라)은 에너지가 드는 운반계로 세균 안에 들어온다(사람 세포에는 이 운반계가 없다). 그리고 30S에 붙는다."
+   },
+   "evidence": [
+    "R.P13 p36"
+   ],
+   "effect": "direct"
+  },
+  {
+   "id": "block",
+   "title": "tRNA가 붙지 못함",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 5,
+     "focus": "trna",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "(정상) tRNA가 A 자리에 들어와 자리 잡는다."
+   },
+   "drug": {
+    "text": "약물이 붙은 30S에는 tRNA가 가까이 왔다가 붙지 못하고 튕겨 나간다. 새 아미노산이 사슬에 더해지지 않는다."
+   },
+   "evidence": [
+    "R.P13 p36"
+   ],
+   "effect": "direct",
+   "reason": {
+    "prompt": "테트라사이클린이 막는 단계는?",
+    "choices": [
+     {
+      "id": "trna",
+      "text": "tRNA가 리보솜(A 자리)에 붙기"
+     },
+     {
+      "id": "mrna",
+      "text": "mRNA가 리보솜에 붙기"
+     },
+     {
+      "id": "wall",
+      "text": "세포벽 다리 놓기"
+     }
+    ],
+    "answer": "trna",
+    "why": "30S에 붙어 아미노산을 실은 tRNA가 mRNA-리보솜 복합체에 붙지 못하게 한다."
+   }
+  },
+  {
+   "id": "less",
+   "title": "단백질 합성 감소",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 6,
+     "focus": "pep",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "(정상) 사슬이 계속 길어진다."
+   },
+   "drug": {
+    "text": "사슬 길이 숫자가 멈춘다. 세균이 단백질을 만들지 못한다."
+   },
+   "evidence": [
+    "R.P13 p36"
+   ],
+   "effect": "direct",
+   "key": "direction",
+   "live": [
+    {
+     "key": "length",
+     "label": "사슬 길이(아미노산 수)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 세균의 단백질 합성은? (증가/감소)",
+    "answers": [
+     "감소",
+     "줄어든다",
+     "줄어듦",
+     "줄어듬",
+     "줄어",
+     "감소한다",
+     "decrease",
+     "decreased",
+     "↓"
+    ],
+    "hint": "숫자가 멈췄다"
+   },
+   "reason": {
+    "prompt": "약물이 있을 때 세균의 단백질 합성은?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "새 아미노산을 실은 tRNA가 붙지 못해 사슬이 길어지지 않는다."
+   }
+  },
+  {
+   "id": "static",
+   "title": "결과: 정균",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "model": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb"
+   },
+   "normal": {
+    "text": "(정상) 세균이 단백질을 만들며 늘어난다."
+   },
+   "drug": {
+    "text": "[2차 효과] 세균이 늘어나지 못하게 멈춘다(정균). 벽을 터뜨려 직접 죽이는 것과 다르다."
+   },
+   "evidence": [
+    "R.P13 p36"
+   ],
+   "effect": "secondary",
+   "reason": {
+    "prompt": "이 약물의 결과는?",
+    "choices": [
+     {
+      "id": "static",
+      "text": "정균(증식 억제)"
+     },
+     {
+      "id": "cidal",
+      "text": "살균(직접 죽임)"
+     }
+    ],
+    "answer": "static",
+    "why": "단백질 합성을 멈춰 증식을 막는다. 강의자료는 정균제로 분류한다."
+   }
+  },
+  {
+   "id": "vs_ag",
+   "title": "비교: 같은 30S, 다른 결과",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 6,
+     "focus": "ribosome",
+     "params": {}
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 리보솜."
+   },
+   "drug": {
+    "text": "아미노글리코사이드도 30S에 붙지만 번역을 일찍 끝내거나 mRNA를 잘못 읽게 해 살균 작용을 한다(R.P13 p46). 테트라사이클린은 tRNA가 붙는 것을 막아 정균이다. 50S에 붙는 마크로라이드(R.P13 p41)와는 붙는 소단위가 다르다."
+   },
+   "evidence": [
+    "R.P13 p36",
+    "R.P13 p46",
+    "R.P13 p41"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 6,
+     "focus": "all",
+     "params": {}
+    }
+   },
+   "normal": {
+    "text": "정상: mRNA + 30S·50S → tRNA가 아미노산을 싣고 들어옴 → 단백질 사슬이 길어짐."
+   },
+   "drug": {
+    "text": "테트라사이클린: 세균 안으로 운반 → 30S 결합(직접) → tRNA 결합 차단 → 단백질 합성 감소 → 증식 억제(정균, 2차)."
+   }
+  }
+ ],
+ "limitations": [
+  "리보솜·tRNA 모양은 개념 표현이다(실제 구조 아님). 아미노산 하나 = 구슬 하나로 줄였다.",
+  "아미노글리코사이드·마크로라이드는 글로만 비교했다. 각자 따로 FLOW를 만든다.",
+  "복용 교육(유제품 등)은 FLOW에 없다. QUIZ \"간호 판단\" 묶음에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

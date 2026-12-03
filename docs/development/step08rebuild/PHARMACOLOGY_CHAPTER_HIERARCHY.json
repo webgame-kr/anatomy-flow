@@ -1,0 +1,280 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "근거는 자료 별칭+쪽. 강의 원문 없음.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "subject": "pharmacology",
+ "name_ko": "약리학",
+ "chapters": [
+  {
+   "chapter_id": "ch.antimicrobial",
+   "name_ko": "항균제",
+   "source": "R.P13",
+   "quiz_lessons": [
+    "rx.antimicrobial"
+   ],
+   "categories": [
+    {
+     "category_id": "cat.cell_wall",
+     "name_ko": "세포벽 합성 억제",
+     "modules": [
+      {
+       "module_id": "pbp_inhibition",
+       "name_ko": "PBP 억제 → 교차결합 감소",
+       "flows": [
+        "beta_lactam"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.antimicrobial"
+       ],
+       "evidence_refs": [
+        "R.P13 p16",
+        "R.P13 p17"
+       ],
+       "note": ""
+      },
+      {
+       "module_id": "precursor_binding",
+       "name_ko": "전구체 결합 → 벽 합성 차단",
+       "flows": [
+        "vancomycin"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.antimicrobial"
+       ],
+       "evidence_refs": [
+        "R.P13 p33"
+       ],
+       "note": ""
+      }
+     ]
+    },
+    {
+     "category_id": "cat.protein_synthesis",
+     "name_ko": "단백질 합성 억제",
+     "modules": [
+      {
+       "module_id": "ribosome_30s_trna_block",
+       "name_ko": "30S 결합 → tRNA 결합 차단(정균)",
+       "flows": [
+        "tetracycline"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.antimicrobial"
+       ],
+       "evidence_refs": [
+        "R.P13 p36"
+       ],
+       "note": ""
+      },
+      {
+       "module_id": "ribosome_30s_misreading",
+       "name_ko": "30S 결합 → 잘못 읽기·조기 종결(살균)",
+       "flows": [],
+       "status": "SOURCE_REVIEWED",
+       "quiz_lessons": [
+        "rx.antimicrobial"
+       ],
+       "evidence_refs": [
+        "R.P13 p46"
+       ],
+       "note": ""
+      },
+      {
+       "module_id": "ribosome_50s",
+       "name_ko": "50S 결합",
+       "flows": [],
+       "status": "SOURCE_REVIEWED",
+       "quiz_lessons": [
+        "rx.antimicrobial"
+       ],
+       "evidence_refs": [
+        "R.P13 p41"
+       ],
+       "note": ""
+      }
+     ]
+    },
+    {
+     "category_id": "cat.folate",
+     "name_ko": "엽산 합성 억제",
+     "modules": [
+      {
+       "module_id": "folate_synthesis",
+       "name_ko": "엽산 합성 단계 억제",
+       "flows": [],
+       "status": "NOT_STARTED",
+       "quiz_lessons": [
+        "rx.antimicrobial"
+       ],
+       "evidence_refs": [],
+       "note": ""
+      }
+     ]
+    },
+    {
+     "category_id": "cat.dna",
+     "name_ko": "DNA 복제 억제",
+     "modules": [
+      {
+       "module_id": "dna_gyrase",
+       "name_ko": "DNA 선회효소 억제",
+       "flows": [],
+       "status": "NOT_STARTED",
+       "quiz_lessons": [
+        "rx.antimicrobial"
+       ],
+       "evidence_refs": [],
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter_id": "ch.autonomic",
+   "name_ko": "자율신경계 약물",
+   "source": "R.P7",
+   "quiz_lessons": [
+    "rx.autonomic"
+   ],
+   "categories": [
+    {
+     "category_id": "cat.adrenergic_block",
+     "name_ko": "아드레날린 수용체 차단",
+     "modules": [
+      {
+       "module_id": "beta_blockade",
+       "name_ko": "β1 차단",
+       "flows": [
+        "beta_blocker"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.autonomic",
+        "rx.antihypertensive"
+       ],
+       "evidence_refs": [],
+       "note": ""
+      }
+     ]
+    },
+    {
+     "category_id": "cat.cholinergic_block",
+     "name_ko": "콜린성 수용체 차단",
+     "modules": [
+      {
+       "module_id": "muscarinic_blockade",
+       "name_ko": "무스카린 차단",
+       "flows": [
+        "atropine"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.autonomic"
+       ],
+       "evidence_refs": [],
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter_id": "ch.cardiovascular1",
+   "name_ko": "심혈관계 약물 1(항고혈압·이뇨)",
+   "source": "R.P9",
+   "quiz_lessons": [
+    "rx.antihypertensive"
+   ],
+   "categories": [
+    {
+     "category_id": "cat.diuretics",
+     "name_ko": "이뇨제",
+     "modules": [
+      {
+       "module_id": "loop_inhibition",
+       "name_ko": "굵은오름다리 운반체 억제",
+       "flows": [
+        "loop_diuretic"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.antihypertensive"
+       ],
+       "evidence_refs": [],
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter_id": "ch.pkpd",
+   "name_ko": "약동학·약력학",
+   "source": "R.P1",
+   "quiz_lessons": [
+    "rx.pharmacokinetics"
+   ],
+   "categories": []
+  },
+  {
+   "chapter_id": "ch.cns",
+   "name_ko": "중추신경계 약물",
+   "source": "R.P2, R.P3",
+   "quiz_lessons": [
+    "rx.cns"
+   ],
+   "categories": []
+  },
+  {
+   "chapter_id": "ch.cardiovascular2",
+   "name_ko": "심혈관계 약물 2",
+   "source": "R.P10",
+   "quiz_lessons": [
+    "rx.cardiovascular"
+   ],
+   "categories": []
+  },
+  {
+   "chapter_id": "ch.resp_gi",
+   "name_ko": "호흡기·위장관 약물",
+   "source": "R.P6",
+   "quiz_lessons": [
+    "rx.respiratory_gi"
+   ],
+   "categories": []
+  },
+  {
+   "chapter_id": "ch.endocrine",
+   "name_ko": "내분비 약물",
+   "source": "R.P5",
+   "quiz_lessons": [
+    "rx.endocrine"
+   ],
+   "categories": []
+  },
+  {
+   "chapter_id": "ch.anticancer",
+   "name_ko": "항암제",
+   "source": "R.P5",
+   "quiz_lessons": [
+    "rx.anticancer"
+   ],
+   "categories": []
+  }
+ ]
+}

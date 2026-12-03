@@ -1,7 +1,18 @@
 {
  "mechanism_id": "beta_lactam",
- "title": "β-락탐 항생제",
- "subtitle": "페니실린 · 세포벽 합성 억제",
+ "title": "β-lactam 항생제",
+ "subtitle": "페니실린 G · PBP 억제 → 교차결합 감소",
+ "mechanism_class": "cell_wall.pbp_inhibition",
+ "primary_target": "tgt.pbp",
+ "forbid": [
+  "30S",
+  "50S",
+  "리보솜",
+  "전구체",
+  "D-Ala",
+  "반코마이신",
+  "tRNA"
+ ],
  "quiz_lessons": [
   "rx.antimicrobial",
   "mi.microbes"
@@ -14,53 +25,41 @@
   {
    "id": "penicillin_g",
    "name": "페니실린 G",
-   "class": "페니실린",
+   "class": "페니실린(β-lactam)",
    "ops": [],
    "block": 0.95,
    "stage_params": {
     "drugName": "페니실린 G",
-    "reach": 0.3
+    "mode": "lactam"
    },
-   "note": "많은 그람양성균에 살균 작용(R.P13 p20). 그람음성균 바깥막은 잘 지나가지 못하는 것으로 표현했다(아미노페니실린과 비교, R.P13 p23).",
+   "note": "PBP에 붙어 교차결합을 막는다. 자라고 분열하는 세균에 살균 작용(R.P13 p16·p20).",
    "evidence": [
-    "R.P13 p6",
+    "R.P13 p16",
     "R.P13 p20"
-   ]
-  },
-  {
-   "id": "amoxicillin",
-   "name": "아목시실린",
-   "class": "광범위 페니실린(아미노페니실린)",
-   "ops": [],
-   "block": 0.95,
-   "stage_params": {
-    "drugName": "아목시실린",
-    "reach": 0.8
-   },
-   "note": "그람음성 세포외피를 더 잘 통과해 범위가 넓다. β-락탐분해효소에 쉽게 비활성화된다(R.P13 p23).",
-   "evidence": [
-    "R.P13 p23"
    ]
   }
  ],
  "steps": [
   {
    "id": "cell",
-   "title": "세균(그람양성 알균)",
+   "title": "정상 구조: 세균",
    "scale": "CELL",
    "view": {
     "model": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb"
    },
    "normal": {
-    "text": "그람양성 알균의 계열 대표 모형(특정 종이 아님). 세포 밖을 두꺼운 벽이 감싼다."
+    "text": "그람양성 알균의 계열 대표 모형(특정 종이 아님). 세포막 바깥을 세포벽이 감싼다."
    },
    "drug": {
-    "text": "약물은 사람 세포에는 없는 이 벽을 만드는 과정을 노린다."
-   }
+    "text": "아직 약물이 없다. 같은 세균이다."
+   },
+   "evidence": [
+    "R.MI p10"
+   ]
   },
   {
-   "id": "envelope",
-   "title": "세포외피",
+   "id": "wall",
+   "title": "세포벽",
    "scale": "MEMBRANE",
    "view": {
     "stage": {
@@ -68,16 +67,21 @@
      "phase": 0,
      "focus": "envelope",
      "params": {
-      "gram": "pos"
+      "gram": "pos",
+      "mode": "lactam"
      }
     }
    },
    "normal": {
-    "text": "세포막 바깥에 펩티도글리칸 벽이 겹겹이 있다."
+    "text": "세포벽은 세균의 모양을 정하고 안쪽 삼투압에서 세균을 보호한다. 사람 세포에는 세포벽이 없다."
    },
    "drug": {
-    "text": "같은 외피. 새로 자라는 부분에서 차이가 생긴다."
-   }
+    "text": "같은 벽이다."
+   },
+   "evidence": [
+    "R.MI p10",
+    "R.P13 p17"
+   ]
   },
   {
    "id": "pg",
@@ -89,21 +93,88 @@
      "phase": 1,
      "focus": "pg",
      "params": {
-      "gram": "pos"
+      "gram": "pos",
+      "mode": "lactam"
      }
     }
    },
    "normal": {
-    "text": "긴 글리칸 사슬(초록)을 짧은 펩타이드 다리(노랑)가 그물처럼 엮는다."
+    "text": "세포벽의 기본 구조는 펩티도글리칸이다. 긴 글리칸 사슬(초록)을 짧은 펩타이드 다리(노랑)가 그물처럼 엮는다. 그람양성균은 이 층이 두껍다."
    },
    "drug": {
     "text": "이미 만들어진 그물은 그대로다."
    },
-   "unverified": "강의자료 미확인(받은 강의자료에 이 단계 설명이 없음)"
+   "evidence": [
+    "R.MI p10",
+    "R.MI p11"
+   ],
+   "key": "peptidoglycan",
+   "checkpoint": {
+    "prompt": "세포벽 그물의 기본 구조를 이루는 물질은?",
+    "answers": [
+     "펩티도글리칸",
+     "peptidoglycan",
+     "펩티도글리칸층",
+     "펩티도글라이칸"
+    ],
+    "hint": "펩티도…"
+   }
+  },
+  {
+   "id": "crosslink",
+   "title": "정상: 교차결합이 생긴다",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "wall",
+     "phase": 2,
+     "focus": "grow",
+     "params": {
+      "gram": "pos",
+      "mode": "lactam"
+     },
+     "dir": [
+      0.25,
+      0.8,
+      0.9
+     ]
+    }
+   },
+   "normal": {
+    "text": "세균이 자랄 때 새로 깔린 사슬 사이에 펩타이드 다리가 하나씩 놓인다(교차결합). 숫자가 차례로 늘어난다."
+   },
+   "drug": {
+    "text": "약물을 넣으면 이 숫자가 어떻게 되는지 뒤에서 본다."
+   },
+   "evidence": [
+    "R.P13 p16"
+   ],
+   "key": "crosslink",
+   "live": [
+    {
+     "key": "made",
+     "of": "total",
+     "label": "새 교차결합"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "사슬과 사슬 사이에 다리를 놓아 그물을 단단하게 하는 반응은?",
+    "answers": [
+     "교차결합",
+     "가교",
+     "가교결합",
+     "교차연결",
+     "crosslink",
+     "crosslinking",
+     "cross-link",
+     "교차 결합"
+    ],
+    "hint": "사슬을 가로질러 묶는다"
+   }
   },
   {
    "id": "pbp",
-   "title": "교차결합(PBP)",
+   "title": "PBP: 다리를 놓는 효소",
    "scale": "MOLECULE",
    "view": {
     "stage": {
@@ -111,32 +182,44 @@
      "phase": 2,
      "focus": "pbp",
      "params": {
-      "gram": "pos"
-     }
+      "gram": "pos",
+      "mode": "lactam",
+      "hl": "pbp"
+     },
+     "dir": [
+      0.25,
+      0.8,
+      0.9
+     ]
     }
    },
    "normal": {
-    "text": "세균이 자랄 때 PBP 효소가 새 사슬 사이에 다리를 하나씩 놓는다."
+    "text": "다리를 놓는 효소(트랜스펩티다아제 등)를 모아 PBP라 부른다. 주황 공이 자라는 구역을 돌며 다리를 하나씩 만든다. 세균이 자랄 때 일한다."
    },
    "drug": {
-    "text": "PBP가 약물에 묶여 다리를 놓지 못한다."
+    "text": "약물이 노리는 것이 바로 이 효소다."
    },
-   "unverified": "강의자료 미확인(받은 강의자료에 이 단계 설명이 없음)",
+   "evidence": [
+    "R.P13 p16",
+    "R.P13 p17"
+   ],
+   "key": "pbp",
    "checkpoint": {
-    "prompt": "페니실린 계열이 억제하는 것은 세균의 무엇의 합성인가?",
+    "prompt": "교차결합을 만드는 효소들을 모아 부르는 이름은? (영문 약자)",
     "answers": [
-     "세포벽",
-     "세포벽합성",
-     "벽",
-     "cellwall",
-     "펩티도글리칸"
+     "PBP",
+     "pbp",
+     "PBPs",
+     "페니실린결합단백질",
+     "페니실린 결합 단백질",
+     "penicillinbindingprotein"
     ],
-    "hint": "사람 세포에는 없다"
+    "hint": "페니실린이 붙는 단백질"
    }
   },
   {
    "id": "apply",
-   "title": "약물 투여: PBP 결합",
+   "title": "약물 투여",
    "scale": "MOLECULE",
    "default": "drug",
    "apply": true,
@@ -146,21 +229,129 @@
      "phase": 3,
      "focus": "drug",
      "params": {
-      "gram": "pos"
+      "gram": "pos",
+      "mode": "lactam"
      }
     }
    },
    "normal": {
-    "text": "(정상) PBP가 자유롭게 움직인다."
+    "text": "(정상) PBP가 자유롭게 움직이며 다리를 놓는다."
    },
    "drug": {
-    "text": "약물 분자가 PBP에 붙어 효소가 멈춘다."
+    "text": "페니실린 G 분자(보라)가 세포벽 쪽으로 퍼져 PBP에 닿는다."
    },
    "evidence": [
-    "R.P13 p6"
+    "R.P13 p16"
    ],
+   "effect": "direct"
+  },
+  {
+   "id": "pbp_off",
+   "title": "PBP가 묶임",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "wall",
+     "phase": 3,
+     "focus": "pbp",
+     "params": {
+      "gram": "pos",
+      "mode": "lactam"
+     },
+     "dir": [
+      0.25,
+      0.8,
+      0.9
+     ]
+    }
+   },
+   "normal": {
+    "text": "(정상) PBP가 밝게 일한다."
+   },
+   "drug": {
+    "text": "약물이 PBP에 붙자 효소가 멈춘다(회색). 다리를 놓지 못한다."
+   },
+   "evidence": [
+    "R.P13 p16"
+   ],
+   "effect": "direct",
    "reason": {
-    "prompt": "새로 자라는 벽의 교차결합 수는?",
+    "prompt": "약물이 붙은 PBP가 다리를 놓는 활동은?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "효소에 약물이 붙어 일하지 못한다."
+   }
+  },
+  {
+   "id": "fewer",
+   "title": "교차결합 감소",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "wall",
+     "phase": 4,
+     "focus": "grow",
+     "params": {
+      "gram": "pos",
+      "mode": "lactam"
+     },
+     "dir": [
+      0.25,
+      0.8,
+      0.9
+     ]
+    }
+   },
+   "normal": {
+    "text": "(정상) 새 구역의 다리가 차례로 채워진다."
+   },
+   "drug": {
+    "text": "새 구역의 다리가 채워지지 않고 빈자리(빨강)가 남는다. 숫자가 거의 늘지 않는다."
+   },
+   "evidence": [
+    "R.P13 p16"
+   ],
+   "effect": "direct",
+   "key": "direction",
+   "live": [
+    {
+     "key": "made",
+     "of": "total",
+     "label": "새 교차결합"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 새 교차결합의 수는? (증가/감소)",
+    "answers": [
+     "감소",
+     "줄어든다",
+     "줄어듦",
+     "줄어듬",
+     "줄어",
+     "감소한다",
+     "decrease",
+     "decreased",
+     "↓"
+    ],
+    "hint": "빈자리가 남는다"
+   },
+   "reason": {
+    "prompt": "약물이 있을 때 새로 자라는 벽의 교차결합 수는?",
     "choices": [
      {
       "id": "INCREASED",
@@ -180,40 +371,56 @@
    }
   },
   {
-   "id": "defect",
-   "title": "벽의 결손",
+   "id": "compare",
+   "title": "비교: 정상 ↔ 약물",
    "scale": "MOLECULE",
-   "default": "drug",
    "view": {
     "stage": {
      "kit": "wall",
      "phase": 4,
-     "focus": "bulge",
+     "focus": "grow",
      "params": {
-      "gram": "pos"
-     }
+      "gram": "pos",
+      "mode": "lactam"
+     },
+     "dir": [
+      0.25,
+      0.8,
+      0.9
+     ]
     }
    },
+   "alternate": true,
    "normal": {
-    "text": "(정상) 새 벽도 촘촘하다."
+    "text": "정상: 같은 구역에서 다리가 차례로 이어진다."
    },
    "drug": {
-    "text": "다리가 빠진 자리(빨강)로 벽이 약해지고 막이 밀려 나온다."
+    "text": "약물: 같은 구역에 빈자리가 남는다. 이미 있던 벽은 그대로이고, 새로 자라는 부분만 약해진다."
    },
-   "unverified": "강의자료 미확인(받은 강의자료에 이 단계 설명이 없음)"
+   "evidence": [
+    "R.P13 p16"
+   ],
+   "live": [
+    {
+     "key": "made",
+     "of": "total",
+     "label": "새 교차결합"
+    }
+   ]
   },
   {
-   "id": "lysis",
-   "title": "결과: 살균",
+   "id": "weaken",
+   "title": "벽 약화 → 터질 수 있음",
    "scale": "CELL",
    "default": "drug",
    "view": {
     "stage": {
      "kit": "wall",
-     "phase": 5,
+     "phase": 6,
      "focus": "bulge",
      "params": {
-      "gram": "pos"
+      "gram": "pos",
+      "mode": "lactam"
      }
     }
    },
@@ -221,67 +428,44 @@
     "text": "(정상) 세균이 벽을 넓히며 자란다."
    },
    "drug": {
-    "text": "약한 벽이 안쪽 압력을 버티지 못해 세균이 터진다(개념 표현). 페니실린 G는 살균 작용을 한다."
+    "text": "[2차 효과] 자라고 분열하는 감수성 세균에서만: 다리가 빠진 벽은 약해지고, 안쪽 삼투압이 높아 물이 들어와 세균이 터질 수 있다(살균). 자가용해효소도 함께 활성화된다. 자라지 않는 세균에는 효과가 약하다."
    },
    "evidence": [
+    "R.P13 p16",
+    "R.P13 p4",
     "R.P13 p20"
    ],
-   "checkpoint": {
-    "prompt": "세균을 직접 죽이는 작용을 무엇이라 하나? (살균/정균)",
-    "answers": [
-     "살균",
-     "살균작용",
-     "bactericidal"
-    ],
-    "hint": "죽일 살"
-   }
+   "effect": "secondary"
   },
   {
-   "id": "gramneg",
-   "title": "비교: 그람음성균",
-   "scale": "MEMBRANE",
-   "default": "drug",
-   "view": {
-    "stage": {
-     "kit": "wall",
-     "phase": 3,
-     "focus": "drug",
-     "params": {
-      "gram": "neg"
-     }
-    }
-   },
-   "normal": {
-    "text": "(정상) 그람음성균은 얇은 벽 바깥에 바깥막이 하나 더 있다. 통로(포린)로만 물질이 들어간다."
-   },
-   "drug": {
-    "text": "약물이 바깥막을 지나야 PBP에 닿는다. 약물 선택에서 페니실린 G와 아목시실린을 바꿔 도착하는 양을 비교한다."
-   },
-   "evidence": [
-    "R.P13 p23"
-   ]
-  },
-  {
-   "id": "outro",
+   "id": "summary",
    "title": "정리",
    "scale": "CELL",
    "default": "drug",
    "view": {
-    "model": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb"
+    "stage": {
+     "kit": "wall",
+     "phase": 6,
+     "focus": "all",
+     "params": {
+      "gram": "pos",
+      "mode": "lactam"
+     }
+    }
    },
    "normal": {
-    "text": "정상: PBP가 교차결합 → 단단한 벽 → 세균 성장."
+    "text": "정상: PBP → 교차결합 → 단단한 펩티도글리칸 벽 → 세균 성장."
    },
    "drug": {
-    "text": "약물: β-락탐이 PBP에 결합 → 교차결합 결손 → 벽 약화 → 세균 파괴. 그람음성균은 바깥막 통과가 관건."
+    "text": "페니실린 G: PBP 결합(직접) → 교차결합 감소 → 자라는 세균의 벽 약화 → 삼투압으로 터질 수 있음(2차)."
    }
   }
  ],
  "limitations": [
-  "PBP·교차결합·용해 과정은 받은 강의자료에서 확인하지 못했다(작용기전 분류 \"세포벽 합성 억제\"만 확인, R.P13 p6).",
+  "분자·벽 그림은 개념 모형이다. 다리 수·속도는 교육용 표현이다.",
   "세균 모형은 형태·염색 계열 대표(PROCEDURAL_CONCEPTUAL)다. 특정 종이 아니다.",
-  "내성(β-락탐분해효소)의 작용 모습은 만들지 않았다. 배양·실험 절차는 다루지 않는다.",
-  "\"도착 비율\"은 비교를 위한 교육용 값이다."
+  "그람음성균의 바깥막 통과(아목시실린 비교)는 이번 FLOW에서 뺐다. 나중에 갈래로 만든다.",
+  "내성(β-락탐분해효소)과 페니실린 과민반응은 이 FLOW에 없다. 내성은 QUIZ, 과민반응은 다음 단계의 별도 FLOW로 계획했다."
  ],
  "version": 1,
  "verification": "COURSE_MATERIAL_PARTIAL",

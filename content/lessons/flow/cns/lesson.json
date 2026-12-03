@@ -519,70 +519,17 @@
   },
   {
    "node_id": "n.cns.10",
-   "name_ko": "항콜린 약물은 피한다",
-   "name_en": "항콜린 약물은 피한다",
-   "accepted_answers": [
-    "항콜린 작용이 있는 약을 함께 먹어도 괜찮다고 한다",
-    "항콜린 약물은 피한다"
-   ],
-   "prompt": "[알츠하이머병 약 1/1 · 잘못된 수행 찾기] donepezil(콜린에스터분해효소 억제제)을 먹는 알츠하이머 환자 간호에서 잘못된 것은?",
-   "reason_prompt": "[알츠하이머병 약 1/1 · 잘못된 수행 찾기] 아세틸콜린을 늘리는 약의 효과를 떨어뜨리는 행동은?",
-   "explanation": "donepezil은 이 효소를 억제해 뇌의 아세틸콜린을 늘린다. 콜린 수용체를 막는 약은 효과를 줄이므로 피한다. 말초 아세틸콜린도 늘어 구역·설사·서맥·기관지 수축을 살핀다.",
-   "hint": "거꾸로 가는 약",
-   "anatomical_id": "mol.acetylcholinesterase.ligands",
-   "checkpoint_id": "cp.cns.10",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P3 p31"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "donepezil"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "항콜린 작용이 있는 약을 함께 먹어도 괜찮다고 한다",
-      "correct": true,
-      "why": "잘못이다. 치료효과를 줄인다."
-     },
-     {
-      "text": "맥박이 느려지는지 살핀다",
-      "correct": false,
-      "why": "맞는 생각이다. 서맥이 생길 수 있다."
-     },
-     {
-      "text": "적은 양에서 시작한다",
-      "correct": false,
-      "why": "맞는 생각이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.cns.11",
    "name_ko": "호흡 억제",
    "name_en": "호흡 억제",
    "accepted_answers": [
     "호흡 억제"
    ],
-   "prompt": "[진통제 1/2] morphine의 유해효과 가운데 가장 심각해 먼저 살펴야 할 것은?",
-   "reason_prompt": "[진통제 1/2] morphine 과량 투여로 사망에 이르게 하는 유해효과는?",
+   "prompt": "[진통제 1/1] morphine의 유해효과 가운데 가장 심각해 먼저 살펴야 할 것은?",
+   "reason_prompt": "[진통제 1/1] morphine 과량 투여로 사망에 이르게 하는 유해효과는?",
    "explanation": "호흡 억제가 가장 심각하다. 장의 μ 수용체 작용으로 변비가, 압력수용기 반사 둔화와 히스타민 분비로 기립저혈압이, 방광 조임근 긴장으로 소변 정체가 생긴다.",
    "hint": "숨",
    "anatomical_id": "fu.synapse.postsynaptic",
-   "checkpoint_id": "cp.cns.11",
+   "checkpoint_id": "cp.cns.10",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -624,14 +571,67 @@
    }
   },
   {
+   "node_id": "n.cns.11",
+   "name_ko": "항콜린 약물은 피한다",
+   "name_en": "항콜린 약물은 피한다",
+   "accepted_answers": [
+    "항콜린 작용이 있는 약을 함께 먹어도 괜찮다고 한다",
+    "항콜린 약물은 피한다"
+   ],
+   "prompt": "[간호 판단(기전과 별개) 1/2 · 잘못된 수행 찾기] donepezil(콜린에스터분해효소 억제제)을 먹는 알츠하이머 환자 간호에서 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 1/2 · 잘못된 수행 찾기] 아세틸콜린을 늘리는 약의 효과를 떨어뜨리는 행동은?",
+   "explanation": "donepezil은 이 효소를 억제해 뇌의 아세틸콜린을 늘린다. 콜린 수용체를 막는 약은 효과를 줄이므로 피한다. 말초 아세틸콜린도 늘어 구역·설사·서맥·기관지 수축을 살핀다.",
+   "hint": "거꾸로 가는 약",
+   "anatomical_id": "mol.acetylcholinesterase.ligands",
+   "checkpoint_id": "cp.cns.11",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P3 p31"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "donepezil"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "항콜린 작용이 있는 약을 함께 먹어도 괜찮다고 한다",
+      "correct": true,
+      "why": "잘못이다. 치료효과를 줄인다."
+     },
+     {
+      "text": "맥박이 느려지는지 살핀다",
+      "correct": false,
+      "why": "맞는 생각이다. 서맥이 생길 수 있다."
+     },
+     {
+      "text": "적은 양에서 시작한다",
+      "correct": false,
+      "why": "맞는 생각이다."
+     }
+    ]
+   }
+  },
+  {
    "node_id": "n.cns.12",
    "name_ko": "ACETAMINOPHEN",
    "name_en": "acetaminophen",
    "accepted_answers": [
     "acetaminophen"
    ],
-   "prompt": "[진통제 2/2 · 비교] 혈전 예방으로 aspirin을 먹는 환자가 두통약을 찾을 때 함께 먹을 수 있다고 자료가 든 약은?",
-   "reason_prompt": "[진통제 2/2 · 비교] 말초 항염증·항혈소판 효과가 거의 없는 해열진통제는?",
+   "prompt": "[간호 판단(기전과 별개) 2/2 · 비교] 혈전 예방으로 aspirin을 먹는 환자가 두통약을 찾을 때 함께 먹을 수 있다고 자료가 든 약은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 2/2 · 비교] 말초 항염증·항혈소판 효과가 거의 없는 해열진통제는?",
    "explanation": "acetaminophen은 COX의 과산화효소 단계를 억제해, 과산화물이 많은 염증 부위·활성 혈소판에서는 거의 작용하지 않는다. 그래서 aspirin의 항혈소판 작용을 방해하지 않는다. 다른 tNSAID는 위궤양 출혈과 혈소판 기능 억제를 살핀다.",
    "hint": "NSAID로 묶이지만 엄밀히는 아니다",
    "anatomical_id": "fu.vessel_walls.artery_intima",

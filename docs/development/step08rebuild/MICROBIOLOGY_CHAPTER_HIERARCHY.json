@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-03",
+ "generated_by": "tools/content/pharm/make_rebuild_reports.py",
+ "note": "근거는 자료 별칭+쪽. 강의 원문 없음.",
+ "statuses": [
+  "NOT_STARTED",
+  "SOURCE_REVIEWED",
+  "MECHANISM_DEFINED",
+  "ASSET_READY",
+  "ANIMATION_READY",
+  "FLOW_PLAYABLE",
+  "SOURCE_VALIDATED",
+  "BROWSER_VALIDATED",
+  "USER_REVIEWED"
+ ],
+ "subject": "microbiology",
+ "name_ko": "미생물학",
+ "chapters": [
+  {
+   "chapter_id": "ch.bacteria_structure",
+   "name_ko": "감염성 미생물과 감염병: 세균의 구조",
+   "source": "R.MI",
+   "quiz_lessons": [
+    "mi.microbes"
+   ],
+   "categories": [
+    {
+     "category_id": "cat.envelope",
+     "name_ko": "세포벽·외막",
+     "modules": [
+      {
+       "module_id": "peptidoglycan_wall",
+       "name_ko": "펩티도글리칸 벽(그람양성·음성 차이)",
+       "flows": [
+        "beta_lactam",
+        "vancomycin"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "mi.microbes"
+       ],
+       "evidence_refs": [
+        "R.MI p10",
+        "R.MI p11"
+       ],
+       "note": "약리 FLOW의 정상 구조 단계로 재사용"
+      }
+     ]
+    },
+    {
+     "category_id": "cat.cytoplasm",
+     "name_ko": "세포질",
+     "modules": [
+      {
+       "module_id": "ribosome_70s",
+       "name_ko": "70S 리보솜(30S+50S)",
+       "flows": [
+        "tetracycline"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "mi.microbes"
+       ],
+       "evidence_refs": [
+        "R.MI p12"
+       ],
+       "note": "약리 FLOW의 정상 구조 단계로 재사용"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter_id": "ch.host_defense",
+   "name_ko": "미생물과 숙주의 방어",
+   "source": "R.M",
+   "quiz_lessons": [],
+   "categories": [
+    {
+     "category_id": "cat.hypersensitivity",
+     "name_ko": "과민반응",
+     "modules": [
+      {
+       "module_id": "type1_hypersensitivity",
+       "name_ko": "페니실린 과민반응(면역 FLOW, 계획)",
+       "flows": [],
+       "status": "NOT_STARTED",
+       "quiz_lessons": [],
+       "evidence_refs": [],
+       "note": "세포벽 FLOW와 분리. 다음 단계에서 근거 확인 후 제작"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

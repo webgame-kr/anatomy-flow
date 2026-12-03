@@ -64,7 +64,7 @@
   },
   {
    "path_id": "p.antimicrobial.2",
-   "name_ko": "세포벽(PBP) → 베타락탐분해효소",
+   "name_ko": "세포벽(PBP) → 세포벽 전구체에 결합",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -78,11 +78,11 @@
     },
     {
      "space": "object_local",
-     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
      "position": [
-      0.0,
-      -0.0,
-      0.168
+      0.02,
+      0.02,
+      0.2065
      ]
     }
    ],
@@ -92,7 +92,7 @@
      "checkpoint_id": "cp.antimicrobial.3",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "베타락탐분해효소",
+     "label": "세포벽 전구체에 결합",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -108,95 +108,7 @@
   },
   {
    "path_id": "p.antimicrobial.3",
-   "name_ko": "베타락탐분해효소 → 세포벽 전구체에 결합",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
-     "position": [
-      0.0,
-      -0.0,
-      0.168
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
-     "position": [
-      0.0,
-      0.0,
-      0.2065
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antimicrobial.4",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "세포벽 전구체에 결합",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antimicrobial.4"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antimicrobial.4",
-   "name_ko": "세포벽 전구체에 결합 → 모든 penicillin에 알레르기가 있다고 본다",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
-     "position": [
-      0.0,
-      0.0,
-      0.2065
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
-     "position": [
-      0.02,
-      0.02,
-      0.2065
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antimicrobial.5",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "모든 penicillin에 알레르기가 있다고 본다",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antimicrobial.5"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antimicrobial.5",
-   "name_ko": "모든 penicillin에 알레르기가 있다고 본다 → 30s",
+   "name_ko": "세포벽 전구체에 결합 → 30s",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -221,7 +133,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antimicrobial.6",
+     "checkpoint_id": "cp.antimicrobial.4",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "30s",
@@ -234,12 +146,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antimicrobial.6"
+     "to": "p.antimicrobial.4"
     }
    ]
   },
   {
-   "path_id": "p.antimicrobial.6",
+   "path_id": "p.antimicrobial.4",
    "name_ko": "30s → 50s",
    "curve_type": "catmull_rom",
    "points": [
@@ -265,7 +177,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antimicrobial.7",
+     "checkpoint_id": "cp.antimicrobial.5",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "50s",
@@ -278,57 +190,13 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antimicrobial.7"
+     "to": "p.antimicrobial.5"
     }
    ]
   },
   {
-   "path_id": "p.antimicrobial.7",
-   "name_ko": "50s → 유제품과 함께 먹는다",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
-     "position": [
-      -0.0284,
-      0.0048,
-      0.1062
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
-     "position": [
-      -0.008400000000000001,
-      0.0248,
-      0.1062
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antimicrobial.8",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "유제품과 함께 먹는다",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antimicrobial.8"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antimicrobial.8",
-   "name_ko": "유제품과 함께 먹는다 → 엽산 합성 순서",
+   "path_id": "p.antimicrobial.5",
+   "name_ko": "50s → 엽산 합성 순서",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -353,7 +221,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antimicrobial.9",
+     "checkpoint_id": "cp.antimicrobial.6",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "엽산 합성 순서",
@@ -366,12 +234,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antimicrobial.9"
+     "to": "p.antimicrobial.6"
     }
    ]
   },
   {
-   "path_id": "p.antimicrobial.9",
+   "path_id": "p.antimicrobial.6",
    "name_ko": "엽산 합성 순서 → DNA 선회효소",
    "curve_type": "catmull_rom",
    "points": [
@@ -397,7 +265,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antimicrobial.10",
+     "checkpoint_id": "cp.antimicrobial.7",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "DNA 선회효소",
@@ -410,12 +278,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antimicrobial.10"
+     "to": "p.antimicrobial.7"
     }
    ]
   },
   {
-   "path_id": "p.antimicrobial.10",
+   "path_id": "p.antimicrobial.7",
    "name_ko": "DNA 선회효소 → 혐기성균",
    "curve_type": "catmull_rom",
    "points": [
@@ -441,7 +309,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antimicrobial.11",
+     "checkpoint_id": "cp.antimicrobial.8",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "혐기성균",
@@ -454,13 +322,13 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antimicrobial.11"
+     "to": "p.antimicrobial.8"
     }
    ]
   },
   {
-   "path_id": "p.antimicrobial.11",
-   "name_ko": "혐기성균 → 항생제가 내성균에 유리한 환경을 만든다",
+   "path_id": "p.antimicrobial.8",
+   "name_ko": "혐기성균 → 베타락탐분해효소",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -470,6 +338,50 @@
       0.0,
       -0.0,
       0.14
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
+     "position": [
+      0.0,
+      -0.0,
+      0.168
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antimicrobial.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "베타락탐분해효소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antimicrobial.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antimicrobial.9",
+   "name_ko": "베타락탐분해효소 → 항생제가 내성균에 유리한 환경을 만든다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusouter_membrane",
+     "position": [
+      0.0,
+      -0.0,
+      0.168
      ]
     },
     {
@@ -485,7 +397,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antimicrobial.12",
+     "checkpoint_id": "cp.antimicrobial.10",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "항생제가 내성균에 유리한 환경을 만든다",
@@ -498,12 +410,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antimicrobial.12"
+     "to": "p.antimicrobial.10"
     }
    ]
   },
   {
-   "path_id": "p.antimicrobial.12",
+   "path_id": "p.antimicrobial.10",
    "name_ko": "항생제가 내성균에 유리한 환경을 만든다 → 좁은 범위 약으로 바꾼다",
    "curve_type": "catmull_rom",
    "points": [
@@ -529,10 +441,98 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antimicrobial.13",
+     "checkpoint_id": "cp.antimicrobial.11",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "좁은 범위 약으로 바꾼다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antimicrobial.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antimicrobial.11",
+   "name_ko": "좁은 범위 약으로 바꾼다 → 모든 penicillin에 알레르기가 있다고 본다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccusmembrane",
+     "position": [
+      0.0,
+      0.0,
+      0.175
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.2065
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antimicrobial.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "모든 penicillin에 알레르기가 있다고 본다",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antimicrobial.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antimicrobial.12",
+   "name_ko": "모든 penicillin에 알레르기가 있다고 본다 → 유제품과 함께 먹는다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_positive_coccus/micgram_positive_coccuscell_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.2065
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mic-gram_negative_bacillus/micgram_negative_bacillusribosomes_70s",
+     "position": [
+      -0.0284,
+      0.0048,
+      0.1062
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antimicrobial.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "유제품과 함께 먹는다",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }

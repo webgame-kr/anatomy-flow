@@ -124,6 +124,7 @@ async function go(i, { replay = false } = {}) {
   if (i < 0 || i >= S.doc.steps.length) return;
   const my = (S.token += 1);
   clearTimeout(S.timer);
+  clearInterval(S.alt); clearInterval(S.live);
   if (i !== S.i || !replay) { S.override = null; S.focus = null; }
   S.i = i;
   const step = stepOf();
@@ -148,6 +149,17 @@ async function go(i, { replay = false } = {}) {
   $('fx-ready').hidden = true;
   renderBody(step, cond);
   if (S.panel) renderPanel();
+  startLive(step, my);
+  // 비교 단계: 사용자가 조건을 고르지 않았으면 같은 장면에서 정상 ↔ 약물을 번갈아 보여 준다(같은 카메라·같은 무대)
+  if (step.alternate && !S.override && S.mode !== 'reason' && (step.view || {}).stage) {
+    let c = cond;
+    S.alt = setInterval(() => {
+      if (my !== S.token) { clearInterval(S.alt); return; }
+      c = c === 'drug' ? 'normal' : 'drug';
+      stage.set(step.view.stage.phase || 0, stageCond(c));
+      renderHead(step, c); renderBody(step, c);
+    }, 3200);
+  }
   // 할 일(타이핑·예측)
   const task = await taskFor(step, cond, my);
   if (my !== S.token) return;
@@ -156,6 +168,22 @@ async function go(i, { replay = false } = {}) {
     const wait = DWELL[S.mode] || 7000;
     S.timer = setTimeout(() => { if (my === S.token && S.playing) { if (S.i < S.doc.steps.length - 1) go(S.i + 1); else setPlaying(false); } }, wait);
   }
+}
+
+// 무대에서 센 값(예: 새 교차결합 수, 펩타이드 길이)을 숫자로 보여 준다. 판정에는 쓰지 않는다.
+function startLive(step, my) {
+  const el = $('fx-live');
+  if (!el) return;
+  const spec = step.live;
+  el.hidden = !spec;
+  if (!spec) return;
+  const draw = () => {
+    if (my !== S.token) { clearInterval(S.live); return; }
+    const v = stage.values();
+    el.textContent = spec.map((x) => `${x.label} ${v[x.key] === undefined ? '-' : v[x.key]}${x.of ? ` / ${v[x.of]}` : ''}`).join(' · ');
+  };
+  draw();
+  S.live = setInterval(draw, 400);
 }
 
 function renderHead(step, cond) {
@@ -187,6 +215,7 @@ function renderBody(step, cond) {
   const tags = [];
   if (step.effect === 'direct') tags.push('<span class="tag direct">직접 효과</span>');
   if (step.effect === 'secondary') tags.push('<span class="tag secondary">2차 효과</span>');
+  if (step.supplementary) tags.push(`<span class="tag supp" title="${esc(step.supplementary)}">보충 설명(강의 외)</span>`);
   if (step.unverified) tags.push(`<span class="tag unv" title="${esc(step.unverified)}">강의자료 미확인</span>`);
   if (step.evidence) tags.push(`<span class="tag ev">근거 ${esc(step.evidence.join(', '))}</span>`);
   if ((step.view || {}).stage || (step.view || {}).model) tags.push('<span class="tag concept">개념 모형</span>');
@@ -322,7 +351,7 @@ async function renderPanel() {
     body.innerHTML = S.physio && S.view ? `<div class="fx-chips col">${varChips(S.doc.vars)}</div><p class="muted">값은 방향(증가·감소)만 보이는 교육용 단순화 모델입니다.</p>` : '<p class="muted">이 기전은 생리 모델 변수가 없습니다.</p>';
   } else if (p === 'info') {
     const st = stepOf();
-    body.innerHTML = `<p><b>이 단계</b>: ${st.evidence ? `근거 ${esc(st.evidence.join(', '))}` : ''}${st.unverified ? `<br><span class="tag unv">${esc(st.unverified)}</span>` : ''}${!st.evidence && !st.unverified ? '연결 설명 단계' : ''}</p><h4>한계</h4><ul>${S.doc.limitations.map((l) => `<li>${esc(l)}</li>`).join('')}</ul><p class="muted">${esc(S.doc.note)}</p><p class="muted">근거 표기는 받은 강의자료의 별칭과 쪽 번호입니다(원문은 공개하지 않음).</p>`;
+    body.innerHTML = `<p><b>이 단계</b>: ${st.evidence ? `근거 ${esc(st.evidence.join(', '))}` : ''}${st.unverified ? `<br><span class="tag unv">${esc(st.unverified)}</span>` : ''}${st.supplementary ? `<br><span class="tag supp">보충 설명: ${esc(st.supplementary)}</span>` : ''}${!st.evidence && !st.unverified ? '연결 설명 단계' : ''}</p><h4>한계</h4><ul>${S.doc.limitations.map((l) => `<li>${esc(l)}</li>`).join('')}</ul><p class="muted">${esc(S.doc.note)}</p><p class="muted">근거 표기는 받은 강의자료의 별칭과 쪽 번호입니다(원문은 공개하지 않음).</p>`;
   }
 }
 

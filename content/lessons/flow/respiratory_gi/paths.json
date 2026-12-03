@@ -196,7 +196,7 @@
   },
   {
    "path_id": "p.respiratory_gi.5",
-   "name_ko": "흡입 SABA → LABA만 단독으로 쓴다",
+   "name_ko": "흡입 SABA → 무스카린 수용체 차단",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -210,11 +210,11 @@
     },
     {
      "space": "object_local",
-     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
      "position": [
-      0.0,
-      0.0,
-      0.8167
+      0.02,
+      0.02,
+      0.9567
      ]
     }
    ],
@@ -224,7 +224,7 @@
      "checkpoint_id": "cp.respiratory_gi.6",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "LABA만 단독으로 쓴다",
+     "label": "무스카린 수용체 차단",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -240,50 +240,6 @@
   },
   {
    "path_id": "p.respiratory_gi.6",
-   "name_ko": "LABA만 단독으로 쓴다 → 무스카린 수용체 차단",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
-     "position": [
-      0.0,
-      0.0,
-      0.8167
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
-     "position": [
-      0.0,
-      0.0,
-      0.9567
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.respiratory_gi.7",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "무스카린 수용체 차단",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.respiratory_gi.7"
-    }
-   ]
-  },
-  {
-   "path_id": "p.respiratory_gi.7",
    "name_ko": "무스카린 수용체 차단 → 효과가 느리다",
    "curve_type": "catmull_rom",
    "points": [
@@ -309,7 +265,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.respiratory_gi.8",
+     "checkpoint_id": "cp.respiratory_gi.7",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "효과가 느리다",
@@ -322,12 +278,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.respiratory_gi.8"
+     "to": "p.respiratory_gi.7"
     }
    ]
   },
   {
-   "path_id": "p.respiratory_gi.8",
+   "path_id": "p.respiratory_gi.7",
    "name_ko": "효과가 느리다 → 류코트리엔",
    "curve_type": "catmull_rom",
    "points": [
@@ -353,7 +309,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.respiratory_gi.9",
+     "checkpoint_id": "cp.respiratory_gi.8",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "류코트리엔",
@@ -366,12 +322,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.respiratory_gi.9"
+     "to": "p.respiratory_gi.8"
     }
    ]
   },
   {
-   "path_id": "p.respiratory_gi.9",
+   "path_id": "p.respiratory_gi.8",
    "name_ko": "류코트리엔 → 벽세포",
    "curve_type": "catmull_rom",
    "points": [
@@ -397,7 +353,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.respiratory_gi.10",
+     "checkpoint_id": "cp.respiratory_gi.9",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "벽세포",
@@ -410,12 +366,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.respiratory_gi.10"
+     "to": "p.respiratory_gi.9"
     }
    ]
   },
   {
-   "path_id": "p.respiratory_gi.10",
+   "path_id": "p.respiratory_gi.9",
    "name_ko": "벽세포 → 양성자 펌프",
    "curve_type": "catmull_rom",
    "points": [
@@ -441,7 +397,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.respiratory_gi.11",
+     "checkpoint_id": "cp.respiratory_gi.10",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "양성자 펌프",
@@ -454,12 +410,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.respiratory_gi.11"
+     "to": "p.respiratory_gi.10"
     }
    ]
   },
   {
-   "path_id": "p.respiratory_gi.11",
+   "path_id": "p.respiratory_gi.10",
    "name_ko": "양성자 펌프 → H. pylori 제균",
    "curve_type": "catmull_rom",
    "points": [
@@ -485,7 +441,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.respiratory_gi.12",
+     "checkpoint_id": "cp.respiratory_gi.11",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "H. pylori 제균",
@@ -498,12 +454,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.respiratory_gi.12"
+     "to": "p.respiratory_gi.11"
     }
    ]
   },
   {
-   "path_id": "p.respiratory_gi.12",
+   "path_id": "p.respiratory_gi.11",
    "name_ko": "H. pylori 제균 → 세로토닌 수용체 대항제",
    "curve_type": "catmull_rom",
    "points": [
@@ -529,10 +485,54 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.respiratory_gi.13",
+     "checkpoint_id": "cp.respiratory_gi.12",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "세로토닌 수용체 대항제",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.respiratory_gi.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.respiratory_gi.12",
+   "name_ko": "세로토닌 수용체 대항제 → LABA만 단독으로 쓴다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-stomach-section/pyloric_sphincter",
+     "position": [
+      -0.6001,
+      0.2842,
+      0.0686
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/lamina_propria",
+     "position": [
+      0.0,
+      0.0,
+      0.8167
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.respiratory_gi.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "LABA만 단독으로 쓴다",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }

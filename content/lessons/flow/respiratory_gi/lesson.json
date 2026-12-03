@@ -168,8 +168,8 @@
     "기도 점막 부종 | 점액으로 인한 막힘 | 평활근 비대",
     "천식의 기도 변화"
    ],
-   "prompt": "[천식: 기관지 수축 1/5] 천식에서 기도를 좁히는 변화를 모두 고르세요.",
-   "reason_prompt": "[천식: 기관지 수축 1/5] 천식이 \"만성 염증 질환\"이라는 말이 뜻하는 기도의 변화는?",
+   "prompt": "[천식: 기관지 수축 1/4] 천식에서 기도를 좁히는 변화를 모두 고르세요.",
+   "reason_prompt": "[천식: 기관지 수축 1/4] 천식이 \"만성 염증 질환\"이라는 말이 뜻하는 기도의 변화는?",
    "explanation": "천식은 기도의 만성 염증이다. 부종, 점액으로 인한 막힘, 평활근 비대가 기도를 좁히고, 염증으로 과민해진 기관지는 찬 공기·운동에도 강하게 수축한다.",
    "hint": "붓고, 막히고, 두꺼워진다",
    "anatomical_id": "fu.bronchiole_wall.smooth_muscle_layer",
@@ -226,8 +226,8 @@
     "빨라진다",
     "increase"
    ],
-   "prompt": "[천식: 기관지 수축 2/5 · 방향 예측] β2 작용제가 기관지 평활근의 β2 수용체를 자극하면 세포 안 cAMP는?",
-   "reason_prompt": "[천식: 기관지 수축 2/5 · 방향 예측] adenylyl cyclase가 활성화되면 ATP에서 만들어지는 물질의 양은?",
+   "prompt": "[천식: 기관지 수축 2/4 · 방향 예측] β2 작용제가 기관지 평활근의 β2 수용체를 자극하면 세포 안 cAMP는?",
+   "reason_prompt": "[천식: 기관지 수축 2/4 · 방향 예측] adenylyl cyclase가 활성화되면 ATP에서 만들어지는 물질의 양은?",
    "explanation": "β2 수용체가 흥분하면 adenylyl cyclase가 ATP를 cAMP로 바꾸어 cAMP가 늘고, 세포 안 Ca²⁺ 유입이 억제되어 평활근이 이완된다. 염증 자체는 줄이지 못한다.",
    "hint": "이완 신호가 쌓인다",
    "anatomical_id": "mol.beta2_adrenergic.ligands",
@@ -262,8 +262,8 @@
     "흡입 단기 작용 β2 작용제(SABA)",
     "흡입 SABA"
    ],
-   "prompt": "[천식: 기관지 수축 3/5 · 비교] 이미 시작된 천식 발작을 빨리 멈추려고 \"필요할 때\" 쓰는 약은?",
-   "reason_prompt": "[천식: 기관지 수축 3/5 · 비교] 즉시 작용해 기관지 수축을 되돌리는 빠른 완화용 약은?",
+   "prompt": "[천식: 기관지 수축 3/4 · 비교] 이미 시작된 천식 발작을 빨리 멈추려고 \"필요할 때\" 쓰는 약은?",
+   "reason_prompt": "[천식: 기관지 수축 3/4 · 비교] 즉시 작용해 기관지 수축을 되돌리는 빠른 완화용 약은?",
    "explanation": "흡입 단기 작용 β2 작용제(SABA)가 빠른 완화에 가장 중요하다. LABA·흡입 글루코코티코이드·경구 β2 작용제는 장기 조절용이다.",
    "hint": "짧고 빠르다",
    "anatomical_id": "fu.bronchiole_wall.smooth_muscle_layer",
@@ -315,71 +315,17 @@
   },
   {
    "node_id": "n.respiratory_gi.6",
-   "name_ko": "LABA만 단독으로 쓴다",
-   "name_en": "LABA만 단독으로 쓴다",
-   "accepted_answers": [
-    "흡입 글루코코티코이드 없이 LABA만 쓰게 한다",
-    "LABA만 단독으로 쓴다"
-   ],
-   "prompt": "[천식: 기관지 수축 4/5 · 잘못된 수행 찾기] 천식 환자의 장기 작용 β2 작용제(LABA) 사용 설명에서 잘못된 것은?",
-   "reason_prompt": "[천식: 기관지 수축 4/5 · 잘못된 수행 찾기] 천식 사망 위험을 높이는 LABA 사용법은?",
-   "explanation": "천식에서 LABA를 단독으로 쓰면 심한 천식과 사망 위험이 늘어 금기다. 늘 흡입 글루코코티코이드와 함께, 고정 스케줄로 쓴다.",
-   "hint": "혼자 쓰면 위험하다",
-   "anatomical_id": "fu.bronchiole_wall.lamina_propria",
-   "checkpoint_id": "cp.respiratory_gi.6",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P6 p24",
-     "R.P6 p25"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "LABA"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "흡입 글루코코티코이드 없이 LABA만 쓰게 한다",
-      "correct": true,
-      "why": "잘못이다. 천식에서 단독 사용은 금기다."
-     },
-     {
-      "text": "필요할 때가 아니라 정해진 시간에 쓰게 한다",
-      "correct": false,
-      "why": "맞는 설명이다."
-     },
-     {
-      "text": "흡입 글루코코티코이드와 같은 흡입기로 쓰면 좋다고 한다",
-      "correct": false,
-      "why": "맞는 설명이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.respiratory_gi.7",
    "name_ko": "무스카린 수용체 차단",
    "name_en": "무스카린 수용체 차단",
    "accepted_answers": [
     "무스카린 수용체 차단"
    ],
-   "prompt": "[천식: 기관지 수축 5/5] ipratropium·tiotropium이 기관지 수축을 줄이는 방법은?",
-   "reason_prompt": "[천식: 기관지 수축 5/5] 흔한 유해효과가 입 마름인 흡입 기관지확장제의 작용 방식은?",
+   "prompt": "[천식: 기관지 수축 4/4] ipratropium·tiotropium이 기관지 수축을 줄이는 방법은?",
+   "reason_prompt": "[천식: 기관지 수축 4/4] 흔한 유해효과가 입 마름인 흡입 기관지확장제의 작용 방식은?",
    "explanation": "항콜린제는 기관지의 무스카린 수용체를 막아 기관지 수축을 줄인다. 전신 영향은 적고 입 마름이 흔하다. β2 작용제와 기전이 달라 함께 쓰면 효과가 더해진다.",
    "hint": "아세틸콜린을 막는다",
    "anatomical_id": "fu.bronchiole_wall.smooth_muscle_layer",
-   "checkpoint_id": "cp.respiratory_gi.7",
+   "checkpoint_id": "cp.respiratory_gi.6",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -425,7 +371,7 @@
    }
   },
   {
-   "node_id": "n.respiratory_gi.8",
+   "node_id": "n.respiratory_gi.7",
    "name_ko": "효과가 느리다",
    "name_en": "효과가 느리다",
    "accepted_answers": [
@@ -437,7 +383,7 @@
    "explanation": "글루코코티코이드는 염증 매개물질과 염증세포를 줄여 기도 염증을 장기적으로 조절하지만 효과가 느리다. 그래서 정해진 스케줄로 쓰고 발작에는 쓰지 않는다.",
    "hint": "염증을 다스리는 데 시간이 걸린다",
    "anatomical_id": "fu.bronchiole_wall.lamina_propria",
-   "checkpoint_id": "cp.respiratory_gi.8",
+   "checkpoint_id": "cp.respiratory_gi.7",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -479,7 +425,7 @@
    }
   },
   {
-   "node_id": "n.respiratory_gi.9",
+   "node_id": "n.respiratory_gi.8",
    "name_ko": "류코트리엔",
    "name_en": "leukotriene receptor",
    "accepted_answers": [
@@ -493,7 +439,7 @@
    "explanation": "montelukast는 기도와 호산구 같은 염증세포의 류코트리엔 수용체를 점유해 활성화를 막는다. 효과가 느려 발작 완화에는 쓰지 않는다.",
    "hint": "류코...",
    "anatomical_id": "cell.eosinophil.granules",
-   "checkpoint_id": "cp.respiratory_gi.9",
+   "checkpoint_id": "cp.respiratory_gi.8",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -518,7 +464,7 @@
    }
   },
   {
-   "node_id": "n.respiratory_gi.10",
+   "node_id": "n.respiratory_gi.9",
    "name_ko": "벽세포",
    "name_en": "벽세포",
    "accepted_answers": [
@@ -529,7 +475,7 @@
    "explanation": "H2 차단제는 위벽세포의 H2 수용체에 히스타민이 붙는 것을 경쟁적으로 막아 cAMP를 줄이고 위산 분비를 억제한다. 특히 야간 위산 분비에 효과가 있다.",
    "hint": "HCl을 만드는 세포",
    "anatomical_id": "cell.parietal.membrane",
-   "checkpoint_id": "cp.respiratory_gi.10",
+   "checkpoint_id": "cp.respiratory_gi.9",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -576,7 +522,7 @@
    }
   },
   {
-   "node_id": "n.respiratory_gi.11",
+   "node_id": "n.respiratory_gi.10",
    "name_ko": "양성자 펌프",
    "name_en": "h+ k+ atpase",
    "accepted_answers": [
@@ -597,7 +543,7 @@
    "explanation": "PPI는 벽세포의 H⁺/K⁺-ATPase(양성자 펌프)를 비가역적으로 억제해 위 속으로 H⁺가 나가는 마지막 단계를 막는다. 그래서 H2 차단제보다 빠르고 강하다.",
    "hint": "H⁺를 내보내는 펌프",
    "anatomical_id": "cell.parietal.vesicles",
-   "checkpoint_id": "cp.respiratory_gi.11",
+   "checkpoint_id": "cp.respiratory_gi.10",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -621,7 +567,7 @@
    }
   },
   {
-   "node_id": "n.respiratory_gi.12",
+   "node_id": "n.respiratory_gi.11",
    "name_ko": "H. pylori 제균",
    "name_en": "H. pylori 제균",
    "accepted_answers": [
@@ -633,7 +579,7 @@
    "explanation": "PPI는 amoxicillin, clarithromycin과 함께 써서 H. pylori를 근절한다.",
    "hint": "두 가지 항생제",
    "anatomical_id": "fu.stomach_section.mucosa",
-   "checkpoint_id": "cp.respiratory_gi.12",
+   "checkpoint_id": "cp.respiratory_gi.11",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -679,7 +625,7 @@
    }
   },
   {
-   "node_id": "n.respiratory_gi.13",
+   "node_id": "n.respiratory_gi.12",
    "name_ko": "세로토닌 수용체 대항제",
    "name_en": "세로토닌 수용체 대항제",
    "accepted_answers": [
@@ -691,7 +637,7 @@
    "explanation": "세로토닌(5-HT3) 수용체 대항제는 도파민 수용체를 막지 않거나 적게 막아 추체외로 증상이 거의 없다. metoclopramide는 D2 수용체를 막는다. scopolamine은 멀미 예방용이며 항암화학요법 뒤 구토에는 효과가 없다.",
    "hint": "5-HT3",
    "anatomical_id": "fu.stomach_section.pyloric_sphincter",
-   "checkpoint_id": "cp.respiratory_gi.13",
+   "checkpoint_id": "cp.respiratory_gi.12",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -729,6 +675,60 @@
       "text": "scopolamine",
       "correct": false,
       "why": "멀미 예방용 항콜린제다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.respiratory_gi.13",
+   "name_ko": "LABA만 단독으로 쓴다",
+   "name_en": "LABA만 단독으로 쓴다",
+   "accepted_answers": [
+    "흡입 글루코코티코이드 없이 LABA만 쓰게 한다",
+    "LABA만 단독으로 쓴다"
+   ],
+   "prompt": "[간호 판단(기전과 별개) 1/1 · 잘못된 수행 찾기] 천식 환자의 장기 작용 β2 작용제(LABA) 사용 설명에서 잘못된 것은?",
+   "reason_prompt": "[간호 판단(기전과 별개) 1/1 · 잘못된 수행 찾기] 천식 사망 위험을 높이는 LABA 사용법은?",
+   "explanation": "천식에서 LABA를 단독으로 쓰면 심한 천식과 사망 위험이 늘어 금기다. 늘 흡입 글루코코티코이드와 함께, 고정 스케줄로 쓴다.",
+   "hint": "혼자 쓰면 위험하다",
+   "anatomical_id": "fu.bronchiole_wall.lamina_propria",
+   "checkpoint_id": "cp.respiratory_gi.13",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P6 p24",
+     "R.P6 p25"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "LABA"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "흡입 글루코코티코이드 없이 LABA만 쓰게 한다",
+      "correct": true,
+      "why": "잘못이다. 천식에서 단독 사용은 금기다."
+     },
+     {
+      "text": "필요할 때가 아니라 정해진 시간에 쓰게 한다",
+      "correct": false,
+      "why": "맞는 설명이다."
+     },
+     {
+      "text": "흡입 글루코코티코이드와 같은 흡입기로 쓰면 좋다고 한다",
+      "correct": false,
+      "why": "맞는 설명이다."
      }
     ]
    }
