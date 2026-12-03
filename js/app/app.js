@@ -51,6 +51,9 @@ const S = {
     const route = new Set((p && p.route) || []);
     const bar = groups.length ? `<div class="h-steps">${groups.map((g) => { const n = g.nodes.filter((x) => route.has(x)).length; return `<div style="flex:${g.nodes.length}"><span class="tr"><i style="width:${(n / g.nodes.length) * 100}%"></i></span><span class="lb">${esc(g.name)} <span class="ui-mono">${g.nodes.length}</span></span></div>`; }).join('')}</div>`
       : `<div class="h-steps"><div style="flex:1"><span class="tr"><i style="width:${pct || 0}%"></i></span></div></div>`;
+    // 좁은 화면은 단계 이름을 다 보일 수 없다 → 막대만 두고 지금 단계 하나를 한 줄로 적는다
+    const gi = groups.findIndex((g) => g.nodes.some((x) => !route.has(x)));
+    const now1 = groups.length && gi >= 0 ? `<p class="h-now"><span>지금</span><b>${esc(groups[gi].name)}</b><span class="ui-mono">${gi + 1} / ${groups.length} 단계</span></p>` : '';
     const btns = p ? `<a class="h-pri" href="${playUrl(cur.id, { mode: p.mode, resume: true })}">이어서 하기${icon('arrowRight', 's16')}</a><a class="h-sec" href="#/lesson/${cur.id}">자세히</a>`
       : last ? `<a class="h-pri" href="#/lesson/${cur.id}">다시 학습하기${icon('arrowRight', 's16')}</a><a class="h-sec" href="#/library">기전 목록</a>`
         : `<a class="h-pri" href="#/lesson/${cur.id}">시작하기${icon('arrowRight', 's16')}</a><a class="h-sec" href="#/library">기전 목록</a>`;
@@ -65,7 +68,7 @@ const S = {
           <div class="h-txt"><div class="h-lab"><b>${head}</b><i></i><span>${esc(meta)}</span></div>
             <h1 id="h-title">${esc(cur.short)}</h1><div class="h-fill"></div>
             <div class="h-pr"><span>${groups.length ? `${groups.length}단계 · ` : ''}문제 ${cur.questions}개</span>${pct !== null ? `<span class="h-pct"><b class="ui-mono">${pct}</b><small class="ui-mono">%</small></span>` : ''}</div>
-            ${p ? bar : ''}<div class="h-btns">${btns}</div></div></section>
+            ${p ? bar + now1 : ''}<div class="h-btns">${btns}</div></div></section>
         <section aria-labelledby="h-subj"><div class="h-sh"><h2 id="h-subj">과목</h2><span>기전 수</span></div>
           <div class="h-subs">${SUBJECTS.map((s) => { const n = data.lessons.filter((l) => (l.subjects || []).includes(s)).length; return n ? `<a href="#/library/${encodeURIComponent(s)}"><span class="t">${s}</span><span class="ui-mono">${n}</span><small>개</small>${icon('chevronRight', 's16')}</a>` : `<div class="off" aria-disabled="true"><span class="t">${s}</span><small>준비 중</small></div>`; }).join('')}</div></section>
         <p class="h-foot">교육용 모델입니다. 실제 환자의 진단·치료에 쓰지 않습니다. 전문가 검토 전 내용이 있습니다. 기록은 이 브라우저에만 저장됩니다. 3D 모형: BodyParts3D © DBCLS CC BY 4.0, Z-Anatomy CC BY-SA 4.0, HuBMAP HRA CC BY 4.0.</p>
@@ -152,7 +155,7 @@ const S = {
       ${d.objectives && d.objectives.length ? `<section class="d-sec"><h2>배우는 것</h2><ul class="d-goal">${d.objectives.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></section>` : ''}
       ${d.verification_note ? `<section class="d-sec"><h2>알아 둘 점</h2><p class="d-note">${esc(d.verification_note)}</p></section>` : ''}
     </div><aside class="d-right">
-      ${flows.map((m) => `<a class="d-pre" href="flow.html?m=${m.mechanism_id}&mode=observe"><span class="ic">${icon('view', 's16')}</span><span class="t"><small>기전 탐험(FLOW) · 정상과 약물 비교</small><b>${esc(m.title)} — ${esc(m.subtitle.split(' · ')[0])}</b></span>${icon('chevronRight', 's16')}</a>`).join('')}
+      ${flows.map((m) => `<a class="d-pre" href="#/flow/${m.mechanism_id}"><span class="ic">${icon('view', 's16')}</span><span class="t"><small>기전 탐험(FLOW) · 정상과 약물 비교</small><b>${esc(m.title)} — ${esc(m.subtitle.split(' · ')[0])}</b></span>${icon('chevronRight', 's16')}</a>`).join('')}
       ${bt.map((x) => `<a class="d-pre" href="#/lesson/${x.id}"><span class="ic">${icon('bulb', 's16')}</span><span class="t"><small>먼저 보면 좋은 것</small><b>${esc(x.short)}</b></span>${icon('chevronRight', 's16')}</a>`).join('')}
       <fieldset class="d-set"><legend>어떻게 공부할까요?</legend><div class="d-picks">${[['guide', '가이드', '정답과 설명을 보면서', 'eye'], ['memory', '암기', '정답을 숨기고', 'hide'], ['reasoning', '기전 추론', '왜 그런지 묻는 문제', 'bulb']].map(([k, n, s, ic]) => pick('m', k, n, s, ic, k === dm)).join('')}</div></fieldset>
       <fieldset class="d-set"><legend>화면</legend><div class="d-picks">${[['full', '몰입', '전신에서 따라가기', 'atlas'], ['simple', '빠른 학습', '짧은 카메라', 'arrowRight'], ['free', '자유 보기', '카메라를 직접', 'rotate']].map(([k, n, s, ic]) => pick('p', k, n, s, ic, k === pace)).join('')}</div></fieldset>
@@ -168,6 +171,41 @@ const S = {
     for (const i of main.querySelectorAll('input[name=m]')) i.onchange = bar;
     bar();
     document.getElementById('go').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target); location.href = playUrl(id, { mode: f.get('m') || 'guide', pace: f.get('p') || 'full' }); };
+  },
+  async flow(id) {
+    // 기전 탐험(FLOW) 상세: QUIZ 상세(V3-Detail)와 같은 틀. 3D를 불러오기 전에 여기서 방식(관찰·가이드·추론·실험)과 약물을 고른다.
+    id = String(id || '').replace(/[^a-z0-9_]/g, '');
+    main.innerHTML = '<div class="in"><p class="mu">불러오는 중…</p></div>';
+    let m;
+    try { m = await (await fetch(`content/mechanisms/${id}.json`, { cache: 'no-cache' })).json(); } catch (e) { main.innerHTML = '<div class="in"><h1>기전 탐험을 불러오지 못했습니다</h1><p class="mu">네트워크를 확인하고 다시 열어 주세요.</p><a class="btn" href="#/library">목록으로</a></div>'; return; }
+    if (route().arg !== id) return;
+    const base = (m.quiz_lessons || []).map((q) => data.byId.get(q)).find(Boolean);
+    const card = data.lessons.find((l) => l.flow && l.mechanism_id === id);
+    const pic = card || base;
+    const steps = m.steps || []; const nCheck = steps.filter((x) => x.checkpoint).length; const nReason = steps.filter((x) => x.reason).length;
+    const SC = { BODY: '전신', ORGAN: '장기', TISSUE: '조직', CELL: '세포', MEMBRANE: '세포막', RECEPTOR: '수용체·운반체', MOLECULE: '분자' };
+    let dm = 'observe'; try { dm = localStorage.getItem('nurseflow.flow.mode') || 'observe'; } catch (e) { /* 기본 */ }
+    const pick = (name, k, n, s, ic, on) => `<label class="d-pick"><input type="radio" name="${name}" value="${k}" ${on ? 'checked' : ''}>${icon(ic, 's16')}<b>${n}</b><small>${s}</small></label>`;
+    const kv = (k, v) => `<div class="d-kv"><span>${k}</span><span>${v}</span></div>`;
+    const modes = [['observe', '관찰', '자동으로 재생하며 본다', 'view'], ['guided', '가이드', `핵심 단계에서 직접 입력${nCheck ? ` · ${nCheck}문제` : ''}`, 'eye'], ['reason', '추론', `결과를 먼저 예측${nReason ? ` · ${nReason}문제` : ''}`, 'bulb'], ['lab', '실험', '정상과 약물을 나란히 비교', 'rotate']];
+    main.innerHTML = `<div class="v3-det ui-scope ui"><form class="d-grid" id="go"><div class="d-left">
+      <nav class="d-crumb" aria-label="경로"><a href="#/library">기전 학습</a><span>/</span><span>기전 탐험(FLOW)</span></nav>
+      <div class="d-title"><h1>${esc(card ? card.title : `${m.title} — ${m.card || (m.subtitle || '').split(' · ').slice(-1)[0] || ''}`)}</h1></div>
+      ${pic ? `<div class="d-pic">${img(pic, true)}</div>` : ''}
+      <details class="d-sec d-fold" ${matchMedia('(max-width: 760px)').matches ? '' : 'open'}><summary><h2>따라가는 순서 <span class="ui-mono">${steps.length}</span></h2></summary><ol class="d-steps">${steps.map((x) => `<li><span class="sc">${esc(SC[x.scale] || x.scale || '')}</span><b>${esc(x.title)}</b>${x.checkpoint ? '<span class="ui-tag">입력</span>' : ''}${x.reason ? '<span class="ui-tag">예측</span>' : ''}</li>`).join('')}</ol></details>
+      ${(m.limitations || []).length ? `<section class="d-sec"><h2>알아 둘 점</h2><ul class="d-goal">${m.limitations.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+    </div><aside class="d-right">
+      ${base ? `<a class="d-pre" href="#/lesson/${base.id}"><span class="ic">${icon('bulb', 's16')}</span><span class="t"><small>같은 단원의 문제 풀이(QUIZ)</small><b>${esc(base.short)}</b></span>${icon('chevronRight', 's16')}</a>` : ''}
+      <fieldset class="d-set"><legend>어떻게 공부할까요?</legend><div class="d-picks d-picks4">${modes.map(([k, n, s, ic]) => pick('m', k, n, s, ic, k === dm)).join('')}</div></fieldset>
+      ${(m.drugs || []).length > 1 ? `<fieldset class="d-set"><legend>약물</legend><div class="d-picks">${m.drugs.map((x, i) => pick('d', x.id, esc(x.name), esc(x.class || ''), 'label', i === 0)).join('')}</div></fieldset>` : ''}
+      <section class="d-info" aria-label="정보">${kv('약물', esc((m.drugs || []).map((x) => x.name).join(', ')))}${kv('단계', `<b class="ui-mono">${steps.length}</b>단계 · 입력 ${nCheck} · 예측 ${nReason}`)}${kv('장면', '전신 3D 모형 + 개념 모형<small>세포막·수용체·분자 그림은 절차 생성 개념 모형입니다</small>')}${kv('모델', '교육용 단순화 모델<small>생리 값은 방향(증가·감소)만 보입니다</small>')}</section>
+    </aside>
+    <footer class="d-bar"><span class="d-fill"></span><button type="submit" class="ui-btn-primary">시작하기${icon('arrowRight', 's16')}</button></footer></form></div>`;
+    document.getElementById('go').onsubmit = (e) => {
+      e.preventDefault(); const f = new FormData(e.target); const mode = f.get('m') || 'observe'; const drug = f.get('d');
+      try { localStorage.setItem('nurseflow.flow.mode', mode); } catch (x) { /* 저장 못 해도 됨 */ }
+      location.href = `flow.html?m=${id}&mode=${mode}${drug ? `&drug=${encodeURIComponent(drug)}` : ''}`;
+    };
   },
   async wrong() {
     // V3 오답 노트 (V3-WrongNote): 기전/과목 묶음 · 많이 틀림/최근 정렬 · 문제 행(체크 · 질문 · 쓴 답 · 틀린 횟수 · 날짜 · 구조 보기) · 오른쪽 '고른 문제 풀기'
@@ -238,10 +276,10 @@ const S = {
     onS('s-red', (e) => { setAtlasSetting('reducedMotion', e.target.checked); document.documentElement.dataset.motion = e.target.checked ? 'reduce' : ''; }); onS('s-term', (e) => setAtlasSetting('termMode', e.target.value));
   },
 };
-const TITLE = { home: '홈', library: '기전 학습', lesson: '기전 학습', wrong: '오답 노트', records: '학습 기록', settings: '설정' };
+const TITLE = { home: '홈', library: '기전 학습', lesson: '기전 학습', flow: '기전 탐험', wrong: '오답 노트', records: '학습 기록', settings: '설정' };
 function render() {
   const r = route(); const k = S[r.screen] && r.screen ? r.screen : 'home';
-  mountShell({ current: k === 'lesson' ? 'library' : k, onSearch: () => pal.open() });
+  mountShell({ current: k === 'lesson' || k === 'flow' ? 'library' : k, onSearch: () => pal.open() });
   document.title = `${TITLE[k]} · NURSE FLOW 3D`;
   if (k !== 'library') window.scrollTo(0, 0);
   S[k](r.arg);

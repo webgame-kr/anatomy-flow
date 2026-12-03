@@ -221,7 +221,32 @@ body.app .v3-home .h-hero h1 { margin-top: 14px; font-size: var(--fs-28); line-h
 .v3-home .h-atlas:hover { border-color: var(--line-strong); }
 .v3-home :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 1180px) { .v3-home .h-grid { grid-template-columns: 1fr; } .v3-home .h-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .v3-home .h-txt { width: 60%; } .v3-home .h-hero > img { width: 40%; } }
+.v3-home .h-now { display: none; }
 @media (max-width: 760px) { body.app .v3-home { padding: 20px 16px 96px; } .v3-home .h-find { display: none; } .v3-home .h-side { display: flex; } .v3-home .h-hero { height: auto; flex-direction: column; } .v3-home .h-hero > img { position: static; width: 100%; height: 150px; border-left: 0; } .v3-home .h-txt { width: 100%; padding: 20px; } .v3-home .h-subs { grid-template-columns: 1fr 1fr; } .v3-home .h-btns > * { flex: 1; justify-content: center; } }
+/* 휴대전화 홈 (2026-12-03): 시작 카드를 열 폭에 고정하고(단계 이름 8개가 카드를 499px로 밀어 화면 전체가 축소되던 결함), 단계 이름 대신 지금 단계 한 줄 */
+@media (max-width: 760px) {
+  .v3-home .h-top h1 { font-size: var(--fs-26); line-height: 32px; }
+  .v3-home .h-find-m { flex: none; }
+  .v3-home .h-hero { width: 100%; max-width: 100%; min-width: 0; }
+  .v3-home .h-hero > img { height: 168px; object-fit: cover; }
+  .v3-home .h-txt { padding: 18px 18px 18px; min-width: 0; }
+  body.app .v3-home .h-hero h1 { margin-top: 10px; font-size: 22px; line-height: 30px; }
+  .v3-home .h-fill { display: none; }
+  .v3-home .h-pr { margin-top: 16px; margin-bottom: 8px; }
+  .v3-home .h-steps { gap: 3px; margin-bottom: 10px; min-width: 0; }
+  .v3-home .h-steps .lb { display: none; }
+  .v3-home .h-now { display: flex; align-items: baseline; gap: 8px; margin: 0 0 16px; font-size: var(--fs-13); color: var(--d-text-muted); min-width: 0; }
+  .v3-home .h-now b { flex: 1; min-width: 0; font-weight: 650; color: var(--d-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v3-home .h-now .ui-mono { flex: none; font-size: 12px; }
+  .v3-home .h-btns { gap: 6px; }
+  .v3-home .h-pri, .v3-home .h-sec { height: 48px; padding: 0 14px; }
+  .v3-home .h-sec { flex: 0 0 auto !important; }
+  .v3-home .h-side { gap: 10px; }
+  .v3-home .h-subs > * { height: 56px; padding: 0 12px 0 14px; gap: 6px; }
+  .v3-home .h-subs .t { font-size: var(--fs-14); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v3-home .h-subs .off { padding: 0 14px; }
+  .v3-lib .l-filters, .v3-lib .l-q { min-width: 0; max-width: 100%; }
+}
 
 /* ---------- UI 개편 V3: 기전 학습 목록 (V3-Library) ---------- */
 body.app .v3-lib { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 30px 48px 48px; color: var(--text); }
@@ -338,6 +363,15 @@ body.rail-open .v3-det .d-bar { left: var(--rail-open); }
 .v3-det #d-btns .ui-btn { height: 44px; }
 @media (max-width: 1100px) { .v3-det .d-grid { grid-template-columns: 1fr; } .v3-det .d-pic img { height: 240px; } }
 @media (max-width: 760px) { body.app .v3-det { padding: 18px 16px 170px; } .v3-det .d-picks { flex-direction: column; } .v3-det .d-pick { flex-direction: row; align-items: center; gap: 10px; } .v3-det .d-pick small { margin-left: auto; } .v3-det .d-bar { left: 0; bottom: calc(56px + env(safe-area-inset-bottom)); height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 8px; } .v3-det .d-prog { flex-basis: 100%; max-width: none; } .v3-det .d-fill { display: none; } .v3-det #d-btns { flex: 1; } .v3-det #d-btns > * { flex: 1; justify-content: center; } }
+/* 기전 탐험(FLOW) 상세 (#/flow/<id>): QUIZ 상세와 같은 틀 + 방식 네 개(2×2) + 따라가는 순서 */
+.v3-det .d-picks4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v3-det .d-steps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); counter-reset: st; }
+.v3-det .d-steps li { counter-increment: st; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px; border-top: 1px solid var(--line); font-size: var(--fs-14); }
+.v3-det .d-steps li:first-child { border-top: 0; }
+.v3-det .d-steps li::before { content: counter(st); width: 20px; flex: none; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.v3-det .d-steps .sc { width: 84px; flex: none; font-size: var(--fs-12); color: var(--text-muted); }
+.v3-det .d-steps b { flex: 1; min-width: 0; font-weight: 600; }
+@media (max-width: 760px) { .v3-det .d-picks4 { display: flex; } .v3-det .d-bar > .ui-btn-primary { flex: 1; justify-content: center; } .v3-det .d-steps .sc { width: 64px; } }
 body.app a.ui-btn-primary, body.app a.ui-btn-primary:hover { color: var(--u-on-accent); text-decoration: none; }
 body.app a.ui-btn, body.app a.ui-btn:hover { color: var(--u-text); text-decoration: none; }
 
@@ -396,7 +430,7 @@ body.app .ui-btn-primary, body.app .ui-btn-primary:hover { color: var(--u-on-acc
 .v3-home .h-find-m { display: none; }
 @media (max-width: 760px) {
   .v3-home .h-find-m { display: inline-flex; }
-  .v3-home .h-grid { display: flex; flex-direction: column; gap: 20px; }
+  .v3-home .h-grid { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }   /* 데스크톱의 align-items: start가 남으면 칸마다 내용 폭으로 줄거나(오답·과목) 넓어진다(시작 카드) */
   .v3-home .h-main, .v3-home .h-side { display: contents; }
   .v3-home .h-hero { order: 1; } .v3-home .h-cw { order: 2; } .v3-home .h-main > section[aria-labelledby="h-subj"] { order: 3; } .v3-home .h-side > :not(.h-cw) { order: 4; } .v3-home .h-foot { order: 5; }
   .v3-home .h-cw { padding: 12px 14px; } .v3-home .h-cw .h-ch { margin-bottom: 8px; } .v3-home .h-cw .h-wr { margin-bottom: 10px; } .v3-home .h-cw .h-wr .n { width: 40px; height: 40px; font-size: 20px; }
@@ -412,3 +446,10 @@ body.app .ui-btn-primary, body.app .ui-btn-primary:hover { color: var(--u-on-acc
   .v3-det .d-chips a { height: 44px; }
   .v3-home .h-lk, .v3-det .d-crumb a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
 }
+
+/* FLOW 상세: 좁은 화면에서는 순서 목록을 접어 방식 고르기가 먼저 보이게 */
+.v3-det .d-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 44px; }
+.v3-det .d-fold > summary::-webkit-details-marker { display: none; }
+.v3-det .d-fold > summary h2 { margin: 0; }
+.v3-det .d-fold > summary::after { content: '펼치기'; margin-left: auto; font-size: 13px; color: var(--muted, #5b6964); }
+.v3-det .d-fold[open] > summary::after { content: '접기'; }

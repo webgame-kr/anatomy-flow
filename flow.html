@@ -29,7 +29,7 @@
     <div class="fx-prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100"><i id="fx-prog"></i></div>
     <span id="fx-count" class="fx-count"></span>
     <ol id="fx-scale" class="fx-scale" aria-label="규모"></ol>
-    <div class="fx-modes" role="tablist" aria-label="학습 방식">
+    <div class="fx-modes" role="tablist" aria-label="학습 방식" hidden>
       <button type="button" data-mode="observe" role="tab">관찰</button>
       <button type="button" data-mode="guided" role="tab">가이드</button>
       <button type="button" data-mode="reason" role="tab">추론</button>
@@ -42,7 +42,7 @@
   <div id="fx-ready" class="fx-ready" hidden><b>장면을 준비하고 있습니다</b><span id="fx-ready-msg">3D 모형과 생리 모델을 불러오는 중</span></div>
 
   <section id="fx-caption" class="fx-caption" aria-live="polite">
-    <div class="fx-cond-tag" id="fx-cond-tag">정상</div>
+    <div class="fx-chead"><b id="fx-sname"></b><span class="fx-cond-tag" id="fx-cond-tag">정상</span></div>
     <p id="fx-text">-</p>
     <div id="fx-tags" class="fx-tags"></div>
     <div id="fx-chips" class="fx-chips"></div>

@@ -99,15 +99,51 @@ body[data-cond="drug"] #fx-drugon { background: #4a2f63; color: #f0e2ff; }
 .fx-drugs p { margin: 6px 0 0; font-size: var(--fs-12); color: var(--d-text-2); }
 .fx-chips.col { flex-direction: column; align-items: flex-start; }
 
+/* 설명판 머리: 단계 이름 + 조건 */
+.fx-chead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fx-chead b { font-size: var(--fs-15); font-weight: 700; letter-spacing: -0.015em; }
+.fx-modes { display: none !important; }   /* 방식은 상세에서 고른다(QUIZ와 같게) */
+.fx-title span { color: var(--d-accent); font-weight: 600; }
+
+/* 휴대전화 (2026-12-03, 디자인 캔버스 V3-MFx 시안): 3D가 화면 대부분, 아래는 설명판 하나(설명 + 재생)만.
+   조건 전환은 설명판 머리, 패널 버튼(흐름·비교·변수·근거)은 3D 위쪽 줄로 옮긴다(flow-main.js phoneLayout). 아래판 높이 240px 이하 */
 @media (max-width: 760px) {
-  .fx-scale { display: none; }
-  .fx-modes { margin-left: 0; }
-  .fx-replay, .fx-drugsel label span { display: none; }
-  .fx-caption { bottom: 118px; left: 8px; right: 8px; max-width: none; }
-  .fx-caption p { font-size: var(--fs-14); }
-  .fx-task { bottom: 118px; }
+  .flow-page button { min-height: 44px; }
+  .fx-top { padding: calc(env(safe-area-inset-top) + 6px) 8px 8px; gap: 2px 4px; flex-wrap: wrap; background: rgba(16, 21, 27, 0.95); }
+  .fx-back { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; font-size: var(--fs-20); }
+  .fx-title { flex: 1; min-width: 0; }
+  .fx-title b { font-size: 14.5px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fx-title span { font-size: var(--fs-11); line-height: 16px; }
+  .fx-prog { order: 10; flex: 1 0 100%; margin: 4px 6px 0; height: 3px; }
+  .fx-count, .fx-scale { display: none; }
+
+  /* 패널 버튼: 3D 위쪽 줄 */
+  .flow-page > .fx-panels { position: fixed; left: 10px; right: 10px; top: calc(var(--fx-top-h, 96px) + 10px); z-index: var(--z-hud); display: flex; gap: 6px; }
+  .flow-page > .fx-panels button { min-height: 36px; height: 36px; padding: 0 11px; font-size: var(--fs-13); font-weight: 600; background: rgba(21, 27, 34, 0.9); }
+
+  /* 아래판 = 설명(위, 조건 전환 포함) + 재생 줄(아래). 두 요소를 붙여 한 판으로 보인다 */
+  .fx-bar { position: fixed; left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 0 12px 12px; gap: 8px; background: rgba(21, 27, 34, 0.97); border: 1px solid var(--d-line); border-top: 0; border-radius: 0 0 8px 8px; flex-wrap: nowrap; }
+  .fx-play { flex: 1; gap: 6px; }
+  .fx-play button { width: 48px; padding: 0; font-size: var(--fs-15); }
+  .fx-play #fx-toggle { flex: 1; width: auto; font-size: var(--fs-15); font-weight: 700; }
+  .fx-drugsel, .fx-replay { display: none; }
+  .fx-caption, .fx-task { left: 8px; right: 8px; width: auto; max-width: none; transform: none; bottom: calc(var(--fx-bar-h, 64px) + 10px + env(safe-area-inset-bottom)); border-radius: 8px 8px 0 0; border-bottom: 0; padding: 10px 12px 4px; background: rgba(21, 27, 34, 0.97); max-height: calc(240px - var(--fx-bar-h, 64px)); max-height: max(150px, calc(36dvh - var(--fx-bar-h, 64px))); overflow: auto; box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35); }
+  .fx-caption .fx-cond { display: flex; gap: 2px; padding: 2px; margin-bottom: 8px; border: 1px solid var(--d-line); border-radius: 5px; background: var(--d-bg); }
+  .fx-caption .fx-cond button { flex: 1; min-height: 36px; height: 36px; border: 1px solid transparent; background: transparent; color: var(--d-text-muted); font-weight: 600; }
+  .fx-caption .fx-cond button[aria-pressed="true"] { border-color: var(--d-accent); background: var(--d-accent-soft); color: var(--d-text); font-weight: 700; }
+  body[data-cond="drug"] .fx-caption #fx-drugon { background: var(--d-accent-soft); color: var(--d-text); }
+  .fx-cond-tag { display: none; }
+  .fx-caption p { margin: 2px 0 6px; font-size: var(--fs-14); line-height: 22px; color: var(--d-text-2); word-break: keep-all; }
+  .fx-tags .tag.ev { display: none; }   /* 근거 쪽은 [근거] 패널에 있다 */
+  .fx-task { border: 1px solid var(--d-accent); border-bottom: 0; }
+  .fx-task-q { font-size: var(--fs-16); line-height: 24px; font-weight: 600; word-break: keep-all; }
+  .fx-type input { min-height: 48px; box-sizing: border-box; border: 1.5px solid var(--d-accent); background: var(--d-bg); }
+  .fx-type input { min-width: 0; }
+  .fx-type button { min-height: 48px; flex: none; white-space: nowrap; padding: 0 14px; }
+  .fx-choices button { min-height: 52px; font-weight: 650; }
   body:has(.fx-task:not([hidden])) .fx-caption { display: none; }
-  .fx-side { top: auto; height: 50dvh; bottom: 112px; right: 8px; left: 8px; width: auto; }
+  .fx-side { top: calc(var(--fx-top-h, 96px) + 54px); bottom: auto; left: 10px; right: 10px; width: auto; height: auto; max-height: calc(100dvh - var(--fx-top-h, 96px) - var(--fx-bar-h, 64px) - 220px); max-height: 52dvh; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+}
 }
 /* STEP 08 REBUILD: 무대에서 센 값(교차결합 수·펩타이드 길이) */
 .fx-live { margin-top: 6px; font-family: var(--font-mono); font-size: var(--fs-13); font-weight: 600; color: #f0e2b8; }

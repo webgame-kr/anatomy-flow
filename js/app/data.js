@@ -25,7 +25,7 @@ function swapFlows(lessons, all, mi) {
   const base = (m) => all.find((l) => l.id === (m.quiz_lessons || []).find((q) => gone.has(q)));
   const at = new Map();
   for (const m of mi.mechanisms || []) { const b = base(m); if (!b) continue;
-    const f = { id: `flow.${m.mechanism_id}`, flow: true, href: `flow.html?m=${m.mechanism_id}&mode=observe`, title: `${m.title} — ${m.card || m.subtitle}`, system: b.system, subjects: b.subjects, chapter: b.chapter, difficulty: b.difficulty, questions: m.steps, version: '', type: ['기전 탐험(FLOW)'], scene: '', mechanism_id: m.mechanism_id, thumb: b.id };
+    const f = { id: `flow.${m.mechanism_id}`, flow: true, href: `#/flow/${m.mechanism_id}`, title: `${m.title} — ${m.card || m.subtitle}`, system: b.system, subjects: b.subjects, chapter: b.chapter, difficulty: b.difficulty, questions: m.steps, version: '', type: ['기전 탐험(FLOW)'], scene: '', mechanism_id: m.mechanism_id, thumb: b.id };
     f.short = f.title; at.set(b.id, [...(at.get(b.id) || []), f]); }
   for (let i = lessons.length - 1; i >= 0; i -= 1) if (gone.has(lessons[i].id)) lessons.splice(i, 1, ...(at.get(lessons[i].id) || []));
   for (const l of lessons) if (l.prerequisites) l.prerequisites = l.prerequisites.filter((x) => !gone.has(x));

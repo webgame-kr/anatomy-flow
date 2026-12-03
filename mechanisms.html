@@ -62,8 +62,8 @@
   const quiz = (ids) => ids.filter((id) => L.has(id)).map((id) => `<a class="q" href="play.html?lesson=${id}&mode=guide&autostart=1">QUIZ · ${esc(L.get(id).short || L.get(id).title)}</a>`).join('');
   const flow = (id) => {
     const m = F.get(id); if (!m) return '';
-    const f = (mode, t, pri) => `<a ${pri ? 'class="pri"' : ''} href="flow.html?m=${id}&mode=${mode}">${t}</a>`;
-    return `<div class="fl"><b>${esc(m.title)}</b> <span class="muted">${m.steps}단계 · 타이핑 ${m.checkpoints} · 예측 ${m.reasoning}</span><div class="links">${f('observe', '관찰', true)}${f('guided', '가이드')}${f('reason', '추론')}${f('lab', '실험')}</div></div>`;
+    const f = () => `<a class="pri" href="index.html#/flow/${id}">열기 · 방식 고르기</a>`;   // 방식(관찰·가이드·추론·실험)은 QUIZ처럼 상세에서 3D를 불러오기 전에 고른다
+    return `<div class="fl"><b>${esc(m.title)}</b> <span class="muted">${m.steps}단계 · 타이핑 ${m.checkpoints} · 예측 ${m.reasoning}</span><div class="links">${f()}</div></div>`;
   };
   const want = new URLSearchParams(location.search).get('s') || 'pharmacology';
   function draw(sid) {

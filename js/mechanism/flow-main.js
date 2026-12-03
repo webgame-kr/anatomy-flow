@@ -11,6 +11,7 @@ const params = new URLSearchParams(location.search);
 const SCALES = [['BODY', '전신'], ['ORGAN', '장기'], ['TISSUE', '조직'], ['CELL', '세포'], ['MEMBRANE', '세포막'], ['RECEPTOR', '수용체·운반체'], ['MOLECULE', '분자']];
 const LABEL = { BASELINE: '기준', INCREASED: '증가 ↑', DECREASED: '감소 ↓', MARKEDLY_INCREASED: '크게 증가 ↑↑', MARKEDLY_DECREASED: '크게 감소 ↓↓', MIXED: '방향 혼합', UNKNOWN: '알 수 없음' };
 const DWELL = { observe: 7000, lab: 0, guided: 7000, reason: 7000 };
+const MODE_KO = { observe: '관찰', guided: '가이드', reason: '추론', lab: '실험' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // 오류 값이 Error가 아니어도(Python 준비 실패 {kind, detail} 등) 읽을 수 있는 글로 바꾼다
@@ -189,16 +190,19 @@ function startLive(step, my) {
 function renderHead(step, cond) {
   const d = drugOf();
   $('fx-drug').textContent = `${S.doc.title} · ${d.name}`;
-  $('fx-step').textContent = `${S.i + 1}. ${step.title}${step.branch ? ' (갈래)' : ''}`;
+  // 위 줄: QUIZ와 같게 '방식 모드 · 단계/전체 · 규모'. 단계 이름은 설명판 머리에 둔다
+  const sc = (SCALES.find(([k]) => k === step.scale) || [])[1] || '';
+  $('fx-step').textContent = `${MODE_KO[S.mode] || ''} 모드 · ${S.i + 1} / ${S.doc.steps.length}${sc ? ` · ${sc}` : ''}`;
+  $('fx-sname').textContent = `${step.title}${step.branch ? ' (갈래)' : ''}`;
   $('fx-prog').style.width = `${Math.round(((S.i + 1) / S.doc.steps.length) * 100)}%`;
   $('fx-count').textContent = `${S.i + 1}/${S.doc.steps.length}`;
   const at = SCALES.findIndex(([k]) => k === step.scale);
   $('fx-scale').innerHTML = SCALES.map(([k, t], n) => `<li class="${n === at ? 'on' : n < at ? 'past' : ''}" data-k="${k}">${t}</li>`).join('');
   $('fx-normal').setAttribute('aria-pressed', String(cond === 'normal'));
   $('fx-drugon').setAttribute('aria-pressed', String(cond === 'drug'));
-  $('fx-drugon').textContent = `${d.name} 적용`;
   document.body.dataset.cond = cond;
   $('fx-cond-tag').textContent = cond === 'drug' ? `약물: ${d.name}` : '정상';
+  $('fx-drugon').textContent = matchMedia('(max-width: 760px)').matches ? d.name : `${d.name} 적용`;
   $('fx-prev').disabled = S.i === 0;
   $('fx-next').disabled = S.i === S.doc.steps.length - 1;
 }
@@ -397,6 +401,19 @@ function setMode(m) {
   if (S.doc) go(S.i, { replay: true });
 }
 
+// 좁은 화면: 조건 전환을 설명판 머리로, 패널 버튼을 3D 위쪽 줄로 옮긴다(이벤트는 그대로). 위·아래 막대 높이를 CSS 변수로 둔다.
+function phoneLayout() {
+  const mq = matchMedia('(max-width: 760px)');
+  const cond = document.querySelector('.fx-cond'); const panels = document.querySelector('.fx-panels'); const bar = document.querySelector('.fx-bar');
+  const place = () => {
+    if (mq.matches) { $('fx-caption').prepend(cond); document.body.append(panels); } else { bar.insertBefore(cond, bar.children[1] || null); bar.append(panels); }
+    if (S.doc) renderHead(stepOf(), condOf());
+  };
+  const measure = () => { const st = document.body.style; st.setProperty('--fx-top-h', `${document.querySelector('.fx-top').offsetHeight}px`); st.setProperty('--fx-bar-h', `${bar.offsetHeight}px`); };
+  new ResizeObserver(measure).observe(document.querySelector('.fx-top')); new ResizeObserver(measure).observe(bar);
+  mq.addEventListener('change', place); place(); measure();
+}
+
 async function boot() {
   const id = (params.get('m') || 'beta_blocker').replace(/[^a-z0-9_]/g, '');
   $('fx-ready').hidden = false;
@@ -405,6 +422,8 @@ async function boot() {
   if (!res.ok) { fatal(`기전 콘텐츠를 찾지 못했습니다: ${id}`); return; }
   S.doc = await res.json();
   document.title = `NURSE FLOW · ${S.doc.title} 기전 탐험`;
+  $('fx-back').href = `index.html#/flow/${id}`;   // 나가면 FLOW 상세(방식 고르기)로
+  phoneLayout();
   $('fx-drugsel').innerHTML = S.doc.drugs.map((d, k) => `<option value="${k}">${esc(d.name)}</option>`).join('');
   const want = params.get('drug'); const k = S.doc.drugs.findIndex((d) => d.id === want); if (k > 0) { S.drug = k; $('fx-drugsel').value = String(k); }
   engine = createPlayEngine({ container: $('viewport'), labelContainer: $('viewport'), log, onPythonStatus: (st, text) => { if (st === 'error') log(`Python: ${text}`, 'error'); } });
