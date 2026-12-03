@@ -1,0 +1,448 @@
+{
+ "mechanism_id": "fluoroquinolone",
+ "title": "플루오로퀴놀론",
+ "subtitle": "시프로플록사신 · DNA 선회효소 억제 → 복제 차단 · 살균",
+ "mechanism_class": "dna.gyrase_inhibition",
+ "primary_target": "tgt.dna_gyrase",
+ "forbid": [
+  "PBP",
+  "펩티도글리칸",
+  "리보솜",
+  "30S",
+  "50S",
+  "tRNA",
+  "엽산",
+  "PABA"
+ ],
+ "forbid_claims": [
+  "정균 작용을 한다",
+  "단백질 합성을 막"
+ ],
+ "quiz_lessons": [
+  "rx.antimicrobial"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "ciprofloxacin",
+   "name": "시프로플록사신",
+   "class": "플루오로퀴놀론계",
+   "ops": [],
+   "block": 0.95,
+   "stage_params": {
+    "drugName": "시프로플록사신"
+   },
+   "note": "세균의 DNA 선회효소와 국소이성화효소 IV를 억제해 DNA 복제와 세포분열을 막는다. 빠른 살균(R.P13 p56·p57).",
+   "evidence": [
+    "R.P13 p56",
+    "R.P13 p57"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cell",
+   "title": "정상 구조: 세균",
+   "scale": "CELL",
+   "view": {
+    "model": "assets/anatomy/micro/cells/mic.gram_negative_bacillus.glb"
+   },
+   "normal": {
+    "text": "막대균의 계열 대표 모형(특정 종이 아님). 세균이 둘로 나뉘려면 먼저 DNA를 한 벌 더 만들어야 한다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.P13 p56"
+   ]
+  },
+  {
+   "id": "dna",
+   "title": "세균 DNA",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 0,
+     "focus": "dna",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "두 가닥(파랑·주황)이 꼬인 이중나선이다."
+   },
+   "drug": {
+    "text": "같은 DNA다."
+   }
+  },
+  {
+   "id": "replicate",
+   "title": "정상: DNA 복제",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 1,
+     "focus": "fork",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "복제 효소(주황)가 두 가닥을 벌리며 나아가고, 뒤로 새 가닥(초록)이 생긴다. 복제된 길이(%)가 늘어난다."
+   },
+   "drug": {
+    "text": "약물을 넣으면 이 숫자가 어떻게 되는지 뒤에서 본다."
+   },
+   "evidence": [
+    "R.P13 p56"
+   ],
+   "key": "replication",
+   "live": [
+    {
+     "key": "copied",
+     "label": "복제된 길이(%)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "세포가 나뉘기 전에 DNA를 한 벌 더 만드는 과정은?",
+    "answers": [
+     "복제",
+     "DNA복제",
+     "DNA 복제",
+     "dna복제",
+     "replication",
+     "복제한다"
+    ],
+    "hint": "복…"
+   }
+  },
+  {
+   "id": "twist",
+   "title": "앞쪽에 쌓이는 꼬임",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 2,
+     "focus": "gyrase",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "두 가닥을 벌리며 나아가면 앞쪽 DNA가 더 꼬인다(노란 고리가 커짐)."
+   },
+   "drug": {
+    "text": "이 꼬임을 다루는 효소가 다음 단계에 나온다."
+   },
+   "supplementary": "DNA가 복제될 때 앞쪽에 꼬임이 쌓이고 선회효소가 이를 풀어 준다는 설명은 강의자료에 없다. 일반 분자생물학 지식으로 보충한 설명이다(SOURCE_REVIEW_NEEDED)."
+  },
+  {
+   "id": "gyrase",
+   "title": "DNA 선회효소와 국소이성화효소 IV",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 3,
+     "focus": "gyrase",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "초록 효소(DNA 선회효소)가 복제 갈래 앞에서 일하고, 파란 효소(국소이성화효소 IV)가 뒤에서 일한다. 이 효소들이 있어야 복제와 분열이 이어진다."
+   },
+   "drug": {
+    "text": "이 약물이 노리는 것이 바로 이 두 효소다."
+   },
+   "evidence": [
+    "R.P13 p57"
+   ],
+   "supplementary": "DNA가 복제될 때 앞쪽에 꼬임이 쌓이고 선회효소가 이를 풀어 준다는 설명은 강의자료에 없다. 일반 분자생물학 지식으로 보충한 설명이다(SOURCE_REVIEW_NEEDED).",
+   "key": "gyrase",
+   "checkpoint": {
+    "prompt": "플루오로퀴놀론이 막는 두 효소 가운데 하나는? (DNA ○○효소)",
+    "answers": [
+     "선회효소",
+     "DNA선회효소",
+     "DNA 선회효소",
+     "dna선회효소",
+     "gyrase",
+     "DNA gyrase",
+     "dnagyrase",
+     "자이레이스",
+     "국소이성화효소",
+     "국소이성화효소IV",
+     "국소이성화효소 IV",
+     "topoisomerase IV",
+     "topoisomerase"
+    ],
+    "hint": "도는 선(旋)"
+   }
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 4,
+     "focus": "drug",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 효소가 일한다."
+   },
+   "drug": {
+    "text": "시프로플록사신(보라)이 DNA 선회효소와 국소이성화효소 IV에 붙는다."
+   },
+   "evidence": [
+    "R.P13 p57"
+   ],
+   "effect": "direct"
+  },
+  {
+   "id": "stall",
+   "title": "복제가 멈춤",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 5,
+     "focus": "fork",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 복제 갈래가 계속 나아간다."
+   },
+   "drug": {
+    "text": "효소가 멈추자 복제 갈래가 나아가지 못한다. 복제된 길이(%)가 멈춘다."
+   },
+   "evidence": [
+    "R.P13 p56",
+    "R.P13 p57"
+   ],
+   "effect": "direct",
+   "key": "direction",
+   "live": [
+    {
+     "key": "copied",
+     "label": "복제된 길이(%)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 세균의 DNA 복제는? (증가/감소)",
+    "answers": [
+     "감소",
+     "줄어든다",
+     "줄어듦",
+     "줄어듬",
+     "줄어",
+     "감소한다",
+     "decrease",
+     "decreased",
+     "↓"
+    ],
+    "hint": "숫자가 멈췄다"
+   },
+   "reason": {
+    "prompt": "약물이 있을 때 DNA 복제는?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "선회효소·국소이성화효소 IV가 막혀 복제가 이어지지 못한다."
+   }
+  },
+  {
+   "id": "compare",
+   "title": "비교: 정상 ↔ 약물",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "alternate": true,
+   "normal": {
+    "text": "정상: 복제 갈래가 끝까지 가고 다시 시작한다."
+   },
+   "drug": {
+    "text": "약물: 갈래가 한자리에 멈춰 있다."
+   },
+   "evidence": [
+    "R.P13 p56"
+   ],
+   "live": [
+    {
+     "key": "copied",
+     "label": "복제된 길이(%)"
+    }
+   ]
+  },
+  {
+   "id": "cidal",
+   "title": "결과: 빠른 살균",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 6,
+     "focus": "drug",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 세균이 DNA를 복제하고 둘로 나뉜다."
+   },
+   "drug": {
+    "text": "[2차 효과] DNA 복제와 세포분열이 막혀 세균이 빠르게 죽는다(살균). 빨간 조각은 보충 표현이다."
+   },
+   "evidence": [
+    "R.P13 p56",
+    "R.P13 p57"
+   ],
+   "effect": "secondary",
+   "supplementary": "끊긴 DNA 조각이 쌓이는 그림은 강의자료에 없는 보충 표현이다. 강의자료는 \"DNA 복제와 세포분열 억제, 빠른 살균\"까지 적는다(R.P13 p56·p57).",
+   "reason": {
+    "prompt": "이 약물의 결과는?",
+    "choices": [
+     {
+      "id": "static",
+      "text": "정균(증식을 멈춤)"
+     },
+     {
+      "id": "cidal",
+      "text": "살균(세균을 죽임)"
+     }
+    ],
+    "answer": "cidal",
+    "why": "강의자료는 빠른 살균작용으로 적는다(R.P13 p57)."
+   }
+  },
+  {
+   "id": "host",
+   "title": "사람 세포는?",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 3,
+     "focus": "gyrase",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "사람(포유류)의 같은 종류 효소는 이 약물에 대체로 둔감하다. 그래서 숙주 세포는 손상되지 않는다."
+   },
+   "drug": {
+    "text": "세균의 효소만 고르게 막는다."
+   },
+   "evidence": [
+    "R.P13 p57"
+   ]
+  },
+  {
+   "id": "vs_other",
+   "title": "비교: 다른 표적의 항균제",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 6,
+     "focus": "all",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 DNA."
+   },
+   "drug": {
+    "text": "이 약물은 단백질이나 세포벽 합성을 방해하지 않는다(R.P13 p56). β-lactam은 세포벽의 PBP, 테트라사이클린은 리보솜 30S, 설폰아마이드는 엽산 경로를 막는다."
+   },
+   "evidence": [
+    "R.P13 p56",
+    "R.P13 p16",
+    "R.P13 p36",
+    "R.P13 p51"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "dna",
+     "phase": 6,
+     "focus": "all",
+     "params": {
+      "drugName": "시프로플록사신"
+     }
+    }
+   },
+   "normal": {
+    "text": "정상: DNA 복제(선회효소·국소이성화효소 IV가 도움) → 세포분열."
+   },
+   "drug": {
+    "text": "시프로플록사신: 선회효소·국소이성화효소 IV 억제(직접) → DNA 복제·세포분열 억제 → 빠른 살균(2차)."
+   }
+  }
+ ],
+ "limitations": [
+  "DNA·효소 모양과 꼬임 표현은 개념 표현이다. 복제 속도·길이는 교육용이다.",
+  "꼬임을 푸는 효소 작용과 끊긴 DNA 조각은 강의자료 밖 보충 설명이다(화면에 표시).",
+  "부작용·음식과 함께 먹는 문제 같은 간호 내용은 FLOW에 없다. QUIZ에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

@@ -1,0 +1,488 @@
+{
+ "mechanism_id": "macrolide",
+ "title": "마크로라이드",
+ "subtitle": "에리트로마이신 · 50S 결합 → 사슬 연장 차단 · 대개 정균",
+ "mechanism_class": "ribosome.50s_elongation_block",
+ "primary_target": "tgt.ribosome_50s",
+ "forbid": [
+  "PBP",
+  "펩티도글리칸",
+  "세포벽",
+  "전구체",
+  "D-Ala",
+  "엽산",
+  "선회효소"
+ ],
+ "forbid_claims": [
+  "30S에 붙",
+  "30S에 결합",
+  "잘못 읽",
+  "tRNA가 붙지 못"
+ ],
+ "quiz_lessons": [
+  "rx.antimicrobial"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "erythromycin",
+   "name": "에리트로마이신",
+   "class": "마크로라이드계",
+   "ops": [],
+   "block": 0.95,
+   "stage_params": {
+    "drugName": "에리트로마이신"
+   },
+   "note": "50S에 결합해 자라는 펩티드 사슬에 새 아미노산이 더해지지 못하게 한다. 대개 정균(R.P13 p41).",
+   "evidence": [
+    "R.P13 p41"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cell",
+   "title": "정상 구조: 세균",
+   "scale": "CELL",
+   "view": {
+    "model": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb"
+   },
+   "normal": {
+    "text": "알균의 계열 대표 모형(특정 종이 아님). 이 약물은 대부분의 그람양성균과 일부 그람음성균에 작용한다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ]
+  },
+  {
+   "id": "ribosome",
+   "title": "세균 리보솜 70S",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 0,
+     "focus": "ribosome",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "세균 리보솜 70S = 작은 소단위 30S(주황) + 큰 소단위 50S(파랑). 사람 리보솜의 큰 소단위는 60S다."
+   },
+   "drug": {
+    "text": "이 약물이 붙는 곳은 큰 소단위다."
+   },
+   "evidence": [
+    "R.MI p12",
+    "R.P13 p41"
+   ],
+   "key": "50s",
+   "checkpoint": {
+    "prompt": "세균 리보솜의 큰 소단위는? (숫자+S)",
+    "answers": [
+     "50S",
+     "50s",
+     "50 S",
+     "50에스",
+     "50S소단위",
+     "50S 소단위"
+    ],
+    "hint": "70 = 30 + ?"
+   }
+  },
+  {
+   "id": "mrna",
+   "title": "mRNA",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 1,
+     "focus": "mrna",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "mRNA(색 구슬 줄)가 리보솜을 지난다. 구슬 세 개마다 아미노산 하나의 정보다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   }
+  },
+  {
+   "id": "trna",
+   "title": "tRNA가 아미노산을 싣고 온다",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 2,
+     "focus": "trna",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "아미노산(주황 공)을 실은 tRNA가 A 자리로 들어온다."
+   },
+   "drug": {
+    "text": "이 약물이 있어도 tRNA는 들어온다. 막히는 곳은 그다음이다."
+   }
+  },
+  {
+   "id": "translate",
+   "title": "정상: 사슬이 길어진다",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 3,
+     "focus": "pep",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "들어온 아미노산이 자라는 사슬 끝에 이어진다. 사슬은 50S를 지나 밖으로 나온다. 숫자가 늘어난다."
+   },
+   "drug": {
+    "text": "약물을 넣으면 이 숫자가 어떻게 되는지 뒤에서 본다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ],
+   "key": "peptide",
+   "live": [
+    {
+     "key": "length",
+     "label": "사슬 길이(아미노산 수)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "아미노산이 하나씩 이어져 길어지는 사슬은? (펩○○ 사슬)",
+    "answers": [
+     "펩타이드",
+     "펩티드",
+     "펩타이드사슬",
+     "펩티드사슬",
+     "펩타이드 사슬",
+     "펩티드 사슬",
+     "폴리펩타이드",
+     "폴리펩티드",
+     "peptide"
+    ],
+    "hint": "펩…"
+   }
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여: 50S에 붙음",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 4,
+     "focus": "drug",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 사슬이 50S를 지나 자란다."
+   },
+   "drug": {
+    "text": "에리트로마이신(보라)이 50S에 붙는다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ],
+   "effect": "direct"
+  },
+  {
+   "id": "block",
+   "title": "새 아미노산이 붙지 못함",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 5,
+     "focus": "pep",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 들어온 아미노산이 사슬 끝에 이어진다."
+   },
+   "drug": {
+    "text": "tRNA는 들어오지만, 약물이 붙은 50S에서 자라는 사슬에 새 아미노산이 더해지지 못한다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ],
+   "effect": "direct",
+   "reason": {
+    "prompt": "에리트로마이신이 막는 단계는?",
+    "choices": [
+     {
+      "id": "add",
+      "text": "자라는 사슬에 새 아미노산 더하기"
+     },
+     {
+      "id": "enter",
+      "text": "tRNA가 A 자리로 들어오기"
+     },
+     {
+      "id": "read",
+      "text": "mRNA 부호 읽기"
+     }
+    ],
+    "answer": "add",
+    "why": "50S에 붙어 성장 중인 펩티드 사슬에 새 아미노산이 추가되지 못하게 한다."
+   }
+  },
+  {
+   "id": "less",
+   "title": "단백질 합성 감소",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 6,
+     "focus": "pep",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 사슬이 계속 길어진다."
+   },
+   "drug": {
+    "text": "사슬 길이 숫자가 멈춘다. 세균이 단백질을 만들지 못한다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ],
+   "effect": "direct",
+   "key": "direction",
+   "live": [
+    {
+     "key": "length",
+     "label": "사슬 길이(아미노산 수)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 세균의 단백질 합성은? (증가/감소)",
+    "answers": [
+     "감소",
+     "줄어든다",
+     "줄어듦",
+     "줄어듬",
+     "줄어",
+     "감소한다",
+     "decrease",
+     "decreased",
+     "↓"
+    ],
+    "hint": "숫자가 멈췄다"
+   },
+   "reason": {
+    "prompt": "약물이 있을 때 세균이 만드는 단백질의 양은?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "새 아미노산이 더해지지 않아 사슬이 더 길어지지 않는다."
+   }
+  },
+  {
+   "id": "static",
+   "title": "결과: 대개 정균",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "model": "assets/anatomy/micro/cells/mic.gram_positive_coccus.glb"
+   },
+   "normal": {
+    "text": "(정상) 세균이 단백질을 만들며 늘어난다."
+   },
+   "drug": {
+    "text": "[2차 효과] 세균이 늘어나지 못하게 멈춘다(대개 정균). 농도가 높거나 세균이 아주 민감하면 살균도 할 수 있다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ],
+   "effect": "secondary",
+   "reason": {
+    "prompt": "이 약물의 결과는 대개?",
+    "choices": [
+     {
+      "id": "static",
+      "text": "정균(증식을 멈춤)"
+     },
+     {
+      "id": "cidal",
+      "text": "살균(세균을 죽임)"
+     }
+    ],
+    "answer": "static",
+    "why": "대개 정균이다. 조건에 따라 살균도 가능하다(R.P13 p41)."
+   }
+  },
+  {
+   "id": "host",
+   "title": "사람 세포는?",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 3,
+     "focus": "ribosome",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "사람 리보솜의 큰 소단위는 60S라 다르다. 미토콘드리아 안의 리보솜은 세균과 비슷하지만, 이 약물은 미토콘드리아 막을 건너지 못해 그 단백질 합성을 막지 않는다."
+   },
+   "drug": {
+    "text": "그래서 세균 단백질 합성만 고르게 막는다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ]
+  },
+  {
+   "id": "compare",
+   "title": "비교: 정상 ↔ 약물",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 6,
+     "focus": "pep",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "alternate": true,
+   "normal": {
+    "text": "정상: tRNA가 들어오고 사슬이 길어진다."
+   },
+   "drug": {
+    "text": "약물: tRNA는 들어오지만 사슬 길이가 멈춘다."
+   },
+   "evidence": [
+    "R.P13 p41"
+   ],
+   "live": [
+    {
+     "key": "length",
+     "label": "사슬 길이(아미노산 수)"
+    }
+   ]
+  },
+  {
+   "id": "vs_30s",
+   "title": "비교: 30S에 붙는 약물들",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 6,
+     "focus": "ribosome",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 리보솜."
+   },
+   "drug": {
+    "text": "테트라사이클린은 30S에 붙어 tRNA가 붙지 못하게 한다(정균, R.P13 p36). 아미노글리코사이드는 30S에 붙어 잘못 읽게 한다(살균, R.P13 p46). 마크로라이드는 50S에서 사슬 연장을 막는다."
+   },
+   "evidence": [
+    "R.P13 p36",
+    "R.P13 p46",
+    "R.P13 p41"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "ribosome",
+     "phase": 6,
+     "focus": "all",
+     "params": {
+      "mode": "macro",
+      "drugName": "에리트로마이신"
+     }
+    }
+   },
+   "normal": {
+    "text": "정상: tRNA가 아미노산을 싣고 옴 → 50S에서 사슬 끝에 이어짐 → 단백질."
+   },
+   "drug": {
+    "text": "에리트로마이신: 50S 결합(직접) → 새 아미노산이 사슬에 붙지 못함 → 단백질 합성 감소 → 대개 정균(2차)."
+   }
+  }
+ ],
+ "limitations": [
+  "리보솜·tRNA 모양은 개념 표현이다(실제 구조 아님). 약물이 붙는 정확한 자리는 그리지 않았다.",
+  "미토콘드리아 리보솜은 글로만 설명했다.",
+  "복용·감시 같은 간호 내용은 FLOW에 없다. QUIZ에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

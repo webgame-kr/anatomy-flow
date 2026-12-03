@@ -36,7 +36,8 @@ def cinema(start_ids, place, summary):
 REPLACES_QUIZZES = ['rx.antimicrobial', 'rx.autonomic', 'rx.antihypertensive']
 # 기전 학습 목록 카드에 붙는 한 줄(기전만, 정답 노출 걱정 없는 목록 화면)
 CARD = {'beta_blocker': 'β1 수용체 차단', 'atropine': '무스카린 수용체 경쟁적 차단', 'loop_diuretic': '굵은오름다리 재흡수 억제',
-        'beta_lactam': 'PBP 억제 → 교차결합 감소', 'vancomycin': '세포벽 전구체 결합 → 벽 합성 차단', 'tetracycline': '30S 결합 → tRNA 결합 차단'}
+        'beta_lactam': 'PBP 억제 → 교차결합 감소', 'vancomycin': '세포벽 전구체 결합 → 벽 합성 차단', 'tetracycline': '30S 결합 → tRNA 결합 차단',
+        'aminoglycoside': '30S 결합 → 잘못 읽기·조기 종결', 'macrolide': '50S 결합 → 사슬 연장 차단', 'sulfonamide': 'PABA 유사체 → 엽산 합성 차단', 'fluoroquinolone': 'DNA 선회효소 억제 → 복제 차단'}
 
 
 # ---------------- A. β 차단제 ----------------

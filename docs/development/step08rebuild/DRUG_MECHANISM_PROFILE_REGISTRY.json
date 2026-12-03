@@ -13,7 +13,7 @@
   "BROWSER_VALIDATED",
   "USER_REVIEWED"
  ],
- "count": 10,
+ "count": 13,
  "profiles": [
   {
    "receptor_subtypes": [],
@@ -168,11 +168,12 @@
    "receptor_subtypes": [],
    "secondary_target_ids": [],
    "affected_cell_types": [
-    "bacteria"
+    "bacteria.gram_negative"
    ],
    "affected_anatomical_ids": [],
    "drug_specific_branches": [],
    "downstream_effects": [
+    "비정상 단백질이 세포막에 끼어 내용물 누출",
     "살균"
    ],
    "drug_id": "drug.gentamicin",
@@ -186,29 +187,34 @@
     "tgt.ribosome_30s"
    ],
    "action_types": [
-    "binding_misreading"
+    "binding_misreading",
+    "premature_termination"
    ],
-   "selectivity_profile": "세균 30S.",
+   "selectivity_profile": "세균 30S. 주로 호기성 그람음성 막대균.",
    "mechanism_ids": [
     "aminoglycoside"
    ],
    "direct_effects": [
-    "30S 결합 → 조기 종결·잘못 읽기"
+    "30S 결합 → 잘못 읽기·조기 종결"
    ],
    "evidence_refs": [
+    "R.P13 p45",
     "R.P13 p46"
    ],
-   "validation_status": "SOURCE_REVIEWED"
+   "validation_status": "FLOW_PLAYABLE"
   },
   {
    "receptor_subtypes": [],
    "secondary_target_ids": [],
    "affected_cell_types": [
-    "bacteria"
+    "bacteria.gram_positive"
    ],
    "affected_anatomical_ids": [],
    "drug_specific_branches": [],
-   "downstream_effects": [],
+   "downstream_effects": [
+    "단백질 합성 감소",
+    "대개 정균"
+   ],
    "drug_id": "drug.erythromycin",
    "generic_name_en": "erythromycin",
    "name_ko": "에리트로마이신",
@@ -220,19 +226,132 @@
     "tgt.ribosome_50s"
    ],
    "action_types": [
-    "binding"
+    "binding_blocks_elongation"
    ],
-   "selectivity_profile": "세균 50S.",
+   "selectivity_profile": "세균 50S(사람 60S). 미토콘드리아 막을 건너지 못함.",
    "mechanism_ids": [
     "macrolide"
    ],
    "direct_effects": [
-    "50S 결합"
+    "50S 결합 → 사슬 연장 차단"
    ],
    "evidence_refs": [
     "R.P13 p41"
    ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "테트라히드로엽산 감소",
+    "DNA·RNA·단백질 합성 감소",
+    "대개 정균"
+   ],
+   "drug_id": "drug.sulfamethoxazole",
+   "generic_name_en": "sulfamethoxazole",
+   "name_ko": "설파메톡사졸",
+   "drug_class_ids": [
+    "sulfonamides"
+   ],
+   "primary_target_ids": [
+    "tgt.dhps"
+   ],
+   "action_types": [
+    "competitive_inhibition"
+   ],
+   "selectivity_profile": "PABA 유사체. 사람은 엽산을 음식에서 흡수(합성 안 함).",
+   "mechanism_ids": [
+    "sulfonamide"
+   ],
+   "direct_effects": [
+    "PABA + 프테리딘 결합 단계 차단"
+   ],
+   "evidence_refs": [
+    "R.P13 p51",
+    "R.P13 p53"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "bacteria"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [
+    "설폰아마이드와 순차 차단(설폰아마이드 FLOW의 비교 단계)"
+   ],
+   "downstream_effects": [],
+   "drug_id": "drug.trimethoprim",
+   "generic_name_en": "trimethoprim",
+   "name_ko": "트리메토프림",
+   "drug_class_ids": [
+    "dhfr_inhibitors"
+   ],
+   "primary_target_ids": [
+    "tgt.dhfr"
+   ],
+   "action_types": [
+    "enzyme_inhibition"
+   ],
+   "selectivity_profile": "세균과 사람의 효소 구조가 다름.",
+   "mechanism_ids": [
+    "trimethoprim"
+   ],
+   "direct_effects": [
+    "디히드로엽산 환원효소 억제"
+   ],
+   "evidence_refs": [
+    "R.P13 p52",
+    "R.P13 p53"
+   ],
    "validation_status": "SOURCE_REVIEWED"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [
+    "tgt.topo4"
+   ],
+   "affected_cell_types": [
+    "bacteria"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "DNA 복제·세포분열 억제",
+    "빠른 살균"
+   ],
+   "drug_id": "drug.ciprofloxacin",
+   "generic_name_en": "ciprofloxacin",
+   "name_ko": "시프로플록사신",
+   "drug_class_ids": [
+    "fluoroquinolones"
+   ],
+   "primary_target_ids": [
+    "tgt.dna_gyrase"
+   ],
+   "action_types": [
+    "enzyme_inhibition"
+   ],
+   "selectivity_profile": "포유류 효소는 대체로 둔감.",
+   "mechanism_ids": [
+    "fluoroquinolone"
+   ],
+   "direct_effects": [
+    "DNA 선회효소·국소이성화효소 IV 억제"
+   ],
+   "evidence_refs": [
+    "R.P13 p56",
+    "R.P13 p57"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
   },
   {
    "receptor_subtypes": [

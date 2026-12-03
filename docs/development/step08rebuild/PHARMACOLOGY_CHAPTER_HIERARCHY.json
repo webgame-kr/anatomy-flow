@@ -83,8 +83,10 @@
       {
        "module_id": "ribosome_30s_misreading",
        "name_ko": "30S 결합 → 잘못 읽기·조기 종결(살균)",
-       "flows": [],
-       "status": "SOURCE_REVIEWED",
+       "flows": [
+        "aminoglycoside"
+       ],
+       "status": "FLOW_PLAYABLE",
        "quiz_lessons": [
         "rx.antimicrobial"
        ],
@@ -95,9 +97,11 @@
       },
       {
        "module_id": "ribosome_50s",
-       "name_ko": "50S 결합",
-       "flows": [],
-       "status": "SOURCE_REVIEWED",
+       "name_ko": "50S 결합 → 사슬 연장 차단(대개 정균)",
+       "flows": [
+        "macrolide"
+       ],
+       "status": "FLOW_PLAYABLE",
        "quiz_lessons": [
         "rx.antimicrobial"
        ],
@@ -114,14 +118,20 @@
      "modules": [
       {
        "module_id": "folate_synthesis",
-       "name_ko": "엽산 합성 단계 억제",
-       "flows": [],
-       "status": "NOT_STARTED",
+       "name_ko": "PABA 유사체 → 엽산 합성 첫 단계 차단(정균)",
+       "flows": [
+        "sulfonamide"
+       ],
+       "status": "FLOW_PLAYABLE",
        "quiz_lessons": [
         "rx.antimicrobial"
        ],
-       "evidence_refs": [],
-       "note": ""
+       "evidence_refs": [
+        "R.P13 p51",
+        "R.P13 p52",
+        "R.P13 p53"
+       ],
+       "note": "트리메토프림(뒤 단계)은 비교 단계"
       }
      ]
     },
@@ -131,13 +141,18 @@
      "modules": [
       {
        "module_id": "dna_gyrase",
-       "name_ko": "DNA 선회효소 억제",
-       "flows": [],
-       "status": "NOT_STARTED",
+       "name_ko": "DNA 선회효소·국소이성화효소 IV 억제(살균)",
+       "flows": [
+        "fluoroquinolone"
+       ],
+       "status": "FLOW_PLAYABLE",
        "quiz_lessons": [
         "rx.antimicrobial"
        ],
-       "evidence_refs": [],
+       "evidence_refs": [
+        "R.P13 p56",
+        "R.P13 p57"
+       ],
        "note": ""
       }
      ]

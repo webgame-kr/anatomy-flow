@@ -92,9 +92,9 @@ check('영문 대소문자', mechanism.check('CAMP', ['cAMP']))
 
 # 6) 콘텐츠 형식
 index = load_json('content/mechanisms/index.json')
-check('대표 콘텐츠 6개', len(index['mechanisms']) == 6)
+check('대표 콘텐츠 10개', len(index['mechanisms']) == 10)
 SCALES = ['BODY', 'ORGAN', 'TISSUE', 'CELL', 'MEMBRANE', 'RECEPTOR', 'MOLECULE']
-KITS = ['gpcr', 'transporter', 'wall', 'organs', 'ribosome']
+KITS = ['gpcr', 'transporter', 'wall', 'organs', 'ribosome', 'folate', 'dna']
 for item in index['mechanisms']:
     doc = load_json('content/mechanisms/' + item['mechanism_id'] + '.json')
     mid = doc['mechanism_id']
@@ -226,6 +226,26 @@ allergy = [q for q in qs if '알레르기가 있는 환자' in q]
 check('항균제 QUIZ: 알레르기 문제 보존', len(allergy) == 1, allergy)
 check('항균제 QUIZ: 알레르기 문제는 간호 판단 묶음', all(q.startswith('[간호 판단') for q in allergy), allergy)
 check('항균제 QUIZ: β-lactam 묶음에 vancomycin 없음', not any(q.startswith('[β-lactam') and 'vancomycin' in q for q in qs))
+
+# 항균제 나머지 4개(아미노글리코사이드·마크로라이드·설폰아마이드·플루오로퀴놀론)
+ami, mac, sul, cip = by['aminoglycoside'], by['macrolide'], by['sulfonamide'], by['fluoroquinolone']
+for d in (ami, mac, sul, cip):
+    check(d['mechanism_id'] + ': 정상↔약물 비교 단계', any(s2.get('alternate') for s2 in d['steps']))
+    check(d['mechanism_id'] + ': 다른 기전 비교는 contrast 하나', len([s2 for s2 in d['steps'] if s2.get('contrast')]) == 1)
+    check(d['mechanism_id'] + ': 타이핑 4개 이하', len([s2 for s2 in d['steps'] if s2.get('checkpoint')]) <= 4)
+check('아미노글리코사이드: 살균으로 끝남', any(s2.get('reason', {}).get('answer') == 'cidal' for s2 in ami['steps']))
+check('마크로라이드: 대개 정균', any(s2.get('reason', {}).get('answer') == 'static' for s2 in mac['steps']))
+check('설폰아마이드: 첫 단계(PABA+프테리딘) 차단', any(s2.get('reason', {}).get('answer') == 's1' for s2 in sul['steps']))
+check('플루오로퀴놀론: 꼬임 설명은 보충 표시', all(s2.get('supplementary') for s2 in cip['steps'] if s2['id'] in ('twist', 'gyrase')))
+bad = copy.deepcopy(ami)
+bad['steps'][1]['view']['stage']['params']['mode'] = 'tetra'
+check('검사기: 아미노글리코사이드에 테트라 무대 → 실패', any('리보솜 무대 모드' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(mac)
+bad['steps'][6]['drug']['text'] = '30S에 붙어 잘못 읽게 한다.'
+check('검사기: 마크로라이드에 30S 주장 → 실패', any('잘못된 기전 주장' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(cip)
+bad['steps'][3].pop('supplementary')
+check('검사기: 꼬임 설명에 보충 표시 없음 → 실패', any('보충 표시' in e for e in REG.validate([bad])))
 
 print('PASS {} / FAIL {}'.format(len(passed), len(failed)))
 for f in failed:

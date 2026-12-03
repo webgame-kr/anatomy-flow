@@ -16,6 +16,15 @@ TARGETS = [
      'location': '세포질', 'normal_role': 'mRNA와 tRNA를 맞춰 번역 시작·진행', 'evidence_refs': ['R.MI p12', 'R.P13 p36', 'R.P13 p46'], 'supplementary': False},
     {'target_id': 'tgt.ribosome_50s', 'name_ko': '세균 리보솜 50S 소단위', 'name_en': 'bacterial 50S subunit', 'kind': 'ribonucleoprotein', 'organism': 'bacteria',
      'location': '세포질', 'normal_role': '펩타이드 사슬 잇기', 'evidence_refs': ['R.MI p12', 'R.P13 p41'], 'supplementary': False},
+    {'target_id': 'tgt.dhps', 'name_ko': '디히드로프테로산 합성효소', 'name_en': 'dihydropteroate synthase', 'kind': 'enzyme', 'organism': 'bacteria',
+     'location': '세포질', 'normal_role': 'PABA + 프테리딘 → 디히드로프테로산(엽산 합성 첫 단계)', 'evidence_refs': ['R.P13 p51'], 'supplementary': False},
+    {'target_id': 'tgt.dhfr', 'name_ko': '디히드로엽산 환원효소(세균)', 'name_en': 'dihydrofolate reductase', 'kind': 'enzyme', 'organism': 'bacteria',
+     'location': '세포질', 'normal_role': '디히드로엽산 → 테트라히드로엽산', 'evidence_refs': ['R.P13 p51', 'R.P13 p52'], 'supplementary': False},
+    {'target_id': 'tgt.dna_gyrase', 'name_ko': 'DNA 선회효소', 'name_en': 'DNA gyrase', 'kind': 'enzyme', 'organism': 'bacteria',
+     'location': '세포질(DNA)', 'normal_role': 'DNA 복제·세포분열에 필요', 'evidence_refs': ['R.P13 p57'], 'supplementary': False,
+     'detail_supplementary': '복제 앞쪽의 꼬임을 푼다(강의자료 없음, SOURCE_REVIEW_NEEDED)'},
+    {'target_id': 'tgt.topo4', 'name_ko': '국소이성화효소 IV', 'name_en': 'topoisomerase IV', 'kind': 'enzyme', 'organism': 'bacteria',
+     'location': '세포질(DNA)', 'normal_role': 'DNA 복제·세포분열에 필요', 'evidence_refs': ['R.P13 p57'], 'supplementary': False},
     {'target_id': 'tgt.beta1', 'name_ko': 'β1 아드레날린 수용체', 'name_en': 'beta-1 adrenergic receptor', 'kind': 'GPCR', 'organism': 'human',
      'location': '심근세포·콩팥 사구체옆세포', 'normal_role': '심박수·수축력 증가, 레닌 분비', 'evidence_refs': ['R.PA p2', 'R.P7 p13'], 'supplementary': False},
     {'target_id': 'tgt.beta2', 'name_ko': 'β2 아드레날린 수용체', 'name_en': 'beta-2 adrenergic receptor', 'kind': 'GPCR', 'organism': 'human',
@@ -52,12 +61,25 @@ PROFILES = [
       mechanism_ids=['tetracycline'], affected_cell_types=['bacteria'], direct_effects=['30S 결합 → tRNA 결합 차단'],
       downstream_effects=['단백질 합성 감소', '증식 억제(정균)'], evidence_refs=['R.P13 p36', 'R.MI p12'], validation_status='FLOW_PLAYABLE'),
     P(drug_id='drug.gentamicin', generic_name_en='gentamicin', name_ko='젠타마이신', drug_class_ids=['aminoglycosides', 'protein_synthesis_inhibitors'],
-      primary_target_ids=['tgt.ribosome_30s'], action_types=['binding_misreading'], selectivity_profile='세균 30S.',
-      mechanism_ids=['aminoglycoside'], affected_cell_types=['bacteria'], direct_effects=['30S 결합 → 조기 종결·잘못 읽기'],
-      downstream_effects=['살균'], evidence_refs=['R.P13 p46'], validation_status='SOURCE_REVIEWED'),
+      primary_target_ids=['tgt.ribosome_30s'], action_types=['binding_misreading', 'premature_termination'], selectivity_profile='세균 30S. 주로 호기성 그람음성 막대균.',
+      mechanism_ids=['aminoglycoside'], affected_cell_types=['bacteria.gram_negative'], direct_effects=['30S 결합 → 잘못 읽기·조기 종결'],
+      downstream_effects=['비정상 단백질이 세포막에 끼어 내용물 누출', '살균'], evidence_refs=['R.P13 p45', 'R.P13 p46'], validation_status='FLOW_PLAYABLE'),
     P(drug_id='drug.erythromycin', generic_name_en='erythromycin', name_ko='에리트로마이신', drug_class_ids=['macrolides', 'protein_synthesis_inhibitors'],
-      primary_target_ids=['tgt.ribosome_50s'], action_types=['binding'], selectivity_profile='세균 50S.',
-      mechanism_ids=['macrolide'], affected_cell_types=['bacteria'], direct_effects=['50S 결합'], evidence_refs=['R.P13 p41'], validation_status='SOURCE_REVIEWED'),
+      primary_target_ids=['tgt.ribosome_50s'], action_types=['binding_blocks_elongation'], selectivity_profile='세균 50S(사람 60S). 미토콘드리아 막을 건너지 못함.',
+      mechanism_ids=['macrolide'], affected_cell_types=['bacteria.gram_positive'], direct_effects=['50S 결합 → 사슬 연장 차단'],
+      downstream_effects=['단백질 합성 감소', '대개 정균'], evidence_refs=['R.P13 p41'], validation_status='FLOW_PLAYABLE'),
+    P(drug_id='drug.sulfamethoxazole', generic_name_en='sulfamethoxazole', name_ko='설파메톡사졸', drug_class_ids=['sulfonamides'],
+      primary_target_ids=['tgt.dhps'], action_types=['competitive_inhibition'], selectivity_profile='PABA 유사체. 사람은 엽산을 음식에서 흡수(합성 안 함).',
+      mechanism_ids=['sulfonamide'], affected_cell_types=['bacteria'], direct_effects=['PABA + 프테리딘 결합 단계 차단'],
+      downstream_effects=['테트라히드로엽산 감소', 'DNA·RNA·단백질 합성 감소', '대개 정균'], evidence_refs=['R.P13 p51', 'R.P13 p53'], validation_status='FLOW_PLAYABLE'),
+    P(drug_id='drug.trimethoprim', generic_name_en='trimethoprim', name_ko='트리메토프림', drug_class_ids=['dhfr_inhibitors'],
+      primary_target_ids=['tgt.dhfr'], action_types=['enzyme_inhibition'], selectivity_profile='세균과 사람의 효소 구조가 다름.',
+      mechanism_ids=['trimethoprim'], affected_cell_types=['bacteria'], direct_effects=['디히드로엽산 환원효소 억제'],
+      drug_specific_branches=['설폰아마이드와 순차 차단(설폰아마이드 FLOW의 비교 단계)'], evidence_refs=['R.P13 p52', 'R.P13 p53'], validation_status='SOURCE_REVIEWED'),
+    P(drug_id='drug.ciprofloxacin', generic_name_en='ciprofloxacin', name_ko='시프로플록사신', drug_class_ids=['fluoroquinolones'],
+      primary_target_ids=['tgt.dna_gyrase'], secondary_target_ids=['tgt.topo4'], action_types=['enzyme_inhibition'], selectivity_profile='포유류 효소는 대체로 둔감.',
+      mechanism_ids=['fluoroquinolone'], affected_cell_types=['bacteria'], direct_effects=['DNA 선회효소·국소이성화효소 IV 억제'],
+      downstream_effects=['DNA 복제·세포분열 억제', '빠른 살균'], evidence_refs=['R.P13 p56', 'R.P13 p57'], validation_status='FLOW_PLAYABLE'),
     P(drug_id='drug.metoprolol', generic_name_en='metoprolol', name_ko='메토프롤롤', drug_class_ids=['beta_blockers'], primary_target_ids=['tgt.beta1'], receptor_subtypes=['β1'],
       action_types=['antagonist'], selectivity_profile='β1 선택', mechanism_ids=['beta_blocker'], affected_cell_types=['cardiomyocyte', 'juxtaglomerular_cell'],
       affected_anatomical_ids=['cv.heart', 'reg.left_kidney'], direct_effects=['β1 차단'], downstream_effects=['심박수·수축력 감소', '레닌 감소'], evidence_refs=['R.P7', 'R.P9'], validation_status='FLOW_PLAYABLE'),
@@ -73,7 +95,8 @@ PROFILES = [
       evidence_refs=['R.P9 p16'], validation_status='FLOW_PLAYABLE'),
 ]
 FLOW_DRUG = {'penicillin_g': 'drug.penicillin_g', 'amoxicillin': 'drug.amoxicillin', 'vancomycin': 'drug.vancomycin', 'tetracycline': 'drug.tetracycline',
-             'metoprolol': 'drug.metoprolol', 'propranolol': 'drug.propranolol', 'atropine': 'drug.atropine', 'furosemide': 'drug.furosemide'}
+             'metoprolol': 'drug.metoprolol', 'propranolol': 'drug.propranolol', 'atropine': 'drug.atropine', 'furosemide': 'drug.furosemide',
+             'gentamicin': 'drug.gentamicin', 'erythromycin': 'drug.erythromycin', 'sulfamethoxazole': 'drug.sulfamethoxazole', 'ciprofloxacin': 'drug.ciprofloxacin'}
 
 # ---------------- 계층: 과목 → 단원 → 분류 → 기전 모듈 → FLOW ----------------
 def M(mid, name, flows, status, quiz=None, evidence=None, note=''):
@@ -89,10 +112,10 @@ PHARM_HIERARCHY = {
                 M('precursor_binding', '전구체 결합 → 벽 합성 차단', ['vancomycin'], 'FLOW_PLAYABLE', ['rx.antimicrobial'], ['R.P13 p33'])]},
             {'category_id': 'cat.protein_synthesis', 'name_ko': '단백질 합성 억제', 'modules': [
                 M('ribosome_30s_trna_block', '30S 결합 → tRNA 결합 차단(정균)', ['tetracycline'], 'FLOW_PLAYABLE', ['rx.antimicrobial'], ['R.P13 p36']),
-                M('ribosome_30s_misreading', '30S 결합 → 잘못 읽기·조기 종결(살균)', [], 'SOURCE_REVIEWED', ['rx.antimicrobial'], ['R.P13 p46']),
-                M('ribosome_50s', '50S 결합', [], 'SOURCE_REVIEWED', ['rx.antimicrobial'], ['R.P13 p41'])]},
-            {'category_id': 'cat.folate', 'name_ko': '엽산 합성 억제', 'modules': [M('folate_synthesis', '엽산 합성 단계 억제', [], 'NOT_STARTED', ['rx.antimicrobial'])]},
-            {'category_id': 'cat.dna', 'name_ko': 'DNA 복제 억제', 'modules': [M('dna_gyrase', 'DNA 선회효소 억제', [], 'NOT_STARTED', ['rx.antimicrobial'])]},
+                M('ribosome_30s_misreading', '30S 결합 → 잘못 읽기·조기 종결(살균)', ['aminoglycoside'], 'FLOW_PLAYABLE', ['rx.antimicrobial'], ['R.P13 p46']),
+                M('ribosome_50s', '50S 결합 → 사슬 연장 차단(대개 정균)', ['macrolide'], 'FLOW_PLAYABLE', ['rx.antimicrobial'], ['R.P13 p41'])]},
+            {'category_id': 'cat.folate', 'name_ko': '엽산 합성 억제', 'modules': [M('folate_synthesis', 'PABA 유사체 → 엽산 합성 첫 단계 차단(정균)', ['sulfonamide'], 'FLOW_PLAYABLE', ['rx.antimicrobial'], ['R.P13 p51', 'R.P13 p52', 'R.P13 p53'], '트리메토프림(뒤 단계)은 비교 단계')]},
+            {'category_id': 'cat.dna', 'name_ko': 'DNA 복제 억제', 'modules': [M('dna_gyrase', 'DNA 선회효소·국소이성화효소 IV 억제(살균)', ['fluoroquinolone'], 'FLOW_PLAYABLE', ['rx.antimicrobial'], ['R.P13 p56', 'R.P13 p57'])]},
         ]},
         {'chapter_id': 'ch.autonomic', 'name_ko': '자율신경계 약물', 'source': 'R.P7', 'quiz_lessons': ['rx.autonomic'], 'categories': [
             {'category_id': 'cat.adrenergic_block', 'name_ko': '아드레날린 수용체 차단', 'modules': [M('beta_blockade', 'β1 차단', ['beta_blocker'], 'FLOW_PLAYABLE', ['rx.autonomic', 'rx.antihypertensive'])]},
@@ -192,6 +215,15 @@ def validate(docs):
                 got = v.get('params', {}).get('mode', 'lactam')
                 if got != want:
                     errs.append('{} {}: 세포벽 무대 모드 {} (기대 {})'.format(mid, s['id'], got, want))
+            # 7) 리보솜 무대 모드가 기전과 맞는가
+            if v and v['kit'] == 'ribosome':
+                want = {'aminoglycoside': 'amino', 'macrolide': 'macro'}.get(mid, 'tetra')
+                got = v.get('params', {}).get('mode', 'tetra')
+                if got != want:
+                    errs.append('{} {}: 리보솜 무대 모드 {} (기대 {})'.format(mid, s['id'], got, want))
+            # 8) 강의 외 보충(꼬임·끊긴 DNA)은 보충 표시
+            if v and v['kit'] == 'dna' and v.get('phase') == 2 and not s.get('supplementary'):
+                errs.append('{} {}: 꼬임 설명(강의 외)에 보충 표시 없음'.format(mid, s['id']))
         if doc.get('mechanism_class') and typing > 4:
             errs.append('{}: 타이핑 {}개(핵심 연결 4개까지)'.format(mid, typing))
     return errs

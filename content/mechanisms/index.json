@@ -142,6 +142,86 @@
     "CELL",
     "MOLECULE"
    ]
+  },
+  {
+   "mechanism_class": "ribosome.30s_misreading",
+   "mechanism_id": "aminoglycoside",
+   "title": "아미노글리코사이드",
+   "subtitle": "젠타마이신 · 30S 결합 → 잘못 읽기·조기 종결 · 살균",
+   "card": "30S 결합 → 잘못 읽기·조기 종결",
+   "steps": 13,
+   "checkpoints": 3,
+   "reasoning": 3,
+   "drugs": [
+    "gentamicin"
+   ],
+   "quiz_lessons": [
+    "rx.antimicrobial"
+   ],
+   "scales": [
+    "CELL",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "ribosome.50s_elongation_block",
+   "mechanism_id": "macrolide",
+   "title": "마크로라이드",
+   "subtitle": "에리트로마이신 · 50S 결합 → 사슬 연장 차단 · 대개 정균",
+   "card": "50S 결합 → 사슬 연장 차단",
+   "steps": 13,
+   "checkpoints": 3,
+   "reasoning": 3,
+   "drugs": [
+    "erythromycin"
+   ],
+   "quiz_lessons": [
+    "rx.antimicrobial"
+   ],
+   "scales": [
+    "CELL",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "folate.dhps_inhibition",
+   "mechanism_id": "sulfonamide",
+   "title": "설폰아마이드",
+   "subtitle": "설파메톡사졸 · PABA 유사체 → 엽산 합성 차단 · 정균",
+   "card": "PABA 유사체 → 엽산 합성 차단",
+   "steps": 12,
+   "checkpoints": 3,
+   "reasoning": 4,
+   "drugs": [
+    "sulfamethoxazole"
+   ],
+   "quiz_lessons": [
+    "rx.antimicrobial"
+   ],
+   "scales": [
+    "CELL",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "dna.gyrase_inhibition",
+   "mechanism_id": "fluoroquinolone",
+   "title": "플루오로퀴놀론",
+   "subtitle": "시프로플록사신 · DNA 선회효소 억제 → 복제 차단 · 살균",
+   "card": "DNA 선회효소 억제 → 복제 차단",
+   "steps": 12,
+   "checkpoints": 3,
+   "reasoning": 2,
+   "drugs": [
+    "ciprofloxacin"
+   ],
+   "quiz_lessons": [
+    "rx.antimicrobial"
+   ],
+   "scales": [
+    "CELL",
+    "MOLECULE"
+   ]
   }
  ]
 }

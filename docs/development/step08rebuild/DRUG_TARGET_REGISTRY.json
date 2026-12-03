@@ -13,7 +13,7 @@
   "BROWSER_VALIDATED",
   "USER_REVIEWED"
  ],
- "count": 8,
+ "count": 12,
  "targets": [
   {
    "target_id": "tgt.pbp",
@@ -69,6 +69,60 @@
    "evidence_refs": [
     "R.MI p12",
     "R.P13 p41"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.dhps",
+   "name_ko": "디히드로프테로산 합성효소",
+   "name_en": "dihydropteroate synthase",
+   "kind": "enzyme",
+   "organism": "bacteria",
+   "location": "세포질",
+   "normal_role": "PABA + 프테리딘 → 디히드로프테로산(엽산 합성 첫 단계)",
+   "evidence_refs": [
+    "R.P13 p51"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.dhfr",
+   "name_ko": "디히드로엽산 환원효소(세균)",
+   "name_en": "dihydrofolate reductase",
+   "kind": "enzyme",
+   "organism": "bacteria",
+   "location": "세포질",
+   "normal_role": "디히드로엽산 → 테트라히드로엽산",
+   "evidence_refs": [
+    "R.P13 p51",
+    "R.P13 p52"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.dna_gyrase",
+   "name_ko": "DNA 선회효소",
+   "name_en": "DNA gyrase",
+   "kind": "enzyme",
+   "organism": "bacteria",
+   "location": "세포질(DNA)",
+   "normal_role": "DNA 복제·세포분열에 필요",
+   "evidence_refs": [
+    "R.P13 p57"
+   ],
+   "supplementary": false,
+   "detail_supplementary": "복제 앞쪽의 꼬임을 푼다(강의자료 없음, SOURCE_REVIEW_NEEDED)"
+  },
+  {
+   "target_id": "tgt.topo4",
+   "name_ko": "국소이성화효소 IV",
+   "name_en": "topoisomerase IV",
+   "kind": "enzyme",
+   "organism": "bacteria",
+   "location": "세포질(DNA)",
+   "normal_role": "DNA 복제·세포분열에 필요",
+   "evidence_refs": [
+    "R.P13 p57"
    ],
    "supplementary": false
   },

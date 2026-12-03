@@ -3,8 +3,11 @@ drug.penicillin_g,페니실린 G,beta_lactams;penicillins,beta_lactam,tgt.pbp,,e
 drug.amoxicillin,아목시실린,beta_lactams;aminopenicillins,beta_lactam,tgt.pbp,,enzyme_inhibition,FLOW,11,BROWSER_VALIDATED,R.P13 p23
 drug.vancomycin,반코마이신,glycopeptides,vancomycin,tgt.wall_precursor,,substrate_binding,FLOW,9,BROWSER_VALIDATED,R.P13 p33
 drug.tetracycline,테트라사이클린,tetracyclines;protein_synthesis_inhibitors,tetracycline,tgt.ribosome_30s,,binding_blocks_trna,FLOW,11,BROWSER_VALIDATED,R.P13 p36;R.MI p12
-drug.gentamicin,젠타마이신,aminoglycosides;protein_synthesis_inhibitors,aminoglycoside,tgt.ribosome_30s,,binding_misreading,-,0,SOURCE_REVIEWED,R.P13 p46
-drug.erythromycin,에리트로마이신,macrolides;protein_synthesis_inhibitors,macrolide,tgt.ribosome_50s,,binding,-,0,SOURCE_REVIEWED,R.P13 p41
+drug.gentamicin,젠타마이신,aminoglycosides;protein_synthesis_inhibitors,aminoglycoside,tgt.ribosome_30s,,binding_misreading;premature_termination,FLOW,13,FLOW_PLAYABLE,R.P13 p45;R.P13 p46
+drug.erythromycin,에리트로마이신,macrolides;protein_synthesis_inhibitors,macrolide,tgt.ribosome_50s,,binding_blocks_elongation,FLOW,13,FLOW_PLAYABLE,R.P13 p41
+drug.sulfamethoxazole,설파메톡사졸,sulfonamides,sulfonamide,tgt.dhps,,competitive_inhibition,FLOW,12,FLOW_PLAYABLE,R.P13 p51;R.P13 p53
+drug.trimethoprim,트리메토프림,dhfr_inhibitors,trimethoprim,tgt.dhfr,,enzyme_inhibition,-,0,SOURCE_REVIEWED,R.P13 p52;R.P13 p53
+drug.ciprofloxacin,시프로플록사신,fluoroquinolones,fluoroquinolone,tgt.dna_gyrase,tgt.topo4,enzyme_inhibition,FLOW,12,FLOW_PLAYABLE,R.P13 p56;R.P13 p57
 drug.metoprolol,메토프롤롤,beta_blockers,beta_blocker,tgt.beta1,,antagonist,FLOW,15,FLOW_PLAYABLE,R.P7;R.P9
 drug.propranolol,프로프라놀롤,beta_blockers,beta_blocker,tgt.beta1,tgt.beta2,antagonist,FLOW,15,FLOW_PLAYABLE,R.P7
 drug.atropine,아트로핀,antimuscarinics,atropine,tgt.muscarinic,,antagonist,FLOW,8,FLOW_PLAYABLE,R.P7

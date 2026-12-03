@@ -320,8 +320,12 @@ function wallKit(P) {
 
 // ---------------- 키트 5: 세균 리보솜(70S)과 단백질 합성 ----------------
 // 30S·50S 모양과 tRNA 'L' 모양은 개념 표현이다(실제 구조 아님).
+// mode 'tetra': 30S에 붙어 tRNA가 A 자리에 붙지 못함(정균)
+// mode 'amino': 30S에 붙어 잘못 읽기·조기 종결 → 비정상 단백질이 막에 끼어 내용물이 샘(살균)
+// mode 'macro': 50S에 붙어 새 아미노산이 사슬에 붙지 못함(대개 정균)
 function ribosomeKit(P) {
-  const p = { drugName: '테트라사이클린', ...P };
+  const p = { drugName: '테트라사이클린', mode: 'tetra', ...P };
+  const amino = p.mode === 'amino'; const macro = p.mode === 'macro';
   const g = new THREE.Group(); const L = [];
   // 50S(큰 소단위) 위, 30S(작은 소단위) 아래
   const rib = part(new THREE.Group(), 0); g.add(rib);
@@ -345,39 +349,243 @@ function ribosomeKit(P) {
   L.push({ text: 'tRNA + 아미노산', at: [3.2, 3.2, 0.8], phase: 2, key: 'trna' }, { text: 'A 자리', at: [1.4, -0.6, ZF + 0.3], phase: 2, cls: 'small' });
   // 자라는 펩타이드 사슬(50S 위로 빠져나온다)
   const pep = part(new THREE.Group(), 3); g.add(pep); const chain = [];
-  for (let i = 0; i < 14; i += 1) { const b = ball(0.17, ['#f2994a', '#9bd06a', '#e07ad0', '#6ac0e0'][i % 4]); b.visible = false; pep.add(b); chain.push(b); }
+  const AA = ['#f2994a', '#9bd06a', '#e07ad0', '#6ac0e0']; const WRONG = '#e04848';
+  for (let i = 0; i < 14; i += 1) { const b = ball(0.17, AA[i % 4]); b.visible = false; pep.add(b); chain.push({ b, wrong: false }); }
   L.push({ text: '자라는 단백질(펩타이드)', at: [-2.6, 3.6, 0.6], phase: 3, key: 'pep' });
-  // 약물: 30S에 붙어 A 자리를 막는다
-  const drugM = part(new THREE.Group(), 4, { only: 'drug' }); const dm = ball(0.32, C.drug); dm.position.set(0.65, -0.35, ZF + 0.15); drugM.add(dm); g.add(drugM);
+  // 약물이 붙는 곳: tetra·amino = 30S, macro = 50S(사슬이 빠져나가는 쪽)
+  const DPOS = macro ? new THREE.Vector3(-0.45, 1.7, ZF + 0.15) : amino ? new THREE.Vector3(0.05, -0.5, ZF + 0.15) : new THREE.Vector3(0.65, -0.35, ZF + 0.15);
+  const drugM = part(new THREE.Group(), 4, { only: 'drug' }); const dm = ball(0.32, C.drug); dm.position.copy(DPOS); drugM.add(dm); g.add(drugM);
   const dpool = pool(g, 16, 0.14, C.drug);
-  L.push({ text: `${p.drugName}: 30S에 붙음`, at: [2.6, -2.4, 1.4], phase: 4, only: 'drug', cls: 'drug' }, { text: 'tRNA가 A 자리에 붙지 못함', at: [3.6, 2.2, 1.4], phase: 5, only: 'drug', cls: 'drug' }, { text: '단백질 합성 감소 → 세균 증식 억제(정균)', at: [-2.6, 4.4, 0.6], phase: 6, only: 'drug', cls: 'drug' });
-  let t = 0; let n = 4; let dacc = 0;
-  const vals = { length: 4 };
-  const focus = { all: () => [rib, mrna, tin, pep], ribosome: () => [rib], mrna: () => [rib, mrna], trna: () => [rib, tin, tP], pep: () => [rib, pep, tP], drug: () => [rib, drugM, tin] };
+  const sub = macro ? '50S' : '30S';
+  L.push({ text: `${p.drugName}: ${sub}에 붙음`, at: macro ? [-3.4, 4.6, 1.2] : [2.6, -2.4, 1.4], phase: 4, only: 'drug', cls: 'drug' });
+  if (macro) L.push({ text: 'tRNA는 들어오지만 새 아미노산이 사슬에 붙지 못함', at: [3.6, 2.4, 1.4], phase: 5, only: 'drug', cls: 'drug' }, { text: '단백질 합성 감소 → 증식 억제(대개 정균)', at: [-2.6, 5.4, 0.6], phase: 6, only: 'drug', cls: 'drug' });
+  else if (amino) L.push({ text: '부호를 잘못 읽어 틀린 아미노산(빨강)이 들어감', at: [3.4, 2.6, 1.4], phase: 5, only: 'drug', cls: 'drug' }, { text: '번역이 일찍 끝나 짧은 사슬이 떨어져 나감', at: [-3.6, 5.0, 0.6], phase: 5, only: 'drug', cls: 'drug' });
+  else L.push({ text: 'tRNA가 A 자리에 붙지 못함', at: [3.6, 2.2, 1.4], phase: 5, only: 'drug', cls: 'drug' }, { text: '단백질 합성 감소 → 세균 증식 억제(정균)', at: [-2.6, 4.4, 0.6], phase: 6, only: 'drug', cls: 'drug' });
+  // 아미노글리코사이드: 비정상 단백질이 세포막에 끼어 구멍 → 세포 내용물이 샌다(6단계)
+  const memb = part(new THREE.Group(), 6, { only: 'drug' }); const pores = []; const leak = pool(g, 50, 0.1, '#e8d6b0');
+  if (amino) {
+    const mb = box(13, 0.4, 3.2, C.head); mb.position.set(0, 6.4, 0); memb.add(mb);
+    for (const x of [-3.2, 0.4, 3.6]) { const pr = rod(0.28, 0.5, WRONG, { emissive: WRONG, ei: 0.4 }); pr.position.set(x, 6.4, 0.6); memb.add(pr); pores.push(pr); }
+    g.add(memb);
+    L.push({ text: '세포막', at: [-6.8, 6.4, 0], phase: 6, only: 'drug' }, { text: '비정상 단백질이 막에 끼어 구멍 → 내용물이 샘(살균)', at: [1.0, 7.6, 1.0], phase: 6, only: 'drug', cls: 'drug' });
+  }
+  let t = 0; let n = 4; let dacc = 0; let cyc = -1; let rel = 0; let lacc = 0;
+  const vals = { length: 4, wrong: 0 };
+  const focus = { all: () => [rib, mrna, tin, pep], ribosome: () => [rib], mrna: () => [rib, mrna], trna: () => [rib, tin, tP], pep: () => [rib, pep, tP], drug: () => [rib, drugM, tin], membrane: () => [rib, pep, memb] };
+  const colorChain = () => chain.forEach((c, i) => { c.b.material.color.set(c.wrong ? WRONG : AA[i % 4]); c.b.material.emissive.set(c.wrong ? WRONG : '#000000'); c.b.material.emissiveIntensity = c.wrong ? 0.35 : 0; });
   return {
     group: g, labels: L, focus, vals,
     update(dt, s) {
       t += dt;
-      const blocked = s.drug && s.phase >= 4;
-      // mRNA는 한 칸씩 흐른다(정상 번역일 때만)
-      const shift = s.phase >= 3 && !blocked ? (t * 0.45) % 1 : 0;
+      const on = s.drug && s.phase >= 4;            // 약물이 붙어 있음
+      const stopTrna = on && !amino && !macro;      // 테트라사이클린: tRNA가 못 들어옴
+      const stopChain = on && !amino;               // 테트라·마크로: 사슬이 더 길어지지 않음
+      // mRNA는 한 칸씩 흐른다(사슬이 자랄 때만)
+      const shift = s.phase >= 3 && !stopChain ? (t * 0.45) % 1 : 0;
       beads.forEach((b, i) => b.position.set(-5.2 + (i - shift) * 0.36, -0.05, ZF));
-      // tRNA 들어오기: 정상이면 A 자리에 들어가 자리 잡고, 약물이면 가까이 왔다가 튕겨 나간다
+      // tRNA 들어오기
       const k = (t * 0.45) % 1;
       const from = new THREE.Vector3(3.6, 2.6, ZF + 0.4);
       if (s.phase >= 2) {
-        if (!blocked) T1.position.lerpVectors(from, A, smooth(Math.min(1, k * 1.6)));
+        if (!stopTrna) T1.position.lerpVectors(from, A, smooth(Math.min(1, k * 1.6)));
         else { const kk = Math.min(1, k * 1.6); const near = A.clone().add(new THREE.Vector3(0.9, 0.7, 0.4)); T1.position.lerpVectors(from, near, kk < 0.6 ? smooth(kk / 0.6) : 1 - smooth((kk - 0.6) / 0.4)); }
       }
-      // 펩타이드: 정상이면 주기마다 한 알씩 늘어난다. 약물이면 멈춘다.
-      if (s.phase >= 3 && !blocked) { n = 4 + Math.floor((t * 0.45) % 10); }
-      vals.length = n;
-      chain.forEach((b, i) => { b.visible = s.phase >= 3 && i < n; b.position.set(-0.65 + 0.15 - Math.sin(i * 0.7) * 0.4, 1.35 + i * 0.3, ZF + 0.1 + Math.cos(i * 0.7) * 0.2); });
-      dm.scale.setScalar(0.32 + (blocked ? 0.04 * Math.sin(t * 5) : 0));
-      if (s.drug && s.phase >= 4) { dacc += dt * 1.2; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(5 + Math.random(), -2.5 + Math.random(), 1), dm.position.clone(), 1.8); } }
+      // 아미노글리코사이드: 들어오는 아미노산 색이 틀릴 수 있다
+      T1.userData.aa.material.color.set(amino && on && cyc % 2 === 0 ? WRONG : '#f2994a');
+      // 펩타이드 사슬: 주기마다 한 알
+      const c2 = Math.floor(t * 0.45);
+      if (s.phase >= 3 && c2 !== cyc) {
+        cyc = c2;
+        if (rel > 0) { /* 떨어져 나가는 중 */ } else if (!on) { n = n >= 13 ? 4 : n + 1; for (const c of chain) c.wrong = false; } else if (amino) {
+          n += 1; if (chain[n - 1]) chain[n - 1].wrong = cyc % 2 === 0;
+          if (n >= 8) rel = 1.4;                      // 조기 종결: 짧은 사슬이 떨어져 나간다
+        }
+        colorChain();
+      }
+      if (!on && chain.some((c) => c.wrong)) { for (const c of chain) c.wrong = false; colorChain(); }
+      vals.length = n; vals.wrong = chain.slice(0, n).filter((c) => c.wrong).length;
+      const off = rel > 0 ? (1.4 - rel) : 0;
+      chain.forEach((c, i) => { c.b.visible = s.phase >= 3 && i < n; c.b.position.set(-0.65 + 0.15 - Math.sin(i * 0.7) * 0.4 - off * 1.6, 1.35 + i * 0.3 + off * 2.6, ZF + 0.1 + Math.cos(i * 0.7) * 0.2); });
+      if (rel > 0) { rel -= dt; if (rel <= 0) { rel = 0; n = 2; for (const c of chain) c.wrong = false; colorChain(); } }
+      // 막의 구멍과 새는 내용물(아미노글리코사이드 6단계)
+      if (amino && on && s.phase >= 6) {
+        lacc += dt * 9;
+        while (lacc >= 1) { lacc -= 1; const pr = pores[Math.floor(Math.random() * pores.length)]; leak.spawn(new THREE.Vector3(pr.position.x, 5.6, 0.6), new THREE.Vector3(pr.position.x + (Math.random() - 0.5) * 2, 8.6, 0.6 + (Math.random() - 0.5)), 1.3, new THREE.Vector3(pr.position.x, 6.6, 0.6)); }
+        for (const pr of pores) pr.material.emissiveIntensity = 0.3 + 0.3 * Math.sin(t * 5);
+      }
+      leak.tick(dt);
+      dm.scale.setScalar(0.32 + (on ? 0.04 * Math.sin(t * 5) : 0));
+      if (on) { dacc += dt * 1.2; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(5 + Math.random(), macro ? 3 + Math.random() : -2.5 + Math.random(), 1), dm.position.clone(), 1.8); } }
       dpool.tick(dt);
     },
-    reset() { dpool.clear(); n = 4; },
+    reset() { dpool.clear(); leak.clear(); n = 4; rel = 0; for (const c of chain) c.wrong = false; colorChain(); },
+  };
+}
+
+// ---------------- 키트 6: 세균 엽산 합성 경로(설폰아마이드·트리메토프림) ----------------
+// 단계 이름은 강의자료 그림(R.P13 p51)을 따른다. 효소·분자 모양은 개념 표현이다.
+function folateKit(P) {
+  const p = { drugName: '설파메톡사졸', tmp: false, ...P };
+  const g = new THREE.Group(); const L = [];
+  const Y = 0;
+  const X = { start: -6.2, e1: -4.3, dhp: -2.6, e2: -0.9, dhf: 0.8, e3: 2.5, thf: 4.2, out: 6.4 };
+  // 경로 뼈대: 효소 3개 + 중간 물질 자리
+  const path = part(new THREE.Group(), 0); g.add(path);
+  const line = box(X.thf - X.start, 0.06, 0.06, '#9aa4ae'); line.position.set((X.thf + X.start) / 2, Y, 0); path.add(line);
+  const enzyme = (x, color) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), mat(color, { emissive: color, ei: 0.15 })); m.position.set(x, Y + 1.05, 0); path.add(m); return m; };
+  const E1 = enzyme(X.e1, '#4f9f99'); const E2 = enzyme(X.e2, '#7a8fd6'); const E3 = enzyme(X.e3, '#c9883a');
+  const node = (x, color) => { const m = ball(0.32, color); m.position.set(x, Y, 0); path.add(m); return m; };
+  node(X.dhp, '#8fbf6a'); node(X.dhf, '#6ab07a'); const thfN = node(X.thf, '#3f9f5a');
+  L.push({ text: 'PABA + 프테리딘', at: [X.start, Y - 1.3, 0], phase: 0, key: 'paba' },
+    { text: '디히드로프테로산 합성효소', at: [X.e1, Y + 2.0, 0], phase: 0, key: 'e1', cls: 'small' },
+    { text: '디히드로프테로산', at: [X.dhp, Y - 0.8, 0], phase: 0, cls: 'small' },
+    { text: '디히드로엽산 합성효소', at: [X.e2, Y + 2.9, 0], phase: 0, cls: 'small' },
+    { text: '디히드로엽산', at: [X.dhf, Y - 0.8, 0], phase: 0, cls: 'small' },
+    { text: '디히드로엽산 환원효소', at: [X.e3, Y + 2.0, 0], phase: 0, key: 'e3', cls: 'small' },
+    { text: '테트라히드로엽산(활성형)', at: [X.thf, Y - 1.3, 0], phase: 0, key: 'thf' },
+    { text: '글루탐산', at: [X.e2 - 0.4, Y - 2.0, 0], phase: 1, cls: 'small' });
+  // 결과물: DNA · RNA · 단백질
+  const outs = part(new THREE.Group(), 2); g.add(outs);
+  const OUT = [['DNA', 1.4], ['RNA', 0], ['단백질', -1.4]].map(([name, y]) => { const m = box(1.0, 0.8, 0.8, '#d9c7a5', { emissive: '#7fd08a', ei: 0 }); m.position.set(X.out, y, 0); outs.add(m); L.push({ text: name, at: [X.out + 1.2, y, 0], phase: 2, key: name === 'DNA' ? 'out' : undefined }); return m; });
+  // 재료 알갱이: PABA(노랑)+프테리딘(파랑)이 합쳐져 경로를 따라 간다
+  const N = 14; const toks = [];
+  for (let i = 0; i < N; i += 1) { const q = new THREE.Group(); const a = ball(0.2, '#f0c84a'); const b = ball(0.2, '#5a8fe0'); b.position.x = 0.28; q.add(a, b); q.visible = false; g.add(q); toks.push({ q, a, b, on: false, u: 0, k: 0, stop: 0, back: 0, out: 0 }); }
+  const glut = pool(g, 10, 0.16, '#d66a6a');
+  // 약물: 설폰아마이드는 PABA를 닮았다(구조 유사체) → 첫 효소에 붙는다
+  const d1 = part(new THREE.Group(), 3, { only: 'drug' }); const dm1 = ball(0.3, C.drug); dm1.position.set(X.e1 - 0.2, Y + 0.45, 0.4); d1.add(dm1); g.add(d1);
+  L.push({ text: `${p.drugName}: PABA를 닮아 첫 효소 자리를 차지`, at: [X.e1 - 0.6, Y + 3.4, 0.6], phase: 3, only: 'drug', cls: 'drug' },
+    { text: 'PABA와 프테리딘이 이어지지 못함', at: [X.start, Y - 2.4, 0.6], phase: 4, only: 'drug', cls: 'drug' },
+    { text: '활성형 엽산 부족 → DNA·RNA·단백질 합성 감소(정균)', at: [X.out - 1.6, Y - 2.8, 0.6], phase: 4, only: 'drug', cls: 'drug' });
+  const d3 = part(new THREE.Group(), 6, { only: 'drug' }); if (p.tmp) { const dm3 = ball(0.3, '#c060a0'); dm3.position.set(X.e3 - 0.2, Y + 0.45, 0.4); d3.add(dm3); g.add(d3); L.push({ text: '트리메토프림: 환원효소를 막음(뒤 단계)', at: [X.e3 + 0.6, Y + 3.4, 0.6], phase: 6, only: 'drug', cls: 'drug' }); }
+  const dpool = pool(g, 16, 0.14, C.drug);
+  let t = 0; let acc = 0; let seq = 0; let dacc = 0; const res = [];   // 최근 10개 재료의 결과(1 = 끝까지 감)
+  const vals = { made: 0, total: 10 };
+  const done = (ok) => { res.push(ok ? 1 : 0); if (res.length > 10) res.shift(); vals.made = res.reduce((a, b) => a + b, 0); };
+  const focus = { all: () => [E1, thfN], start: () => [E1, E2], e1: () => [E1, d1], e3: () => [E3, d3], thf: () => [E3, thfN, outs], out: () => [thfN, outs], path: () => [E1, thfN] };
+  const pts = [X.start, X.e1, X.dhp, X.e2, X.dhf, X.e3, X.thf];   // 경로 위 x
+  return {
+    group: g, labels: L, focus, vals,
+    update(dt, s) {
+      t += dt;
+      const on = s.drug && s.phase >= 4;
+      const tmpOn = on && p.tmp && s.phase >= 6;
+      const pass = Math.round(10 * (1 - (s.drug ? s.block : 0)));   // 10개 가운데 지나가는 수
+      if (s.phase >= 1) {
+        acc += dt * 1.6;
+        while (acc >= 1) {
+          acc -= 1;
+          const tk = toks.find((x) => !x.on); if (!tk) break;
+          tk.on = true; tk.u = 0; tk.k = seq; tk.back = 0; tk.out = 0; tk.q.visible = true; tk.b.position.x = 0.28;
+          // 첫 효소에서 막히는가(약물), 환원효소에서 막히는가(트리메토프림)
+          tk.stop = on && (seq % 10) >= pass ? 1 : tmpOn && (seq % 10) % 2 === 0 ? 5 : 0;
+          seq += 1;
+        }
+      }
+      for (const tk of toks) {
+        if (!tk.on) continue;
+        if (tk.back > 0) { tk.back -= dt; tk.q.position.y -= dt * 1.6; tk.q.position.x -= dt * 0.6; tk.b.position.x = 0.28 + (1 - tk.back) * 0.8; if (tk.back <= 0) { tk.on = false; tk.q.visible = false; } continue; }
+        if (tk.out > 0) { tk.out -= dt; const o = OUT[tk.k % 3]; tk.q.position.lerpVectors(new THREE.Vector3(X.thf, Y, 0), o.position, smooth(1 - tk.out)); if (tk.out <= 0) { tk.on = false; tk.q.visible = false; } continue; }
+        tk.u += dt * 1.0;
+        const seg = Math.min(pts.length - 1, Math.floor(tk.u));
+        const f = tk.u - Math.floor(tk.u);
+        const x = seg >= pts.length - 1 ? pts[pts.length - 1] : lerp(pts[seg], pts[seg + 1], smooth(f));
+        tk.q.position.set(x, Y + 0.05, 0.05);
+        // 효소 자리에서 막히면 튕겨 나간다
+        if (tk.stop && seg >= tk.stop) { tk.back = 1; done(false); continue; }
+        // 첫 효소를 지나면 PABA·프테리딘이 붙는다(한 알처럼)
+        tk.b.position.x = seg >= 1 ? 0.16 : 0.28;
+        if (seg === 3 && f > 0.4 && f < 0.5 && s.phase >= 1) glut.spawn(new THREE.Vector3(X.e2 - 0.4, Y - 2.0, 0), new THREE.Vector3(X.e2, Y, 0), 0.6);
+        if (tk.u >= pts.length - 1) {
+          done(true);
+          if (s.phase >= 2) tk.out = 1; else { tk.on = false; tk.q.visible = false; }
+        }
+      }
+      glut.tick(dt);
+      // 효소 빛: 막히면 꺼진다
+      E1.material.emissiveIntensity = on ? 0.02 : 0.15 + 0.12 * Math.sin(t * 4);
+      E3.material.emissiveIntensity = tmpOn ? 0.02 : 0.15 + 0.12 * Math.sin(t * 4 + 1);
+      E1.material.color.set(on ? '#8a9a98' : '#4f9f99');
+      const lvl = vals.made / 10;
+      for (const o of OUT) o.material.emissiveIntensity = s.phase >= 2 ? 0.05 + 0.5 * lvl : 0;
+      thfN.material.emissive.set('#3f9f5a'); thfN.material.emissiveIntensity = 0.2 + 0.6 * lvl;
+      if (s.drug && s.phase >= 3) { dacc += dt * 1.2; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(X.e1 - 2 + Math.random() * 2, Y + 3.4, 1), dm1.position.clone(), 1.6); } }
+      dpool.tick(dt);
+    },
+    reset() { for (const tk of toks) { tk.on = false; tk.q.visible = false; } glut.clear(); dpool.clear(); res.length = 0; vals.made = 0; seq = 0; },
+  };
+}
+
+// ---------------- 키트 7: 세균 DNA 복제와 DNA 선회효소(플루오로퀴놀론) ----------------
+// 이중나선·효소 모양은 개념 표현이다. 꼬임(긴장)을 푸는 설명은 강의자료 밖 보충 설명이다.
+function dnaKit(P) {
+  const p = { drugName: '시프로플록사신', ...P };
+  const g = new THREE.Group(); const L = [];
+  const NB = 50; const X0 = -6.2; const DX = 0.25;
+  const dna = part(new THREE.Group(), 0); g.add(dna);
+  const mk = (color) => { const arr = []; for (let i = 0; i < NB; i += 1) { const b = ball(0.12, color); dna.add(b); arr.push(b); } return arr; };
+  const sA = mk('#5a8fe0'); const sB = mk('#e0a24a');
+  const nw = part(new THREE.Group(), 1); g.add(nw);
+  const mk2 = (color) => { const arr = []; for (let i = 0; i < NB; i += 1) { const b = ball(0.12, color); b.visible = false; nw.add(b); arr.push(b); } return arr; };
+  const nA = mk2('#9bd06a'); const nB = mk2('#9bd06a');
+  L.push({ text: '세균 DNA(이중나선)', at: [6.6, 1.4, 0], phase: 0, key: 'dna' }, { text: '새로 복제된 가닥(초록)', at: [-6.2, 2.6, 0], phase: 1, cls: 'small' });
+  // 복제 효소(복제 갈래)
+  const fork = part(new THREE.Group(), 1); const pol = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 1), mat('#e0913a', { emissive: '#e0913a', ei: 0.2 })); fork.add(pol); g.add(fork);
+  L.push({ text: '복제 갈래(DNA를 복사하는 효소)', at: [0, -2.4, 0.6], phase: 1, key: 'fork' });
+  // 꼬임(긴장): 복제 갈래 앞에 쌓인다(보충 설명)
+  const tens = part(new THREE.Group(), 2); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.08, 10, 30), mat('#f0c84a', { emissive: '#f0c84a', ei: 0.3 })); ring.rotation.y = Math.PI / 2; tens.add(ring); g.add(tens);
+  L.push({ text: '앞쪽에 쌓이는 꼬임(보충 설명)', at: [3.2, 2.2, 0.6], phase: 2, cls: 'small' });
+  // DNA 선회효소(앞), 국소이성화효소 IV(뒤)
+  const gy = part(new THREE.Group(), 3); const gyM = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 1), mat('#3f9f6a', { emissive: '#3f9f6a', ei: 0.25 })); gy.add(gyM); g.add(gy);
+  const t4 = part(new THREE.Group(), 3); const t4M = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45, 1), mat('#4f7fb0', { emissive: '#4f7fb0', ei: 0.2 })); t4.add(t4M); g.add(t4);
+  L.push({ text: 'DNA 선회효소(DNA gyrase)', at: [2.4, -2.0, 0.6], phase: 3, key: 'gyrase' }, { text: '국소이성화효소 IV', at: [-4.0, -2.6, 0.6], phase: 3, cls: 'small' });
+  // 약물: 효소에 붙어 효소가 DNA를 자른 채로 멈춘다(끊긴 자리 빨강)
+  const dpool = pool(g, 16, 0.14, C.drug);
+  const bound = part(new THREE.Group(), 4, { only: 'drug' }); const bm = ball(0.22, C.drug); bm.position.set(0, 0.55, 0.3); bound.add(bm); gy.add(bound);
+  const cut = part(new THREE.Group(), 5, { only: 'drug' }); const c1 = ball(0.18, C.gap, { emissive: C.gap, ei: 0.6 }); const c2 = ball(0.18, C.gap, { emissive: C.gap, ei: 0.6 }); cut.add(c1, c2); g.add(cut);
+  const frag = pool(g, 30, 0.12, C.gap);
+  L.push({ text: `${p.drugName}: 선회효소·국소이성화효소 IV에 붙음`, at: [3.0, 3.4, 0.8], phase: 4, only: 'drug', cls: 'drug' },
+    { text: '효소가 멈춰 복제 갈래가 나아가지 못함', at: [-1.0, 3.0, 0.8], phase: 5, only: 'drug', cls: 'drug' },
+    { text: 'DNA 복제·세포분열 억제 → 빠른 살균', at: [0, -3.6, 0.8], phase: 6, only: 'drug', cls: 'drug' });
+  let t = 0; let f = -5.0; let dacc = 0; let facc = 0; let tension = 0;
+  const F0 = -5.0; const F1 = 4.6;
+  const vals = { copied: 0 };
+  const focus = { all: () => [dna, fork, gy], dna: () => [dna], fork: () => [fork, dna, nw], gyrase: () => [gy, fork, tens], drug: () => [gy, fork, cut] };
+  return {
+    group: g, labels: L, focus, vals,
+    update(dt, s) {
+      t += dt;
+      const on = s.drug && s.phase >= 5;
+      // 복제 갈래: 정상이면 오른쪽으로 나아가고 끝나면 다시 시작한다. 약물이면 멈춘다.
+      if (s.phase >= 1 && !on) { f += dt * 1.1; if (f > F1) f = F0; }
+      if (s.phase < 1) f = F0;
+      vals.copied = Math.round(((f - F0) / (F1 - F0)) * 100);
+      // 꼬임: 정상이면 선회효소가 주기적으로 풀어 준다. 약물이면 계속 쌓인다.
+      if (s.phase >= 2) { tension += dt * (on ? 0.6 : 0.9); if (!on && s.phase >= 3 && (t % 1.2) < dt * 1.5) tension = 0.1; if (s.phase === 2) tension = Math.min(tension, 1); tension = Math.min(tension, on ? 2.2 : 1.2); }
+      for (let i = 0; i < NB; i += 1) {
+        const x = X0 + i * DX; const ph = i * 0.55 + (s.phase >= 1 && !on ? t * 0.5 : 0);
+        const behind = s.phase >= 1 && x < f - 0.3;
+        const split = behind ? Math.min(1, (f - 0.3 - x) / 0.9) : 0;
+        const r = 0.36;
+        sA[i].position.set(x, r * Math.cos(ph) + split * 1.1, r * Math.sin(ph));
+        sB[i].position.set(x, -r * Math.cos(ph) - split * 1.1, -r * Math.sin(ph));
+        nA[i].visible = behind; nB[i].visible = behind;
+        if (behind) { nA[i].position.set(x, split * 1.1 - r * Math.cos(ph) * 0.9, -r * Math.sin(ph)); nB[i].position.set(x, -split * 1.1 + r * Math.cos(ph) * 0.9, r * Math.sin(ph)); }
+      }
+      pol.position.set(f, 0, 0.4); pol.rotation.y += dt * (on ? 0 : 2);
+      const gx = Math.min(F1 + 1.2, f + 2.0);
+      gyM.position.set(gx, 0, 0.5); t4M.position.set(f - 2.6, -1.1, 0.5);
+      ring.position.set(f + 1.0, 0, 0); ring.scale.setScalar(0.8 + tension * 0.5);
+      ring.material.color.set(on ? C.gap : '#f0c84a'); ring.material.emissive.set(on ? C.gap : '#f0c84a');
+      gyM.material.color.set(on ? '#8a9a8e' : '#3f9f6a'); gyM.material.emissiveIntensity = on ? 0.02 : 0.2 + 0.3 * Math.max(0, Math.sin(t * 5.2));
+      t4M.material.color.set(on ? '#8a96a4' : '#4f7fb0');
+      c1.position.set(gx - 0.15, 0.25, 0.2); c2.position.set(gx + 0.15, -0.25, 0.2);
+      if (s.drug && s.phase >= 4) { dacc += dt * 1.4; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(gx + 3 + Math.random() * 2, 3 + Math.random(), 1), new THREE.Vector3(gx, 0.55, 0.8), 1.6); } }
+      dpool.tick(dt);
+      // 끊긴 DNA 조각(6단계, 개념)
+      if (on && s.phase >= 6) { facc += dt * 4; while (facc >= 1) { facc -= 1; frag.spawn(new THREE.Vector3(gx, 0, 0.3), new THREE.Vector3(gx + (Math.random() - 0.5) * 4, -3 - Math.random() * 1.5, (Math.random() - 0.5) * 2), 1.4); } }
+      frag.tick(dt);
+    },
+    reset() { dpool.clear(); frag.clear(); tension = 0; },
   };
 }
 
@@ -417,7 +625,7 @@ function organsKit(P) {
   };
 }
 
-const KITS = { gpcr: gpcrKit, transporter: transporterKit, wall: wallKit, organs: organsKit, ribosome: ribosomeKit };
+const KITS = { gpcr: gpcrKit, transporter: transporterKit, wall: wallKit, organs: organsKit, ribosome: ribosomeKit, folate: folateKit, dna: dnaKit };
 
 export function createMolecularStage({ scene, camera, container, loader, log = () => {} }) {
   const root = new THREE.Group(); root.name = 'mechanism-stage'; root.position.set(60, 0, 0); root.visible = false; scene.add(root);
