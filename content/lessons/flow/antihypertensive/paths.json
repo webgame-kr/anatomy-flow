@@ -64,6 +64,50 @@
   },
   {
    "path_id": "p.antihypertensive.2",
+   "name_ko": "감소 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.0,
+      0.15,
+      0.0958
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.02,
+      0.16999999999999998,
+      0.0958
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.3",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.3"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.3",
    "name_ko": "감소 → 레닌",
    "curve_type": "catmull_rom",
    "points": [
@@ -89,54 +133,10 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.3",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "레닌",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antihypertensive.3"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antihypertensive.3",
-   "name_ko": "레닌 → 안지오텐신 I이 II로 바뀌는 단계",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/afferent_arteriole_0",
-     "position": [
-      -0.7042,
-      3.05,
-      0.0093
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-mol-ace/molaceribbona",
-     "position": [
-      -0.0129,
-      -0.4265,
-      2.4226
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
      "checkpoint_id": "cp.antihypertensive.4",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "안지오텐신 I이 II로 바뀌는 단계",
+     "label": "레닌",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -152,25 +152,25 @@
   },
   {
    "path_id": "p.antihypertensive.4",
-   "name_ko": "안지오텐신 I이 II로 바뀌는 단계 → 브라디키닌 증가",
+   "name_ko": "레닌 → 잘못된 복약 설명",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-mol-ace/molaceribbona",
+     "object_id": "micro-fu-nephron/afferent_arteriole_0",
      "position": [
-      -0.0129,
-      -0.4265,
-      2.4226
+      -0.7042,
+      3.05,
+      0.0093
      ]
     },
     {
      "space": "object_local",
-     "object_id": "micro-mol-ace/molaceligands",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
      "position": [
-      0.1596,
-      0.91,
-      2.6812
+      0.0,
+      0.15,
+      0.0958
      ]
     }
    ],
@@ -180,7 +180,7 @@
      "checkpoint_id": "cp.antihypertensive.5",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "브라디키닌 증가",
+     "label": "잘못된 복약 설명",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -196,6 +196,138 @@
   },
   {
    "path_id": "p.antihypertensive.5",
+   "name_ko": "잘못된 복약 설명 → 안지오텐신 I이 II로 바뀌는 단계",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.0,
+      0.15,
+      0.0958
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-ace/molaceribbona",
+     "position": [
+      -0.0129,
+      -0.4265,
+      2.4226
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "안지오텐신 I이 II로 바뀌는 단계",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.6",
+   "name_ko": "안지오텐신 I이 II로 바뀌는 단계 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-ace/molaceribbona",
+     "position": [
+      -0.0129,
+      -0.4265,
+      2.4226
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.7",
+   "name_ko": "감소 → 브라디키닌 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-ace/molaceligands",
+     "position": [
+      0.1596,
+      0.91,
+      2.6812
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "브라디키닌 증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.8"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.8",
    "name_ko": "브라디키닌 증가 → at1 수용체",
    "curve_type": "catmull_rom",
    "points": [
@@ -221,142 +353,10 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.6",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "at1 수용체",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antihypertensive.6"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antihypertensive.6",
-   "name_ko": "at1 수용체 → 증가",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/arteriolemedia",
-     "position": [
-      0.0,
-      0.0,
-      1.7537
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/collecting_duct",
-     "position": [
-      1.25,
-      1.1667,
-      0.1067
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antihypertensive.7",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "증가",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antihypertensive.7"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antihypertensive.7",
-   "name_ko": "증가 → 먼쪽세관",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/collecting_duct",
-     "position": [
-      1.25,
-      1.1667,
-      0.1067
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/distal_convoluted_tubule_0",
-     "position": [
-      -0.1275,
-      2.8623,
-      0.1195
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antihypertensive.8",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "먼쪽세관",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antihypertensive.8"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antihypertensive.8",
-   "name_ko": "먼쪽세관 → 헨레고리",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/distal_convoluted_tubule_0",
-     "position": [
-      -0.1275,
-      2.8623,
-      0.1195
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/thick_ascending_limb_0",
-     "position": [
-      -0.1833,
-      2.0583,
-      0.0105
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
      "checkpoint_id": "cp.antihypertensive.9",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "헨레고리",
+     "label": "at1 수용체",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -372,18 +372,9 @@
   },
   {
    "path_id": "p.antihypertensive.9",
-   "name_ko": "헨레고리 → 칼슘통로",
+   "name_ko": "at1 수용체 → 헨레고리",
    "curve_type": "catmull_rom",
    "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/thick_ascending_limb_0",
-     "position": [
-      -0.1833,
-      2.0583,
-      0.0105
-     ]
-    },
     {
      "space": "object_local",
      "object_id": "micro-fu-vessel-walls/arteriolemedia",
@@ -391,6 +382,15 @@
       0.0,
       0.0,
       1.7537
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/thick_ascending_limb_0",
+     "position": [
+      -0.1833,
+      2.0583,
+      0.0105
      ]
     }
    ],
@@ -400,7 +400,7 @@
      "checkpoint_id": "cp.antihypertensive.10",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "칼슘통로",
+     "label": "헨레고리",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -416,6 +416,182 @@
   },
   {
    "path_id": "p.antihypertensive.10",
+   "name_ko": "헨레고리 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/thick_ascending_limb_0",
+     "position": [
+      -0.1833,
+      2.0583,
+      0.0105
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.11",
+   "name_ko": "감소 → 먼쪽세관",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/distal_convoluted_tubule_0",
+     "position": [
+      -0.1275,
+      2.8623,
+      0.1195
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.12",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "먼쪽세관",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.12"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.12",
+   "name_ko": "먼쪽세관 → 증가",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/distal_convoluted_tubule_0",
+     "position": [
+      -0.1275,
+      2.8623,
+      0.1195
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.13",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "증가",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.13"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.13",
+   "name_ko": "증가 → 칼슘통로",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-nephron/collecting_duct",
+     "position": [
+      1.25,
+      1.1667,
+      0.1067
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/arteriolemedia",
+     "position": [
+      0.0,
+      0.0,
+      1.7537
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.antihypertensive.14",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "칼슘통로",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.antihypertensive.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.antihypertensive.14",
    "name_ko": "칼슘통로 → 증가",
    "curve_type": "catmull_rom",
    "points": [
@@ -441,7 +617,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.11",
+     "checkpoint_id": "cp.antihypertensive.15",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "증가",
@@ -454,12 +630,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.antihypertensive.11"
+     "to": "p.antihypertensive.15"
     }
    ]
   },
   {
-   "path_id": "p.antihypertensive.11",
+   "path_id": "p.antihypertensive.15",
    "name_ko": "증가 → 심장 억제가 반사를 상쇄",
    "curve_type": "catmull_rom",
    "points": [
@@ -485,98 +661,10 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.antihypertensive.12",
+     "checkpoint_id": "cp.antihypertensive.16",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "심장 억제가 반사를 상쇄",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antihypertensive.12"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antihypertensive.12",
-   "name_ko": "심장 억제가 반사를 상쇄 → 고칼륨혈증 주의 약물",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-tis-cardiac-muscle/capillaries",
-     "position": [
-      0.0,
-      0.15,
-      0.0958
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/collecting_duct",
-     "position": [
-      1.25,
-      1.1667,
-      0.1067
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antihypertensive.13",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "고칼륨혈증 주의 약물",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.antihypertensive.13"
-    }
-   ]
-  },
-  {
-   "path_id": "p.antihypertensive.13",
-   "name_ko": "고칼륨혈증 주의 약물 → 잘못된 복약 설명",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nephron/collecting_duct",
-     "position": [
-      1.25,
-      1.1667,
-      0.1067
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-tis-cardiac-muscle/capillaries",
-     "position": [
-      0.0,
-      0.15,
-      0.0958
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.antihypertensive.14",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "잘못된 복약 설명",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }

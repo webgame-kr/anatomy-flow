@@ -792,42 +792,44 @@
    "title": "원인과 결과",
    "groups": [
     {
-     "name": "기본변수",
+     "name": "혈압을 정하는 것",
      "nodes": [
-      "n.antihypertensive.1",
-      "n.antihypertensive.2"
+      "n.antihypertensive.1"
      ]
     },
     {
-     "name": "레닌-안지오텐신",
+     "name": "β 차단제",
      "nodes": [
+      "n.antihypertensive.2",
       "n.antihypertensive.3",
       "n.antihypertensive.4",
-      "n.antihypertensive.5",
-      "n.antihypertensive.6"
+      "n.antihypertensive.5"
      ]
     },
     {
-     "name": "이뇨",
+     "name": "ACE 억제제·ARB",
      "nodes": [
+      "n.antihypertensive.6",
       "n.antihypertensive.7",
       "n.antihypertensive.8",
       "n.antihypertensive.9"
      ]
     },
     {
-     "name": "혈관 확장",
+     "name": "이뇨제",
      "nodes": [
       "n.antihypertensive.10",
       "n.antihypertensive.11",
-      "n.antihypertensive.12"
+      "n.antihypertensive.12",
+      "n.antihypertensive.13"
      ]
     },
     {
-     "name": "안전",
+     "name": "칼슘통로차단제",
      "nodes": [
-      "n.antihypertensive.13",
-      "n.antihypertensive.14"
+      "n.antihypertensive.14",
+      "n.antihypertensive.15",
+      "n.antihypertensive.16"
      ]
     }
    ],
@@ -874,43 +876,55 @@
    "title": "원인과 결과",
    "groups": [
     {
-     "name": "약 읽는 법",
+     "name": "신호가 건너는 자리",
      "nodes": [
-      "n.autonomic.1",
-      "n.autonomic.2",
-      "n.autonomic.3"
+      "n.autonomic.1"
      ]
     },
     {
-     "name": "교감 수용체",
+     "name": "교감 → 심장",
      "nodes": [
-      "n.autonomic.4",
+      "n.autonomic.2",
+      "n.autonomic.3",
+      "n.autonomic.4"
+     ]
+    },
+    {
+     "name": "기관지 확장",
+     "nodes": [
       "n.autonomic.5",
       "n.autonomic.6",
       "n.autonomic.7"
      ]
     },
     {
-     "name": "부교감 약물",
+     "name": "교감 → 혈관",
      "nodes": [
       "n.autonomic.8",
       "n.autonomic.9",
-      "n.autonomic.10",
-      "n.autonomic.11"
+      "n.autonomic.10"
+     ]
+    },
+    {
+     "name": "부교감 → 방광·기도",
+     "nodes": [
+      "n.autonomic.11",
+      "n.autonomic.12"
+     ]
+    },
+    {
+     "name": "부교감 차단",
+     "nodes": [
+      "n.autonomic.13",
+      "n.autonomic.14"
      ]
     },
     {
      "name": "신경근접합부",
      "nodes": [
-      "n.autonomic.12",
-      "n.autonomic.13"
-     ]
-    },
-    {
-     "name": "안전",
-     "nodes": [
-      "n.autonomic.14",
-      "n.autonomic.15"
+      "n.autonomic.15",
+      "n.autonomic.16",
+      "n.autonomic.17"
      ]
     }
    ],
@@ -925,12 +939,17 @@
      "nodes": [
       "n.pharmacokinetics.1",
       "n.pharmacokinetics.2",
-      "n.pharmacokinetics.3",
+      "n.pharmacokinetics.3"
+     ]
+    },
+    {
+     "name": "간 첫 통과",
+     "nodes": [
       "n.pharmacokinetics.4"
      ]
     },
     {
-     "name": "분포",
+     "name": "혈액에서 분포",
      "nodes": [
       "n.pharmacokinetics.5",
       "n.pharmacokinetics.6",
@@ -938,26 +957,31 @@
      ]
     },
     {
-     "name": "대사·배설",
+     "name": "간 대사",
      "nodes": [
       "n.pharmacokinetics.8",
-      "n.pharmacokinetics.9",
+      "n.pharmacokinetics.9"
+     ]
+    },
+    {
+     "name": "콩팥 배설",
+     "nodes": [
       "n.pharmacokinetics.10",
-      "n.pharmacokinetics.11"
+      "n.pharmacokinetics.11",
+      "n.pharmacokinetics.12"
      ]
     },
     {
-     "name": "시간과 용량",
+     "name": "수용체에서 효과",
      "nodes": [
-      "n.pharmacokinetics.12",
       "n.pharmacokinetics.13",
-      "n.pharmacokinetics.14"
+      "n.pharmacokinetics.14",
+      "n.pharmacokinetics.15"
      ]
     },
     {
-     "name": "수용체·안전",
+     "name": "간호 판단",
      "nodes": [
-      "n.pharmacokinetics.15",
       "n.pharmacokinetics.16"
      ]
     }
@@ -969,38 +993,50 @@
    "title": "원인과 결과",
    "groups": [
     {
-     "name": "마취",
+     "name": "국소마취제",
      "nodes": [
       "n.cns.1",
       "n.cns.2",
-      "n.cns.3",
+      "n.cns.3"
+     ]
+    },
+    {
+     "name": "항우울제",
+     "nodes": [
       "n.cns.4",
       "n.cns.5"
      ]
     },
     {
-     "name": "정신약물",
+     "name": "항정신병약",
      "nodes": [
       "n.cns.6",
-      "n.cns.7",
-      "n.cns.8",
-      "n.cns.9",
+      "n.cns.7"
+     ]
+    },
+    {
+     "name": "파킨슨병 약",
+     "nodes": [
+      "n.cns.8"
+     ]
+    },
+    {
+     "name": "항뇌전증약",
+     "nodes": [
+      "n.cns.9"
+     ]
+    },
+    {
+     "name": "알츠하이머병 약",
+     "nodes": [
       "n.cns.10"
      ]
     },
     {
-     "name": "신경질환",
+     "name": "진통제",
      "nodes": [
       "n.cns.11",
-      "n.cns.12",
-      "n.cns.13"
-     ]
-    },
-    {
-     "name": "진통",
-     "nodes": [
-      "n.cns.14",
-      "n.cns.15"
+      "n.cns.12"
      ]
     }
    ],
@@ -1011,13 +1047,13 @@
    "title": "원인과 결과",
    "groups": [
     {
-     "name": "심부전 보상",
+     "name": "심부전에서 몸의 반응",
      "nodes": [
       "n.cardiovascular.1"
      ]
     },
     {
-     "name": "협심증·질산염",
+     "name": "디곡신",
      "nodes": [
       "n.cardiovascular.2",
       "n.cardiovascular.3",
@@ -1028,25 +1064,35 @@
      "name": "심부전 약",
      "nodes": [
       "n.cardiovascular.5",
-      "n.cardiovascular.6",
-      "n.cardiovascular.7",
-      "n.cardiovascular.8"
+      "n.cardiovascular.6"
      ]
     },
     {
-     "name": "지질",
+     "name": "질산염",
      "nodes": [
-      "n.cardiovascular.9",
+      "n.cardiovascular.7",
+      "n.cardiovascular.8",
+      "n.cardiovascular.9"
+     ]
+    },
+    {
+     "name": "스타틴",
+     "nodes": [
       "n.cardiovascular.10",
       "n.cardiovascular.11"
      ]
     },
     {
-     "name": "항혈전",
+     "name": "항혈소판제",
      "nodes": [
       "n.cardiovascular.12",
       "n.cardiovascular.13",
-      "n.cardiovascular.14",
+      "n.cardiovascular.14"
+     ]
+    },
+    {
+     "name": "항응고제",
+     "nodes": [
       "n.cardiovascular.15",
       "n.cardiovascular.16"
      ]
@@ -1059,14 +1105,14 @@
    "title": "원인과 결과",
    "groups": [
     {
-     "name": "히스타민",
+     "name": "알레르기",
      "nodes": [
       "n.respiratory_gi.1",
       "n.respiratory_gi.2"
      ]
     },
     {
-     "name": "기관지 확장",
+     "name": "천식: 기관지 수축",
      "nodes": [
       "n.respiratory_gi.3",
       "n.respiratory_gi.4",
@@ -1076,32 +1122,24 @@
      ]
     },
     {
-     "name": "기도 염증",
+     "name": "천식: 기도 염증",
      "nodes": [
       "n.respiratory_gi.8",
-      "n.respiratory_gi.9",
-      "n.respiratory_gi.10"
-     ]
-    },
-    {
-     "name": "코",
-     "nodes": [
-      "n.respiratory_gi.11"
+      "n.respiratory_gi.9"
      ]
     },
     {
      "name": "위산",
      "nodes": [
-      "n.respiratory_gi.12",
-      "n.respiratory_gi.13",
-      "n.respiratory_gi.14",
-      "n.respiratory_gi.15"
+      "n.respiratory_gi.10",
+      "n.respiratory_gi.11",
+      "n.respiratory_gi.12"
      ]
     },
     {
      "name": "구토",
      "nodes": [
-      "n.respiratory_gi.16"
+      "n.respiratory_gi.13"
      ]
     }
    ],
@@ -1116,38 +1154,52 @@
      "nodes": [
       "n.anticancer.1",
       "n.anticancer.2",
-      "n.anticancer.3",
-      "n.anticancer.4"
+      "n.anticancer.3"
      ]
     },
     {
-     "name": "세포독성 약",
+     "name": "대사길항제",
      "nodes": [
-      "n.anticancer.5",
+      "n.anticancer.4",
+      "n.anticancer.5"
+     ]
+    },
+    {
+     "name": "알킬화제",
+     "nodes": [
       "n.anticancer.6",
-      "n.anticancer.7",
-      "n.anticancer.8",
-      "n.anticancer.9",
-      "n.anticancer.10"
+      "n.anticancer.7"
+     ]
+    },
+    {
+     "name": "M기 약물",
+     "nodes": [
+      "n.anticancer.8"
+     ]
+    },
+    {
+     "name": "세포독성의 대가",
+     "nodes": [
+      "n.anticancer.9"
      ]
     },
     {
      "name": "병용",
      "nodes": [
-      "n.anticancer.11"
+      "n.anticancer.10"
      ]
     },
     {
-     "name": "호르몬·표적",
+     "name": "세포 밖 신호",
      "nodes": [
-      "n.anticancer.12",
-      "n.anticancer.13"
+      "n.anticancer.11",
+      "n.anticancer.12"
      ]
     },
     {
      "name": "면역",
      "nodes": [
-      "n.anticancer.14"
+      "n.anticancer.13"
      ]
     }
    ],
@@ -1158,44 +1210,52 @@
    "title": "원인과 결과",
    "groups": [
     {
-     "name": "당뇨 병태",
+     "name": "인슐린 분비",
      "nodes": [
       "n.endocrine.1",
-      "n.endocrine.2"
+      "n.endocrine.2",
+      "n.endocrine.3",
+      "n.endocrine.4"
      ]
     },
     {
-     "name": "인슐린",
+     "name": "인슐린 작용",
      "nodes": [
-      "n.endocrine.3",
-      "n.endocrine.4",
       "n.endocrine.5"
      ]
     },
     {
-     "name": "경구 혈당강하제",
+     "name": "간에서 작용하는 약",
      "nodes": [
       "n.endocrine.6",
-      "n.endocrine.7",
-      "n.endocrine.8",
+      "n.endocrine.7"
+     ]
+    },
+    {
+     "name": "콩팥에서 작용하는 약",
+     "nodes": [
+      "n.endocrine.8"
+     ]
+    },
+    {
+     "name": "장에서 작용하는 약",
+     "nodes": [
       "n.endocrine.9",
-      "n.endocrine.10",
+      "n.endocrine.10"
+     ]
+    },
+    {
+     "name": "갑상샘 호르몬 보충",
+     "nodes": [
       "n.endocrine.11",
       "n.endocrine.12"
      ]
     },
     {
-     "name": "갑상샘저하",
+     "name": "갑상샘 항진 치료",
      "nodes": [
       "n.endocrine.13",
       "n.endocrine.14"
-     ]
-    },
-    {
-     "name": "갑상샘항진",
-     "nodes": [
-      "n.endocrine.15",
-      "n.endocrine.16"
      ]
     }
    ],
@@ -1206,43 +1266,51 @@
    "title": "원인과 결과",
    "groups": [
     {
-     "name": "선택적 독성",
+     "name": "왜 세균만",
      "nodes": [
       "n.antimicrobial.1"
      ]
     },
     {
-     "name": "세포벽",
+     "name": "β-lactam",
      "nodes": [
       "n.antimicrobial.2",
       "n.antimicrobial.3",
       "n.antimicrobial.4",
-      "n.antimicrobial.5",
-      "n.antimicrobial.6"
+      "n.antimicrobial.5"
      ]
     },
     {
-     "name": "리보솜",
+     "name": "단백질 합성 억제제",
      "nodes": [
+      "n.antimicrobial.6",
       "n.antimicrobial.7",
-      "n.antimicrobial.8",
-      "n.antimicrobial.9",
+      "n.antimicrobial.8"
+     ]
+    },
+    {
+     "name": "엽산 합성 억제제",
+     "nodes": [
+      "n.antimicrobial.9"
+     ]
+    },
+    {
+     "name": "DNA 복제 억제제",
+     "nodes": [
       "n.antimicrobial.10"
      ]
     },
     {
-     "name": "엽산·DNA",
+     "name": "혐기균",
      "nodes": [
-      "n.antimicrobial.11",
-      "n.antimicrobial.12"
+      "n.antimicrobial.11"
      ]
     },
     {
-     "name": "혐기·내성",
+     "name": "내성",
      "nodes": [
-      "n.antimicrobial.13",
-      "n.antimicrobial.14",
-      "n.antimicrobial.15"
+      "n.antimicrobial.12",
+      "n.antimicrobial.13"
      ]
     }
    ],

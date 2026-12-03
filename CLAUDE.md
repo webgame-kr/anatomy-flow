@@ -625,4 +625,5 @@ GitHub Pages 정적 사이트(webgame-kr/anatomy-flow)로 운영하며, 백엔�
 - **근거:** 강의자료에서 확인하지 못한 분자 단계(Gs·AC·cAMP·PKA, NKCC2·TAL, PBP)는 `unverified` 배지를 단다. 부작용·금기·상호작용·상품명·용량은 넣지 않는다.
 - **헤드리스 Edge 시험은 사용자 승인 뒤에만** 1~2개 작업으로 돌린다(PC가 멈춤). 멈출 때는 node·Edge 프로세스를 모두 끈다. 평소 확인은 앱 브라우저에서 한다.
 - **R4(나머지 단원 확대)는 사용자의 명시적 평가·승인 뒤에만** 한다. 문서는 `docs/development/step08r/`.
+- **약리 퀴즈 = 기전 사슬 (R4, 2026-12-03 사용자 요청):** 약리 단원 9개(rx.*)의 원본은 `tools/content/flow_lessons_rx.py`다(`flow_lessons_06.py`의 rx.*는 예전 기록, 빌드에서 쓰지 않음). 약물마다 붙는 곳 → 세포·장기 → 전신 → 간호 판단 순서로 묻고, 앞 답이 다음 질문의 출발점이어야 한다. 사실을 따로 늘어놓는 목록 문제(부작용 모두 고르기 등)를 다시 넣지 않는다. 사슬 이름은 질문 머리말과 HUD 칸에 보이므로 정답을 쓰지 않는다. 생리 단계는 모니터 결과가 정답 방향과 같은지 확인하고, 반사는 `scenario_start` + `feedback_step`으로 만든다(`causal_apply`만으로는 심박수가 바뀌지 않음).
 - **테스트:** `python tests/test_mechanism.py`(287), test_lesson·test_physiology_lesson·test_question_types. 화면 작업 목록은 `tests/flow-scenarios.mjs`(승인 필요).

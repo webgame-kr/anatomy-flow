@@ -152,7 +152,7 @@
   },
   {
    "path_id": "p.anticancer.4",
-   "name_ko": "S기 → DNA 교차 결합",
+   "name_ko": "S기 → thymidylate 합성 억제",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -166,11 +166,11 @@
     },
     {
      "space": "object_local",
-     "object_id": "micro-org-nucleus/euchromatin",
+     "object_id": "micro-org-cell-overview/chromatin",
      "position": [
-      -0.0002999999999999982,
-      -0.12099999999999998,
-      -0.245
+      -0.4871,
+      -0.0051,
+      0.1686
      ]
     }
    ],
@@ -180,7 +180,7 @@
      "checkpoint_id": "cp.anticancer.5",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "DNA 교차 결합",
+     "label": "thymidylate 합성 억제",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -196,6 +196,50 @@
   },
   {
    "path_id": "p.anticancer.5",
+   "name_ko": "thymidylate 합성 억제 → DNA 교차 결합",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-org-cell-overview/chromatin",
+     "position": [
+      -0.4871,
+      -0.0051,
+      0.1686
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-org-nucleus/euchromatin",
+     "position": [
+      -0.0203,
+      -0.141,
+      -0.245
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.anticancer.6",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "DNA 교차 결합",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.anticancer.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.anticancer.6",
    "name_ko": "DNA 교차 결합 → cyclophosphamide 방광염 예방",
    "curve_type": "catmull_rom",
    "points": [
@@ -221,54 +265,10 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.anticancer.6",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "cyclophosphamide 방광염 예방",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.anticancer.6"
-    }
-   ]
-  },
-  {
-   "path_id": "p.anticancer.6",
-   "name_ko": "cyclophosphamide 방광염 예방 → 백금 화합물 독성 짝",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-bladder-section/mucosa",
-     "position": [
-      0.0,
-      0.0,
-      0.0769
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-org-nucleus/euchromatin",
-     "position": [
-      -0.0203,
-      -0.141,
-      -0.245
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
      "checkpoint_id": "cp.anticancer.7",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "백금 화합물 독성 짝",
+     "label": "cyclophosphamide 방광염 예방",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -284,25 +284,25 @@
   },
   {
    "path_id": "p.anticancer.7",
-   "name_ko": "백금 화합물 독성 짝 → thymidylate 합성 억제",
+   "name_ko": "cyclophosphamide 방광염 예방 → 미세관을 안정시켜 분열을 막는다",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-org-nucleus/euchromatin",
+     "object_id": "micro-fu-bladder-section/mucosa",
      "position": [
-      -0.0203,
-      -0.141,
-      -0.245
+      0.0,
+      0.0,
+      0.0769
      ]
     },
     {
      "space": "object_local",
-     "object_id": "micro-org-cell-overview/chromatin",
+     "object_id": "micro-org-cell-overview/microtubules",
      "position": [
-      -0.4871,
-      -0.0051,
-      0.1686
+      0.1914,
+      0.3156,
+      1.3631
      ]
     }
    ],
@@ -312,7 +312,7 @@
      "checkpoint_id": "cp.anticancer.8",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "thymidylate 합성 억제",
+     "label": "미세관을 안정시켜 분열을 막는다",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -328,16 +328,16 @@
   },
   {
    "path_id": "p.anticancer.8",
-   "name_ko": "thymidylate 합성 억제 → 심근독성",
+   "name_ko": "미세관을 안정시켜 분열을 막는다 → 심근독성",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-org-cell-overview/chromatin",
+     "object_id": "micro-org-cell-overview/microtubules",
      "position": [
-      -0.4871,
-      -0.0051,
-      0.1686
+      0.1914,
+      0.3156,
+      1.3631
      ]
     },
     {
@@ -372,7 +372,7 @@
   },
   {
    "path_id": "p.anticancer.9",
-   "name_ko": "심근독성 → 미세관을 안정시켜 분열을 막는다",
+   "name_ko": "심근독성 → 병용 약물 선택",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -382,50 +382,6 @@
       0.0,
       0.15,
       0.0958
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-org-cell-overview/microtubules",
-     "position": [
-      0.1914,
-      0.3156,
-      1.3631
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.anticancer.10",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "미세관을 안정시켜 분열을 막는다",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.anticancer.10"
-    }
-   ]
-  },
-  {
-   "path_id": "p.anticancer.10",
-   "name_ko": "미세관을 안정시켜 분열을 막는다 → 병용 약물 선택",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-org-cell-overview/microtubules",
-     "position": [
-      0.1914,
-      0.3156,
-      1.3631
      ]
     },
     {
@@ -441,7 +397,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.anticancer.11",
+     "checkpoint_id": "cp.anticancer.10",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "병용 약물 선택",
@@ -454,12 +410,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.anticancer.11"
+     "to": "p.anticancer.10"
     }
    ]
   },
   {
-   "path_id": "p.anticancer.11",
+   "path_id": "p.anticancer.10",
    "name_ko": "병용 약물 선택 → 에스트로겐 수용체 차단",
    "curve_type": "catmull_rom",
    "points": [
@@ -485,7 +441,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.anticancer.12",
+     "checkpoint_id": "cp.anticancer.11",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "에스트로겐 수용체 차단",
@@ -498,12 +454,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.anticancer.12"
+     "to": "p.anticancer.11"
     }
    ]
   },
   {
-   "path_id": "p.anticancer.12",
+   "path_id": "p.anticancer.11",
    "name_ko": "에스트로겐 수용체 차단 → 세포 표면 수용체에 결합한다",
    "curve_type": "catmull_rom",
    "points": [
@@ -529,7 +485,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.anticancer.13",
+     "checkpoint_id": "cp.anticancer.12",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "세포 표면 수용체에 결합한다",
@@ -542,12 +498,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.anticancer.13"
+     "to": "p.anticancer.12"
     }
    ]
   },
   {
-   "path_id": "p.anticancer.13",
+   "path_id": "p.anticancer.12",
    "name_ko": "세포 표면 수용체에 결합한다 → T세포의 브레이크를 푼다",
    "curve_type": "catmull_rom",
    "points": [
@@ -573,7 +529,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.anticancer.14",
+     "checkpoint_id": "cp.anticancer.13",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "T세포의 브레이크를 푼다",

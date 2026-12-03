@@ -12,18 +12,9 @@
  "paths": [
   {
    "path_id": "p.autonomic.1",
-   "name_ko": "약 이해 3요소 → 시냅스 전달 순서",
+   "name_ko": "시냅스 전달 순서 → β1",
    "curve_type": "catmull_rom",
    "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-synapse/postsynaptic_density",
-     "position": [
-      0.0,
-      -0.0375,
-      0.3325
-     ]
-    },
     {
      "space": "object_local",
      "object_id": "micro-fu-synapse/presynaptic_terminal",
@@ -31,6 +22,15 @@
       -0.0,
       1.3,
       0.7592
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.0,
+      0.15,
+      0.0958
      ]
     }
    ],
@@ -48,7 +48,7 @@
      "checkpoint_id": "cp.autonomic.2",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "시냅스 전달 순서",
+     "label": "β1",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -64,25 +64,25 @@
   },
   {
    "path_id": "p.autonomic.2",
-   "name_ko": "시냅스 전달 순서 → 콜린 수용체",
+   "name_ko": "β1 → 증가",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-fu-synapse/presynaptic_terminal",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
      "position": [
-      -0.0,
-      1.3,
-      0.7592
+      0.0,
+      0.15,
+      0.0958
      ]
     },
     {
      "space": "object_local",
-     "object_id": "micro-mol-nachr/molnachrribbona",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
      "position": [
-      -1.3897,
-      -1.5715,
-      -0.3455
+      0.02,
+      0.16999999999999998,
+      0.0958
      ]
     }
    ],
@@ -92,7 +92,7 @@
      "checkpoint_id": "cp.autonomic.3",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "콜린 수용체",
+     "label": "증가",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -108,24 +108,24 @@
   },
   {
    "path_id": "p.autonomic.3",
-   "name_ko": "콜린 수용체 → 증가",
+   "name_ko": "증가 → 증가",
    "curve_type": "catmull_rom",
    "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-mol-nachr/molnachrribbona",
-     "position": [
-      -1.3897,
-      -1.5715,
-      -0.3455
-     ]
-    },
     {
      "space": "object_local",
      "object_id": "micro-tis-cardiac-muscle/capillaries",
      "position": [
       0.0,
       0.15,
+      0.0958
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.02,
+      0.16999999999999998,
       0.0958
      ]
     }
@@ -240,7 +240,7 @@
   },
   {
    "path_id": "p.autonomic.6",
-   "name_ko": "뼈대근육 떨림 → 감소",
+   "name_ko": "뼈대근육 떨림 → PROPRANOLOL",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -254,11 +254,11 @@
     },
     {
      "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/arteriolemedia",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
      "position": [
       0.0,
       0.0,
-      1.7537
+      0.9567
      ]
     }
    ],
@@ -268,7 +268,7 @@
      "checkpoint_id": "cp.autonomic.7",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "감소",
+     "label": "PROPRANOLOL",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -284,9 +284,18 @@
   },
   {
    "path_id": "p.autonomic.7",
-   "name_ko": "감소 → 배뇨근",
+   "name_ko": "PROPRANOLOL → 증가",
    "curve_type": "catmull_rom",
    "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
+     "position": [
+      0.0,
+      0.0,
+      0.9567
+     ]
+    },
     {
      "space": "object_local",
      "object_id": "micro-fu-vessel-walls/arteriolemedia",
@@ -294,15 +303,6 @@
       0.0,
       0.0,
       1.7537
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-bladder-section/detrusor",
-     "position": [
-      0.0,
-      0.0,
-      0.0862
      ]
     }
    ],
@@ -312,7 +312,7 @@
      "checkpoint_id": "cp.autonomic.8",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "배뇨근",
+     "label": "증가",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -328,7 +328,139 @@
   },
   {
    "path_id": "p.autonomic.8",
-   "name_ko": "배뇨근 → bethanechol 주의 대상",
+   "name_ko": "증가 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/arteriolemedia",
+     "position": [
+      0.0,
+      0.0,
+      1.7537
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.0,
+      0.15,
+      0.0958
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.autonomic.9",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.autonomic.9"
+    }
+   ]
+  },
+  {
+   "path_id": "p.autonomic.9",
+   "name_ko": "감소 → 첫 투여 실신",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "position": [
+      0.0,
+      0.15,
+      0.0958
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/veinmedia",
+     "position": [
+      0.0,
+      0.0,
+      -2.1945
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.autonomic.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "첫 투여 실신",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.autonomic.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.autonomic.10",
+   "name_ko": "첫 투여 실신 → 배뇨근",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/veinmedia",
+     "position": [
+      0.0,
+      0.0,
+      -2.1945
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-bladder-section/detrusor",
+     "position": [
+      0.0,
+      0.0,
+      0.0862
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.autonomic.11",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "배뇨근",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.autonomic.11"
+    }
+   ]
+  },
+  {
+   "path_id": "p.autonomic.11",
+   "name_ko": "배뇨근 → 천식",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -353,10 +485,10 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.9",
+     "checkpoint_id": "cp.autonomic.12",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "bethanechol 주의 대상",
+     "label": "천식",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -366,13 +498,13 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.9"
+     "to": "p.autonomic.12"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.9",
-   "name_ko": "bethanechol 주의 대상 → 증가",
+   "path_id": "p.autonomic.12",
+   "name_ko": "천식 → 증가",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -397,7 +529,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.10",
+     "checkpoint_id": "cp.autonomic.13",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "증가",
@@ -410,13 +542,13 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.10"
+     "to": "p.autonomic.13"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.10",
-   "name_ko": "증가 → atropine 부작용",
+   "path_id": "p.autonomic.13",
+   "name_ko": "증가 → 소변 정체",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -430,21 +562,21 @@
     },
     {
      "space": "object_local",
-     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "object_id": "micro-fu-bladder-section/detrusor",
      "position": [
-      0.02,
-      0.16999999999999998,
-      0.0958
+      0.0,
+      0.0,
+      0.0862
      ]
     }
    ],
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.11",
+     "checkpoint_id": "cp.autonomic.14",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "atropine 부작용",
+     "label": "소변 정체",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -454,22 +586,66 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.11"
+     "to": "p.autonomic.14"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.11",
-   "name_ko": "atropine 부작용 → 분해 효소가 묶여 ACh가 남는다",
+   "path_id": "p.autonomic.14",
+   "name_ko": "소변 정체 → 아세틸콜린에스터분해효소",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-tis-cardiac-muscle/capillaries",
+     "object_id": "micro-fu-bladder-section/detrusor",
      "position": [
       0.0,
-      0.15,
-      0.0958
+      0.0,
+      0.0862
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-acetylcholinesterase/molacetylcholinesterasesurface",
+     "position": [
+      -0.0063,
+      0.156,
+      3.3103
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.autonomic.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "아세틸콜린에스터분해효소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.autonomic.15"
+    }
+   ]
+  },
+  {
+   "path_id": "p.autonomic.15",
+   "name_ko": "아세틸콜린에스터분해효소 → 분해 효소가 묶여 ACh가 남는다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-acetylcholinesterase/molacetylcholinesterasesurface",
+     "position": [
+      -0.0063,
+      0.156,
+      3.3103
      ]
     },
     {
@@ -485,7 +661,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.12",
+     "checkpoint_id": "cp.autonomic.16",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "분해 효소가 묶여 ACh가 남는다",
@@ -498,12 +674,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.autonomic.12"
+     "to": "p.autonomic.16"
     }
    ]
   },
   {
-   "path_id": "p.autonomic.12",
+   "path_id": "p.autonomic.16",
    "name_ko": "분해 효소가 묶여 ACh가 남는다 → 의식과 통증은 그대로",
    "curve_type": "catmull_rom",
    "points": [
@@ -529,98 +705,10 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.autonomic.13",
+     "checkpoint_id": "cp.autonomic.17",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "의식과 통증은 그대로",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.autonomic.13"
-    }
-   ]
-  },
-  {
-   "path_id": "p.autonomic.13",
-   "name_ko": "의식과 통증은 그대로 → PROPRANOLOL",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-nmj/junctional_folds",
-     "position": [
-      -0.0125,
-      0.6,
-      0.35
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
-     "position": [
-      0.0,
-      0.0,
-      0.9567
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.autonomic.14",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "PROPRANOLOL",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.autonomic.14"
-    }
-   ]
-  },
-  {
-   "path_id": "p.autonomic.14",
-   "name_ko": "PROPRANOLOL → 첫 투여 실신",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-bronchiole-wall/smooth_muscle_layer",
-     "position": [
-      0.0,
-      0.0,
-      0.9567
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/veinmedia",
-     "position": [
-      0.0,
-      0.0,
-      -2.1945
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.autonomic.15",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "첫 투여 실신",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }

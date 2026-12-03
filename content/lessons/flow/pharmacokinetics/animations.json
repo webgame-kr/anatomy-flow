@@ -568,7 +568,7 @@
   },
   {
    "animation_id": "an.pharmacokinetics.13.0.0",
-   "target_id": "micro-fu-capillary-types/fenestrated_wall",
+   "target_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicsurface",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -599,37 +599,6 @@
   },
   {
    "animation_id": "an.pharmacokinetics.14.0.0",
-   "target_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicsurface",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.pharmacokinetics.15.0.0",
    "target_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicligands",
    "duration_ms": 1100,
    "loop": false,
@@ -660,7 +629,7 @@
    ]
   },
   {
-   "animation_id": "an.pharmacokinetics.15.1.0",
+   "animation_id": "an.pharmacokinetics.14.1.0",
    "target_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicsurface",
    "duration_ms": 1100,
    "loop": false,
@@ -680,6 +649,37 @@
      "time": 1,
      "value": {
       "opacity": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.pharmacokinetics.15.0.0",
+   "target_id": "micro-fu-capillary-types/fenestrated_wall",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
      }
     }
    ]
@@ -955,7 +955,7 @@
   {
    "timeline_id": "tl.pharmacokinetics.13",
    "blocking": true,
-   "name_ko": "치료지수 큰 약이 안전",
+   "name_ko": "효력이 큰 약",
    "steps": [
     {
      "type": "parallel",
@@ -972,7 +972,7 @@
   {
    "timeline_id": "tl.pharmacokinetics.14",
    "blocking": true,
-   "name_ko": "효력이 큰 약",
+   "name_ko": "길항제",
    "steps": [
     {
      "type": "parallel",
@@ -980,6 +980,11 @@
       {
        "type": "animation",
        "animation_id": "an.pharmacokinetics.14.0.0",
+       "wait": true
+      },
+      {
+       "type": "animation",
+       "animation_id": "an.pharmacokinetics.14.1.0",
        "wait": true
       }
      ]
@@ -989,7 +994,7 @@
   {
    "timeline_id": "tl.pharmacokinetics.15",
    "blocking": true,
-   "name_ko": "길항제",
+   "name_ko": "치료지수 큰 약이 안전",
    "steps": [
     {
      "type": "parallel",
@@ -997,11 +1002,6 @@
       {
        "type": "animation",
        "animation_id": "an.pharmacokinetics.15.0.0",
-       "wait": true
-      },
-      {
-       "type": "animation",
-       "animation_id": "an.pharmacokinetics.15.1.0",
        "wait": true
       }
      ]

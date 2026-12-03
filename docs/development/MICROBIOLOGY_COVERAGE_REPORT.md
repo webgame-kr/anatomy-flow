@@ -1,6 +1,6 @@
 # 미생물학 범위 보고서 (STEP 08)
 
-생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-02
+생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-03
 
 분모는 미생물학 강의자료 2개(11주차 R.MI, 12주차 R.M, 76쪽)와 약리 13주차(R.P13)의 미생물 언급이다. 미생물학 교재·다른 주차·전사본은 받지 못했다.
 
@@ -36,7 +36,7 @@ CLASS_CONCEPT_MODEL은 그 종의 모형이 아니라 형태·염색 계열(그�
 |---|---|---|---|---|
 | mi.microbes | 감염성 미생물: 세균·바이러스·진균의 구조 | 16 | R.M, R.MI, R.P13 | PLAYABLE |
 | mi.host_defense | 숙주의 방어: 선천면역·적응면역·과민반응 | 15 | R.M | PLAYABLE |
-| rx.antimicrobial | 세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성 | 15 | R.P13 | PLAYABLE |
+| rx.antimicrobial | 세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성 | 13 | R.P13 | PLAYABLE |
 
 ## 만들지 않은 것
 

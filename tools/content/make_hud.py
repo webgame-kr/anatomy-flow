@@ -53,6 +53,13 @@ H = {
 KO = {'ROUTE': '이동 경로', 'CAUSAL': '원인과 결과', 'STATE': '단계', 'MOLECULAR': '분자 반응', 'PARALLEL': '함께 일어나는 반응', 'FEEDBACK': '되먹임 고리', 'PATHOLOGY': '정상에서 병태로', 'CLINICAL': '간호 과정', 'INTERACTIVE_SIMULATION': '변수와 변화'}
 
 
+# 약리 단원은 기전 사슬 원본(flow_lessons_rx.py)의 사슬 이름을 칸으로 쓴다(STEP 08-R4)
+import sys  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import flow_lessons_rx  # noqa: E402
+H.update(flow_lessons_rx.HUD)
+
+
 def main():
     with open(os.path.join(ROOT, 'content/lessons/index.json'), encoding='utf-8') as f:
         idx = json.load(f)['lessons']

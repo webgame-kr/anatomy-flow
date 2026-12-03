@@ -504,7 +504,7 @@
   },
   {
    "path_id": "p.pharmacokinetics.12",
-   "name_ko": "4번 → 치료지수 큰 약이 안전",
+   "name_ko": "4번 → 효력이 큰 약",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -514,50 +514,6 @@
       1.25,
       1.1667,
       0.1067
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-capillary-types/fenestrated_wall",
-     "position": [
-      0.0,
-      0.0,
-      0.21
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.pharmacokinetics.13",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "치료지수 큰 약이 안전",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.pharmacokinetics.13"
-    }
-   ]
-  },
-  {
-   "path_id": "p.pharmacokinetics.13",
-   "name_ko": "치료지수 큰 약이 안전 → 효력이 큰 약",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-capillary-types/fenestrated_wall",
-     "position": [
-      0.0,
-      0.0,
-      0.21
      ]
     },
     {
@@ -573,7 +529,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.pharmacokinetics.14",
+     "checkpoint_id": "cp.pharmacokinetics.13",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "효력이 큰 약",
@@ -586,12 +542,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.pharmacokinetics.14"
+     "to": "p.pharmacokinetics.13"
     }
    ]
   },
   {
-   "path_id": "p.pharmacokinetics.14",
+   "path_id": "p.pharmacokinetics.13",
    "name_ko": "효력이 큰 약 → 길항제",
    "curve_type": "catmull_rom",
    "points": [
@@ -617,10 +573,54 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.pharmacokinetics.15",
+     "checkpoint_id": "cp.pharmacokinetics.14",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "길항제",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.pharmacokinetics.14"
+    }
+   ]
+  },
+  {
+   "path_id": "p.pharmacokinetics.14",
+   "name_ko": "길항제 → 치료지수 큰 약이 안전",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicligands",
+     "position": [
+      -0.4326,
+      0.5413,
+      1.9433
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-capillary-types/fenestrated_wall",
+     "position": [
+      0.0,
+      0.0,
+      0.21
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.pharmacokinetics.15",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "치료지수 큰 약이 안전",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -636,16 +636,16 @@
   },
   {
    "path_id": "p.pharmacokinetics.15",
-   "name_ko": "길항제 → 처음부터 많은 용량",
+   "name_ko": "치료지수 큰 약이 안전 → 처음부터 많은 용량",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-mol-beta2-adrenergic/molbeta2_adrenergicligands",
+     "object_id": "micro-fu-capillary-types/fenestrated_wall",
      "position": [
-      -0.4326,
-      0.5413,
-      1.9433
+      0.0,
+      0.0,
+      0.21
      ]
     },
     {

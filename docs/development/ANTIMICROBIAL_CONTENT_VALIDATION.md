@@ -1,6 +1,6 @@
 # 항균제 콘텐츠 검증 (STEP 08-C)
 
-생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-02
+생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-03
 
 ## 계열 → 표적 → 모형
 
@@ -47,18 +47,16 @@
 | n.antimicrobial.1 | 선택적 독성 | multi:choice | mic.gram_positive_coccus.cell_wall | R.P13 p4 |
 | n.antimicrobial.2 | 세포벽(PBP) | pick:structure | mic.gram_positive_coccus.cell_wall | R.P13 p16, R.P13 p17 |
 | n.antimicrobial.3 | 베타락탐분해효소 | typing:type_en | mic.gram_negative_bacillus.outer_membrane | R.P13 p18, R.P13 p24 |
-| n.antimicrobial.4 | 모든 penicillin에 알레르기가 있다고 본다 | choice:find_error | mic.gram_positive_coccus.cell_wall | R.P13 p22, R.P13 p29 |
-| n.antimicrobial.5 | 같은 라인에 칼슘 용액과 섞는다 | choice:find_error | mic.gram_negative_bacillus.cell_wall | R.P13 p29, R.P13 p30 |
-| n.antimicrobial.6 | 세포벽 전구체에 결합 | choice:compare | mic.gram_positive_coccus.cell_wall | R.P13 p33 |
-| n.antimicrobial.7 | 30s | typing | mic.gram_negative_bacillus.ribosomes_70s | R.P13 p36, R.P13 p37 |
+| n.antimicrobial.4 | 세포벽 전구체에 결합 | choice:compare | mic.gram_positive_coccus.cell_wall | R.P13 p33 |
+| n.antimicrobial.5 | 모든 penicillin에 알레르기가 있다고 본다 | choice:find_error | mic.gram_positive_coccus.cell_wall | R.P13 p22, R.P13 p29 |
+| n.antimicrobial.6 | 30s | typing | mic.gram_negative_bacillus.ribosomes_70s | R.P13 p36, R.P13 p37 |
+| n.antimicrobial.7 | 50s | typing | mic.gram_negative_bacillus.ribosomes_70s | R.P13 p41, R.P13 p43 |
 | n.antimicrobial.8 | 유제품과 함께 먹는다 | choice:find_error | mic.gram_negative_bacillus.ribosomes_70s | R.P13 p37, R.P13 p38 |
-| n.antimicrobial.9 | 50s | typing | mic.gram_negative_bacillus.ribosomes_70s | R.P13 p41, R.P13 p43 |
-| n.antimicrobial.10 | 아미노글리코사이드 유해효과 | multi:choice | mic.gram_negative_bacillus.ribosomes_70s | R.P13 p46, R.P13 p47 |
-| n.antimicrobial.11 | 엽산 합성 순서 | order:order | mic.gram_negative_bacillus.nucleoid | R.P13 p51, R.P13 p52, R.P13 p53 |
-| n.antimicrobial.12 | DNA 선회효소 | typing:type_en | mic.gram_negative_bacillus.nucleoid | R.P13 p56, R.P13 p57 |
-| n.antimicrobial.13 | 혐기성균 | choice:compare | mic.gram_negative_bacillus.membrane | R.P13 p58 |
-| n.antimicrobial.14 | 항생제가 내성균에 유리한 환경을 만든다 | choice:cause | mic.gram_negative_bacillus.plasmid | R.P13 p7, R.P13 p9, R.P13 p10 |
-| n.antimicrobial.15 | 좁은 범위 약으로 바꾼다 | choice:cause | mic.gram_positive_coccus.membrane | R.P13 p5, R.P13 p11, R.P13 p27, R.P13 p31 |
+| n.antimicrobial.9 | 엽산 합성 순서 | order:order | mic.gram_negative_bacillus.nucleoid | R.P13 p51, R.P13 p52, R.P13 p53 |
+| n.antimicrobial.10 | DNA 선회효소 | typing:type_en | mic.gram_negative_bacillus.nucleoid | R.P13 p56, R.P13 p57 |
+| n.antimicrobial.11 | 혐기성균 | choice:compare | mic.gram_negative_bacillus.membrane | R.P13 p58 |
+| n.antimicrobial.12 | 항생제가 내성균에 유리한 환경을 만든다 | choice:cause | mic.gram_negative_bacillus.plasmid | R.P13 p7, R.P13 p9, R.P13 p10 |
+| n.antimicrobial.13 | 좁은 범위 약으로 바꾼다 | choice:cause | mic.gram_positive_coccus.membrane | R.P13 p5, R.P13 p11, R.P13 p27, R.P13 p31 |
 
 - 한계(콘텐츠 `limits`): 세균 모형은 교육용 개념 모형(CONCEPTUAL)이다. 약물 결합 위치는 구조 단위로만 가리키며 분자 결합 부위가 아니다. 용량·투여 간격·감수성 검사 방법은 다루지 않는다. 항진균제·항바이러스제는 이번 자료 범위가 아니다.
 

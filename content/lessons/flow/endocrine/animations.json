@@ -72,7 +72,7 @@
   },
   {
    "animation_id": "an.endocrine.3.0.0",
-   "target_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
+   "target_id": "micro-cell-pancreatic_beta/cellpancreatic_betagranules",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -103,7 +103,7 @@
   },
   {
    "animation_id": "an.endocrine.4.0.0",
-   "target_id": "micro-cell-hepatocyte/cellhepatocytemembrane",
+   "target_id": "micro-cell-pancreatic_beta/cellpancreatic_betamembrane",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -134,7 +134,7 @@
   },
   {
    "animation_id": "an.endocrine.5.0.0",
-   "target_id": "micro-cell-hepatocyte/cellhepatocytemitochondria",
+   "target_id": "micro-cell-hepatocyte/cellhepatocytemembrane",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -258,7 +258,7 @@
   },
   {
    "animation_id": "an.endocrine.9.0.0",
-   "target_id": "micro-cell-pancreatic_beta/cellpancreatic_betagranules",
+   "target_id": "micro-fu-villus/intestinal_lumen",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -320,68 +320,6 @@
   },
   {
    "animation_id": "an.endocrine.11.0.0",
-   "target_id": "micro-cell-hepatocyte/cellhepatocytenucleus",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.endocrine.12.0.0",
-   "target_id": "micro-fu-villus/intestinal_lumen",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.endocrine.13.0.0",
    "target_id": "micro-fu-thyroid-follicles/colloid_0",
    "duration_ms": 1100,
    "loop": false,
@@ -412,7 +350,7 @@
    ]
   },
   {
-   "animation_id": "an.endocrine.14.0.0",
+   "animation_id": "an.endocrine.12.0.0",
    "target_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
    "duration_ms": 1100,
    "loop": false,
@@ -443,7 +381,7 @@
    ]
   },
   {
-   "animation_id": "an.endocrine.15.0.0",
+   "animation_id": "an.endocrine.13.0.0",
    "target_id": "micro-fu-thyroid-follicles/colloid_1",
    "duration_ms": 1100,
    "loop": false,
@@ -474,7 +412,7 @@
    ]
   },
   {
-   "animation_id": "an.endocrine.16.0.0",
+   "animation_id": "an.endocrine.14.0.0",
    "target_id": "micro-fu-thyroid-follicles/thyroid_capillaries",
    "duration_ms": 1100,
    "loop": false,
@@ -544,7 +482,7 @@
   {
    "timeline_id": "tl.endocrine.3",
    "blocking": true,
-   "name_ko": "감소",
+   "name_ko": "sulfonylurea 순서",
    "steps": [
     {
      "type": "parallel",
@@ -578,7 +516,7 @@
   {
    "timeline_id": "tl.endocrine.5",
    "blocking": true,
-   "name_ko": "비선택적 베타 차단제",
+   "name_ko": "감소",
    "steps": [
     {
      "type": "parallel",
@@ -646,7 +584,7 @@
   {
    "timeline_id": "tl.endocrine.9",
    "blocking": true,
-   "name_ko": "sulfonylurea 순서",
+   "name_ko": "dpp-4",
    "steps": [
     {
      "type": "parallel",
@@ -663,7 +601,7 @@
   {
    "timeline_id": "tl.endocrine.10",
    "blocking": true,
-   "name_ko": "dpp-4",
+   "name_ko": "탄수화물 흡수 지연",
    "steps": [
     {
      "type": "parallel",
@@ -680,7 +618,7 @@
   {
    "timeline_id": "tl.endocrine.11",
    "blocking": true,
-   "name_ko": "심부전",
+   "name_ko": "아침 식사와 함께 먹는다",
    "steps": [
     {
      "type": "parallel",
@@ -697,7 +635,7 @@
   {
    "timeline_id": "tl.endocrine.12",
    "blocking": true,
-   "name_ko": "탄수화물 흡수 지연",
+   "name_ko": "반감기가 길어서",
    "steps": [
     {
      "type": "parallel",
@@ -714,7 +652,7 @@
   {
    "timeline_id": "tl.endocrine.13",
    "blocking": true,
-   "name_ko": "아침 식사와 함께 먹는다",
+   "name_ko": "METHIMAZOLE",
    "steps": [
     {
      "type": "parallel",
@@ -731,40 +669,6 @@
   {
    "timeline_id": "tl.endocrine.14",
    "blocking": true,
-   "name_ko": "반감기가 길어서",
-   "steps": [
-    {
-     "type": "parallel",
-     "steps": [
-      {
-       "type": "animation",
-       "animation_id": "an.endocrine.14.0.0",
-       "wait": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "timeline_id": "tl.endocrine.15",
-   "blocking": true,
-   "name_ko": "METHIMAZOLE",
-   "steps": [
-    {
-     "type": "parallel",
-     "steps": [
-      {
-       "type": "animation",
-       "animation_id": "an.endocrine.15.0.0",
-       "wait": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "timeline_id": "tl.endocrine.16",
-   "blocking": true,
    "name_ko": "증상을 빨리 억제한다",
    "steps": [
     {
@@ -772,7 +676,7 @@
      "steps": [
       {
        "type": "animation",
-       "animation_id": "an.endocrine.16.0.0",
+       "animation_id": "an.endocrine.14.0.0",
        "wait": true
       }
      ]

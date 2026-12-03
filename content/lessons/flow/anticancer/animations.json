@@ -134,7 +134,7 @@
   },
   {
    "animation_id": "an.anticancer.5.0.0",
-   "target_id": "micro-org-nucleus/euchromatin",
+   "target_id": "micro-org-cell-overview/chromatin",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -165,37 +165,6 @@
   },
   {
    "animation_id": "an.anticancer.6.0.0",
-   "target_id": "micro-fu-bladder-section/mucosa",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.anticancer.7.0.0",
    "target_id": "micro-org-nucleus/euchromatin",
    "duration_ms": 1100,
    "loop": false,
@@ -226,8 +195,39 @@
    ]
   },
   {
+   "animation_id": "an.anticancer.7.0.0",
+   "target_id": "micro-fu-bladder-section/mucosa",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
    "animation_id": "an.anticancer.8.0.0",
-   "target_id": "micro-org-cell-overview/chromatin",
+   "target_id": "micro-org-cytoskeleton/tubulin_dimers",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -289,7 +289,7 @@
   },
   {
    "animation_id": "an.anticancer.10.0.0",
-   "target_id": "micro-org-cytoskeleton/tubulin_dimers",
+   "target_id": "micro-org-cell-overview/plasma_membrane",
    "duration_ms": 1100,
    "loop": false,
    "easing": "ease_in_out",
@@ -320,37 +320,6 @@
   },
   {
    "animation_id": "an.anticancer.11.0.0",
-   "target_id": "micro-org-cell-overview/plasma_membrane",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.anticancer.12.0.0",
    "target_id": "micro-org-nucleus/inner_nuclear_membrane",
    "duration_ms": 1100,
    "loop": false,
@@ -381,7 +350,7 @@
    ]
   },
   {
-   "animation_id": "an.anticancer.13.0.0",
+   "animation_id": "an.anticancer.12.0.0",
    "target_id": "micro-org-cell-overview/plasma_membrane",
    "duration_ms": 1100,
    "loop": false,
@@ -412,7 +381,7 @@
    ]
   },
   {
-   "animation_id": "an.anticancer.14.0.0",
+   "animation_id": "an.anticancer.13.0.0",
    "target_id": "micro-cell-t_lymphocyte/cellt_lymphocytemembrane",
    "duration_ms": 1100,
    "loop": false,
@@ -516,7 +485,7 @@
   {
    "timeline_id": "tl.anticancer.5",
    "blocking": true,
-   "name_ko": "DNA 교차 결합",
+   "name_ko": "thymidylate 합성 억제",
    "steps": [
     {
      "type": "parallel",
@@ -533,7 +502,7 @@
   {
    "timeline_id": "tl.anticancer.6",
    "blocking": true,
-   "name_ko": "cyclophosphamide 방광염 예방",
+   "name_ko": "DNA 교차 결합",
    "steps": [
     {
      "type": "parallel",
@@ -550,7 +519,7 @@
   {
    "timeline_id": "tl.anticancer.7",
    "blocking": true,
-   "name_ko": "백금 화합물 독성 짝",
+   "name_ko": "cyclophosphamide 방광염 예방",
    "steps": [
     {
      "type": "parallel",
@@ -567,7 +536,7 @@
   {
    "timeline_id": "tl.anticancer.8",
    "blocking": true,
-   "name_ko": "thymidylate 합성 억제",
+   "name_ko": "미세관을 안정시켜 분열을 막는다",
    "steps": [
     {
      "type": "parallel",
@@ -601,7 +570,7 @@
   {
    "timeline_id": "tl.anticancer.10",
    "blocking": true,
-   "name_ko": "미세관을 안정시켜 분열을 막는다",
+   "name_ko": "병용 약물 선택",
    "steps": [
     {
      "type": "parallel",
@@ -618,7 +587,7 @@
   {
    "timeline_id": "tl.anticancer.11",
    "blocking": true,
-   "name_ko": "병용 약물 선택",
+   "name_ko": "에스트로겐 수용체 차단",
    "steps": [
     {
      "type": "parallel",
@@ -635,7 +604,7 @@
   {
    "timeline_id": "tl.anticancer.12",
    "blocking": true,
-   "name_ko": "에스트로겐 수용체 차단",
+   "name_ko": "세포 표면 수용체에 결합한다",
    "steps": [
     {
      "type": "parallel",
@@ -652,23 +621,6 @@
   {
    "timeline_id": "tl.anticancer.13",
    "blocking": true,
-   "name_ko": "세포 표면 수용체에 결합한다",
-   "steps": [
-    {
-     "type": "parallel",
-     "steps": [
-      {
-       "type": "animation",
-       "animation_id": "an.anticancer.13.0.0",
-       "wait": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "timeline_id": "tl.anticancer.14",
-   "blocking": true,
    "name_ko": "T세포의 브레이크를 푼다",
    "steps": [
     {
@@ -676,7 +628,7 @@
      "steps": [
       {
        "type": "animation",
-       "animation_id": "an.anticancer.14.0.0",
+       "animation_id": "an.anticancer.13.0.0",
        "wait": true
       }
      ]

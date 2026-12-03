@@ -97,99 +97,6 @@
   },
   {
    "animation_id": "an.cns.4.0.0",
-   "target_id": "micro-fu-synapse/presynaptic_terminal",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.cns.5.0.0",
-   "target_id": "micro-fu-synapse/postsynaptic_membrane",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.cns.6.0.0",
-   "target_id": "micro-fu-synapse/synaptic_vesicle",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.cns.7.0.0",
    "target_id": "micro-fu-synapse/synaptic_cleft",
    "duration_ms": 1100,
    "loop": false,
@@ -220,7 +127,38 @@
    ]
   },
   {
-   "animation_id": "an.cns.8.0.0",
+   "animation_id": "an.cns.5.0.0",
+   "target_id": "micro-fu-synapse/synaptic_vesicle",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.cns.6.0.0",
    "target_id": "micro-fu-synapse/postsynaptic_density",
    "duration_ms": 1100,
    "loop": false,
@@ -251,7 +189,7 @@
    ]
   },
   {
-   "animation_id": "an.cns.9.0.0",
+   "animation_id": "an.cns.7.0.0",
    "target_id": "micro-fu-synapse/postsynaptic_membrane",
    "duration_ms": 1100,
    "loop": false,
@@ -282,69 +220,7 @@
    ]
   },
   {
-   "animation_id": "an.cns.10.0.0",
-   "target_id": "micro-fu-synapse/postsynaptic_density",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.cns.11.0.0",
-   "target_id": "micro-mem-plasma-membrane-transport/nav15",
-   "duration_ms": 1100,
-   "loop": false,
-   "easing": "ease_in_out",
-   "restore_on_cancel": true,
-   "verification_status": "CONCEPTUAL",
-   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
-   "animation_type": "material",
-   "keyframes": [
-    {
-     "time": 0,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 0.8,
-     "value": {
-      "highlight": true
-     }
-    },
-    {
-     "time": 1,
-     "value": {
-      "highlight": false
-     }
-    }
-   ]
-  },
-  {
-   "animation_id": "an.cns.12.0.0",
+   "animation_id": "an.cns.8.0.0",
    "target_id": "micro-fu-blood-brain-barrier/endothelial_cells",
    "duration_ms": 1100,
    "loop": false,
@@ -375,7 +251,38 @@
    ]
   },
   {
-   "animation_id": "an.cns.13.0.0",
+   "animation_id": "an.cns.9.0.0",
+   "target_id": "micro-mem-plasma-membrane-transport/nav15",
+   "duration_ms": 1100,
+   "loop": false,
+   "easing": "ease_in_out",
+   "restore_on_cancel": true,
+   "verification_status": "CONCEPTUAL",
+   "notes": "교육용 표시. 실제 크기 변화·시간이 아니다.",
+   "animation_type": "material",
+   "keyframes": [
+    {
+     "time": 0,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 0.8,
+     "value": {
+      "highlight": true
+     }
+    },
+    {
+     "time": 1,
+     "value": {
+      "highlight": false
+     }
+    }
+   ]
+  },
+  {
+   "animation_id": "an.cns.10.0.0",
    "target_id": "micro-mol-acetylcholinesterase/molacetylcholinesteraseligands",
    "duration_ms": 1100,
    "loop": false,
@@ -406,7 +313,7 @@
    ]
   },
   {
-   "animation_id": "an.cns.14.0.0",
+   "animation_id": "an.cns.11.0.0",
    "target_id": "micro-fu-synapse/postsynaptic_membrane",
    "duration_ms": 1100,
    "loop": false,
@@ -437,7 +344,7 @@
    ]
   },
   {
-   "animation_id": "an.cns.15.0.0",
+   "animation_id": "an.cns.12.0.0",
    "target_id": "micro-fu-vessel-walls/arteryintima",
    "duration_ms": 1100,
    "loop": false,
@@ -524,7 +431,7 @@
   {
    "timeline_id": "tl.cns.4",
    "blocking": true,
-   "name_ko": "전신마취 세 요소",
+   "name_ko": "재흡수",
    "steps": [
     {
      "type": "parallel",
@@ -541,7 +448,7 @@
   {
    "timeline_id": "tl.cns.5",
    "blocking": true,
-   "name_ko": "propofol은 진통 작용이 없다",
+   "name_ko": "티라민이 분해되지 않는다",
    "steps": [
     {
      "type": "parallel",
@@ -558,7 +465,7 @@
   {
    "timeline_id": "tl.cns.6",
    "blocking": true,
-   "name_ko": "티라민이 분해되지 않는다",
+   "name_ko": "d2",
    "steps": [
     {
      "type": "parallel",
@@ -575,7 +482,7 @@
   {
    "timeline_id": "tl.cns.7",
    "blocking": true,
-   "name_ko": "재흡수",
+   "name_ko": "지연이상운동증",
    "steps": [
     {
      "type": "parallel",
@@ -592,7 +499,7 @@
   {
    "timeline_id": "tl.cns.8",
    "blocking": true,
-   "name_ko": "d2",
+   "name_ko": "말초 분해를 막아 뇌로",
    "steps": [
     {
      "type": "parallel",
@@ -609,7 +516,7 @@
   {
    "timeline_id": "tl.cns.9",
    "blocking": true,
-   "name_ko": "지연이상운동증",
+   "name_ko": "항뇌전증약 작용",
    "steps": [
     {
      "type": "parallel",
@@ -626,7 +533,7 @@
   {
    "timeline_id": "tl.cns.10",
    "blocking": true,
-   "name_ko": "무과립구증",
+   "name_ko": "항콜린 약물은 피한다",
    "steps": [
     {
      "type": "parallel",
@@ -643,7 +550,7 @@
   {
    "timeline_id": "tl.cns.11",
    "blocking": true,
-   "name_ko": "항뇌전증약 작용",
+   "name_ko": "호흡 억제",
    "steps": [
     {
      "type": "parallel",
@@ -660,57 +567,6 @@
   {
    "timeline_id": "tl.cns.12",
    "blocking": true,
-   "name_ko": "말초 분해를 막아 뇌로",
-   "steps": [
-    {
-     "type": "parallel",
-     "steps": [
-      {
-       "type": "animation",
-       "animation_id": "an.cns.12.0.0",
-       "wait": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "timeline_id": "tl.cns.13",
-   "blocking": true,
-   "name_ko": "항콜린 약물은 피한다",
-   "steps": [
-    {
-     "type": "parallel",
-     "steps": [
-      {
-       "type": "animation",
-       "animation_id": "an.cns.13.0.0",
-       "wait": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "timeline_id": "tl.cns.14",
-   "blocking": true,
-   "name_ko": "호흡 억제",
-   "steps": [
-    {
-     "type": "parallel",
-     "steps": [
-      {
-       "type": "animation",
-       "animation_id": "an.cns.14.0.0",
-       "wait": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "timeline_id": "tl.cns.15",
-   "blocking": true,
    "name_ko": "ACETAMINOPHEN",
    "steps": [
     {
@@ -718,7 +574,7 @@
      "steps": [
       {
        "type": "animation",
-       "animation_id": "an.cns.15.0.0",
+       "animation_id": "an.cns.12.0.0",
        "wait": true
       }
      ]

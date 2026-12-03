@@ -23,7 +23,7 @@
  },
  "mechanism_id": "rx.anticancer",
  "objectives": [
-  "세포주기와 성장분율로 항암제의 효과를 설명하고, 세포독성 약물·호르몬제·표적항암제·면역항암제의 작용 위치와 대표 독성을 연결한다."
+  "세포주기의 어느 단계·어느 분자를 겨누는지에서 출발해 암세포가 멈추는 길과 정상세포가 함께 다치는 까닭을 따라간다."
  ],
  "subjects": [
   "약리학",
@@ -43,7 +43,6 @@
   "R.P5 p16",
   "R.P5 p17",
   "R.P5 p18",
-  "R.P5 p19",
   "R.P5 p20",
   "R.P5 p21",
   "R.P5 p22",
@@ -58,9 +57,9 @@
   "R.P5 p5",
   "R.P5 p9"
  ],
- "verification_note": "학습 목표: 세포주기와 성장분율로 항암제의 효과를 설명하고, 세포독성 약물·호르몬제·표적항암제·면역항암제의 작용 위치와 대표 독성을 연결한다. 제한: 작용 위치와 대표 독성만 다루는 교육용 개념이다. 용량·주기·반응률은 계산하지 않는다. 세포·핵·세포골격·방광·심근·T세포 모형은 교육용 개념 모형이며 암세포 모형이 아니다. 치료 선택과 지침은 문제로 내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "verification_note": "학습 목표: 세포주기의 어느 단계·어느 분자를 겨누는지에서 출발해 암세포가 멈추는 길과 정상세포가 함께 다치는 까닭을 따라간다. 제한: 작용 위치와 대표 독성만 다루는 교육용 개념이다. 용량·주기·반응률은 계산하지 않는다. 세포·핵·세포골격·방광·심근·T세포 모형은 교육용 개념 모형이며 암세포 모형이 아니다. 치료 선택과 지침은 문제로 내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
  "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
- "source": "직접 작성. 대조 자료: R.P5 p16, R.P5 p17, R.P5 p18, R.P5 p19, R.P5 p20, R.P5 p21, R.P5 p22, R.P5 p23, R.P5 p24, R.P5 p27, R.P5 p28, R.P5 p29, R.P5 p30, R.P5 p32, R.P5 p4, R.P5 p5, R.P5 p9",
+ "source": "직접 작성. 대조 자료: R.P5 p16, R.P5 p17, R.P5 p18, R.P5 p20, R.P5 p21, R.P5 p22, R.P5 p23, R.P5 p24, R.P5 p27, R.P5 p28, R.P5 p29, R.P5 p30, R.P5 p32, R.P5 p4, R.P5 p5, R.P5 p9",
  "nodes": [
   {
    "node_id": "n.anticancer.1",
@@ -70,8 +69,8 @@
     "G1 > S > G2 > M",
     "세포주기 순서"
    ],
-   "prompt": "세포주기의 순서대로 누르세요.",
-   "reason_prompt": "한 유사분열에서 다음 유사분열까지 세포가 거치는 단계는?",
+   "prompt": "[세포주기 1/3] 세포주기의 순서대로 누르세요.",
+   "reason_prompt": "[세포주기 1/3] 한 유사분열에서 다음 유사분열까지 세포가 거치는 단계는?",
    "explanation": "세포주기는 G1 → S(DNA 복제) → G2 → M(유사분열)으로 돈다. G0는 주기를 쉬는 단계다.",
    "hint": "G1부터",
    "anatomical_id": "org.cell_overview.chromatin",
@@ -122,8 +121,8 @@
     "성장분율이 높은 암(예: 급성 림프구 백혈병)",
     "성장분율이 높은 암"
    ],
-   "prompt": "[비교] 세포독성 항암제에 더 잘 반응하는 경우는?",
-   "reason_prompt": "[비교] 증식세포가 많고 G0 세포가 적은 조직의 화학요법 반응은?",
+   "prompt": "[세포주기 2/3 · 비교] 세포독성 항암제에 더 잘 반응하는 경우는?",
+   "reason_prompt": "[세포주기 2/3 · 비교] 증식세포가 많고 G0 세포가 적은 조직의 화학요법 반응은?",
    "explanation": "세포독성 약물은 주로 DNA 합성이나 분열을 막으므로 성장분율이 높은 조직에 훨씬 독하다. 급성 림프구 백혈병처럼 성장분율이 높은 암은 잘 반응하고, 유방·폐·결장 같은 고형 종양은 반응이 좋지 않다.",
    "hint": "분열하는 세포가 많다",
    "anatomical_id": "org.nucleus.euchromatin",
@@ -172,8 +171,8 @@
     "휴지기",
     "g zero"
    ],
-   "prompt": "세포주기 특이 약물의 공격을 비교적 피해 재발·내성의 근거가 되는 \"안전지대\" 단계는?",
-   "reason_prompt": "분열을 쉬고 있어 세포독성 약이 잘 듣지 않는 단계는?",
+   "prompt": "[세포주기 3/3] 세포주기 특이 약물의 공격을 비교적 피해 재발·내성의 근거가 되는 \"안전지대\" 단계는?",
+   "reason_prompt": "[세포주기 3/3] 분열을 쉬고 있어 세포독성 약이 잘 듣지 않는 단계는?",
    "explanation": "G0(휴지기) 세포는 주기를 돌지 않아 주기 특이 약물을 피한다. 그래서 재발과 내성의 이론적 근거가 된다.",
    "hint": "G...",
    "anatomical_id": "org.nucleus.heterochromatin",
@@ -197,8 +196,8 @@
    "accepted_answers": [
     "S기"
    ],
-   "prompt": "5-FU 같은 대사길항제가 주로 겨누는 세포주기 단계는?",
-   "reason_prompt": "DNA를 복제하는, 대사길항제의 표적 단계는?",
+   "prompt": "[대사길항제 1/2] 5-FU 같은 대사길항제가 주로 겨누는 세포주기 단계는?",
+   "reason_prompt": "[대사길항제 1/2] DNA를 복제하는, 대사길항제의 표적 단계는?",
    "explanation": "대사길항제는 S기(DNA 복제)를, 유사분열 억제제는 M기를 겨눈다. 알킬화제와 대부분의 항종양 항생제는 단계 비특이적이다.",
    "hint": "복제",
    "anatomical_id": "org.nucleus.euchromatin",
@@ -245,18 +244,72 @@
   },
   {
    "node_id": "n.anticancer.5",
+   "name_ko": "thymidylate 합성 억제",
+   "name_en": "thymidylate 합성 억제",
+   "accepted_answers": [
+    "thymidylate 합성 효소 억제",
+    "thymidylate 합성 억제"
+   ],
+   "prompt": "[대사길항제 2/2] 5-FU가 활성형으로 바뀐 뒤 DNA 합성을 막는 방법은?",
+   "reason_prompt": "[대사길항제 2/2] uracil 유도체 항암제가 억제하는 효소의 결과는?",
+   "explanation": "5-FU는 활성형(FdUMP)으로 바뀌어 thymidylate 합성 효소를 억제해 thymidylate 생성을 막는다. 골수억압과 구강·위장 궤양이 흔한 용량 제한 독성이라 구내염·설사가 생기면 바로 중단한다.",
+   "hint": "T를 못 만든다",
+   "anatomical_id": "org.cell_overview.chromatin",
+   "checkpoint_id": "cp.anticancer.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P5 p20",
+     "R.P5 p21"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "5-FU"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "choice",
+    "choices": [
+     {
+      "text": "thymidylate 합성 효소 억제",
+      "correct": true,
+      "why": "dUMP → dTMP를 막는다."
+     },
+     {
+      "text": "DNA 사이에 끼어들어 topoisomerase II 억제",
+      "correct": false,
+      "why": "doxorubicin의 작용이다."
+     },
+     {
+      "text": "구아닌에 교차 결합",
+      "correct": false,
+      "why": "알킬화제의 작용이다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.anticancer.6",
    "name_ko": "DNA 교차 결합",
    "name_en": "DNA 교차 결합",
    "accepted_answers": [
     "DNA에 공유 결합해 교차 결합을 만든다",
     "DNA 교차 결합"
    ],
-   "prompt": "알킬화제가 DNA 복제를 막는 방법은?",
-   "reason_prompt": "구아닌의 질소와 공유 결합을 만드는 항암제가 DNA에 남기는 변화는?",
+   "prompt": "[알킬화제 1/2] 알킬화제가 DNA 복제를 막는 방법은?",
+   "reason_prompt": "[알킬화제 1/2] 구아닌의 질소와 공유 결합을 만드는 항암제가 DNA에 남기는 변화는?",
    "explanation": "알킬화제는 구아닌의 질소와 공유 결합해 잘못된 코드, 가닥 끊김을 만들고, 반응 부위가 둘이면 교차 결합을 만들어 복제를 막는다. 주기 어디서나 일어나지만 빨리 분열하는 세포에 더 독하다.",
    "hint": "두 손으로 묶는다",
    "anatomical_id": "org.nucleus.euchromatin",
-   "checkpoint_id": "cp.anticancer.5",
+   "checkpoint_id": "cp.anticancer.6",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -297,19 +350,19 @@
    }
   },
   {
-   "node_id": "n.anticancer.6",
+   "node_id": "n.anticancer.7",
    "name_ko": "cyclophosphamide 방광염 예방",
    "name_en": "cyclophosphamide 방광염 예방",
    "accepted_answers": [
     "충분한 수화 유지 | 고용량이면 mesna 투여",
     "cyclophosphamide 방광염 예방"
    ],
-   "prompt": "cyclophosphamide의 급성 출혈성 방광염을 막는 방법을 모두 고르세요.",
-   "reason_prompt": "대사산물이 방광 점막을 자극해 생기는 독성을 줄이는 간호는?",
+   "prompt": "[알킬화제 2/2] cyclophosphamide의 급성 출혈성 방광염을 막는 방법을 모두 고르세요.",
+   "reason_prompt": "[알킬화제 2/2] 대사산물이 방광 점막을 자극해 생기는 독성을 줄이는 간호는?",
    "explanation": "cyclophosphamide는 간에서 활성화되는 전구약물이다. 대사산물이 방광 점막을 자극해 출혈성 방광염을 일으킬 수 있어 수분을 충분히 유지하고, 고용량이면 mesna를 함께 준다. 주된 용량 제한 독성은 골수억압이다.",
    "hint": "물과 보호제",
    "anatomical_id": "fu.bladder_section.mucosa",
-   "checkpoint_id": "cp.anticancer.6",
+   "checkpoint_id": "cp.anticancer.7",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -356,25 +409,24 @@
    }
   },
   {
-   "node_id": "n.anticancer.7",
-   "name_ko": "백금 화합물 독성 짝",
-   "name_en": "백금 화합물 독성 짝",
+   "node_id": "n.anticancer.8",
+   "name_ko": "미세관을 안정시켜 분열을 막는다",
+   "name_en": "미세관을 안정시켜 분열을 막는다",
    "accepted_answers": [
-    "cisplatin-신장 손상, carboplatin-골수억압, oxaliplatin-말초 신경병증",
-    "백금 화합물 독성 짝"
+    "미세관을 안정시켜 분열을 막는다"
    ],
-   "prompt": "[비교] 백금 화합물과 주요 용량 제한 독성의 짝으로 맞는 것은?",
-   "reason_prompt": "[비교] cisplatin·carboplatin·oxaliplatin의 대표 독성은?",
-   "explanation": "cisplatin은 신장 손상, carboplatin은 골수억압, oxaliplatin은 말초 감각 신경병증이 주요 용량 제한 독성이다. 셋 다 정맥으로 준다.",
-   "hint": "시스-신장",
-   "anatomical_id": "org.nucleus.euchromatin",
-   "checkpoint_id": "cp.anticancer.7",
+   "prompt": "[M기 약물 1/1] paclitaxel이 M기에서 세포 분열을 막는 방법은?",
+   "reason_prompt": "[M기 약물 1/1] taxane 계열이 미세관에 일으키는 변화는?",
+   "explanation": "paclitaxel은 G2 말기와 M기에 안정된 미세관 다발을 만들게 해 방추사가 제대로 움직이지 못하게 하고, 분열을 막아 세포자멸을 일으킨다. 미세관은 신경축삭 수송에도 쓰여 유사분열 억제제는 말초신경병증을 일으킬 수 있다.",
+   "hint": "굳혀 버린다",
+   "anatomical_id": "org.cell_overview.microtubules",
+   "checkpoint_id": "cp.anticancer.8",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
     "status": "MATCH",
     "refs": [
-     "R.P5 p19",
+     "R.P5 p23",
      "R.P5 p24"
     ],
     "unconfirmed": [],
@@ -384,61 +436,7 @@
     {
      "type": "set_variable",
      "var": "drug",
-     "value": "백금 화합물"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "compare",
-    "choices": [
-     {
-      "text": "cisplatin-신장 손상, carboplatin-골수억압, oxaliplatin-말초 신경병증",
-      "correct": true,
-      "why": "자료와 같다."
-     },
-     {
-      "text": "cisplatin-골수억압, carboplatin-신장 손상, oxaliplatin-심독성",
-      "correct": false,
-      "why": "짝이 바뀌었다."
-     },
-     {
-      "text": "셋 다 출혈성 방광염",
-      "correct": false,
-      "why": "cyclophosphamide의 독성이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.anticancer.8",
-   "name_ko": "thymidylate 합성 억제",
-   "name_en": "thymidylate 합성 억제",
-   "accepted_answers": [
-    "thymidylate 합성 효소 억제",
-    "thymidylate 합성 억제"
-   ],
-   "prompt": "5-FU가 활성형으로 바뀐 뒤 DNA 합성을 막는 방법은?",
-   "reason_prompt": "uracil 유도체 항암제가 억제하는 효소의 결과는?",
-   "explanation": "5-FU는 활성형(FdUMP)으로 바뀌어 thymidylate 합성 효소를 억제해 thymidylate 생성을 막는다. 골수억압과 구강·위장 궤양이 흔한 용량 제한 독성이라 구내염·설사가 생기면 바로 중단한다.",
-   "hint": "T를 못 만든다",
-   "anatomical_id": "org.cell_overview.chromatin",
-   "checkpoint_id": "cp.anticancer.8",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P5 p20",
-     "R.P5 p21"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "5-FU"
+     "value": "paclitaxel"
     }
    ],
    "question": {
@@ -446,17 +444,17 @@
     "kind": "choice",
     "choices": [
      {
-      "text": "thymidylate 합성 효소 억제",
+      "text": "미세관을 안정시켜 분열을 막는다",
       "correct": true,
-      "why": "dUMP → dTMP를 막는다."
+      "why": "taxane의 작용이다."
      },
      {
-      "text": "DNA 사이에 끼어들어 topoisomerase II 억제",
+      "text": "미세관을 모두 녹인다",
       "correct": false,
-      "why": "doxorubicin의 작용이다."
+      "why": "반대 방향이다."
      },
      {
-      "text": "구아닌에 교차 결합",
+      "text": "DNA를 교차 결합한다",
       "correct": false,
       "why": "알킬화제의 작용이다."
      }
@@ -471,8 +469,8 @@
     "누적 용량에 따른 심근독성",
     "심근독성"
    ],
-   "prompt": "doxorubicin을 누적해서 쓸 때 특히 살펴야 하는 독성은?",
-   "reason_prompt": "anthracycline 계열의 자유라디칼이 심근세포에 쌓여 생기는 독성은?",
+   "prompt": "[세포독성의 대가 1/1] doxorubicin을 누적해서 쓸 때 특히 살펴야 하는 독성은?",
+   "reason_prompt": "[세포독성의 대가 1/1] anthracycline 계열의 자유라디칼이 심근세포에 쌓여 생기는 독성은?",
    "explanation": "doxorubicin은 DNA 사이에 끼어들고 topoisomerase II를 억제한다. 모든 anthracycline은 골수억압과 함께 누적 용량에 따른 심근독성(심부전)을 일으킬 수 있다.",
    "hint": "심장",
    "anatomical_id": "tis.cardiac_muscle.capillaries",
@@ -519,71 +517,18 @@
   },
   {
    "node_id": "n.anticancer.10",
-   "name_ko": "미세관을 안정시켜 분열을 막는다",
-   "name_en": "미세관을 안정시켜 분열을 막는다",
-   "accepted_answers": [
-    "미세관을 안정시켜 분열을 막는다"
-   ],
-   "prompt": "paclitaxel이 M기에서 세포 분열을 막는 방법은?",
-   "reason_prompt": "taxane 계열이 미세관에 일으키는 변화는?",
-   "explanation": "paclitaxel은 G2 말기와 M기에 안정된 미세관 다발을 만들게 해 방추사가 제대로 움직이지 못하게 하고, 분열을 막아 세포자멸을 일으킨다. 미세관은 신경축삭 수송에도 쓰여 유사분열 억제제는 말초신경병증을 일으킬 수 있다.",
-   "hint": "굳혀 버린다",
-   "anatomical_id": "org.cell_overview.microtubules",
-   "checkpoint_id": "cp.anticancer.10",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P5 p23",
-     "R.P5 p24"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "paclitaxel"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "choice",
-    "choices": [
-     {
-      "text": "미세관을 안정시켜 분열을 막는다",
-      "correct": true,
-      "why": "taxane의 작용이다."
-     },
-     {
-      "text": "미세관을 모두 녹인다",
-      "correct": false,
-      "why": "반대 방향이다."
-     },
-     {
-      "text": "DNA를 교차 결합한다",
-      "correct": false,
-      "why": "알킬화제의 작용이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.anticancer.11",
    "name_ko": "병용 약물 선택",
    "name_en": "병용 약물 선택",
    "accepted_answers": [
     "각 약이 혼자서도 효과가 있다 | 작용 기전이 서로 다르다 | 공통된 독성이 적다",
     "병용 약물 선택"
    ],
-   "prompt": "병용화학요법에서 약을 고르는 기준을 모두 고르세요.",
-   "reason_prompt": "단일 약물보다 병용이 나은 까닭에 맞게 약을 고르는 원칙은?",
+   "prompt": "[병용 1/1] 병용화학요법에서 약을 고르는 기준을 모두 고르세요.",
+   "reason_prompt": "[병용 1/1] 단일 약물보다 병용이 나은 까닭에 맞게 약을 고르는 원칙은?",
    "explanation": "각 약은 혼자서도 효과가 있어야 하고, 작용 기전이 달라야 하며, 공통된 독성이 적어야 한다. 그래서 내성을 억제하고 암세포 사멸을 늘리며 정상세포 손상을 줄인다.",
    "hint": "효과·기전·독성",
    "anatomical_id": "org.cell_overview.plasma_membrane",
-   "checkpoint_id": "cp.anticancer.11",
+   "checkpoint_id": "cp.anticancer.10",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -623,19 +568,19 @@
    }
   },
   {
-   "node_id": "n.anticancer.12",
+   "node_id": "n.anticancer.11",
    "name_ko": "에스트로겐 수용체 차단",
    "name_en": "에스트로겐 수용체 차단",
    "accepted_answers": [
     "에스트로겐 수용체(ER) 차단",
     "에스트로겐 수용체 차단"
    ],
-   "prompt": "tamoxifen이 유방암 세포의 증식을 늦추는 방법은?",
-   "reason_prompt": "ER 양성일 때 효과가 있는 항에스트로겐제의 작용은?",
+   "prompt": "[세포 밖 신호 1/2] tamoxifen이 유방암 세포의 증식을 늦추는 방법은?",
+   "reason_prompt": "[세포 밖 신호 1/2] ER 양성일 때 효과가 있는 항에스트로겐제의 작용은?",
    "explanation": "tamoxifen은 유방암 세포의 에스트로겐 수용체(ER)를 막아 estradiol에 의한 활성화를 방지한다. ER 양성일 때 효과적이다. 다른 조직에서는 ER을 활성화해 자궁내막암·혈전 위험이 늘 수 있다.",
    "hint": "ER",
    "anatomical_id": "org.nucleus.inner_nuclear_membrane",
-   "checkpoint_id": "cp.anticancer.12",
+   "checkpoint_id": "cp.anticancer.11",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -677,18 +622,18 @@
    }
   },
   {
-   "node_id": "n.anticancer.13",
+   "node_id": "n.anticancer.12",
    "name_ko": "세포 표면 수용체에 결합한다",
    "name_en": "세포 표면 수용체에 결합한다",
    "accepted_answers": [
     "세포 표면 수용체에 결합한다"
    ],
-   "prompt": "[비교] trastuzumab 같은 단클론항체(-mab)가 신호전달을 막는 위치는?",
-   "reason_prompt": "[비교] 티로신키나제 억제제(TKI)와 달리 단클론항체가 작용하는 곳은?",
+   "prompt": "[세포 밖 신호 2/2 · 비교] trastuzumab 같은 단클론항체(-mab)가 신호전달을 막는 위치는?",
+   "reason_prompt": "[세포 밖 신호 2/2 · 비교] 티로신키나제 억제제(TKI)와 달리 단클론항체가 작용하는 곳은?",
    "explanation": "단클론항체는 분자가 커서 세포 안에 잘 들어가지 못해 세포 표면 수용체나 리간드에 붙어 신호의 시작점을 막는다(trastuzumab-HER2). TKI는 세포 안에서 효소의 활성 부위를 막는다. trastuzumab은 심독성을 일으킬 수 있다.",
    "hint": "크다",
    "anatomical_id": "org.cell_overview.plasma_membrane",
-   "checkpoint_id": "cp.anticancer.13",
+   "checkpoint_id": "cp.anticancer.12",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -730,19 +675,19 @@
    }
   },
   {
-   "node_id": "n.anticancer.14",
+   "node_id": "n.anticancer.13",
    "name_ko": "T세포의 브레이크를 푼다",
    "name_en": "T세포의 브레이크를 푼다",
    "accepted_answers": [
     "T세포의 브레이크를 풀어 공격하게 한다",
     "T세포의 브레이크를 푼다"
    ],
-   "prompt": "pembrolizumab(항PD-1 항체)이 암을 공격하게 하는 방법은?",
-   "reason_prompt": "면역관문억제제가 PD-1/PD-L1 결합을 막으면 일어나는 일은?",
+   "prompt": "[면역 1/1] pembrolizumab(항PD-1 항체)이 암을 공격하게 하는 방법은?",
+   "reason_prompt": "[면역 1/1] 면역관문억제제가 PD-1/PD-L1 결합을 막으면 일어나는 일은?",
    "explanation": "암세포의 PD-L1이 T세포의 PD-1에 붙으면 T세포가 억제된다. pembrolizumab은 이 결합을 막아 T세포의 항종양 활성을 되살린다. 암세포를 직접 죽이는 것이 아니라 면역계가 공격하도록 돕는다.",
    "hint": "브레이크",
    "anatomical_id": "cell.t_lymphocyte.membrane",
-   "checkpoint_id": "cp.anticancer.14",
+   "checkpoint_id": "cp.anticancer.13",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -891,19 +836,10 @@
    "checkpoint_id": "cp.anticancer.13",
    "duration": 1500,
    "timeline_id": "tl.anticancer.13"
-  },
-  {
-   "edge_id": "e.anticancer.13",
-   "source_node": "n.anticancer.13",
-   "target_node": "n.anticancer.14",
-   "path_id": "p.anticancer.13",
-   "checkpoint_id": "cp.anticancer.14",
-   "duration": 1500,
-   "timeline_id": "tl.anticancer.14"
   }
  ],
  "complete": {
-  "node": "n.anticancer.14"
+  "node": "n.anticancer.13"
  },
  "generator": "tools/content/make_flow_lessons.py"
 }

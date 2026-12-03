@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import flow_lessons_src as SRC  # noqa: E402
 import flow_lessons_06 as SRC06  # noqa: E402
+import flow_lessons_rx as SRCRX  # noqa: E402  (약리 단원: 기전 사슬, STEP 08-R4)
 from event_map import compile_scene_event  # noqa: E402
 
 MIC = os.path.join(ROOT, 'content', 'anatomy', 'micro', 'scenes')
@@ -28,7 +29,7 @@ errors = []
 reg = lambda o: o['asset_id'] + '/' + o['node'].lower()
 
 
-LESSONS = SRC.LESSONS + SRC06.LESSONS
+LESSONS = SRC.LESSONS + [L for L in SRC06.LESSONS if not L['id'].startswith('rx.')] + SRCRX.LESSONS
 
 
 def question_answer(q):

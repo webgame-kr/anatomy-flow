@@ -12,7 +12,7 @@
  "paths": [
   {
    "path_id": "p.cardiovascular.1",
-   "name_ko": "심부전 보상 반응 → 감소",
+   "name_ko": "심부전 보상 반응 → na/k-atpase",
    "curve_type": "catmull_rom",
    "points": [
     {
@@ -26,11 +26,11 @@
     },
     {
      "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/veinmedia",
+     "object_id": "micro-mem-plasma-membrane-transport/na_k_atpase",
      "position": [
-      0.0,
-      0.0,
-      -2.1945
+      -7.0,
+      0.75,
+      -0.0
      ]
     }
    ],
@@ -48,7 +48,7 @@
      "checkpoint_id": "cp.cardiovascular.2",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "감소",
+     "label": "na/k-atpase",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -64,25 +64,25 @@
   },
   {
    "path_id": "p.cardiovascular.2",
-   "name_ko": "감소 → 약 없는 시간이 내성을 막는다",
+   "name_ko": "na/k-atpase → 증가",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/veinmedia",
+     "object_id": "micro-mem-plasma-membrane-transport/na_k_atpase",
      "position": [
-      0.0,
-      0.0,
-      -2.1945
+      -7.0,
+      0.75,
+      -0.0
      ]
     },
     {
      "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/veinintima",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
      "position": [
       0.0,
-      0.0,
-      -2.2365
+      0.15,
+      0.0958
      ]
     }
    ],
@@ -92,7 +92,7 @@
      "checkpoint_id": "cp.cardiovascular.3",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "약 없는 시간이 내성을 막는다",
+     "label": "증가",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -108,104 +108,16 @@
   },
   {
    "path_id": "p.cardiovascular.3",
-   "name_ko": "약 없는 시간이 내성을 막는다 → PDE5 억제제와 함께 먹는다",
+   "name_ko": "증가 → 증가",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/veinintima",
+     "object_id": "micro-tis-cardiac-muscle/capillaries",
      "position": [
       0.0,
-      0.0,
-      -2.2365
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/arteriolemedia",
-     "position": [
-      0.0,
-      0.0,
-      1.7537
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.cardiovascular.4",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "PDE5 억제제와 함께 먹는다",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.cardiovascular.4"
-    }
-   ]
-  },
-  {
-   "path_id": "p.cardiovascular.4",
-   "name_ko": "PDE5 억제제와 함께 먹는다 → na/k-atpase",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/arteriolemedia",
-     "position": [
-      0.0,
-      0.0,
-      1.7537
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-mem-plasma-membrane-transport/na_k_atpase",
-     "position": [
-      -7.0,
-      0.75,
-      -0.0
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
-     "checkpoint_id": "cp.cardiovascular.5",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "na/k-atpase",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.cardiovascular.5"
-    }
-   ]
-  },
-  {
-   "path_id": "p.cardiovascular.5",
-   "name_ko": "na/k-atpase → 증가",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-mem-plasma-membrane-transport/na_k_atpase",
-     "position": [
-      -7.0,
-      0.75,
-      -0.0
+      0.15,
+      0.0958
      ]
     },
     {
@@ -221,7 +133,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.cardiovascular.6",
+     "checkpoint_id": "cp.cardiovascular.4",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "증가",
@@ -234,12 +146,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.cardiovascular.6"
+     "to": "p.cardiovascular.4"
     }
    ]
   },
   {
-   "path_id": "p.cardiovascular.6",
+   "path_id": "p.cardiovascular.4",
    "name_ko": "증가 → 급성 악화 때 고용량으로 시작",
    "curve_type": "catmull_rom",
    "points": [
@@ -265,7 +177,7 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.cardiovascular.7",
+     "checkpoint_id": "cp.cardiovascular.5",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "급성 악화 때 고용량으로 시작",
@@ -278,12 +190,12 @@
    "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
    "links": [
     {
-     "to": "p.cardiovascular.7"
+     "to": "p.cardiovascular.5"
     }
    ]
   },
   {
-   "path_id": "p.cardiovascular.7",
+   "path_id": "p.cardiovascular.5",
    "name_ko": "급성 악화 때 고용량으로 시작 → ANP가 늘어 나트륨 배설",
    "curve_type": "catmull_rom",
    "points": [
@@ -309,10 +221,98 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.cardiovascular.8",
+     "checkpoint_id": "cp.cardiovascular.6",
      "path_progress": 1,
      "stop_on_arrival": true,
      "label": "ANP가 늘어 나트륨 배설",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cardiovascular.6"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cardiovascular.6",
+   "name_ko": "ANP가 늘어 나트륨 배설 → 감소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/arterioleintima",
+     "position": [
+      0.0,
+      0.0,
+      1.7285
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/veinmedia",
+     "position": [
+      0.0,
+      0.0,
+      -2.1945
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cardiovascular.7",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "감소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cardiovascular.7"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cardiovascular.7",
+   "name_ko": "감소 → 약 없는 시간이 내성을 막는다",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/veinmedia",
+     "position": [
+      0.0,
+      0.0,
+      -2.1945
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/veinintima",
+     "position": [
+      0.0,
+      0.0,
+      -2.2365
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cardiovascular.8",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "약 없는 시간이 내성을 막는다",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -328,25 +328,25 @@
   },
   {
    "path_id": "p.cardiovascular.8",
-   "name_ko": "ANP가 늘어 나트륨 배설 → hmg-coa 환원효소",
+   "name_ko": "약 없는 시간이 내성을 막는다 → PDE5 억제제와 함께 먹는다",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-fu-vessel-walls/arterioleintima",
+     "object_id": "micro-fu-vessel-walls/veinintima",
      "position": [
       0.0,
       0.0,
-      1.7285
+      -2.2365
      ]
     },
     {
      "space": "object_local",
-     "object_id": "micro-fu-hepatic-lobule/hepatic_sinusoids",
+     "object_id": "micro-fu-vessel-walls/arteriolemedia",
      "position": [
       0.0,
-      -0.0,
-      1.0967
+      0.0,
+      1.7537
      ]
     }
    ],
@@ -356,7 +356,7 @@
      "checkpoint_id": "cp.cardiovascular.9",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "hmg-coa 환원효소",
+     "label": "PDE5 억제제와 함께 먹는다",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -372,6 +372,50 @@
   },
   {
    "path_id": "p.cardiovascular.9",
+   "name_ko": "PDE5 억제제와 함께 먹는다 → hmg-coa 환원효소",
+   "curve_type": "catmull_rom",
+   "points": [
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-vessel-walls/arteriolemedia",
+     "position": [
+      0.0,
+      0.0,
+      1.7537
+     ]
+    },
+    {
+     "space": "object_local",
+     "object_id": "micro-fu-hepatic-lobule/hepatic_sinusoids",
+     "position": [
+      0.0,
+      -0.0,
+      1.0967
+     ]
+    }
+   ],
+   "default_speed": 0.5,
+   "checkpoints": [
+    {
+     "checkpoint_id": "cp.cardiovascular.10",
+     "path_progress": 1,
+     "stop_on_arrival": true,
+     "label": "hmg-coa 환원효소",
+     "event_ids": [],
+     "verification_status": "CONCEPTUAL"
+    }
+   ],
+   "verification_status": "CONCEPTUAL",
+   "method": "anchors (교육용 순서선)",
+   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
+   "links": [
+    {
+     "to": "p.cardiovascular.10"
+    }
+   ]
+  },
+  {
+   "path_id": "p.cardiovascular.10",
    "name_ko": "hmg-coa 환원효소 → LDL 수용체 증가",
    "curve_type": "catmull_rom",
    "points": [
@@ -397,54 +441,10 @@
    "default_speed": 0.5,
    "checkpoints": [
     {
-     "checkpoint_id": "cp.cardiovascular.10",
-     "path_progress": 1,
-     "stop_on_arrival": true,
-     "label": "LDL 수용체 증가",
-     "event_ids": [],
-     "verification_status": "CONCEPTUAL"
-    }
-   ],
-   "verification_status": "CONCEPTUAL",
-   "method": "anchors (교육용 순서선)",
-   "notes": "모형 사이를 잇는 교육용 이동선. 해부학적 통로의 중심선이 아니다.",
-   "links": [
-    {
-     "to": "p.cardiovascular.10"
-    }
-   ]
-  },
-  {
-   "path_id": "p.cardiovascular.10",
-   "name_ko": "LDL 수용체 증가 → 크레아틴 키나아제",
-   "curve_type": "catmull_rom",
-   "points": [
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-hepatic-lobule/central_vein",
-     "position": [
-      0.0,
-      0.0,
-      0.0817
-     ]
-    },
-    {
-     "space": "object_local",
-     "object_id": "micro-fu-hepatic-lobule/interlobular_veins",
-     "position": [
-      0.0,
-      0.0,
-      1.071
-     ]
-    }
-   ],
-   "default_speed": 0.5,
-   "checkpoints": [
-    {
      "checkpoint_id": "cp.cardiovascular.11",
      "path_progress": 1,
      "stop_on_arrival": true,
-     "label": "크레아틴 키나아제",
+     "label": "LDL 수용체 증가",
      "event_ids": [],
      "verification_status": "CONCEPTUAL"
     }
@@ -460,16 +460,16 @@
   },
   {
    "path_id": "p.cardiovascular.11",
-   "name_ko": "크레아틴 키나아제 → 항혈소판제",
+   "name_ko": "LDL 수용체 증가 → 항혈소판제",
    "curve_type": "catmull_rom",
    "points": [
     {
      "space": "object_local",
-     "object_id": "micro-fu-hepatic-lobule/interlobular_veins",
+     "object_id": "micro-fu-hepatic-lobule/central_vein",
      "position": [
       0.0,
       0.0,
-      1.071
+      0.0817
      ]
     },
     {

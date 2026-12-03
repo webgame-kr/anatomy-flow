@@ -23,7 +23,7 @@
  },
  "mechanism_id": "rx.cns",
  "objectives": [
-  "마취제·항우울제·항정신병약·항뇌전증약·파킨슨·알츠하이머 약·진통제가 어느 통로·수용체·효소에 작용해 효과와 부작용을 내는지 설명한다."
+  "약이 막거나 늘리는 자리(통로·수용체·재흡수·분해·혈액뇌장벽)에서 출발해 신경 신호가 어떻게 바뀌고 어떤 효과와 위험이 생기는지 따라간다."
  ],
  "subjects": [
   "약리학",
@@ -38,9 +38,6 @@
   "mol.acetylcholinesterase"
  ],
  "evidence_refs": [
-  "R.P2 p15",
-  "R.P2 p18",
-  "R.P2 p25",
   "R.P2 p26",
   "R.P2 p27",
   "R.P2 p29",
@@ -50,7 +47,6 @@
   "R.P2 p41",
   "R.P2 p43",
   "R.P2 p44",
-  "R.P2 p45",
   "R.P2 p46",
   "R.P3 p10",
   "R.P3 p13",
@@ -64,9 +60,9 @@
   "R.P3 p9",
   "R.P7 p3"
  ],
- "verification_note": "학습 목표: 마취제·항우울제·항정신병약·항뇌전증약·파킨슨·알츠하이머 약·진통제가 어느 통로·수용체·효소에 작용해 효과와 부작용을 내는지 설명한다. 제한: 작용 부위와 방향만 다루는 교육용 개념이다. 용량·혈중 농도를 계산하지 않는다. 시냅스·혈관벽·혈액뇌장벽·세포막은 교육용 개념 모형이고, GABA-A·도파민·아편유사제 수용체 분자 모형은 아직 없어 시냅스 모형의 수용체 자리로 대신 보여 준다. 약물 선택 순위는 문제로 내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "verification_note": "학습 목표: 약이 막거나 늘리는 자리(통로·수용체·재흡수·분해·혈액뇌장벽)에서 출발해 신경 신호가 어떻게 바뀌고 어떤 효과와 위험이 생기는지 따라간다. 제한: 작용 부위와 방향만 다루는 교육용 개념이다. 용량·혈중 농도를 계산하지 않는다. 시냅스·혈관벽·혈액뇌장벽·세포막은 교육용 개념 모형이고, GABA-A·도파민·아편유사제 수용체 분자 모형은 아직 없어 시냅스 모형의 수용체 자리로 대신 보여 준다. 약물 선택 순위는 문제로 내지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
  "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
- "source": "직접 작성. 대조 자료: R.P2 p15, R.P2 p18, R.P2 p25, R.P2 p26, R.P2 p27, R.P2 p29, R.P2 p32, R.P2 p34, R.P2 p35, R.P2 p41, R.P2 p43, R.P2 p44, R.P2 p45, R.P2 p46, R.P3 p10, R.P3 p13, R.P3 p23, R.P3 p31, R.P3 p37, R.P3 p40, R.P3 p44, R.P3 p46, R.P3 p47, R.P3 p9, R.P7 p3",
+ "source": "직접 작성. 대조 자료: R.P2 p26, R.P2 p27, R.P2 p29, R.P2 p32, R.P2 p34, R.P2 p35, R.P2 p41, R.P2 p43, R.P2 p44, R.P2 p46, R.P3 p10, R.P3 p13, R.P3 p23, R.P3 p31, R.P3 p37, R.P3 p40, R.P3 p44, R.P3 p46, R.P3 p47, R.P3 p9, R.P7 p3",
  "nodes": [
   {
    "node_id": "n.cns.1",
@@ -82,8 +78,8 @@
     "sodium channel",
     "nav"
    ],
-   "prompt": "국소마취제가 축삭 막에서 막아 신경 전도를 멈추게 하는 통로는?",
-   "reason_prompt": "국소마취제가 막아 활동전위가 퍼지지 못하게 하는 이온 통로는?",
+   "prompt": "[국소마취제 1/3] 국소마취제가 축삭 막에서 막아 신경 전도를 멈추게 하는 통로는?",
+   "reason_prompt": "[국소마취제 1/3] 국소마취제가 막아 활동전위가 퍼지지 못하게 하는 이온 통로는?",
    "explanation": "국소마취제는 축삭 막의 나트륨 통로를 막아 Na⁺ 유입을 차단한다. 그래서 그 부위의 감각과 운동 전도가 가역적으로 멈춘다.",
    "hint": "활동전위의 시작 이온",
    "anatomical_id": "mem.plasma_membrane_transport.nav15",
@@ -127,8 +123,8 @@
     "통증 > 냉기 > 온기 > 접촉 > 압각",
     "감각 소실 순서"
    ],
-   "prompt": "국소마취제로 감각이 없어지는 순서대로 누르세요.",
-   "reason_prompt": "국소마취 때 가장 먼저 사라지는 감각부터 순서대로?",
+   "prompt": "[국소마취제 2/3 · 다음 결과] 이 통로가 막혀 감각이 없어지는 순서대로 누르세요.",
+   "reason_prompt": "[국소마취제 2/3] 국소마취 때 가장 먼저 사라지는 감각부터 순서대로?",
    "explanation": "통증이 가장 먼저 사라지고, 냉기·온기·접촉·압각 순서로 이어진다. 운동신경 전도도 막힐 수 있다.",
    "hint": "아픈 것부터",
    "anatomical_id": "mem.plasma_membrane_transport.nav15",
@@ -171,8 +167,8 @@
     "국소 혈류를 줄여 흡수를 늦춘다(작용 연장·독성 감소)",
     "흡수를 늦춰 오래·안전하게"
    ],
-   "prompt": "[원인 추론] 국소마취제에 epinephrine을 섞어 주는 까닭은?",
-   "reason_prompt": "[원인 추론] 혈관 수축제가 국소마취 부위의 혈류를 줄이면 생기는 이점은?",
+   "prompt": "[국소마취제 3/3 · 원인 추론] 국소마취제에 epinephrine을 섞어 주는 까닭은?",
+   "reason_prompt": "[국소마취제 3/3 · 원인 추론] 혈관 수축제가 국소마취 부위의 혈류를 줄이면 생기는 이점은?",
    "explanation": "혈관 수축으로 그 부위 혈류가 줄어 마취제가 전신으로 흡수되는 속도가 늦어진다. 마취가 오래가고 전신 독성 위험이 줄어든다.",
    "hint": "혈류가 마취의 끝을 정한다",
    "anatomical_id": "fu.vessel_walls.arteriole_media",
@@ -219,178 +215,18 @@
   },
   {
    "node_id": "n.cns.4",
-   "name_ko": "전신마취 세 요소",
-   "name_en": "전신마취 세 요소",
-   "accepted_answers": [
-    "진정(의식 소실) | 진통 | 근육 이완",
-    "전신마취 세 요소"
-   ],
-   "prompt": "전신마취에 반드시 있어야 하는 요소를 모두 고르세요.",
-   "reason_prompt": "한 가지 약으로 얻기 어려워 균형마취로 여러 약을 함께 쓰는 까닭이 된 요소는?",
-   "explanation": "진정(의식 소실)·진통·근육 이완이 필수다. 한 약으로 모두 얻기 어려워 정맥마취제·신경근육 차단제·아편유사제 등을 함께 쓰는 균형마취를 한다.",
-   "hint": "셋",
-   "anatomical_id": "fu.synapse.presynaptic_terminal",
-   "checkpoint_id": "cp.cns.4",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P2 p15",
-     "R.P2 p18"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [],
-   "question": {
-    "input": "multi",
-    "kind": "choice",
-    "choices": [
-     {
-      "text": "진정(의식 소실)",
-      "correct": true,
-      "why": "필수 요소다."
-     },
-     {
-      "text": "진통",
-      "correct": true,
-      "why": "필수 요소다."
-     },
-     {
-      "text": "근육 이완",
-      "correct": true,
-      "why": "필수 요소다."
-     },
-     {
-      "text": "혈압 상승",
-      "correct": false,
-      "why": "오히려 자율신경 반사를 억제하기도 한다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.cns.5",
-   "name_ko": "propofol은 진통 작용이 없다",
-   "name_en": "propofol은 진통 작용이 없다",
-   "accepted_answers": [
-    "잠들었으니 진통제는 따로 필요 없다고 여긴다",
-    "propofol은 진통 작용이 없다"
-   ],
-   "prompt": "[잘못된 수행 찾기] propofol을 쓰는 환자 간호에서 잘못된 생각은?",
-   "reason_prompt": "[잘못된 수행 찾기] 가장 널리 쓰는 정맥마취제에 대한 오해는?",
-   "explanation": "propofol은 의식을 빨리 잃게 하지만 진통 작용이 없다. 치료역이 좁아 호흡 억제·저혈압이 올 수 있고, 지질 용매라 세균 감염 위험이 있다.",
-   "hint": "잠들게 하는 것과 아프지 않게 하는 것",
-   "anatomical_id": "fu.synapse.postsynaptic",
-   "checkpoint_id": "cp.cns.5",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P2 p25"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "propofol"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "잠들었으니 진통제는 따로 필요 없다고 여긴다",
-      "correct": true,
-      "why": "잘못이다. 진통 작용이 없다."
-     },
-     {
-      "text": "호흡이 멈출 수 있어 호흡을 살핀다",
-      "correct": false,
-      "why": "맞는 생각이다."
-     },
-     {
-      "text": "지질 용매라 무균 조작에 특히 신경 쓴다",
-      "correct": false,
-      "why": "맞는 생각이다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.cns.6",
-   "name_ko": "티라민이 분해되지 않는다",
-   "name_en": "티라민이 분해되지 않는다",
-   "accepted_answers": [
-    "티라민이 분해되지 않고 NE 분비를 크게 늘린다",
-    "티라민이 분해되지 않는다"
-   ],
-   "prompt": "[원인 추론] MAO 억제제를 먹는 환자가 숙성 치즈 같은 티라민 많은 음식을 먹으면 고혈압 위기가 오는 까닭은?",
-   "reason_prompt": "[원인 추론] 장과 간의 MAO가 억제되면 음식 속 티라민은 어떻게 될까?",
-   "explanation": "장·간의 MAO가 억제되어 티라민이 분해되지 않고 전신으로 간다. 티라민은 교감신경 종말에 쌓인 노르에피네프린을 내보내 강한 혈관 수축과 심장 자극을 일으킨다.",
-   "hint": "분해 효소가 꺼졌다",
-   "anatomical_id": "fu.synapse.presynaptic_terminal",
-   "checkpoint_id": "cp.cns.6",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P2 p34",
-     "R.P2 p35"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "MAO 억제제"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "cause",
-    "choices": [
-     {
-      "text": "티라민이 분해되지 않고 NE 분비를 크게 늘린다",
-      "correct": true,
-      "why": "혈관 수축·심장 자극이 과해진다."
-     },
-     {
-      "text": "티라민이 세로토닌 수용체를 막는다",
-      "correct": false,
-      "why": "작용 방향이 다르다."
-     },
-     {
-      "text": "MAO 억제제가 콩팥 배설을 막는다",
-      "correct": false,
-      "why": "대사 효소의 문제다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.cns.7",
    "name_ko": "재흡수",
    "name_en": "재흡수",
    "accepted_answers": [
     "재흡수(전달 종료)",
     "재흡수"
    ],
-   "prompt": "SSRI(선택 세로토닌 재흡수 억제제)가 막는 시냅스 전달 단계는?",
-   "reason_prompt": "세로토닌이 시냅스 틈에 더 오래 남게 하려면 어느 단계를 막을까요?",
+   "prompt": "[항우울제 1/2] SSRI(선택 세로토닌 재흡수 억제제)가 막는 시냅스 전달 단계는?",
+   "reason_prompt": "[항우울제 1/2] 세로토닌이 시냅스 틈에 더 오래 남게 하려면 어느 단계를 막을까요?",
    "explanation": "SSRI는 세로토닌이 신경 종말로 다시 흡수되는 단계를 막아 시냅스 틈의 세로토닌을 늘린다. 이름에 작용 단계가 들어 있다.",
    "hint": "이름에 있다",
    "anatomical_id": "fu.synapse.synaptic_cleft",
-   "checkpoint_id": "cp.cns.7",
+   "checkpoint_id": "cp.cns.4",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -432,7 +268,61 @@
    }
   },
   {
-   "node_id": "n.cns.8",
+   "node_id": "n.cns.5",
+   "name_ko": "티라민이 분해되지 않는다",
+   "name_en": "티라민이 분해되지 않는다",
+   "accepted_answers": [
+    "티라민이 분해되지 않고 NE 분비를 크게 늘린다",
+    "티라민이 분해되지 않는다"
+   ],
+   "prompt": "[항우울제 2/2 · 원인 추론] 재흡수 대신 분해 효소(MAO)를 막는 약을 먹는 환자가 숙성 치즈 같은 티라민 많은 음식을 먹으면 고혈압 위기가 오는 까닭은?",
+   "reason_prompt": "[항우울제 2/2 · 원인 추론] 장과 간의 MAO가 억제되면 음식 속 티라민은 어떻게 될까?",
+   "explanation": "장·간의 MAO가 억제되어 티라민이 분해되지 않고 전신으로 간다. 티라민은 교감신경 종말에 쌓인 노르에피네프린을 내보내 강한 혈관 수축과 심장 자극을 일으킨다.",
+   "hint": "분해 효소가 꺼졌다",
+   "anatomical_id": "fu.synapse.presynaptic_terminal",
+   "checkpoint_id": "cp.cns.5",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P2 p34",
+     "R.P2 p35"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "MAO 억제제"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "cause",
+    "choices": [
+     {
+      "text": "티라민이 분해되지 않고 NE 분비를 크게 늘린다",
+      "correct": true,
+      "why": "혈관 수축·심장 자극이 과해진다."
+     },
+     {
+      "text": "티라민이 세로토닌 수용체를 막는다",
+      "correct": false,
+      "why": "작용 방향이 다르다."
+     },
+     {
+      "text": "MAO 억제제가 콩팥 배설을 막는다",
+      "correct": false,
+      "why": "대사 효소의 문제다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.cns.6",
    "name_ko": "d2",
    "name_en": "dopamine d2",
    "accepted_answers": [
@@ -444,12 +334,12 @@
     "dopamine d2",
     "도파민 2형"
    ],
-   "prompt": "1세대 항정신병약이 양성 증상(환각·망상)을 줄이려고 막는 수용체는? (하위유형까지)",
-   "reason_prompt": "중뇌변연계 도파민 경로의 과활성을 막는 수용체는?",
+   "prompt": "[항정신병약 1/2] 1세대 항정신병약이 양성 증상(환각·망상)을 줄이려고 막는 수용체는? (하위유형까지)",
+   "reason_prompt": "[항정신병약 1/2] 중뇌변연계 도파민 경로의 과활성을 막는 수용체는?",
    "explanation": "1세대 항정신병약은 D₂ 수용체를 막아 양성 증상을 줄인다. 2세대는 여기에 세로토닌 5-HT₂A 수용체 차단 등을 더한다.",
    "hint": "도파민 수용체, 숫자 2",
    "anatomical_id": "fu.synapse.psd",
-   "checkpoint_id": "cp.cns.8",
+   "checkpoint_id": "cp.cns.6",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -474,18 +364,18 @@
    }
   },
   {
-   "node_id": "n.cns.9",
+   "node_id": "n.cns.7",
    "name_ko": "지연이상운동증",
    "name_en": "지연이상운동증",
    "accepted_answers": [
     "지연이상운동증"
    ],
-   "prompt": "[비교] 1세대 항정신병약의 추체외로 증상 가운데 되돌릴 수 없는 것은?",
-   "reason_prompt": "[비교] 오래 쓴 환자에게 늦게 나타나며 회복되지 않는 운동 증상은?",
+   "prompt": "[항정신병약 2/2 · 비교] 이 수용체가 오래 막혀 생기는 추체외로 증상 가운데 되돌릴 수 없는 것은?",
+   "reason_prompt": "[항정신병약 2/2 · 비교] 오래 쓴 환자에게 늦게 나타나며 회복되지 않는 운동 증상은?",
    "explanation": "지연이상운동증은 오래 쓴 환자의 15–20%에서 생기고 회복되지 않는다. 그래서 장기 치료에서는 가능한 적은 양을 찾는다. 급성 근육긴장이상·파킨슨증·좌불안석은 조절하거나 시간이 지나면 나아질 수 있다.",
    "hint": "늦게, 그리고 영구히",
    "anatomical_id": "fu.synapse.postsynaptic",
-   "checkpoint_id": "cp.cns.9",
+   "checkpoint_id": "cp.cns.7",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -521,24 +411,25 @@
    }
   },
   {
-   "node_id": "n.cns.10",
-   "name_ko": "무과립구증",
-   "name_en": "무과립구증",
+   "node_id": "n.cns.8",
+   "name_ko": "말초 분해를 막아 뇌로",
+   "name_en": "말초 분해를 막아 뇌로",
    "accepted_answers": [
-    "무과립구증"
+    "말초의 탈카르복실화를 막아 뇌에 더 많이 가게 한다",
+    "말초 분해를 막아 뇌로"
    ],
-   "prompt": "clozapine을 쓰는 환자에게서 특히 살펴야 할 혈액 이상은?",
-   "reason_prompt": "clozapine의 드물지만 위험한 유해효과로 백혈구가 크게 줄어드는 것은?",
-   "explanation": "clozapine은 환자의 1–2%에게 무과립구증을 일으킨다. 체중 증가·당뇨병·이상지질혈증 같은 대사 유해효과와 발작도 살핀다.",
-   "hint": "과립구",
-   "anatomical_id": "fu.synapse.psd",
-   "checkpoint_id": "cp.cns.10",
+   "prompt": "[파킨슨병 약 1/1 · 원인 추론] levodopa에 carbidopa를 함께 주는 까닭은?",
+   "reason_prompt": "[파킨슨병 약 1/1 · 원인 추론] 혈액뇌장벽을 넘기 전에 levodopa가 바뀌는 것을 막으면?",
+   "explanation": "levodopa는 대부분 말초에서 탈카르복실화되어 뇌에 2% 미만만 간다. carbidopa는 혈액뇌장벽을 넘지 않고 말초에서만 이 변환을 막아 더 많은 levodopa가 뇌에 이르게 한다. carbidopa 자체에는 치료효과가 없다.",
+   "hint": "말초에서 지킨다",
+   "anatomical_id": "fu.blood_brain_barrier.endothelial_cells",
+   "checkpoint_id": "cp.cns.8",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
     "status": "MATCH",
     "refs": [
-     "R.P2 p45"
+     "R.P3 p23"
     ],
     "unconfirmed": [],
     "date": "2026-11-30"
@@ -547,45 +438,45 @@
     {
      "type": "set_variable",
      "var": "drug",
-     "value": "clozapine"
+     "value": "levodopa + carbidopa"
     }
    ],
    "question": {
     "input": "choice",
-    "kind": "choice",
+    "kind": "cause",
     "choices": [
      {
-      "text": "무과립구증",
+      "text": "말초의 탈카르복실화를 막아 뇌에 더 많이 가게 한다",
       "correct": true,
-      "why": "감염 징후와 혈구 수를 살핀다."
+      "why": "말초 부작용도 줄어든다."
      },
      {
-      "text": "적혈구 증가증",
+      "text": "carbidopa가 뇌에서 도파민 수용체를 직접 자극한다",
       "correct": false,
-      "why": "자료에 없는 유해효과다."
+      "why": "자체 치료효과는 없다."
      },
      {
-      "text": "혈소판 증가",
+      "text": "levodopa의 콩팥 배설을 늘린다",
       "correct": false,
-      "why": "자료에 없는 유해효과다."
+      "why": "반대로 더 많이 남긴다."
      }
     ]
    }
   },
   {
-   "node_id": "n.cns.11",
+   "node_id": "n.cns.9",
    "name_ko": "항뇌전증약 작용",
    "name_en": "항뇌전증약 작용",
    "accepted_answers": [
     "나트륨 유입 억제 | 칼슘 유입 억제 | GABA 작용 강화",
     "항뇌전증약 작용"
    ],
-   "prompt": "항뇌전증약이 신경세포의 과흥분을 줄이는 방법을 모두 고르세요.",
-   "reason_prompt": "발작 병터의 반복 흥분을 늦추는 약의 작용은?",
+   "prompt": "[항뇌전증약 1/1] 항뇌전증약이 신경세포의 과흥분을 줄이는 방법을 모두 고르세요.",
+   "reason_prompt": "[항뇌전증약 1/1] 발작 병터의 반복 흥분을 늦추는 약의 작용은?",
    "explanation": "나트륨 유입 억제, 칼슘 유입 억제, 글루탐산 길항, GABA 강화(그리고 칼륨 유출 촉진)로 흥분을 줄인다. valproic acid는 여러 기전을 함께 가진다.",
    "hint": "흥분은 줄이고 억제는 늘린다",
    "anatomical_id": "mem.plasma_membrane_transport.nav15",
-   "checkpoint_id": "cp.cns.11",
+   "checkpoint_id": "cp.cns.9",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -627,72 +518,19 @@
    }
   },
   {
-   "node_id": "n.cns.12",
-   "name_ko": "말초 분해를 막아 뇌로",
-   "name_en": "말초 분해를 막아 뇌로",
-   "accepted_answers": [
-    "말초의 탈카르복실화를 막아 뇌에 더 많이 가게 한다",
-    "말초 분해를 막아 뇌로"
-   ],
-   "prompt": "[원인 추론] levodopa에 carbidopa를 함께 주는 까닭은?",
-   "reason_prompt": "[원인 추론] 혈액뇌장벽을 넘기 전에 levodopa가 바뀌는 것을 막으면?",
-   "explanation": "levodopa는 대부분 말초에서 탈카르복실화되어 뇌에 2% 미만만 간다. carbidopa는 혈액뇌장벽을 넘지 않고 말초에서만 이 변환을 막아 더 많은 levodopa가 뇌에 이르게 한다. carbidopa 자체에는 치료효과가 없다.",
-   "hint": "말초에서 지킨다",
-   "anatomical_id": "fu.blood_brain_barrier.endothelial_cells",
-   "checkpoint_id": "cp.cns.12",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P3 p23"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "levodopa + carbidopa"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "cause",
-    "choices": [
-     {
-      "text": "말초의 탈카르복실화를 막아 뇌에 더 많이 가게 한다",
-      "correct": true,
-      "why": "말초 부작용도 줄어든다."
-     },
-     {
-      "text": "carbidopa가 뇌에서 도파민 수용체를 직접 자극한다",
-      "correct": false,
-      "why": "자체 치료효과는 없다."
-     },
-     {
-      "text": "levodopa의 콩팥 배설을 늘린다",
-      "correct": false,
-      "why": "반대로 더 많이 남긴다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.cns.13",
+   "node_id": "n.cns.10",
    "name_ko": "항콜린 약물은 피한다",
    "name_en": "항콜린 약물은 피한다",
    "accepted_answers": [
     "항콜린 작용이 있는 약을 함께 먹어도 괜찮다고 한다",
     "항콜린 약물은 피한다"
    ],
-   "prompt": "[잘못된 수행 찾기] donepezil(콜린에스터분해효소 억제제)을 먹는 알츠하이머 환자 간호에서 잘못된 것은?",
-   "reason_prompt": "[잘못된 수행 찾기] 아세틸콜린을 늘리는 약의 효과를 떨어뜨리는 행동은?",
+   "prompt": "[알츠하이머병 약 1/1 · 잘못된 수행 찾기] donepezil(콜린에스터분해효소 억제제)을 먹는 알츠하이머 환자 간호에서 잘못된 것은?",
+   "reason_prompt": "[알츠하이머병 약 1/1 · 잘못된 수행 찾기] 아세틸콜린을 늘리는 약의 효과를 떨어뜨리는 행동은?",
    "explanation": "donepezil은 이 효소를 억제해 뇌의 아세틸콜린을 늘린다. 콜린 수용체를 막는 약은 효과를 줄이므로 피한다. 말초 아세틸콜린도 늘어 구역·설사·서맥·기관지 수축을 살핀다.",
    "hint": "거꾸로 가는 약",
    "anatomical_id": "mol.acetylcholinesterase.ligands",
-   "checkpoint_id": "cp.cns.13",
+   "checkpoint_id": "cp.cns.10",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -733,18 +571,18 @@
    }
   },
   {
-   "node_id": "n.cns.14",
+   "node_id": "n.cns.11",
    "name_ko": "호흡 억제",
    "name_en": "호흡 억제",
    "accepted_answers": [
     "호흡 억제"
    ],
-   "prompt": "morphine의 유해효과 가운데 가장 심각해 먼저 살펴야 할 것은?",
-   "reason_prompt": "morphine 과량 투여로 사망에 이르게 하는 유해효과는?",
+   "prompt": "[진통제 1/2] morphine의 유해효과 가운데 가장 심각해 먼저 살펴야 할 것은?",
+   "reason_prompt": "[진통제 1/2] morphine 과량 투여로 사망에 이르게 하는 유해효과는?",
    "explanation": "호흡 억제가 가장 심각하다. 장의 μ 수용체 작용으로 변비가, 압력수용기 반사 둔화와 히스타민 분비로 기립저혈압이, 방광 조임근 긴장으로 소변 정체가 생긴다.",
    "hint": "숨",
    "anatomical_id": "fu.synapse.postsynaptic",
-   "checkpoint_id": "cp.cns.14",
+   "checkpoint_id": "cp.cns.11",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -786,18 +624,18 @@
    }
   },
   {
-   "node_id": "n.cns.15",
+   "node_id": "n.cns.12",
    "name_ko": "ACETAMINOPHEN",
    "name_en": "acetaminophen",
    "accepted_answers": [
     "acetaminophen"
    ],
-   "prompt": "[비교] 혈전 예방으로 aspirin을 먹는 환자가 두통약을 찾을 때 함께 먹을 수 있다고 자료가 든 약은?",
-   "reason_prompt": "[비교] 말초 항염증·항혈소판 효과가 거의 없는 해열진통제는?",
+   "prompt": "[진통제 2/2 · 비교] 혈전 예방으로 aspirin을 먹는 환자가 두통약을 찾을 때 함께 먹을 수 있다고 자료가 든 약은?",
+   "reason_prompt": "[진통제 2/2 · 비교] 말초 항염증·항혈소판 효과가 거의 없는 해열진통제는?",
    "explanation": "acetaminophen은 COX의 과산화효소 단계를 억제해, 과산화물이 많은 염증 부위·활성 혈소판에서는 거의 작용하지 않는다. 그래서 aspirin의 항혈소판 작용을 방해하지 않는다. 다른 tNSAID는 위궤양 출혈과 혈소판 기능 억제를 살핀다.",
    "hint": "NSAID로 묶이지만 엄밀히는 아니다",
    "anatomical_id": "fu.vessel_walls.artery_intima",
-   "checkpoint_id": "cp.cns.15",
+   "checkpoint_id": "cp.cns.12",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -939,37 +777,10 @@
    "checkpoint_id": "cp.cns.12",
    "duration": 1500,
    "timeline_id": "tl.cns.12"
-  },
-  {
-   "edge_id": "e.cns.12",
-   "source_node": "n.cns.12",
-   "target_node": "n.cns.13",
-   "path_id": "p.cns.12",
-   "checkpoint_id": "cp.cns.13",
-   "duration": 1500,
-   "timeline_id": "tl.cns.13"
-  },
-  {
-   "edge_id": "e.cns.13",
-   "source_node": "n.cns.13",
-   "target_node": "n.cns.14",
-   "path_id": "p.cns.13",
-   "checkpoint_id": "cp.cns.14",
-   "duration": 1500,
-   "timeline_id": "tl.cns.14"
-  },
-  {
-   "edge_id": "e.cns.14",
-   "source_node": "n.cns.14",
-   "target_node": "n.cns.15",
-   "path_id": "p.cns.14",
-   "checkpoint_id": "cp.cns.15",
-   "duration": 1500,
-   "timeline_id": "tl.cns.15"
   }
  ],
  "complete": {
-  "node": "n.cns.15"
+  "node": "n.cns.12"
  },
  "generator": "tools/content/make_flow_lessons.py"
 }

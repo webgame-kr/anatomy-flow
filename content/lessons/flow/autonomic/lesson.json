@@ -23,13 +23,13 @@
  },
  "mechanism_id": "rx.autonomic",
  "objectives": [
-  "약물이 붙는 수용체, 그 수용체의 평상시 반응, 약이 그 반응을 늘리는지 줄이는지로 자율신경계 약물의 효과와 부작용을 추론한다."
+  "약이 붙는 수용체에서 출발해 세포·장기·전신 반응까지 한 줄로 따라가며, 같은 수용체가 다른 장기에 있을 때 생기는 일을 추론한다."
  ],
  "subjects": [
   "약리학",
   "생리학"
  ],
- "limits": "수용체 위치와 반응 방향만 다루는 교육용 개념이다. 용량·농도·작용 시간을 계산하지 않는다. 시냅스·신경근접합부·세포 모형은 교육용 개념 모형이고, 수용체·효소 분자는 실험 구조이지만 약물이 붙은 상태를 보여 주지는 않는다. 눈 근육 모형이 없어 눈 반응은 문제 글로만 다룬다.",
+ "limits": "수용체 위치와 반응 방향만 다루는 교육용 개념이다. 용량·농도·작용 시간을 계산하지 않는다. 시냅스·신경근접합부·세포 모형은 교육용 개념 모형이고, 수용체·효소 분자는 실험 구조이지만 약물이 붙은 상태를 보여 주지는 않는다. 눈 근육 모형이 없어 눈 반응은 문제 글로만 다룬다. 생리 모델은 약물마다 기준 상태에서 다시 시작하는 교육용 방향 모델이며 용량·수치를 계산하지 않는다.",
  "required_models": [
   "fu.synapse",
   "tis.cardiac_muscle",
@@ -53,39 +53,39 @@
   "R.P7 p31",
   "R.P7 p36",
   "R.P7 p37",
-  "R.P7 p4",
   "R.P7 p44",
   "R.P7 p45",
   "R.P7 p48",
   "R.P7 p49",
   "R.P7 p50",
+  "R.P9 p4",
   "R.PA p2",
   "R.PA p3"
  ],
- "verification_note": "학습 목표: 약물이 붙는 수용체, 그 수용체의 평상시 반응, 약이 그 반응을 늘리는지 줄이는지로 자율신경계 약물의 효과와 부작용을 추론한다. 제한: 수용체 위치와 반응 방향만 다루는 교육용 개념이다. 용량·농도·작용 시간을 계산하지 않는다. 시냅스·신경근접합부·세포 모형은 교육용 개념 모형이고, 수용체·효소 분자는 실험 구조이지만 약물이 붙은 상태를 보여 주지는 않는다. 눈 근육 모형이 없어 눈 반응은 문제 글로만 다룬다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
+ "verification_note": "학습 목표: 약이 붙는 수용체에서 출발해 세포·장기·전신 반응까지 한 줄로 따라가며, 같은 수용체가 다른 장기에 있을 때 생기는 일을 추론한다. 제한: 수용체 위치와 반응 방향만 다루는 교육용 개념이다. 용량·농도·작용 시간을 계산하지 않는다. 시냅스·신경근접합부·세포 모형은 교육용 개념 모형이고, 수용체·효소 분자는 실험 구조이지만 약물이 붙은 상태를 보여 주지는 않는다. 눈 근육 모형이 없어 눈 반응은 문제 글로만 다룬다. 생리 모델은 약물마다 기준 상태에서 다시 시작하는 교육용 방향 모델이며 용량·수치를 계산하지 않는다. 여러 확대 모형을 나란히 놓은 교육용 장면이며 전문가 검토 전입니다.",
  "lecture_check_note": "lecture_check: 자료 별칭·쪽과 일치 여부만 적는다(내용 미전재).",
- "source": "직접 작성. 대조 자료: R.P7 p13, R.P7 p21, R.P7 p22, R.P7 p23, R.P7 p24, R.P7 p26, R.P7 p27, R.P7 p3, R.P7 p31, R.P7 p36, R.P7 p37, R.P7 p4, R.P7 p44, R.P7 p45, R.P7 p48, R.P7 p49, R.P7 p50, R.PA p2, R.PA p3",
+ "source": "직접 작성. 대조 자료: R.P7 p13, R.P7 p21, R.P7 p22, R.P7 p23, R.P7 p24, R.P7 p26, R.P7 p27, R.P7 p3, R.P7 p31, R.P7 p36, R.P7 p37, R.P7 p44, R.P7 p45, R.P7 p48, R.P7 p49, R.P7 p50, R.P9 p4, R.PA p2, R.PA p3",
  "nodes": [
   {
    "node_id": "n.autonomic.1",
-   "name_ko": "약 이해 3요소",
-   "name_en": "약 이해 3요소",
+   "name_ko": "시냅스 전달 순서",
+   "name_en": "시냅스 전달 순서",
    "accepted_answers": [
-    "약이 작용하는 수용체의 종류 | 그 수용체가 평상시 활성화될 때의 반응 | 약이 수용체 작용을 늘리는지 줄이는지",
-    "약 이해 3요소"
+    "전달물질 합성 > 소포에 저장 > 시냅스 틈으로 방출 > 수용체 결합 > 전달 종료",
+    "시냅스 전달 순서"
    ],
-   "prompt": "말초신경계 약물을 이해하려면 알아야 할 세 가지를 모두 고르세요.",
-   "reason_prompt": "어떤 자율신경 약물이든 효과를 추론하려면 필요한 정보는?",
-   "explanation": "약이 붙는 수용체의 종류, 그 수용체가 평상시 켜질 때의 반응, 약이 그 반응을 늘리는지 줄이는지를 알면 효과와 부작용을 거의 추론할 수 있다.",
-   "hint": "수용체에서 시작",
-   "anatomical_id": "fu.synapse.psd",
+   "prompt": "[신호가 건너는 자리 1/1 · 출발] 약이 끼어들 수 있는 시냅스 전달 단계를 순서대로 누르세요.",
+   "reason_prompt": "[신호가 건너는 자리 1/1] 전달물질이 만들어져 작용이 끝나기까지의 순서는?",
+   "explanation": "합성 → 저장 → 방출 → 수용체 결합 → 종료(재흡수·분해) 순서다. 약은 이 가운데 어느 단계든 바꿀 수 있다.",
+   "hint": "만들고, 담고, 내보낸다",
+   "anatomical_id": "fu.synapse.presynaptic_terminal",
    "checkpoint_id": "cp.autonomic.1",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
     "status": "MATCH",
     "refs": [
-     "R.P7 p4"
+     "R.P7 p3"
     ],
     "unconfirmed": [],
     "date": "2026-11-30"
@@ -100,58 +100,6 @@
      }
     }
    ],
-   "question": {
-    "input": "multi",
-    "kind": "choice",
-    "choices": [
-     {
-      "text": "약이 작용하는 수용체의 종류",
-      "correct": true,
-      "why": "어디에 붙는지가 출발점이다."
-     },
-     {
-      "text": "그 수용체가 평상시 활성화될 때의 반응",
-      "correct": true,
-      "why": "정상 반응을 알아야 약의 효과를 예측한다."
-     },
-     {
-      "text": "약이 수용체 작용을 늘리는지 줄이는지",
-      "correct": true,
-      "why": "작용제인지 길항제인지다."
-     },
-     {
-      "text": "약의 상품명",
-      "correct": false,
-      "why": "이름만으로는 작용을 알 수 없다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.autonomic.2",
-   "name_ko": "시냅스 전달 순서",
-   "name_en": "시냅스 전달 순서",
-   "accepted_answers": [
-    "전달물질 합성 > 소포에 저장 > 시냅스 틈으로 방출 > 수용체 결합 > 전달 종료",
-    "시냅스 전달 순서"
-   ],
-   "prompt": "신경 약물이 끼어들 수 있는 시냅스 전달 단계를 순서대로 누르세요.",
-   "reason_prompt": "전달물질이 만들어져 작용이 끝나기까지의 순서는?",
-   "explanation": "합성 → 저장 → 방출 → 수용체 결합 → 종료(재흡수·분해) 순서다. 약은 이 가운데 어느 단계든 바꿀 수 있다.",
-   "hint": "만들고, 담고, 내보낸다",
-   "anatomical_id": "fu.synapse.presynaptic_terminal",
-   "checkpoint_id": "cp.autonomic.2",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P7 p3"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [],
    "question": {
     "input": "order",
     "kind": "order",
@@ -172,59 +120,49 @@
    }
   },
   {
-   "node_id": "n.autonomic.3",
-   "name_ko": "콜린 수용체",
-   "name_en": "콜린 수용체",
+   "node_id": "n.autonomic.2",
+   "name_ko": "β1",
+   "name_en": "b1",
    "accepted_answers": [
-    "니코틴 N | 니코틴 M | 무스카린",
-    "콜린 수용체"
+    "β1",
+    "베타1",
+    "베타 1",
+    "beta1",
+    "beta 1",
+    "b1",
+    "β 1"
    ],
-   "prompt": "아세틸콜린에 반응하는 수용체의 주요 하위유형을 모두 고르세요.",
-   "reason_prompt": "ACh가 전달물질인 이음부의 수용체는?",
-   "explanation": "콜린 수용체에는 니코틴 N, 니코틴 M, 무스카린이 있다. 알파·베타는 에피네프린·노르에피네프린에 반응하는 아드레날린 수용체다.",
-   "hint": "셋",
-   "anatomical_id": "mol.nachr.ribbon_A",
-   "checkpoint_id": "cp.autonomic.3",
+   "prompt": "[교감 → 심장 1/3] 노르에피네프린이 심장에 붙어 반응을 일으키는 아드레날린 수용체는? (하위유형까지)",
+   "reason_prompt": "[교감 → 심장 1/3] 교감신경이 심장을 빠르게 할 때 신호를 받는 수용체는?",
+   "explanation": "심장의 교감 수용체는 베타1이다. 노르에피네프린·에피네프린이 붙으면 심장이 빨리, 세게 뛴다.",
+   "hint": "심장은 1번",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.autonomic.2",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
     "status": "MATCH",
     "refs": [
+     "R.PA p2",
      "R.P7 p13"
     ],
     "unconfirmed": [],
     "date": "2026-11-30"
    },
-   "events": [],
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "노르에피네프린(교감)"
+    }
+   ],
    "question": {
-    "input": "multi",
-    "kind": "choice",
-    "choices": [
-     {
-      "text": "니코틴 N",
-      "correct": true,
-      "why": "자율신경 신경절·부신속질에 있다."
-     },
-     {
-      "text": "니코틴 M",
-      "correct": true,
-      "why": "신경근접합부(뼈대근육)에 있다."
-     },
-     {
-      "text": "무스카린",
-      "correct": true,
-      "why": "부교감신경이 닿는 기관에 있다."
-     },
-     {
-      "text": "베타1",
-      "correct": false,
-      "why": "노르에피네프린·에피네프린에 반응하는 아드레날린 수용체다."
-     }
-    ]
+    "input": "typing",
+    "kind": "type_en"
    }
   },
   {
-   "node_id": "n.autonomic.4",
+   "node_id": "n.autonomic.3",
    "name_ko": "증가",
    "name_en": "increase",
    "accepted_answers": [
@@ -237,12 +175,12 @@
     "빨라진다",
     "increase"
    ],
-   "prompt": "[방향 예측] 심장의 베타1 수용체를 활성화하면 심박수는?",
-   "reason_prompt": "[방향 예측] 교감신경이 심장을 자극할 때 심박수는?",
+   "prompt": "[교감 → 심장 2/3 · 방향 예측] 이 수용체가 켜지면 심박수는?",
+   "reason_prompt": "[교감 → 심장 2/3 · 방향 예측] 교감 신호를 받은 심장의 박동 횟수는?",
    "explanation": "베타1 활성화는 심박수·수축력·방실결절 전도를 높여 심박출량을 늘린다. 그래서 심장 기능을 되살리는 데 쓰이고, 지나치면 빈맥·부정맥·협심증이 생긴다.",
    "hint": "싸움-도피",
    "anatomical_id": "tis.cardiac_muscle.capillaries",
-   "checkpoint_id": "cp.autonomic.4",
+   "checkpoint_id": "cp.autonomic.3",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -267,6 +205,43 @@
    }
   },
   {
+   "node_id": "n.autonomic.4",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "빨라진다",
+    "increase"
+   ],
+   "prompt": "[교감 → 심장 3/3 · 방향 예측] 심박수와 수축력이 함께 늘면 심박출량은?",
+   "reason_prompt": "[교감 → 심장 3/3 · 방향 예측] 더 빨리, 더 세게 뛰는 심장이 1분에 내보내는 혈액량은?",
+   "explanation": "심박출량은 심박수와 일회박출량으로 정해진다. 베타1이 켜지면 둘 다 늘어 심박출량이 커진다. 지나치면 빈맥·부정맥·협심증이 생긴다.",
+   "hint": "곱하기",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.autonomic.4",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P7 p37",
+     "R.P9 p4"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
    "node_id": "n.autonomic.5",
    "name_ko": "β2",
    "name_en": "b2",
@@ -279,8 +254,8 @@
     "b2",
     "β 2"
    ],
-   "prompt": "천식 발작 때 기관지를 넓히려면 활성화할 아드레날린 수용체는? (하위유형까지)",
-   "reason_prompt": "기관지 민무늬근을 이완시키는 교감신경 수용체는?",
+   "prompt": "[기관지 확장 1/3] 천식 발작 때 기관지를 넓히려면 활성화할 아드레날린 수용체는? (하위유형까지)",
+   "reason_prompt": "[기관지 확장 1/3] 기관지 민무늬근을 이완시키는 교감신경 수용체는?",
    "explanation": "베타2 수용체가 켜지면 기관지가 이완해 넓어진다. 같은 수용체가 뼈대근육에도 있어 가장 흔한 부작용은 떨림이다.",
    "hint": "심장은 1번",
    "anatomical_id": "fu.bronchiole_wall.smooth_muscle_layer",
@@ -300,7 +275,7 @@
     {
      "type": "set_variable",
      "var": "drug",
-     "value": "베타2 작용"
+     "value": "β2 작용제"
     }
    ],
    "question": {
@@ -316,8 +291,8 @@
     "뼈대근육의 같은 수용체도 켜져 수축이 강해진다",
     "뼈대근육 떨림"
    ],
-   "prompt": "[원인 추론] 이 분자에 작용하는 약을 흡입한 환자가 손 떨림을 호소합니다. 까닭은?",
-   "reason_prompt": "[원인 추론] 기관지 확장약의 흔한 부작용이 근육에서 나타나는 까닭은?",
+   "prompt": "[기관지 확장 2/3 · 원인 추론] 이 수용체를 켜는 흡입약을 쓴 환자가 손 떨림을 호소합니다. 까닭은?",
+   "reason_prompt": "[기관지 확장 2/3 · 원인 추론] 기관지 확장약의 흔한 부작용이 근육에서 나타나는 까닭은?",
    "explanation": "이 수용체는 기관지뿐 아니라 뼈대근육에도 있어, 켜지면 근육 수축이 강해져 떨림이 생긴다. 당뇨병 환자에게는 간의 글리코겐 분해로 혈당이 오를 수 있다.",
    "hint": "같은 수용체가 다른 곳에도",
    "anatomical_id": "mol.beta2_adrenergic.ligands",
@@ -358,6 +333,100 @@
   },
   {
    "node_id": "n.autonomic.7",
+   "name_ko": "PROPRANOLOL",
+   "name_en": "propranolol",
+   "accepted_answers": [
+    "propranolol"
+   ],
+   "prompt": "[기관지 확장 3/3 · 비교] 반대로 이 수용체까지 막아 천식 환자에게 더 피해야 할 베타 차단제는?",
+   "reason_prompt": "[기관지 확장 3/3 · 비교] 심장뿐 아니라 기관지의 수용체도 막는 1세대 베타 차단제는?",
+   "explanation": "propranolol은 베타1·베타2를 모두 막아 기관지 수축을 일으킬 수 있다. metoprolol은 보통 용량에서 베타1을 선택적으로 막아 기관지 수축 가능성이 낮다.",
+   "hint": "1세대",
+   "anatomical_id": "fu.bronchiole_wall.smooth_muscle_layer",
+   "checkpoint_id": "cp.autonomic.7",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "PARTIAL",
+    "refs": [
+     "R.P7 p48",
+     "R.P7 p49",
+     "R.P7 p50"
+    ],
+    "unconfirmed": [
+     "자료 p50의 약물명 표기(Metaprolol)는 metoprolol의 오기로 보고 표준 표기를 씀"
+    ],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "베타 차단제 비교"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "compare",
+    "choices": [
+     {
+      "text": "propranolol",
+      "correct": true,
+      "why": "비선택적이라 기관지의 베타2도 막는다."
+     },
+     {
+      "text": "metoprolol",
+      "correct": false,
+      "why": "심장 선택적이라 기관지 영향이 적다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.autonomic.8",
+   "name_ko": "증가",
+   "name_en": "increase",
+   "accepted_answers": [
+    "증가",
+    "증가한다",
+    "늘어난다",
+    "상승",
+    "올라간다",
+    "높아진다",
+    "빨라진다",
+    "increase"
+   ],
+   "prompt": "[교감 → 혈관 1/3 · 방향 예측] 알파1 작용제가 세동맥 민무늬근을 수축시키면 혈류 저항은?",
+   "reason_prompt": "[교감 → 혈관 1/3 · 방향 예측] 세동맥이 좁아질 때 혈액이 받는 저항은?",
+   "explanation": "알파1이 켜지면 세동맥이 수축해 혈류 저항이 커지고, 자료는 그래서 혈압이 오른다고 설명한다. 이 교육용 모델은 저항 증가와 함께 심박출량 감소도 계산해 평균동맥압을 \"방향 혼합\"으로 보인다.",
+   "hint": "좁아진다",
+   "anatomical_id": "fu.vessel_walls.arteriole_media",
+   "checkpoint_id": "cp.autonomic.8",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P7 p36",
+     "R.PA p2"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "알파1 작용제"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "direction"
+   }
+  },
+  {
+   "node_id": "n.autonomic.9",
    "name_ko": "감소",
    "name_en": "decrease",
    "accepted_answers": [
@@ -370,12 +439,12 @@
     "느려진다",
     "decrease"
    ],
-   "prompt": "[되먹임 예측] 알파1 작용제로 세동맥이 수축해 혈압이 오르면 심박수는?",
-   "reason_prompt": "[되먹임 예측] 혈관 수축으로 혈압이 오를 때 압력수용기 반사가 심박수를 바꾸는 방향은?",
+   "prompt": "[교감 → 혈관 2/3 · 되먹임 예측] 이렇게 혈압이 오르면 압력수용기 반사로 심박수는?",
+   "reason_prompt": "[교감 → 혈관 2/3 · 되먹임 예측] 높아진 혈압을 감지한 반사가 심박수를 바꾸는 방향은?",
    "explanation": "알파1이 세동맥을 수축시켜 혈압이 오르면 압력수용기 반사가 심박수를 낮춘다(반사 서맥).",
    "hint": "반사",
-   "anatomical_id": "fu.vessel_walls.arteriole_media",
-   "checkpoint_id": "cp.autonomic.7",
+   "anatomical_id": "tis.cardiac_muscle.capillaries",
+   "checkpoint_id": "cp.autonomic.9",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -400,7 +469,61 @@
    }
   },
   {
-   "node_id": "n.autonomic.8",
+   "node_id": "n.autonomic.10",
+   "name_ko": "첫 투여 실신",
+   "name_en": "첫 투여 실신",
+   "accepted_answers": [
+    "첫 알을 먹고 바로 운전해도 된다고 설명한다",
+    "첫 투여 실신"
+   ],
+   "prompt": "[교감 → 혈관 3/3 · 잘못된 수행 찾기] 반대로 알파1을 막는 prazosin을 처음 먹는 환자 교육에서 잘못된 것은?",
+   "reason_prompt": "[교감 → 혈관 3/3 · 잘못된 수행 찾기] 알파1 차단제 첫 투여 때 위험한 설명은?",
+   "explanation": "prazosin은 알파1을 막아 혈관을 넓히므로 첫 투여 뒤 기립 저혈압으로 의식을 잃을 수 있다. 첫 용량을 적게 해 서서히 늘리고, 잠자기 직전에 먹고, 먹은 뒤 한동안 운전 같은 위험한 일을 피한다.",
+   "hint": "처음 먹은 날",
+   "anatomical_id": "fu.vessel_walls.vein_media",
+   "checkpoint_id": "cp.autonomic.10",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P7 p44",
+     "R.P7 p45"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "prazosin"
+    }
+   ],
+   "question": {
+    "input": "choice",
+    "kind": "find_error",
+    "choices": [
+     {
+      "text": "첫 알을 먹고 바로 운전해도 된다고 설명한다",
+      "correct": true,
+      "why": "잘못이다. 먹은 뒤 한동안 위험한 활동을 피한다."
+     },
+     {
+      "text": "잠자기 직전에 첫 알을 먹게 한다",
+      "correct": false,
+      "why": "맞는 설명이다."
+     },
+     {
+      "text": "누웠다가 천천히 일어나라고 한다",
+      "correct": false,
+      "why": "맞는 설명이다. 기립 저혈압을 줄인다."
+     }
+    ]
+   }
+  },
+  {
+   "node_id": "n.autonomic.11",
    "name_ko": "배뇨근",
    "name_en": "detrusor",
    "accepted_answers": [
@@ -410,12 +533,12 @@
     "detrusor",
     "fu.bladder_section.detrusor"
    ],
-   "prompt": "[구조 찾기] 무스카린 작용제(bethanechol)가 소변 정체를 풀려고 수축시키는 근육을 3D에서 누르거나 이름을 쓰세요.",
-   "reason_prompt": "[구조 찾기] 부교감신경이 배뇨를 일으킬 때 수축하는 방광의 근육은?",
+   "prompt": "[부교감 → 방광·기도 1/2 · 구조 찾기] 무스카린 작용제 bethanechol이 수축시켜 소변 정체를 푸는 방광 근육을 3D에서 누르거나 이름을 쓰세요.",
+   "reason_prompt": "[부교감 → 방광·기도 1/2 · 구조 찾기] 부교감신경이 배뇨를 일으킬 때 수축하는 방광의 근육은?",
    "explanation": "무스카린 수용체가 켜지면 방광 배뇨근이 수축하고 속요도조임근이 이완해 소변이 나간다. bethanechol은 이 작용으로 소변 정체에 쓰인다.",
    "hint": "방광 벽의 민무늬근육",
    "anatomical_id": "fu.bladder_section.detrusor",
-   "checkpoint_id": "cp.autonomic.8",
+   "checkpoint_id": "cp.autonomic.11",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -445,19 +568,19 @@
    }
   },
   {
-   "node_id": "n.autonomic.9",
-   "name_ko": "bethanechol 주의 대상",
-   "name_en": "bethanechol 주의 대상",
+   "node_id": "n.autonomic.12",
+   "name_ko": "천식",
+   "name_en": "천식",
    "accepted_answers": [
-    "천식 | 요로가 막힌 환자 | 위장관이 물리적으로 막힌 환자",
-    "bethanechol 주의 대상"
+    "천식 환자",
+    "천식"
    ],
-   "prompt": "bethanechol을 주기 전에 특히 확인해야 할 환자를 모두 고르세요.",
-   "reason_prompt": "무스카린 수용체를 켜는 약이 위험할 수 있는 상태는?",
-   "explanation": "기관지를 수축시켜 천식을 악화시키고, 배뇨근을 수축시켜 요로가 막힌 환자에게 해롭다. 위장관이 물리적으로 막혀 있으면 쓰지 않는다. 갑상샘 과다증 환자는 심박장애가 생길 수 있다.",
-   "hint": "수축시키면 안 되는 곳",
+   "prompt": "[부교감 → 방광·기도 2/2 · 원인 추론] 같은 무스카린 자극이 기관지에도 닿습니다. 그래서 bethanechol을 특히 조심해야 하는 환자는?",
+   "reason_prompt": "[부교감 → 방광·기도 2/2 · 원인 추론] 무스카린 수용체를 켜는 약이 숨길에 일으키는 일과 위험한 환자는?",
+   "explanation": "기관지의 무스카린 수용체가 켜지면 기관지가 수축해 천식이 나빠질 수 있다. 같은 약이 방광과 기도에 함께 작용하기 때문이다.",
+   "hint": "숨길이 좁아진다",
    "anatomical_id": "fu.bladder_section.lumen",
-   "checkpoint_id": "cp.autonomic.9",
+   "checkpoint_id": "cp.autonomic.12",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -477,34 +600,29 @@
     }
    ],
    "question": {
-    "input": "multi",
-    "kind": "compare",
+    "input": "choice",
+    "kind": "cause",
     "choices": [
      {
-      "text": "천식",
+      "text": "천식 환자",
       "correct": true,
-      "why": "기관지 무스카린 수용체가 켜져 수축한다."
+      "why": "기관지 무스카린 수용체가 켜져 기관지가 수축한다."
      },
      {
-      "text": "요로가 막힌 환자",
-      "correct": true,
-      "why": "배뇨근 수축으로 요로 압력이 오른다."
-     },
-     {
-      "text": "위장관이 물리적으로 막힌 환자",
-      "correct": true,
-      "why": "사용하지 않는다."
-     },
-     {
-      "text": "수술 후 소변이 나오지 않지만 요로는 막히지 않은 환자",
+      "text": "수술 뒤 소변이 나오지 않지만 요로는 막히지 않은 환자",
       "correct": false,
       "why": "이 약을 쓰는 대상이다."
+     },
+     {
+      "text": "입이 마르는 환자",
+      "correct": false,
+      "why": "무스카린 자극은 오히려 침 분비를 늘리는 쪽이다."
      }
     ]
    }
   },
   {
-   "node_id": "n.autonomic.10",
+   "node_id": "n.autonomic.13",
    "name_ko": "증가",
    "name_en": "increase",
    "accepted_answers": [
@@ -517,12 +635,12 @@
     "빨라진다",
     "increase"
    ],
-   "prompt": "[방향 예측] 무스카린 길항제 atropine을 주면 심박수는?",
-   "reason_prompt": "[방향 예측] 심장의 부교감 자극을 막았을 때 심박수는?",
+   "prompt": "[부교감 차단 1/2 · 방향 예측] 무스카린 길항제 atropine이 심장의 무스카린 수용체를 막으면 심박수는?",
+   "reason_prompt": "[부교감 차단 1/2 · 방향 예측] 심장의 부교감 자극을 막았을 때 심박수는?",
    "explanation": "atropine은 무스카린 수용체를 경쟁적으로 막아 심박수를 높인다. 그래서 서맥 치료에 쓰이고, 부작용으로 빈맥이 나타난다.",
    "hint": "브레이크를 뗀다",
    "anatomical_id": "tis.cardiac_muscle.capillaries",
-   "checkpoint_id": "cp.autonomic.10",
+   "checkpoint_id": "cp.autonomic.13",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -547,25 +665,25 @@
    }
   },
   {
-   "node_id": "n.autonomic.11",
-   "name_ko": "atropine 부작용",
-   "name_en": "atropine 부작용",
+   "node_id": "n.autonomic.14",
+   "name_ko": "소변 정체",
+   "name_en": "소변 정체",
    "accepted_answers": [
-    "구강건조 | 소변 정체 | 빈맥",
-    "atropine 부작용"
+    "소변 정체"
    ],
-   "prompt": "atropine의 부작용으로 맞는 것을 모두 고르세요.",
-   "reason_prompt": "무스카린 수용체가 막혔을 때 나타나는 증상은?",
-   "explanation": "침·땀 분비가 줄어 입이 마르고 땀이 줄며, 동공이 커지고 초점이 흐려지고, 빈맥·소변 정체가 생긴다. 축동·설사·침 과다는 반대로 무스카린이 지나치게 켜졌을 때다.",
-   "hint": "마르고, 막히고, 빨라진다",
-   "anatomical_id": "tis.cardiac_muscle.capillaries",
-   "checkpoint_id": "cp.autonomic.11",
+   "prompt": "[부교감 차단 2/2 · 다른 장기] atropine은 방광 배뇨근의 같은 수용체도 막습니다. 생길 수 있는 변화는?",
+   "reason_prompt": "[부교감 차단 2/2 · 다른 장기] 배뇨근에 닿는 부교감 신호가 막히면?",
+   "explanation": "배뇨근의 무스카린 수용체가 막혀 수축이 약해지고 소변이 남는다. 같은 원리로 침이 줄어 입이 마르고, 동공이 커지고, 심박수가 빨라진다.",
+   "hint": "짜는 힘이 약해진다",
+   "anatomical_id": "fu.bladder_section.detrusor",
+   "checkpoint_id": "cp.autonomic.14",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
     "status": "MATCH",
     "refs": [
-     "R.P7 p24"
+     "R.P7 p24",
+     "R.P7 p21"
     ],
     "unconfirmed": [],
     "date": "2026-11-30"
@@ -578,51 +696,82 @@
     }
    ],
    "question": {
-    "input": "multi",
-    "kind": "choice",
+    "input": "choice",
+    "kind": "cause",
     "choices": [
-     {
-      "text": "구강건조",
-      "correct": true,
-      "why": "침샘 분비가 줄어든다."
-     },
      {
       "text": "소변 정체",
       "correct": true,
-      "why": "배뇨근 긴장이 줄어든다."
+      "why": "배뇨근 수축이 약해져 소변이 남는다."
      },
      {
-      "text": "빈맥",
-      "correct": true,
-      "why": "심장의 부교감 억제가 풀린다."
-     },
-     {
-      "text": "축동(동공 수축)",
+      "text": "소변이 자주 마렵다",
       "correct": false,
-      "why": "무스카린 자극의 반응이다. atropine은 동공을 키운다."
+      "why": "무스카린 자극 쪽의 반응이다."
      },
      {
-      "text": "설사",
+      "text": "방광이 더 세게 수축한다",
       "correct": false,
-      "why": "무스카린 자극의 반응이다. atropine은 위장관 운동을 줄인다."
+      "why": "bethanechol 같은 작용제의 반응이다."
      }
     ]
    }
   },
   {
-   "node_id": "n.autonomic.12",
+   "node_id": "n.autonomic.15",
+   "name_ko": "아세틸콜린에스터분해효소",
+   "name_en": "ache",
+   "accepted_answers": [
+    "아세틸콜린에스터분해효소",
+    "콜린에스터분해효소",
+    "아세틸콜린에스테라아제",
+    "콜린에스테라아제",
+    "아세틸콜린 분해효소",
+    "acetylcholinesterase",
+    "ache"
+   ],
+   "prompt": "[신경근접합부 1/3] 신경근접합부에서 아세틸콜린을 분해해 신호를 끝내는 효소는?",
+   "reason_prompt": "[신경근접합부 1/3] 수용체에 붙었던 아세틸콜린이 치워지는 단계에서 일하는 효소는?",
+   "explanation": "아세틸콜린에스터분해효소(콜린에스터분해효소)가 아세틸콜린을 분해해 전달을 끝낸다. 이 효소를 막는 약은 아세틸콜린을 오래 남긴다.",
+   "hint": "콜린 + 분해",
+   "anatomical_id": "mol.acetylcholinesterase.surface",
+   "checkpoint_id": "cp.autonomic.15",
+   "verification_status": "CONCEPTUAL",
+   "revisit": "review",
+   "lecture_check": {
+    "status": "MATCH",
+    "refs": [
+     "R.P7 p26"
+    ],
+    "unconfirmed": [],
+    "date": "2026-11-30"
+   },
+   "events": [
+    {
+     "type": "set_variable",
+     "var": "drug",
+     "value": "없음"
+    }
+   ],
+   "question": {
+    "input": "typing",
+    "kind": "structure"
+   }
+  },
+  {
+   "node_id": "n.autonomic.16",
    "name_ko": "분해 효소가 묶여 ACh가 남는다",
    "name_en": "분해 효소가 묶여 ACh가 남는다",
    "accepted_answers": [
     "효소가 약에 묶여 아세틸콜린이 덜 분해된다",
     "분해 효소가 묶여 ACh가 남는다"
    ],
-   "prompt": "[원인 추론] 중증 근무력증 환자에게 neostigmine을 주면 근력이 좋아지는 까닭은?",
-   "reason_prompt": "[원인 추론] 이 효소가 억제되면 신경근접합부에서 일어나는 일은?",
+   "prompt": "[신경근접합부 2/3 · 원인 추론] neostigmine이 이 효소를 붙잡아 두면 중증 근무력증 환자의 근력이 좋아지는 까닭은?",
+   "reason_prompt": "[신경근접합부 2/3 · 원인 추론] 이 효소가 억제되면 신경근접합부에서 일어나는 일은?",
    "explanation": "neostigmine은 이 효소(콜린에스터분해효소)에 붙어 천천히 분해되므로, 그동안 아세틸콜린을 분해할 효소가 줄어 아세틸콜린이 더 오래 남아 수용체를 활성화한다.",
    "hint": "분해가 늦어진다",
    "anatomical_id": "mol.acetylcholinesterase.ligands",
-   "checkpoint_id": "cp.autonomic.12",
+   "checkpoint_id": "cp.autonomic.16",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -664,19 +813,19 @@
    }
   },
   {
-   "node_id": "n.autonomic.13",
+   "node_id": "n.autonomic.17",
    "name_ko": "의식과 통증은 그대로",
    "name_en": "의식과 통증은 그대로",
    "accepted_answers": [
     "마비되었으니 환자는 아픔을 느끼지 못한다고 여긴다",
     "의식과 통증은 그대로"
    ],
-   "prompt": "[잘못된 수행 찾기] 경쟁(비탈분극) 신경근육 차단제를 쓰는 환자 간호에서 잘못된 생각은?",
-   "reason_prompt": "[잘못된 수행 찾기] 뇌로 들어가지 못하는 근이완제에 대한 오해는?",
+   "prompt": "[신경근접합부 3/3 · 잘못된 수행 찾기] 경쟁(비탈분극) 신경근육 차단제를 쓰는 환자 간호에서 잘못된 생각은?",
+   "reason_prompt": "[신경근접합부 3/3 · 잘못된 수행 찾기] 뇌로 들어가지 못하는 근이완제에 대한 오해는?",
    "explanation": "이 약은 운동종판의 니코틴 M 수용체를 막아 이완마비를 일으키지만 혈액뇌장벽을 건너지 못한다. 완전히 마비돼도 의식과 통증 지각은 그대로이므로 진정·진통을 따로 고려하고, 호흡정지를 대비해야 한다.",
    "hint": "뇌에는 닿지 않는다",
    "anatomical_id": "fu.nmj.junctional_folds",
-   "checkpoint_id": "cp.autonomic.13",
+   "checkpoint_id": "cp.autonomic.17",
    "verification_status": "CONCEPTUAL",
    "revisit": "review",
    "lecture_check": {
@@ -715,111 +864,6 @@
      }
     ]
    }
-  },
-  {
-   "node_id": "n.autonomic.14",
-   "name_ko": "PROPRANOLOL",
-   "name_en": "propranolol",
-   "accepted_answers": [
-    "propranolol"
-   ],
-   "prompt": "[비교] 천식 환자에게 고혈압 약으로 베타 차단제를 써야 한다면 더 피해야 할 약은?",
-   "reason_prompt": "[비교] 베타1과 베타2를 모두 막는 1세대 베타 차단제는?",
-   "explanation": "propranolol은 베타1·베타2를 모두 막아 기관지 수축을 일으킬 수 있다. metoprolol은 보통 용량에서 베타1을 선택적으로 막아 기관지 수축 가능성이 낮다.",
-   "hint": "1세대",
-   "anatomical_id": "fu.bronchiole_wall.smooth_muscle_layer",
-   "checkpoint_id": "cp.autonomic.14",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "PARTIAL",
-    "refs": [
-     "R.P7 p48",
-     "R.P7 p49",
-     "R.P7 p50"
-    ],
-    "unconfirmed": [
-     "자료 p50의 약물명 표기(Metaprolol)는 metoprolol의 오기로 보고 표준 표기를 씀"
-    ],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "베타 차단제 비교"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "compare",
-    "choices": [
-     {
-      "text": "propranolol",
-      "correct": true,
-      "why": "비선택적이라 기관지의 베타2도 막는다."
-     },
-     {
-      "text": "metoprolol",
-      "correct": false,
-      "why": "심장 선택적이라 기관지 영향이 적다."
-     }
-    ]
-   }
-  },
-  {
-   "node_id": "n.autonomic.15",
-   "name_ko": "첫 투여 실신",
-   "name_en": "첫 투여 실신",
-   "accepted_answers": [
-    "첫 알을 먹고 바로 운전해도 된다고 설명한다",
-    "첫 투여 실신"
-   ],
-   "prompt": "[잘못된 수행 찾기] prazosin을 처음 먹는 환자 교육에서 잘못된 것은?",
-   "reason_prompt": "[잘못된 수행 찾기] 알파1 차단제 첫 투여 때 위험한 설명은?",
-   "explanation": "prazosin은 알파1을 막아 혈관을 넓히므로 첫 투여 뒤 기립 저혈압으로 의식을 잃을 수 있다. 첫 용량을 적게 해 서서히 늘리고, 잠자기 직전에 먹고, 먹은 뒤 한동안 운전 같은 위험한 일을 피한다.",
-   "hint": "처음 먹은 날",
-   "anatomical_id": "fu.vessel_walls.vein_media",
-   "checkpoint_id": "cp.autonomic.15",
-   "verification_status": "CONCEPTUAL",
-   "revisit": "review",
-   "lecture_check": {
-    "status": "MATCH",
-    "refs": [
-     "R.P7 p44",
-     "R.P7 p45"
-    ],
-    "unconfirmed": [],
-    "date": "2026-11-30"
-   },
-   "events": [
-    {
-     "type": "set_variable",
-     "var": "drug",
-     "value": "prazosin"
-    }
-   ],
-   "question": {
-    "input": "choice",
-    "kind": "find_error",
-    "choices": [
-     {
-      "text": "첫 알을 먹고 바로 운전해도 된다고 설명한다",
-      "correct": true,
-      "why": "잘못이다. 먹은 뒤 한동안 위험한 활동을 피한다."
-     },
-     {
-      "text": "잠자기 직전에 첫 알을 먹게 한다",
-      "correct": false,
-      "why": "맞는 설명이다."
-     },
-     {
-      "text": "누웠다가 천천히 일어나라고 한다",
-      "correct": false,
-      "why": "맞는 설명이다. 기립 저혈압을 줄인다."
-     }
-    ]
-   }
   }
  ],
  "edges": [
@@ -839,7 +883,34 @@
    "path_id": "p.autonomic.2",
    "checkpoint_id": "cp.autonomic.3",
    "duration": 1500,
-   "timeline_id": "tl.autonomic.3"
+   "timeline_id": "tl.autonomic.3",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "beta1_heart",
+        "delta": 1
+       }
+      ],
+      "mechanisms": [
+       "ans",
+       "core"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "heart_rate",
+    "contractility",
+    "cardiac_output",
+    "mean_arterial_pressure"
+   ]
   },
   {
    "edge_id": "e.autonomic.3",
@@ -848,7 +919,11 @@
    "path_id": "p.autonomic.3",
    "checkpoint_id": "cp.autonomic.4",
    "duration": 1500,
-   "timeline_id": "tl.autonomic.4"
+   "timeline_id": "tl.autonomic.4",
+   "physiology_hide": [
+    "cardiac_output",
+    "mean_arterial_pressure"
+   ]
   },
   {
    "edge_id": "e.autonomic.4",
@@ -884,7 +959,32 @@
    "path_id": "p.autonomic.7",
    "checkpoint_id": "cp.autonomic.8",
    "duration": 1500,
-   "timeline_id": "tl.autonomic.8"
+   "timeline_id": "tl.autonomic.8",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "alpha1_vessel",
+        "delta": 1
+       }
+      ],
+      "mechanisms": [
+       "ans",
+       "core"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "systemic_vascular_resistance",
+    "mean_arterial_pressure"
+   ]
   },
   {
    "edge_id": "e.autonomic.8",
@@ -893,7 +993,22 @@
    "path_id": "p.autonomic.8",
    "checkpoint_id": "cp.autonomic.9",
    "duration": 1500,
-   "timeline_id": "tl.autonomic.9"
+   "timeline_id": "tl.autonomic.9",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.bp_rise"
+     },
+     {
+      "op": "feedback_step",
+      "loop_id": "fb.baroreflex"
+     }
+    ]
+   },
+   "physiology_hide": [
+    "heart_rate"
+   ]
   },
   {
    "edge_id": "e.autonomic.9",
@@ -929,7 +1044,32 @@
    "path_id": "p.autonomic.12",
    "checkpoint_id": "cp.autonomic.13",
    "duration": 1500,
-   "timeline_id": "tl.autonomic.13"
+   "timeline_id": "tl.autonomic.13",
+   "physiology": {
+    "ops": [
+     {
+      "op": "scenario_start",
+      "scenario_id": "sc.baseline"
+     },
+     {
+      "op": "causal_apply",
+      "changes": [
+       {
+        "var": "m2_heart",
+        "delta": -1
+       }
+      ],
+      "mechanisms": [
+       "ans",
+       "core"
+      ]
+     }
+    ]
+   },
+   "physiology_hide": [
+    "heart_rate",
+    "cardiac_output"
+   ]
   },
   {
    "edge_id": "e.autonomic.13",
@@ -948,10 +1088,56 @@
    "checkpoint_id": "cp.autonomic.15",
    "duration": 1500,
    "timeline_id": "tl.autonomic.15"
+  },
+  {
+   "edge_id": "e.autonomic.15",
+   "source_node": "n.autonomic.15",
+   "target_node": "n.autonomic.16",
+   "path_id": "p.autonomic.15",
+   "checkpoint_id": "cp.autonomic.16",
+   "duration": 1500,
+   "timeline_id": "tl.autonomic.16"
+  },
+  {
+   "edge_id": "e.autonomic.16",
+   "source_node": "n.autonomic.16",
+   "target_node": "n.autonomic.17",
+   "path_id": "p.autonomic.16",
+   "checkpoint_id": "cp.autonomic.17",
+   "duration": 1500,
+   "timeline_id": "tl.autonomic.17"
   }
  ],
  "complete": {
-  "node": "n.autonomic.15"
+  "node": "n.autonomic.17"
  },
- "generator": "tools/content/make_flow_lessons.py"
+ "generator": "tools/content/make_flow_lessons.py",
+ "physiology": {
+  "model": "content/physiology/cardiovascular-model.json",
+  "visual_bindings": false,
+  "context": "mechanism",
+  "scenario": "sc.baseline",
+  "monitor": [
+   "heart_rate",
+   "contractility",
+   "cardiac_output",
+   "mean_arterial_pressure",
+   "systemic_vascular_resistance"
+  ],
+  "graph": [
+   "heart_rate",
+   "mean_arterial_pressure"
+  ],
+  "observe": {
+   "scenarios": [
+    "sc.baseline",
+    "sc.bp_drop"
+   ],
+   "loops": [
+    "fb.baroreflex",
+    "fb.raas"
+   ]
+  },
+  "mechanism_note": "약물마다 기준 상태로 되돌린 뒤 수용체 하나만 바꿉니다."
+ }
 }

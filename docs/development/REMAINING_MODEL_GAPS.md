@@ -1,6 +1,6 @@
 # 남은 모형 부족 (STEP 08)
 
-생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-02
+생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-03
 
 ## 단원이 쓰는 모형
 

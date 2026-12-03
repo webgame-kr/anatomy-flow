@@ -1,6 +1,6 @@
 # 약리학 범위 보고서 (STEP 08)
 
-생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-02
+생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-03
 
 분모는 사용자가 준 약리학 강의자료 9개(1·2·3·5·6·7·9·10·13주차)와 자율신경 수용체 표다. 약리학 교재·녹음 전사본은 받지 못했다. 교재가 들어오면 범위를 다시 센다.
 
@@ -28,14 +28,14 @@
 
 | 단원 | 제목 | 문제 | 근거 | 상태 |
 |---|---|---|---|---|
-| rx.autonomic | 자율신경계 약물: 수용체를 알면 약이 보인다 | 15 | R.P7, R.PA | PLAYABLE |
+| rx.autonomic | 자율신경계 약물: 수용체를 알면 약이 보인다 | 17 | R.P7, R.P9, R.PA | PLAYABLE |
 | rx.pharmacokinetics | 약이 몸을 지나는 길: 흡수·분포·대사·배설과 수용체 | 16 | R.P1, R.P7 | PLAYABLE |
-| rx.cns | 중추신경계 약물: 통로·수용체·효소로 보는 마취·정신약물·진통 | 15 | R.P2, R.P3, R.P7 | PLAYABLE |
+| rx.cns | 중추신경계 약물: 통로·수용체·효소로 보는 마취·정신약물·진통 | 12 | R.P2, R.P3, R.P7 | PLAYABLE |
 | rx.cardiovascular | 심장을 돕는 약: 심부전·협심증·지질·항혈전 | 16 | R.P10, R.P9 | PLAYABLE |
-| rx.respiratory_gi | 숨길과 위를 돕는 약: 천식·COPD·알레르기·위산·구토 | 16 | R.P6 | PLAYABLE |
-| rx.endocrine | 혈당과 갑상샘을 맞추는 약: 인슐린·경구 혈당강하제·갑상샘 약물 | 16 | R.P1, R.P5 | PLAYABLE |
-| rx.anticancer | 암세포를 겨누는 약: 세포주기·세포독성·표적·면역 | 14 | R.P5 | PLAYABLE |
-| rx.antimicrobial | 세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성 | 15 | R.P13 | PLAYABLE |
+| rx.respiratory_gi | 숨길과 위를 돕는 약: 천식·COPD·알레르기·위산·구토 | 13 | R.P6 | PLAYABLE |
+| rx.endocrine | 혈당과 갑상샘을 맞추는 약: 인슐린·경구 혈당강하제·갑상샘 약물 | 14 | R.P1, R.P5 | PLAYABLE |
+| rx.anticancer | 암세포를 겨누는 약: 세포주기·세포독성·표적·면역 | 13 | R.P5 | PLAYABLE |
+| rx.antimicrobial | 세균만 겨누는 약: 세포벽·리보솜·엽산·DNA와 내성 | 13 | R.P13 | PLAYABLE |
 
 ## 다루지 않은 것
 

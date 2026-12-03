@@ -1,40 +1,39 @@
 # 문제 검증 보고서 (STEP 08)
 
-생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-02
+생성: `tools/content/pharm/make_step08_reports.py` · 2026-12-03
 
 대상: STEP 08에서 만든 약리·미생물 10개 단원. 형식 검사는 이 스크립트, 판정 경로는 브라우저 봇(`tests/lesson-bot.js`), 정답 누출은 `tests/ux-scenarios.js` leaks 결과를 옮겨 적었다.
 
 | 단원 | 문제 | 종류 | 형식 문제 | 강의 대조(MATCH) | 봇 완주 | 정답 누출 |
 |---|---|---|---|---|---|---|
-| rx.autonomic | 15 | choice:cause 2 · choice:compare 1 · choice:find_error 2 · multi:choice 3 · multi:compare 1 · order:order 1 · pick:structure 1 · typing:direction 3 · typing:type_en 1 | 0 | 14/15 | PASS 15/15 | 0건 |
+| rx.autonomic | 17 | choice:cause 4 · choice:compare 1 · choice:find_error 2 · order:order 1 · pick:structure 1 · typing:direction 5 · typing:structure 1 · typing:type_en 2 | 0 | 16/17 | PASS 17/17 | 0건 |
 | rx.pharmacokinetics | 16 | choice:cause 4 · choice:choice 1 · choice:compare 2 · choice:direction 1 · choice:find_error 1 · multi:choice 1 · order:order 2 · typing:structure 2 · typing:type_en 2 | 0 | 16/16 | PASS 16/16 | 0건 |
-| rx.cns | 15 | choice:cause 3 · choice:choice 3 · choice:compare 2 · choice:find_error 2 · multi:choice 2 · order:order 1 · typing:structure 1 · typing:type_en 1 | 0 | 15/15 | PASS 15/15 | 0건 |
-| rx.cardiovascular | 16 | choice:cause 3 · choice:choice 2 · choice:compare 2 · choice:find_error 3 · multi:choice 1 · typing:direction 2 · typing:structure 1 · typing:type_en 2 | 0 | 16/16 | PASS 16/16 | 0건 |
-| rx.respiratory_gi | 16 | choice:cause 1 · choice:choice 2 · choice:compare 3 · choice:find_error 2 · multi:choice 4 · typing 1 · typing:direction 1 · typing:structure 1 · typing:type_en 1 | 0 | 16/16 | PASS 16/16 | 0건 |
-| rx.endocrine | 16 | choice:cause 4 · choice:choice 2 · choice:compare 1 · choice:find_error 2 · multi:choice 2 · order:order 1 · typing:direction 3 · typing:type_en 1 | 0 | 16/16 | PASS 16/16 | 0건 |
-| rx.anticancer | 14 | choice:choice 7 · choice:compare 3 · multi:choice 2 · order:order 1 · typing 1 | 0 | 14/14 | PASS 14/14 | 0건 |
+| rx.cns | 12 | choice:cause 3 · choice:choice 2 · choice:compare 2 · choice:find_error 1 · multi:choice 1 · order:order 1 · typing:structure 1 · typing:type_en 1 | 0 | 12/12 | PASS 12/12 | 0건 |
+| rx.cardiovascular | 16 | choice:cause 3 · choice:choice 1 · choice:compare 2 · choice:find_error 3 · multi:choice 1 · typing:direction 3 · typing:structure 1 · typing:type_en 2 | 0 | 16/16 | PASS 16/16 | 0건 |
+| rx.respiratory_gi | 13 | choice:cause 1 · choice:choice 2 · choice:compare 2 · choice:find_error 1 · multi:choice 3 · typing 1 · typing:direction 1 · typing:structure 1 · typing:type_en 1 | 0 | 13/13 | PASS 13/13 | 0건 |
+| rx.endocrine | 14 | choice:cause 3 · choice:choice 1 · choice:compare 1 · choice:find_error 2 · multi:choice 2 · order:order 1 · typing:direction 3 · typing:type_en 1 | 0 | 14/14 | PASS 14/14 | 0건 |
+| rx.anticancer | 13 | choice:choice 7 · choice:compare 2 · multi:choice 2 · order:order 1 · typing 1 | 0 | 13/13 | PASS 13/13 | 0건 |
 | mi.microbes | 16 | choice:cause 2 · choice:choice 1 · choice:compare 3 · multi:choice 2 · order:order 1 · pick:structure 1 · typing 2 · typing:structure 2 · typing:type_en 2 | 0 | 16/16 | PASS 16/16 | 0건 |
 | mi.host_defense | 15 | choice:cause 2 · choice:choice 2 · choice:compare 5 · multi:choice 2 · order:order 1 · typing 3 | 0 | 15/15 | PASS 15/15 | 0건 |
-| rx.antimicrobial | 15 | choice:cause 2 · choice:compare 2 · choice:find_error 3 · multi:choice 2 · order:order 1 · pick:structure 1 · typing 2 · typing:type_en 2 | 0 | 15/15 | PASS 15/15 | 0건 |
+| rx.antimicrobial | 13 | choice:cause 2 · choice:compare 2 · choice:find_error 2 · multi:choice 1 · order:order 1 · pick:structure 1 · typing 2 · typing:type_en 2 | 0 | 13/13 | PASS 13/13 | 0건 |
 
-합계: 문제 154개, 형식 문제 0개.
+합계: 문제 145개, 형식 문제 0개.
 
 ## 문제 종류 분포
 
 | 입력:종류 | 수 |
 |---|---|
-| choice:compare | 24 |
-| choice:cause | 23 |
-| multi:choice | 21 |
-| choice:choice | 20 |
-| choice:find_error | 15 |
-| typing:type_en | 12 |
+| choice:cause | 24 |
+| choice:compare | 22 |
+| choice:choice | 17 |
+| multi:choice | 15 |
+| typing:type_en | 13 |
+| typing:direction | 12 |
+| choice:find_error | 12 |
 | order:order | 9 |
-| typing:direction | 9 |
 | typing: | 9 |
-| typing:structure | 7 |
+| typing:structure | 8 |
 | pick:structure | 3 |
-| multi:compare | 1 |
 | choice:direction | 1 |
 
 ## 형식 문제 목록
