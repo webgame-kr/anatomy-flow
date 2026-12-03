@@ -625,7 +625,305 @@ function organsKit(P) {
   };
 }
 
-const KITS = { gpcr: gpcrKit, transporter: transporterKit, wall: wallKit, organs: organsKit, ribosome: ribosomeKit, folate: folateKit, dna: dnaKit };
+const KITS = { gpcr: gpcrKit, transporter: transporterKit, wall: wallKit, organs: organsKit, ribosome: ribosomeKit, folate: folateKit, dna: dnaKit, pump: pumpKit, axon: axonKit, beta: betaKit, nucleotide: nucleotideKit };
+
+// ---------------- 키트: 막 펌프 (디곡신 Na⁺/K⁺-ATPase · PPI H⁺/K⁺-ATPase) ----------------
+// mode 'nak': 심근세포. 펌프가 Na⁺를 내보내고 K⁺를 들인다 → 교환 장소가 Na⁺를 들이며 Ca²⁺를 내보낸다(R.P10 p20 그림).
+//   약물이 펌프를 막으면 세포 안 Na⁺가 쌓이고 교환이 느려져 Ca²⁺가 쌓인다 → 액틴·미오신 수축이 커진다.
+// mode 'hk': 위 벽세포. 양성자 펌프가 H⁺를 위 속공간으로 내보낸다(R.P6 p42·p46). 약물이 막으면 위 속 H⁺가 줄어든다.
+function pumpKit(P) {
+  const p = { mode: 'nak', drugName: '디곡신', ...P };
+  const HK = p.mode === 'hk';
+  const g = new THREE.Group(); const L = [];
+  const mem = part(new THREE.Group(), 0);
+  const top = box(13, 0.32, 4, C.head); top.position.y = 0.55; const bot = box(13, 0.32, 4, C.head); bot.position.y = -0.55;
+  mem.add(top, bot, box(13, 0.8, 4, C.tail, { opacity: 0.35 })); g.add(mem);
+  const outY = 3.2; const inY = -3.0;
+  if (HK) L.push({ text: '위 속공간(위산 쪽)', at: [-5.2, 2.6, 0], phase: 0, cls: 'side' }, { text: '벽세포 안', at: [-5.2, -2.4, 0], phase: 0, cls: 'side' });
+  else L.push({ text: '세포 밖', at: [-5.2, 2.6, 0], phase: 0, cls: 'side' }, { text: '심근세포 안', at: [-5.2, -2.4, 0], phase: 0, cls: 'side' });
+  L.push({ text: '세포막', at: [5.6, 1.2, 2.2], phase: 0, cls: 'small' });
+  // 펌프(ATP를 써서 이온을 거꾸로 옮긴다)
+  const PX = HK ? 0 : -2.2;
+  const pumpG = part(new THREE.Group(), 1); pumpG.position.set(PX, 0, 0);
+  const pBody = rod(0.75, 1.9, C.pump, { emissive: C.pump, ei: 0.15 }); const pRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.12, 10, 32), mat('#f0c84a', { emissive: '#f0c84a', ei: 0.3 })); pRing.rotation.x = Math.PI / 2;
+  pumpG.add(pBody, pRing); g.add(pumpG);
+  L.push({ text: HK ? 'H⁺/K⁺-ATPase(양성자 펌프)' : 'Na⁺/K⁺-ATPase(나트륨-칼륨 펌프)', at: [PX, -1.75, 1.6], phase: 1, key: 'pump' });
+  const OUTION = HK ? '#e06a6a' : C.na;            // 펌프가 내보내는 이온(H⁺ 또는 Na⁺)
+  const outs = pool(g, 50, 0.15, OUTION); const ks = pool(g, 40, 0.16, C.k);
+  L.push({ text: HK ? 'H⁺(산)' : 'Na⁺', at: [PX + 1.4, 2.4, 1.2], phase: 1, cls: 'small na' }, { text: 'K⁺', at: [PX - 1.4, -2.2, 1.2], phase: 1, cls: 'small k' });
+  // 심근: 교환 장소 + Ca²⁺ + 수축 단위
+  const ex = part(new THREE.Group(), 2); ex.position.set(2.6, 0, 0); if (!HK) { ex.add(box(1.4, 1.8, 1.4, '#5fb7c9', { emissive: '#5fb7c9', ei: 0.1 })); g.add(ex); }
+  const exNa = pool(g, 30, 0.15, C.na); const exCa = pool(g, 30, 0.14, C.ca, { emissive: C.ca, ei: 0.4 });
+  if (!HK) L.push({ text: '교환 장소: Na⁺ 들어옴 ↔ Ca²⁺ 나감', at: [2.6, 1.9, 1.2], phase: 2, key: 'ncx' });
+  // 세포 안에 쌓인 이온(구름)
+  const naCloud = []; const caCloud = []; const hCloud = [];
+  const cloud = (arr, n, color, y0, x0, spread) => { for (let i = 0; i < n; i += 1) { const b = ball(0.13, color); b.visible = false; b.userData.base = new THREE.Vector3(x0 + (Math.random() - 0.5) * spread, y0 + (Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 2.4); b.userData.ph = Math.random() * 6; g.add(b); arr.push(b); } };
+  if (HK) cloud(hCloud, 22, '#e06a6a', outY + 0.2, 0, 9);
+  else { cloud(naCloud, 18, C.na, inY + 0.3, -1.6, 6); cloud(caCloud, 18, C.ca, inY - 0.4, 1.8, 5); }
+  // 신호(벽세포: 히스타민·가스트린·아세틸콜린 → 마지막 단계가 펌프)
+  const sig = pool(g, 20, 0.12, '#7a8fd6', { emissive: '#7a8fd6', ei: 0.4 });
+  if (HK) L.push({ text: '자극 신호(H2 수용체 등) → 마지막 단계가 펌프', at: [-3.4, -3.6, 1.0], phase: 2, cls: 'small' });
+  // 수축 단위(심근)
+  const eff = part(new THREE.Group(), 5); eff.position.set(0.6, -5.4, 0);
+  const thick = box(2.4, 0.34, 0.34, C.myosin); const thinL = box(2.1, 0.16, 0.16, C.actin); const thinR = box(2.1, 0.16, 0.16, C.actin); const zl = box(0.12, 1.3, 0.6, '#555'); const zr = box(0.12, 1.3, 0.6, '#555');
+  eff.add(thick, thinL, thinR, zl, zr); if (!HK) g.add(eff);
+  if (!HK) L.push({ text: 'Ca²⁺ → 액틴·미오신 → 수축력', at: [0.6, -6.6, 0.6], phase: 5, key: 'force' });
+  // 약물
+  const bound = part(new THREE.Group(), 3, { only: 'drug' }); const bm = ball(0.3, C.drug); bm.position.set(HK ? 0.9 : -0.9, 0.9, 0.6); bound.add(bm); pumpG.add(bound);
+  const dpool = pool(g, 16, 0.15, C.drug);
+  L.push({ text: HK ? `${p.drugName}: 펌프에 붙어 되돌릴 수 없게 억제` : `${p.drugName}: 펌프에 붙어 억제`, at: [PX, 3.6, 0.8], phase: 3, only: 'drug', cls: 'drug' });
+  if (HK) L.push({ text: '위 속으로 나가는 H⁺가 줄어듦', at: [3.6, 4.4, 0.8], phase: 4, only: 'drug', cls: 'drug' });
+  else L.push({ text: 'Na⁺가 쌓여 교환이 느려짐 → Ca²⁺가 쌓임', at: [-0.4, -4.0, 1.2], phase: 4, only: 'drug', cls: 'drug' });
+
+  let t = 0; let acc = 0; let xacc = 0; let sacc = 0; let dacc = 0; let beat = 0;
+  let level = 0;       // 세포 안 Na⁺ 쌓임(심근) 0~1
+  let acid = 1;        // 위 속 H⁺ 0~1(벽세포). 처음부터 산이 차 있다
+  const vals = HK ? { acid: 0 } : { na: 0, ca: 0 };
+  const focus = HK ? { all: () => [mem], pump: () => [pumpG], lumen: () => [mem, pumpG], drug: () => [pumpG, mem] }
+    : { all: () => [mem, eff], pump: () => [pumpG], ncx: () => [pumpG, ex], ions: () => [pumpG, ex, mem], force: () => [ex, eff, pumpG], drug: () => [pumpG, ex] };
+  return {
+    group: g, labels: L, focus, vals,
+    update(dt, s) {
+      t += dt;
+      const off = s.drug && s.phase >= 3;               // 펌프가 막혔는가
+      const act = off ? 1 - s.block : 1;
+      // 펌프: 안 → 밖(Na⁺·H⁺), 밖 → 안(K⁺)
+      if (s.phase >= 1) {
+        acc += dt * 3.0 * act;
+        while (acc >= 1) {
+          acc -= 1; const z = (Math.random() - 0.5) * 0.8;
+          outs.spawn(new THREE.Vector3(PX - 0.6 + Math.random() * 1.2, -2.4, z), new THREE.Vector3(PX + (Math.random() - 0.5) * 4, outY + Math.random(), z * 2), 1.4, new THREE.Vector3(PX, 0, z));
+          if (Math.random() < 0.7) ks.spawn(new THREE.Vector3(PX + (Math.random() - 0.5) * 3, outY, z), new THREE.Vector3(PX + (Math.random() - 0.5) * 3, -2.6, z * 2), 1.4, new THREE.Vector3(PX, 0, z));
+        }
+      }
+      pRing.rotation.z += dt * 3 * act;
+      pBody.material.color.set(off ? '#9a8f80' : C.pump);
+      if (HK) {
+        // 위 속 H⁺: 펌프가 일하면 차오르고, 막히면 빠진다
+        const want = act;
+        acid += (want - acid) * Math.min(1, dt * 1.0);
+        vals.acid = Math.round(acid * 10);
+        hCloud.forEach((b, i) => { b.visible = s.phase >= 1 && i < Math.round(acid * hCloud.length); const u = b.userData; b.position.set(u.base.x + Math.sin(t * 1.3 + u.ph) * 0.15, u.base.y + Math.cos(t * 1.1 + u.ph) * 0.15, u.base.z); });
+        if (s.phase >= 2) { sacc += dt * 1.5; while (sacc >= 1) { sacc -= 1; sig.spawn(new THREE.Vector3(-5 + Math.random() * 2, -4.2, (Math.random() - 0.5) * 2), new THREE.Vector3(PX, -1.0, 0.3), 1.8); } }
+      } else {
+        // 세포 안 Na⁺: 펌프가 막히면 쌓인다. 교환 장소는 Na⁺ 차이가 줄면 느려진다 → Ca²⁺가 덜 나가 쌓인다
+        const want = s.phase >= 3 && off ? 1 : 0;
+        level += (want - level) * Math.min(1, dt * 0.45);
+        const exRate = s.phase >= 2 ? 2.4 * (1 - 0.8 * level) : 0;
+        xacc += dt * exRate;
+        while (xacc >= 1) { xacc -= 1; const z = (Math.random() - 0.5) * 0.8; exNa.spawn(new THREE.Vector3(2.6 + (Math.random() - 0.5) * 2, outY, z), new THREE.Vector3(2.6 + (Math.random() - 0.5) * 2, -2.6, z), 1.5, new THREE.Vector3(2.4, 0, z)); exCa.spawn(new THREE.Vector3(2.8 + (Math.random() - 0.5) * 2, -2.6, z), new THREE.Vector3(2.8 + (Math.random() - 0.5) * 2, outY, z), 1.5, new THREE.Vector3(2.8, 0, z)); }
+        const na = s.phase >= 1 ? 0.2 + 0.8 * level : 0; const ca = s.phase >= 2 ? 0.2 + 0.8 * level : 0;
+        vals.na = Math.round(na * 10); vals.ca = Math.round(ca * 10);
+        naCloud.forEach((b, i) => { b.visible = i < Math.round(na * naCloud.length); const u = b.userData; b.position.set(u.base.x + Math.sin(t + u.ph) * 0.15, u.base.y + Math.cos(t * 1.2 + u.ph) * 0.12, u.base.z); });
+        caCloud.forEach((b, i) => { b.visible = i < Math.round(ca * caCloud.length); const u = b.userData; b.position.set(u.base.x + Math.sin(t * 1.4 + u.ph) * 0.15, u.base.y + Math.cos(t + u.ph) * 0.12, u.base.z); });
+        // 박동: Ca²⁺가 많을수록 더 크게 줄어든다
+        beat += dt * 1.2; const k = Math.max(0, Math.sin(beat * Math.PI * 2));
+        const amp = s.phase >= 5 ? (0.18 + 0.5 * ca) * k : 0;
+        thinL.position.x = -1.1 + amp * 0.9; thinR.position.x = 1.1 - amp * 0.9; zl.position.x = -2.15 + amp * 0.9; zr.position.x = 2.15 - amp * 0.9;
+      }
+      if (s.drug && s.phase >= 3) { dacc += dt * 1.2; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(PX - 3 + Math.random() * 6, outY + 1.2, 1), new THREE.Vector3(PX + (HK ? 0.9 : -0.9), 0.9, 0.6), 1.6); } }
+      outs.tick(dt); ks.tick(dt); exNa.tick(dt); exCa.tick(dt); sig.tick(dt); dpool.tick(dt);
+    },
+    reset() { outs.clear(); ks.clear(); exNa.clear(); exCa.clear(); sig.clear(); dpool.clear(); },
+  };
+}
+
+// ---------------- 키트: 축삭과 나트륨 통로 (국소마취제) ----------------
+// 신경 신호(활동전위)가 축삭을 따라 지나갈 때 나트륨 통로가 열려 Na⁺가 들어온다(개념).
+// 약물이 한 구간의 통로를 막으면 신호가 그 구간을 넘지 못한다(R.P2 p27).
+function axonKit(P) {
+  const p = { drugName: '리도카인', ...P };
+  const g = new THREE.Group(); const L = [];
+  const X0 = -5; const X1 = 5; const R = 0.75;
+  const ax = part(new THREE.Group(), 0);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(R, R, X1 - X0, 28, 1, true), mat('#e8c9a8', { opacity: 0.45 })); tube.rotation.z = Math.PI / 2; ax.add(tube);
+  const core = rod(0.12, X1 - X0, '#c9a27a'); core.rotation.z = Math.PI / 2; ax.add(core);
+  const endL = ball(0.9, '#d9b08a'); endL.position.x = X0 - 0.4; const endR = box(0.5, 1.8, 1.8, '#8a9ad6'); endR.position.x = X1 + 0.4; ax.add(endL, endR); g.add(ax);
+  L.push({ text: '감각 신경 축삭', at: [-1.0, -1.5, 0], phase: 0, key: 'axon' }, { text: '말초(통증·감각이 시작)', at: [X0 - 0.2, -1.6, 0], phase: 0, cls: 'small' }, { text: '→ 중추(뇌로)', at: [X1 + 0.2, -1.6, 0], phase: 0, cls: 'small' });
+  // 나트륨 통로(축삭 막 위)
+  const NCH = 7; const chs = []; const chG = part(new THREE.Group(), 1); g.add(chG);
+  for (let i = 0; i < NCH; i += 1) { const x = X0 + 1 + i * ((X1 - X0 - 2) / (NCH - 1)); const c = rod(0.2, 0.55, C.channel, { emissive: C.channel, ei: 0.1 }); c.position.set(x, R + 0.1, 0); chG.add(c); chs.push({ x, m: c }); }
+  L.push({ text: '나트륨 통로', at: [X0 + 1, R + 1.0, 0.4], phase: 1, key: 'channel' });
+  const BLK = [2, 3, 4];   // 약물이 닿는 구간(가운데)
+  const bx0 = chs[BLK[0]].x - 0.6; const bx1 = chs[BLK[BLK.length - 1]].x + 0.6;
+  // 신호(활동전위) 고리와 들어오는 Na⁺
+  const wave = part(new THREE.Group(), 2); const ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.12, 0.13, 10, 36), mat('#f0c84a', { emissive: '#f0c84a', ei: 0.8 })); ring.rotation.y = Math.PI / 2; wave.add(ring); g.add(wave);
+  const nas = pool(g, 60, 0.12, C.na);
+  L.push({ text: '신경 신호(활동전위)가 지나감', at: [2.6, -1.6, 0.6], phase: 2, cls: 'small' }, { text: 'Na⁺ 유입', at: [X0 + 1.2, -1.4, 0.6], phase: 2, cls: 'small na' });
+  const blockZone = part(new THREE.Group(), 3, { only: 'drug' }); const zone = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.25, R + 0.25, bx1 - bx0, 28, 1, true), mat(C.drug, { opacity: 0.18 })); zone.rotation.z = Math.PI / 2; zone.position.x = (bx0 + bx1) / 2; blockZone.add(zone);
+  for (const i of BLK) { const d = ball(0.2, C.drug); d.position.set(chs[i].x, R + 0.48, 0.2); blockZone.add(d); }
+  g.add(blockZone);
+  const dpool = pool(g, 16, 0.14, C.drug);
+  L.push({ text: `${p.drugName}: 이 구간의 나트륨 통로를 막음`, at: [(bx0 + bx1) / 2, 2.8, 0.8], phase: 3, only: 'drug', cls: 'drug' },
+    { text: '신호가 이 구간을 넘지 못함', at: [(bx0 + bx1) / 2, -2.6, 0.8], phase: 4, only: 'drug', cls: 'drug' },
+    { text: '감각이 뇌에 닿지 않음', at: [X1 - 0.6, 2.4, 0.8], phase: 5, only: 'drug', cls: 'drug' });
+  let t = 0; let w = X0; let dacc = 0; let gap = 0; let alive = true; let lastI = -1;
+  const res = []; const vals = { arrived: 0, tried: 0 };
+  const done = (ok) => { res.push(ok ? 1 : 0); if (res.length > 5) res.shift(); vals.arrived = res.reduce((a, b) => a + b, 0); vals.tried = res.length; };
+  const focus = { all: () => [ax], axon: () => [ax], channel: () => [chG], wave: () => [ax, chG], block: () => [blockZone, chG], end: () => [ax] };
+  return {
+    group: g, labels: L, focus, vals,
+    update(dt, s) {
+      t += dt;
+      const blocked = s.drug && s.phase >= 3;
+      if (s.phase >= 2) {
+        if (gap > 0) { gap -= dt; if (gap <= 0) { w = X0; alive = true; lastI = -1; } }
+        else {
+          w += dt * 3.2;
+          if (blocked && alive && w > bx0 + 0.4) { alive = false; done(false); gap = 1.0; }
+          if (w >= X1) { if (alive) done(true); gap = 0.8; }
+          // 통로를 지날 때 Na⁺가 들어온다
+          const i = chs.findIndex((c) => Math.abs(c.x - w) < 0.25);
+          if (i >= 0 && i !== lastI && alive) { lastI = i; const c = chs[i]; for (let k = 0; k < 3; k += 1) nas.spawn(new THREE.Vector3(c.x + (Math.random() - 0.5) * 0.4, 2.0, (Math.random() - 0.5) * 0.6), new THREE.Vector3(c.x + (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.6), 0.6, new THREE.Vector3(c.x, R + 0.2, 0), k * 0.05); }
+        }
+      } else { w = X0; gap = 0; }
+      wave.visible = s.phase >= 2 && gap <= 0;
+      ring.position.x = w; const fade = blocked && !alive ? 0 : 1; ring.scale.setScalar(fade ? 1 : 0.6);
+      for (let i = 0; i < NCH; i += 1) {
+        const c = chs[i]; const isB = blocked && BLK.includes(i); const open = s.phase >= 2 && !isB && alive && Math.abs(c.x - w) < 0.5 && gap <= 0;
+        c.m.material.color.set(isB ? '#8a8a96' : open ? '#f0c84a' : C.channel); c.m.material.emissiveIntensity = open ? 0.8 : 0.1;
+      }
+      if (s.drug && s.phase >= 3) { dacc += dt * 1.0; while (dacc >= 1) { dacc -= 1; const i = BLK[Math.floor(Math.random() * BLK.length)]; dpool.spawn(new THREE.Vector3(chs[i].x + (Math.random() - 0.5) * 2, 3.6, 1), new THREE.Vector3(chs[i].x, R + 0.48, 0.2), 1.4); } }
+      nas.tick(dt); dpool.tick(dt);
+    },
+    reset() { nas.clear(); dpool.clear(); res.length = 0; vals.arrived = 0; vals.tried = 0; w = X0; gap = 0; alive = true; },
+  };
+}
+
+// ---------------- 키트: 췌장 β세포 (설포닐유레아) ----------------
+// 정상: 포도당 → 대사 → ATP ↑ → ATP 민감 K⁺ 통로 닫힘 → 탈분극 → Ca²⁺ 유입 → 인슐린 분비(R.P5 p54 그림).
+// 약물은 같은 K⁺ 통로에 붙어 닫는다(포도당과 상관없이).
+function betaKit(P) {
+  const p = { drugName: '글리메피리드', glucose: 'low', ...P };
+  const g = new THREE.Group(); const L = [];
+  const W = 8; const H = 7;
+  const cell = part(new THREE.Group(), 0);
+  const body = box(W, H, 3, C.cell, { opacity: 0.25 }); cell.add(body);
+  const walls = [box(W, 0.2, 3, C.head), box(W, 0.2, 3, C.head), box(0.2, H, 3, C.head), box(0.2, H, 3, C.head)];
+  walls[0].position.y = H / 2; walls[1].position.y = -H / 2; walls[2].position.x = -W / 2; walls[3].position.x = W / 2; cell.add(...walls); g.add(cell);
+  L.push({ text: '췌장 β세포', at: [-2.6, H / 2 + 0.6, 0], phase: 0, key: 'cell' }, { text: '혈액', at: [W / 2 + 1.6, -H / 2 - 0.4, 0], phase: 0, cls: 'side' });
+  // 포도당 → 대사(미토콘드리아) → ATP
+  const glut = part(new THREE.Group(), 1); const gl = rod(0.35, 0.9, '#d66a6a'); gl.position.set(-2, H / 2, 0); glut.add(gl); g.add(glut);
+  const mito = part(new THREE.Group(), 1); const mm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8, 1), mat('#e0913a', { emissive: '#e0913a', ei: 0.15 })); mm.position.set(-1.6, 0.8, 0); mito.add(mm); g.add(mito);
+  const glu = pool(g, 24, 0.17, '#f2f2f2'); const atp = pool(g, 30, 0.12, '#f0c84a', { emissive: '#f0c84a', ei: 0.4 });
+  L.push({ text: '포도당', at: [-3.2, H / 2 + 1.4, 0.6], phase: 1, cls: 'small' }, { text: '대사 → ATP', at: [-1.6, 2.0, 0.8], phase: 1, cls: 'small' });
+  // ATP 민감 K⁺ 통로(오른쪽 위), 전압 의존 Ca²⁺ 통로(오른쪽 아래)
+  const KY = 1.4; const CY = -1.6;
+  const kch = part(new THREE.Group(), 1); const kc = rod(0.36, 0.9, '#e0a24a', { emissive: '#e0a24a', ei: 0.15 }); kc.rotation.z = Math.PI / 2; kc.position.set(W / 2, KY, 0); kch.add(kc); g.add(kch);
+  const cch = part(new THREE.Group(), 1); const cc = rod(0.36, 0.9, '#9a7ad6', { emissive: '#9a7ad6', ei: 0.15 }); cc.rotation.z = Math.PI / 2; cc.position.set(W / 2, CY, 0); cch.add(cc); g.add(cch);
+  const kp = pool(g, 30, 0.15, C.k); const cap = pool(g, 30, 0.13, C.ca, { emissive: C.ca, ei: 0.4 });
+  L.push({ text: 'ATP 민감 K⁺ 통로', at: [W / 2 + 0.2, KY + 1.0, 0.8], phase: 1, key: 'katp' }, { text: 'Ca²⁺ 통로(전압 의존)', at: [W / 2 + 0.2, CY - 1.0, 0.8], phase: 1, cls: 'small' });
+  // 인슐린 알갱이
+  const gran = []; const grG = part(new THREE.Group(), 1); g.add(grG);
+  for (let i = 0; i < 9; i += 1) { const b = ball(0.28, '#e06a8a', { emissive: '#e06a8a', ei: 0.2 }); b.userData.home = new THREE.Vector3(-1.2 + (i % 3) * 0.8, -1.6 - Math.floor(i / 3) * 0.7, (Math.random() - 0.5) * 0.8); b.position.copy(b.userData.home); grG.add(b); gran.push({ m: b, t: -1 }); }
+  const outIns = pool(g, 20, 0.2, '#e06a8a', { emissive: '#e06a8a', ei: 0.3 });
+  L.push({ text: '인슐린 알갱이', at: [-0.4, -3.9, 0.8], phase: 1, key: 'insulin' });
+  // 탈분극 표시(막 색)
+  L.push({ text: '탈분극', at: [W / 2 - 1.4, 0, 0.8], phase: 2, cls: 'small' });
+  // 약물
+  const bound = part(new THREE.Group(), 3, { only: 'drug' }); const bm = ball(0.3, C.drug); bm.position.set(W / 2 + 0.5, KY + 0.35, 0.4); bound.add(bm); g.add(bound);
+  const dpool = pool(g, 12, 0.15, C.drug);
+  L.push({ text: `${p.drugName}: K⁺ 통로에 붙어 닫음`, at: [W / 2 + 0.6, KY + 2.2, 0.8], phase: 3, only: 'drug', cls: 'drug' },
+    { text: 'Ca²⁺ 유입 → 인슐린 분비', at: [W / 2 + 0.6, CY - 2.2, 0.8], phase: 4, only: 'drug', cls: 'drug' });
+  let t = 0; let gacc = 0; let aacc = 0; let kacc = 0; let cacc = 0; let racc = 0; let dacc = 0; let dep = 0;
+  const rel = []; const vals = { released: 0 };
+  const focus = { all: () => [cell], cell: () => [cell], katp: () => [kch, cch, mito], channel: () => [kch, cch], insulin: () => [grG, cch], drug: () => [kch, cch, bound] };
+  return {
+    group: g, labels: L, focus, vals,
+    update(dt, s) {
+      t += dt;
+      const high = p.glucose === 'high' && s.phase >= 1;
+      const drugOn = s.drug && s.phase >= 3;
+      const closed = s.phase >= 1 && (high || drugOn);
+      dep += ((closed ? 1 : 0) - dep) * Math.min(1, dt * 1.5);
+      if (high) { gacc += dt * 2.5; while (gacc >= 1) { gacc -= 1; glu.spawn(new THREE.Vector3(-2 + (Math.random() - 0.5), H / 2 + 1.8, 0), new THREE.Vector3(-1.6, 0.8, 0), 1.6, new THREE.Vector3(-2, H / 2, 0)); } }
+      const atpRate = high ? 3 : 0.8;
+      if (s.phase >= 1) { aacc += dt * atpRate; while (aacc >= 1) { aacc -= 1; atp.spawn(new THREE.Vector3(-1.6, 0.8, 0), new THREE.Vector3(W / 2 - 0.4, KY + (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.6), 1.5); } }
+      // 열린 K⁺ 통로: K⁺가 밖으로 나간다
+      if (s.phase >= 1 && !closed) { kacc += dt * 3; while (kacc >= 1) { kacc -= 1; kp.spawn(new THREE.Vector3(W / 2 - 1.2, KY + (Math.random() - 0.5), 0), new THREE.Vector3(W / 2 + 2.2, KY + (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2), 1.2, new THREE.Vector3(W / 2, KY, 0)); } }
+      kc.material.color.set(closed ? '#8a7a66' : '#e0a24a'); kc.scale.set(closed ? 0.2 : 0.36, 0.9, closed ? 0.2 : 0.36);
+      // 탈분극 → Ca²⁺ 통로 열림
+      const caOpen = dep > 0.6;
+      cc.material.emissiveIntensity = caOpen ? 0.7 : 0.1;
+      for (const w of walls) w.material.color.set(dep > 0.6 ? '#e8b0a0' : C.head);
+      if (caOpen) { cacc += dt * 3; while (cacc >= 1) { cacc -= 1; cap.spawn(new THREE.Vector3(W / 2 + 2, CY + (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2), new THREE.Vector3(W / 2 - 1.6, CY + (Math.random() - 0.5), 0), 1.2, new THREE.Vector3(W / 2, CY, 0)); } }
+      // 인슐린 알갱이: Ca²⁺가 들어오면 막으로 가서 내보내진다
+      if (caOpen) { racc += dt * 1.2; while (racc >= 1) { racc -= 1; const gnn = gran.find((x) => x.t < 0); if (gnn) gnn.t = 0; } }
+      let n = 0;
+      for (const gnn of gran) {
+        if (gnn.t < 0) { gnn.m.position.copy(gnn.m.userData.home); gnn.m.visible = true; continue; }
+        gnn.t += dt; const k = Math.min(1, gnn.t / 1.0);
+        gnn.m.position.lerpVectors(gnn.m.userData.home, new THREE.Vector3(gnn.m.userData.home.x, -H / 2 + 0.2, 0), smooth(k));
+        if (k >= 1) { outIns.spawn(gnn.m.position.clone(), new THREE.Vector3(gnn.m.position.x + (Math.random() - 0.5) * 2, -H / 2 - 2.2, (Math.random() - 0.5) * 2), 1.4); n += 1; gnn.t = -1; }
+      }
+      // 최근 분비 수(약 8초)
+      rel.push([t, n]); while (rel.length && rel[0][0] < t - 8) rel.shift();
+      vals.released = Math.min(10, rel.reduce((a, b) => a + b[1], 0));
+      if (drugOn) { dacc += dt * 1.0; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(W / 2 + 3, KY + 2 + Math.random(), 1), new THREE.Vector3(W / 2 + 0.5, KY + 0.35, 0.4), 1.4); } }
+      glu.tick(dt); atp.tick(dt); kp.tick(dt); cap.tick(dt); outIns.tick(dt); dpool.tick(dt);
+    },
+    reset() { glu.clear(); atp.clear(); kp.clear(); cap.clear(); outIns.clear(); dpool.clear(); rel.length = 0; dep = 0; vals.released = 0; for (const gnn of gran) gnn.t = -1; },
+  };
+}
+
+// ---------------- 키트: 뉴클레오타이드 공급과 DNA 합성 (5-FU) ----------------
+// 티미딜산 합성효소가 dUMP → dTMP(DNA 재료)를 만들어 복제 갈래로 보낸다(R.P5 p20).
+// 약물의 활성형(FdUMP)이 효소에 붙으면 재료가 끊겨 DNA 합성이 멈춘다.
+function nucleotideKit(P) {
+  const p = { drugName: '5-FU', ...P };
+  const g = new THREE.Group(); const L = [];
+  const NB = 46; const X0 = -5.6; const DX = 0.25;
+  const dna = part(new THREE.Group(), 0); g.add(dna);
+  const mk = (color, grp, hide) => { const arr = []; for (let i = 0; i < NB; i += 1) { const b = ball(0.12, color); b.visible = !hide; grp.add(b); arr.push(b); } return arr; };
+  const sA = mk('#5a8fe0', dna); const sB = mk('#e0a24a', dna);
+  const nw = part(new THREE.Group(), 1); g.add(nw); const nA = mk('#9bd06a', nw, true); const nB = mk('#9bd06a', nw, true);
+  L.push({ text: '암세포 DNA', at: [5.8, 1.4, 0], phase: 0, key: 'dna' }, { text: '새로 만든 가닥(초록)', at: [-5.4, 2.6, 0], phase: 1, cls: 'small' });
+  const fork = part(new THREE.Group(), 1); const pol = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 1), mat('#e0913a', { emissive: '#e0913a', ei: 0.2 })); fork.add(pol); g.add(fork);
+  L.push({ text: 'DNA 합성(S기 복제)', at: [0, 2.6, 0.6], phase: 1, key: 'fork' });
+  // 재료 공장: 티미딜산 합성효소(dUMP → dTMP)
+  const ts = part(new THREE.Group(), 2); const tsM = new THREE.Mesh(new THREE.IcosahedronGeometry(0.75, 1), mat('#3f9f6a', { emissive: '#3f9f6a', ei: 0.25 })); tsM.position.set(-2.5, -3.4, 0); ts.add(tsM); g.add(ts);
+  const dump = pool(g, 20, 0.13, '#c9c9d6'); const dtmp = pool(g, 30, 0.13, '#9bd06a', { emissive: '#9bd06a', ei: 0.3 });
+  L.push({ text: '티미딜산 합성효소(dUMP → dTMP)', at: [-2.5, -4.7, 0.6], phase: 2, key: 'ts' }, { text: 'dTMP(DNA 재료)', at: [-0.6, -1.8, 0.8], phase: 2, cls: 'small' });
+  const stockG = part(new THREE.Group(), 2); g.add(stockG); const stock = [];
+  for (let i = 0; i < 10; i += 1) { const b = ball(0.13, '#9bd06a'); b.position.set(1.6 + (i % 5) * 0.32, -2.6 - Math.floor(i / 5) * 0.32, 0.4); stockG.add(b); stock.push(b); }
+  L.push({ text: '쌓아 둔 재료', at: [2.3, -3.6, 0.6], phase: 2, cls: 'small' });
+  // 약물: 활성형으로 바뀐 뒤 효소에 붙는다
+  const bound = part(new THREE.Group(), 3, { only: 'drug' }); const bm = ball(0.3, C.drug); bm.position.set(-2.5, -2.55, 0.5); bound.add(bm); g.add(bound);
+  const dpool = pool(g, 12, 0.14, C.drug);
+  L.push({ text: `${p.drugName} → 활성형(FdUMP)이 효소에 붙음`, at: [-4.2, -1.6, 0.8], phase: 3, only: 'drug', cls: 'drug' },
+    { text: '재료가 떨어져 DNA 합성이 멈춤', at: [1.0, 3.6, 0.8], phase: 4, only: 'drug', cls: 'drug' });
+  const F0 = -4.6; const F1 = 4.0;
+  let t = 0; let f = F0; let macc = 0; let dacc = 0; let have = 10; let cons = 0;
+  const vals = { copied: 0, stock: 10 };
+  const focus = { all: () => [dna, ts, stockG], dna: () => [dna], fork: () => [fork, dna, nw], ts: () => [ts, stockG, fork], drug: () => [ts, stockG, fork, bound] };
+  return {
+    group: g, labels: L, focus, vals,
+    update(dt, s) {
+      t += dt;
+      const off = s.drug && s.phase >= 3;
+      // 공장: 정상이면 재료를 만든다
+      if (s.phase >= 2 && !off) { macc += dt * 3.0; while (macc >= 1) { macc -= 1; dump.spawn(new THREE.Vector3(-5, -3.4 + (Math.random() - 0.5), 0), new THREE.Vector3(-2.5, -3.4, 0), 0.8); dtmp.spawn(new THREE.Vector3(-2.5, -3.4, 0), new THREE.Vector3(1.6 + Math.random() * 1.3, -2.7, 0.4), 1.0, null, 0.8); have = Math.min(10, have + 1); } }
+      tsM.material.color.set(off ? '#8a9a8e' : '#3f9f6a'); tsM.material.emissiveIntensity = off ? 0.02 : 0.2 + 0.25 * Math.max(0, Math.sin(t * 5));
+      // 복제 갈래: 재료가 있어야 나아간다(나아가며 재료를 쓴다)
+      if (s.phase < 1) { f = F0; have = 10; }
+      const can = s.phase < 2 || have > 0.2;
+      if (s.phase >= 1 && can) { const step = dt * 1.0; f += step; if (s.phase >= 2) { cons += step * 2.4; while (cons >= 1) { cons -= 1; have = Math.max(0, have - 1); } } if (f > F1) f = F0; }
+      vals.copied = Math.round(((f - F0) / (F1 - F0)) * 100); vals.stock = Math.round(have);
+      stock.forEach((b, i) => { b.visible = s.phase >= 2 && i < Math.round(have); });
+      for (let i = 0; i < NB; i += 1) {
+        const x = X0 + i * DX; const ph = i * 0.55 + (s.phase >= 1 && can ? t * 0.5 : 0);
+        const behind = s.phase >= 1 && x < f - 0.3; const split = behind ? Math.min(1, (f - 0.3 - x) / 0.9) : 0; const r = 0.36;
+        sA[i].position.set(x, r * Math.cos(ph) + split * 1.1, r * Math.sin(ph)); sB[i].position.set(x, -r * Math.cos(ph) - split * 1.1, -r * Math.sin(ph));
+        nA[i].visible = behind; nB[i].visible = behind;
+        if (behind) { nA[i].position.set(x, split * 1.1 - r * Math.cos(ph) * 0.9, -r * Math.sin(ph)); nB[i].position.set(x, -split * 1.1 + r * Math.cos(ph) * 0.9, r * Math.sin(ph)); }
+      }
+      pol.position.set(f, 0, 0.4); pol.rotation.y += dt * (can ? 2 : 0); pol.material.color.set(can ? '#e0913a' : '#9a8f80');
+      if (off) { dacc += dt * 1.0; while (dacc >= 1) { dacc -= 1; dpool.spawn(new THREE.Vector3(-5 + Math.random() * 2, -0.5, 1), new THREE.Vector3(-2.5, -2.55, 0.5), 1.4); } }
+      dump.tick(dt); dtmp.tick(dt); dpool.tick(dt);
+    },
+    reset() { dump.clear(); dtmp.clear(); dpool.clear(); have = 10; },
+  };
+}
 
 export function createMolecularStage({ scene, camera, container, loader, log = () => {} }) {
   const root = new THREE.Group(); root.name = 'mechanism-stage'; root.position.set(60, 0, 0); root.visible = false; scene.add(root);

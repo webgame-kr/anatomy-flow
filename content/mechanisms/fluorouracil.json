@@ -1,0 +1,465 @@
+{
+ "mechanism_id": "fluorouracil",
+ "title": "5-FU(플루오로우라실)",
+ "subtitle": "5-FU · 티미딜산 합성효소 억제 → DNA 합성 차단",
+ "mechanism_class": "antimetabolite.ts_inhibition",
+ "primary_target": "tgt.thymidylate_synthase",
+ "forbid": [
+  "알킬",
+  "유사분열",
+  "미세소관",
+  "교차결합",
+  "PD-1",
+  "항체"
+ ],
+ "forbid_claims": [
+  "DNA 가닥을 잇",
+  "세포주기와 상관없이"
+ ],
+ "quiz_lessons": [
+  "rx.anticancer"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "fluorouracil",
+   "name": "5-FU",
+   "class": "항대사제(pyrimidine 유사체)",
+   "ops": [],
+   "block": 0.95,
+   "stage_params": {
+    "drugName": "5-FU"
+   },
+   "note": "몸 안에서 활성형(FdUMP)으로 바뀐 뒤 티미딜산 합성효소를 억제해 thymidylate 생성을 막는다. 세포주기를 거치는 세포에 작용하고 S기 특정성을 보인다(R.P5 p20·p21).",
+   "evidence": [
+    "R.P5 p20",
+    "R.P5 p21"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cycle",
+   "title": "세포주기와 S기",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 0,
+     "focus": "dna",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "세포는 G1 → S → G2 → M 순으로 돌며 나뉜다. S기에 DNA를 복제한다. 쉬는 세포(G0)는 이 주기 밖에 있다(R.P5 p16). 화면은 암세포 DNA다(개념 모형)."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.P5 p16"
+   ],
+   "key": "sphase",
+   "checkpoint": {
+    "prompt": "세포주기에서 DNA를 복제하는 단계는?",
+    "answers": [
+     "S기",
+     "S",
+     "S phase",
+     "S 단계",
+     "S단계",
+     "에스기",
+     "합성기",
+     "S期"
+    ],
+    "hint": "G1 다음"
+   }
+  },
+  {
+   "id": "copy",
+   "title": "정상: DNA 합성",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 1,
+     "focus": "fork",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "복제 효소(주황)가 가닥을 벌리며 새 가닥(초록)을 만든다. 숫자는 복제된 길이다."
+   },
+   "drug": {
+    "text": "약물을 넣으면 이 숫자가 어떻게 되는지 뒤에서 본다."
+   },
+   "evidence": [
+    "R.P5 p16"
+   ],
+   "live": [
+    {
+     "key": "copied",
+     "label": "복제된 길이(%)"
+    }
+   ]
+  },
+  {
+   "id": "ts",
+   "title": "재료 공장: 티미딜산 합성효소",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 2,
+     "focus": "ts",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "아래의 효소(초록)가 dUMP(회색)에 메틸기를 붙여 dTMP(thymidylate, 초록 알갱이)를 만든다. dTMP는 DNA를 만드는 재료라 옆에 쌓였다가 복제에 쓰인다."
+   },
+   "drug": {
+    "text": "약물이 노리는 것이 이 효소다."
+   },
+   "evidence": [
+    "R.P5 p20"
+   ],
+   "key": "ts",
+   "live": [
+    {
+     "key": "stock",
+     "of": 10,
+     "label": "쌓아 둔 재료(dTMP)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "dUMP를 dTMP로 바꾸는 효소는?",
+    "answers": [
+     "티미딜산 합성효소",
+     "티미딜산합성효소",
+     "티미딜레이트 합성효소",
+     "thymidylate synthase",
+     "TS",
+     "Thymidylate 합성 효소",
+     "thymidylate 합성효소",
+     "티미딜산 합성 효소"
+    ],
+    "hint": "thymidylate를 만든다"
+   }
+  },
+  {
+   "id": "prodrug",
+   "title": "약물 투여: 활성형으로 바뀜",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 3,
+     "focus": "drug",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 효소가 재료를 만든다."
+   },
+   "drug": {
+    "text": "5-FU는 uracil을 닮은 pyrimidine 유사체다. 그대로는 작용하지 않고 몸 안에서 활성형(FdUMP)으로 바뀐 뒤 효소에 붙는다(보라). 효소가 멈춘다(회색)."
+   },
+   "evidence": [
+    "R.P5 p20",
+    "R.P5 p21"
+   ],
+   "effect": "direct",
+   "reason": {
+    "prompt": "5-FU가 효소를 막으려면 먼저 무엇이 일어나야 하나?",
+    "choices": [
+     {
+      "id": "active",
+      "text": "몸 안에서 활성형으로 바뀐다"
+     },
+     {
+      "id": "none",
+      "text": "아무 변화 없이 바로 붙는다"
+     }
+    ],
+    "answer": "active",
+    "why": "pyrimidine 유사체는 모두 활성 형태로 바뀌어야 하는 전구물질이다."
+   }
+  },
+  {
+   "id": "less",
+   "title": "재료(dTMP) 감소",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 3,
+     "focus": "ts",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 재료가 계속 채워진다."
+   },
+   "drug": {
+    "text": "효소가 멈춰 새 dTMP가 만들어지지 않는다. 쌓아 둔 재료가 복제에 쓰이며 바닥난다."
+   },
+   "evidence": [
+    "R.P5 p20"
+   ],
+   "effect": "direct",
+   "live": [
+    {
+     "key": "stock",
+     "of": 10,
+     "label": "쌓아 둔 재료(dTMP)"
+    }
+   ],
+   "reason": {
+    "prompt": "효소가 막히면 dTMP 생산은?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "dUMP → dTMP를 만드는 효소가 억제되었다."
+   }
+  },
+  {
+   "id": "stall",
+   "title": "DNA 합성이 멈춤",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 4,
+     "focus": "fork",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 복제가 끝까지 간다."
+   },
+   "drug": {
+    "text": "[2차 효과] 재료가 떨어지자 복제 효소가 멈춘다(회색). 복제된 길이가 더 늘지 않는다. S기에 있는 세포가 가장 크게 영향을 받는다."
+   },
+   "evidence": [
+    "R.P5 p20",
+    "R.P5 p21"
+   ],
+   "effect": "secondary",
+   "key": "direction",
+   "live": [
+    {
+     "key": "copied",
+     "label": "복제된 길이(%)"
+    },
+    {
+     "key": "stock",
+     "of": 10,
+     "label": "재료"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 암세포의 DNA 합성은? (증가/감소)",
+    "answers": [
+     "감소",
+     "줄어든다",
+     "줄어듦",
+     "줄어듬",
+     "줄어",
+     "감소한다",
+     "decrease",
+     "decreased",
+     "↓",
+     "멈춘다",
+     "멈춤"
+    ],
+    "hint": "재료가 떨어졌다"
+   },
+   "reason": {
+    "prompt": "재료가 떨어지면 DNA 합성은?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "dTMP 없이는 새 가닥을 잇지 못한다."
+   }
+  },
+  {
+   "id": "cycling",
+   "title": "주기를 도는 세포에만",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 4,
+     "focus": "all",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "같은 무대."
+   },
+   "drug": {
+    "text": "DNA를 복제하지 않는 세포에는 막을 과정이 없다. 그래서 세포주기를 거치며 활발히 나뉘는 세포에만 유효하고, 쉬는 세포(G0)는 비교적 피해 간다(R.P5 p16·p20). 빨리 나뉘는 정상 세포도 영향을 받는 까닭이다."
+   },
+   "evidence": [
+    "R.P5 p16",
+    "R.P5 p20"
+   ],
+   "reason": {
+    "prompt": "이 약이 비교적 잘 듣지 않는 세포는?",
+    "choices": [
+     {
+      "id": "g0",
+      "text": "쉬는 세포(G0)"
+     },
+     {
+      "id": "s",
+      "text": "S기의 세포"
+     }
+    ],
+    "answer": "g0",
+    "why": "DNA를 복제하지 않아 막을 과정이 없다."
+   }
+  },
+  {
+   "id": "compare",
+   "title": "비교: 정상 ↔ 약물",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 4,
+     "focus": "all",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "alternate": true,
+   "normal": {
+    "text": "정상: 효소가 재료를 만들고 복제가 끝까지 간다."
+   },
+   "drug": {
+    "text": "약물: 효소가 멈춰 재료가 떨어지고 복제가 멈춘다."
+   },
+   "evidence": [
+    "R.P5 p20"
+   ],
+   "live": [
+    {
+     "key": "copied",
+     "label": "복제된 길이(%)"
+    },
+    {
+     "key": "stock",
+     "of": 10,
+     "label": "재료"
+    }
+   ]
+  },
+  {
+   "id": "vs_other",
+   "title": "비교: 다른 세포독성 항암제",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 4,
+     "focus": "all",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 무대."
+   },
+   "drug": {
+    "text": "알킬화제는 DNA 자체를 건드려 세포주기 단계를 가리지 않는다(비특정). 파클리탁셀 같은 유사분열 억제제는 M기의 세포 분열을 막는다(R.P5 p15·p16). 5-FU는 재료를 끊어 S기의 DNA 합성을 막는다."
+   },
+   "evidence": [
+    "R.P5 p15",
+    "R.P5 p16"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "nucleotide",
+     "phase": 4,
+     "focus": "all",
+     "params": {
+      "drugName": "5-FU"
+     }
+    }
+   },
+   "normal": {
+    "text": "정상: 티미딜산 합성효소(dUMP → dTMP) → DNA 재료 → S기 DNA 복제 → 세포 분열."
+   },
+   "drug": {
+    "text": "5-FU: 활성형(FdUMP)으로 바뀜 → 티미딜산 합성효소 억제(직접) → dTMP 감소 → DNA 합성 멈춤(2차, 주기를 도는 세포)."
+   }
+  }
+ ],
+ "limitations": [
+  "DNA·효소·재료 모양은 개념 표현이다. 재료 수와 속도는 교육용 표현이다.",
+  "5-FU가 RNA에 끼어드는 작용 등은 다루지 않았다.",
+  "골수 억압 같은 간호 내용은 FLOW에 없다. QUIZ에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

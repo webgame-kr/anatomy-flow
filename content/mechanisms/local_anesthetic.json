@@ -1,0 +1,444 @@
+{
+ "mechanism_id": "local_anesthetic",
+ "title": "국소마취제",
+ "subtitle": "국소마취제 · 축삭 막의 나트륨 통로 차단 → 신경 전도 멈춤",
+ "mechanism_class": "ion_channel.nav_block",
+ "primary_target": "tgt.nav",
+ "forbid": [
+  "수용체",
+  "GABA",
+  "세로토닌",
+  "도파민",
+  "혈관 수축"
+ ],
+ "forbid_claims": [
+  "대뇌피질에 작용",
+  "칼륨 통로를 막"
+ ],
+ "quiz_lessons": [
+  "rx.cns"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "local_anesthetic",
+   "name": "국소마취제",
+   "class": "국소마취제(에스테르계·아미드계)",
+   "ops": [],
+   "block": 0.95,
+   "stage_params": {
+    "drugName": "국소마취제"
+   },
+   "note": "축삭 막의 나트륨 통로를 막아 Na⁺ 유입을 막고 전도를 멈춘다. 강의자료가 개별 약 이름을 들지 않아 계열 이름으로 보인다(R.P2 p26·p27).",
+   "evidence": [
+    "R.P2 p26",
+    "R.P2 p27"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "axon",
+   "title": "정상 구조: 감각 신경 축삭",
+   "scale": "CELL",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 0,
+     "focus": "all",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "말초의 감각 신경(개념 모형). 왼쪽 끝에서 생긴 감각 신호가 축삭을 따라 오른쪽(중추, 뇌 쪽)으로 간다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.P2 p26"
+   ]
+  },
+  {
+   "id": "channel",
+   "title": "나트륨 통로",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 1,
+     "focus": "channel",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "축삭 막에 나트륨 통로(파랑)가 줄지어 있다. 신호가 올 때 열려 Na⁺를 안으로 들인다."
+   },
+   "drug": {
+    "text": "약물이 노리는 것이 이 통로다."
+   },
+   "evidence": [
+    "R.P2 p27"
+   ],
+   "key": "channel",
+   "checkpoint": {
+    "prompt": "국소마취제가 축삭 막에서 막는 통로는?",
+    "answers": [
+     "나트륨 통로",
+     "나트륨통로",
+     "Na 통로",
+     "Na+ 통로",
+     "Na⁺ 통로",
+     "Na통로",
+     "소듐 통로",
+     "소듐통로",
+     "sodium channel",
+     "나트륨 채널",
+     "Na 채널"
+    ],
+    "hint": "Na⁺가 지나는 길"
+   }
+  },
+  {
+   "id": "conduct",
+   "title": "정상: 신호가 끝까지 간다",
+   "scale": "CELL",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 2,
+     "focus": "wave",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "신호(노란 고리)가 지나는 자리마다 통로가 열리고 Na⁺가 들어온다. 이것이 이어져 신호가 끝까지 간다(전도). 숫자는 보낸 신호(최근 5번까지) 가운데 끝에 닿은 수다."
+   },
+   "drug": {
+    "text": "약물을 넣으면 이 숫자가 어떻게 되는지 뒤에서 본다."
+   },
+   "evidence": [
+    "R.P2 p27"
+   ],
+   "key": "sodium",
+   "live": [
+    {
+     "key": "arrived",
+     "of": "tried",
+     "label": "끝에 닿은 신호(최근 5번까지)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "통로가 열릴 때 축삭 안으로 들어오는 이온은?",
+    "answers": [
+     "나트륨",
+     "Na",
+     "Na+",
+     "Na⁺",
+     "나트륨이온",
+     "나트륨 이온",
+     "소듐",
+     "sodium"
+    ],
+    "hint": "통로 이름과 같다"
+   }
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여(한 구간)",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 3,
+     "focus": "block",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 모든 통로가 신호에 맞춰 열린다."
+   },
+   "drug": {
+    "text": "약물을 놓은 구간(보라)의 나트륨 통로에 약물이 붙는다. 이 구간의 통로는 열리지 않는다(회색). 대뇌가 아니라 말초 신경에 국소로 작용한다."
+   },
+   "evidence": [
+    "R.P2 p26",
+    "R.P2 p27"
+   ],
+   "effect": "direct",
+   "reason": {
+    "prompt": "약물이 붙은 구간에서 Na⁺ 유입은?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "통로가 막혀 Na⁺가 들어오지 못한다."
+   }
+  },
+  {
+   "id": "stop",
+   "title": "전도가 멈춤",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 4,
+     "focus": "wave",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 신호가 끝까지 간다."
+   },
+   "drug": {
+    "text": "신호가 막힌 구간에 이르면 다음 통로가 열리지 않아 더 나아가지 못한다. 끝에 닿는 신호가 0이 된다."
+   },
+   "evidence": [
+    "R.P2 p27"
+   ],
+   "effect": "direct",
+   "key": "direction",
+   "live": [
+    {
+     "key": "arrived",
+     "of": "tried",
+     "label": "끝에 닿은 신호(최근 5번까지)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 끝(중추)에 닿는 신호의 수는? (증가/감소)",
+    "answers": [
+     "감소",
+     "줄어든다",
+     "줄어듦",
+     "줄어듬",
+     "줄어",
+     "감소한다",
+     "decrease",
+     "decreased",
+     "↓",
+     "멈춘다",
+     "멈춤",
+     "0",
+     "없음",
+     "없어진다"
+    ],
+    "hint": "막힌 구간을 넘지 못한다"
+   },
+   "reason": {
+    "prompt": "약물이 있을 때 끝에 닿는 신호 수는?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "막힌 구간에서 신호가 멈춘다."
+   }
+  },
+  {
+   "id": "numb",
+   "title": "감각이 사라짐",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 감각 신호가 중추로 전해진다."
+   },
+   "drug": {
+    "text": "[2차 효과] 신호가 중추에 닿지 않아 그 신경이 맡은 부위의 감각이 없어진다. 운동신경의 전도도 같은 방식으로 막힌다. 약물이 혈액으로 빠져나가면 다시 돌아온다(가역적)."
+   },
+   "evidence": [
+    "R.P2 p26",
+    "R.P2 p27"
+   ],
+   "effect": "secondary",
+   "live": [
+    {
+     "key": "arrived",
+     "of": "tried",
+     "label": "끝에 닿은 신호(최근 5번까지)"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": "먼저 막히는 감각",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 5,
+     "focus": "block",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "같은 무대."
+   },
+   "drug": {
+    "text": "신경마다 약물에 대한 민감성이 달라 통증이 가장 먼저 없어지고, 그다음 냉기·온기·접촉·압각 순이다. 수초가 없는 신경이 있는 신경보다 빨리 막힌다(R.P2 p27)."
+   },
+   "evidence": [
+    "R.P2 p27"
+   ],
+   "reason": {
+    "prompt": "국소마취에서 가장 먼저 없어지는 감각은?",
+    "choices": [
+     {
+      "id": "pain",
+      "text": "통증"
+     },
+     {
+      "id": "touch",
+      "text": "접촉"
+     },
+     {
+      "id": "pressure",
+      "text": "압각"
+     }
+    ],
+    "answer": "pain",
+    "why": "민감성 차이 때문에 통증이 가장 먼저 상실된다."
+   }
+  },
+  {
+   "id": "compare",
+   "title": "비교: 정상 ↔ 약물",
+   "scale": "CELL",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 4,
+     "focus": "wave",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "alternate": true,
+   "normal": {
+    "text": "정상: 통로가 차례로 열리며 신호가 끝까지 간다."
+   },
+   "drug": {
+    "text": "약물: 막힌 구간에서 신호가 멈춘다. 그 앞뒤의 신경은 그대로다."
+   },
+   "evidence": [
+    "R.P2 p27"
+   ],
+   "live": [
+    {
+     "key": "arrived",
+     "of": "tried",
+     "label": "끝에 닿은 신호(최근 5번까지)"
+    }
+   ]
+  },
+  {
+   "id": "vs_epi",
+   "title": "비교: 혈관 수축제를 함께 쓰는 까닭",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 무대."
+   },
+   "drug": {
+    "text": "국소 혈류가 많으면 약물이 빨리 혈액으로 빠져나가 마취가 짧다. 혈관 수축제(대개 에피네프린)를 함께 주면 그 자리의 혈류가 줄어 약물이 오래 머문다(R.P2 p27·p29). 통로를 막는 것은 여전히 국소마취제다."
+   },
+   "evidence": [
+    "R.P2 p27",
+    "R.P2 p29"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "axon",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "국소마취제"
+     }
+    }
+   },
+   "normal": {
+    "text": "정상: 신호 → 나트륨 통로가 차례로 열림(Na⁺ 유입) → 신호가 중추까지 전도."
+   },
+   "drug": {
+    "text": "국소마취제: 나트륨 통로 차단(직접) → Na⁺ 유입 없음 → 그 구간에서 전도 멈춤 → 감각(통증부터)·운동 소실(2차, 가역적)."
+   }
+  }
+ ],
+ "limitations": [
+  "축삭·통로·신호 모양은 개념 표현이다. 수초와 신호 속도는 그리지 않았다.",
+  "강의자료가 개별 약 이름을 들지 않아 \"국소마취제\"로 보인다.",
+  "중추신경 흥분 등 전신 영향과 간호 내용은 FLOW에 없다. QUIZ에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

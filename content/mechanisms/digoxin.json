@@ -1,0 +1,472 @@
+{
+ "mechanism_id": "digoxin",
+ "title": "디곡신",
+ "subtitle": "디곡신 · Na⁺/K⁺-ATPase 억제 → 세포 안 Ca²⁺ 증가 → 수축력 증가",
+ "mechanism_class": "membrane_pump.nak_atpase_inhibition",
+ "primary_target": "tgt.nak_atpase",
+ "forbid": [
+  "β1",
+  "cAMP",
+  "PDE",
+  "수용체"
+ ],
+ "forbid_claims": [
+  "칼슘 통로를 막",
+  "심박수를 늘"
+ ],
+ "quiz_lessons": [
+  "rx.cardiovascular"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "digoxin",
+   "name": "디곡신",
+   "class": "디기탈리스 배당체(심근수축제)",
+   "ops": [],
+   "block": 0.85,
+   "stage_params": {
+    "mode": "nak",
+    "drugName": "디곡신"
+   },
+   "note": "Na⁺/K⁺-ATPase를 억제해 심근세포 안에 Ca²⁺가 쌓이게 하고, Ca²⁺가 액틴과 미오신이 붙어 당기도록 도와 수축력이 커진다(R.P10 p20).",
+   "evidence": [
+    "R.P10 p19",
+    "R.P10 p20"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cell",
+   "title": "정상 구조: 심근세포 막",
+   "scale": "MEMBRANE",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 0,
+     "focus": "all",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "심장 근육세포의 세포막(개념 모형). 위는 세포 밖, 아래는 세포 안이다. 막을 사이에 두고 이온 농도가 다르다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ]
+  },
+  {
+   "id": "pump",
+   "title": "나트륨-칼륨 펌프",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 1,
+     "focus": "pump",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "막 효소가 ATP를 써서 세포 안 Na⁺(노랑)를 밖으로 내보내고 K⁺(보라)를 안으로 들인다. 그래서 세포 안 Na⁺는 늘 낮게 유지된다."
+   },
+   "drug": {
+    "text": "약물이 노리는 것이 이 펌프다."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ],
+   "key": "pump",
+   "live": [
+    {
+     "key": "na",
+     "of": 10,
+     "label": "세포 안 Na⁺(상대값)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "세포 안 Na⁺를 내보내고 K⁺를 들이는 막 효소는?",
+    "answers": [
+     "Na+/K+-ATPase",
+     "Na/K-ATPase",
+     "Na+/K+ ATPase",
+     "NaK ATPase",
+     "Na-K ATPase",
+     "나트륨칼륨펌프",
+     "나트륨-칼륨 펌프",
+     "나트륨 칼륨 펌프",
+     "나트륨/칼륨 ATP 분해효소",
+     "나트륨칼륨ATP분해효소",
+     "Na⁺/K⁺-ATPase",
+     "소듐포타슘펌프"
+    ],
+    "hint": "Na⁺/K⁺-…"
+   }
+  },
+  {
+   "id": "exchange",
+   "title": "교환 장소: Na⁺ 들어옴 ↔ Ca²⁺ 나감",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 2,
+     "focus": "ncx",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "옆의 교환 장소(하늘색)는 밖의 Na⁺가 안으로 들어오는 힘을 써서 세포 안 Ca²⁺(민트)를 밖으로 내보낸다. 박동 뒤 세포 안 Ca²⁺가 이렇게 줄어든다."
+   },
+   "drug": {
+    "text": "이 교환은 세포 안 Na⁺가 낮아야 잘 돌아간다."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ],
+   "live": [
+    {
+     "key": "ca",
+     "of": 10,
+     "label": "세포 안 Ca²⁺(상대값)"
+    }
+   ]
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 3,
+     "focus": "pump",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 펌프가 돌며 Na⁺를 내보낸다."
+   },
+   "drug": {
+    "text": "디곡신 분자(보라)가 펌프에 붙는다. 펌프가 거의 돌지 않는다(회색)."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ],
+   "effect": "direct",
+   "reason": {
+    "prompt": "디곡신이 붙은 펌프가 Na⁺를 내보내는 일은?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "펌프가 억제되어 Na⁺를 내보내지 못한다."
+   }
+  },
+  {
+   "id": "na_up",
+   "title": "세포 안 Na⁺가 쌓임",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 4,
+     "focus": "ions",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 세포 안 Na⁺가 낮게 유지된다."
+   },
+   "drug": {
+    "text": "내보내지 못한 Na⁺가 세포 안에 쌓인다(노란 점이 늘어난다)."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ],
+   "effect": "direct",
+   "live": [
+    {
+     "key": "na",
+     "of": 10,
+     "label": "세포 안 Na⁺(상대값)"
+    }
+   ],
+   "reason": {
+    "prompt": "펌프가 막히면 세포 안 Na⁺는?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "INCREASED",
+    "why": "들어오는 Na⁺는 그대로인데 내보내는 길이 막혔다."
+   }
+  },
+  {
+   "id": "ca_up",
+   "title": "교환이 느려져 Ca²⁺가 쌓임",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 4,
+     "focus": "ions",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 교환 장소가 Ca²⁺를 내보낸다."
+   },
+   "drug": {
+    "text": "[2차 효과] 세포 안 Na⁺가 많아지면 Na⁺가 들어오려는 힘이 약해져 교환이 느려진다. 그만큼 Ca²⁺가 덜 나가 세포 안에 쌓인다."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ],
+   "effect": "secondary",
+   "key": "calcium",
+   "live": [
+    {
+     "key": "ca",
+     "of": 10,
+     "label": "세포 안 Ca²⁺(상대값)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "교환이 느려져 심근세포 안에 쌓이는 이온은?",
+    "answers": [
+     "칼슘",
+     "Ca",
+     "Ca2+",
+     "Ca²⁺",
+     "Ca++",
+     "칼슘이온",
+     "칼슘 이온",
+     "calcium"
+    ],
+    "hint": "근육 수축의 열쇠"
+   }
+  },
+  {
+   "id": "force",
+   "title": "수축력 증가",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 5,
+     "focus": "force",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 박동마다 액틴·미오신이 일정하게 미끄러진다."
+   },
+   "drug": {
+    "text": "[2차 효과] 쌓인 Ca²⁺가 액틴과 미오신이 서로 붙어 당기도록 도와 한 번에 더 크게 줄어든다. 심근 수축력이 커진다."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ],
+   "effect": "secondary",
+   "key": "direction",
+   "live": [
+    {
+     "key": "ca",
+     "of": 10,
+     "label": "세포 안 Ca²⁺(상대값)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "세포 안 Ca²⁺가 늘면 심근 수축력은? (증가/감소)",
+    "answers": [
+     "증가",
+     "늘어난다",
+     "늘어남",
+     "늘어",
+     "증가한다",
+     "increase",
+     "increased",
+     "↑",
+     "많아진다",
+     "많아짐",
+     "커진다",
+     "커짐",
+     "강해진다",
+     "강해짐"
+    ],
+    "hint": "더 크게 줄어든다"
+   },
+   "reason": {
+    "prompt": "세포 안 Ca²⁺가 늘면 박동마다 심근이 줄어드는 정도는?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "INCREASED",
+    "why": "Ca²⁺가 액틴과 미오신이 붙어 당기도록 돕는다."
+   }
+  },
+  {
+   "id": "compare",
+   "title": "비교: 정상 ↔ 약물",
+   "scale": "CELL",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 5,
+     "focus": "force",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "alternate": true,
+   "normal": {
+    "text": "정상: 펌프가 돌고, 교환 장소가 Ca²⁺를 내보낸다. 수축은 보통 크기."
+   },
+   "drug": {
+    "text": "약물: 펌프가 멈추고 Na⁺ → Ca²⁺가 차례로 쌓인다. 수축이 더 크다."
+   },
+   "evidence": [
+    "R.P10 p20"
+   ],
+   "live": [
+    {
+     "key": "na",
+     "of": 10,
+     "label": "세포 안 Na⁺"
+    },
+    {
+     "key": "ca",
+     "of": 10,
+     "label": "세포 안 Ca²⁺"
+    }
+   ]
+  },
+  {
+   "id": "vs_other",
+   "title": "비교: 다른 심근수축제",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 무대."
+   },
+   "drug": {
+    "text": "수축력을 늘리는 길은 여럿이다. 도부타민은 주로 β1 수용체를 자극하고, 밀리논은 cAMP를 분해하는 PDE3를 막아 cAMP를 쌓는다(R.P10 p19). 디곡신은 수용체가 아니라 막 펌프를 막아 Ca²⁺를 쌓는다."
+   },
+   "evidence": [
+    "R.P10 p19"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "mode": "nak",
+      "drugName": "디곡신"
+     }
+    }
+   },
+   "normal": {
+    "text": "정상: 펌프가 Na⁺를 내보냄 → 교환 장소가 Ca²⁺를 내보냄 → 보통 수축."
+   },
+   "drug": {
+    "text": "디곡신: Na⁺/K⁺-ATPase 억제(직접) → 세포 안 Na⁺ 증가 → 교환 감소로 Ca²⁺ 증가 → 액틴·미오신 → 수축력 증가(2차)."
+   }
+  }
+ ],
+ "limitations": [
+  "막·펌프·이온 모양과 개수는 개념 표현이다. 0~10 숫자는 상대값이다.",
+  "교환 장소의 이름(Na⁺/Ca²⁺ 교환체)은 강의자료 그림의 \"교환 장소\"를 따랐다.",
+  "칼륨 농도 관리 같은 간호 내용은 FLOW에 없다. QUIZ에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

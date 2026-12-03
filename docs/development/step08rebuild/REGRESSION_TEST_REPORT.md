@@ -12,6 +12,7 @@
 | `tools/anatomy/atlas_coverage.py` | 비공개 항목 0(bad_dir 0, 파일명 언급 0). 날짜만 바뀐 3개 파일은 되돌림 |
 | 간호 판단 분리 뒤 Python 5묶음 다시 실행 | 505 · 64 · 62 · 34 · 67, 모두 통과 |
 | 항균제 FLOW 4개 추가 뒤 | test_mechanism 873 · test_lesson 64 · test_physiology_lesson 62 · test_question_types 34 · test_content_factory 67, 모두 통과 |
+| 약리 나머지 FLOW 5개 추가 뒤 | test_mechanism 1277 · test_lesson 64 · test_physiology_lesson 62 · test_question_types 34 · test_content_factory 67, 모두 통과 |
 | 앱 브라우저 창 | `BROWSER_TEST_REPORT.md` |
 
 ## 바뀐 공용 코드와 영향
@@ -20,6 +21,7 @@
 - `js/mechanism/molecular-stage.js`: wall 키트의 단계 번호가 바뀌었다(결손 4 · 돌출 5 · 용해 6). wall 키트를 쓰는 FLOW는 β-lactam·vancomycin뿐이라 둘 다 다시 확인했다.
 
 - `js/mechanism/molecular-stage.js`(FLOW 4개 추가): ribosome 키트에 `mode: tetra|amino|macro`를 넣었다(기본 tetra라 tetracycline은 그대로). 새 키트 folate·dna는 새 FLOW만 쓴다. tetracycline FLOW는 이번에 다시 걷지 않았다.
+- 새 키트 pump·axon·beta·nucleotide는 새 FLOW만 쓴다. `flow-main.js`는 실시간 값 분모 한 줄만 바뀌었다(기존 FLOW는 문자열 분모라 그대로).
 
 ## NOT TESTED
 

@@ -3,7 +3,12 @@
  "replaces_quizzes": [
   "rx.antimicrobial",
   "rx.autonomic",
-  "rx.antihypertensive"
+  "rx.antihypertensive",
+  "rx.cardiovascular",
+  "rx.cns",
+  "rx.respiratory_gi",
+  "rx.endocrine",
+  "rx.anticancer"
  ],
  "mechanisms": [
   {
@@ -220,6 +225,106 @@
    ],
    "scales": [
     "CELL",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "membrane_pump.nak_atpase_inhibition",
+   "mechanism_id": "digoxin",
+   "title": "디곡신",
+   "subtitle": "디곡신 · Na⁺/K⁺-ATPase 억제 → 세포 안 Ca²⁺ 증가 → 수축력 증가",
+   "card": "Na⁺/K⁺-ATPase 억제 → 수축력 증가",
+   "steps": 10,
+   "checkpoints": 3,
+   "reasoning": 3,
+   "drugs": [
+    "digoxin"
+   ],
+   "quiz_lessons": [
+    "rx.cardiovascular"
+   ],
+   "scales": [
+    "CELL",
+    "MEMBRANE",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "ion_channel.nav_block",
+   "mechanism_id": "local_anesthetic",
+   "title": "국소마취제",
+   "subtitle": "국소마취제 · 축삭 막의 나트륨 통로 차단 → 신경 전도 멈춤",
+   "card": "나트륨 통로 차단 → 전도 멈춤",
+   "steps": 10,
+   "checkpoints": 3,
+   "reasoning": 3,
+   "drugs": [
+    "local_anesthetic"
+   ],
+   "quiz_lessons": [
+    "rx.cns"
+   ],
+   "scales": [
+    "CELL",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "membrane_pump.hk_atpase_inhibition",
+   "mechanism_id": "ppi",
+   "title": "양성자펌프억제제(PPI)",
+   "subtitle": "PPI · 벽세포 H⁺/K⁺-ATPase 억제 → 위산 분비 감소",
+   "card": "양성자 펌프 억제 → 위산 감소",
+   "steps": 8,
+   "checkpoints": 2,
+   "reasoning": 3,
+   "drugs": [
+    "ppi"
+   ],
+   "quiz_lessons": [
+    "rx.respiratory_gi"
+   ],
+   "scales": [
+    "MEMBRANE",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "ion_channel.katp_block",
+   "mechanism_id": "sulfonylurea",
+   "title": "설포닐유레아",
+   "subtitle": "글리메피리드 · ATP 민감 K⁺ 통로 차단 → 인슐린 분비",
+   "card": "K⁺ 통로 차단 → 인슐린 분비",
+   "steps": 11,
+   "checkpoints": 3,
+   "reasoning": 4,
+   "drugs": [
+    "glimepiride"
+   ],
+   "quiz_lessons": [
+    "rx.endocrine"
+   ],
+   "scales": [
+    "CELL",
+    "MOLECULE"
+   ]
+  },
+  {
+   "mechanism_class": "antimetabolite.ts_inhibition",
+   "mechanism_id": "fluorouracil",
+   "title": "5-FU(플루오로우라실)",
+   "subtitle": "5-FU · 티미딜산 합성효소 억제 → DNA 합성 차단",
+   "card": "티미딜산 합성효소 억제 → DNA 합성 차단",
+   "steps": 10,
+   "checkpoints": 3,
+   "reasoning": 4,
+   "drugs": [
+    "fluorouracil"
+   ],
+   "quiz_lessons": [
+    "rx.anticancer"
+   ],
+   "scales": [
     "MOLECULE"
    ]
   }

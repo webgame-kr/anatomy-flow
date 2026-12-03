@@ -33,11 +33,13 @@ def cinema(start_ids, place, summary):
             'summary_ids': summary, 'start_shot': {'ids': start_ids, 'preset': 'organ', 'place': place, 'pad': 1.2, 'dir': 'front'}, 'nodes': {}, 'asks': {}}
 
 
-REPLACES_QUIZZES = ['rx.antimicrobial', 'rx.autonomic', 'rx.antihypertensive']
+REPLACES_QUIZZES = ['rx.antimicrobial', 'rx.autonomic', 'rx.antihypertensive', 'rx.cardiovascular', 'rx.cns', 'rx.respiratory_gi', 'rx.endocrine', 'rx.anticancer']
 # 기전 학습 목록 카드에 붙는 한 줄(기전만, 정답 노출 걱정 없는 목록 화면)
 CARD = {'beta_blocker': 'β1 수용체 차단', 'atropine': '무스카린 수용체 경쟁적 차단', 'loop_diuretic': '굵은오름다리 재흡수 억제',
         'beta_lactam': 'PBP 억제 → 교차결합 감소', 'vancomycin': '세포벽 전구체 결합 → 벽 합성 차단', 'tetracycline': '30S 결합 → tRNA 결합 차단',
-        'aminoglycoside': '30S 결합 → 잘못 읽기·조기 종결', 'macrolide': '50S 결합 → 사슬 연장 차단', 'sulfonamide': 'PABA 유사체 → 엽산 합성 차단', 'fluoroquinolone': 'DNA 선회효소 억제 → 복제 차단'}
+        'aminoglycoside': '30S 결합 → 잘못 읽기·조기 종결', 'macrolide': '50S 결합 → 사슬 연장 차단', 'sulfonamide': 'PABA 유사체 → 엽산 합성 차단', 'fluoroquinolone': 'DNA 선회효소 억제 → 복제 차단',
+        'digoxin': 'Na⁺/K⁺-ATPase 억제 → 수축력 증가', 'local_anesthetic': '나트륨 통로 차단 → 전도 멈춤', 'ppi': '양성자 펌프 억제 → 위산 감소',
+        'sulfonylurea': 'K⁺ 통로 차단 → 인슐린 분비', 'fluorouracil': '티미딜산 합성효소 억제 → DNA 합성 차단'}
 
 
 # ---------------- A. β 차단제 ----------------
@@ -202,9 +204,10 @@ LOOP = {
 # 원본은 antimicrobial_flows.py. 한 FLOW에 한 기전만 넣고, 간호 문제는 QUIZ로 뺐다.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import antimicrobial_flows as AM  # noqa: E402
+import unit_flows as UF  # noqa: E402
 import mechanism_registry as REG  # noqa: E402
 
-ALL = [BETA, ATRO, LOOP] + AM.DOCS
+ALL = [BETA, ATRO, LOOP] + AM.DOCS + UF.DOCS
 
 
 def step_ops(doc, drug):

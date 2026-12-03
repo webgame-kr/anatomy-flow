@@ -13,7 +13,7 @@
   "BROWSER_VALIDATED",
   "USER_REVIEWED"
  ],
- "count": 13,
+ "count": 18,
  "profiles": [
   {
    "receptor_subtypes": [],
@@ -350,6 +350,195 @@
    "evidence_refs": [
     "R.P13 p56",
     "R.P13 p57"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "cardiomyocyte"
+   ],
+   "affected_anatomical_ids": [
+    "cv.heart"
+   ],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "세포 안 Na⁺ 증가",
+    "교환 감소로 Ca²⁺ 증가",
+    "심근 수축력 증가"
+   ],
+   "drug_id": "drug.digoxin",
+   "generic_name_en": "digoxin",
+   "name_ko": "디곡신",
+   "drug_class_ids": [
+    "cardiac_glycosides",
+    "inotropes"
+   ],
+   "primary_target_ids": [
+    "tgt.nak_atpase"
+   ],
+   "action_types": [
+    "enzyme_inhibition"
+   ],
+   "selectivity_profile": "심근세포 막 펌프",
+   "mechanism_ids": [
+    "digoxin"
+   ],
+   "direct_effects": [
+    "Na⁺/K⁺-ATPase 억제"
+   ],
+   "evidence_refs": [
+    "R.P10 p19",
+    "R.P10 p20"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "sensory_neuron",
+    "motor_neuron"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "전도 멈춤",
+    "감각(통증부터)·운동 소실(가역적)"
+   ],
+   "drug_id": "drug.local_anesthetic",
+   "generic_name_en": "local anesthetics (class)",
+   "name_ko": "국소마취제",
+   "drug_class_ids": [
+    "local_anesthetics"
+   ],
+   "primary_target_ids": [
+    "tgt.nav"
+   ],
+   "action_types": [
+    "channel_block"
+   ],
+   "selectivity_profile": "말초 신경(대뇌피질에 작용하지 않음). 무수신경이 먼저 차단.",
+   "mechanism_ids": [
+    "local_anesthetic"
+   ],
+   "direct_effects": [
+    "나트륨 통로 차단"
+   ],
+   "evidence_refs": [
+    "R.P2 p26",
+    "R.P2 p27"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "parietal_cell"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "위산 분비 감소"
+   ],
+   "drug_id": "drug.ppi",
+   "generic_name_en": "proton pump inhibitors (class)",
+   "name_ko": "양성자펌프억제제",
+   "drug_class_ids": [
+    "proton_pump_inhibitors"
+   ],
+   "primary_target_ids": [
+    "tgt.hk_atpase"
+   ],
+   "action_types": [
+    "irreversible_enzyme_inhibition"
+   ],
+   "selectivity_profile": "위 벽세포",
+   "mechanism_ids": [
+    "ppi"
+   ],
+   "direct_effects": [
+    "H⁺/K⁺-ATPase 비가역 억제"
+   ],
+   "evidence_refs": [
+    "R.P6 p46"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "pancreatic_beta_cell"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "탈분극",
+    "Ca²⁺ 유입",
+    "인슐린 분비 증가"
+   ],
+   "drug_id": "drug.glimepiride",
+   "generic_name_en": "glimepiride",
+   "name_ko": "글리메피리드",
+   "drug_class_ids": [
+    "sulfonylureas"
+   ],
+   "primary_target_ids": [
+    "tgt.katp"
+   ],
+   "action_types": [
+    "channel_block"
+   ],
+   "selectivity_profile": "췌장 β세포. 포도당 농도와 무관하게 분비. 2형에만.",
+   "mechanism_ids": [
+    "sulfonylurea"
+   ],
+   "direct_effects": [
+    "ATP 민감 K⁺ 통로 차단"
+   ],
+   "evidence_refs": [
+    "R.P5 p54"
+   ],
+   "validation_status": "FLOW_PLAYABLE"
+  },
+  {
+   "receptor_subtypes": [],
+   "secondary_target_ids": [],
+   "affected_cell_types": [
+    "dividing_cell"
+   ],
+   "affected_anatomical_ids": [],
+   "drug_specific_branches": [],
+   "downstream_effects": [
+    "dTMP 감소",
+    "DNA 합성 차단"
+   ],
+   "drug_id": "drug.fluorouracil",
+   "generic_name_en": "fluorouracil",
+   "name_ko": "5-FU",
+   "drug_class_ids": [
+    "antimetabolites",
+    "pyrimidine_analogs"
+   ],
+   "primary_target_ids": [
+    "tgt.thymidylate_synthase"
+   ],
+   "action_types": [
+    "enzyme_inhibition_after_activation"
+   ],
+   "selectivity_profile": "세포주기를 거치는 세포, S기 특정성.",
+   "mechanism_ids": [
+    "fluorouracil"
+   ],
+   "direct_effects": [
+    "활성형(FdUMP) → 티미딜산 합성효소 억제"
+   ],
+   "evidence_refs": [
+    "R.P5 p20",
+    "R.P5 p21"
    ],
    "validation_status": "FLOW_PLAYABLE"
   },

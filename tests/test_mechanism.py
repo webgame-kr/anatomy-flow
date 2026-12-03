@@ -92,9 +92,9 @@ check('영문 대소문자', mechanism.check('CAMP', ['cAMP']))
 
 # 6) 콘텐츠 형식
 index = load_json('content/mechanisms/index.json')
-check('대표 콘텐츠 10개', len(index['mechanisms']) == 10)
+check('대표 콘텐츠 15개', len(index['mechanisms']) == 15)
 SCALES = ['BODY', 'ORGAN', 'TISSUE', 'CELL', 'MEMBRANE', 'RECEPTOR', 'MOLECULE']
-KITS = ['gpcr', 'transporter', 'wall', 'organs', 'ribosome', 'folate', 'dna']
+KITS = ['gpcr', 'transporter', 'wall', 'organs', 'ribosome', 'folate', 'dna', 'pump', 'axon', 'beta', 'nucleotide']
 for item in index['mechanisms']:
     doc = load_json('content/mechanisms/' + item['mechanism_id'] + '.json')
     mid = doc['mechanism_id']
@@ -246,6 +246,29 @@ check('검사기: 마크로라이드에 30S 주장 → 실패', any('잘못된 �
 bad = copy.deepcopy(cip)
 bad['steps'][3].pop('supplementary')
 check('검사기: 꼬임 설명에 보충 표시 없음 → 실패', any('보충 표시' in e for e in REG.validate([bad])))
+
+# 약리 나머지 단원 FLOW 5개(디곡신·국소마취제·PPI·설포닐유레아·5-FU)
+for mid, quiz in [('digoxin', 'rx.cardiovascular'), ('local_anesthetic', 'rx.cns'), ('ppi', 'rx.respiratory_gi'), ('sulfonylurea', 'rx.endocrine'), ('fluorouracil', 'rx.anticancer')]:
+    d = by[mid]
+    check(mid + ': 단원 퀴즈와 연결', quiz in d['quiz_lessons'])
+    check(mid + ': 정상↔약물 비교 단계', any(s2.get('alternate') for s2 in d['steps']))
+    check(mid + ': 다른 기전 비교는 contrast 하나', len([s2 for s2 in d['steps'] if s2.get('contrast')]) == 1)
+    check(mid + ': 타이핑 4개 이하', len([s2 for s2 in d['steps'] if s2.get('checkpoint')]) <= 4)
+    check(mid + ': 약물 투여 단계 하나', len([s2 for s2 in d['steps'] if s2.get('apply')]) == 1)
+    check(mid + ': 모든 단계에 근거 또는 정리', all(s2.get('evidence') or s2['id'] == 'summary' for s2 in d['steps']))
+check('디곡신: 수축력 증가로 끝남', any(s2.get('reason', {}).get('answer') == 'INCREASED' and s2['id'] == 'force' for s2 in by['digoxin']['steps']))
+check('PPI: 비가역 억제', any(s2.get('reason', {}).get('answer') == 'stay' for s2 in by['ppi']['steps']))
+check('설포닐유레아: 1형에는 효과 없음', any(s2.get('reason', {}).get('answer') == 't1' for s2 in by['sulfonylurea']['steps']))
+check('5-FU: 쉬는 세포(G0)는 비교적 피함', any(s2.get('reason', {}).get('answer') == 'g0' for s2 in by['fluorouracil']['steps']))
+bad = copy.deepcopy(by['ppi'])
+bad['steps'][1]['view']['stage']['params']['mode'] = 'nak'
+check('검사기: PPI에 나트륨-칼륨 펌프 무대 → 실패', any('펌프 무대 모드' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(by['fluorouracil'])
+bad['steps'][2]['normal']['text'] += ' 알킬화제처럼 DNA를 묶는다.'
+check('검사기: 5-FU에 다른 기전(알킬화) 섞임 → 실패', any('다른 기전 용어' in e for e in REG.validate([bad])))
+bad = copy.deepcopy(by['digoxin'])
+bad['steps'][4]['drug']['text'] += ' 용량을 줄인다.'
+check('검사기: FLOW에 간호 용어(용량) → 실패', any('간호·부작용' in e for e in REG.validate([bad])))
 
 print('PASS {} / FAIL {}'.format(len(passed), len(failed)))
 for f in failed:

@@ -181,7 +181,7 @@ function startLive(step, my) {
   const draw = () => {
     if (my !== S.token) { clearInterval(S.live); return; }
     const v = stage.values();
-    el.textContent = spec.map((x) => `${x.label} ${v[x.key] === undefined ? '-' : v[x.key]}${x.of ? ` / ${v[x.of]}` : ''}`).join(' · ');
+    el.textContent = spec.map((x) => `${x.label} ${v[x.key] === undefined ? '-' : v[x.key]}${x.of ? ` / ${typeof x.of === 'number' ? x.of : v[x.of]}` : ''}`).join(' · ');
   };
   draw();
   S.live = setInterval(draw, 400);

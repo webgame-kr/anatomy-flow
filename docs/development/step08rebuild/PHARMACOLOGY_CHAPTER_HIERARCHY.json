@@ -253,7 +253,29 @@
    "quiz_lessons": [
     "rx.cns"
    ],
-   "categories": []
+   "categories": [
+    {
+     "category_id": "cat.local_anesthetic",
+     "name_ko": "국소마취제",
+     "modules": [
+      {
+       "module_id": "nav_block",
+       "name_ko": "나트륨 통로 차단 → 전도 멈춤",
+       "flows": [
+        "local_anesthetic"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.cns"
+       ],
+       "evidence_refs": [
+        "R.P2 p27"
+       ],
+       "note": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "chapter_id": "ch.cardiovascular2",
@@ -262,7 +284,29 @@
    "quiz_lessons": [
     "rx.cardiovascular"
    ],
-   "categories": []
+   "categories": [
+    {
+     "category_id": "cat.inotropes",
+     "name_ko": "심근수축제",
+     "modules": [
+      {
+       "module_id": "nak_atpase_inhibition",
+       "name_ko": "Na⁺/K⁺-ATPase 억제 → Ca²⁺ 증가 → 수축력 증가",
+       "flows": [
+        "digoxin"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.cardiovascular"
+       ],
+       "evidence_refs": [
+        "R.P10 p20"
+       ],
+       "note": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "chapter_id": "ch.resp_gi",
@@ -271,7 +315,29 @@
    "quiz_lessons": [
     "rx.respiratory_gi"
    ],
-   "categories": []
+   "categories": [
+    {
+     "category_id": "cat.acid",
+     "name_ko": "위산 분비 억제",
+     "modules": [
+      {
+       "module_id": "hk_atpase_inhibition",
+       "name_ko": "양성자 펌프 비가역 억제 → 위산 감소",
+       "flows": [
+        "ppi"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.respiratory_gi"
+       ],
+       "evidence_refs": [
+        "R.P6 p46"
+       ],
+       "note": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "chapter_id": "ch.endocrine",
@@ -280,7 +346,29 @@
    "quiz_lessons": [
     "rx.endocrine"
    ],
-   "categories": []
+   "categories": [
+    {
+     "category_id": "cat.insulin_secretagogue",
+     "name_ko": "인슐린 분비 촉진",
+     "modules": [
+      {
+       "module_id": "katp_block",
+       "name_ko": "ATP 민감 K⁺ 통로 차단 → 인슐린 분비",
+       "flows": [
+        "sulfonylurea"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.endocrine"
+       ],
+       "evidence_refs": [
+        "R.P5 p54"
+       ],
+       "note": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "chapter_id": "ch.anticancer",
@@ -289,7 +377,29 @@
    "quiz_lessons": [
     "rx.anticancer"
    ],
-   "categories": []
+   "categories": [
+    {
+     "category_id": "cat.antimetabolite",
+     "name_ko": "항대사제",
+     "modules": [
+      {
+       "module_id": "ts_inhibition",
+       "name_ko": "티미딜산 합성효소 억제 → DNA 합성 차단(S기)",
+       "flows": [
+        "fluorouracil"
+       ],
+       "status": "FLOW_PLAYABLE",
+       "quiz_lessons": [
+        "rx.anticancer"
+       ],
+       "evidence_refs": [
+        "R.P5 p20"
+       ],
+       "note": ""
+      }
+     ]
+    }
+   ]
   }
  ]
 }

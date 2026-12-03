@@ -10,8 +10,8 @@ ch.autonomic,자율신경계 약물,R.P7,아드레날린 수용체 차단,beta_b
 ch.autonomic,자율신경계 약물,R.P7,콜린성 수용체 차단,muscarinic_blockade,FLOW_PLAYABLE,atropine,rx.autonomic,,
 ch.cardiovascular1,심혈관계 약물 1(항고혈압·이뇨),R.P9,이뇨제,loop_inhibition,FLOW_PLAYABLE,loop_diuretic,rx.antihypertensive,,
 ch.pkpd,약동학·약력학,R.P1,-,-,NOT_STARTED,,rx.pharmacokinetics,,기전 모듈로 아직 나누지 않음(QUIZ만)
-ch.cns,중추신경계 약물,"R.P2, R.P3",-,-,NOT_STARTED,,rx.cns,,기전 모듈로 아직 나누지 않음(QUIZ만)
-ch.cardiovascular2,심혈관계 약물 2,R.P10,-,-,NOT_STARTED,,rx.cardiovascular,,기전 모듈로 아직 나누지 않음(QUIZ만)
-ch.resp_gi,호흡기·위장관 약물,R.P6,-,-,NOT_STARTED,,rx.respiratory_gi,,기전 모듈로 아직 나누지 않음(QUIZ만)
-ch.endocrine,내분비 약물,R.P5,-,-,NOT_STARTED,,rx.endocrine,,기전 모듈로 아직 나누지 않음(QUIZ만)
-ch.anticancer,항암제,R.P5,-,-,NOT_STARTED,,rx.anticancer,,기전 모듈로 아직 나누지 않음(QUIZ만)
+ch.cns,중추신경계 약물,"R.P2, R.P3",국소마취제,nav_block,FLOW_PLAYABLE,local_anesthetic,rx.cns,R.P2 p27,
+ch.cardiovascular2,심혈관계 약물 2,R.P10,심근수축제,nak_atpase_inhibition,FLOW_PLAYABLE,digoxin,rx.cardiovascular,R.P10 p20,
+ch.resp_gi,호흡기·위장관 약물,R.P6,위산 분비 억제,hk_atpase_inhibition,FLOW_PLAYABLE,ppi,rx.respiratory_gi,R.P6 p46,
+ch.endocrine,내분비 약물,R.P5,인슐린 분비 촉진,katp_block,FLOW_PLAYABLE,sulfonylurea,rx.endocrine,R.P5 p54,
+ch.anticancer,항암제,R.P5,항대사제,ts_inhibition,FLOW_PLAYABLE,fluorouracil,rx.anticancer,R.P5 p20,

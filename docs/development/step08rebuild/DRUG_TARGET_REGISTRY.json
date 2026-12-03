@@ -13,7 +13,7 @@
   "BROWSER_VALIDATED",
   "USER_REVIEWED"
  ],
- "count": 12,
+ "count": 17,
  "targets": [
   {
    "target_id": "tgt.pbp",
@@ -123,6 +123,72 @@
    "normal_role": "DNA 복제·세포분열에 필요",
    "evidence_refs": [
     "R.P13 p57"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.nak_atpase",
+   "name_ko": "Na⁺/K⁺-ATPase(나트륨-칼륨 펌프)",
+   "name_en": "Na+/K+-ATPase",
+   "kind": "pump",
+   "organism": "human",
+   "location": "심근세포 막",
+   "normal_role": "세포 안 Na⁺를 내보내고 K⁺를 들임",
+   "evidence_refs": [
+    "R.P10 p20"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.nav",
+   "name_ko": "축삭 막의 나트륨 통로",
+   "name_en": "voltage-gated sodium channel",
+   "kind": "ion_channel",
+   "organism": "human",
+   "location": "말초 신경 축삭 막",
+   "normal_role": "Na⁺ 유입으로 신경 전도",
+   "evidence_refs": [
+    "R.P2 p27"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.hk_atpase",
+   "name_ko": "H⁺/K⁺-ATPase(양성자 펌프)",
+   "name_en": "H+/K+-ATPase",
+   "kind": "pump",
+   "organism": "human",
+   "location": "위 벽세포",
+   "normal_role": "위산 분비의 마지막 단계(H⁺를 위 속으로)",
+   "evidence_refs": [
+    "R.P6 p42",
+    "R.P6 p46"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.katp",
+   "name_ko": "ATP 민감 K⁺ 통로",
+   "name_en": "ATP-sensitive K+ channel",
+   "kind": "ion_channel",
+   "organism": "human",
+   "location": "췌장 β세포 막",
+   "normal_role": "ATP가 늘면 닫혀 탈분극 → 인슐린 분비",
+   "evidence_refs": [
+    "R.P5 p54"
+   ],
+   "supplementary": false
+  },
+  {
+   "target_id": "tgt.thymidylate_synthase",
+   "name_ko": "티미딜산 합성효소",
+   "name_en": "thymidylate synthase",
+   "kind": "enzyme",
+   "organism": "human",
+   "location": "세포질(분열하는 세포)",
+   "normal_role": "dUMP → dTMP(DNA 재료)",
+   "evidence_refs": [
+    "R.P5 p20"
    ],
    "supplementary": false
   },

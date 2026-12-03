@@ -1,0 +1,491 @@
+{
+ "mechanism_id": "sulfonylurea",
+ "title": "설포닐유레아",
+ "subtitle": "글리메피리드 · ATP 민감 K⁺ 통로 차단 → 인슐린 분비",
+ "mechanism_class": "ion_channel.katp_block",
+ "primary_target": "tgt.katp",
+ "forbid": [
+  "인크레틴",
+  "DPP-4",
+  "SGLT2",
+  "간에서 포도당",
+  "저항을 낮"
+ ],
+ "forbid_claims": [
+  "인슐린 감수성을 높",
+  "포도당 흡수를 늘"
+ ],
+ "quiz_lessons": [
+  "rx.endocrine"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "glimepiride",
+   "name": "글리메피리드",
+   "class": "설포닐유레아계",
+   "ops": [],
+   "block": 0.9,
+   "stage_params": {
+    "drugName": "글리메피리드"
+   },
+   "note": "췌장 β세포의 ATP 민감 칼륨 통로에 결합해 통로를 막는다 → 탈분극 → 칼슘 유입 → 인슐린 분비(R.P5 p54).",
+   "evidence": [
+    "R.P5 p54"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cell",
+   "title": "정상 구조: 췌장 β세포",
+   "scale": "CELL",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 0,
+     "focus": "all",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "인슐린을 만들어 내보내는 췌장 β세포(개념 모형). 오른쪽 아래가 혈액 쪽이다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ]
+  },
+  {
+   "id": "open",
+   "title": "공복: K⁺ 통로가 열려 있음",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 1,
+     "focus": "katp",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "포도당이 적을 때는 ATP가 적어 오른쪽 위의 K⁺ 통로(주황)가 열려 있다. K⁺(보라)가 밖으로 나가 막전위가 유지되고, 인슐린 알갱이(분홍)는 세포 안에 머문다."
+   },
+   "drug": {
+    "text": "약물이 노리는 것이 이 통로다."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "key": "katp",
+   "live": [
+    {
+     "key": "released",
+     "of": 10,
+     "label": "최근 분비된 인슐린 알갱이"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "ATP가 늘면 닫히는, β세포 막의 K⁺ 통로 이름은?",
+    "answers": [
+     "ATP 민감 칼륨 통로",
+     "ATP민감칼륨통로",
+     "ATP 민감 K 통로",
+     "ATP 민감 K+ 통로",
+     "ATP민감K+통로",
+     "ATP 민감 K⁺ 통로",
+     "KATP",
+     "K-ATP",
+     "KATP 통로",
+     "ATP 의존 칼륨 통로",
+     "ATP 감수성 칼륨 통로",
+     "ATP-sensitive K channel"
+    ],
+    "hint": "ATP에 민감한 K⁺ 통로"
+   }
+  },
+  {
+   "id": "glucose",
+   "title": "정상: 포도당이 오르면",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 2,
+     "focus": "all",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "high"
+     }
+    }
+   },
+   "normal": {
+    "text": "식후 포도당(흰 공)이 들어와 대사되면 ATP(노랑)가 늘고, ATP가 K⁺ 통로를 닫는다 → 막이 탈분극한다(막 색 변화) → Ca²⁺ 통로가 열려 Ca²⁺(민트)가 들어온다 → 인슐린 알갱이가 막으로 가 혈액으로 나간다."
+   },
+   "drug": {
+    "text": "이 경로의 한 칸을 약물이 직접 건드린다."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "live": [
+    {
+     "key": "released",
+     "of": 10,
+     "label": "최근 분비된 인슐린 알갱이"
+    }
+   ]
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여(공복 상태)",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 3,
+     "focus": "drug",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상, 공복) K⁺ 통로가 열려 있다."
+   },
+   "drug": {
+    "text": "글리메피리드 분자(보라)가 K⁺ 통로에 붙어 통로를 닫는다. 포도당이 적은데도 닫힌다."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "effect": "direct",
+   "reason": {
+    "prompt": "약물이 붙은 K⁺ 통로는?",
+    "choices": [
+     {
+      "id": "closed",
+      "text": "닫힌다"
+     },
+     {
+      "id": "open",
+      "text": "더 열린다"
+     },
+     {
+      "id": "same",
+      "text": "변화 없다"
+     }
+    ],
+    "answer": "closed",
+    "why": "약물이 통로에 결합해 차단한다."
+   }
+  },
+  {
+   "id": "depol",
+   "title": "탈분극",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 4,
+     "focus": "channel",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상, 공복) K⁺가 나가 막전위가 유지된다."
+   },
+   "drug": {
+    "text": "K⁺가 나가지 못해 세포막이 탈분극한다(막 색이 바뀐다). 그러자 아래의 전압 의존 Ca²⁺ 통로가 열린다."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "effect": "direct",
+   "key": "depolarization",
+   "checkpoint": {
+    "prompt": "K⁺ 통로가 닫혀 세포막 전위가 바뀌는 것을 무엇이라 하나?",
+    "answers": [
+     "탈분극",
+     "depolarization",
+     "탈분극화",
+     "세포막 탈분극",
+     "막 탈분극"
+    ],
+    "hint": "분극이 풀린다"
+   }
+  },
+  {
+   "id": "calcium",
+   "title": "Ca²⁺ 유입",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 4,
+     "focus": "insulin",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상, 공복) Ca²⁺ 통로가 닫혀 있다."
+   },
+   "drug": {
+    "text": "[2차 효과] 열린 Ca²⁺ 통로로 Ca²⁺가 들어오고, Ca²⁺가 인슐린 알갱이를 막 쪽으로 움직인다."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "effect": "secondary",
+   "reason": {
+    "prompt": "탈분극된 β세포 안으로 들어오는 이온은?",
+    "choices": [
+     {
+      "id": "ca",
+      "text": "Ca²⁺"
+     },
+     {
+      "id": "k",
+      "text": "K⁺"
+     },
+     {
+      "id": "cl",
+      "text": "Cl⁻"
+     }
+    ],
+    "answer": "ca",
+    "why": "전압 의존 Ca²⁺ 통로가 열린다."
+   }
+  },
+  {
+   "id": "release",
+   "title": "인슐린 분비 증가",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상, 공복) 인슐린 알갱이가 거의 나가지 않는다."
+   },
+   "drug": {
+    "text": "[2차 효과] 인슐린 알갱이가 막과 합쳐져 혈액으로 나간다. 혈당 수준과 관계없이 분비가 일어난다(R.P5 p54)."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "effect": "secondary",
+   "key": "direction",
+   "live": [
+    {
+     "key": "released",
+     "of": 10,
+     "label": "최근 분비된 인슐린 알갱이"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 β세포의 인슐린 분비는? (증가/감소)",
+    "answers": [
+     "증가",
+     "늘어난다",
+     "늘어남",
+     "늘어",
+     "증가한다",
+     "increase",
+     "increased",
+     "↑",
+     "많아진다",
+     "많아짐",
+     "커진다",
+     "커짐",
+     "강해진다",
+     "강해짐"
+    ],
+    "hint": "알갱이가 혈액으로 나간다"
+   },
+   "reason": {
+    "prompt": "공복인데 약물이 있으면 인슐린 분비는?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "INCREASED",
+    "why": "약물이 포도당 대신 K⁺ 통로를 닫았다."
+   }
+  },
+  {
+   "id": "type2",
+   "title": "내보낼 β세포가 있어야 한다",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 5,
+     "focus": "cell",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "같은 세포."
+   },
+   "drug": {
+    "text": "이 약은 β세포가 인슐린을 내보내게 하는 약이다. 그래서 인슐린을 만들 β세포가 남아 있는 2형 당뇨병에만 쓰고, 1형에는 효과가 없다(R.P5 p54)."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "reason": {
+    "prompt": "이 약이 효과를 내지 못하는 당뇨병은?",
+    "choices": [
+     {
+      "id": "t1",
+      "text": "1형"
+     },
+     {
+      "id": "t2",
+      "text": "2형"
+     }
+    ],
+    "answer": "t1",
+    "why": "1형은 인슐린을 내보낼 β세포 기능이 거의 없다."
+   }
+  },
+  {
+   "id": "compare",
+   "title": "비교: 정상(공복) ↔ 약물",
+   "scale": "CELL",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "alternate": true,
+   "normal": {
+    "text": "정상(공복): K⁺ 통로 열림 → 분비 거의 없음."
+   },
+   "drug": {
+    "text": "약물: K⁺ 통로 닫힘 → 탈분극 → Ca²⁺ → 분비."
+   },
+   "evidence": [
+    "R.P5 p54"
+   ],
+   "live": [
+    {
+     "key": "released",
+     "of": 10,
+     "label": "최근 분비된 인슐린 알갱이"
+    }
+   ]
+  },
+  {
+   "id": "vs_other",
+   "title": "비교: 다른 혈당강하제",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 무대."
+   },
+   "drug": {
+    "text": "메글리티나이드 계열은 같은 기전으로 분비를 일으키지만 더 짧게 작용한다(R.P5 p55). 피오글리타존은 분비가 아니라 인슐린 저항을 낮춰 근육·지방세포의 포도당 흡수를 늘린다(R.P5 p55). DPP-4 억제제는 인크레틴을 분해하는 효소를 막는다(R.P5 p53)."
+   },
+   "evidence": [
+    "R.P5 p53",
+    "R.P5 p55"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "CELL",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "beta",
+     "phase": 5,
+     "focus": "all",
+     "params": {
+      "drugName": "글리메피리드",
+      "glucose": "low"
+     }
+    }
+   },
+   "normal": {
+    "text": "정상: 포도당 → ATP ↑ → K⁺ 통로 닫힘 → 탈분극 → Ca²⁺ 유입 → 인슐린 분비."
+   },
+   "drug": {
+    "text": "글리메피리드: ATP 민감 K⁺ 통로 차단(직접, 포도당과 무관) → 탈분극 → Ca²⁺ 유입 → 인슐린 분비 증가(2차)."
+   }
+  }
+ ],
+ "limitations": [
+  "세포·통로·알갱이 모양과 개수는 개념 표현이다. 분비 수는 최근 약 8초 동안 센 교육용 값이다.",
+  "정상 경로(포도당 → ATP → 통로 닫힘)는 강의자료 그림(R.P5 p54)을 따랐다.",
+  "저혈당 같은 간호 내용은 FLOW에 없다. QUIZ에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

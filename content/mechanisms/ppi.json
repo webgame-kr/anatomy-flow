@@ -1,0 +1,377 @@
+{
+ "mechanism_id": "ppi",
+ "title": "양성자펌프억제제(PPI)",
+ "subtitle": "PPI · 벽세포 H⁺/K⁺-ATPase 억제 → 위산 분비 감소",
+ "mechanism_class": "membrane_pump.hk_atpase_inhibition",
+ "primary_target": "tgt.hk_atpase",
+ "forbid": [
+  "H2 차단",
+  "H2 수용체 차단",
+  "중화"
+ ],
+ "forbid_claims": [
+  "수용체를 막아",
+  "위산을 중화"
+ ],
+ "quiz_lessons": [
+  "rx.respiratory_gi"
+ ],
+ "scene": null,
+ "cinema": null,
+ "physiology": null,
+ "vars": [],
+ "drugs": [
+  {
+   "id": "ppi",
+   "name": "PPI",
+   "class": "양성자펌프억제제",
+   "ops": [],
+   "block": 0.92,
+   "stage_params": {
+    "mode": "hk",
+    "drugName": "PPI"
+   },
+   "note": "위산 분비의 마지막 단계인 벽세포의 H⁺/K⁺-ATPase를 비가역적으로 억제한다. 강의자료가 개별 약 이름을 들지 않아 계열 이름으로 보인다(R.P6 p46).",
+   "evidence": [
+    "R.P6 p42",
+    "R.P6 p46"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "cell",
+   "title": "정상 구조: 위 벽세포",
+   "scale": "MEMBRANE",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 0,
+     "focus": "all",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "normal": {
+    "text": "위샘의 벽세포(개념 모형). 위는 위 속공간, 아래는 벽세포 안이다. 이 세포가 위산을 내보낸다."
+   },
+   "drug": {
+    "text": "아직 약물이 없다."
+   },
+   "evidence": [
+    "R.P6 p42"
+   ]
+  },
+  {
+   "id": "pump",
+   "title": "양성자 펌프",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 1,
+     "focus": "pump",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "normal": {
+    "text": "막의 펌프가 ATP를 써서 H⁺(빨강)를 위 속으로 내보내고 K⁺(보라)를 들인다. 위 속에 H⁺가 쌓여 산이 된다."
+   },
+   "drug": {
+    "text": "약물이 노리는 것이 이 펌프다."
+   },
+   "evidence": [
+    "R.P6 p42",
+    "R.P6 p46"
+   ],
+   "key": "pump",
+   "live": [
+    {
+     "key": "acid",
+     "of": 10,
+     "label": "위 속 H⁺(상대값)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "H⁺를 위 속으로 내보내는 벽세포의 펌프 효소는?",
+    "answers": [
+     "H+/K+-ATPase",
+     "H/K-ATPase",
+     "H+/K+ ATPase",
+     "HK ATPase",
+     "H-K ATPase",
+     "양성자펌프",
+     "양성자 펌프",
+     "프로톤펌프",
+     "프로톤 펌프",
+     "proton pump",
+     "H⁺/K⁺-ATPase",
+     "수소칼륨펌프"
+    ],
+    "hint": "양성자(H⁺)를 내보내는 펌프"
+   }
+  },
+  {
+   "id": "last",
+   "title": "여러 신호의 마지막 단계",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 2,
+     "focus": "lumen",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "normal": {
+    "text": "히스타민(H2 수용체)·가스트린 같은 자극 신호(파랑)가 벽세포를 깨우지만, 어떤 신호든 마지막에는 이 펌프가 H⁺를 내보내야 위산이 나온다."
+   },
+   "drug": {
+    "text": "마지막 단계를 막으면 어느 신호로 시작했든 위산이 줄어든다."
+   },
+   "evidence": [
+    "R.P6 p42",
+    "R.P6 p46"
+   ],
+   "key": "final",
+   "live": [
+    {
+     "key": "acid",
+     "of": 10,
+     "label": "위 속 H⁺(상대값)"
+    }
+   ],
+   "reason": {
+    "prompt": "양성자 펌프는 위산 분비 과정의 어느 단계인가?",
+    "choices": [
+     {
+      "id": "last",
+      "text": "마지막 단계"
+     },
+     {
+      "id": "first",
+      "text": "첫 단계(신호 받기)"
+     }
+    ],
+    "answer": "last",
+    "why": "여러 자극이 모인 뒤 펌프가 H⁺를 내보내는 것이 최종 단계다."
+   }
+  },
+  {
+   "id": "apply",
+   "title": "약물 투여",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "apply": true,
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 3,
+     "focus": "drug",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 펌프가 돌며 H⁺를 내보낸다."
+   },
+   "drug": {
+    "text": "PPI 분자(보라)가 펌프에 붙는다. 한 번 붙으면 떨어지지 않아(비가역적) 그 펌프는 다시 일하지 못한다."
+   },
+   "evidence": [
+    "R.P6 p46"
+   ],
+   "effect": "direct",
+   "reason": {
+    "prompt": "PPI가 붙은 펌프는 약물이 몸에서 빠져나간 뒤에도?",
+    "choices": [
+     {
+      "id": "stay",
+      "text": "계속 멈춰 있다(비가역)"
+     },
+     {
+      "id": "back",
+      "text": "바로 다시 일한다"
+     }
+    ],
+    "answer": "stay",
+    "why": "비가역적으로 억제한다."
+   }
+  },
+  {
+   "id": "less",
+   "title": "위 속 H⁺ 감소",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 4,
+     "focus": "lumen",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "normal": {
+    "text": "(정상) 위 속에 H⁺가 차 있다."
+   },
+   "drug": {
+    "text": "내보내는 H⁺가 줄어 위 속 H⁺가 빠르게 줄어든다(빨간 점이 줄어든다)."
+   },
+   "evidence": [
+    "R.P6 p46"
+   ],
+   "effect": "direct",
+   "key": "direction",
+   "live": [
+    {
+     "key": "acid",
+     "of": 10,
+     "label": "위 속 H⁺(상대값)"
+    }
+   ],
+   "checkpoint": {
+    "prompt": "약물이 있을 때 위 속으로 나가는 H⁺는? (증가/감소)",
+    "answers": [
+     "감소",
+     "줄어든다",
+     "줄어듦",
+     "줄어듬",
+     "줄어",
+     "감소한다",
+     "decrease",
+     "decreased",
+     "↓",
+     "멈춘다",
+     "멈춤"
+    ],
+    "hint": "펌프가 멈췄다"
+   },
+   "reason": {
+    "prompt": "펌프가 막히면 위 속 H⁺(산)는?",
+    "choices": [
+     {
+      "id": "INCREASED",
+      "text": "증가"
+     },
+     {
+      "id": "DECREASED",
+      "text": "감소"
+     },
+     {
+      "id": "BASELINE",
+      "text": "변화 없음"
+     }
+    ],
+    "answer": "DECREASED",
+    "why": "H⁺를 내보내는 마지막 단계가 멈췄다."
+   }
+  },
+  {
+   "id": "compare",
+   "title": "비교: 정상 ↔ 약물",
+   "scale": "MOLECULE",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 4,
+     "focus": "lumen",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "alternate": true,
+   "normal": {
+    "text": "정상: 신호 → 펌프 → 위 속 H⁺가 차오른다."
+   },
+   "drug": {
+    "text": "약물: 신호는 와도 펌프가 멈춰 위 속 H⁺가 줄어든다."
+   },
+   "evidence": [
+    "R.P6 p46"
+   ],
+   "live": [
+    {
+     "key": "acid",
+     "of": 10,
+     "label": "위 속 H⁺(상대값)"
+    }
+   ]
+  },
+  {
+   "id": "vs_h2",
+   "title": "비교: H2 수용체 차단제",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 4,
+     "focus": "all",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "contrast": true,
+   "normal": {
+    "text": "같은 무대."
+   },
+   "drug": {
+    "text": "H2 수용체 차단제는 앞 단계인 히스타민의 H2 수용체 결합을 경쟁적으로 막는다(R.P6 p45). PPI는 마지막 단계인 펌프를 막아 더 빠르고 강하게 위산 분비를 줄인다(R.P6 p46). 제산제는 이미 나온 위산을 중화할 뿐 분비를 막지 않는다(R.P6 p44)."
+   },
+   "evidence": [
+    "R.P6 p44",
+    "R.P6 p45",
+    "R.P6 p46"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "정리",
+   "scale": "MOLECULE",
+   "default": "drug",
+   "view": {
+    "stage": {
+     "kit": "pump",
+     "phase": 4,
+     "focus": "all",
+     "params": {
+      "mode": "hk",
+      "drugName": "PPI"
+     }
+    }
+   },
+   "normal": {
+    "text": "정상: 자극 신호 → 벽세포 H⁺/K⁺-ATPase(마지막 단계) → 위 속 H⁺ → 위산."
+   },
+   "drug": {
+    "text": "PPI: H⁺/K⁺-ATPase 비가역 억제(직접) → 위 속으로 나가는 H⁺ 감소 → 위산 분비 감소."
+   }
+  }
+ ],
+ "limitations": [
+  "벽세포·펌프·이온 모양과 개수는 개념 표현이다. 0~10 숫자는 상대값이다.",
+  "강의자료가 개별 약 이름을 들지 않아 \"PPI\"로 보인다.",
+  "H. pylori 병용 치료와 간호 내용은 FLOW에 없다. QUIZ에 있다."
+ ],
+ "version": 1,
+ "verification": "COURSE_MATERIAL_PARTIAL",
+ "generator": "tools/content/pharm/make_mechanism_flows.py",
+ "note": "교육용 단순화 모델이다. 실제 환자의 투여량·반응을 예측하지 않는다. 분자·세포 그림은 개념 모형이다."
+}

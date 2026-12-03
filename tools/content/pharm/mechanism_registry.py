@@ -25,6 +25,16 @@ TARGETS = [
      'detail_supplementary': '복제 앞쪽의 꼬임을 푼다(강의자료 없음, SOURCE_REVIEW_NEEDED)'},
     {'target_id': 'tgt.topo4', 'name_ko': '국소이성화효소 IV', 'name_en': 'topoisomerase IV', 'kind': 'enzyme', 'organism': 'bacteria',
      'location': '세포질(DNA)', 'normal_role': 'DNA 복제·세포분열에 필요', 'evidence_refs': ['R.P13 p57'], 'supplementary': False},
+    {'target_id': 'tgt.nak_atpase', 'name_ko': 'Na⁺/K⁺-ATPase(나트륨-칼륨 펌프)', 'name_en': 'Na+/K+-ATPase', 'kind': 'pump', 'organism': 'human',
+     'location': '심근세포 막', 'normal_role': '세포 안 Na⁺를 내보내고 K⁺를 들임', 'evidence_refs': ['R.P10 p20'], 'supplementary': False},
+    {'target_id': 'tgt.nav', 'name_ko': '축삭 막의 나트륨 통로', 'name_en': 'voltage-gated sodium channel', 'kind': 'ion_channel', 'organism': 'human',
+     'location': '말초 신경 축삭 막', 'normal_role': 'Na⁺ 유입으로 신경 전도', 'evidence_refs': ['R.P2 p27'], 'supplementary': False},
+    {'target_id': 'tgt.hk_atpase', 'name_ko': 'H⁺/K⁺-ATPase(양성자 펌프)', 'name_en': 'H+/K+-ATPase', 'kind': 'pump', 'organism': 'human',
+     'location': '위 벽세포', 'normal_role': '위산 분비의 마지막 단계(H⁺를 위 속으로)', 'evidence_refs': ['R.P6 p42', 'R.P6 p46'], 'supplementary': False},
+    {'target_id': 'tgt.katp', 'name_ko': 'ATP 민감 K⁺ 통로', 'name_en': 'ATP-sensitive K+ channel', 'kind': 'ion_channel', 'organism': 'human',
+     'location': '췌장 β세포 막', 'normal_role': 'ATP가 늘면 닫혀 탈분극 → 인슐린 분비', 'evidence_refs': ['R.P5 p54'], 'supplementary': False},
+    {'target_id': 'tgt.thymidylate_synthase', 'name_ko': '티미딜산 합성효소', 'name_en': 'thymidylate synthase', 'kind': 'enzyme', 'organism': 'human',
+     'location': '세포질(분열하는 세포)', 'normal_role': 'dUMP → dTMP(DNA 재료)', 'evidence_refs': ['R.P5 p20'], 'supplementary': False},
     {'target_id': 'tgt.beta1', 'name_ko': 'β1 아드레날린 수용체', 'name_en': 'beta-1 adrenergic receptor', 'kind': 'GPCR', 'organism': 'human',
      'location': '심근세포·콩팥 사구체옆세포', 'normal_role': '심박수·수축력 증가, 레닌 분비', 'evidence_refs': ['R.PA p2', 'R.P7 p13'], 'supplementary': False},
     {'target_id': 'tgt.beta2', 'name_ko': 'β2 아드레날린 수용체', 'name_en': 'beta-2 adrenergic receptor', 'kind': 'GPCR', 'organism': 'human',
@@ -80,6 +90,26 @@ PROFILES = [
       primary_target_ids=['tgt.dna_gyrase'], secondary_target_ids=['tgt.topo4'], action_types=['enzyme_inhibition'], selectivity_profile='포유류 효소는 대체로 둔감.',
       mechanism_ids=['fluoroquinolone'], affected_cell_types=['bacteria'], direct_effects=['DNA 선회효소·국소이성화효소 IV 억제'],
       downstream_effects=['DNA 복제·세포분열 억제', '빠른 살균'], evidence_refs=['R.P13 p56', 'R.P13 p57'], validation_status='FLOW_PLAYABLE'),
+    P(drug_id='drug.digoxin', generic_name_en='digoxin', name_ko='디곡신', drug_class_ids=['cardiac_glycosides', 'inotropes'],
+      primary_target_ids=['tgt.nak_atpase'], action_types=['enzyme_inhibition'], selectivity_profile='심근세포 막 펌프',
+      mechanism_ids=['digoxin'], affected_cell_types=['cardiomyocyte'], affected_anatomical_ids=['cv.heart'], direct_effects=['Na⁺/K⁺-ATPase 억제'],
+      downstream_effects=['세포 안 Na⁺ 증가', '교환 감소로 Ca²⁺ 증가', '심근 수축력 증가'], evidence_refs=['R.P10 p19', 'R.P10 p20'], validation_status='FLOW_PLAYABLE'),
+    P(drug_id='drug.local_anesthetic', generic_name_en='local anesthetics (class)', name_ko='국소마취제', drug_class_ids=['local_anesthetics'],
+      primary_target_ids=['tgt.nav'], action_types=['channel_block'], selectivity_profile='말초 신경(대뇌피질에 작용하지 않음). 무수신경이 먼저 차단.',
+      mechanism_ids=['local_anesthetic'], affected_cell_types=['sensory_neuron', 'motor_neuron'], direct_effects=['나트륨 통로 차단'],
+      downstream_effects=['전도 멈춤', '감각(통증부터)·운동 소실(가역적)'], evidence_refs=['R.P2 p26', 'R.P2 p27'], validation_status='FLOW_PLAYABLE'),
+    P(drug_id='drug.ppi', generic_name_en='proton pump inhibitors (class)', name_ko='양성자펌프억제제', drug_class_ids=['proton_pump_inhibitors'],
+      primary_target_ids=['tgt.hk_atpase'], action_types=['irreversible_enzyme_inhibition'], selectivity_profile='위 벽세포',
+      mechanism_ids=['ppi'], affected_cell_types=['parietal_cell'], direct_effects=['H⁺/K⁺-ATPase 비가역 억제'],
+      downstream_effects=['위산 분비 감소'], evidence_refs=['R.P6 p46'], validation_status='FLOW_PLAYABLE'),
+    P(drug_id='drug.glimepiride', generic_name_en='glimepiride', name_ko='글리메피리드', drug_class_ids=['sulfonylureas'],
+      primary_target_ids=['tgt.katp'], action_types=['channel_block'], selectivity_profile='췌장 β세포. 포도당 농도와 무관하게 분비. 2형에만.',
+      mechanism_ids=['sulfonylurea'], affected_cell_types=['pancreatic_beta_cell'], direct_effects=['ATP 민감 K⁺ 통로 차단'],
+      downstream_effects=['탈분극', 'Ca²⁺ 유입', '인슐린 분비 증가'], evidence_refs=['R.P5 p54'], validation_status='FLOW_PLAYABLE'),
+    P(drug_id='drug.fluorouracil', generic_name_en='fluorouracil', name_ko='5-FU', drug_class_ids=['antimetabolites', 'pyrimidine_analogs'],
+      primary_target_ids=['tgt.thymidylate_synthase'], action_types=['enzyme_inhibition_after_activation'], selectivity_profile='세포주기를 거치는 세포, S기 특정성.',
+      mechanism_ids=['fluorouracil'], affected_cell_types=['dividing_cell'], direct_effects=['활성형(FdUMP) → 티미딜산 합성효소 억제'],
+      downstream_effects=['dTMP 감소', 'DNA 합성 차단'], evidence_refs=['R.P5 p20', 'R.P5 p21'], validation_status='FLOW_PLAYABLE'),
     P(drug_id='drug.metoprolol', generic_name_en='metoprolol', name_ko='메토프롤롤', drug_class_ids=['beta_blockers'], primary_target_ids=['tgt.beta1'], receptor_subtypes=['β1'],
       action_types=['antagonist'], selectivity_profile='β1 선택', mechanism_ids=['beta_blocker'], affected_cell_types=['cardiomyocyte', 'juxtaglomerular_cell'],
       affected_anatomical_ids=['cv.heart', 'reg.left_kidney'], direct_effects=['β1 차단'], downstream_effects=['심박수·수축력 감소', '레닌 감소'], evidence_refs=['R.P7', 'R.P9'], validation_status='FLOW_PLAYABLE'),
@@ -96,7 +126,8 @@ PROFILES = [
 ]
 FLOW_DRUG = {'penicillin_g': 'drug.penicillin_g', 'amoxicillin': 'drug.amoxicillin', 'vancomycin': 'drug.vancomycin', 'tetracycline': 'drug.tetracycline',
              'metoprolol': 'drug.metoprolol', 'propranolol': 'drug.propranolol', 'atropine': 'drug.atropine', 'furosemide': 'drug.furosemide',
-             'gentamicin': 'drug.gentamicin', 'erythromycin': 'drug.erythromycin', 'sulfamethoxazole': 'drug.sulfamethoxazole', 'ciprofloxacin': 'drug.ciprofloxacin'}
+             'gentamicin': 'drug.gentamicin', 'erythromycin': 'drug.erythromycin', 'sulfamethoxazole': 'drug.sulfamethoxazole', 'ciprofloxacin': 'drug.ciprofloxacin',
+             'digoxin': 'drug.digoxin', 'local_anesthetic': 'drug.local_anesthetic', 'ppi': 'drug.ppi', 'glimepiride': 'drug.glimepiride', 'fluorouracil': 'drug.fluorouracil'}
 
 # ---------------- 계층: 과목 → 단원 → 분류 → 기전 모듈 → FLOW ----------------
 def M(mid, name, flows, status, quiz=None, evidence=None, note=''):
@@ -125,11 +156,21 @@ PHARM_HIERARCHY = {
             {'category_id': 'cat.diuretics', 'name_ko': '이뇨제', 'modules': [M('loop_inhibition', '굵은오름다리 운반체 억제', ['loop_diuretic'], 'FLOW_PLAYABLE', ['rx.antihypertensive'])]},
         ]},
         {'chapter_id': 'ch.pkpd', 'name_ko': '약동학·약력학', 'source': 'R.P1', 'quiz_lessons': ['rx.pharmacokinetics'], 'categories': []},
-        {'chapter_id': 'ch.cns', 'name_ko': '중추신경계 약물', 'source': 'R.P2, R.P3', 'quiz_lessons': ['rx.cns'], 'categories': []},
-        {'chapter_id': 'ch.cardiovascular2', 'name_ko': '심혈관계 약물 2', 'source': 'R.P10', 'quiz_lessons': ['rx.cardiovascular'], 'categories': []},
-        {'chapter_id': 'ch.resp_gi', 'name_ko': '호흡기·위장관 약물', 'source': 'R.P6', 'quiz_lessons': ['rx.respiratory_gi'], 'categories': []},
-        {'chapter_id': 'ch.endocrine', 'name_ko': '내분비 약물', 'source': 'R.P5', 'quiz_lessons': ['rx.endocrine'], 'categories': []},
-        {'chapter_id': 'ch.anticancer', 'name_ko': '항암제', 'source': 'R.P5', 'quiz_lessons': ['rx.anticancer'], 'categories': []},
+        {'chapter_id': 'ch.cns', 'name_ko': '중추신경계 약물', 'source': 'R.P2, R.P3', 'quiz_lessons': ['rx.cns'], 'categories': [
+            {'category_id': 'cat.local_anesthetic', 'name_ko': '국소마취제', 'modules': [M('nav_block', '나트륨 통로 차단 → 전도 멈춤', ['local_anesthetic'], 'FLOW_PLAYABLE', ['rx.cns'], ['R.P2 p27'])]},
+        ]},
+        {'chapter_id': 'ch.cardiovascular2', 'name_ko': '심혈관계 약물 2', 'source': 'R.P10', 'quiz_lessons': ['rx.cardiovascular'], 'categories': [
+            {'category_id': 'cat.inotropes', 'name_ko': '심근수축제', 'modules': [M('nak_atpase_inhibition', 'Na⁺/K⁺-ATPase 억제 → Ca²⁺ 증가 → 수축력 증가', ['digoxin'], 'FLOW_PLAYABLE', ['rx.cardiovascular'], ['R.P10 p20'])]},
+        ]},
+        {'chapter_id': 'ch.resp_gi', 'name_ko': '호흡기·위장관 약물', 'source': 'R.P6', 'quiz_lessons': ['rx.respiratory_gi'], 'categories': [
+            {'category_id': 'cat.acid', 'name_ko': '위산 분비 억제', 'modules': [M('hk_atpase_inhibition', '양성자 펌프 비가역 억제 → 위산 감소', ['ppi'], 'FLOW_PLAYABLE', ['rx.respiratory_gi'], ['R.P6 p46'])]},
+        ]},
+        {'chapter_id': 'ch.endocrine', 'name_ko': '내분비 약물', 'source': 'R.P5', 'quiz_lessons': ['rx.endocrine'], 'categories': [
+            {'category_id': 'cat.insulin_secretagogue', 'name_ko': '인슐린 분비 촉진', 'modules': [M('katp_block', 'ATP 민감 K⁺ 통로 차단 → 인슐린 분비', ['sulfonylurea'], 'FLOW_PLAYABLE', ['rx.endocrine'], ['R.P5 p54'])]},
+        ]},
+        {'chapter_id': 'ch.anticancer', 'name_ko': '항암제', 'source': 'R.P5', 'quiz_lessons': ['rx.anticancer'], 'categories': [
+            {'category_id': 'cat.antimetabolite', 'name_ko': '항대사제', 'modules': [M('ts_inhibition', '티미딜산 합성효소 억제 → DNA 합성 차단(S기)', ['fluorouracil'], 'FLOW_PLAYABLE', ['rx.anticancer'], ['R.P5 p20'])]},
+        ]},
     ],
 }
 MICRO_HIERARCHY = {
@@ -224,6 +265,12 @@ def validate(docs):
             # 8) 강의 외 보충(꼬임·끊긴 DNA)은 보충 표시
             if v and v['kit'] == 'dna' and v.get('phase') == 2 and not s.get('supplementary'):
                 errs.append('{} {}: 꼬임 설명(강의 외)에 보충 표시 없음'.format(mid, s['id']))
+            # 9) 막 펌프 무대 모드가 기전과 맞는가(디곡신 = nak, PPI = hk)
+            if v and v['kit'] == 'pump':
+                want = {'ppi': 'hk'}.get(mid, 'nak')
+                got = v.get('params', {}).get('mode', 'nak')
+                if got != want:
+                    errs.append('{} {}: 펌프 무대 모드 {} (기대 {})'.format(mid, s['id'], got, want))
         if doc.get('mechanism_class') and typing > 4:
             errs.append('{}: 타이핑 {}개(핵심 연결 4개까지)'.format(mid, typing))
     return errs
