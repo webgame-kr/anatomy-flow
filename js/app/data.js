@@ -14,9 +14,21 @@ export async function load() {
   // 장면 종류: 실제 전신 모형에서 진행(anatomy·body) / 전신에서 시작해 확대 개념 모형(models)
   let cine = {}; try { cine = (await (await fetch('content/cinema/lessons.json', { cache: 'no-cache' })).json()).lessons; } catch (e) { /* 표시 없이 보인다 */ }
   for (const l of lessons) { const k = (cine[l.id] || {}).kind; l.scene = k === 'anatomy' || k === 'body' ? 'body' : k ? 'models' : ''; }
+  // FLOW가 있는 약리 단원(content/mechanisms/index.json replaces_quizzes)은 퀴즈 대신 FLOW를 같은 자리에 둔다
+  try { swapFlows(lessons, idx.lessons, await (await fetch('content/mechanisms/index.json', { cache: 'no-cache' })).json()); } catch (e) { /* 퀴즈 그대로 */ }
   const pending = idx.lessons.filter((l) => !l.id.startsWith('test.') && l.playable === false);
   const byId = new Map(lessons.map((l) => [l.id, l]));
   return { lessons, pending, byId, terms: null };
+}
+function swapFlows(lessons, all, mi) {
+  const gone = new Set(mi.replaces_quizzes || []); if (!gone.size) return;
+  const base = (m) => all.find((l) => l.id === (m.quiz_lessons || []).find((q) => gone.has(q)));
+  const at = new Map();
+  for (const m of mi.mechanisms || []) { const b = base(m); if (!b) continue;
+    const f = { id: `flow.${m.mechanism_id}`, flow: true, href: `flow.html?m=${m.mechanism_id}&mode=observe`, title: `${m.title} — ${m.card || m.subtitle}`, system: b.system, subjects: b.subjects, chapter: b.chapter, difficulty: b.difficulty, questions: m.steps, version: '', type: ['기전 탐험(FLOW)'], scene: '', mechanism_id: m.mechanism_id, thumb: b.id };
+    f.short = f.title; at.set(b.id, [...(at.get(b.id) || []), f]); }
+  for (let i = lessons.length - 1; i >= 0; i -= 1) if (gone.has(lessons[i].id)) lessons.splice(i, 1, ...(at.get(lessons[i].id) || []));
+  for (const l of lessons) if (l.prerequisites) l.prerequisites = l.prerequisites.filter((x) => !gone.has(x));
 }
 export async function loadTerms(data) {
   if (data.terms) return data.terms;
@@ -92,7 +104,7 @@ export function palette(data, { onPick, hotkey = true }) {
     const more = [...progress().filter((p) => data.byId.has(p.lesson)).map((p) => ({ kind: '이어하기', url: playUrl(p.lesson, { mode: p.mode, resume: true }), text: data.byId.get(p.lesson).short, sub: `${MODE_KO[p.mode] || ''} ${Math.round((p.progress || 0) * 100)}%`, keys: [norm(data.byId.get(p.lesson).short), norm('이어하기')] })),
       ...SUBJECTS.filter((x) => data.lessons.some((l) => (l.subjects || []).includes(x))).map((x) => ({ kind: '과목', url: `index.html#/library/${encodeURIComponent(x)}`, text: x, sub: `${data.lessons.filter((l) => (l.subjects || []).includes(x)).length}개`, keys: [norm(x)] })),
       ...[...new Set(wrongItems().map((w) => w.lesson))].filter((x) => data.byId.has(x)).map((x) => ({ kind: '오답', url: 'index.html#/wrong', text: data.byId.get(x).short, sub: `${wrongItems().filter((w) => w.lesson === x).length}문제`, keys: [norm('오답'), norm(data.byId.get(x).short)] }))];
-    idx = [...more, ...PAGES.map(([text, url, k]) => ({ kind: '이동', url, text, sub: '', keys: [norm(text), norm(k)] })), ...data.lessons.map((l) => ({ kind: fl.has(l.id) ? '★ 기전' : '기전', id: l.id, text: l.short, sub: l.system, keys: [norm(l.short + l.system + (l.subjects || []).join(''))] })),
+    idx = [...more, ...PAGES.map(([text, url, k]) => ({ kind: '이동', url, text, sub: '', keys: [norm(text), norm(k)] })), ...data.lessons.map((l) => ({ kind: l.flow ? '기전 탐험' : fl.has(l.id) ? '★ 기전' : '기전', id: l.id, url: l.href, text: l.short, sub: l.system, keys: [norm(l.short + l.system + (l.subjects || []).join(''))] })),
       ...Object.entries(data.terms).map(([id, t]) => ({ kind: fav.has(id) ? '★ 구조' : '구조', id, model: true, text: t.s || id, sub: (t.la && t.la[0]) || (t.se && t.se[0]) || '', keys: [t.s, t.t, t.c, ...(t.l || []), ...(t.la || []), ...(t.se || []), id.replace(/^[a-z]+\./, '').replaceAll('_', '')].filter(Boolean).map(norm) }))];
   }
   function render() {

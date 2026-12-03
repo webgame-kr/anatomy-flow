@@ -33,6 +33,12 @@ def cinema(start_ids, place, summary):
             'summary_ids': summary, 'start_shot': {'ids': start_ids, 'preset': 'organ', 'place': place, 'pad': 1.2, 'dir': 'front'}, 'nodes': {}, 'asks': {}}
 
 
+REPLACES_QUIZZES = ['rx.antimicrobial', 'rx.autonomic', 'rx.antihypertensive']
+# 기전 학습 목록 카드에 붙는 한 줄(기전만, 정답 노출 걱정 없는 목록 화면)
+CARD = {'beta_blocker': 'β1 수용체 차단', 'atropine': '무스카린 수용체 경쟁적 차단', 'loop_diuretic': '굵은오름다리 재흡수 억제',
+        'beta_lactam': 'PBP 억제 → 교차결합 감소', 'vancomycin': '세포벽 전구체 결합 → 벽 합성 차단', 'tetracycline': '30S 결합 → tRNA 결합 차단'}
+
+
 # ---------------- A. β 차단제 ----------------
 BETA = {
     'mechanism_id': 'beta_blocker', 'title': 'β 차단제', 'subtitle': '메토프롤롤 · β1 수용체 차단',
@@ -264,11 +270,13 @@ def main():
             f.write('\n')
         cps = len([s for s in doc['steps'] if s.get('checkpoint')])
         rss = len([s for s in doc['steps'] if s.get('reason')])
-        index.append({'mechanism_class': doc.get('mechanism_class', ''), 'mechanism_id': doc['mechanism_id'], 'title': doc['title'], 'subtitle': doc['subtitle'], 'steps': len(doc['steps']), 'checkpoints': cps, 'reasoning': rss,
+        index.append({'mechanism_class': doc.get('mechanism_class', ''), 'mechanism_id': doc['mechanism_id'], 'title': doc['title'], 'subtitle': doc['subtitle'], 'card': CARD.get(doc['mechanism_id'], doc['subtitle']), 'steps': len(doc['steps']), 'checkpoints': cps, 'reasoning': rss,
                       'drugs': [d['id'] for d in doc['drugs']], 'quiz_lessons': doc['quiz_lessons'], 'scales': sorted(set(s['scale'] for s in doc['steps']))})
         print(doc['mechanism_id'], len(doc['steps']), '단계', cps, '타이핑', rss, '추론')
     with open(os.path.join(out_dir, 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump({'version': 1, 'mechanisms': index}, f, ensure_ascii=False, indent=1)
+        # 사용자 결정(2026-12-03): FLOW가 있는 단원은 기존 퀴즈를 앱 목록에서 빼고 그 자리에 FLOW를 둔다.
+        # 퀴즈 원본(flow_lessons_rx.py)과 파일은 남긴다(기록·시험·되돌리기용).
+        json.dump({'version': 1, 'replaces_quizzes': REPLACES_QUIZZES, 'mechanisms': index}, f, ensure_ascii=False, indent=1)
         f.write('\n')
     # 계층 탐색(과목 → 단원 → 분류 → 기전 모듈 → FLOW). 화면 mechanisms.html이 읽는다.
     with open(os.path.join(out_dir, 'hierarchy.json'), 'w', encoding='utf-8') as f:

@@ -1,11 +1,17 @@
 {
  "version": 1,
+ "replaces_quizzes": [
+  "rx.antimicrobial",
+  "rx.autonomic",
+  "rx.antihypertensive"
+ ],
  "mechanisms": [
   {
    "mechanism_class": "",
    "mechanism_id": "beta_blocker",
    "title": "β 차단제",
    "subtitle": "메토프롤롤 · β1 수용체 차단",
+   "card": "β1 수용체 차단",
    "steps": 15,
    "checkpoints": 4,
    "reasoning": 3,
@@ -31,6 +37,7 @@
    "mechanism_id": "atropine",
    "title": "무스카린 차단제",
    "subtitle": "아트로핀 · 무스카린 수용체 경쟁적 차단",
+   "card": "무스카린 수용체 경쟁적 차단",
    "steps": 8,
    "checkpoints": 2,
    "reasoning": 1,
@@ -53,6 +60,7 @@
    "mechanism_id": "loop_diuretic",
    "title": "루프 이뇨제",
    "subtitle": "푸로세미드 · 굵은오름다리 재흡수 억제",
+   "card": "굵은오름다리 재흡수 억제",
    "steps": 9,
    "checkpoints": 1,
    "reasoning": 2,
@@ -77,6 +85,7 @@
    "mechanism_id": "beta_lactam",
    "title": "β-lactam 항생제",
    "subtitle": "페니실린 G · PBP 억제 → 교차결합 감소",
+   "card": "PBP 억제 → 교차결합 감소",
    "steps": 11,
    "checkpoints": 4,
    "reasoning": 2,
@@ -98,6 +107,7 @@
    "mechanism_id": "vancomycin",
    "title": "반코마이신",
    "subtitle": "세포벽 전구체 결합 · PBP를 막지 않는다",
+   "card": "세포벽 전구체 결합 → 벽 합성 차단",
    "steps": 9,
    "checkpoints": 2,
    "reasoning": 2,
@@ -118,6 +128,7 @@
    "mechanism_id": "tetracycline",
    "title": "테트라사이클린",
    "subtitle": "30S 결합 · tRNA가 붙지 못함 · 정균",
+   "card": "30S 결합 → tRNA 결합 차단",
    "steps": 11,
    "checkpoints": 3,
    "reasoning": 3,
