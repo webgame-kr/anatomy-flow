@@ -16,7 +16,7 @@ export async function load() {
   for (const l of lessons) { const k = (cine[l.id] || {}).kind; l.scene = k === 'anatomy' || k === 'body' ? 'body' : k ? 'models' : ''; }
   // FLOW가 있는 약리 단원(content/mechanisms/index.json replaces_quizzes)은 퀴즈 대신 FLOW를 같은 자리에 둔다
   try { swapFlows(lessons, idx.lessons, await (await fetch('content/mechanisms/index.json', { cache: 'no-cache' })).json()); } catch (e) { /* 퀴즈 그대로 */ }
-  const pending = idx.lessons.filter((l) => !l.id.startsWith('test.') && l.playable === false);
+  const pending = idx.lessons.filter((l) => !l.id.startsWith('test.') && l.playable === false && l.status !== 'PRIVATE');   // 비공개(PRIVATE)는 준비 중에도 보이지 않는다
   const byId = new Map(lessons.map((l) => [l.id, l]));
   return { lessons, pending, byId, terms: null };
 }
@@ -28,7 +28,10 @@ function swapFlows(lessons, all, mi) {
   for (const m of mi.mechanisms || []) { const b = base(m); if (!b) continue;
     const f = { id: `flow.${m.mechanism_id}`, flow: true, href: `#/flow/${m.mechanism_id}`, title: `${m.title} — ${m.card || m.subtitle}`, system: b.system, subjects: ['약리학'], chapter: m.chapter || b.chapter, difficulty: b.difficulty, questions: m.steps, version: '', type: ['기전 탐험(FLOW)'], scene: '', mechanism_id: m.mechanism_id, thumb: b.id };
     f.short = f.title; at.set(b.id, [...(at.get(b.id) || []), f]); }
-  for (let i = lessons.length - 1; i >= 0; i -= 1) if (gone.has(lessons[i].id)) lessons.splice(i, 1, ...(at.get(lessons[i].id) || []));
+  // 퀴즈가 비공개(PRIVATE)라 목록에 없어도 FLOW는 index.json의 그 단원 자리에 둔다
+  const keep = new Map(lessons.map((l) => [l.id, l])); const out = [];
+  for (const l of all) { if (gone.has(l.id)) out.push(...(at.get(l.id) || [])); else if (keep.has(l.id)) out.push(keep.get(l.id)); }
+  lessons.splice(0, lessons.length, ...out);
   for (const l of lessons) if (l.prerequisites) l.prerequisites = l.prerequisites.filter((x) => !gone.has(x));
 }
 export async function loadTerms(data) {

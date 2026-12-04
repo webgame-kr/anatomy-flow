@@ -302,6 +302,8 @@ def register(results=()):
         else:
             m = meta.get(lid, {})
             st, play = status_of(lid, url, d, E, runs.get(lid))
+            if m.get('private'):
+                st, play = 'PRIVATE', False   # 사용자가 비공개로 정한 콘텐츠: 목록·준비 중·직접 주소 모두에서 숨긴다
             s, t = evidence(d)
             base.update({'version': d.get('content_version', '0.1.0'), 'subjects': m.get('subjects') or d.get('subjects') or [], 'chapter': m.get('chapter', ''), 'mechanism_ids': m.get('mechanisms') or [d.get('mechanism_id', lid)],
                          'difficulty': m.get('difficulty', 2), 'flow_types': m.get('flow_types', []), 'visual_level': m.get('visual', ''), 'models': models_of(d), 'question_types': qtypes(d),

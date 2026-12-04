@@ -343,7 +343,7 @@ async function boot() {
   // STEP 06: 목록·거르기는 index.json(자동 등록)만 본다. 검사·완주를 통과하지 못한 콘텐츠는 보이지 않는다(주소로 직접 열 때는 예외)
   const FLOW_KO = { ROUTE_FLOW: '이동 경로', CAUSAL_FLOW: '원인과 결과', STATE_FLOW: '상태 변화', MOLECULAR_FLOW: '분자·수용체', PARALLEL_FLOW: '동시에 일어나는 반응', FEEDBACK_FLOW: '되먹임', PATHOLOGY_FLOW: '병태', CLINICAL_FLOW: '간호술기', INTERACTIVE_SIMULATION: '상태 실험' };
   const DIFF_KO = { 1: '기초', 2: '기전', 3: '통합·임상' };
-  const shown = (l) => l.playable !== false || l.id === params.get('lesson');
+  const shown = (l) => l.status !== 'PRIVATE' && (l.playable !== false || l.id === params.get('lesson'));
   const flt = { subject: $('flt-subject'), flow: $('flt-flow'), diff: $('flt-diff') };
   const fill = (el, rows) => { for (const [v, t] of [['', '전체'], ...rows]) { const o = document.createElement('option'); o.value = v; o.textContent = t; el.appendChild(o); } };
   fill(flt.subject, [...new Set(index.lessons.filter(shown).flatMap((l) => l.subjects || []))].sort().map((x) => [x, x]));
@@ -372,7 +372,7 @@ async function boot() {
   listLessons();
   for (const el of Object.values(flt)) el.addEventListener('change', async () => { if (listLessons()) sel.dispatchEvent(new Event('change')); });
   const want = params.get('lesson');
-  if (want && !index.lessons.some((l) => l.id === want)) {
+  if (want && !index.lessons.some((l) => l.id === want && l.status !== 'PRIVATE')) {   // 비공개 콘텐츠는 주소로도 열지 않는다
     $('ov-start').hidden = true; booted(); document.body.appendChild($('fatal')); $('fatal').hidden = false;
     $('fatal').innerHTML = '<h2>없는 콘텐츠입니다</h2><p>주소의 콘텐츠 이름이 바뀌었거나 지워졌습니다.</p><p><a class="btn" href="index.html#/library">목록에서 고르기</a></p>';
     return;
