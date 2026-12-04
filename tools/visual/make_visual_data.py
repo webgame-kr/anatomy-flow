@@ -39,6 +39,8 @@ BODY = [
     ('urinary', 'Urinary tract', '#d8b07c', '#e0b860', .44, 'mottle', 400, .25, .2, '#b88e60', ('#6a4010', .35), ('#cfa87c', 'hollow')),
     ('gut', 'Digestive wall', '#d49a88', '#dfa58c', 0.42, 'mottle', 320, 0.12, 0.18, '#b87468', ('#7a2a1c', 0.4), ('#c98c7c', 'hollow')),
     ('gland', 'Glandular Tissue', '#c08a6a', '#d09868', 0.48, 'lobule', 420, 0.08, 0.16, '#a0684c', ('#5a2410', 0.35), ('#b88468', 'solid')),
+    # 림프절(Z-Anatomy 위치 표시 형상): 작아서 지라색(어두운 자주)이면 어두운 배경에 묻힌다 → 림프관 계열의 밝은 색(2026-12-04 사용자 요청)
+    ('lymph_node', 'Lymph node (schematic)', '#c9d68e', '#c4dc78', .45, 'mottle', 350, .12, .15, '#a8b478', ('#3a4818', .3), ('#c0cc88', 'solid')),
     ('spleen', 'Lymphoid organ', '#6f3246', '#85406a', 0.42, 'lobule', 450, 0.04, 0.14, '#5c3848', ('#3a0a1c', 0.3), ('#70384a', 'solid')),
     ('repro', 'Reproductive tissue', '#c38a86', '#cf8c94', .46, 'mottle', 350, .3, .25, '#a86c6c', ('#6a1e1e', .35), ('#b87f7c', 'solid')),
     ('eye', 'Eye (sclera)', '#ece6de', '#f0eae0', .22, 'mottle', 300, .05, .1, '#e0c8bc', ('#5a3a30', .3), ('#d8d0c8', 'hollow')),
@@ -85,6 +87,7 @@ RULES = [
     ('micro', r'^(channel|pump|transporter|aquaporin|receptor|actin|myosin|titin|glyco|ion_.*|glucose|o2|co2|surf.*|mol.*|chain.*)', 'molecular_protein'),
     ('micro', r'^(epithelium|epidermis|keratin|stratum.*|tubule|podocyte|hepatocyte|alveolar_wall|type1|type2|airway|villus|mucosa|gland|parietal|chief|goblet|endometrium|trophoblast|islet|alpha|beta|delta|acinar|cortex.*|medulla.*|follicle_cell|granulosa|theca|red_pulp|white_pulp|germinal|marrow|stratum_basale|sebaceous|sweat)$', 'micro_epithelium'),
     # 노드 이름으로 정하는 것: 심방·심실 '내강' 입체(BodyParts3D FJ2422–2425)는 근육이 아니라 빈 공간이다 → 단면에서 속 찬 근육처럼 칠하지 않는다
+    ('node', r'^za_.*_nodes?(_[lr])?$', 'lymph_node'),
     ('node', r'^FJ242[2-5]$', 'heart_cavity'), ('node', r'^heart_wall_(lv_free|rv_free|septum)$', 'cardiac_muscle'), ('node', r'^heart_papillary_', 'papillary'),
     # 전신
     ('body', r'lung', 'lung'), ('body', r'thyroid', 'thyroid'), ('body', r'skin', 'skin'), ('body', r'papillary', 'papillary'), ('body', r'valve', 'valve'), ('body', r'heart_cavity', 'heart_cavity'), ('body', r'heart', 'cardiac_muscle'),

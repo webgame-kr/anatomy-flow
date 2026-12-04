@@ -134,6 +134,11 @@
   },
   {
    "scope": "node",
+   "match": "^za_.*_nodes?(_[lr])?$",
+   "tissue": "lymph_node"
+  },
+  {
+   "scope": "node",
    "match": "^FJ242[2-5]$",
    "tissue": "heart_cavity"
   },
@@ -1256,6 +1261,38 @@
    "subsurface": {
     "color": "#5a2410",
     "wrap": 0.35,
+    "method": "WRAP_LIGHTING_APPROXIMATION"
+   },
+   "cap_mode": "solid",
+   "env": 0.45,
+   "visual_mode": "anatomical",
+   "source": "VISUAL_SETTING",
+   "license": "CC-BY-4.0 (프로젝트 제작)"
+  },
+  {
+   "material_id": "lymph_node",
+   "tissue_type": "Lymph node (schematic)",
+   "base_color": "#c9d68e",
+   "colors": {
+    "anatomical": "#c9d68e",
+    "system": "#c4dc78",
+    "cap": "#c0cc88"
+   },
+   "roughness": 0.45,
+   "metalness": 0,
+   "opacity": 1,
+   "normal_map": null,
+   "roughness_map": null,
+   "ambient_occlusion_map": null,
+   "pattern": "mottle",
+   "texture_scale": 350,
+   "texture_scale_micro": 40,
+   "bump": 0.12,
+   "mottle": 0.15,
+   "color2": "#a8b478",
+   "subsurface": {
+    "color": "#3a4818",
+    "wrap": 0.3,
     "method": "WRAP_LIGHTING_APPROXIMATION"
    },
    "cap_mode": "solid",
